@@ -13,6 +13,8 @@ export interface SectionConfig {
   label: string;
   /** Адрес на новия сайт (латиница, DECISIONS.md, решение 4) */
   href: string;
+  /** Какво има в раздела — само категории от каталога */
+  tagline: string;
   /** Временна снимка от макета (public/img/sections); null — още няма снимка */
   image: { src: string; alt: string } | null;
 }
@@ -22,36 +24,42 @@ export const sections: SectionConfig[] = [
     id: "floors",
     label: "Подове",
     href: "/podove",
+    tagline: "ламинат · паркет · винил",
     image: { src: "/img/sections/floors.webp", alt: "Светъл дървен под в хол" },
   },
   {
     id: "walls",
     label: "Стени",
     href: "/steni",
+    tagline: "ламели · панели · облицовки",
     image: { src: "/img/sections/walls.webp", alt: "Стена с дървени ламели" },
   },
   {
     id: "doors",
     label: "Врати",
     href: "/vrati",
+    tagline: "интериорни · каси · дръжки",
     image: { src: "/img/sections/doors.webp", alt: "Интериорна врата" },
   },
   {
     id: "bath",
     label: "Баня",
     href: "/banya",
+    tagline: "плочки · санитария · мебели",
     image: { src: "/img/sections/bath.webp", alt: "Баня с плочки и мивка" },
   },
   {
     id: "outdoor",
     label: "Навън",
     href: "/navan",
+    tagline: "декинг · изкуствена трева",
     image: { src: "/img/sections/outdoor.webp", alt: "Тераса с дървен декинг" },
   },
   {
     id: "pro",
     label: "За професионалисти",
     href: "/za-profesionalisti",
+    tagline: "условия · инструменти Romus",
     // В макета има само 5 снимки за разделите; снимка за този раздел ще дойде отделно.
     image: null,
   },

@@ -1,11 +1,23 @@
 /*
  * ВСИЧКИ дизайн стойности на сайта (CLAUDE.md, правило 4).
- * Източник: одобреният макет в _start/. Фаза 0 съдържа само основата (цветове и шрифт);
- * пълната дизайн система (размери, разстояния, радиуси, движение) идва във Фаза 1.
+ * Източник: одобреният макет _start/home.html (и catalog.html, product.html). Стойностите тук са закон;
+ * компонентите ги ползват само през класовете от globals.css или през var(--m2-…).
+ * Всяка промяна → запис в DESIGN.md.
  */
+
+/* Точки на прекъсване. Tailwind ги чете оттук (трябва да са числа, не var). 700 px е границата от макета. */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 700px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}
+
 :root {
-  /* Цветове — от макета */
+  /* ── Цветове ─────────────────────────────────────────── */
   --m2-bg: #f7f4f2;
+  --m2-surface: #ffffff;
   --m2-fg: #241a1c;
   --m2-fg-secondary: #6b5f61;
   --m2-wine: #7a1f2e;
@@ -14,28 +26,186 @@
   --m2-wine-soft-hover: #f1e4e2;
   --m2-line: #e2d8d6;
   --m2-border: #d6cac8;
-  --m2-white: #ffffff;
+  --m2-on-dark: #ffffff;
+
+  /* Долна част */
   --m2-footer-bg: #241a1c;
   --m2-footer-fg: #d9cccd;
   --m2-footer-label: #b9a9ab;
   --m2-footer-divider: #4a3b3e;
 
-  /* Шрифт — Onest се зарежда в app/layout.tsx през next/font и подава --font-onest */
-  --m2-font-sans: var(--font-onest), system-ui, sans-serif;
+  /* Частни цветове от макета */
+  --m2-hero-fallback: #5a4433; /* фон на първия екран, докато снимката се зареди */
+  --m2-hero-sub: #f4ece9; /* подзаглавието върху снимката */
+  --m2-hero-shade: linear-gradient(
+    180deg,
+    rgb(28 14 12 / 0.46) 0%,
+    rgb(28 14 12 / 0) 26%,
+    rgb(28 14 12 / 0) 46%,
+    rgb(28 14 12 / 0.62) 100%
+  );
+  --m2-on-wine-label: #f0d9da;
+  --m2-on-wine-text: #f7e9e8;
+  --m2-finder-divider: #d9c9c8;
+  --m2-house-bg: #f3eeeb;
+  --m2-brand-ink: #4a3e40;
+  --m2-glass: rgb(255 255 255 / 0.94); /* картата „На снимката“, надписът върху стаята */
+  --m2-glass-hover: rgb(255 255 255 / 0.16); /* посочване в менюто върху снимка */
+  --m2-glass-line: rgb(255 255 255 / 0.75); /* рамка на прозрачния бутон */
+  --m2-ink-outline: rgb(36 26 28 / 0.18); /* рамка на кръгчето за цвят */
+  --m2-ink-outline-strong: rgb(36 26 28 / 0.25); /* рамка на точката за тон */
+  --m2-overlay: rgb(36 26 28 / 0.42); /* фон зад търсенето (ново, не е в макета) */
 
-  /* Размери на текста и разредка — от макета */
+  /* Тоновете в помощника (точките в чиповете) — от макета; „бял“ е добавен (ново) */
+  --m2-tone-white: #f3efe9;
+  --m2-tone-light: #e6d8c4;
+  --m2-tone-natural: #cdaa7d;
+  --m2-tone-grey: #b9b1a8;
+  --m2-tone-dark: #6e4e38;
+
+  /* Сенки */
+  --m2-shadow-pin: 0 6px 18px rgb(36 26 28 / 0.16);
+  --m2-shadow-pop: 0 18px 48px rgb(36 26 28 / 0.14); /* падащото меню и търсенето (ново) */
+  --m2-pulse-from: rgb(122 31 46 / 0.45);
+  --m2-pulse-to: rgb(122 31 46 / 0);
+  --m2-pulse-size: 14px;
+
+  /* ── Шрифт ──────────────────────────────────────────── */
+  --m2-font-sans: var(--font-onest), "Manrope", system-ui, sans-serif;
+
+  --m2-text-hero: clamp(44px, 5.6vw, 82px);
+  --m2-leading-hero: 1;
+  --m2-tracking-hero: -0.035em;
+
+  --m2-text-h2: clamp(30px, 3.4vw, 46px);
+  --m2-leading-h2: 1.06;
+  --m2-tracking-h2: -0.025em;
+
+  --m2-text-label: 13px;
+  --m2-tracking-label: 0.08em;
+
+  --m2-text-body: 16px;
+  --m2-leading-body: 1.5;
+  --m2-text-lead: 19px;
+  --m2-text-small: 14px;
+  --m2-text-chip: 15px;
+  --m2-text-tag: 12px;
+  --m2-tracking-tag: 0.02em;
+  --m2-text-card: 17px;
+  --m2-tracking-card: -0.01em;
+  --m2-text-tile: 22px;
+  --m2-tracking-tile: -0.015em;
+  --m2-text-panel: 26px;
+  --m2-tracking-panel: -0.02em;
+  --m2-text-brand: 26px;
+  --m2-tracking-brand: -0.01em;
   --m2-text-logo: 19px;
   --m2-tracking-logo: -0.01em;
+  --m2-text-logo-mark: 16px;
+  --m2-text-menu: 26px; /* менюто на телефон (ново) */
 
-  /* Основна стъпка на разстоянията (Tailwind: p-1 = 1 стъпка) */
-  --m2-space-unit: 4px;
-
-  /* Контейнер: 1352 px с отстъп 44 px (20 px на телефон) — от макета */
+  /* ── Размери и разстояния ───────────────────────────── */
+  --m2-space-unit: 4px; /* Tailwind: p-1 = 4 px */
   --m2-container: 1352px;
+  --m2-gutter: 44px;
+  --m2-section-gap: 120px;
+  --m2-section-gap-first: 104px; /* „Какво търсите?“ след лентата */
+  --m2-section-gap-brands: 88px;
+  --m2-hero-frame: 12px;
+  --m2-hero-min-height: 780px;
+  --m2-hero-pad-top: 22px;
+  --m2-hero-pad-bottom: 48px;
+  --m2-panel-pad: clamp(28px, 4.4vw, 64px); /* помощника */
+  --m2-wine-pad: clamp(32px, 5vw, 72px); /* блока за шоурума */
+  --m2-hero-text-max: 760px;
+  --m2-lead-max: 520px;
+  /* Ширини на текстови блокове от макета */
+  --m2-measure-xs: 360px;
+  --m2-measure-sm: 400px;
+  --m2-measure: 420px;
+  --m2-measure-md: 440px;
+  --m2-measure-lg: 460px;
+  /* Начална ширина на колоните в разделените блокове (flex-basis от макета) */
+  --m2-basis-260: 260px;
+  --m2-basis-320: 320px;
+  --m2-basis-340: 340px;
+  --m2-basis-380: 380px;
+  --m2-basis-420: 420px;
+  --m2-basis-480: 480px;
+  --m2-wine-photo-min: 420px; /* снимката в блока за шоурума */
+  --m2-search-offset: 12vh; /* отстъп на търсенето отгоре (ново) */
 
-  /* Радиуси — от макета */
+  --m2-control: 44px; /* чипове, иконки, стрелки — и най-малката цел за пръст */
+  --m2-button: 54px;
+  --m2-button-pad-x: 30px;
+  --m2-footer-link: 36px; /* височина на връзка в долната част */
+  --m2-pin-ring: 7px; /* бялата рамка на точката в къщата на телефон (ново) */
+  --m2-swatch: 48px;
+  --m2-logo-mark: 36px;
+  --m2-hero-thumb: 60px;
+  --m2-pin-dot: 10px;
+  --m2-icon: 20px;
+  --m2-icon-sm: 18px;
+  --m2-icon-xs: 16px;
+  --m2-dropdown-width: 720px; /* падащото меню „Продукти“ (ново) */
+  --m2-search-width: 640px; /* прозорецът за търсене (ново) */
+  --m2-tone-dot: 18px;
+  --m2-tag-pad-y: 5px;
+  --m2-tag-pad-x: 11px;
+  --m2-tile-min: 210px; /* ширина на карта при автоматична решетка */
+  --m2-product-min: 240px;
+  --m2-strength-min: 220px;
+
+  /* ── Радиуси ────────────────────────────────────────── */
   --m2-radius-logo: 9px;
+  --m2-radius-thumb: 12px;
   --m2-radius-card: 18px;
   --m2-radius-hero: 22px;
   --m2-radius-pill: 999px;
+
+  /* ── Движение ───────────────────────────────────────── */
+  --m2-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --m2-rise-duration: 1s;
+  --m2-rise-distance: 20px;
+  --m2-delay-1: 0.12s;
+  --m2-delay-2: 0.26s;
+  --m2-delay-3: 0.4s;
+  --m2-delay-4: 0.6s;
+  --m2-drift-duration: 9s;
+  --m2-drift-from: 1.09;
+  --m2-zoom-duration: 1s;
+  --m2-zoom-scale: 1.045;
+  --m2-fast: 0.25s; /* бутони, менюта */
+  --m2-faster: 0.2s; /* чипове, кръгчета */
+  --m2-pulse-duration: 2.2s;
+  --m2-reveal-duration: 1s; /* появяване на секциите при скрол (ново, същото движение като първия екран) */
+}
+
+/* Телефон — от макета: отстъп 20 px. Останалото е ново (макетът е само за компютър), в същия дух. */
+@media (max-width: 700px) {
+  :root {
+    --m2-gutter: 20px;
+    --m2-section-gap: 80px;
+    --m2-section-gap-first: 72px;
+    --m2-section-gap-brands: 64px;
+    --m2-hero-min-height: 640px;
+    --m2-hero-frame: 8px;
+    --m2-wine-photo-min: 280px;
+    --m2-panel-pad: 20px;
+    --m2-button-pad-x: 20px;
+    --m2-footer-link: 44px;
+    --m2-hero-pad-top: 14px;
+    --m2-hero-pad-bottom: 24px;
+    /* На телефон текстът стои по средата на снимката: по-плътна сянка там (ново) */
+    --m2-hero-shade: linear-gradient(
+      180deg,
+      rgb(28 14 12 / 0.46) 0%,
+      rgb(28 14 12 / 0.18) 22%,
+      rgb(28 14 12 / 0.42) 48%,
+      rgb(28 14 12 / 0.7) 100%
+    );
+    --m2-text-tile: 19px;
+    --m2-text-panel: 22px;
+    --m2-text-brand: 20px;
+  }
 }

@@ -32,18 +32,20 @@ async function main() {
       });
       const page = await context.newPage();
       for (const route of routes) {
-        await page.goto(new URL(route, base).toString(), { waitUntil: "load" });
+        await page.goto(new URL(route, base).toString(), { waitUntil: "networkidle" });
+        // Изчакваме React да се закачи (иначе в dev появяването при скрол не е готово).
+        await page.waitForTimeout(800);
         // Превърта до долу, за да се заредят мързеливите снимки, после обратно горе.
         await page.evaluate(async () => {
           for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight) {
             window.scrollTo(0, y);
-            await new Promise((r) => setTimeout(r, 120));
+            await new Promise((r) => setTimeout(r, 250));
           }
           window.scrollTo(0, 0);
         });
         await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
         await page.evaluate(() => document.fonts.ready);
-        await page.waitForTimeout(400);
+        await page.waitForTimeout(1200);
         const slug = route === "/" ? "home" : route.replace(/^\/|\/$/g, "").replace(/\//g, "_").replace(/[?=&]/g, "-");
         const file = path.join(outDir, `${slug}-${vp.name}.png`);
         await page.screenshot({ path: file, fullPage: true });

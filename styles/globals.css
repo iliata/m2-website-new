@@ -1,38 +1,518 @@
 /*
- * Tailwind + връзката токени → класове. Тук няма стойности, само var(--m2-…) от tokens.css.
- * Вградената палитра на Tailwind е изключена (--color-*: initial), за да няма твърди цветове.
+ * Tailwind + връзката токени → класове + общите компоненти от макета.
+ * Тук НЯМА стойности: само var(--m2-…) от tokens.css (CLAUDE.md, правило 4).
+ * Вградената палитра и скалите на Tailwind са изключени, за да няма твърди цветове и размери.
  */
 @import "tailwindcss";
 @import "./tokens.css";
 
+@custom-variant reduced (@media (prefers-reduced-motion: reduce));
+
 @theme inline {
   --color-*: initial;
   --color-bg: var(--m2-bg);
+  --color-surface: var(--m2-surface);
   --color-fg: var(--m2-fg);
   --color-fg-secondary: var(--m2-fg-secondary);
   --color-wine: var(--m2-wine);
   --color-wine-hover: var(--m2-wine-hover);
   --color-wine-soft: var(--m2-wine-soft);
+  --color-wine-soft-hover: var(--m2-wine-soft-hover);
   --color-line: var(--m2-line);
   --color-border: var(--m2-border);
-  --color-white: var(--m2-white);
+  --color-on-dark: var(--m2-on-dark);
+  --color-on-wine-label: var(--m2-on-wine-label);
+  --color-on-wine-text: var(--m2-on-wine-text);
+  --color-hero-sub: var(--m2-hero-sub);
+  --color-hero-fallback: var(--m2-hero-fallback);
+  --color-finder-divider: var(--m2-finder-divider);
+  --color-house-bg: var(--m2-house-bg);
+  --color-brand-ink: var(--m2-brand-ink);
+  --color-glass: var(--m2-glass);
+  --color-footer-bg: var(--m2-footer-bg);
+  --color-footer-fg: var(--m2-footer-fg);
+  --color-footer-label: var(--m2-footer-label);
+  --color-footer-divider: var(--m2-footer-divider);
+  --color-overlay: var(--m2-overlay);
 
   --font-sans: var(--m2-font-sans);
-  --text-logo: var(--m2-text-logo);
-  --tracking-logo: var(--m2-tracking-logo);
-  --spacing: var(--m2-space-unit);
-  --container-site: var(--m2-container);
 
+  --text-*: initial;
+  --text-hero: var(--m2-text-hero);
+  --text-hero--line-height: var(--m2-leading-hero);
+  --text-hero--letter-spacing: var(--m2-tracking-hero);
+  --text-h2: var(--m2-text-h2);
+  --text-h2--line-height: var(--m2-leading-h2);
+  --text-h2--letter-spacing: var(--m2-tracking-h2);
+  --text-label: var(--m2-text-label);
+  --text-label--letter-spacing: var(--m2-tracking-label);
+  --text-body: var(--m2-text-body);
+  --text-body--line-height: var(--m2-leading-body);
+  --text-lead: var(--m2-text-lead);
+  --text-small: var(--m2-text-small);
+  --text-chip: var(--m2-text-chip);
+  --text-tag: var(--m2-text-tag);
+  --text-tag--letter-spacing: var(--m2-tracking-tag);
+  --text-card: var(--m2-text-card);
+  --text-card--letter-spacing: var(--m2-tracking-card);
+  --text-tile: var(--m2-text-tile);
+  --text-tile--letter-spacing: var(--m2-tracking-tile);
+  --text-panel: var(--m2-text-panel);
+  --text-panel--letter-spacing: var(--m2-tracking-panel);
+  --text-brand: var(--m2-text-brand);
+  --text-brand--letter-spacing: var(--m2-tracking-brand);
+  --text-logo: var(--m2-text-logo);
+  --text-logo--letter-spacing: var(--m2-tracking-logo);
+  --text-logo-mark: var(--m2-text-logo-mark);
+  --text-menu: var(--m2-text-menu);
+  --text-menu--letter-spacing: var(--m2-tracking-panel);
+
+  --spacing: var(--m2-space-unit);
+  --spacing-control: var(--m2-control);
+  --spacing-button: var(--m2-button);
+  --spacing-swatch: var(--m2-swatch);
+  --spacing-logo-mark: var(--m2-logo-mark);
+  --spacing-hero-thumb: var(--m2-hero-thumb);
+  --spacing-pin-dot: var(--m2-pin-dot);
+  --spacing-icon: var(--m2-icon);
+  --spacing-icon-sm: var(--m2-icon-sm);
+  --spacing-icon-xs: var(--m2-icon-xs);
+  --spacing-tone-dot: var(--m2-tone-dot);
+  --spacing-gutter: var(--m2-gutter);
+  --spacing-section: var(--m2-section-gap);
+  --spacing-section-first: var(--m2-section-gap-first);
+  --spacing-section-brands: var(--m2-section-gap-brands);
+  --spacing-hero-frame: var(--m2-hero-frame);
+  --spacing-hero-top: var(--m2-hero-pad-top);
+  --spacing-hero-bottom: var(--m2-hero-pad-bottom);
+  --spacing-panel: var(--m2-panel-pad);
+  --spacing-wine: var(--m2-wine-pad);
+  --spacing-wine-photo: var(--m2-wine-photo-min);
+  --spacing-hero-min: var(--m2-hero-min-height);
+  --spacing-search-offset: var(--m2-search-offset);
+
+  --container-site: var(--m2-container);
+  --container-hero-text: var(--m2-hero-text-max);
+  --container-lead: var(--m2-lead-max);
+  --container-dropdown: var(--m2-dropdown-width);
+  --container-search: var(--m2-search-width);
+  --container-measure-xs: var(--m2-measure-xs);
+  --container-measure-sm: var(--m2-measure-sm);
+  --container-measure: var(--m2-measure);
+  --container-measure-md: var(--m2-measure-md);
+  --container-measure-lg: var(--m2-measure-lg);
+
+  --radius-*: initial;
   --radius-logo: var(--m2-radius-logo);
+  --radius-thumb: var(--m2-radius-thumb);
   --radius-card: var(--m2-radius-card);
   --radius-hero: var(--m2-radius-hero);
   --radius-pill: var(--m2-radius-pill);
+
+  --shadow-*: initial;
+  --shadow-pin: var(--m2-shadow-pin);
+  --shadow-pop: var(--m2-shadow-pop);
+
+  --ease-m2: var(--m2-ease);
 }
 
-html {
-  background: var(--m2-bg);
-  color: var(--m2-fg);
-  font-family: var(--m2-font-sans);
-  font-variant-numeric: tabular-nums;
-  -webkit-font-smoothing: antialiased;
+/* ── Основа ─────────────────────────────────────────────── */
+@layer base {
+  html {
+    background: var(--m2-bg);
+    color: var(--m2-fg);
+    font-family: var(--m2-font-sans);
+    font-size: var(--m2-text-body);
+    line-height: var(--m2-leading-body);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 400;
+  }
+  :focus-visible {
+    outline: 2px solid var(--m2-wine);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--m2-on-dark);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ── Компоненти от макета ─────────────────────────────────── */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: var(--m2-container);
+    margin-inline: auto;
+    padding-inline: var(--m2-gutter);
+  }
+
+  .h2 {
+    font-size: var(--m2-text-h2);
+    line-height: var(--m2-leading-h2);
+    letter-spacing: var(--m2-tracking-h2);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  .lbl {
+    font-size: var(--m2-text-label);
+    letter-spacing: var(--m2-tracking-label);
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--m2-fg-secondary);
+  }
+
+  /* Бутони: напълно заоблени, 54 px */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--m2-space-unit) * 2.5);
+    min-height: var(--m2-button);
+    padding: 0 var(--m2-button-pad-x);
+    border-radius: var(--m2-radius-pill);
+    border: 1px solid transparent;
+    font-size: var(--m2-text-body);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background var(--m2-fast),
+      color var(--m2-fast),
+      border-color var(--m2-fast),
+      transform var(--m2-fast) var(--m2-ease);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-p {
+    background: var(--m2-wine);
+    color: var(--m2-on-dark);
+  }
+  .btn-p:hover {
+    background: var(--m2-wine-hover);
+  }
+  .btn-w {
+    background: var(--m2-surface);
+    color: var(--m2-fg);
+  }
+  .btn-w:hover {
+    background: var(--m2-wine-soft-hover);
+  }
+  .btn-g {
+    background: transparent;
+    color: var(--m2-on-dark);
+    border-color: var(--m2-glass-line);
+  }
+  .btn-g:hover {
+    background: var(--m2-glass-hover);
+  }
+  .btn-o {
+    background: transparent;
+    color: var(--m2-fg);
+    border-color: var(--m2-fg);
+  }
+  .btn-o:hover {
+    background: var(--m2-fg);
+    color: var(--m2-on-dark);
+  }
+
+  /* Чипове */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--m2-space-unit) * 2);
+    min-height: var(--m2-control);
+    padding: 0 calc(var(--m2-space-unit) * 4.5);
+    border-radius: var(--m2-radius-pill);
+    border: 1px solid var(--m2-border);
+    background: var(--m2-surface);
+    color: var(--m2-fg);
+    font-size: var(--m2-text-chip);
+    cursor: pointer;
+    transition:
+      background var(--m2-faster),
+      border-color var(--m2-faster),
+      color var(--m2-faster);
+  }
+  .chip:hover {
+    border-color: var(--m2-fg);
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--m2-fg);
+    border-color: var(--m2-fg);
+    color: var(--m2-on-dark);
+  }
+  .tone-dot {
+    width: var(--m2-tone-dot);
+    height: var(--m2-tone-dot);
+    border-radius: var(--m2-radius-pill);
+    border: 1px solid var(--m2-ink-outline-strong);
+    flex: none;
+  }
+  .tone-white { background: var(--m2-tone-white); }
+  .tone-light { background: var(--m2-tone-light); }
+  .tone-natural { background: var(--m2-tone-natural); }
+  .tone-grey { background: var(--m2-tone-grey); }
+  .tone-dark { background: var(--m2-tone-dark); }
+
+  /* Кръгчета за цвят */
+  .sw {
+    display: block;
+    width: var(--m2-swatch);
+    height: var(--m2-swatch);
+    border-radius: var(--m2-radius-pill);
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    outline: 1px solid var(--m2-ink-outline);
+    outline-offset: 0;
+    transition: outline-offset var(--m2-faster);
+  }
+  .sw[aria-pressed="true"] {
+    outline: 2px solid var(--m2-fg);
+    outline-offset: 3px;
+  }
+
+  /* Кръглата стрелка: при посочване на връзката става бордо */
+  .arr {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: var(--m2-control);
+    height: var(--m2-control);
+    border-radius: var(--m2-radius-pill);
+    border: 1px solid var(--m2-border);
+    transition:
+      background var(--m2-fast),
+      color var(--m2-fast),
+      border-color var(--m2-fast);
+  }
+  /* Стрелката върху снимка (картите на разделите) */
+  .arr-glass {
+    background: var(--m2-glass);
+    border-color: transparent;
+    color: var(--m2-fg);
+  }
+  a:hover .arr,
+  button:hover .arr {
+    background: var(--m2-wine);
+    border-color: var(--m2-wine);
+    color: var(--m2-on-dark);
+  }
+
+  /* Текстова връзка със стрелка */
+  .lnk {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--m2-space-unit) * 2);
+    min-height: var(--m2-control);
+    font-weight: 500;
+    transition: color var(--m2-fast);
+  }
+  .lnk:hover {
+    color: var(--m2-wine);
+  }
+
+  /* Иконки в менюто */
+  .ic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--m2-control);
+    height: var(--m2-control);
+    padding: 0 calc(var(--m2-space-unit) * 1.5);
+    border-radius: var(--m2-radius-pill);
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: background var(--m2-fast);
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--m2-space-unit) * 1.5);
+    min-height: var(--m2-control);
+    padding: 0 calc(var(--m2-space-unit) * 4.5);
+    border-radius: var(--m2-radius-pill);
+    font-size: var(--m2-text-body);
+    transition: background var(--m2-fast);
+  }
+  .hd-o :is(.nav-link, .ic):hover,
+  .hd-o :is(.nav-link, .ic)[aria-expanded="true"] {
+    background: var(--m2-glass-hover);
+  }
+  .hd-s :is(.nav-link, .ic):hover,
+  .hd-s :is(.nav-link, .ic)[aria-expanded="true"] {
+    background: var(--m2-wine-soft);
+  }
+
+  /* Етикет върху снимка */
+  .tag {
+    position: absolute;
+    left: calc(var(--m2-space-unit) * 3.5);
+    top: calc(var(--m2-space-unit) * 3.5);
+    padding: var(--m2-tag-pad-y) var(--m2-tag-pad-x);
+    border-radius: var(--m2-radius-pill);
+    background: var(--m2-fg);
+    color: var(--m2-on-dark);
+    font-size: var(--m2-text-tag);
+    font-weight: 500;
+    letter-spacing: var(--m2-tracking-tag);
+  }
+
+  /* Снимка в карта: увеличава се до 1.045 за 1 s при посочване */
+  .zoom .im {
+    transition: transform var(--m2-zoom-duration) var(--m2-ease);
+  }
+  .zoom:hover .im {
+    transform: scale(var(--m2-zoom-scale));
+  }
+
+  /* Решетки от макета */
+  .grid-strengths {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--m2-strength-min), 1fr));
+  }
+  .grid-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--m2-product-min), 1fr));
+  }
+
+  .footer-link {
+    display: flex;
+    align-items: center;
+    min-height: var(--m2-footer-link);
+    color: var(--m2-footer-fg);
+    transition: color var(--m2-fast);
+  }
+  .footer-link:hover {
+    color: var(--m2-on-dark);
+  }
+
+  .pin {
+    box-shadow: var(--m2-shadow-pin);
+  }
+  /* На телефон точката е малка с бяла рамка, а целта за пръст остава 44 px (бутонът е прозрачен). */
+  @media (max-width: 700px) {
+    .pin {
+      background: transparent;
+      box-shadow: none;
+    }
+    .pin .pin-dot {
+      outline: var(--m2-pin-ring) solid var(--m2-surface);
+    }
+    .pin[aria-pressed="true"] .pin-dot {
+      background: var(--m2-surface);
+      outline-color: var(--m2-wine);
+    }
+  }
+  .pin-dot {
+    width: var(--m2-pin-dot);
+    height: var(--m2-pin-dot);
+    border-radius: var(--m2-radius-pill);
+    animation: m2-pulse var(--m2-pulse-duration) infinite;
+  }
+
+  .hero-shade {
+    background: var(--m2-hero-shade);
+  }
+}
+
+/* ── Движение ───────────────────────────────────────────── */
+@keyframes m2-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--m2-rise-distance));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes m2-drift {
+  from {
+    transform: scale(var(--m2-drift-from));
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes m2-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--m2-pulse-from);
+  }
+  100% {
+    box-shadow: 0 0 0 var(--m2-pulse-size) var(--m2-pulse-to);
+  }
+}
+
+.up {
+  animation: m2-up var(--m2-rise-duration) var(--m2-ease) both;
+}
+.d1 { animation-delay: var(--m2-delay-1); }
+.d2 { animation-delay: var(--m2-delay-2); }
+.d3 { animation-delay: var(--m2-delay-3); }
+.d4 { animation-delay: var(--m2-delay-4); }
+
+.drift {
+  animation: m2-drift var(--m2-drift-duration) var(--m2-ease) both;
+}
+
+/* Плавно появяване на секциите при скрол. Скриването става само ако JS е добавил .reveal-on към <html>
+   (app/layout.tsx), така че без JS или при намалено движение нищо не остава скрито. */
+.reveal-on [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(var(--m2-rise-distance));
+}
+.reveal-on [data-reveal] {
+  transition:
+    opacity var(--m2-reveal-duration) var(--m2-ease),
+    transform var(--m2-reveal-duration) var(--m2-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .up,
+  .drift,
+  /* На телефон точката е малка с бяла рамка, а целта за пръст остава 44 px (бутонът е прозрачен). */
+  @media (max-width: 700px) {
+    .pin {
+      background: transparent;
+      box-shadow: none;
+    }
+    .pin .pin-dot {
+      outline: var(--m2-pin-ring) solid var(--m2-surface);
+    }
+    .pin[aria-pressed="true"] .pin-dot {
+      background: var(--m2-surface);
+      outline-color: var(--m2-wine);
+    }
+  }
+  .pin-dot {
+    animation: none !important;
+  }
+  .zoom .im,
+  .btn,
+  [data-reveal] {
+    transition: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

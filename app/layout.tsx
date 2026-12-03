@@ -1,5 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Onest } from "next/font/google";
+import Script from "next/script";
+import { Reveal } from "@/components/Reveal";
 import "@/styles/globals.css";
 
 const onest = Onest({
@@ -10,15 +12,36 @@ const onest = Onest({
 });
 
 export const metadata: Metadata = {
-  title: "М2 Флорингс",
-  description: "Подове, стени, врати, баня и решения за навън. Шоурум в София, бул. Симеоновско шосе 120.",
+  title: "М2 Флорингс — подове, стени, врати и баня",
+  description: "Подове, стени, врати и баня от директен вносител. Шоурум в София, бул. Симеоновско шосе 120.",
+  // Сайтът още не е пуснат: не се индексира (SEO е във Фаза 3 и 6).
   robots: { index: false, follow: false },
 };
 
+export const viewport: Viewport = {
+  // Цветът на лентата на браузъра на телефон = --m2-bg (metadata не може да чете CSS променливи).
+  themeColor: "#f7f4f2",
+};
+
+/**
+ * Включва плавното появяване на секциите само ако има JS и няма намалено движение,
+ * преди първото изрисуване, за да няма премигване. Без JS нищо не се скрива.
+ */
+const revealScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reveal-on')}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="bg" className={onest.variable}>
-      <body>{children}</body>
+    <html lang="bg" className={onest.variable} suppressHydrationWarning>
+      <body>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-pill focus:bg-surface focus:px-5 focus:py-3 focus:text-fg">
+          Към съдържанието
+        </a>
+        {children}
+        <Reveal />
+        <Script id="m2-reveal" strategy="beforeInteractive">
+          {revealScript}
+        </Script>
+      </body>
     </html>
   );
 }

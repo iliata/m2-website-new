@@ -1,0 +1,42 @@
+/** Менюто и връзките в долната част. Разделите идват от config/sections.ts. */
+
+export const mainNav = {
+  /** „Продукти“ отваря падащо меню с шестте раздела */
+  products: { label: "Продукти", href: "/produkti" },
+  links: [
+    { label: "Помещения", href: "/#pomeshtenia" },
+    { label: "Визуализатор", href: "/#vizualizator" },
+    { label: "Шоурум", href: "/#shourum" },
+  ],
+  search: { label: "Търсене", placeholder: "Ламинат, врата, Skema…", action: "/tarsene", submit: "Търсете" },
+  myRoom: { label: "Моята стая", href: "/moyata-staya", aria: "Моята стая, запазени продукти" },
+  menu: { open: "Меню", close: "Затворете менюто" },
+  allProducts: "Всички продукти",
+} as const;
+
+/** Колоните в долната част. Услугите са от „Услуги“ на стария сайт. */
+export const footerColumns = [
+  {
+    title: "Услуги",
+    links: [
+      { label: "Монтаж", href: "/uslugi#montazh" },
+      { label: "Доставка", href: "/uslugi#dostavka" },
+      { label: "Оглед и измерване", href: "/uslugi#ogled" },
+      { label: "3D проект на баня", href: "/uslugi#3d-banya" },
+    ],
+  },
+  {
+    title: "Фирмата",
+    links: [
+      { label: "За нас", href: "/za-nas" },
+      { label: "Обекти", href: "/obekti" },
+      { label: "Блог", href: "/blog" },
+      { label: "Контакти", href: "/kontakti" },
+    ],
+  },
+] as const;
+
+export const legalLinks = [
+  { label: "Политика за поверителност", href: "/politika-za-poveritelnost" },
+  { label: "Общи условия", href: "/obshti-uslovia" },
+] as const;
