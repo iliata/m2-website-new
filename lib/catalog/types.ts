@@ -51,6 +51,12 @@ export interface Product {
   price: Price | null;
   /** Стара цена при намаление */
   oldPrice?: Price | null;
+  /** Втора цена от стария сайт, напр. „90.67 € бр.“ (за пакет или брой). Показва се както е. */
+  secondaryPrice?: Price | null;
+  /** В „Промоции“ / „Разпродажба“ или с „ПРОМО“ в името */
+  isPromo?: boolean;
+  /** Всички категории, в които продуктът е изброен на стария сайт */
+  listedIn?: string[];
   isNew?: boolean;
   availability: Availability;
   /** Технически характеристики, както са на стария сайт: „Клас“ → „AC5“ … */
@@ -60,4 +66,156 @@ export interface Product {
   updatedAt?: string;
   /** Демонстрационен запис (data/products.demo.json), не е реален артикул. */
   isDemo?: boolean;
+}
+
+/* ───────────────────────── Модел на сайта: Серия → Варианти (Фаза 2) ───────────────────────── */
+
+/** Издръжливост (решение 2, Фаза 2). Класът стои в `Fact.note` като пояснение. */
+export type Durability = "bedroom" | "home" | "family" | "commercial";
+/** Влага (решение 3): не е за влажни помещения / кухня и коридор / баня */
+export type Moisture = "none" | "kitchen" | "bathroom";
+/** Тон на цвета (решение 4): определя се по снимката */
+export type Tone = "white" | "light" | "natural" | "grey" | "dark";
+/** Вид: тясна дъска / широка дъска / рибена кост / плочка */
+export type PlankKind = "narrow" | "wide" | "herringbone" | "tile";
+/** Вид материал (от категорията на стария сайт) */
+export type Material =
+  | "laminate"
+  | "parquet"
+  | "hybrid"
+  | "vinyl"
+  | "pvc"
+  | "linoleum"
+  | "carpet"
+  | "sport"
+  | "decking"
+  | "turf"
+  | "wall-panel"
+  | "wall-3d"
+  | "wall-pvc"
+  | "underlay"
+  | "skirting"
+  | "profile"
+  | "ceramic"
+  | "door"
+  | "bath"
+  | "tool";
+/** Помещения — същите id като content/rooms.ts */
+export type RoomKey = "spalnya" | "banya" | "kabinet" | "hol" | "kuhnya" | "koridor" | "terasa";
+
+/** Откъде е стойността */
+export type FactSource = "table" | "name" | "category" | "text" | "photo" | "derived" | "review";
+
+/**
+ * Една характеристика с произхода си. `confident: false` → НЕ се показва на сайта, а е в списъка за преглед
+ * (решение 10). `note` е техническият термин за пояснение („клас 32“).
+ */
+export interface Fact<T> {
+  value: T;
+  source: FactSource;
+  confident: boolean;
+  note?: string;
+}
+
+export interface Characteristics {
+  material?: Fact<Material>;
+  plankKind?: Fact<PlankKind>;
+  rooms?: Fact<RoomKey[]>;
+  durability?: Fact<Durability>;
+  moisture?: Fact<Moisture>;
+  underfloorHeating?: Fact<boolean>;
+  /** Дебелина в мм (може да е няколко: „4mm, 6mm“) */
+  thicknessMm?: Fact<number[]>;
+}
+
+/** Размер на дъската/плочата в мм, както е в данните */
+export interface Format {
+  lengthMm?: number;
+  /** Някои дъски идват в няколко дължини (450–1800) */
+  lengthRangeMm?: [number, number];
+  widthMm?: number;
+  thicknessMm?: number[];
+}
+
+/** Полета за визуализатора (Фаза 4). Засега празни (null). */
+export interface VisualizerSlots {
+  /** Безшевна текстура */
+  textureUrl: string | null;
+  /** Реален размер на текстурата в мм (ширина × височина) */
+  textureSizeMm: [number, number] | null;
+  /** Начин на редене */
+  layingPattern: "straight" | "herringbone" | "chevron" | "tile" | null;
+  /** Гланц 0 (мат) … 1 (гланц) */
+  gloss: number | null;
+  /** За врати: снимка отпред без фон */
+  cutoutUrl: string | null;
+}
+
+export interface Variant {
+  /** = id на продукта (item-187) */
+  id: string;
+  slug: string;
+  code: string;
+  /** Пълното име от стария сайт */
+  name: string;
+  /** Името на цвета/декора за кръгчето („Rovere Conero“); null ако серията има един вариант без цвят */
+  colorName: string | null;
+  format: Format;
+  /** Кратък етикет на размера за бутона („270 × 2200 мм, 11 мм“) */
+  formatLabel: string | null;
+  images: string[];
+  /** null → „Цена при запитване“ */
+  price: Price | null;
+  oldPrice: Price | null;
+  secondaryPrice: Price | null;
+  isPromo: boolean;
+  availability: Availability;
+  tone?: Fact<Tone>;
+  /** Вид на този вариант (в една серия може да има и дъски, и рибена кост) */
+  plankKind?: Fact<PlankKind>;
+  visualizer: VisualizerSlots;
+  sourceUrl?: string;
+}
+
+export interface Series {
+  id: string;
+  slug: string;
+  /** Име за хората: „Skema Lumbertech Varnish“ */
+  name: string;
+  brand: string | null;
+  collection: string | null;
+  sectionId: SectionId;
+  categoryId: string;
+  /** Описание от стария сайт (HTML), взето от първия вариант */
+  description: string;
+  characteristics: Characteristics;
+  /** Оригиналната таблица на стария сайт (за Врати, Баня, За професионалисти — решение 5) */
+  attributes: Record<string, string>;
+  variants: Variant[];
+  /** Всички видове във вариантите (за филтрите); при смесена серия characteristics.plankKind липсва */
+  plankKinds?: PlankKind[];
+  /** Най-ниската цена от вариантите в основната мярка; null ако всички са при запитване */
+  priceFrom: Price | null;
+  /** Групирането е сигурно; false → в списъка за преглед */
+  groupingConfident: boolean;
+  /** Защо групирането е под въпрос (за списъка за преглед) */
+  groupingNote?: string;
+}
+
+export interface SeriesFilter {
+  sectionId?: SectionId;
+  categoryId?: string;
+  /** Включва подкатегориите */
+  withSubcategories?: boolean;
+}
+
+/**
+ * Единственият начин компонентите да четат продукти (CLAUDE.md, правило 9).
+ * Сега: JSON (lib/catalog/json-source.ts). По-късно: Gensoft (INTEGRATIONS.md).
+ */
+export interface CatalogSource {
+  categories(): Promise<Category[]>;
+  listSeries(filter?: SeriesFilter): Promise<Series[]>;
+  getSeries(slug: string): Promise<Series | null>;
+  getVariant(id: string): Promise<{ series: Series; variant: Variant } | null>;
 }

@@ -1,0 +1,215 @@
+[
+ {
+  "slug": "murso-stone-touch-flex",
+  "name": "Murso Stone Touch Flex",
+  "material": "wall-panel",
+  "known": {
+   "material": "wall-panel",
+   "plankKind": "tile",
+   "thicknessMm": [
+    2,
+    4,
+    5,
+    7
+   ],
+   "rooms": [
+    "spalnya",
+    "hol",
+    "kabinet",
+    "koridor"
+   ]
+  },
+  "description": "SANDSTONE FLS 01 от серията Stone Touch Flex на MURSO е декоративен панел, който предава структурата на естествен камък, но остава лек и гъвкав. Благодарение на минералния композит на основата на камък се монтира и там, където плочките не стават: арки, колони, заоблени стени.\n Накратко\n Размер: 120 × 60 × 0,4 см\n Тегло: около 3 кг\n Материал: минерален композит (44% минерален прах, 45% кварцов пясък, 5% глина, 5% вода, 1% емулсия на водна основа)\n Боядисва се в произволен цвят\n Устойчив на вода\n Гъвкав: огъва се по арки и колони\n Тънкият панел не натоварва стената и се монтира бързо. Серията: TERRA · DUNES · FOSSO · SANDSTONE · CLIFF · TRAVERT \n За монтажа\n MURSO препоръчва собствените си продукти: лепило MASTERGIPS · лепило MASTER · шпакловка SMARTSHAPER · грунд PRIMERGEL .\n Информацията и снимките са от производителя MURSO (Полша).",
+  "variants": [
+   {
+    "id": "item-12806",
+    "name": "MURSO FLEX WALL PANEL STONE TOUCH TRAVERT FLS 03 600/1200/2",
+    "colorName": "Travert Fls"
+   },
+   {
+    "id": "item-12807",
+    "name": "MURSO FLEX WALL PANEL STONE TOUCH CLIFF FLS 02 600/1200/2",
+    "colorName": "Cliff Fls"
+   },
+   {
+    "id": "item-12808",
+    "name": "MURSO FLEX WALL PANEL STONE TOUCH SANDSTONE FLS 01 600/1200/4",
+    "colorName": "Sandstone Fls"
+   },
+   {
+    "id": "item-12809",
+    "name": "MURSO FLEX WALL PANEL STONE TOUCH FOSSO FLR 03 600/1200/7",
+    "colorName": "Fosso Flr"
+   },
+   {
+    "id": "item-12810",
+    "name": "MURSO FLEX WALL PANEL STONE TOUCH DUNES FLR 02 600/1200/5",
+    "colorName": "Dunes Flr"
+   },
+   {
+    "id": "item-12811",
+    "name": "MURSO FLEX WALL PANEL STONE TOUCH TERRA FLR 01 600/1200/2",
+    "colorName": "Terra Flr"
+   }
+  ]
+ },
+ {
+  "slug": "murso-gypsum-3d",
+  "name": "Murso Gypsum 3D",
+  "material": "wall-panel",
+  "known": {
+   "material": "wall-panel",
+   "plankKind": "wide",
+   "thicknessMm": [
+    5,
+    14,
+    20,
+    21,
+    26,
+    35
+   ],
+   "rooms": [
+    "spalnya",
+    "hol",
+    "kabinet",
+    "koridor"
+   ]
+  },
+  "description": "ARLO Mini от серията NATURSENSE на MURSO: ламели с широки, меко заоблени канали. Голямата спокойна вълна улавя светлината и прави дълбока сянка, затова стената се променя през деня.\n Накратко\n Размер: 175 × 48 × 2 см\n Тегло: 12 кг\n Материал: гипс, бял грунд\n Боядисва се в произволен цвят\n Устойчив на влага и огън\n Монтаж със специално лепило за гипс\n Гипсът е един от най-старите строителни материали; тук се връща в лека и екологична форма, подходяща за дома и за обществени пространства с голямо натоварване.\n Серията NATURSENSE: ARLO · ARLO Mini · ROVE · ROVE Mini · MONTI · MONTI Mini · VERO · STRATO · NOMO · LINO · FALO \n За монтажа\n MURSO препоръчва собствените си продукти: лепило MASTERGIPS · лепило MASTER · шпакловка SMARTSHAPER · грунд PRIMERGEL .\n Информацията и снимките са от производителя MURSO (Полша).",
+  "variants": [
+   {
+    "id": "item-12812",
+    "name": "MURSO GYPSUM WALL PANEL FALO 480/1750/20 WHITE PRIMER",
+    "colorName": "Falo White Primer"
+   },
+   {
+    "id": "item-12813",
+    "name": "MURSO GYPSUM WALL PANEL LINO 480/1750/12,5 WHITE PRIMER",
+    "colorName": "Lino White Primer"
+   },
+   {
+    "id": "item-12814",
+    "name": "MURSO GYPSUM WALL PANEL NOMO 480/1750/14 WHITE PRIMER",
+    "colorName": "Nomo White Primer"
+   },
+   {
+    "id": "item-12815",
+    "name": "MURSO GYPSUM WALL PANEL STRATO 480/1750/26 WHITE PRIMER",
+    "colorName": "Strato White Primer"
+   },
+   {
+    "id": "item-12816",
+    "name": "MURSO GYPSUM WALL PANEL VERO 480/1750/21 WHITE PRIMER",
+    "colorName": "Vero White Primer"
+   },
+   {
+    "id": "item-12817",
+    "name": "MURSO GYPSUM WALL PANEL MONTI MINI 480/1750/20 WHITE PRIMER",
+    "colorName": "Monti White Primer · MINI"
+   },
+   {
+    "id": "item-12818",
+    "name": "MURSO GYPSUM WALL PANEL MONTI 480/1750/20 WHITE PRIMER",
+    "colorName": "Monti White Primer"
+   },
+   {
+    "id": "item-12819",
+    "name": "MURSO GYPSUM WALL PANEL ROVE MINI 480/1750/20 WHITE PRIMER",
+    "colorName": "Rove White Primer · MINI"
+   },
+   {
+    "id": "item-12820",
+    "name": "MURSO GYPSUM WALL PANEL ROVE 480/1750/20 WHITE PRIMER",
+    "colorName": "Rove White Primer"
+   },
+   {
+    "id": "item-12821",
+    "name": "MURSO GYPSUM WALL PANEL ARLO MINI 480/1750/20 WHITE PRIMER",
+    "colorName": "Arlo White Primer"
+   },
+   {
+    "id": "item-12822",
+    "name": "MURSO GYPSUM WALL PANEL ARLO 480/1750/35 WHITE PRIMER",
+    "colorName": "Arlo White Primer"
+   }
+  ]
+ },
+ {
+  "slug": "murso-stone-line",
+  "name": "Murso Stone Line",
+  "material": "wall-panel",
+  "known": {
+   "material": "wall-panel",
+   "plankKind": "tile",
+   "thicknessMm": [
+    35
+   ],
+   "rooms": [
+    "spalnya",
+    "hol",
+    "kabinet",
+    "koridor"
+   ]
+  },
+  "description": "STONE LINE S3 на MURSO е гипсов стенен панел, който съчетава грапавостта на естествена скала с изчистената линейна форма на ламели. Създава игра на светлина и сянка и придава характер на помещението.\n Накратко\n Размер: 120 × 60 × 3,5 см\n Тегло: 12 кг\n Материал: гипс, естествено бял\n Боядисва се в произволен цвят\n Висока устойчивост на огън, регулира влажността на въздуха\n Монтаж със специално лепило за гипс\n Повтарящият се рисунък позволява монолитна повърхност. Серията: S1 · S2 · S3 \n За монтажа\n MURSO препоръчва собствените си продукти: лепило MASTERGIPS · лепило MASTER · шпакловка SMARTSHAPER · грунд PRIMERGEL .\n Информацията и снимките са от производителя MURSO (Полша).",
+  "variants": [
+   {
+    "id": "item-12823",
+    "name": "MURSO GYPSUM WALL PANEL STONE LINE S3 600/1200/35 WHITE PRIMER",
+    "colorName": "Gypsum White Primer · S3"
+   },
+   {
+    "id": "item-12824",
+    "name": "MURSO GYPSUM WALL PANEL STONE LINE S2 600/1200/35 WHITE PRIMER",
+    "colorName": "Gypsum White Primer · S2"
+   },
+   {
+    "id": "item-12825",
+    "name": "MURSO GYPSUM WALL PANEL STONE LINE S1 600/1200/35 WHITE PRIMER",
+    "colorName": "Gypsum White Primer · S1"
+   }
+  ]
+ },
+ {
+  "slug": "murso-kids",
+  "name": "Murso Kids",
+  "material": "wall-panel",
+  "known": {
+   "material": "wall-panel",
+   "rooms": [
+    "spalnya",
+    "hol",
+    "kabinet",
+    "koridor"
+   ]
+  },
+  "description": "Планета Земя е 3D декорация за детска стая от серията KIDS by LADNINI, създадена в сътрудничество с марката Kiddy Moon и предлагана от MURSO. Придава приказно настроение на стаята.\n Накратко\n Барелеф от няколко слоя с интересен триизмерен ефект\n Окачва се на стена, гардероб или врата\n Спокойни цветове, подходящи за момче и момиче\n Комбинирайте няколко мотива в по-голяма композиция: Слънце · Полумесец · Планета Земя · Сатурн · Ракета \n Информацията и снимките са от производителя MURSO (Полша).",
+  "variants": [
+   {
+    "id": "item-12843",
+    "name": "MURSO KIDS WALL DECOR 3D ROCKET",
+    "colorName": "Decor Rocket"
+   },
+   {
+    "id": "item-12844",
+    "name": "MURSO KIDS WALL DECOR 3D SATURN",
+    "colorName": "Decor Saturn"
+   },
+   {
+    "id": "item-12845",
+    "name": "MURSO KIDS WALL DECOR 3D PLANET EARTH",
+    "colorName": "Decor Planet Earth"
+   },
+   {
+    "id": "item-12846",
+    "name": "MURSO KIDS WALL DECOR 3D MOON",
+    "colorName": "Decor Moon"
+   },
+   {
+    "id": "item-12847",
+    "name": "MURSO KIDS WALL DECOR 3D SUN",
+    "colorName": "Decor Sun"
+   }
+  ]
+ }
+]

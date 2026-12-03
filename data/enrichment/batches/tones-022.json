@@ -1,0 +1,402 @@
+[
+ {
+  "id": "item-12647",
+  "series": "FORM AT WOOD EDGE 3D",
+  "name": "FORM AT WOOD DIAMOND 3D ДЪРВЕН СТЕНЕН ПАНЕЛ",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12647.jpg",
+  "measured": "light — L 63.4 · C 19.4 · разсейване 40 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12648",
+  "series": "FORM AT WOOD EDGE 3D",
+  "name": "FORM AT WOOD PYRAMID 3D ДЪРВЕН СТЕНЕН ПАНЕЛ",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12648.jpg",
+  "measured": "dark — L 41 · C 16.8 · разсейване 51 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12650",
+  "series": "FORM AT WOOD FLAT 2D",
+  "name": "FORM AT WOOD SQUARE 2D ДЪРВЕН СТЕНЕН ПАНЕЛ",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12650.jpg",
+  "measured": "natural — L 57.3 · C 20.2 · разсейване 82 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12651",
+  "series": "FORM AT WOOD FLAT 2D",
+  "name": "FORM AT WOOD CARO 2D ДЪРВЕН СТЕНЕН ПАНЕЛ",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12651.jpg",
+  "measured": "grey — L 69.3 · C 7.8 · разсейване 77 · квадрати 41",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12652",
+  "series": "FORM AT WOOD FLAT 2D",
+  "name": "FORM AT WOOD TRIANGLE 2D ДЪРВЕН СТЕНЕН ПАНЕЛ",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12652.jpg",
+  "measured": "natural — L 58.2 · C 11 · разсейване 60 · квадрати 41",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12720",
+  "series": "Murso Accessories",
+  "name": "MURSO GEL PRIMER PRIMERGEL",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12720.jpg",
+  "measured": "grey — L 74.3 · C 2.5 · разсейване 49 · квадрати 22",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12721",
+  "series": "Murso Accessories",
+  "name": "MURSO FILLER SMARTSHAPER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12721.jpg",
+  "measured": "grey — L 70.7 · C 2.3 · разсейване 59 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12722",
+  "series": "Murso Accessories",
+  "name": "MURSO MOUNTING ADHESIVE MASTER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12722.jpg",
+  "measured": "grey — L 77.4 · C 2.1 · разсейване 42 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12723",
+  "series": "Murso Accessories",
+  "name": "MURSO GYPSUM PANEL ADHESIVE MASTERGIPS",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12723.jpg",
+  "measured": "grey — L 71.8 · C 2 · разсейване 56 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12724",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 02 END STRIP RIGHT 2800 WHITE",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12724.jpg",
+  "measured": "grey — L 59.2 · C 7.9 · разсейване 67 · квадрати 59",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12725",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 02 END STRIP LEFT 2800 WHITE",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12725.jpg",
+  "measured": "grey — L 59.5 · C 7.7 · разсейване 67 · квадрати 59",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12726",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 01 END STRIP RIGHT 2800 WHITE",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12726.jpg",
+  "measured": "grey — L 58.8 · C 7.9 · разсейване 67 · квадрати 59",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12727",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 01 END STRIP LEFT 2800 WHITE",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12727.jpg",
+  "measured": "grey — L 59.9 · C 8 · разсейване 66 · квадрати 58",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12728",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA FLEX END STRIP RIGHT 2800 WHITE",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12728.jpg",
+  "measured": "grey — L 72 · C 2.1 · разсейване 23 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12729",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA FLEX END STRIP LEFT 2800 WHITE",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12729.jpg",
+  "measured": "grey — L 72 · C 2.1 · разсейване 23 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12730",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA FLEX WALL PANEL SET 6 PCS 41/2800/14 WHITE",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12730.jpg",
+  "measured": "grey — L 66.1 · C 9.9 · разсейване 45 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12731",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA FLEX WALL PANEL 41/2800/14 WHITE",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12731.jpg",
+  "measured": "natural — L 53.9 · C 11.3 · разсейване 69 · квадрати 53",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12732",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 06 WALL PANEL 155/2800/17 WHITE",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12732.jpg",
+  "measured": "grey — L 78.7 · C 2 · разсейване 37 · квадрати 22",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12733",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 05 WALL PANEL 147/2800/17 WHITE",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12733.jpg",
+  "measured": "grey — L 76 · C 2.2 · разсейване 34 · квадрати 21",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12734",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 04 WALL PANEL 155/2800/14 WHITE",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12734.jpg",
+  "measured": "grey — L 64.6 · C 7 · разсейване 48 · квадрати 31",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12735",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 03 WALL PANEL 147/2800/9 WHITE",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12735.jpg",
+  "measured": "grey — L 55.9 · C 8.2 · разсейване 57 · квадрати 46",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12736",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 02 WALL PANEL 179/2800/15 WHITE",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12736.jpg",
+  "measured": "light — L 61.5 · C 12.5 · разсейване 50 · квадрати 25",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12737",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 01 WALL PANEL 151/2800/12 WHITE",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12737.jpg",
+  "measured": "grey — L 60.6 · C 7.9 · разсейване 43 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12738",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT END SE-01 D255 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12738.jpg",
+  "measured": "grey — L 74 · C 6 · разсейване 31 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12739",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT END SE-01 D205 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12739.jpg",
+  "measured": "grey — L 68.5 · C 8.4 · разсейване 33 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12740",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT END SE-01 D155 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12740.jpg",
+  "measured": "grey — L 52.8 · C 9.9 · разсейване 56 · квадрати 52",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12741",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R50 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12741.jpg",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12742",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R45 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12742.jpg",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12743",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R40 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12743.jpg",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12744",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R35 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12744.jpg",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12745",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R30 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12745.jpg",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12746",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R25 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12746.jpg",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12747",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R20 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12747.jpg",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12748",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R15 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12748.jpg",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12749",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R10 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12749.jpg",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12750",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R55 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12750.jpg",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12751",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R50 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12751.jpg",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12752",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R45 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12752.jpg",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12753",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R40 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12753.jpg",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12754",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R35 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12754.jpg",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12755",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R30 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12755.jpg",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12756",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R25 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12756.jpg",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12757",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R20 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12757.jpg",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12758",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R15 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12758.jpg",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12759",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R10 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12759.jpg",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12760",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R5 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12760.jpg",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12761",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R55 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12761.jpg",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12762",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R50 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12762.jpg",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12763",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R45 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12763.jpg",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12764",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R40 1450 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12764.jpg",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ }
+]

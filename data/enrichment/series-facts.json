@@ -1,0 +1,4929 @@
+{
+ "balterio-vitality-jumbo-aqua": {
+  "variantIds": [
+   "item-1",
+   "item-3",
+   "item-5",
+   "item-6",
+   "item-7"
+  ],
+  "facts": {}
+ },
+ "balterio-vitality-superb-aqua": {
+  "variantIds": [
+   "item-8",
+   "item-64",
+   "item-66",
+   "item-4030",
+   "item-4031"
+  ],
+  "facts": {}
+ },
+ "balterio-vitality-stayle-aqua-protect": {
+  "variantIds": [
+   "item-67",
+   "item-68",
+   "item-69",
+   "item-75",
+   "item-77",
+   "item-79"
+  ],
+  "facts": {}
+ },
+ "berry-alloc-cadenza": {
+  "variantIds": [
+   "item-83",
+   "item-84"
+  ],
+  "facts": {}
+ },
+ "berry-alloc-chateau-hidro": {
+  "variantIds": [
+   "item-93",
+   "item-95",
+   "item-97",
+   "item-99",
+   "item-101",
+   "item-103",
+   "item-105",
+   "item-107",
+   "item-109",
+   "item-111",
+   "item-113",
+   "item-115",
+   "item-117",
+   "item-119",
+   "item-120"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подходящ за подово отопление"
+   }
+  }
+ },
+ "berry-alloc-trendline": {
+  "variantIds": [
+   "item-123",
+   "item-124",
+   "item-126",
+   "item-130",
+   "item-132",
+   "item-136"
+  ],
+  "facts": {}
+ },
+ "skema-k-uno-hydro-plus": {
+  "variantIds": [
+   "item-143",
+   "item-144",
+   "item-145",
+   "item-146",
+   "item-147",
+   "item-148",
+   "item-149",
+   "item-150",
+   "item-151"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "антистатична повърхност, съвместим с подово отопление"
+   }
+  }
+ },
+ "skema-prestige-l-hydro": {
+  "variantIds": [
+   "item-152",
+   "item-153",
+   "item-154",
+   "item-155",
+   "item-156",
+   "item-157",
+   "item-158"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: да, до 27 °C"
+   }
+  }
+ },
+ "skema-prestige-gold-hydro": {
+  "variantIds": [
+   "item-159",
+   "item-160",
+   "item-161",
+   "item-162",
+   "item-163",
+   "item-164",
+   "item-165",
+   "item-166",
+   "item-167",
+   "item-168",
+   "item-169",
+   "item-170",
+   "item-171",
+   "item-172",
+   "item-173",
+   "item-174"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: да"
+   }
+  }
+ },
+ "skema-lumbertech-oil": {
+  "variantIds": [
+   "item-175",
+   "item-176",
+   "item-178",
+   "item-179",
+   "item-180",
+   "item-181"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "kitchen",
+    "confident": false,
+    "quote": "Устойчив на застояла вода и с висок клас на огнеустойчивост."
+   }
+  }
+ },
+ "skema-lumbertech-varnish": {
+  "variantIds": [
+   "item-183",
+   "item-184",
+   "item-185",
+   "item-186",
+   "item-187",
+   "item-188",
+   "item-190",
+   "item-192"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "kitchen",
+    "confident": false,
+    "quote": "Устойчив на застояла вода и с висок клас на огнеустойчивост."
+   }
+  }
+ },
+ "skema-lumbertech-varnish-s700": {
+  "variantIds": [
+   "item-193",
+   "item-194",
+   "item-195",
+   "item-197",
+   "item-198"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "kitchen",
+    "confident": false,
+    "quote": "Устойчив на застояла вода и с висок клас на огнеустойчивост."
+   }
+  }
+ },
+ "tarkett-privilege-galloni": {
+  "variantIds": [
+   "item-204"
+  ],
+  "facts": {}
+ },
+ "tarkett-privilege-nobile": {
+  "variantIds": [
+   "item-205",
+   "item-206"
+  ],
+  "facts": {}
+ },
+ "skema-palladio": {
+  "variantIds": [
+   "item-209",
+   "item-211",
+   "item-212",
+   "item-216",
+   "item-217",
+   "item-218",
+   "item-219",
+   "item-4311",
+   "item-4744",
+   "item-4745",
+   "item-4746",
+   "item-4747"
+  ],
+  "facts": {}
+ },
+ "tarkett-id-pro-gen-55-click": {
+  "variantIds": [
+   "item-493",
+   "item-494",
+   "item-495",
+   "item-497",
+   "item-498",
+   "item-499",
+   "item-500",
+   "item-3159",
+   "item-3160",
+   "item-3161"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подходяща за подово отопление (до 27 °C)"
+   }
+  }
+ },
+ "labor-legno-masseria": {
+  "variantIds": [
+   "item-529"
+  ],
+  "facts": {}
+ },
+ "tarkett-salsa": {
+  "variantIds": [
+   "item-587",
+   "item-588",
+   "item-590",
+   "item-591",
+   "item-592",
+   "item-593",
+   "item-594",
+   "item-595",
+   "item-596",
+   "item-597",
+   "item-598",
+   "item-599",
+   "item-600",
+   "item-602",
+   "item-2828",
+   "item-2829",
+   "item-2830",
+   "item-2831",
+   "item-4021",
+   "item-4022"
+  ],
+  "facts": {}
+ },
+ "tarkett-salsa-premium": {
+  "variantIds": [
+   "item-603",
+   "item-607"
+  ],
+  "facts": {}
+ },
+ "tarkett-noble": {
+  "variantIds": [
+   "item-634",
+   "item-635",
+   "item-636",
+   "item-637"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "wide",
+    "confident": false,
+    "quote": "Дъските са с дебелина 16mm и размер 2280 × 190 mm"
+   }
+  }
+ },
+ "kahrs-artisan": {
+  "variantIds": [
+   "item-676"
+  ],
+  "facts": {}
+ },
+ "kahrs-studio": {
+  "variantIds": [
+   "item-721",
+   "item-722"
+  ],
+  "facts": {}
+ },
+ "skema-star-k": {
+  "variantIds": [
+   "item-731",
+   "item-732",
+   "item-733",
+   "item-735",
+   "item-737",
+   "item-738",
+   "item-741",
+   "item-742",
+   "item-747",
+   "item-748",
+   "item-749",
+   "item-750",
+   "item-751",
+   "item-752",
+   "item-754"
+  ],
+  "facts": {}
+ },
+ "skema-star-kr": {
+  "variantIds": [
+   "item-740",
+   "item-782",
+   "item-783",
+   "item-784",
+   "item-785",
+   "item-786",
+   "item-787"
+  ],
+  "facts": {}
+ },
+ "skema-conne-x": {
+  "variantIds": [
+   "item-743",
+   "item-744",
+   "item-746",
+   "item-761",
+   "item-762"
+  ],
+  "facts": {}
+ },
+ "skema-star-kw": {
+  "variantIds": [
+   "item-755",
+   "item-756",
+   "item-757",
+   "item-758"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "bathroom",
+    "confident": true,
+    "quote": "Напълно водоустойчива е – подходяща дори за стените на душа"
+   }
+  }
+ },
+ "skema-star-ks": {
+  "variantIds": [
+   "item-759",
+   "item-760"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "herringbone",
+    "confident": false,
+    "quote": "Френска рибена кост – елегантен класически рисунък."
+   }
+  }
+ },
+ "skema-star-wood": {
+  "variantIds": [
+   "item-768",
+   "item-769",
+   "item-774",
+   "item-775",
+   "item-776",
+   "item-777",
+   "item-778",
+   "item-779"
+  ],
+  "facts": {}
+ },
+ "skema-star-kc": {
+  "variantIds": [
+   "item-770",
+   "item-771",
+   "item-772",
+   "item-773"
+  ],
+  "facts": {}
+ },
+ "skema-star-wood-spina": {
+  "variantIds": [
+   "item-780",
+   "item-781"
+  ],
+  "facts": {}
+ },
+ "kahrs-stone-design": {
+  "variantIds": [
+   "item-798",
+   "item-799",
+   "item-800",
+   "item-801"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подходяща за подово отопление."
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "Формат: плоча с вид на камък"
+   }
+  }
+ },
+ "kahrs-wood-design": {
+  "variantIds": [
+   "item-802",
+   "item-803",
+   "item-804",
+   "item-805",
+   "item-806",
+   "item-807",
+   "item-808",
+   "item-809",
+   "item-810",
+   "item-811",
+   "item-812",
+   "item-813",
+   "item-814",
+   "item-815",
+   "item-816",
+   "item-817",
+   "item-818",
+   "item-819",
+   "item-820",
+   "item-821",
+   "item-822",
+   "item-823",
+   "item-824",
+   "item-825",
+   "item-826",
+   "item-827",
+   "item-828",
+   "item-829",
+   "item-830",
+   "item-3955"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подходяща за подово отопление."
+   }
+  }
+ },
+ "kahrs-impression": {
+  "variantIds": [
+   "item-831",
+   "item-832",
+   "item-833",
+   "item-834",
+   "item-835",
+   "item-836",
+   "item-838",
+   "item-839",
+   "item-840",
+   "item-841",
+   "item-842",
+   "item-843",
+   "item-844"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подходяща за подово отопление."
+   }
+  }
+ },
+ "kahrs-ranch-rustic": {
+  "variantIds": [
+   "item-845",
+   "item-846",
+   "item-847",
+   "item-848",
+   "item-849"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подходяща за подово отопление."
+   }
+  }
+ },
+ "kahrs-hacienda-clean": {
+  "variantIds": [
+   "item-850",
+   "item-851",
+   "item-852",
+   "item-853"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подходяща за подово отопление."
+   }
+  }
+ },
+ "berry-alloc-zenn-30": {
+  "variantIds": [
+   "item-903",
+   "item-904",
+   "item-905",
+   "item-906",
+   "item-907",
+   "item-908",
+   "item-909",
+   "item-910",
+   "item-911",
+   "item-912",
+   "item-913",
+   "item-914",
+   "item-915",
+   "item-916",
+   "item-918",
+   "item-919",
+   "item-920",
+   "item-921",
+   "item-922",
+   "item-933",
+   "item-934",
+   "item-935",
+   "item-936",
+   "item-937"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подходяща за подово отопление"
+   },
+   "durability": {
+    "value": "family",
+    "confident": true,
+    "quote": "клас 23 / 32 – за дома и обекти с умерена проходимост"
+   }
+  }
+ },
+ "berry-alloc-zenn-55": {
+  "variantIds": [
+   "item-917",
+   "item-923",
+   "item-924",
+   "item-925",
+   "item-926",
+   "item-927",
+   "item-928",
+   "item-929",
+   "item-930",
+   "item-931",
+   "item-932",
+   "item-938",
+   "item-939",
+   "item-940",
+   "item-941",
+   "item-942",
+   "item-943",
+   "item-944",
+   "item-945",
+   "item-946",
+   "item-947",
+   "item-948",
+   "item-949",
+   "item-950",
+   "item-951",
+   "item-952",
+   "item-953",
+   "item-954",
+   "item-955",
+   "item-956",
+   "item-957",
+   "item-958",
+   "item-959",
+   "item-960",
+   "item-961",
+   "item-962",
+   "item-963",
+   "item-964",
+   "item-965",
+   "item-966"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: да, до 27 °C"
+   },
+   "durability": {
+    "value": "commercial",
+    "confident": true,
+    "quote": "клас 23 / 33 – за дом и търговски обекти с голяма проходимост"
+   }
+  }
+ },
+ "vox-linerio": {
+  "variantIds": [
+   "item-1346",
+   "item-1347",
+   "item-1348",
+   "item-1349",
+   "item-1350",
+   "item-1351",
+   "item-1352",
+   "item-1353",
+   "item-1354",
+   "item-1355",
+   "item-1356",
+   "item-1357",
+   "item-1358",
+   "item-1359",
+   "item-1360",
+   "item-1361",
+   "item-1362"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "kitchen",
+    "confident": false,
+    "quote": "подходящ за баня, кухня и антре (без пряк контакт с вода, т.е. не в душ зоната)"
+   }
+  }
+ },
+ "skema-living-wall": {
+  "variantIds": [
+   "item-1409",
+   "item-1410",
+   "item-1411",
+   "item-1412",
+   "item-1413",
+   "item-1414"
+  ],
+  "facts": {}
+ },
+ "labor-legno-wpc-side": {
+  "variantIds": [
+   "item-1415",
+   "item-1416",
+   "item-1417"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "bathroom",
+    "confident": false,
+    "quote": "Те са здрави, водоустойчиви и устойчиви на атмосферни влияния."
+   }
+  }
+ },
+ "kronospan-rocko": {
+  "variantIds": [
+   "item-1418",
+   "item-1421",
+   "item-1422",
+   "item-1424",
+   "item-1425",
+   "item-1426",
+   "item-1427",
+   "item-1431",
+   "item-1432",
+   "item-1434",
+   "item-1436",
+   "item-1443",
+   "item-1444",
+   "item-1445",
+   "item-1450",
+   "item-4378",
+   "item-4379",
+   "item-4380",
+   "item-4381",
+   "item-4382",
+   "item-4383",
+   "item-4384",
+   "item-4385",
+   "item-4386",
+   "item-4387",
+   "item-4388",
+   "item-4390",
+   "item-4391",
+   "item-4392",
+   "item-4393",
+   "item-4394",
+   "item-4395",
+   "item-4396",
+   "item-4397"
+  ],
+  "facts": {}
+ },
+ "skema-marina-real": {
+  "variantIds": [
+   "item-1481",
+   "item-1486",
+   "item-1487"
+  ],
+  "facts": {}
+ },
+ "skema-marina-pacto": {
+  "variantIds": [
+   "item-1482",
+   "item-1483",
+   "item-1484",
+   "item-1489"
+  ],
+  "facts": {}
+ },
+ "skema-marina-compact": {
+  "variantIds": [
+   "item-1485",
+   "item-1488"
+  ],
+  "facts": {}
+ },
+ "labor-legno-garden": {
+  "variantIds": [
+   "item-1490",
+   "item-1491",
+   "item-1492",
+   "item-1493",
+   "item-1494"
+  ],
+  "facts": {}
+ },
+ "berry-alloc-les-iconics": {
+  "variantIds": [
+   "item-1652",
+   "item-1653",
+   "item-1654",
+   "item-1655",
+   "item-1656",
+   "item-1657",
+   "item-1658",
+   "item-1659",
+   "item-1660",
+   "item-1661"
+  ],
+  "facts": {}
+ },
+ "tarkett-allegro": {
+  "variantIds": [
+   "item-2694",
+   "item-2695",
+   "item-2696"
+  ],
+  "facts": {}
+ },
+ "tarkett-segno": {
+  "variantIds": [
+   "item-2744",
+   "item-2745",
+   "item-2746",
+   "item-2747",
+   "item-2748",
+   "item-2749",
+   "item-2750",
+   "item-2751",
+   "item-2752"
+  ],
+  "facts": {}
+ },
+ "skema-tech-wall": {
+  "variantIds": [
+   "item-2838",
+   "item-2839",
+   "item-2840",
+   "item-2841",
+   "item-2843",
+   "item-2844",
+   "item-2845",
+   "item-2846",
+   "item-2847",
+   "item-2849",
+   "item-2850",
+   "item-2851",
+   "item-2852"
+  ],
+  "facts": {}
+ },
+ "gerflor-taralay-impression-compact": {
+  "variantIds": [
+   "item-2998"
+  ],
+  "facts": {}
+ },
+ "gerflor-taralay-impression-comfort": {
+  "variantIds": [
+   "item-2999"
+  ],
+  "facts": {}
+ },
+ "gerflor-taralay-initial-compact": {
+  "variantIds": [
+   "item-3000"
+  ],
+  "facts": {}
+ },
+ "gerflor-taralay-initial-comfort": {
+  "variantIds": [
+   "item-3001"
+  ],
+  "facts": {}
+ },
+ "gerflor-taralay-millenium-compact": {
+  "variantIds": [
+   "item-3002"
+  ],
+  "facts": {}
+ },
+ "gerflor-taralay-millenium-acoustic": {
+  "variantIds": [
+   "item-3003"
+  ],
+  "facts": {}
+ },
+ "gerflor-nerok-70-compact": {
+  "variantIds": [
+   "item-3004"
+  ],
+  "facts": {}
+ },
+ "gerflor-taralay-libertex": {
+  "variantIds": [
+   "item-3006"
+  ],
+  "facts": {}
+ },
+ "gerflor-mipolam-accord": {
+  "variantIds": [
+   "item-3007",
+   "item-3008"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": false,
+    "quote": "Тази позиция е в плочи 608 × 608 мм."
+   }
+  }
+ },
+ "gerflor-mipolam-affinity": {
+  "variantIds": [
+   "item-3009",
+   "item-3010"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": false,
+    "quote": "Тази позиция е в плочи 608 × 608 мм."
+   }
+  }
+ },
+ "gerflor-mipolam-biocontrol": {
+  "variantIds": [
+   "item-3011"
+  ],
+  "facts": {}
+ },
+ "gerflor-mipolam-biocontrol-clean": {
+  "variantIds": [
+   "item-3012"
+  ],
+  "facts": {}
+ },
+ "gerflor-mipolam-bioplanet": {
+  "variantIds": [
+   "item-3013"
+  ],
+  "facts": {}
+ },
+ "gerflor-mipolam-classic": {
+  "variantIds": [
+   "item-3014",
+   "item-3015",
+   "item-3016",
+   "item-3017"
+  ],
+  "facts": {
+   "durability": {
+    "value": "commercial",
+    "confident": false,
+    "quote": "Дебелина 2 мм, клас 23/34/43, 18 цвята."
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": false,
+    "quote": "Mipolam Classic се предлага и на плочи 608 × 608 и 300 × 300 мм"
+   }
+  }
+ },
+ "gerflor-mipolam-cosmo": {
+  "variantIds": [
+   "item-3018",
+   "item-3019",
+   "item-3958"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": false,
+    "quote": "Плочите 608 × 608 мм се изработват само по специална поръчка"
+   }
+  }
+ },
+ "gerflor-mipolam-evo": {
+  "variantIds": [
+   "item-3022"
+  ],
+  "facts": {}
+ },
+ "gerflor-mipolam-planet-r10": {
+  "variantIds": [
+   "item-3023"
+  ],
+  "facts": {}
+ },
+ "gerflor-mipolam-planet": {
+  "variantIds": [
+   "item-3024"
+  ],
+  "facts": {}
+ },
+ "gerflor-mipolam-symbioz": {
+  "variantIds": [
+   "item-3025"
+  ],
+  "facts": {}
+ },
+ "gerflor-mipolam-troplan": {
+  "variantIds": [
+   "item-3026",
+   "item-3027"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": false,
+    "quote": "Плочите 608 × 608 мм се изработват само по специална поръчка"
+   }
+  }
+ },
+ "gerflor-mipolam-el5": {
+  "variantIds": [
+   "item-3028"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "проводима хомогенна настилка на плочи, 2,0 мм"
+   }
+  }
+ },
+ "gerflor-mipolam-el7": {
+  "variantIds": [
+   "item-3029"
+  ],
+  "facts": {}
+ },
+ "gerflor-mipolam-biocontrol-el5": {
+  "variantIds": [
+   "item-3031"
+  ],
+  "facts": {}
+ },
+ "gerflor-mipolam-robust-el7": {
+  "variantIds": [
+   "item-3033",
+   "item-3034"
+  ],
+  "facts": {}
+ },
+ "gerflor-gti-el5-cleantech": {
+  "variantIds": [
+   "item-3035"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "GTI EL5 Cleantech е проводима PVC плоча 650 × 650 мм"
+   }
+  }
+ },
+ "gerflor-gti-el5-connect": {
+  "variantIds": [
+   "item-3036"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "GTI EL5 Connect е проводима PVC плоча 635 × 635 мм"
+   }
+  }
+ },
+ "gerflor-tarasafe-h20": {
+  "variantIds": [
+   "item-3037"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "bathroom",
+    "confident": true,
+    "quote": "противоплъзгаща PVC настилка за мокри помещения – бани, душове и съблекални"
+   }
+  }
+ },
+ "gerflor-tarasafe-plus": {
+  "variantIds": [
+   "item-3038"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "kitchen",
+    "confident": true,
+    "quote": "Подходяща е за професионални кухни."
+   }
+  }
+ },
+ "gerflor-tarasafe-standard": {
+  "variantIds": [
+   "item-3039"
+  ],
+  "facts": {}
+ },
+ "gerflor-tarasafe-super": {
+  "variantIds": [
+   "item-3040"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "bathroom",
+    "confident": false,
+    "quote": "противоплъзгаща PVC настилка с клас R12 за кухни и мокри зони"
+   }
+  }
+ },
+ "gerflor-tarasafe-ultra-h20": {
+  "variantIds": [
+   "item-3041"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "bathroom",
+    "confident": true,
+    "quote": "PVC настилка с релефна повърхност за мокри помещения – душове, бани и съблекални"
+   }
+  }
+ },
+ "tarkett-acczent-excellence-compact": {
+  "variantIds": [
+   "item-3042"
+  ],
+  "facts": {}
+ },
+ "tarkett-acczent-platinium-100": {
+  "variantIds": [
+   "item-3043"
+  ],
+  "facts": {}
+ },
+ "tarkett-topaz-70": {
+  "variantIds": [
+   "item-3044"
+  ],
+  "facts": {}
+ },
+ "tarkett-ruby-70": {
+  "variantIds": [
+   "item-3045"
+  ],
+  "facts": {}
+ },
+ "tarkett-meteor-70": {
+  "variantIds": [
+   "item-3046"
+  ],
+  "facts": {}
+ },
+ "tarkett-spark": {
+  "variantIds": [
+   "item-3047"
+  ],
+  "facts": {}
+ },
+ "tarkett-stella": {
+  "variantIds": [
+   "item-3048"
+  ],
+  "facts": {}
+ },
+ "tarkett-tapiflex-excellence-acoustic-19db": {
+  "variantIds": [
+   "item-3049"
+  ],
+  "facts": {}
+ },
+ "tarkett-tapiflex-platinium-100-acoustic": {
+  "variantIds": [
+   "item-3050"
+  ],
+  "facts": {}
+ },
+ "tarkett-ruby-70-acoustic": {
+  "variantIds": [
+   "item-3051"
+  ],
+  "facts": {}
+ },
+ "tarkett-tapiflex-tiles-50": {
+  "variantIds": [
+   "item-3052",
+   "item-3053"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": false,
+    "quote": "PVC настилка в плочи 50 × 50 см и дъски 100 × 25 см"
+   }
+  }
+ },
+ "tarkett-aqua-multisafe": {
+  "variantIds": [
+   "item-3054"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "bathroom",
+    "confident": true,
+    "quote": "Aqua Multisafe е PVC настилка за мокри помещения – общи душове, съблекални"
+   }
+  }
+ },
+ "tarkett-tapiflex-stairs": {
+  "variantIds": [
+   "item-3055"
+  ],
+  "facts": {}
+ },
+ "tarkett-safetred-design-wood": {
+  "variantIds": [
+   "item-3056"
+  ],
+  "facts": {}
+ },
+ "tarkett-safetred-spectrum": {
+  "variantIds": [
+   "item-3057",
+   "item-3058"
+  ],
+  "facts": {}
+ },
+ "tarkett-safetred-universal-plus": {
+  "variantIds": [
+   "item-3059"
+  ],
+  "facts": {}
+ },
+ "tarkett-safetred-universal": {
+  "variantIds": [
+   "item-3060",
+   "item-3061",
+   "item-3966"
+  ],
+  "facts": {}
+ },
+ "tarkett-safetred-rail": {
+  "variantIds": [
+   "item-3062"
+  ],
+  "facts": {}
+ },
+ "murso-puresense": {
+  "variantIds": [
+   "item-3068",
+   "item-3069",
+   "item-3070",
+   "item-3072",
+   "item-3073",
+   "item-3191",
+   "item-3192",
+   "item-3193"
+  ],
+  "facts": {}
+ },
+ "murso-stone-touch": {
+  "variantIds": [
+   "item-3071",
+   "item-3074",
+   "item-12826",
+   "item-12827",
+   "item-12828",
+   "item-12829",
+   "item-12830",
+   "item-12831",
+   "item-12832",
+   "item-12833",
+   "item-12834",
+   "item-12835",
+   "item-12836",
+   "item-12837",
+   "item-12838",
+   "item-12839",
+   "item-12840",
+   "item-12841",
+   "item-12842"
+  ],
+  "facts": {}
+ },
+ "murso-clickform": {
+  "variantIds": [
+   "item-3075",
+   "item-3076",
+   "item-3077",
+   "item-3078",
+   "item-3079",
+   "item-3080",
+   "item-3081",
+   "item-3082",
+   "item-3083",
+   "item-3084",
+   "item-3085",
+   "item-3086",
+   "item-3087",
+   "item-3088",
+   "item-3089",
+   "item-3090",
+   "item-12654",
+   "item-12655",
+   "item-12656",
+   "item-12657",
+   "item-12658",
+   "item-12659",
+   "item-12660",
+   "item-12661",
+   "item-12662",
+   "item-12663",
+   "item-12664",
+   "item-12665"
+  ],
+  "facts": {}
+ },
+ "murso-wall-decor": {
+  "variantIds": [
+   "item-3091",
+   "item-3092",
+   "item-3093",
+   "item-3094",
+   "item-3095",
+   "item-3096",
+   "item-12666",
+   "item-12667",
+   "item-12668",
+   "item-12669",
+   "item-12670",
+   "item-12671",
+   "item-12672",
+   "item-12673",
+   "item-12674",
+   "item-12675",
+   "item-12676",
+   "item-12677",
+   "item-12678",
+   "item-12679",
+   "item-12680",
+   "item-12681",
+   "item-12682",
+   "item-12683",
+   "item-12684",
+   "item-12685",
+   "item-12686",
+   "item-12687",
+   "item-12688",
+   "item-12689",
+   "item-12690",
+   "item-12691",
+   "item-12692",
+   "item-12693",
+   "item-12694",
+   "item-12695",
+   "item-12696",
+   "item-12697",
+   "item-12698",
+   "item-12699",
+   "item-12700",
+   "item-12701",
+   "item-12702",
+   "item-12703",
+   "item-12704",
+   "item-12705",
+   "item-12706",
+   "item-12707",
+   "item-12708",
+   "item-12709",
+   "item-12710",
+   "item-12711",
+   "item-12712",
+   "item-12713",
+   "item-12714",
+   "item-12715",
+   "item-12716",
+   "item-12717",
+   "item-12718",
+   "item-12719",
+   "item-12848",
+   "item-12849",
+   "item-12850",
+   "item-12851",
+   "item-12852",
+   "item-12853",
+   "item-12854",
+   "item-12855",
+   "item-12856",
+   "item-12857",
+   "item-12858",
+   "item-12859",
+   "item-12860",
+   "item-12861",
+   "item-12862",
+   "item-12863",
+   "item-12864",
+   "item-12865",
+   "item-12866",
+   "item-12867",
+   "item-12868",
+   "item-12869",
+   "item-12870",
+   "item-12871",
+   "item-12872",
+   "item-12873",
+   "item-12874",
+   "item-12875",
+   "item-12876",
+   "item-12877",
+   "item-12878",
+   "item-12879",
+   "item-12880",
+   "item-12881",
+   "item-12882",
+   "item-12883",
+   "item-12884",
+   "item-12885",
+   "item-12886",
+   "item-12887"
+  ],
+  "facts": {}
+ },
+ "tarkett-desso-essence": {
+  "variantIds": [
+   "item-3097"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е едноцветен бримков мокет на плочи"
+   }
+  }
+ },
+ "tarkett-desso-essence-stripe": {
+  "variantIds": [
+   "item-3098"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с ивици"
+   }
+  }
+ },
+ "tarkett-desso-stratos": {
+  "variantIds": [
+   "item-3099"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с равна бримкова текстура"
+   }
+  }
+ },
+ "tarkett-desso-grain": {
+  "variantIds": [
+   "item-3101"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с високи и ниски бримки"
+   }
+  }
+ },
+ "tarkett-desso-traverse-plank": {
+  "variantIds": [
+   "item-3102"
+  ],
+  "facts": {}
+ },
+ "tarkett-desso-desert": {
+  "variantIds": [
+   "item-3103"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: Suitable (maximum 29°C)"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с органичен слоест десен"
+   }
+  }
+ },
+ "tarkett-desso-essence-maze": {
+  "variantIds": [
+   "item-3104"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с геометричен десен"
+   }
+  }
+ },
+ "tarkett-desso-iconic": {
+  "variantIds": [
+   "item-3105"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с два контрастни цвята"
+   }
+  }
+ },
+ "tarkett-desso-essence-structure-plank": {
+  "variantIds": [
+   "item-3106"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": false,
+    "quote": "е мокет на плочи с поредица от избледняващи линии"
+   }
+  }
+ },
+ "tarkett-desso-essence-structure": {
+  "variantIds": [
+   "item-3107"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с поредица от избледняващи линии"
+   }
+  }
+ },
+ "tarkett-desso-fields": {
+  "variantIds": [
+   "item-3108"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с едри, неправилни бримки"
+   }
+  }
+ },
+ "tarkett-desso-airmaster-sphere": {
+  "variantIds": [
+   "item-3110"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с технологията AirMaster"
+   }
+  }
+ },
+ "tarkett-desso-retrace": {
+  "variantIds": [
+   "item-3111"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи от колекцията Origin"
+   }
+  }
+ },
+ "tarkett-desso-recharge": {
+  "variantIds": [
+   "item-3112"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи от колекцията Origin"
+   }
+  }
+ },
+ "tarkett-desso-essence-traces": {
+  "variantIds": [
+   "item-3113"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с фина органична ивица"
+   }
+  }
+ },
+ "tarkett-desso-palatino": {
+  "variantIds": [
+   "item-3114",
+   "item-3115"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": false,
+    "quote": "е едноцветен мокет на плочи"
+   }
+  }
+ },
+ "tarkett-desso-arcade": {
+  "variantIds": [
+   "item-3116"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с много висок косъм"
+   }
+  }
+ },
+ "tarkett-desso-essence-roots": {
+  "variantIds": [
+   "item-3117"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с неправилен органичен десен"
+   }
+  }
+ },
+ "tarkett-desso-protect": {
+  "variantIds": [
+   "item-3118"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "под формата на мокетни плочи"
+   }
+  }
+ },
+ "tarkett-desso-airmaster-classic": {
+  "variantIds": [
+   "item-3119"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с технологията AirMaster"
+   }
+  }
+ },
+ "tarkett-desso-airmaster-atmos": {
+  "variantIds": [
+   "item-3120"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с патентована технология"
+   }
+  }
+ },
+ "tarkett-desso-airmaster-desert": {
+  "variantIds": [
+   "item-3121"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с технологията AirMaster"
+   }
+  }
+ },
+ "tarkett-desso-verso": {
+  "variantIds": [
+   "item-3122"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи в скандинавски стил"
+   }
+  }
+ },
+ "tarkett-desso-metalic-shades": {
+  "variantIds": [
+   "item-3123"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с металически блясък"
+   }
+  }
+ },
+ "tarkett-desso-linon": {
+  "variantIds": [
+   "item-3124"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с текстура на лен"
+   }
+  }
+ },
+ "tarkett-desso-jeans-twill": {
+  "variantIds": [
+   "item-3125"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "Мокетени плочи Desso Jeans Twill"
+   }
+  }
+ },
+ "tarkett-desso-jeans-stonewash": {
+  "variantIds": [
+   "item-3126"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "Мокетени плочи Desso Jeans Stonewash"
+   }
+  }
+ },
+ "tarkett-desso-jeans-original": {
+  "variantIds": [
+   "item-3127"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "Мокетени плочи Desso Jeans Original"
+   }
+  }
+ },
+ "tarkett-desso-grezzo-vivid": {
+  "variantIds": [
+   "item-3128"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с текстура на камък"
+   }
+  }
+ },
+ "tarkett-desso-grezzo-bloom": {
+  "variantIds": [
+   "item-3129"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с текстура на камък"
+   }
+  }
+ },
+ "tarkett-desso-grezzo": {
+  "variantIds": [
+   "item-3130"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с неправилна, грапава текстура"
+   }
+  }
+ },
+ "tarkett-desso-futurity": {
+  "variantIds": [
+   "item-3131"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с груба, неправилна текстура"
+   }
+  }
+ },
+ "tarkett-desso-fuse-landscape": {
+  "variantIds": [
+   "item-3132"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с плавни преходи"
+   }
+  }
+ },
+ "tarkett-desso-desso-i-patricia-urquiola": {
+  "variantIds": [
+   "item-3133"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е колекция мокет на плочи"
+   }
+  }
+ },
+ "tarkett-desso-airmaster-reflection": {
+  "variantIds": [
+   "item-3134",
+   "item-3135"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": false,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": false,
+    "quote": "DESSO Arable е мокет на плочи"
+   }
+  }
+ },
+ "tarkett-desso-airmaster-earth": {
+  "variantIds": [
+   "item-3136"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "е мокет на плочи с технологията AirMaster"
+   }
+  }
+ },
+ "skema-villa": {
+  "variantIds": [
+   "item-3137",
+   "item-3138",
+   "item-3139",
+   "item-3140",
+   "item-3141",
+   "item-3142",
+   "item-3143",
+   "item-3144",
+   "item-3145",
+   "item-3146",
+   "item-4312",
+   "item-4313",
+   "item-4314",
+   "item-4315",
+   "item-4749",
+   "item-4750"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: да"
+   }
+  }
+ },
+ "kahrs-master-herringbone": {
+  "variantIds": [
+   "item-3147",
+   "item-3148",
+   "item-3149",
+   "item-3150",
+   "item-3151",
+   "item-3152"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подходящ за подово отопление (по данни на производителя)."
+   }
+  }
+ },
+ "kahrs-flora": {
+  "variantIds": [
+   "item-3157"
+  ],
+  "facts": {}
+ },
+ "gerflor-creation-70": {
+  "variantIds": [
+   "item-3168"
+  ],
+  "facts": {}
+ },
+ "gerflor-creation-70-click": {
+  "variantIds": [
+   "item-3171"
+  ],
+  "facts": {}
+ },
+ "gerflor-creation-70-connect": {
+  "variantIds": [
+   "item-3172"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "LVT плочи с пъзел връзка"
+   }
+  }
+ },
+ "gerflor-creation-55": {
+  "variantIds": [
+   "item-3177",
+   "item-4071"
+  ],
+  "facts": {}
+ },
+ "gerflor-creation-55-solid-click": {
+  "variantIds": [
+   "item-3180"
+  ],
+  "facts": {}
+ },
+ "gerflor-creation-55-rigid-acoustic": {
+  "variantIds": [
+   "item-3183"
+  ],
+  "facts": {}
+ },
+ "gerflor-creation-55-looselay-acoustic": {
+  "variantIds": [
+   "item-3185"
+  ],
+  "facts": {}
+ },
+ "gerflor-creation-55-looselay": {
+  "variantIds": [
+   "item-3187"
+  ],
+  "facts": {}
+ },
+ "gerflor-wall-mural-revela": {
+  "variantIds": [
+   "item-3208",
+   "item-3210",
+   "item-3211",
+   "item-3212",
+   "item-3213",
+   "item-3214",
+   "item-3215",
+   "item-3216",
+   "item-3217",
+   "item-3218",
+   "item-3219",
+   "item-3220",
+   "item-3221",
+   "item-3222",
+   "item-3223",
+   "item-3224"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "bathroom",
+    "confident": true,
+    "quote": "100% водоустойчива – за бани, кухни и дори душ зони."
+   }
+  }
+ },
+ "labor-legno-hyperdeck": {
+  "variantIds": [
+   "item-3225",
+   "item-3226",
+   "item-3227",
+   "item-3228",
+   "item-3229",
+   "item-3230",
+   "item-3231",
+   "item-3232",
+   "item-3233",
+   "item-3234",
+   "item-3235",
+   "item-3236",
+   "item-3237",
+   "item-3238"
+  ],
+  "facts": {}
+ },
+ "skema-vision-technic-hydro": {
+  "variantIds": [
+   "item-3239",
+   "item-3240",
+   "item-3241",
+   "item-3242"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: да"
+   }
+  }
+ },
+ "skema-vision-oxid-hydro": {
+  "variantIds": [
+   "item-3243",
+   "item-3244",
+   "item-3245",
+   "item-3246",
+   "item-3247",
+   "item-3248",
+   "item-3249"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: да"
+   }
+  }
+ },
+ "gerflor-mipolam-elegance": {
+  "variantIds": [
+   "item-3583"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "bathroom",
+    "confident": false,
+    "quote": "горещо заваряване на фугите, което гарантира постигането на отлично гладка, водонепропусклива и хигиенична повърхност"
+   }
+  }
+ },
+ "kraiburg-sportec-style": {
+  "variantIds": [
+   "item-3907"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "професионални каучукови плочи за зони с високо натоварване"
+   },
+   "moisture": {
+    "value": "kitchen",
+    "confident": false,
+    "quote": "Повърхността е устойчива на замърсявания и влага"
+   }
+  }
+ },
+ "kraiburg-sportec-color": {
+  "variantIds": [
+   "item-3908"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "kitchen",
+    "confident": false,
+    "quote": "устойчив е на стандартни почистващи препарати и влага"
+   }
+  }
+ },
+ "kraiburg-sportec-neon": {
+  "variantIds": [
+   "item-3909"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "kitchen",
+    "confident": true,
+    "quote": "серията NEON е много здрава, водоотблъскваща и лесна за почистване"
+   }
+  }
+ },
+ "kraiburg-sportec-giga": {
+  "variantIds": [
+   "item-3910"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "Тези много дебели и плътни каучукови плочи"
+   }
+  }
+ },
+ "kraiburg-sportec-variant": {
+  "variantIds": [
+   "item-3911"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "kitchen",
+    "confident": false,
+    "quote": "Настилката е лесна за почистване и устойчива на влага и пот"
+   }
+  }
+ },
+ "kraiburg-sportec-fr": {
+  "variantIds": [
+   "item-3912"
+  ],
+  "facts": {}
+ },
+ "grabo-variuse-8-3": {
+  "variantIds": [
+   "item-3913"
+  ],
+  "facts": {}
+ },
+ "grabo-elit": {
+  "variantIds": [
+   "item-3914"
+  ],
+  "facts": {}
+ },
+ "grabo-variuse": {
+  "variantIds": [
+   "item-3915"
+  ],
+  "facts": {}
+ },
+ "grabo-start": {
+  "variantIds": [
+   "item-3916"
+  ],
+  "facts": {}
+ },
+ "grabo-stamina": {
+  "variantIds": [
+   "item-3917"
+  ],
+  "facts": {}
+ },
+ "grabo-extreme": {
+  "variantIds": [
+   "item-3918"
+  ],
+  "facts": {}
+ },
+ "grabo-gymfit-65": {
+  "variantIds": [
+   "item-3919"
+  ],
+  "facts": {}
+ },
+ "grabo-gymfit-60": {
+  "variantIds": [
+   "item-3920",
+   "item-3962"
+  ],
+  "facts": {}
+ },
+ "grabo-gymfit-50": {
+  "variantIds": [
+   "item-3921",
+   "item-3960",
+   "item-3961"
+  ],
+  "facts": {}
+ },
+ "grabo-mega": {
+  "variantIds": [
+   "item-3922"
+  ],
+  "facts": {}
+ },
+ "grabo-rocket": {
+  "variantIds": [
+   "item-3923"
+  ],
+  "facts": {}
+ },
+ "tarkett-dancefloor": {
+  "variantIds": [
+   "item-3924"
+  ],
+  "facts": {}
+ },
+ "tarkett-omnisports-v65": {
+  "variantIds": [
+   "item-3925"
+  ],
+  "facts": {}
+ },
+ "tarkett-omnisports-compact": {
+  "variantIds": [
+   "item-3926"
+  ],
+  "facts": {}
+ },
+ "tarkett-omnisports-active": {
+  "variantIds": [
+   "item-3927"
+  ],
+  "facts": {}
+ },
+ "tarkett-omnisports-training": {
+  "variantIds": [
+   "item-3928"
+  ],
+  "facts": {}
+ },
+ "tarkett-omnisports-speed": {
+  "variantIds": [
+   "item-3929"
+  ],
+  "facts": {}
+ },
+ "tarkett-omnisports-reference-multi-use": {
+  "variantIds": [
+   "item-3930"
+  ],
+  "facts": {}
+ },
+ "tarkett-omnisports-pureplay": {
+  "variantIds": [
+   "item-3931"
+  ],
+  "facts": {}
+ },
+ "tarkett-omnisports-v35": {
+  "variantIds": [
+   "item-3932"
+  ],
+  "facts": {}
+ },
+ "tarkett-omnisports-v83": {
+  "variantIds": [
+   "item-3933"
+  ],
+  "facts": {}
+ },
+ "itc-apollo": {
+  "variantIds": [
+   "item-3934",
+   "item-3935",
+   "item-3936",
+   "item-3937",
+   "item-3938"
+  ],
+  "facts": {}
+ },
+ "itc-walnut": {
+  "variantIds": [
+   "item-3939"
+  ],
+  "facts": {}
+ },
+ "edel-group-bellezza": {
+  "variantIds": [
+   "item-3940"
+  ],
+  "facts": {}
+ },
+ "itc-prominent": {
+  "variantIds": [
+   "item-3941"
+  ],
+  "facts": {}
+ },
+ "itc-spontini": {
+  "variantIds": [
+   "item-3942"
+  ],
+  "facts": {}
+ },
+ "itc-grand-slam": {
+  "variantIds": [
+   "item-3943"
+  ],
+  "facts": {}
+ },
+ "itc-satino-romantica": {
+  "variantIds": [
+   "item-3945"
+  ],
+  "facts": {}
+ },
+ "itc-rocca": {
+  "variantIds": [
+   "item-3946"
+  ],
+  "facts": {}
+ },
+ "itc-rocket": {
+  "variantIds": [
+   "item-3947"
+  ],
+  "facts": {}
+ },
+ "itc-satino-casanova": {
+  "variantIds": [
+   "item-3948",
+   "item-3949"
+  ],
+  "facts": {}
+ },
+ "itc-quartier": {
+  "variantIds": [
+   "item-3950"
+  ],
+  "facts": {}
+ },
+ "itc-etetnity-lily": {
+  "variantIds": [
+   "item-3951"
+  ],
+  "facts": {}
+ },
+ "itc-etetnity-anemone": {
+  "variantIds": [
+   "item-3952"
+  ],
+  "facts": {}
+ },
+ "itc-president": {
+  "variantIds": [
+   "item-3953"
+  ],
+  "facts": {}
+ },
+ "itc-satino-pissarro": {
+  "variantIds": [
+   "item-3954"
+  ],
+  "facts": {}
+ },
+ "labor-legno-i-cov-5-5": {
+  "variantIds": [
+   "item-3956"
+  ],
+  "facts": {}
+ },
+ "ivc-moduleo": {
+  "variantIds": [
+   "item-3957",
+   "item-3963"
+  ],
+  "facts": {}
+ },
+ "gerflor-recreation-60": {
+  "variantIds": [
+   "item-3964",
+   "item-10708"
+  ],
+  "facts": {}
+ },
+ "gerflor-creation-30": {
+  "variantIds": [
+   "item-3965",
+   "item-4377"
+  ],
+  "facts": {}
+ },
+ "gerflor-mural-calypso": {
+  "variantIds": [
+   "item-3967"
+  ],
+  "facts": {}
+ },
+ "skema-syncro-parquet-hydro-plus": {
+  "variantIds": [
+   "item-3972",
+   "item-3973",
+   "item-3974"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: да"
+   },
+   "plankKind": {
+    "value": "herringbone",
+    "confident": false,
+    "quote": "Syncro Parquet съчетава вида на класическа или унгарска рибена кост"
+   }
+  }
+ },
+ "tarkett-performance-fashion": {
+  "variantIds": [
+   "item-4023",
+   "item-4024"
+  ],
+  "facts": {}
+ },
+ "tarkett-step-l-i-m-i-xl": {
+  "variantIds": [
+   "item-4025"
+  ],
+  "facts": {}
+ },
+ "tarkett-europlank": {
+  "variantIds": [
+   "item-4026"
+  ],
+  "facts": {}
+ },
+ "classen-discovery": {
+  "variantIds": [
+   "item-4028"
+  ],
+  "facts": {}
+ },
+ "balterio-vitality-deluxe": {
+  "variantIds": [
+   "item-4029",
+   "item-4033",
+   "item-4034",
+   "item-4036",
+   "item-4039"
+  ],
+  "facts": {}
+ },
+ "balterio-xpert-pro": {
+  "variantIds": [
+   "item-4040",
+   "item-4041"
+  ],
+  "facts": {}
+ },
+ "balterio-vitality-superb": {
+  "variantIds": [
+   "item-4044",
+   "item-4046"
+  ],
+  "facts": {}
+ },
+ "balterio-vitality-s-a-p": {
+  "variantIds": [
+   "item-4047"
+  ],
+  "facts": {}
+ },
+ "berry-alloc-finesse": {
+  "variantIds": [
+   "item-4049",
+   "item-4050"
+  ],
+  "facts": {}
+ },
+ "tarkett-harvest": {
+  "variantIds": [
+   "item-4051"
+  ],
+  "facts": {}
+ },
+ "tarkett-tornado": {
+  "variantIds": [
+   "item-4052"
+  ],
+  "facts": {}
+ },
+ "tarkett-sommer": {
+  "variantIds": [
+   "item-4053",
+   "item-4054"
+  ],
+  "facts": {}
+ },
+ "tarkett-ballet": {
+  "variantIds": [
+   "item-4055",
+   "item-4057",
+   "item-4058"
+  ],
+  "facts": {}
+ },
+ "tarkett-ellade": {
+  "variantIds": [
+   "item-4059",
+   "item-4060"
+  ],
+  "facts": {}
+ },
+ "tarkett-espana": {
+  "variantIds": [
+   "item-4063",
+   "item-4064",
+   "item-4065"
+  ],
+  "facts": {}
+ },
+ "tarkett-fiesta": {
+  "variantIds": [
+   "item-4066"
+  ],
+  "facts": {}
+ },
+ "tarkett-sintelon-olimp": {
+  "variantIds": [
+   "item-4074"
+  ],
+  "facts": {}
+ },
+ "egger-classic": {
+  "variantIds": [
+   "item-4075"
+  ],
+  "facts": {}
+ },
+ "kronoswiss-platinum-marine": {
+  "variantIds": [
+   "item-4076"
+  ],
+  "facts": {}
+ },
+ "haro-tritty-100": {
+  "variantIds": [
+   "item-4077",
+   "item-4079"
+  ],
+  "facts": {}
+ },
+ "egger-light-urban": {
+  "variantIds": [
+   "item-4080"
+  ],
+  "facts": {}
+ },
+ "haro-plank-scala": {
+  "variantIds": [
+   "item-4083"
+  ],
+  "facts": {}
+ },
+ "karelia-polarwood": {
+  "variantIds": [
+   "item-4086"
+  ],
+  "facts": {}
+ },
+ "karelia-light": {
+  "variantIds": [
+   "item-4087"
+  ],
+  "facts": {}
+ },
+ "karelia-earth": {
+  "variantIds": [
+   "item-4088"
+  ],
+  "facts": {}
+ },
+ "karelia-midnight": {
+  "variantIds": [
+   "item-4089"
+  ],
+  "facts": {}
+ },
+ "karelia-time": {
+  "variantIds": [
+   "item-4090"
+  ],
+  "facts": {}
+ },
+ "karelia-focus-floor": {
+  "variantIds": [
+   "item-4092"
+  ],
+  "facts": {}
+ },
+ "kahrs-sensation": {
+  "variantIds": [
+   "item-4108",
+   "item-4109",
+   "item-4110",
+   "item-4111",
+   "item-4112",
+   "item-4113",
+   "item-4114",
+   "item-4115",
+   "item-4116",
+   "item-4117",
+   "item-4118",
+   "item-4119",
+   "item-4120",
+   "item-4121",
+   "item-4122"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подходяща за подово отопление."
+   }
+  }
+ },
+ "labor-legno-hyperdeck-wall-panel": {
+  "variantIds": [
+   "item-4193",
+   "item-4194",
+   "item-4195"
+  ],
+  "facts": {}
+ },
+ "gerflor-mipolam-troplan-plus": {
+  "variantIds": [
+   "item-4202"
+  ],
+  "facts": {}
+ },
+ "tarkett-desso-asteranne": {
+  "variantIds": [
+   "item-4204"
+  ],
+  "facts": {}
+ },
+ "tarkett-desso-bonaparte-vintage": {
+  "variantIds": [
+   "item-4205"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   }
+  }
+ },
+ "tarkett-desso-desso-i-ex": {
+  "variantIds": [
+   "item-4206"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   },
+   "durability": {
+    "value": "family",
+    "confident": false,
+    "quote": "Натоварване в обществени помещения: 32 General"
+   }
+  }
+ },
+ "tarkett-desso-desso-i-ex-nature": {
+  "variantIds": [
+   "item-4207"
+  ],
+  "facts": {}
+ },
+ "tarkett-desso-flagstone": {
+  "variantIds": [
+   "item-4208"
+  ],
+  "facts": {}
+ },
+ "tarkett-desso-parade-studio": {
+  "variantIds": [
+   "item-4209"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   }
+  }
+ },
+ "tarkett-desso-paradiso": {
+  "variantIds": [
+   "item-4210"
+  ],
+  "facts": {}
+ },
+ "tarkett-desso-patterns": {
+  "variantIds": [
+   "item-4211"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   }
+  }
+ },
+ "tarkett-desso-sense-of-marble": {
+  "variantIds": [
+   "item-4213"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   }
+  }
+ },
+ "tarkett-desso-shades": {
+  "variantIds": [
+   "item-4214"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходящ (до 27 °C)"
+   }
+  }
+ },
+ "vox-vilo-mpc": {
+  "variantIds": [
+   "item-4288",
+   "item-4289",
+   "item-4290",
+   "item-4291",
+   "item-4292",
+   "item-4293",
+   "item-4294",
+   "item-4295",
+   "item-4296",
+   "item-4297",
+   "item-4298",
+   "item-4299",
+   "item-4300",
+   "item-4301",
+   "item-4302",
+   "item-4303",
+   "item-4304",
+   "item-4305",
+   "item-4306"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "bathroom",
+    "confident": true,
+    "quote": "Устойчив на влага, подходящ за кухня и баня"
+   }
+  }
+ },
+ "gerflor-r-55-lock-acoustic": {
+  "variantIds": [
+   "item-4307"
+  ],
+  "facts": {}
+ },
+ "gerflor-wall-mural-calypso": {
+  "variantIds": [
+   "item-4308"
+  ],
+  "facts": {}
+ },
+ "gerflor-wall-mural-club": {
+  "variantIds": [
+   "item-4309"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "none",
+    "confident": false,
+    "quote": "Mural Club е неговият „тежък“ еквивалент за сухи зони, подложени на сериозно натоварване"
+   }
+  }
+ },
+ "gerflor-wall-mural-ultra-design": {
+  "variantIds": [
+   "item-4310"
+  ],
+  "facts": {}
+ },
+ "fn-neuhofer-dprint": {
+  "variantIds": [
+   "item-4316",
+   "item-4317",
+   "item-4318",
+   "item-4319",
+   "item-4320"
+  ],
+  "facts": {}
+ },
+ "tapibel-cobalt-creations": {
+  "variantIds": [
+   "item-4324"
+  ],
+  "facts": {}
+ },
+ "tapibel-cobalt-sdn": {
+  "variantIds": [
+   "item-4325",
+   "item-4326"
+  ],
+  "facts": {}
+ },
+ "tapibel-artisan-tweed": {
+  "variantIds": [
+   "item-4327",
+   "item-4328"
+  ],
+  "facts": {}
+ },
+ "tapibel-belina": {
+  "variantIds": [
+   "item-4329",
+   "item-4330"
+  ],
+  "facts": {
+   "durability": {
+    "value": "family",
+    "confident": true,
+    "quote": "Клас на използване: 32 (търговска употреба)"
+   }
+  }
+ },
+ "tapibel-coral-lines": {
+  "variantIds": [
+   "item-4331",
+   "item-4332"
+  ],
+  "facts": {}
+ },
+ "tapibel-country-sdn": {
+  "variantIds": [
+   "item-4333"
+  ],
+  "facts": {}
+ },
+ "tapibel-crossline": {
+  "variantIds": [
+   "item-4334",
+   "item-4335"
+  ],
+  "facts": {}
+ },
+ "tapibel-diamond-art": {
+  "variantIds": [
+   "item-4336",
+   "item-4337"
+  ],
+  "facts": {}
+ },
+ "tapibel-diplomat": {
+  "variantIds": [
+   "item-4338",
+   "item-4339"
+  ],
+  "facts": {}
+ },
+ "tapibel-earth": {
+  "variantIds": [
+   "item-4340",
+   "item-4341"
+  ],
+  "facts": {}
+ },
+ "tapibel-elemental": {
+  "variantIds": [
+   "item-4342",
+   "item-4343"
+  ],
+  "facts": {}
+ },
+ "tapibel-expression": {
+  "variantIds": [
+   "item-4344",
+   "item-4345"
+  ],
+  "facts": {}
+ },
+ "tapibel-groove": {
+  "variantIds": [
+   "item-4346",
+   "item-4347"
+  ],
+  "facts": {}
+ },
+ "tapibel-groove-tones": {
+  "variantIds": [
+   "item-4348",
+   "item-4349"
+  ],
+  "facts": {}
+ },
+ "tapibel-grunge": {
+  "variantIds": [
+   "item-4350",
+   "item-4351"
+  ],
+  "facts": {}
+ },
+ "tapibel-lisbon-sdn": {
+  "variantIds": [
+   "item-4352",
+   "item-4353"
+  ],
+  "facts": {}
+ },
+ "tapibel-milano-ii": {
+  "variantIds": [
+   "item-4354",
+   "item-4355",
+   "item-4357"
+  ],
+  "facts": {}
+ },
+ "tapibel-nimbus": {
+  "variantIds": [
+   "item-4356"
+  ],
+  "facts": {}
+ },
+ "tapibel-oak": {
+  "variantIds": [
+   "item-4358"
+  ],
+  "facts": {}
+ },
+ "tapibel-president-e": {
+  "variantIds": [
+   "item-4359",
+   "item-4360"
+  ],
+  "facts": {}
+ },
+ "tapibel-relined": {
+  "variantIds": [
+   "item-4361",
+   "item-4362"
+  ],
+  "facts": {}
+ },
+ "tapibel-shoreline": {
+  "variantIds": [
+   "item-4363",
+   "item-4364"
+  ],
+  "facts": {}
+ },
+ "tapibel-sienna": {
+  "variantIds": [
+   "item-4365",
+   "item-4373"
+  ],
+  "facts": {}
+ },
+ "tapibel-signature-art-750g-m2": {
+  "variantIds": [
+   "item-4366"
+  ],
+  "facts": {}
+ },
+ "tapibel-signature-origin-900g-m2": {
+  "variantIds": [
+   "item-4367"
+  ],
+  "facts": {}
+ },
+ "tapibel-signature-prestige-1200g-m2": {
+  "variantIds": [
+   "item-4368"
+  ],
+  "facts": {}
+ },
+ "tapibel-urban-textures": {
+  "variantIds": [
+   "item-4369",
+   "item-4370"
+  ],
+  "facts": {}
+ },
+ "fibrotech-fibrotech-basic": {
+  "variantIds": [
+   "item-4374"
+  ],
+  "facts": {}
+ },
+ "fibrotech-fibrotech-proff": {
+  "variantIds": [
+   "item-4375"
+  ],
+  "facts": {}
+ },
+ "fibrotech-fibrotech-unika": {
+  "variantIds": [
+   "item-4376"
+  ],
+  "facts": {}
+ },
+ "gerflor-mipolam-astro": {
+  "variantIds": [
+   "item-4401"
+  ],
+  "facts": {}
+ },
+ "m2-carpets-printiran-moket": {
+  "variantIds": [
+   "item-4402"
+  ],
+  "facts": {}
+ },
+ "infloor-girloon-printiran-moket": {
+  "variantIds": [
+   "item-4403"
+  ],
+  "facts": {}
+ },
+ "pxlcarpets-printiran-moket": {
+  "variantIds": [
+   "item-4404"
+  ],
+  "facts": {}
+ },
+ "lano-bergamo": {
+  "variantIds": [
+   "item-4436"
+  ],
+  "facts": {}
+ },
+ "lano-carve-classic": {
+  "variantIds": [
+   "item-4437"
+  ],
+  "facts": {}
+ },
+ "lano-godiva": {
+  "variantIds": [
+   "item-4438"
+  ],
+  "facts": {}
+ },
+ "lano-minerva": {
+  "variantIds": [
+   "item-4439"
+  ],
+  "facts": {}
+ },
+ "lano-miri": {
+  "variantIds": [
+   "item-4440"
+  ],
+  "facts": {}
+ },
+ "lano-odina": {
+  "variantIds": [
+   "item-4441"
+  ],
+  "facts": {}
+ },
+ "lano-traviata": {
+  "variantIds": [
+   "item-4442"
+  ],
+  "facts": {}
+ },
+ "lano-zen": {
+  "variantIds": [
+   "item-4443"
+  ],
+  "facts": {}
+ },
+ "lano-boheme": {
+  "variantIds": [
+   "item-4444"
+  ],
+  "facts": {}
+ },
+ "lano-celeste": {
+  "variantIds": [
+   "item-4445"
+  ],
+  "facts": {}
+ },
+ "lano-dream": {
+  "variantIds": [
+   "item-4446"
+  ],
+  "facts": {}
+ },
+ "lano-lagoon": {
+  "variantIds": [
+   "item-4447"
+  ],
+  "facts": {}
+ },
+ "lano-loft-life-grand": {
+  "variantIds": [
+   "item-4448"
+  ],
+  "facts": {}
+ },
+ "lano-loft-life-pure": {
+  "variantIds": [
+   "item-4449"
+  ],
+  "facts": {}
+ },
+ "lano-loft-life-sweet": {
+  "variantIds": [
+   "item-4450"
+  ],
+  "facts": {}
+ },
+ "lano-lounge": {
+  "variantIds": [
+   "item-4451"
+  ],
+  "facts": {}
+ },
+ "lano-romance": {
+  "variantIds": [
+   "item-4452"
+  ],
+  "facts": {}
+ },
+ "lano-lior": {
+  "variantIds": [
+   "item-4453"
+  ],
+  "facts": {}
+ },
+ "lano-sofia": {
+  "variantIds": [
+   "item-4454"
+  ],
+  "facts": {}
+ },
+ "lano-green12345-vinca": {
+  "variantIds": [
+   "item-4455"
+  ],
+  "facts": {}
+ },
+ "lano-green12345-rosemary": {
+  "variantIds": [
+   "item-4456"
+  ],
+  "facts": {}
+ },
+ "lano-green12345-sirius": {
+  "variantIds": [
+   "item-4457"
+  ],
+  "facts": {}
+ },
+ "lano-green12345-mira": {
+  "variantIds": [
+   "item-4458"
+  ],
+  "facts": {}
+ },
+ "lano-green12345-castor": {
+  "variantIds": [
+   "item-4459"
+  ],
+  "facts": {}
+ },
+ "lano-green12345-poppy": {
+  "variantIds": [
+   "item-4460"
+  ],
+  "facts": {}
+ },
+ "lano-green12345-camellia": {
+  "variantIds": [
+   "item-4461"
+  ],
+  "facts": {}
+ },
+ "lano-green12345-talia": {
+  "variantIds": [
+   "item-4462"
+  ],
+  "facts": {}
+ },
+ "gerflor-premium-acoustic": {
+  "variantIds": [
+   "item-4463"
+  ],
+  "facts": {}
+ },
+ "gerflor-premium-compact": {
+  "variantIds": [
+   "item-4464"
+  ],
+  "facts": {}
+ },
+ "gerflor-creation-70-looselay": {
+  "variantIds": [
+   "item-4465"
+  ],
+  "facts": {}
+ },
+ "tarkett-desso-linon-unity": {
+  "variantIds": [
+   "item-4466"
+  ],
+  "facts": {}
+ },
+ "tarkett-id-square-loose-lay": {
+  "variantIds": [
+   "item-4467"
+  ],
+  "facts": {}
+ },
+ "tarkett-iq-optima": {
+  "variantIds": [
+   "item-4469"
+  ],
+  "facts": {}
+ },
+ "tarkett-iq-motion": {
+  "variantIds": [
+   "item-4470"
+  ],
+  "facts": {}
+ },
+ "skema-yles-kytos": {
+  "variantIds": [
+   "item-4751",
+   "item-4752",
+   "item-4767",
+   "item-4768",
+   "item-4769",
+   "item-4770",
+   "item-4771"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": false,
+    "quote": "Вместо обикновени дъски – геометрични елементи, от които подът се подрежда като рисунка"
+   }
+  }
+ },
+ "skema-yles-tarsia": {
+  "variantIds": [
+   "item-4753"
+  ],
+  "facts": {}
+ },
+ "skema-yles-hexagon": {
+  "variantIds": [
+   "item-4754",
+   "item-4755"
+  ],
+  "facts": {}
+ },
+ "skema-yles-folia": {
+  "variantIds": [
+   "item-4756",
+   "item-4757",
+   "item-4758",
+   "item-4759"
+  ],
+  "facts": {}
+ },
+ "skema-yles-stylo": {
+  "variantIds": [
+   "item-4760",
+   "item-4761"
+  ],
+  "facts": {}
+ },
+ "skema-yles-kross": {
+  "variantIds": [
+   "item-4762",
+   "item-4763",
+   "item-4764",
+   "item-4765"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "herringbone",
+    "confident": false,
+    "quote": "Редовете се пресичат под ъгъл и рисунъкът напомня рибена кост"
+   }
+  }
+ },
+ "skema-yles-over": {
+  "variantIds": [
+   "item-4766"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "herringbone",
+    "confident": false,
+    "quote": "по-динамичен вариант на рибената кост"
+   }
+  }
+ },
+ "esco-soft-tone": {
+  "variantIds": [
+   "item-4772",
+   "item-4776",
+   "item-4777",
+   "item-4784",
+   "item-4785",
+   "item-4794",
+   "item-4795",
+   "item-4796",
+   "item-4808",
+   "item-4809",
+   "item-4810",
+   "item-4811",
+   "item-4812",
+   "item-4822"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: да – подходящ, при пълно залепване"
+   }
+  }
+ },
+ "esco-kolonial": {
+  "variantIds": [
+   "item-4773",
+   "item-4778",
+   "item-4779",
+   "item-4786",
+   "item-4787",
+   "item-4797",
+   "item-4798",
+   "item-4799",
+   "item-4813",
+   "item-4814",
+   "item-4815",
+   "item-4816",
+   "item-4817",
+   "item-4818"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: да – подходящ, при пълно залепване"
+   }
+  }
+ },
+ "esco-pelgrim": {
+  "variantIds": [
+   "item-4774",
+   "item-4775",
+   "item-4780",
+   "item-4781",
+   "item-4801",
+   "item-4802",
+   "item-4803"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: да – подходящ, при пълно залепване"
+   }
+  }
+ },
+ "esco-harfa-vintage": {
+  "variantIds": [
+   "item-4782",
+   "item-4783",
+   "item-4791",
+   "item-4792",
+   "item-4793",
+   "item-4804",
+   "item-4805",
+   "item-4806",
+   "item-4807"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: да – подходящ, при пълно залепване"
+   }
+  }
+ },
+ "esco-chateau": {
+  "variantIds": [
+   "item-4788",
+   "item-4789",
+   "item-4819",
+   "item-4820",
+   "item-4821"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: да – подходящ, при пълно залепване"
+   }
+  }
+ },
+ "esco-karel-iv": {
+  "variantIds": [
+   "item-4790",
+   "item-4800"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: да – подходящ, при пълно залепване"
+   }
+  }
+ },
+ "tapibel-almyra": {
+  "variantIds": [
+   "item-10274"
+  ],
+  "facts": {
+   "durability": {
+    "value": "commercial",
+    "confident": true,
+    "quote": "Клас на използване: 33 (интензивна употреба)"
+   }
+  }
+ },
+ "tapibel-aztec-weave": {
+  "variantIds": [
+   "item-10275"
+  ],
+  "facts": {
+   "durability": {
+    "value": "commercial",
+    "confident": true,
+    "quote": "Клас на използване: 33 (търговска употреба)"
+   }
+  }
+ },
+ "tapibel-belflor-sdn": {
+  "variantIds": [
+   "item-10276"
+  ],
+  "facts": {
+   "durability": {
+    "value": "family",
+    "confident": true,
+    "quote": "Клас на използване: 32 (търговска употреба)"
+   }
+  }
+ },
+ "tapibel-cameo": {
+  "variantIds": [
+   "item-10683"
+  ],
+  "facts": {
+   "durability": {
+    "value": "commercial",
+    "confident": true,
+    "quote": "Клас на използване: 33 (търговска употреба)"
+   }
+  }
+ },
+ "tapibel-groove-brick": {
+  "variantIds": [
+   "item-10684"
+  ],
+  "facts": {
+   "durability": {
+    "value": "commercial",
+    "confident": true,
+    "quote": "Клас на използване: 33 (интензивна употреба)"
+   }
+  }
+ },
+ "tapibel-hexagon-art": {
+  "variantIds": [
+   "item-10685"
+  ],
+  "facts": {
+   "durability": {
+    "value": "family",
+    "confident": false,
+    "quote": "Клас на използване: 32 на ролка, 33 на плочи"
+   }
+  }
+ },
+ "tapibel-matera": {
+  "variantIds": [
+   "item-10686"
+  ],
+  "facts": {
+   "durability": {
+    "value": "commercial",
+    "confident": true,
+    "quote": "Клас на използване: 33 (интензивна употреба)"
+   }
+  }
+ },
+ "tapibel-matera-primo": {
+  "variantIds": [
+   "item-10687"
+  ],
+  "facts": {
+   "durability": {
+    "value": "commercial",
+    "confident": true,
+    "quote": "Клас на използване: 33 (интензивна употреба)"
+   }
+  }
+ },
+ "tapibel-medina": {
+  "variantIds": [
+   "item-10688"
+  ],
+  "facts": {
+   "durability": {
+    "value": "commercial",
+    "confident": true,
+    "quote": "Клас на използване: 33 (интензивна употреба)"
+   }
+  }
+ },
+ "tapibel-opal": {
+  "variantIds": [
+   "item-10689"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": false,
+    "quote": "Клас на използване: 22+"
+   }
+  }
+ },
+ "tapibel-saphir": {
+  "variantIds": [
+   "item-10690"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": false,
+    "quote": "Клас на използване: 22+"
+   }
+  }
+ },
+ "tapibel-sienna-nature": {
+  "variantIds": [
+   "item-10691"
+  ],
+  "facts": {
+   "durability": {
+    "value": "commercial",
+    "confident": true,
+    "quote": "Клас на използване: 33 (интензивна търговска употреба)"
+   }
+  }
+ },
+ "tapibel-soneva": {
+  "variantIds": [
+   "item-10692"
+  ],
+  "facts": {
+   "durability": {
+    "value": "commercial",
+    "confident": true,
+    "quote": "Клас на използване: 33 (интензивна употреба)"
+   }
+  }
+ },
+ "gerflor-taralay-impression-hop": {
+  "variantIds": [
+   "item-10693"
+  ],
+  "facts": {
+   "durability": {
+    "value": "commercial",
+    "confident": true,
+    "quote": "Клас (търговски и обществени): 34"
+   }
+  }
+ },
+ "gerflor-tarasafe-compact-design": {
+  "variantIds": [
+   "item-10694"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "bathroom",
+    "confident": true,
+    "quote": "за помещения с всякакъв трафик и за мокри помещения"
+   }
+  }
+ },
+ "gerflor-tarasafe-ultra-compact-sparclean": {
+  "variantIds": [
+   "item-10695"
+  ],
+  "facts": {
+   "durability": {
+    "value": "commercial",
+    "confident": true,
+    "quote": "Клас (търговски и обществени): 34"
+   }
+  }
+ },
+ "gerflor-mipolam-ec": {
+  "variantIds": [
+   "item-10696"
+  ],
+  "facts": {
+   "durability": {
+    "value": "commercial",
+    "confident": true,
+    "quote": "Клас (търговски и обществени): 34"
+   }
+  }
+ },
+ "gerflor-nerok-55": {
+  "variantIds": [
+   "item-10697"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "gerflor-gti-max-cleantech": {
+  "variantIds": [
+   "item-10698"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "bathroom",
+    "confident": false,
+    "quote": "Плочите образуват водоплътна система"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "Формат: квадратни плочи"
+   }
+  }
+ },
+ "gerflor-gti-max-neoconnect": {
+  "variantIds": [
+   "item-10699"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "Формат: квадратни плочи"
+   }
+  }
+ },
+ "gerflor-gti-pure-neoconnect": {
+  "variantIds": [
+   "item-10700"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "Формат: квадратни плочи"
+   }
+  }
+ },
+ "gerflor-tarastep-pro": {
+  "variantIds": [
+   "item-10701"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "gerflor-dlw-marmorette": {
+  "variantIds": [
+   "item-10702"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "gerflor-dlw-colorette": {
+  "variantIds": [
+   "item-10703"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "gerflor-dlw-uni-walton": {
+  "variantIds": [
+   "item-10704"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "gerflor-dlw-lino-art": {
+  "variantIds": [
+   "item-10705"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "gerflor-dlw-linodur": {
+  "variantIds": [
+   "item-10706"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "gerflor-recreation-45": {
+  "variantIds": [
+   "item-10707"
+  ],
+  "facts": {}
+ },
+ "gerflor-attraction-connect": {
+  "variantIds": [
+   "item-10709"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "Формат: квадратни плочи"
+   }
+  }
+ },
+ "gerflor-armonia": {
+  "variantIds": [
+   "item-10710"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "Armonia са мокетните плочи 50 × 50 см на Gerflor"
+   },
+   "durability": {
+    "value": "commercial",
+    "confident": false,
+    "quote": "клас 33 за интензивен търговски трафик"
+   }
+  }
+ },
+ "gerflor-creation-evo": {
+  "variantIds": [
+   "item-10711"
+  ],
+  "facts": {
+   "durability": {
+    "value": "commercial",
+    "confident": true,
+    "quote": "Клас (търговски и обществени): 34"
+   }
+  }
+ },
+ "gerflor-creation-40": {
+  "variantIds": [
+   "item-10712"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "tarkett-iq-granit-acoustic": {
+  "variantIds": [
+   "item-10713"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   }
+  }
+ },
+ "tarkett-iq-granit-sd": {
+  "variantIds": [
+   "item-10714"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   }
+  }
+ },
+ "tarkett-iq-megalit": {
+  "variantIds": [
+   "item-10715"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   }
+  }
+ },
+ "tarkett-iq-eminent": {
+  "variantIds": [
+   "item-10716"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   }
+  }
+ },
+ "tarkett-iq-surface": {
+  "variantIds": [
+   "item-10717"
+  ],
+  "facts": {}
+ },
+ "tarkett-primo-safe-t": {
+  "variantIds": [
+   "item-10718"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   }
+  }
+ },
+ "tarkett-iconik": {
+  "variantIds": [
+   "item-10719"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "tarkett-granit-safe-t": {
+  "variantIds": [
+   "item-10720"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "moisture": {
+    "value": "bathroom",
+    "confident": true,
+    "quote": "Granit Safe.T е противоплъзгаща PVC настилка за мокри помещения с голям трафик"
+   }
+  }
+ },
+ "tarkett-safetred-universal-r11": {
+  "variantIds": [
+   "item-10721"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "moisture": {
+    "value": "kitchen",
+    "confident": true,
+    "quote": "Подходяща е за помещения с честа влага, като професионални кухни, болници и магазини"
+   }
+  }
+ },
+ "tarkett-acczent-excellence-genius-70": {
+  "variantIds": [
+   "item-10722"
+  ],
+  "facts": {}
+ },
+ "tarkett-granit-multisafe": {
+  "variantIds": [
+   "item-10723"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "moisture": {
+    "value": "bathroom",
+    "confident": true,
+    "quote": "за училища, болници и обществени бани и душове"
+   }
+  }
+ },
+ "tarkett-iq-toro-sc": {
+  "variantIds": [
+   "item-10724"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   }
+  }
+ },
+ "tarkett-eclipse-premium": {
+  "variantIds": [
+   "item-10725"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   }
+  }
+ },
+ "tarkett-iq-granit": {
+  "variantIds": [
+   "item-10726"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   }
+  }
+ },
+ "tarkett-primo-premium": {
+  "variantIds": [
+   "item-10727"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   }
+  }
+ },
+ "tarkett-iq-natural": {
+  "variantIds": [
+   "item-10728"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   }
+  }
+ },
+ "tarkett-standard-plus": {
+  "variantIds": [
+   "item-10729"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   }
+  }
+ },
+ "tarkett-veneto": {
+  "variantIds": [
+   "item-10730"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "tarkett-style-elle": {
+  "variantIds": [
+   "item-10731"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "tarkett-style-emme": {
+  "variantIds": [
+   "item-10732"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "tarkett-etrusco": {
+  "variantIds": [
+   "item-10733"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "tarkett-trentino": {
+  "variantIds": [
+   "item-10734"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "tarkett-originale": {
+  "variantIds": [
+   "item-10735"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "tarkett-linosport": {
+  "variantIds": [
+   "item-10736"
+  ],
+  "facts": {}
+ },
+ "tarkett-lumaflex-energy": {
+  "variantIds": [
+   "item-10737"
+  ],
+  "facts": {}
+ },
+ "tarkett-multiflex-m": {
+  "variantIds": [
+   "item-10738"
+  ],
+  "facts": {}
+ },
+ "tarkett-proflex-m": {
+  "variantIds": [
+   "item-10739"
+  ],
+  "facts": {}
+ },
+ "tarkett-touchdown": {
+  "variantIds": [
+   "item-10740"
+  ],
+  "facts": {}
+ },
+ "tarkett-id-classics-click-ultimate-55": {
+  "variantIds": [
+   "item-10741"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "tarkett-id-classics-loose-lay-55": {
+  "variantIds": [
+   "item-10742"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "tarkett-id-naturals-click-ultimate-55": {
+  "variantIds": [
+   "item-10743"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "tarkett-id-naturals-loose-lay-55": {
+  "variantIds": [
+   "item-10744"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "tarkett-modulart-70": {
+  "variantIds": [
+   "item-10745"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "tarkett-real-spc-50": {
+  "variantIds": [
+   "item-10746"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "tarkett-ideal-spc-50": {
+  "variantIds": [
+   "item-10747"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "tarkett-deal-spc-30": {
+  "variantIds": [
+   "item-10748"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "tarkett-id-tilt": {
+  "variantIds": [
+   "item-10749"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "tarkett-id-mixonomi": {
+  "variantIds": [
+   "item-10750"
+  ],
+  "facts": {
+   "underfloorHeating": {
+    "value": true,
+    "confident": true,
+    "quote": "Подово отопление: подходяща (до 27 °C)"
+   },
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   },
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "колекция модулни LVT плочки за архитекти и дизайнери"
+   }
+  }
+ },
+ "desso-airmaster-nazca-gold": {
+  "variantIds": [
+   "item-10751"
+  ],
+  "facts": {}
+ },
+ "desso-airmaster-salina-gold": {
+  "variantIds": [
+   "item-10752"
+  ],
+  "facts": {}
+ },
+ "desso-airmaster-tierra-gold": {
+  "variantIds": [
+   "item-10753"
+  ],
+  "facts": {}
+ },
+ "desso-emerge": {
+  "variantIds": [
+   "item-10754"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "desso-enlaced": {
+  "variantIds": [
+   "item-10755"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "desso-evolve": {
+  "variantIds": [
+   "item-10756"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "desso-tactile-craft-1": {
+  "variantIds": [
+   "item-10757"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "desso-tactile-craft-2": {
+  "variantIds": [
+   "item-10758"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "desso-tactile-craft-3": {
+  "variantIds": [
+   "item-10759"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "desso-shape": {
+  "variantIds": [
+   "item-10760"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "desso-solid": {
+  "variantIds": [
+   "item-10761"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "desso-defend": {
+  "variantIds": [
+   "item-10762"
+  ],
+  "facts": {}
+ },
+ "desso-axminster": {
+  "variantIds": [
+   "item-10768"
+  ],
+  "facts": {}
+ },
+ "desso-bonaparte-chinchilla": {
+  "variantIds": [
+   "item-10769"
+  ],
+  "facts": {}
+ },
+ "desso-palatino-broadloom": {
+  "variantIds": [
+   "item-10770"
+  ],
+  "facts": {}
+ },
+ "desso-parade-excellent": {
+  "variantIds": [
+   "item-10771"
+  ],
+  "facts": {}
+ },
+ "desso-parade-finesse": {
+  "variantIds": [
+   "item-10772"
+  ],
+  "facts": {}
+ },
+ "desso-parade-palesse": {
+  "variantIds": [
+   "item-10773"
+  ],
+  "facts": {}
+ },
+ "desso-parade-soft-sensation": {
+  "variantIds": [
+   "item-10774"
+  ],
+  "facts": {
+   "durability": {
+    "value": "bedroom",
+    "confident": true,
+    "quote": "Клас (жилищни помещения): 23"
+   }
+  }
+ },
+ "desso-parade-touch": {
+  "variantIds": [
+   "item-10775"
+  ],
+  "facts": {}
+ },
+ "desso-essence-broadloom": {
+  "variantIds": [
+   "item-10776"
+  ],
+  "facts": {}
+ },
+ "grabo-supreme": {
+  "variantIds": [
+   "item-10824"
+  ],
+  "facts": {}
+ },
+ "grabo-jive": {
+  "variantIds": [
+   "item-10825"
+  ],
+  "facts": {}
+ },
+ "grabo-plie": {
+  "variantIds": [
+   "item-10826"
+  ],
+  "facts": {}
+ },
+ "grabo-ballerina": {
+  "variantIds": [
+   "item-10827"
+  ],
+  "facts": {}
+ },
+ "grabo-broadway-20": {
+  "variantIds": [
+   "item-10828"
+  ],
+  "facts": {}
+ },
+ "grabo-las-vegas-lux": {
+  "variantIds": [
+   "item-10829"
+  ],
+  "facts": {}
+ },
+ "grabo-strongair-elite": {
+  "variantIds": [
+   "item-10830"
+  ],
+  "facts": {}
+ },
+ "grabo-springair-elite": {
+  "variantIds": [
+   "item-10831"
+  ],
+  "facts": {}
+ },
+ "grabo-jumpair-elite": {
+  "variantIds": [
+   "item-10832"
+  ],
+  "facts": {}
+ },
+ "grabo-combiflex": {
+  "variantIds": [
+   "item-10834"
+  ],
+  "facts": {}
+ },
+ "kraiburg-sportec-powerturf": {
+  "variantIds": [
+   "item-10836"
+  ],
+  "facts": {}
+ },
+ "kraiburg-sportec-standard-2-0": {
+  "variantIds": [
+   "item-10837"
+  ],
+  "facts": {}
+ },
+ "kraiburg-sportec-uni-versa-sandwich": {
+  "variantIds": [
+   "item-10838"
+  ],
+  "facts": {}
+ },
+ "kraiburg-sportec-uni-classic-sandwich": {
+  "variantIds": [
+   "item-10839"
+  ],
+  "facts": {}
+ },
+ "kraiburg-sportec-puzzle-2-0": {
+  "variantIds": [
+   "item-10840"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "подвижна каучукова настилка на пъзел плочи"
+   }
+  }
+ },
+ "kraiburg-sportec-fusion": {
+  "variantIds": [
+   "item-10841"
+  ],
+  "facts": {}
+ },
+ "kraiburg-sportec-trend": {
+  "variantIds": [
+   "item-10842"
+  ],
+  "facts": {}
+ },
+ "kraiburg-sportec-premium": {
+  "variantIds": [
+   "item-10843"
+  ],
+  "facts": {}
+ },
+ "kraiburg-sportec-standard-ld": {
+  "variantIds": [
+   "item-10844"
+  ],
+  "facts": {}
+ },
+ "kraiburg-sportec-mountain": {
+  "variantIds": [
+   "item-10846"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "каучукова настилка на плочи за ски курорти"
+   }
+  }
+ },
+ "kraiburg-sportec-reva": {
+  "variantIds": [
+   "item-10847"
+  ],
+  "facts": {}
+ },
+ "kraiburg-sportec-black-sprint": {
+  "variantIds": [
+   "item-10848"
+  ],
+  "facts": {}
+ },
+ "kraiburg-sportec-icemat": {
+  "variantIds": [
+   "item-10849"
+  ],
+  "facts": {
+   "plankKind": {
+    "value": "tile",
+    "confident": true,
+    "quote": "здрава каучукова плоча пъзел с вулканизирана повърхност"
+   }
+  }
+ },
+ "kraiburg-sportec-multi-pavers": {
+  "variantIds": [
+   "item-10850"
+  ],
+  "facts": {}
+ },
+ "kraiburg-sportec-uni-classic": {
+  "variantIds": [
+   "item-10851",
+   "item-10853"
+  ],
+  "facts": {}
+ },
+ "kraiburg-sportec-purcolor": {
+  "variantIds": [
+   "item-10852"
+  ],
+  "facts": {}
+ },
+ "form-at-wood-hexago": {
+  "variantIds": [
+   "item-12631",
+   "item-12632",
+   "item-12633",
+   "item-12634",
+   "item-12635",
+   "item-12636"
+  ],
+  "facts": {}
+ },
+ "form-at-wood-mapao": {
+  "variantIds": [
+   "item-12637",
+   "item-12638",
+   "item-12639",
+   "item-12640"
+  ],
+  "facts": {}
+ },
+ "form-at-wood-designer": {
+  "variantIds": [
+   "item-12641"
+  ],
+  "facts": {}
+ },
+ "form-at-wood-smooth-3d": {
+  "variantIds": [
+   "item-12642",
+   "item-12643",
+   "item-12653"
+  ],
+  "facts": {}
+ },
+ "form-at-wood-flow": {
+  "variantIds": [
+   "item-12644",
+   "item-12645",
+   "item-12649"
+  ],
+  "facts": {}
+ },
+ "form-at-wood-edge-3d": {
+  "variantIds": [
+   "item-12646",
+   "item-12647",
+   "item-12648"
+  ],
+  "facts": {}
+ },
+ "form-at-wood-flat-2d": {
+  "variantIds": [
+   "item-12650",
+   "item-12651",
+   "item-12652"
+  ],
+  "facts": {}
+ },
+ "murso-accessories": {
+  "variantIds": [
+   "item-12720",
+   "item-12721",
+   "item-12722",
+   "item-12723"
+  ],
+  "facts": {}
+ },
+ "murso-thalia": {
+  "variantIds": [
+   "item-12724",
+   "item-12725",
+   "item-12726",
+   "item-12727",
+   "item-12728",
+   "item-12729",
+   "item-12730",
+   "item-12731",
+   "item-12732",
+   "item-12733",
+   "item-12734",
+   "item-12735",
+   "item-12736",
+   "item-12737"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "kitchen",
+    "confident": false,
+    "quote": "Устойчива на вода"
+   }
+  }
+ },
+ "murso-soft": {
+  "variantIds": [
+   "item-12738",
+   "item-12739",
+   "item-12740",
+   "item-12741",
+   "item-12742",
+   "item-12743",
+   "item-12744",
+   "item-12745",
+   "item-12746",
+   "item-12747",
+   "item-12748",
+   "item-12749",
+   "item-12750",
+   "item-12751",
+   "item-12752",
+   "item-12753",
+   "item-12754",
+   "item-12755",
+   "item-12756",
+   "item-12757",
+   "item-12758",
+   "item-12759",
+   "item-12760",
+   "item-12761",
+   "item-12762",
+   "item-12763",
+   "item-12764",
+   "item-12765",
+   "item-12766",
+   "item-12767",
+   "item-12768",
+   "item-12769",
+   "item-12770",
+   "item-12771",
+   "item-12772",
+   "item-12773",
+   "item-12774",
+   "item-12775",
+   "item-12776",
+   "item-12777",
+   "item-12778",
+   "item-12779",
+   "item-12780",
+   "item-12781",
+   "item-12782",
+   "item-12783",
+   "item-12784",
+   "item-12785",
+   "item-12786",
+   "item-12787",
+   "item-12788",
+   "item-12789",
+   "item-12790",
+   "item-12791",
+   "item-12792",
+   "item-12793",
+   "item-12794",
+   "item-12795",
+   "item-12796",
+   "item-12797",
+   "item-12798",
+   "item-12799",
+   "item-12800",
+   "item-12801",
+   "item-12802",
+   "item-12803",
+   "item-12804",
+   "item-12805"
+  ],
+  "facts": {}
+ },
+ "murso-stone-touch-flex": {
+  "variantIds": [
+   "item-12806",
+   "item-12807",
+   "item-12808",
+   "item-12809",
+   "item-12810",
+   "item-12811"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "kitchen",
+    "confident": false,
+    "quote": "Устойчив на вода"
+   }
+  }
+ },
+ "murso-gypsum-3d": {
+  "variantIds": [
+   "item-12812",
+   "item-12813",
+   "item-12814",
+   "item-12815",
+   "item-12816",
+   "item-12817",
+   "item-12818",
+   "item-12819",
+   "item-12820",
+   "item-12821",
+   "item-12822"
+  ],
+  "facts": {
+   "moisture": {
+    "value": "kitchen",
+    "confident": false,
+    "quote": "Устойчив на влага и огън"
+   }
+  }
+ },
+ "murso-stone-line": {
+  "variantIds": [
+   "item-12823",
+   "item-12824",
+   "item-12825"
+  ],
+  "facts": {}
+ },
+ "murso-kids": {
+  "variantIds": [
+   "item-12843",
+   "item-12844",
+   "item-12845",
+   "item-12846",
+   "item-12847"
+  ],
+  "facts": {}
+ }
+}

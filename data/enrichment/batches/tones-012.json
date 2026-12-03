@@ -1,0 +1,402 @@
+[
+ {
+  "id": "item-4745",
+  "series": "Skema Palladio",
+  "name": "SKEMA PALLADIO ROVERE MIRA RUSTICO 185/1850-2150-2350/15 4V 1358",
+  "thumb": "D:/dev-cache/tone-thumbs/item-4745.jpg",
+  "measured": "dark — L 42 · C 16.5 · разсейване 9 · квадрати 3",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-4747",
+  "series": "Skema Palladio",
+  "name": "SKEMA PALLADIO ROVERE MIRA RUSTICO 145/1850-2150/11 4V 1358",
+  "thumb": "D:/dev-cache/tone-thumbs/item-4747.jpg",
+  "measured": "natural — L 42.3 · C 16.5 · разсейване 10 · квадрати 3",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-4379",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCКO SPC TILES INDUSTRIAL COAST EVOKE OAK K365",
+  "thumb": "D:/dev-cache/tone-thumbs/item-4379.jpg",
+  "measured": "natural — L 46.7 · C 14.5 · разсейване 50 · квадрати 18",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4380",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCКO SPC TILES INDUSTRIAL NATIVE STEEL R120",
+  "thumb": "D:/dev-cache/tone-thumbs/item-4380.jpg",
+  "measured": "dark — L 40.6 · C 3.5 · разсейване 52 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4384",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH SATIN SILK ROAD R254",
+  "thumb": "D:/dev-cache/tone-thumbs/item-4384.jpg",
+  "measured": "grey — L 51.9 · C 5.3 · разсейване 59 · квадрати 39",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4385",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH SATIN VILLA AUGUSTA R255",
+  "thumb": "D:/dev-cache/tone-thumbs/item-4385.jpg",
+  "measured": "grey — L 66.9 · C 8.4 · разсейване 55 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4386",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH SATIN MEDUSA BRONZE R266",
+  "thumb": "D:/dev-cache/tone-thumbs/item-4386.jpg",
+  "measured": "dark — L 40.7 · C 11.8 · разсейване 48 · квадрати 32",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4387",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH SATIN CASA TIGRIS R257",
+  "thumb": "D:/dev-cache/tone-thumbs/item-4387.jpg",
+  "measured": "grey — L 50.2 · C 8.9 · разсейване 12 · квадрати 4",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-4388",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH SATIN KASBAH GREEN R264",
+  "thumb": "D:/dev-cache/tone-thumbs/item-4388.jpg",
+  "measured": "dark — L 41.3 · C 5.2 · разсейване 55 · квадрати 44",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4391",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH SATIN URBAN GRID R267",
+  "thumb": "D:/dev-cache/tone-thumbs/item-4391.jpg",
+  "measured": "grey — L 48.7 · C 3.3 · разсейване 74 · квадрати 53",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4392",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH SATIN VELORA R262",
+  "thumb": "D:/dev-cache/tone-thumbs/item-4392.jpg",
+  "measured": "grey — L 53.5 · C 6.1 · разсейване 67 · квадрати 57",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4393",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH TERRAQUAD R260",
+  "thumb": "D:/dev-cache/tone-thumbs/item-4393.jpg",
+  "measured": "light — L 62.8 · C 10.1 · разсейване 47 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4394",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH TRAVERTINE ORTIGIA R259",
+  "thumb": "D:/dev-cache/tone-thumbs/item-4394.jpg",
+  "measured": "grey — L 55.8 · C 6.3 · разсейване 44 · квадрати 28",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4395",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH LORENTO NOIR R258",
+  "thumb": "D:/dev-cache/tone-thumbs/item-4395.jpg",
+  "measured": "dark — L 38.5 · C 2.9 · разсейване 54 · квадрати 40",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4397",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH NEBULOUS BLACK R261",
+  "thumb": "D:/dev-cache/tone-thumbs/item-4397.jpg",
+  "measured": "dark — L 36.8 · C 6.9 · разсейване 54 · квадрати 22",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12826",
+  "series": "Murso Stone Touch",
+  "name": "MURSO GYPSUM WALL PANEL STONE TOUCH SANTERO G3 MODULAR 600/1200/60 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12826.jpg",
+  "measured": "natural — L 56.2 · C 13.2 · разсейване 56 · квадрати 40",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12827",
+  "series": "Murso Stone Touch",
+  "name": "MURSO GYPSUM WALL PANEL STONE TOUCH SANTERO G2 MODULAR WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12827.jpg",
+  "measured": "dark — L 38.8 · C 10.7 · разсейване 59 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12828",
+  "series": "Murso Stone Touch",
+  "name": "MURSO GYPSUM WALL PANEL STONE TOUCH SANTERO G1 600/1200/35 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12828.jpg",
+  "measured": "grey — L 63.3 · C 7.2 · разсейване 61 · квадрати 50",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12829",
+  "series": "Murso Stone Touch",
+  "name": "MURSO GYPSUM WALL PANEL STONE TOUCH SANTERO GH-B 800/1300/45 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12829.jpg",
+  "measured": "natural — L 48.2 · C 11.9 · разсейване 49 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12830",
+  "series": "Murso Stone Touch",
+  "name": "MURSO GYPSUM WALL PANEL STONE TOUCH SANTERO GH-A 800/1300/45 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12830.jpg",
+  "measured": "natural — L 45.8 · C 12 · разсейване 50 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12831",
+  "series": "Murso Stone Touch",
+  "name": "MURSO GYPSUM WALL PANEL STONE TOUCH SANTERO GH 800/2600/45 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12831.jpg",
+  "measured": "grey — L 45.8 · C 6.5 · разсейване 74 · квадрати 38",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12832",
+  "series": "Murso Stone Touch",
+  "name": "MURSO GYPSUM WALL PANEL STONE TOUCH MAGMA M3 600/2900/50 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12832.jpg",
+  "measured": "dark — L 31.9 · C 9.2 · разсейване 57 · квадрати 33",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12833",
+  "series": "Murso Stone Touch",
+  "name": "MURSO GYPSUM WALL PANEL STONE TOUCH MAGMA M2 600/2900/50 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12833.jpg",
+  "measured": "grey — L 73.8 · C 0.7 · разсейване 45 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12834",
+  "series": "Murso Stone Touch",
+  "name": "MURSO GYPSUM WALL PANEL STONE TOUCH MAGMA M1 600/2900/50 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12834.jpg",
+  "measured": "natural — L 52.7 · C 14.5 · разсейване 47 · квадрати 37",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12835",
+  "series": "Murso Stone Touch",
+  "name": "MURSO WALL PANEL STONE TOUCH SANTERO R4 600/2900/45 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12835.jpg",
+  "measured": "natural — L 46 · C 11 · разсейване 60 · квадрати 41",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12836",
+  "series": "Murso Stone Touch",
+  "name": "MURSO WALL PANEL STONE TOUCH SANTERO R3 600/2900/45 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12836.jpg",
+  "measured": "grey — L 73 · C 0.1 · разсейване 38 · квадрати 13",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12837",
+  "series": "Murso Stone Touch",
+  "name": "MURSO WALL PANEL STONE TOUCH SANTERO R2 600/2900/45 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12837.jpg",
+  "measured": "grey — L 74.5 · C 0.3 · разсейване 38 · квадрати 12",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12838",
+  "series": "Murso Stone Touch",
+  "name": "MURSO WALL PANEL STONE TOUCH SANTERO R1 600/2900/45 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12838.jpg",
+  "measured": "grey — L 77.4 · C 0.2 · разсейване 40 · квадрати 11",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12839",
+  "series": "Murso Stone Touch",
+  "name": "MURSO WALL PANEL STONE TOUCH SANTERO T3 600/2900/50 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12839.jpg",
+  "measured": "white — L 92.1 · C 0.3 · разсейване 27 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12840",
+  "series": "Murso Stone Touch",
+  "name": "MURSO WALL PANEL STONE TOUCH SANTERO T2 600/2900/50 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12840.jpg",
+  "measured": "grey — L 77.4 · C 0.1 · разсейване 38 · квадрати 13",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12841",
+  "series": "Murso Stone Touch",
+  "name": "MURSO WALL PANEL STONE TOUCH SANTERO T1 600/2900/50 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12841.jpg",
+  "measured": "natural — L 57.8 · C 14.3 · разсейване 47 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12842",
+  "series": "Murso Stone Touch",
+  "name": "MURSO WALL PANEL STONE TOUCH SANTERO H1 800/2600/40 WHITE PRIMER",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12842.jpg",
+  "measured": "grey — L 65.3 · C 8 · разсейване 35 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12655",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM CLICK BOX 208 SHELF BLACK RAL9005",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12655.jpg",
+  "measured": "grey — L 72.3 · C 2.6 · разсейване 25 · квадрати 13",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12656",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM MINI HANGER BLACK RAL9005",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12656.jpg",
+  "measured": "grey — L 62.7 · C 2 · разсейване 66 · квадрати 33",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12657",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM FREDDO 3D BLOCKS SET 36 PCS WHITE RAL9003",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12657.jpg",
+  "measured": "grey — L 72.3 · C 3.2 · разсейване 29 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12658",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM ARCO 3D BLOCKS SET 36 PCS BLACK RAL9005",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12658.jpg",
+  "measured": "grey — L 80.9 · C 0 · разсейване 82 · квадрати 56",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12659",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM MILO 3D BLOCKS SET 36 PCS BLACK RAL9005",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12659.jpg",
+  "measured": "grey — L 72.2 · C 6.8 · разсейване 42 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12660",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM MILO 3D BLOCKS SET 36 PCS WHITE RAL9003",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12660.jpg",
+  "measured": "dark — L 28.1 · C 1.6 · разсейване 80 · квадрати 71",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12661",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM FREDDO 3D BLOCKS SET 6 PCS BLACK RAL9005",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12661.jpg",
+  "measured": "dark — L 40.6 · C 1.5 · разсейване 92 · квадрати 74",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12662",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM FREDDO 3D BLOCKS SET 6 PCS WHITE RAL9003",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12662.jpg",
+  "measured": "grey — L 68.8 · C 3.7 · разсейване 33 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12663",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM ARCO 3D BLOCKS SET 6 PCS BLACK RAL9005",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12663.jpg",
+  "measured": "grey — L 77.7 · C 4.1 · разсейване 35 · квадрати 21",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12664",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM ARCO 3D BLOCKS SET 6 PCS WHITE RAL9003",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12664.jpg",
+  "measured": "grey — L 80 · C 2.4 · разсейване 25 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12665",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM MILO 3D BLOCKS SET 6 PCS BLACK RAL9005",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12665.jpg",
+  "measured": "grey — L 59.2 · C 2.8 · разсейване 59 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12666",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 5 500/700/18 NATURAL CREAM",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12666.jpg",
+  "measured": "grey — L 78.9 · C 4.4 · разсейване 31 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12668",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 5 350/500/18 SMOKEY GREY",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12668.jpg",
+  "measured": "grey — L 75.5 · C 1.6 · разсейване 80 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12669",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 4 500/700/18 NATURAL CREAM",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12669.jpg",
+  "measured": "grey — L 70.3 · C 9.1 · разсейване 51 · квадрати 33",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12670",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 4 500/700/18 MILKY GREY",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12670.jpg",
+  "measured": "dark — L 26.1 · C 2.9 · разсейване 52 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12671",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 4 500/700/18 BIANCO",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12671.jpg",
+  "measured": "grey — L 72.4 · C 8.5 · разсейване 57 · квадрати 37",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12672",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 4 350/500/18 NATURAL CREAM",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12672.jpg",
+  "measured": "grey — L 75.3 · C 5.9 · разсейване 52 · квадрати 39",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12673",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 4 350/500/18 BIANCO",
+  "thumb": "D:/dev-cache/tone-thumbs/item-12673.jpg",
+  "measured": "white — L 87.8 · C 1.3 · разсейване 20 · квадрати 9",
+  "why": "на границата между два тона"
+ }
+]

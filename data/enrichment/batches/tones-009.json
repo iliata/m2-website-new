@@ -1,0 +1,402 @@
+[
+ {
+  "id": "item-6",
+  "series": "Balterio Vitality Jumbo Aqua",
+  "name": "BALTERIO VITALITY JUMBO AQUA 4V 8mm OAK GARDA JUM00391APL",
+  "thumb": "D:/dev-cache/tone-thumbs/item-6.jpg",
+  "measured": "light — L 63.8 · C 18.2 · разсейване 10 · квадрати 2",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-7",
+  "series": "Balterio Vitality Jumbo Aqua",
+  "name": "BALTERIO VITALITY JUMBO AQUA 4V 8mm OAK TAYLOR JUM00221APL",
+  "thumb": "D:/dev-cache/tone-thumbs/item-7.jpg",
+  "measured": "natural — L 65.2 · C 27.6 · разсейване 12 · квадрати 4",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-64",
+  "series": "Balterio Vitality Superb Aqua",
+  "name": "BALTERIO VITALITY SUPERB AQUA 4V 10mm OAK VANCOUVER SPR00571AP",
+  "thumb": "D:/dev-cache/tone-thumbs/item-64.jpg",
+  "measured": "light — L 66.9 · C 21.7 · разсейване 8 · квадрати 1",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-69",
+  "series": "Balterio Vitality Stayle Aqua Protect",
+  "name": "BALTERIO VITALITY S.A.P. 4V 8mm OAK NEWPORT STY00567AP",
+  "thumb": "D:/dev-cache/tone-thumbs/item-69.jpg",
+  "measured": "natural — L 63.4 · C 26.3 · разсейване 10 · квадрати 3",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-79",
+  "series": "Balterio Vitality Stayle Aqua Protect",
+  "name": "BALTERIO VITALITY S.A.P. 4V 8mm OAK BRANDON STY00175AP",
+  "thumb": "D:/dev-cache/tone-thumbs/item-79.jpg",
+  "measured": "light — L 66.5 · C 28.8 · разсейване 14 · квадрати 5",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-84",
+  "series": "Berry Alloc Cadenza",
+  "name": "BERRY ALLOC CADENZA 4V ALLEGRO DARK BROWN 1613/62001918",
+  "thumb": "D:/dev-cache/tone-thumbs/item-84.jpg",
+  "measured": "natural — L 58.5 · C 15.6 · разсейване 15 · квадрати 5",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-107",
+  "series": "Berry Alloc Chateau Hidro",
+  "name": "BERRY ALLOC CHATEAU HIDRO + 4V JAVA NATURAL B 62002717/B7307",
+  "thumb": "D:/dev-cache/tone-thumbs/item-107.jpg",
+  "measured": "natural — L 63.5 · C 34.7 · разсейване 16 · квадрати 4",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-130",
+  "series": "Berry Alloc Trendline",
+  "name": "BERRY ALLOC TRENDLINE 4V FIJI OAK B7206/62002270",
+  "thumb": "D:/dev-cache/tone-thumbs/item-130.jpg",
+  "measured": "natural — L 58.3 · C 14.8 · разсейване 20 · квадрати 5",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-146",
+  "series": "Skema K-Uno Hydro Plus",
+  "name": "SKEMA K-UNO HYDRO PLUS 4V ROVERE MEXICO 532",
+  "thumb": "D:/dev-cache/tone-thumbs/item-146.jpg",
+  "measured": "natural — L 52.3 · C 21 · разсейване 23 · квадрати 11",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-148",
+  "series": "Skema K-Uno Hydro Plus",
+  "name": "SKEMA K-UNO HYDRO PLUS 4V ROVERE ARIZONA 530",
+  "thumb": "D:/dev-cache/tone-thumbs/item-148.jpg",
+  "measured": "light — L 66.8 · C 30.6 · разсейване 15 · квадрати 6",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-150",
+  "series": "Skema K-Uno Hydro Plus",
+  "name": "SKEMA K-UNO HYDRO PLUS 4V ROVERE LATINO 527",
+  "thumb": "D:/dev-cache/tone-thumbs/item-150.jpg",
+  "measured": "natural — L 58 · C 17.2 · разсейване 20 · квадрати 9",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-153",
+  "series": "Skema Prestige L Hydro",
+  "name": "SKEMA PRESTIGE L HYDRO 4V EAGLE OAK 291",
+  "thumb": "D:/dev-cache/tone-thumbs/item-153.jpg",
+  "measured": "light — L 67.8 · C 23.4 · разсейване 11 · квадрати 6",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-155",
+  "series": "Skema Prestige L Hydro",
+  "name": "SKEMA PRESTIGE L HYDRO 4V ROVERE SENESE 250",
+  "thumb": "D:/dev-cache/tone-thumbs/item-155.jpg",
+  "measured": "natural — L 65.9 · C 25.1 · разсейване 22 · квадрати 11",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-160",
+  "series": "Skema Prestige Gold Hydro",
+  "name": "SKEMA PRESTIGE GOLD HYDRO 4V SESAME OAK 370",
+  "thumb": "D:/dev-cache/tone-thumbs/item-160.jpg",
+  "measured": "natural — L 63 · C 23.6 · разсейване 16 · квадрати 2",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-167",
+  "series": "Skema Prestige Gold Hydro",
+  "name": "SKEMA PRESTIGE GOLD HYDRO 4V QUERCIA NATURALE 264",
+  "thumb": "D:/dev-cache/tone-thumbs/item-167.jpg",
+  "measured": "natural — L 63.2 · C 27.7 · разсейване 15 · квадрати 6",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-169",
+  "series": "Skema Prestige Gold Hydro",
+  "name": "SKEMA PRESTIGE GOLD HYDRO 4V QUERCIA MONTANA 257",
+  "thumb": "D:/dev-cache/tone-thumbs/item-169.jpg",
+  "measured": "light — L 66.8 · C 20.7 · разсейване 11 · квадрати 3",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-173",
+  "series": "Skema Prestige Gold Hydro",
+  "name": "SKEMA PRESTIGE GOLD HYDRO 4V ROVERE SOLE 139",
+  "thumb": "D:/dev-cache/tone-thumbs/item-173.jpg",
+  "measured": "natural — L 63.2 · C 33.5 · разсейване 18 · квадрати 8",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-176",
+  "series": "Skema Lumbertech Oil",
+  "name": "SKEMA LUMBERTECH OIL 270 2V NOCE REALE 1436",
+  "thumb": "D:/dev-cache/tone-thumbs/item-176.jpg",
+  "measured": "natural — L 54 · C 30.3 · разсейване 24 · квадрати 11",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-178",
+  "series": "Skema Lumbertech Oil",
+  "name": "SKEMA LUMBERTECH OIL 270 2V ROVERE CIRCEO 1434",
+  "thumb": "D:/dev-cache/tone-thumbs/item-178.jpg",
+  "measured": "natural — L 51.8 · C 21.9 · разсейване 26 · квадрати 11",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-181",
+  "series": "Skema Lumbertech Oil",
+  "name": "SKEMA LUMBERTECH OIL 270 2V ROVERE ADAMELLO 1430",
+  "thumb": "D:/dev-cache/tone-thumbs/item-181.jpg",
+  "measured": "natural — L 65.1 · C 42.4 · разсейване 27 · квадрати 8",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-184",
+  "series": "Skema Lumbertech Varnish",
+  "name": "SKEMA LUMBERTECH VARNISH 205 2V ROVERE ONTARIO 1452",
+  "thumb": "D:/dev-cache/tone-thumbs/item-184.jpg",
+  "measured": "light — L 66.2 · C 36.2 · разсейване 23 · квадрати 7",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-186",
+  "series": "Skema Lumbertech Varnish",
+  "name": "SKEMA LUMBERTECH VARNISH 270 2V ROVERE VALSESIA 1444",
+  "thumb": "D:/dev-cache/tone-thumbs/item-186.jpg",
+  "measured": "light — L 63.5 · C 15.8 · разсейване 25 · квадрати 4",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-190",
+  "series": "Skema Lumbertech Varnish",
+  "name": "SKEMA LUMBERTECH VARNISH 270 2V ROVERE ONTARIO 1440",
+  "thumb": "D:/dev-cache/tone-thumbs/item-190.jpg",
+  "measured": "light — L 66.2 · C 36.2 · разсейване 23 · квадрати 7",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-193",
+  "series": "Skema Lumbertech Varnish S700",
+  "name": "SKEMA LUMBERTECH VARNISH S700 NOCE CLASSICO SPINA 1450",
+  "thumb": "D:/dev-cache/tone-thumbs/item-193.jpg",
+  "measured": "natural — L 53.8 · C 30.2 · разсейване 24 · квадрати 11",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-194",
+  "series": "Skema Lumbertech Varnish S700",
+  "name": "SKEMA LUMBERTECH VARNISH S700 ROVERE VALSESIA SPINA 1449",
+  "thumb": "D:/dev-cache/tone-thumbs/item-194.jpg",
+  "measured": "light — L 63.1 · C 15.6 · разсейване 25 · квадрати 6",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-198",
+  "series": "Skema Lumbertech Varnish S700",
+  "name": "SKEMA LUMBERTECH VARNISH S700 ROVERE ONTARIO SPINA 1446",
+  "thumb": "D:/dev-cache/tone-thumbs/item-198.jpg",
+  "measured": "light — L 66.1 · C 36.1 · разсейване 23 · квадрати 7",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-204",
+  "series": "Tarkett Privilege Galloni",
+  "name": "TARKETT PRIVILEGE GALLONI OAK WHITE CHEVRON 120/600/15",
+  "thumb": "D:/dev-cache/tone-thumbs/item-204.jpg",
+  "measured": "light — L 68 · C 25.9 · разсейване 8 · квадрати 2",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-205",
+  "series": "Tarkett Privilege Nobile",
+  "name": "TARKETT PRIVILEGE NOBILE OAK SELECT WHITE 120/450-1800/15",
+  "thumb": "D:/dev-cache/tone-thumbs/item-205.jpg",
+  "measured": "light — L 67.6 · C 26.1 · разсейване 7 · квадрати 1",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-206",
+  "series": "Tarkett Privilege Nobile",
+  "name": "TARKETT PRIVILEGE NOBILE OAK SELECT 120/450-1800/15",
+  "thumb": "D:/dev-cache/tone-thumbs/item-206.jpg",
+  "measured": "natural — L 64.7 · C 29.7 · разсейване 9 · квадрати 2",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-3160",
+  "series": "Tarkett iD Pro Gen 55 Click",
+  "name": "LVT TARKETT iD PRO GEN 55 CLICK PLANKS OAK WARM NATURE 258803 005",
+  "thumb": "D:/dev-cache/tone-thumbs/item-3160.jpg",
+  "measured": "natural — L 63.1 · C 28.8 · разсейване 12 · квадрати 4",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-3161",
+  "series": "Tarkett iD Pro Gen 55 Click",
+  "name": "LVT TARKETT iD PRO GEN 55 CLICK PLANKS OAK PURE 258803 004",
+  "thumb": "D:/dev-cache/tone-thumbs/item-3161.jpg",
+  "measured": "light — L 67.8 · C 27.7 · разсейване 11 · квадрати 3",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-595",
+  "series": "Tarkett Salsa",
+  "name": "TARKETT SALSA OAK ROBUST WHITE BR PL FL 3S",
+  "thumb": "D:/dev-cache/tone-thumbs/item-595.jpg",
+  "measured": "natural — L 64.2 · C 24 · разсейване 17 · квадрати 5",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-597",
+  "series": "Tarkett Salsa",
+  "name": "TARKETT SALSA OAK SUPREME MATT BR PN FL",
+  "thumb": "D:/dev-cache/tone-thumbs/item-597.jpg",
+  "measured": "natural — L 60.7 · C 22 · разсейване 16 · квадрати 4",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-599",
+  "series": "Tarkett Salsa",
+  "name": "TARKETT SALSA OAK ELEGANT HIGH GLOSS BR HG FL",
+  "thumb": "D:/dev-cache/tone-thumbs/item-599.jpg",
+  "measured": "natural — L 63.5 · C 24.8 · разсейване 21 · квадрати 3",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-602",
+  "series": "Tarkett Salsa",
+  "name": "TARKETT SALSA OAK ELEGANT SHINY BR PL FL",
+  "thumb": "D:/dev-cache/tone-thumbs/item-602.jpg",
+  "measured": "natural — L 61.3 · C 22.2 · разсейване 15 · квадрати 3",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-2829",
+  "series": "Tarkett Salsa",
+  "name": "TARKETT SALSA OAK ORIGINAL HIGH GLOSS BR HG FL 3S",
+  "thumb": "D:/dev-cache/tone-thumbs/item-2829.jpg",
+  "measured": "natural — L 64.2 · C 24 · разсейване 17 · квадрати 5",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-2830",
+  "series": "Tarkett Salsa",
+  "name": "TARKETT SALSA OAK ORIGINAL SHINY BR PL FL 3S",
+  "thumb": "D:/dev-cache/tone-thumbs/item-2830.jpg",
+  "measured": "natural — L 62.6 · C 21.4 · разсейване 17 · квадрати 3",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-2831",
+  "series": "Tarkett Salsa",
+  "name": "TARKETT SALSA OAK ORIGINAL MATT BR PN FL 3S",
+  "thumb": "D:/dev-cache/tone-thumbs/item-2831.jpg",
+  "measured": "natural — L 62.5 · C 22.7 · разсейване 19 · квадрати 6",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-4021",
+  "series": "Tarkett Salsa",
+  "name": "TARKETT SALSA OAK NATURE BR PN TL 2283 OLD",
+  "thumb": "D:/dev-cache/tone-thumbs/item-4021.jpg",
+  "measured": "light — L 67.1 · C 35.6 · разсейване 31 · квадрати 7",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-634",
+  "series": "Tarkett Noble",
+  "name": "TARKETT NOBLE OAK RETRO 189/190-2025/2280",
+  "thumb": "D:/dev-cache/tone-thumbs/item-634.jpg",
+  "measured": "natural — L 62.1 · C 27.2 · разсейване 16 · квадрати 3",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-735",
+  "series": "Skema Star.K",
+  "name": "LVT SKEMA STAR.K CLICK 4V BARCELLONA 1205",
+  "thumb": "D:/dev-cache/tone-thumbs/item-735.jpg",
+  "measured": "natural — L 63.3 · C 29.3 · разсейване 18 · квадрати 6",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-740",
+  "series": "Skema Star.KR",
+  "name": "LVT SKEMA STAR.KR CLICK 4V ROVERE AUTENTICO 1216",
+  "thumb": "D:/dev-cache/tone-thumbs/item-740.jpg",
+  "measured": "natural — L 60.7 · C 20.7 · разсейване 18 · квадрати 8",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-761",
+  "series": "Skema Conne.X",
+  "name": "LVT SKEMA CONNE.X CLICK 4V ROVERE NORDICO 1139",
+  "thumb": "D:/dev-cache/tone-thumbs/item-761.jpg",
+  "measured": "natural — L 65.4 · C 32.9 · разсейване 23 · квадрати 4",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-762",
+  "series": "Skema Conne.X",
+  "name": "LVT SKEMA CONNE.X CLICK 4V ROVERE CONGO 1137",
+  "thumb": "D:/dev-cache/tone-thumbs/item-762.jpg",
+  "measured": "natural — L 47.4 · C 25.1 · разсейване 31 · квадрати 12",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-759",
+  "series": "Skema Star.KS",
+  "name": "LVT SKEMA STAR.KS CLICK 4V NANTES 1227",
+  "thumb": "D:/dev-cache/tone-thumbs/item-759.jpg",
+  "measured": "natural — L 62.1 · C 34.1 · разсейване 17 · квадрати 10",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-769",
+  "series": "Skema Star.Wood",
+  "name": "LVT SKEMA STAR.WOOD 5G 190/1900 CLICK 4V ROVERE WHISKY 1601",
+  "thumb": "D:/dev-cache/tone-thumbs/item-769.jpg",
+  "measured": "light — L 67.5 · C 33.1 · разсейване 13 · квадрати 4",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-775",
+  "series": "Skema Star.Wood",
+  "name": "LVT SKEMA STAR.WOOD 5G 190/1900 CLICK 4V ROVERE COGNAC 1606",
+  "thumb": "D:/dev-cache/tone-thumbs/item-775.jpg",
+  "measured": "light — L 67.3 · C 32.5 · разсейване 17 · квадрати 8",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-776",
+  "series": "Skema Star.Wood",
+  "name": "LVT SKEMA STAR.WOOD 5G 165/1218 CLICK 4V ROVERE COGNAC 1603",
+  "thumb": "D:/dev-cache/tone-thumbs/item-776.jpg",
+  "measured": "light — L 67.3 · C 32.5 · разсейване 17 · квадрати 8",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-818",
+  "series": "Kährs Wood Design",
+  "name": "LVT KAHRS CLW TRADITIONAL C6 TAIGA",
+  "thumb": "D:/dev-cache/tone-thumbs/item-818.jpg",
+  "measured": "light — L 60.1 · C 14.4 · разсейване 9 · квадрати 2",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-820",
+  "series": "Kährs Wood Design",
+  "name": "LVT KAHRS CLW TRADITIONAL C5 OULANKA",
+  "thumb": "D:/dev-cache/tone-thumbs/item-820.jpg",
+  "measured": "natural — L 64.8 · C 25.9 · разсейване 8 · квадрати 2",
+  "why": "на границата между два тона"
+ }
+]

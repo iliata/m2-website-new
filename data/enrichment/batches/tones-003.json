@@ -1,0 +1,378 @@
+[
+ {
+  "id": "item-843",
+  "series": "Kährs Impression",
+  "name": "LVT KAHRS CLICK IMPRESSION WOOD SPREEWALD",
+  "thumb": "D:/dev-cache/tone-thumbs/item-843.jpg",
+  "measured": "natural — L 49.9 · C 10.6 · разсейване 12",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-844",
+  "series": "Kährs Impression",
+  "name": "LVT KAHRS CLICK IMPRESSION WOOD DOVECOT",
+  "thumb": "D:/dev-cache/tone-thumbs/item-844.jpg",
+  "measured": "natural — L 64.5 · C 12 · разсейване 7",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-849",
+  "series": "Kährs Ranch Rustic",
+  "name": "LVT KAHRS CLICK RANCH RUSTIC DESING MARRONE 506",
+  "thumb": "D:/dev-cache/tone-thumbs/item-849.jpg",
+  "measured": "dark — L 39.5 · C 30.5 · разсейване 13",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-850",
+  "series": "Kährs Hacienda Clean",
+  "name": "LVT KAHRS CLICK HACIENDA CLEAN DESING CREMELLO 005-009",
+  "thumb": "D:/dev-cache/tone-thumbs/item-850.jpg",
+  "measured": "grey — L 82.1 · C 5.2 · разсейване 9",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-915",
+  "series": "Berry Alloc Zenn 30",
+  "name": "LVT BERRY ALLOC ZENN CLICK COMFORT 30 TILES RIMINI 60002215",
+  "thumb": "D:/dev-cache/tone-thumbs/item-915.jpg",
+  "measured": "grey — L 44.5 · C 2.3 · разсейване 8",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-937",
+  "series": "Berry Alloc Zenn 30",
+  "name": "LVT BERRY ALLOC ZENN GLUEDOWN 30 TILES RIMINI 60002227",
+  "thumb": "D:/dev-cache/tone-thumbs/item-937.jpg",
+  "measured": "grey — L 44.5 · C 2.3 · разсейване 8",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-949",
+  "series": "Berry Alloc Zenn 55",
+  "name": "LVT BERRY ALLOC ZENN CLICK COMFORT 55 TILES RIMINI 60002240",
+  "thumb": "D:/dev-cache/tone-thumbs/item-949.jpg",
+  "measured": "grey — L 44.5 · C 2.3 · разсейване 8",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-965",
+  "series": "Berry Alloc Zenn 55",
+  "name": "LVT BERRY ALLOC ZENN GLUEDOWN 55 TILES RIMINI 60002260",
+  "thumb": "D:/dev-cache/tone-thumbs/item-965.jpg",
+  "measured": "grey — L 44.5 · C 2.3 · разсейване 8",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-1346",
+  "series": "VOX Linerio",
+  "name": "LINERIO S - LINE MOCCA",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1346.jpg",
+  "measured": "dark — L 26.6 · C 7.7 · разсейване 52",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1347",
+  "series": "VOX Linerio",
+  "name": "LINERIO M - LINE NATURAL",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1347.jpg",
+  "measured": "natural — L 55.6 · C 13.7 · разсейване 74",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1348",
+  "series": "VOX Linerio",
+  "name": "LINERIO M - LINE MOCCA",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1348.jpg",
+  "measured": "dark — L 21.7 · C 15.7 · разсейване 52",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1349",
+  "series": "VOX Linerio",
+  "name": "LINERIO S - LINE NATURAL",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1349.jpg",
+  "measured": "natural — L 55.3 · C 12.8 · разсейване 66",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1350",
+  "series": "VOX Linerio",
+  "name": "LINERIO M - LINE CHOCOLATE",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1350.jpg",
+  "measured": "dark — L 18.4 · C 6.2 · разсейване 50",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1351",
+  "series": "VOX Linerio",
+  "name": "LINERIO L - LINE NATURAL",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1351.jpg",
+  "measured": "dark — L 36.3 · C 14.6 · разсейване 57",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1354",
+  "series": "VOX Linerio",
+  "name": "LINERIO L - LINE WHITE",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1354.jpg",
+  "measured": "grey — L 71.8 · C 4.3 · разсейване 71",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1356",
+  "series": "VOX Linerio",
+  "name": "LINERIO S - LINE GREY",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1356.jpg",
+  "measured": "dark — L 41.7 · C 4.6 · разсейване 56",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1358",
+  "series": "VOX Linerio",
+  "name": "LINERIO M - LINE WHITE",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1358.jpg",
+  "measured": "white — L 86.2 · C 1.2 · разсейване 29",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-1359",
+  "series": "VOX Linerio",
+  "name": "LINERIO M - LINE GREY",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1359.jpg",
+  "measured": "grey — L 47.2 · C 7.9 · разсейване 49",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1362",
+  "series": "VOX Linerio",
+  "name": "LINERIO L - LINE ANTHRACITE",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1362.jpg",
+  "measured": "dark — L 36.2 · C 5.2 · разсейване 70",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1409",
+  "series": "Skema Living Wall",
+  "name": "SKEMA LIVING WALL СТЕНЕН MDF ПАНЕЛ STRIPES 1189",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1409.jpg",
+  "measured": "natural — L 44.7 · C 11.8 · разсейване 76",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1410",
+  "series": "Skema Living Wall",
+  "name": "SKEMA LIVING WALL СТЕНЕН MDF ПАНЕЛ ROVERE CRUDO 1185",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1410.jpg",
+  "measured": "natural — L 58.5 · C 15.4 · разсейване 51",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1411",
+  "series": "Skema Living Wall",
+  "name": "SKEMA LIVING WALL СТЕНЕН MDF ПАНЕЛ ROVERE NATURALE 1186",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1411.jpg",
+  "measured": "dark — L 38.9 · C 26.6 · разсейване 47",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-1412",
+  "series": "Skema Living Wall",
+  "name": "SKEMA LIVING WALL СТЕНЕН MDF ПАНЕЛ ROVERE CARBO 1187",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1412.jpg",
+  "measured": "natural — L 50.9 · C 14.3 · разсейване 57",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1413",
+  "series": "Skema Living Wall",
+  "name": "SKEMA LIVING WALL СТЕНЕН MDF ПАНЕЛ GREZZO 1188",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1413.jpg",
+  "measured": "natural — L 69.2 · C 12.6 · разсейване 44",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-1417",
+  "series": "Labor Legno WPC Side",
+  "name": "LABOR LEGNO WPC SIDE GALLERIA 1505",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1417.jpg",
+  "measured": "light — L 72.9 · C 14.7 · разсейване 52",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1418",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES COLOR ALMOND 0564",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1418.jpg",
+  "measured": "natural — L 54.8 · C 17.6 · разсейване 54",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1421",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES STONE BEIGE PIETRA MARBLE K024",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1421.jpg",
+  "measured": "grey — L 69.3 · C 4.4 · разсейване 49",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1422",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES COLOR BLACK 0190",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1422.jpg",
+  "measured": "grey — L 43.1 · C 5.3 · разсейване 71",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1424",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES STONE CALACATTA OLYMPUS K551",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1424.jpg",
+  "measured": "grey — L 54.9 · C 4.5 · разсейване 58",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1425",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES COLOR CASHMERE 5981",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1425.jpg",
+  "measured": "grey — L 57 · C 4.7 · разсейване 55",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1426",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES WOOD COAST EVOKE OAK K365",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1426.jpg",
+  "measured": "grey — L 64.7 · C 7.5 · разсейване 55",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1427",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES STONE CONCRETE R109",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1427.jpg",
+  "measured": "grey — L 71.2 · C 2.1 · разсейване 51",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1431",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES ORGANIC GOLDEN CANE A R161",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1431.jpg",
+  "measured": "grey — L 62.9 · C 4 · разсейване 56",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1432",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES ORGANIC GOLDEN CANE B R162",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1432.jpg",
+  "measured": "grey — L 62.9 · C 4 · разсейване 56",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1436",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES STONE MARBLE GOLD R154",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1436.jpg",
+  "measured": "grey — L 81.2 · C 1.9 · разсейване 29",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-1443",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES STONE SILK FLOW K349",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1443.jpg",
+  "measured": "natural — L 70.3 · C 11.6 · разсейване 59",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1444",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES ORGANIC SILVER SAGE R163",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1444.jpg",
+  "measured": "grey — L 64.4 · C 5.5 · разсейване 59",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1445",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES ORGANIC SKALI R160",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1445.jpg",
+  "measured": "grey — L 67.5 · C 9.9 · разсейване 55",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1450",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES COLOR WHITE 0110",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1450.jpg",
+  "measured": "grey — L 52.2 · C 3 · разсейване 68",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1481",
+  "series": "Skema Marina Real",
+  "name": "ДЕКИНГ SKEMA MARINA REAL TEAK OSSIDATO",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1481.jpg",
+  "measured": "natural — L 65.1 · C 15.4 · разсейване 65",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1486",
+  "series": "Skema Marina Real",
+  "name": "ДЕКИНГ SKEMA MARINA REAL TEAK",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1486.jpg",
+  "measured": "natural — L 53.9 · C 18.5 · разсейване 57",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1487",
+  "series": "Skema Marina Real",
+  "name": "ДЕКИНГ SKEMA MARINA REAL IPE LAPACHO",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1487.jpg",
+  "measured": "natural — L 43.8 · C 17.9 · разсейване 68",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1482",
+  "series": "Skema Marina Pacto",
+  "name": "ДЕКИНГ SKEMA MARINA PACTO LIPARI",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1482.jpg",
+  "measured": "grey — L 46.4 · C 4.7 · разсейване 65",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1483",
+  "series": "Skema Marina Pacto",
+  "name": "ДЕКИНГ SKEMA MARINA PACTO VULCANO",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1483.jpg",
+  "measured": "grey — L 59.6 · C 3.6 · разсейване 76",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1484",
+  "series": "Skema Marina Pacto",
+  "name": "ДЕКИНГ SKEMA MARINA PACTO LINOSA",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1484.jpg",
+  "measured": "grey — L 54.5 · C 3.9 · разсейване 67",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1489",
+  "series": "Skema Marina Pacto",
+  "name": "ДЕКИНГ SKEMA MARINA PACTO PANAREA",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1489.jpg",
+  "measured": "grey — L 59.2 · C 2.5 · разсейване 78",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-1485",
+  "series": "Skema Marina Compact",
+  "name": "ДЕКИНГ SKEMA MARINA COMPACT ARGILLA",
+  "thumb": "D:/dev-cache/tone-thumbs/item-1485.jpg",
+  "measured": "natural — L 49.8 · C 12.4 · разсейване 65",
+  "why": "снимката не е близък план на дъската"
+ }
+]

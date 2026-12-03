@@ -585,10 +585,13 @@ function parseAmount(s: string): number | null {
 const unknownUnits = new Map<string, number>();
 const packPrices = { count: 0 };
 
-function parsePrice($: cheerio.CheerioAPI, ld: Record<string, unknown> | null): { price: Price | null; oldPrice: Price | null } {
+function parsePrice(
+  $: cheerio.CheerioAPI,
+  ld: Record<string, unknown> | null,
+): { price: Price | null; oldPrice: Price | null; secondaryPrice: Price | null } {
   const bar = $(".item-overview .shopping .price-bar").first();
   const barText = text(bar.text());
-  if (!bar.length || /при запитване/i.test(barText)) return { price: null, oldPrice: null };
+  if (!bar.length || /при запитване/i.test(barText)) return { price: null, oldPrice: null, secondaryPrice: null };
   const total = bar.find(".total-price").first();
   let amount = parseAmount(total.text());
   let currency: Price["currency"] | null = null;
@@ -603,7 +606,7 @@ function parsePrice($: cheerio.CheerioAPI, ld: Record<string, unknown> | null): 
       currency = (offers.priceCurrency as Price["currency"]) ?? currency;
     }
   }
-  if (amount === null || amount <= 0 || !currency) return { price: null, oldPrice: null };
+  if (amount === null || amount <= 0 || !currency) return { price: null, oldPrice: null, secondaryPrice: null };
 
   // мярката е текстът след „с ДДС“ в главния блок с цената
   const main = bar.children("strong").first().clone();
@@ -617,12 +620,23 @@ function parsePrice($: cheerio.CheerioAPI, ld: Record<string, unknown> | null): 
       unknownUnits.set(unitRaw, (unknownUnits.get(unitRaw) ?? 0) + 1);
     }
   }
-  if (bar.find("em").length && /€|лв/.test(bar.find("em").text())) packPrices.count++;
+  // Втора цена (напр. „90.67 € бр.“ = цена за пакет/брой): пази се както е, нищо не се преизчислява (решение 6, Фаза 2).
+  let secondaryPrice: Price | null = null;
+  const emText = text(bar.find("em").first().text());
+  if (emText && /€|лв/.test(emText)) {
+    packPrices.count++;
+    const secAmount = parseAmount(emText);
+    const secUnitRaw = emText.split(/€|лв\.?/)[1]?.trim() ?? "";
+    const secUnit = secUnitRaw ? (UNIT_MAP.find(([re]) => re.test(secUnitRaw))?.[1] ?? secUnitRaw) : undefined;
+    if (secAmount && secAmount > 0) {
+      secondaryPrice = { amount: secAmount, currency: /€/.test(emText) ? "EUR" : "BGN", ...(secUnit ? { unit: secUnit } : {}) };
+    }
+  }
 
   const price: Price = { amount, currency, ...(unit ? { unit } : {}) };
   const oldAmount = parseAmount(bar.find(".line-through").first().text());
   const oldPrice = oldAmount && oldAmount > amount ? { ...price, amount: oldAmount } : null;
-  return { price, oldPrice };
+  return { price, oldPrice, secondaryPrice };
 }
 
 function parseAvailability($: cheerio.CheerioAPI, ld: Record<string, unknown> | null): Availability {
@@ -674,6 +688,7 @@ interface ParsedItem {
   descriptionHtml: string;
   price: Price | null;
   oldPrice: Price | null;
+  secondaryPrice: Price | null;
   availability: Availability;
   attributes: Record<string, string>;
   relatedOldIds: string[];
@@ -737,7 +752,7 @@ async function scrapeItem(raw: RawItem): Promise<ParsedItem | null> {
 
   const brand = text((ld?.brand as string) ?? "") || attributes["Производител"] || undefined;
   const sku = text(String(ld?.sku ?? ""));
-  const { price, oldPrice } = parsePrice($, ld);
+  const { price, oldPrice, secondaryPrice } = parsePrice($, ld);
 
   const relatedOldIds: string[] = [];
   $(".related-items .item-cell .info h3 a").each((_, a) => {
@@ -756,6 +771,7 @@ async function scrapeItem(raw: RawItem): Promise<ParsedItem | null> {
     descriptionHtml: $(".item-specs .info-desc").first().html() ?? "",
     price,
     oldPrice,
+    secondaryPrice,
     availability: parseAvailability($, ld),
     attributes,
     relatedOldIds,
@@ -1181,6 +1197,10 @@ async function main() {
 
   // продукти
   const parsedIds = new Set(parsed.map((p) => p.oldId));
+  // Промоция: продуктът е в „Промоции“ (36) или „Разпродажба“ (284), или името започва с „ПРОМО“ (решение 7, Фаза 2).
+  const PROMO_CATS = new Set(["36", "284"]);
+  const isPromo = (p: ParsedItem) =>
+    [...(items.get(p.oldId)?.listedIn ?? [])].some((c) => PROMO_CATS.has(c)) || /(^|\s)ПРОМО(\s|$)/i.test(p.name);
   const outProducts: Product[] = parsed.map((p) => {
     const leaf = p.breadcrumb.at(-1)?.id ?? [...(items.get(p.oldId)?.listedIn ?? [])][0];
     if (!p.breadcrumb.length) warn(`Продукт ${p.oldId}: няма трохи — категорията е взета от списъка`);
@@ -1198,6 +1218,9 @@ async function main() {
       description: cleanHtml(p.descriptionHtml, mapLink),
       price: p.price,
       ...(p.oldPrice ? { oldPrice: p.oldPrice } : {}),
+      ...(p.secondaryPrice ? { secondaryPrice: p.secondaryPrice } : {}),
+      ...(isPromo(p) ? { isPromo: true } : {}),
+      listedIn: [...(items.get(p.oldId)?.listedIn ?? [])].map(catId),
       availability: p.availability,
       attributes: p.attributes,
       ...(p.relatedOldIds.some((r) => parsedIds.has(r))
@@ -1286,7 +1309,7 @@ async function main() {
   if (unresolvedLinks.size)
     warn(`Вътрешни връзки в текстовете без нов адрес (оставени към m2-bg.com): ${[...unresolvedLinks].slice(0, 30).join(", ")}${unresolvedLinks.size > 30 ? " …" : ""}`);
   if (packPrices.count)
-    warn(`${packPrices.count} продукта показват и втора цена „за пакет“ — моделът Price пази само една; записана е основната (обикновено за м²).`);
+    warn(`${packPrices.count} продукта показват и втора цена (за пакет или брой) — пази се в secondaryPrice.`);
 
   const avail: Record<string, number> = {};
   outProducts.forEach((p) => (avail[p.availability] = (avail[p.availability] ?? 0) + 1));

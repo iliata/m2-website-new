@@ -1,0 +1,4922 @@
+[
+ {
+  "id": "item-4745",
+  "series": "Skema Palladio",
+  "name": "SKEMA PALLADIO ROVERE MIRA RUSTICO 185/1850-2150-2350/15 4V 1358",
+  "image": "D:\\dev-cache\\tone-images\\item-4745.webp",
+  "measured": "dark — L 42 · C 16.5 · разсейване 9 · квадрати 3",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-4747",
+  "series": "Skema Palladio",
+  "name": "SKEMA PALLADIO ROVERE MIRA RUSTICO 145/1850-2150/11 4V 1358",
+  "image": "D:\\dev-cache\\tone-images\\item-4747.webp",
+  "measured": "natural — L 42.3 · C 16.5 · разсейване 10 · квадрати 3",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-4379",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCКO SPC TILES INDUSTRIAL COAST EVOKE OAK K365",
+  "image": "D:\\dev-cache\\tone-images\\item-4379.webp",
+  "measured": "natural — L 46.7 · C 14.5 · разсейване 50 · квадрати 18",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4380",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCКO SPC TILES INDUSTRIAL NATIVE STEEL R120",
+  "image": "D:\\dev-cache\\tone-images\\item-4380.webp",
+  "measured": "dark — L 40.6 · C 3.5 · разсейване 52 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4384",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH SATIN SILK ROAD R254",
+  "image": "D:\\dev-cache\\tone-images\\item-4384.webp",
+  "measured": "grey — L 51.9 · C 5.3 · разсейване 59 · квадрати 39",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4385",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH SATIN VILLA AUGUSTA R255",
+  "image": "D:\\dev-cache\\tone-images\\item-4385.webp",
+  "measured": "grey — L 66.9 · C 8.4 · разсейване 55 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4386",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH SATIN MEDUSA BRONZE R266",
+  "image": "D:\\dev-cache\\tone-images\\item-4386.webp",
+  "measured": "dark — L 40.7 · C 11.8 · разсейване 48 · квадрати 32",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4387",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH SATIN CASA TIGRIS R257",
+  "image": "D:\\dev-cache\\tone-images\\item-4387.webp",
+  "measured": "grey — L 50.2 · C 8.9 · разсейване 12 · квадрати 4",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-4388",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH SATIN KASBAH GREEN R264",
+  "image": "D:\\dev-cache\\tone-images\\item-4388.webp",
+  "measured": "dark — L 41.3 · C 5.2 · разсейване 55 · квадрати 44",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4391",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH SATIN URBAN GRID R267",
+  "image": "D:\\dev-cache\\tone-images\\item-4391.webp",
+  "measured": "grey — L 48.7 · C 3.3 · разсейване 74 · квадрати 53",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4392",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH SATIN VELORA R262",
+  "image": "D:\\dev-cache\\tone-images\\item-4392.webp",
+  "measured": "grey — L 53.5 · C 6.1 · разсейване 67 · квадрати 57",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4393",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH TERRAQUAD R260",
+  "image": "D:\\dev-cache\\tone-images\\item-4393.webp",
+  "measured": "light — L 62.8 · C 10.1 · разсейване 47 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4394",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH TRAVERTINE ORTIGIA R259",
+  "image": "D:\\dev-cache\\tone-images\\item-4394.webp",
+  "measured": "grey — L 55.8 · C 6.3 · разсейване 44 · квадрати 28",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4395",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH LORENTO NOIR R258",
+  "image": "D:\\dev-cache\\tone-images\\item-4395.webp",
+  "measured": "dark — L 38.5 · C 2.9 · разсейване 54 · квадрати 40",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4397",
+  "series": "Kronospan Rocko",
+  "name": "KRONOSPAN ROCKO SPC TILES SENSO TOUCH NEBULOUS BLACK R261",
+  "image": "D:\\dev-cache\\tone-images\\item-4397.webp",
+  "measured": "dark — L 36.8 · C 6.9 · разсейване 54 · квадрати 22",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12826",
+  "series": "Murso Stone Touch",
+  "name": "MURSO GYPSUM WALL PANEL STONE TOUCH SANTERO G3 MODULAR 600/1200/60 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12826.webp",
+  "measured": "natural — L 56.2 · C 13.2 · разсейване 56 · квадрати 40",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12827",
+  "series": "Murso Stone Touch",
+  "name": "MURSO GYPSUM WALL PANEL STONE TOUCH SANTERO G2 MODULAR WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12827.webp",
+  "measured": "dark — L 38.8 · C 10.7 · разсейване 59 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12828",
+  "series": "Murso Stone Touch",
+  "name": "MURSO GYPSUM WALL PANEL STONE TOUCH SANTERO G1 600/1200/35 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12828.webp",
+  "measured": "grey — L 63.3 · C 7.2 · разсейване 61 · квадрати 50",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12829",
+  "series": "Murso Stone Touch",
+  "name": "MURSO GYPSUM WALL PANEL STONE TOUCH SANTERO GH-B 800/1300/45 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12829.webp",
+  "measured": "natural — L 48.2 · C 11.9 · разсейване 49 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12830",
+  "series": "Murso Stone Touch",
+  "name": "MURSO GYPSUM WALL PANEL STONE TOUCH SANTERO GH-A 800/1300/45 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12830.webp",
+  "measured": "natural — L 45.8 · C 12 · разсейване 50 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12831",
+  "series": "Murso Stone Touch",
+  "name": "MURSO GYPSUM WALL PANEL STONE TOUCH SANTERO GH 800/2600/45 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12831.webp",
+  "measured": "grey — L 45.8 · C 6.5 · разсейване 74 · квадрати 38",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12832",
+  "series": "Murso Stone Touch",
+  "name": "MURSO GYPSUM WALL PANEL STONE TOUCH MAGMA M3 600/2900/50 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12832.webp",
+  "measured": "dark — L 31.9 · C 9.2 · разсейване 57 · квадрати 33",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12833",
+  "series": "Murso Stone Touch",
+  "name": "MURSO GYPSUM WALL PANEL STONE TOUCH MAGMA M2 600/2900/50 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12833.webp",
+  "measured": "grey — L 73.8 · C 0.7 · разсейване 45 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12834",
+  "series": "Murso Stone Touch",
+  "name": "MURSO GYPSUM WALL PANEL STONE TOUCH MAGMA M1 600/2900/50 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12834.webp",
+  "measured": "natural — L 52.7 · C 14.5 · разсейване 47 · квадрати 37",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12835",
+  "series": "Murso Stone Touch",
+  "name": "MURSO WALL PANEL STONE TOUCH SANTERO R4 600/2900/45 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12835.webp",
+  "measured": "natural — L 46 · C 11 · разсейване 60 · квадрати 41",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12836",
+  "series": "Murso Stone Touch",
+  "name": "MURSO WALL PANEL STONE TOUCH SANTERO R3 600/2900/45 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12836.webp",
+  "measured": "grey — L 73 · C 0.1 · разсейване 38 · квадрати 13",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12837",
+  "series": "Murso Stone Touch",
+  "name": "MURSO WALL PANEL STONE TOUCH SANTERO R2 600/2900/45 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12837.webp",
+  "measured": "grey — L 74.5 · C 0.3 · разсейване 38 · квадрати 12",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12838",
+  "series": "Murso Stone Touch",
+  "name": "MURSO WALL PANEL STONE TOUCH SANTERO R1 600/2900/45 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12838.webp",
+  "measured": "grey — L 77.4 · C 0.2 · разсейване 40 · квадрати 11",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12839",
+  "series": "Murso Stone Touch",
+  "name": "MURSO WALL PANEL STONE TOUCH SANTERO T3 600/2900/50 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12839.webp",
+  "measured": "white — L 92.1 · C 0.3 · разсейване 27 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12840",
+  "series": "Murso Stone Touch",
+  "name": "MURSO WALL PANEL STONE TOUCH SANTERO T2 600/2900/50 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12840.webp",
+  "measured": "grey — L 77.4 · C 0.1 · разсейване 38 · квадрати 13",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12841",
+  "series": "Murso Stone Touch",
+  "name": "MURSO WALL PANEL STONE TOUCH SANTERO T1 600/2900/50 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12841.webp",
+  "measured": "natural — L 57.8 · C 14.3 · разсейване 47 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12842",
+  "series": "Murso Stone Touch",
+  "name": "MURSO WALL PANEL STONE TOUCH SANTERO H1 800/2600/40 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12842.webp",
+  "measured": "grey — L 65.3 · C 8 · разсейване 35 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12655",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM CLICK BOX 208 SHELF BLACK RAL9005",
+  "image": "D:\\dev-cache\\tone-images\\item-12655.webp",
+  "measured": "grey — L 72.3 · C 2.6 · разсейване 25 · квадрати 13",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12656",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM MINI HANGER BLACK RAL9005",
+  "image": "D:\\dev-cache\\tone-images\\item-12656.webp",
+  "measured": "grey — L 62.7 · C 2 · разсейване 66 · квадрати 33",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12657",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM FREDDO 3D BLOCKS SET 36 PCS WHITE RAL9003",
+  "image": "D:\\dev-cache\\tone-images\\item-12657.webp",
+  "measured": "grey — L 72.3 · C 3.2 · разсейване 29 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12658",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM ARCO 3D BLOCKS SET 36 PCS BLACK RAL9005",
+  "image": "D:\\dev-cache\\tone-images\\item-12658.webp",
+  "measured": "grey — L 80.9 · C 0 · разсейване 82 · квадрати 56",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12659",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM MILO 3D BLOCKS SET 36 PCS BLACK RAL9005",
+  "image": "D:\\dev-cache\\tone-images\\item-12659.webp",
+  "measured": "grey — L 72.2 · C 6.8 · разсейване 42 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12660",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM MILO 3D BLOCKS SET 36 PCS WHITE RAL9003",
+  "image": "D:\\dev-cache\\tone-images\\item-12660.webp",
+  "measured": "dark — L 28.1 · C 1.6 · разсейване 80 · квадрати 71",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12661",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM FREDDO 3D BLOCKS SET 6 PCS BLACK RAL9005",
+  "image": "D:\\dev-cache\\tone-images\\item-12661.webp",
+  "measured": "dark — L 40.6 · C 1.5 · разсейване 92 · квадрати 74",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12662",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM FREDDO 3D BLOCKS SET 6 PCS WHITE RAL9003",
+  "image": "D:\\dev-cache\\tone-images\\item-12662.webp",
+  "measured": "grey — L 68.8 · C 3.7 · разсейване 33 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12663",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM ARCO 3D BLOCKS SET 6 PCS BLACK RAL9005",
+  "image": "D:\\dev-cache\\tone-images\\item-12663.webp",
+  "measured": "grey — L 77.7 · C 4.1 · разсейване 35 · квадрати 21",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12664",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM ARCO 3D BLOCKS SET 6 PCS WHITE RAL9003",
+  "image": "D:\\dev-cache\\tone-images\\item-12664.webp",
+  "measured": "grey — L 80 · C 2.4 · разсейване 25 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12665",
+  "series": "Murso Clickform",
+  "name": "MURSO MDF CLICKFORM MILO 3D BLOCKS SET 6 PCS BLACK RAL9005",
+  "image": "D:\\dev-cache\\tone-images\\item-12665.webp",
+  "measured": "grey — L 59.2 · C 2.8 · разсейване 59 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12666",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 5 500/700/18 NATURAL CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-12666.webp",
+  "measured": "grey — L 78.9 · C 4.4 · разсейване 31 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12668",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 5 350/500/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12668.webp",
+  "measured": "grey — L 75.5 · C 1.6 · разсейване 80 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12669",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 4 500/700/18 NATURAL CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-12669.webp",
+  "measured": "grey — L 70.3 · C 9.1 · разсейване 51 · квадрати 33",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12670",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 4 500/700/18 MILKY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12670.webp",
+  "measured": "dark — L 26.1 · C 2.9 · разсейване 52 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12671",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 4 500/700/18 BIANCO",
+  "image": "D:\\dev-cache\\tone-images\\item-12671.webp",
+  "measured": "grey — L 72.4 · C 8.5 · разсейване 57 · квадрати 37",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12672",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 4 350/500/18 NATURAL CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-12672.webp",
+  "measured": "grey — L 75.3 · C 5.9 · разсейване 52 · квадрати 39",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12673",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 4 350/500/18 BIANCO",
+  "image": "D:\\dev-cache\\tone-images\\item-12673.webp",
+  "measured": "white — L 87.8 · C 1.3 · разсейване 20 · квадрати 9",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-12675",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 3 500/700/18 BIANCO",
+  "image": "D:\\dev-cache\\tone-images\\item-12675.webp",
+  "measured": "white — L 87.7 · C 0.1 · разсейване 28 · квадрати 12",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12676",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 3 500/700/18 ALMOND BEIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-12676.webp",
+  "measured": "grey — L 83.5 · C 2.6 · разсейване 44 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12677",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 3 350/500/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12677.webp",
+  "measured": "grey — L 70.7 · C 1.1 · разсейване 77 · квадрати 40",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12678",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 3 350/500/18 MILKY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12678.webp",
+  "measured": "white — L 84.4 · C 0.7 · разсейване 52 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12679",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 2 500/700/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12679.webp",
+  "measured": "grey — L 75.8 · C 5.1 · разсейване 67 · квадрати 38",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12680",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 2 500/700/18 NATURAL CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-12680.webp",
+  "measured": "grey — L 63 · C 6.8 · разсейване 43 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12681",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 2 500/700/18 BIANCO",
+  "image": "D:\\dev-cache\\tone-images\\item-12681.webp",
+  "measured": "dark — L 23.9 · C 0.7 · разсейване 60 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12682",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 2 350/500/18 NATURAL CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-12682.webp",
+  "measured": "dark — L 23.9 · C 0.4 · разсейване 61 · квадрати 32",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12683",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 2 350/500/18 MILKY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12683.webp",
+  "measured": "grey — L 83.7 · C 0 · разсейване 37 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12684",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 2 350/500/18 ALMOND BEIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-12684.webp",
+  "measured": "dark — L 37.7 · C 5.3 · разсейване 78 · квадрати 59",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12685",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 1 500/700/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12685.webp",
+  "measured": "white — L 90.2 · C 2 · разсейване 36 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12686",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 1 500/700/18 NATURAL CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-12686.webp",
+  "measured": "grey — L 68.4 · C 4.3 · разсейване 52 · квадрати 23",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12687",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 1 500/700/18 MILKY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12687.webp",
+  "measured": "dark — L 35.9 · C 1.6 · разсейване 66 · квадрати 50",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12688",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 1 500/700/18 ALMOND BEIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-12688.webp",
+  "measured": "grey — L 47.2 · C 0.1 · разсейване 58 · квадрати 45",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12689",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 1 350/500/18 NATURAL CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-12689.webp",
+  "measured": "grey — L 47.5 · C 0.5 · разсейване 59 · квадрати 47",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12690",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 1 350/500/18 BIANCO",
+  "image": "D:\\dev-cache\\tone-images\\item-12690.webp",
+  "measured": "light — L 68.3 · C 10.6 · разсейване 46 · квадрати 25",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12691",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 5 500/700/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12691.webp",
+  "measured": "grey — L 74.8 · C 1.6 · разсейване 82 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12692",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 5 500/700/18 NATURAL CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-12692.webp",
+  "measured": "grey — L 83.2 · C 1.8 · разсейване 22 · квадрати 8",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-12693",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 5 500/700/18 MILKY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12693.webp",
+  "measured": "grey — L 78.7 · C 0.8 · разсейване 32 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12694",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 5 500/700/18 BIANCO",
+  "image": "D:\\dev-cache\\tone-images\\item-12694.webp",
+  "measured": "white — L 86.5 · C 1.1 · разсейване 17 · квадрати 8",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-12695",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 5 500/700/18 ALMOND BEIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-12695.webp",
+  "measured": "grey — L 82.6 · C 4.8 · разсейване 38 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12696",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 4 500/700/18 NATURAL CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-12696.webp",
+  "measured": "white — L 89.4 · C 1.8 · разсейване 39 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12697",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 4 500/700/18 MILKY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12697.webp",
+  "measured": "grey — L 78.7 · C 0.8 · разсейване 31 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12698",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 4 500/700/18 BIANCO",
+  "image": "D:\\dev-cache\\tone-images\\item-12698.webp",
+  "measured": "white — L 87.5 · C 1.3 · разсейване 21 · квадрати 9",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-12699",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 4 500/700/18 ALMOND BEIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-12699.webp",
+  "measured": "grey — L 78.8 · C 3.1 · разсейване 36 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12700",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 4 350/500/18 NATURAL CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-12700.webp",
+  "measured": "white — L 89.4 · C 1.8 · разсейване 39 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12701",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 4 350/500/18 BIANCO",
+  "image": "D:\\dev-cache\\tone-images\\item-12701.webp",
+  "measured": "white — L 87.5 · C 1.3 · разсейване 21 · квадрати 9",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-12702",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 3 500/700/18 NATURAL CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-12702.webp",
+  "measured": "grey — L 83.5 · C 1.8 · разсейване 22 · квадрати 8",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-12703",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 3 500/700/18 ALMOND BEIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-12703.webp",
+  "measured": "grey — L 79.1 · C 2.9 · разсейване 36 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12704",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 3 350/500/18 NATURAL CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-12704.webp",
+  "measured": "grey — L 83.5 · C 1.8 · разсейване 22 · квадрати 8",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-12705",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 3 350/500/18 BIANCO",
+  "image": "D:\\dev-cache\\tone-images\\item-12705.webp",
+  "measured": "white — L 87.5 · C 1.7 · разсейване 20 · квадрати 8",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-12706",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 2 500/700/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12706.webp",
+  "measured": "grey — L 67.6 · C 1.6 · разсейване 58 · квадрати 34",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12707",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 2 500/700/18 NATURAL CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-12707.webp",
+  "measured": "grey — L 77 · C 6.5 · разсейване 56 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12708",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 2 500/700/18 BIANCO",
+  "image": "D:\\dev-cache\\tone-images\\item-12708.webp",
+  "measured": "white — L 87.4 · C 0.9 · разсейване 20 · квадрати 9",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-12709",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 2 350/500/18 NATURAL CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-12709.webp",
+  "measured": "grey — L 83.7 · C 1.4 · разсейване 21 · квадрати 9",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-12710",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 2 350/500/18 MILKY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12710.webp",
+  "measured": "grey — L 79.1 · C 0.8 · разсейване 31 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12711",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 2 350/500/18 BIANCO",
+  "image": "D:\\dev-cache\\tone-images\\item-12711.webp",
+  "measured": "white — L 87.4 · C 0.9 · разсейване 20 · квадрати 9",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-12712",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 2 350/500/18 ALMOND BEIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-12712.webp",
+  "measured": "grey — L 60.6 · C 7.5 · разсейване 50 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12713",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 1 500/700/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12713.webp",
+  "measured": "grey — L 66.2 · C 1.6 · разсейване 62 · квадрати 37",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12714",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 1 500/700/18 NATURAL CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-12714.webp",
+  "measured": "grey — L 83.7 · C 1.9 · разсейване 20 · квадрати 8",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-12715",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 1 500/700/18 MILKY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12715.webp",
+  "measured": "grey — L 79.5 · C 0.8 · разсейване 28 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12716",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 1 350/500/18 NATURAL CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-12716.webp",
+  "measured": "grey — L 83.7 · C 1.9 · разсейване 20 · квадрати 8",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-12717",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 1 350/500/18 MILKY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12717.webp",
+  "measured": "grey — L 79.5 · C 0.8 · разсейване 28 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12718",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 1 350/500/18 BIANCO",
+  "image": "D:\\dev-cache\\tone-images\\item-12718.webp",
+  "measured": "grey — L 69.3 · C 4.6 · разсейване 58 · квадрати 43",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12719",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 1 350/500/18 ALMOND BEIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-12719.webp",
+  "measured": "grey — L 79 · C 3 · разсейване 34 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12848",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 1 500/700/18 ALMOND BEIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-12848.webp",
+  "measured": "grey — L 81.9 · C 2.6 · разсейване 47 · квадрати 20",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12849",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 1 350/500/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12849.webp",
+  "measured": "grey — L 68.3 · C 0.8 · разсейване 81 · квадрати 44",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12850",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 2 500/700/18 MILKY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12850.webp",
+  "measured": "white — L 84.9 · C 0 · разсейване 35 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12851",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 2 350/500/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12851.webp",
+  "measured": "grey — L 69.2 · C 0.8 · разсейване 80 · квадрати 43",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12852",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 3 500/700/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12852.webp",
+  "measured": "grey — L 69.7 · C 0.9 · разсейване 79 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12854",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 3 350/500/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12854.webp",
+  "measured": "grey — L 69.7 · C 0.9 · разсейване 79 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12855",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 3 350/500/18 MILKY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12855.webp",
+  "measured": "grey — L 82.2 · C 0.8 · разсейване 43 · квадрати 20",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12856",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 3 350/500/18 ALMOND BEIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-12856.webp",
+  "measured": "grey — L 83.2 · C 2.6 · разсейване 44 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12857",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 4 500/700/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12857.webp",
+  "measured": "grey — L 70.8 · C 0.8 · разсейване 75 · квадрати 40",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12858",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 4 350/500/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12858.webp",
+  "measured": "grey — L 70.8 · C 0.8 · разсейване 75 · квадрати 40",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12859",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 4 350/500/18 MILKY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12859.webp",
+  "measured": "white — L 84.4 · C 0 · разсейване 37 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12860",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 4 350/500/18 ALMOND BEIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-12860.webp",
+  "measured": "grey — L 82.6 · C 2.6 · разсейване 45 · квадрати 20",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12861",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 5 350/500/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12861.webp",
+  "measured": "grey — L 71.7 · C 1.7 · разсейване 74 · квадрати 38",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12862",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 5 350/500/18 MILKY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12862.webp",
+  "measured": "white — L 84.7 · C 0 · разсейване 36 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12863",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D ABSTRACT 5 350/500/18 ALMOND BEIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-12863.webp",
+  "measured": "grey — L 83.3 · C 2.7 · разсейване 43 · квадрати 18",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12866",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 1 350/500/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12866.webp",
+  "measured": "grey — L 67.6 · C 0.9 · разсейване 85 · квадрати 48",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12867",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 1 350/500/18 MILKY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12867.webp",
+  "measured": "white — L 84.6 · C 0 · разсейване 36 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12868",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 1 350/500/18 ALMOND BEIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-12868.webp",
+  "measured": "grey — L 83.4 · C 2.5 · разсейване 42 · квадрати 20",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12869",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 2 500/700/18 MILKY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12869.webp",
+  "measured": "grey — L 83.7 · C 0 · разсейване 37 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12870",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 2 350/500/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12870.webp",
+  "measured": "grey — L 70.9 · C 1.4 · разсейване 77 · квадрати 39",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12872",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 3 500/700/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12872.webp",
+  "measured": "grey — L 70.6 · C 1 · разсейване 76 · квадрати 40",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12873",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 3 350/500/18 ALMOND BEIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-12873.webp",
+  "measured": "grey — L 83.5 · C 2.6 · разсейване 44 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12875",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 3 350/500/18 BIANCO",
+  "image": "D:\\dev-cache\\tone-images\\item-12875.webp",
+  "measured": "white — L 87.7 · C 0.1 · разсейване 28 · квадрати 12",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12876",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 4 500/700/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12876.webp",
+  "measured": "grey — L 69.4 · C 0.9 · разсейване 80 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12877",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 4 500/700/18 ALMOND BEIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-12877.webp",
+  "measured": "white — L 84.1 · C 2.6 · разсейване 40 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12878",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 4 350/500/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12878.webp",
+  "measured": "grey — L 69.4 · C 0.9 · разсейване 80 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12879",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 4 350/500/18 MILKY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12879.webp",
+  "measured": "white — L 85.1 · C 0 · разсейване 33 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12880",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 4 350/500/18 ALMOND BEIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-12880.webp",
+  "measured": "white — L 84.1 · C 2.6 · разсейване 40 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12881",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 5 500/700/18 SMOKEY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12881.webp",
+  "measured": "grey — L 72.5 · C 1.7 · разсейване 72 · квадрати 38",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12882",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 5 500/700/18 MILKY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12882.webp",
+  "measured": "white — L 85 · C 0 · разсейване 34 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12883",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 5 500/700/18 ALMOND BEIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-12883.webp",
+  "measured": "grey — L 83.6 · C 2.6 · разсейване 43 · квадрати 18",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12884",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 5 350/500/18 MILKY GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-12884.webp",
+  "measured": "white — L 85 · C 0 · разсейване 34 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12885",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 5 350/500/18 ALMOND BEIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-12885.webp",
+  "measured": "grey — L 83.6 · C 2.6 · разсейване 43 · квадрати 18",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12886",
+  "series": "Murso Wall Decor",
+  "name": "MURSO MDF WALL DECOR 3D GEOMETRIC 5 350/500/18 NATURAL CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-12886.webp",
+  "measured": "white — L 87.5 · C 2.7 · разсейване 32 · квадрати 11",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4315",
+  "series": "Skema Villa",
+  "name": "SKEMA VILLA C660 PISANI AMBIENT 4V ABC",
+  "image": "D:\\dev-cache\\tone-images\\item-4315.webp",
+  "measured": "light — L 67 · C 32.7 · разсейване 14 · квадрати 3",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-4749",
+  "series": "Skema Villa",
+  "name": "SKEMA VILLA H660 QUERINI AMBIENT 4V ABC 1554",
+  "image": "D:\\dev-cache\\tone-images\\item-4749.webp",
+  "measured": "light — L 68.9 · C 28.6 · разсейване 9 · квадрати 3",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-4750",
+  "series": "Skema Villa",
+  "name": "SKEMA VILLA C660 QUERINI AMBIENT 4V ABC 1554",
+  "image": "D:\\dev-cache\\tone-images\\item-4750.webp",
+  "measured": "light — L 68.9 · C 28.6 · разсейване 9 · квадрати 3",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-10708",
+  "series": "Gerflor Recreation 60",
+  "name": "PVC СПОРТНА НАСТИЛКА GERFLOR RECREATION 60",
+  "image": "D:\\dev-cache\\tone-images\\item-10708.webp",
+  "measured": "dark — L 35.7 · C 38.6 · разсейване 51 · квадрати 12",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4377",
+  "series": "Gerflor Creation 30",
+  "name": "LVT GERFLOR CREATION 30 SILVER CITY 0373",
+  "image": "D:\\dev-cache\\tone-images\\item-4377.webp",
+  "measured": "grey — L 45.3 · C 5 · разсейване 10 · квадрати 2",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-4195",
+  "series": "Labor Legno Hyperdeck",
+  "name": "LABOR LEGNO HYPER SIDE NEW BROWN 1528",
+  "image": "D:\\dev-cache\\tone-images\\item-4195.webp",
+  "measured": "natural — L 43.6 · C 11.2 · разсейване 18 · квадрати 9",
+  "why": "на границата между два тона"
+ },
+ {
+  "id": "item-4202",
+  "series": "Gerflor Mipolam Troplan Plus",
+  "name": "PVC НАСТИЛКА GERFLOR MIPOLAM TROPLAN PLUS",
+  "image": "D:\\dev-cache\\tone-images\\item-4202.webp",
+  "measured": "light — L 64 · C 11.5 · разсейване 48 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4204",
+  "series": "Tarkett Desso Asteranne",
+  "name": "МОКЕТ DESSO ASTERANNE",
+  "image": "D:\\dev-cache\\tone-images\\item-4204.webp",
+  "measured": "dark — L 32.2 · C 0.8 · разсейване 65 · квадрати 46",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4205",
+  "series": "Tarkett Desso Bonaparte Vintage",
+  "name": "МОКЕТ DESSO BONAPARTE VINTAGE",
+  "image": "D:\\dev-cache\\tone-images\\item-4205.webp",
+  "measured": "grey — L 64.8 · C 6.2 · разсейване 70 · квадрати 52",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4206",
+  "series": "Tarkett Desso Desso & Ex",
+  "name": "МОКЕТ DESSO & EX",
+  "image": "D:\\dev-cache\\tone-images\\item-4206.webp",
+  "measured": "dark — L 28.3 · C 3.3 · разсейване 50 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4207",
+  "series": "Tarkett Desso Desso & Ex Nature",
+  "name": "МОКЕТ DESSO & EX NATURE",
+  "image": "D:\\dev-cache\\tone-images\\item-4207.webp",
+  "measured": "grey — L 58.5 · C 9.3 · разсейване 72 · квадрати 23",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4208",
+  "series": "Tarkett Desso Flagstone",
+  "name": "МОКЕТ DESSO FLAGSTONE",
+  "image": "D:\\dev-cache\\tone-images\\item-4208.webp",
+  "measured": "natural — L 50 · C 18.4 · разсейване 65 · квадрати 47",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4209",
+  "series": "Tarkett Desso Parade Studio",
+  "name": "МОКЕТ DESSO PARADE STUDIO",
+  "image": "D:\\dev-cache\\tone-images\\item-4209.webp",
+  "measured": "natural — L 53.7 · C 12.8 · разсейване 58 · квадрати 38",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4210",
+  "series": "Tarkett Desso Paradiso",
+  "name": "МОКЕТ DESSO PARADISO",
+  "image": "D:\\dev-cache\\tone-images\\item-4210.webp",
+  "measured": "grey — L 69.8 · C 1 · разсейване 69 · квадрати 37",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4211",
+  "series": "Tarkett Desso Patterns",
+  "name": "МОКЕТ DESSO PATTERNS",
+  "image": "D:\\dev-cache\\tone-images\\item-4211.webp",
+  "measured": "grey — L 54.6 · C 3.2 · разсейване 54 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4213",
+  "series": "Tarkett Desso Sense of Marble",
+  "name": "МОКЕТ DESSO SENSE OF MARBLE",
+  "image": "D:\\dev-cache\\tone-images\\item-4213.webp",
+  "measured": "grey — L 60.4 · C 4.2 · разсейване 54 · квадрати 28",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4214",
+  "series": "Tarkett Desso Shades",
+  "name": "МОКЕТ DESSO SHADES",
+  "image": "D:\\dev-cache\\tone-images\\item-4214.webp",
+  "measured": "grey — L 56.1 · C 5.2 · разсейване 55 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4288",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC XL SOFT WHITE",
+  "image": "D:\\dev-cache\\tone-images\\item-4288.webp",
+  "measured": "light — L 69.9 · C 14.1 · разсейване 40 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4289",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC XL SATIN CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-4289.webp",
+  "measured": "grey — L 75.9 · C 5.4 · разсейване 53 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4290",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC XL ROSE COPPER",
+  "image": "D:\\dev-cache\\tone-images\\item-4290.webp",
+  "measured": "grey — L 54.7 · C 7.2 · разсейване 54 · квадрати 20",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4291",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC XL MESH TOUCH",
+  "image": "D:\\dev-cache\\tone-images\\item-4291.webp",
+  "measured": "grey — L 57.5 · C 3.6 · разсейване 50 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4292",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC XL LINEN FABRIC",
+  "image": "D:\\dev-cache\\tone-images\\item-4292.webp",
+  "measured": "grey — L 69.7 · C 7.9 · разсейване 60 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4293",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC XL HARMONY WOOD",
+  "image": "D:\\dev-cache\\tone-images\\item-4293.webp",
+  "measured": "natural — L 59.1 · C 21.6 · разсейване 59 · квадрати 28",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4294",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC XL DEEP GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-4294.webp",
+  "measured": "grey — L 50.8 · C 5.3 · разсейване 70 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4295",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC XL BRUSHED STEEL",
+  "image": "D:\\dev-cache\\tone-images\\item-4295.webp",
+  "measured": "dark — L 40.3 · C 5.1 · разсейване 42 · квадрати 34",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4296",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC M ROSE COPPER",
+  "image": "D:\\dev-cache\\tone-images\\item-4296.webp",
+  "measured": "grey — L 66.6 · C 3.8 · разсейване 68 · квадрати 34",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4297",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC M MESH TOUCH",
+  "image": "D:\\dev-cache\\tone-images\\item-4297.webp",
+  "measured": "grey — L 57.5 · C 3.6 · разсейване 50 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4298",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC M LINEN FABRIC",
+  "image": "D:\\dev-cache\\tone-images\\item-4298.webp",
+  "measured": "grey — L 69.7 · C 8 · разсейване 60 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4299",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC M HARMONY WOOD",
+  "image": "D:\\dev-cache\\tone-images\\item-4299.webp",
+  "measured": "natural — L 59.1 · C 21.6 · разсейване 59 · квадрати 28",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4300",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC M BRUSHED STEEL",
+  "image": "D:\\dev-cache\\tone-images\\item-4300.webp",
+  "measured": "dark — L 35.8 · C 2.1 · разсейване 45 · квадрати 13",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4301",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC S SOFT WHITE",
+  "image": "D:\\dev-cache\\tone-images\\item-4301.webp",
+  "measured": "grey — L 69.9 · C 3.9 · разсейване 58 · квадрати 38",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4302",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC S SATIN CREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-4302.webp",
+  "measured": "grey — L 75.6 · C 6.8 · разсейване 45 · квадрати 25",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4303",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC S ROSE COPPER",
+  "image": "D:\\dev-cache\\tone-images\\item-4303.webp",
+  "measured": "grey — L 46.7 · C 6.4 · разсейване 60 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4304",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC S HARMONY WOOD",
+  "image": "D:\\dev-cache\\tone-images\\item-4304.webp",
+  "measured": "natural — L 61.6 · C 22.2 · разсейване 61 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4305",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC S DEEP GREY",
+  "image": "D:\\dev-cache\\tone-images\\item-4305.webp",
+  "measured": "grey — L 50.8 · C 5.3 · разсейване 70 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4306",
+  "series": "VOX Vilo MPC",
+  "name": "VILO MPC S BRUSHED STEEL",
+  "image": "D:\\dev-cache\\tone-images\\item-4306.webp",
+  "measured": "dark — L 40.3 · C 4.7 · разсейване 42 · квадрати 34",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4307",
+  "series": "Gerflor R-55 Lock + Acoustic",
+  "name": "LVT GERFLOR R-55 LOCK + ACOUSTIC",
+  "image": "D:\\dev-cache\\tone-images\\item-4307.webp",
+  "measured": "natural — L 59.6 · C 17.9 · разсейване 42 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4308",
+  "series": "Gerflor Wall Mural Calypso",
+  "name": "GERFLOR PVC WALL MURAL CALYPSO",
+  "image": "D:\\dev-cache\\tone-images\\item-4308.webp",
+  "measured": "light — L 80.6 · C 10.2 · разсейване 44 · квадрати 18",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4310",
+  "series": "Gerflor Wall Mural Ultra Design",
+  "name": "GERFLOR PVC WALL MURAL ULTRA DESIGN",
+  "image": "D:\\dev-cache\\tone-images\\item-4310.webp",
+  "measured": "grey — L 71.9 · C 9.3 · разсейване 26 · квадрати 11",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4316",
+  "series": "FN Neuhofer Dprint",
+  "name": "FN NEUHOFER АКУСТИЧЕН ПАНЕЛ DPRINT 573/573/19mm",
+  "image": "D:\\dev-cache\\tone-images\\item-4316.webp",
+  "measured": "grey — L 51.8 · C 2.3 · разсейване 80 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4317",
+  "series": "FN Neuhofer Dprint",
+  "name": "FN NEUHOFER АКУСТИЧЕН ПАНЕЛ DPRINT 1133/1195/19mm",
+  "image": "D:\\dev-cache\\tone-images\\item-4317.webp",
+  "measured": "grey — L 46.1 · C 4.3 · разсейване 98 · квадрати 32",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4318",
+  "series": "FN Neuhofer Dprint",
+  "name": "FN NEUHOFER АКУСТИЧЕН ПАНЕЛ DPRINT 1133/2400/19mm",
+  "image": "D:\\dev-cache\\tone-images\\item-4318.webp",
+  "measured": "grey — L 48.7 · C 4.3 · разсейване 85 · квадрати 37",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4319",
+  "series": "FN Neuhofer Dprint",
+  "name": "FN NEUHOFER АКУСТИЧЕН ПАНЕЛ DPRINT 1693/2400/19mm",
+  "image": "D:\\dev-cache\\tone-images\\item-4319.webp",
+  "measured": "grey — L 46.5 · C 7.2 · разсейване 82 · квадрати 34",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4320",
+  "series": "FN Neuhofer Dprint",
+  "name": "FN NEUHOFER АКУСТИЧЕН ПАНЕЛ DPRINT 2253/2400/19mm",
+  "image": "D:\\dev-cache\\tone-images\\item-4320.webp",
+  "measured": "grey — L 51.2 · C 2.2 · разсейване 85 · квадрати 46",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4324",
+  "series": "Tapibel Cobalt Creations",
+  "name": "МОКЕТ TAPIBEL COBALT CREATIONS",
+  "image": "D:\\dev-cache\\tone-images\\item-4324.webp",
+  "measured": "grey — L 76 · C 1.6 · разсейване 64 · квадрати 33",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4325",
+  "series": "Tapibel Cobalt SDN",
+  "name": "МОКЕТ TAPIBEL COBALT SDN",
+  "image": "D:\\dev-cache\\tone-images\\item-4325.webp",
+  "measured": "grey — L 58.7 · C 1.7 · разсейване 64 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4326",
+  "series": "Tapibel Cobalt SDN",
+  "name": "МОКЕТ TAPIBEL COBALT SDN",
+  "image": "D:\\dev-cache\\tone-images\\item-4326.webp",
+  "measured": "grey — L 50.3 · C 1.8 · разсейване 81 · квадрати 58",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4327",
+  "series": "Tapibel Artisan Tweed",
+  "name": "МОКЕТ TAPIBEL ARTISAN TWEED",
+  "image": "D:\\dev-cache\\tone-images\\item-4327.webp",
+  "measured": "grey — L 45.8 · C 6.4 · разсейване 65 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4328",
+  "series": "Tapibel Artisan Tweed",
+  "name": "МОКЕТ TAPIBEL ARTISAN TWEED",
+  "image": "D:\\dev-cache\\tone-images\\item-4328.webp",
+  "measured": "grey — L 56.2 · C 4.4 · разсейване 65 · квадрати 21",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4329",
+  "series": "Tapibel Belina",
+  "name": "МОКЕТ TAPIBEL BELINA",
+  "image": "D:\\dev-cache\\tone-images\\item-4329.webp",
+  "measured": "grey — L 45.9 · C 2.5 · разсейване 52 · квадрати 32",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4330",
+  "series": "Tapibel Belina",
+  "name": "МОКЕТ TAPIBEL BELINA",
+  "image": "D:\\dev-cache\\tone-images\\item-4330.webp",
+  "measured": "grey — L 43.5 · C 4.5 · разсейване 65 · квадрати 45",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4331",
+  "series": "Tapibel Coral (Lines)",
+  "name": "МОКЕТ TAPIBEL CORAL ( LINES)",
+  "image": "D:\\dev-cache\\tone-images\\item-4331.webp",
+  "measured": "grey — L 57.3 · C 7.1 · разсейване 72 · квадрати 70",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4332",
+  "series": "Tapibel Coral (Lines)",
+  "name": "МОКЕТ TAPIBEL CORAL ( LINES)",
+  "image": "D:\\dev-cache\\tone-images\\item-4332.webp",
+  "measured": "natural — L 62.5 · C 40.9 · разсейване 92 · квадрати 71",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4333",
+  "series": "Tapibel Country SDN",
+  "name": "МОКЕТ TAPIBEL COUNTRY SDN",
+  "image": "D:\\dev-cache\\tone-images\\item-4333.webp",
+  "measured": "grey — L 59 · C 0.9 · разсейване 55 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4334",
+  "series": "Tapibel Crossline",
+  "name": "МОКЕТ TAPIBEL CROSSLINE",
+  "image": "D:\\dev-cache\\tone-images\\item-4334.webp",
+  "measured": "natural — L 55.3 · C 16.4 · разсейване 60 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4335",
+  "series": "Tapibel Crossline",
+  "name": "МОКЕТ TAPIBEL CROSSLINE",
+  "image": "D:\\dev-cache\\tone-images\\item-4335.webp",
+  "measured": "grey — L 46.7 · C 4.3 · разсейване 72 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4336",
+  "series": "Tapibel Diamond Art",
+  "name": "МОКЕТ TAPIBEL DIAMOND ART",
+  "image": "D:\\dev-cache\\tone-images\\item-4336.webp",
+  "measured": "grey — L 49.6 · C 6.2 · разсейване 52 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4337",
+  "series": "Tapibel Diamond Art",
+  "name": "МОКЕТ TAPIBEL DIAMOND ART",
+  "image": "D:\\dev-cache\\tone-images\\item-4337.webp",
+  "measured": "light — L 73 · C 14.3 · разсейване 40 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4338",
+  "series": "Tapibel Diplomat",
+  "name": "МОКЕТ TAPIBEL DIPLOMAT",
+  "image": "D:\\dev-cache\\tone-images\\item-4338.webp",
+  "measured": "dark — L 34.8 · C 2.6 · разсейване 68 · квадрати 46",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4339",
+  "series": "Tapibel Diplomat",
+  "name": "МОКЕТ TAPIBEL DIPLOMAT",
+  "image": "D:\\dev-cache\\tone-images\\item-4339.webp",
+  "measured": "grey — L 57.6 · C 2.8 · разсейване 65 · квадрати 43",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4340",
+  "series": "Tapibel Earth",
+  "name": "МОКЕТ TAPIBEL EARTH",
+  "image": "D:\\dev-cache\\tone-images\\item-4340.webp",
+  "measured": "grey — L 60.4 · C 3.7 · разсейване 53 · квадрати 43",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4341",
+  "series": "Tapibel Earth",
+  "name": "МОКЕТ TAPIBEL EARTH",
+  "image": "D:\\dev-cache\\tone-images\\item-4341.webp",
+  "measured": "grey — L 48.7 · C 9.9 · разсейване 52 · квадрати 38",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4342",
+  "series": "Tapibel Elemental",
+  "name": "МОКЕТ TAPIBEL ELEMENTAL",
+  "image": "D:\\dev-cache\\tone-images\\item-4342.webp",
+  "measured": "grey — L 54.5 · C 6.5 · разсейване 62 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4343",
+  "series": "Tapibel Elemental",
+  "name": "МОКЕТ TAPIBEL ELEMENTAL",
+  "image": "D:\\dev-cache\\tone-images\\item-4343.webp",
+  "measured": "grey — L 47.7 · C 5.8 · разсейване 54 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4344",
+  "series": "Tapibel Expression",
+  "name": "МОКЕТ TAPIBEL EXPRESSION",
+  "image": "D:\\dev-cache\\tone-images\\item-4344.webp",
+  "measured": "natural — L 43.4 · C 11.7 · разсейване 64 · квадрати 33",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4345",
+  "series": "Tapibel Expression",
+  "name": "МОКЕТ TAPIBEL EXPRESSION",
+  "image": "D:\\dev-cache\\tone-images\\item-4345.webp",
+  "measured": "grey — L 46.6 · C 2.1 · разсейване 66 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4346",
+  "series": "Tapibel Groove",
+  "name": "МОКЕТ TAPIBEL GROOVE",
+  "image": "D:\\dev-cache\\tone-images\\item-4346.webp",
+  "measured": "grey — L 59.4 · C 1.2 · разсейване 60 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4347",
+  "series": "Tapibel Groove",
+  "name": "МОКЕТ TAPIBEL GROOVE",
+  "image": "D:\\dev-cache\\tone-images\\item-4347.webp",
+  "measured": "grey — L 45.4 · C 0.8 · разсейване 59 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4348",
+  "series": "Tapibel Groove Tones",
+  "name": "МОКЕТ TAPIBEL GROOVE TONES",
+  "image": "D:\\dev-cache\\tone-images\\item-4348.webp",
+  "measured": "grey — L 55.4 · C 8.8 · разсейване 60 · квадрати 62",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4349",
+  "series": "Tapibel Groove Tones",
+  "name": "МОКЕТ TAPIBEL GROOVE TONES",
+  "image": "D:\\dev-cache\\tone-images\\item-4349.webp",
+  "measured": "grey — L 58.2 · C 0.9 · разсейване 78 · квадрати 66",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4350",
+  "series": "Tapibel Grunge",
+  "name": "МОКЕТ TAPIBEL GRUNGE",
+  "image": "D:\\dev-cache\\tone-images\\item-4350.webp",
+  "measured": "natural — L 53.9 · C 13.6 · разсейване 66 · квадрати 47",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4351",
+  "series": "Tapibel Grunge",
+  "name": "МОКЕТ TAPIBEL GRUNGE",
+  "image": "D:\\dev-cache\\tone-images\\item-4351.webp",
+  "measured": "dark — L 41.7 · C 8.8 · разсейване 51 · квадрати 25",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4352",
+  "series": "Tapibel Lisbon SDN",
+  "name": "МОКЕТ TAPIBEL LISBON SND",
+  "image": "D:\\dev-cache\\tone-images\\item-4352.webp",
+  "measured": "grey — L 56 · C 6.5 · разсейване 58 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4353",
+  "series": "Tapibel Lisbon SDN",
+  "name": "МОКЕТ TAPIBEL LISBON SND",
+  "image": "D:\\dev-cache\\tone-images\\item-4353.webp",
+  "measured": "grey — L 63.1 · C 2.3 · разсейване 61 · квадрати 41",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4354",
+  "series": "Tapibel Milano II",
+  "name": "МОКЕТ TAPIBEL MILANO II",
+  "image": "D:\\dev-cache\\tone-images\\item-4354.webp",
+  "measured": "grey — L 50.2 · C 6 · разсейване 56 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4355",
+  "series": "Tapibel Milano II",
+  "name": "МОКЕТ TAPIBEL MILANO II",
+  "image": "D:\\dev-cache\\tone-images\\item-4355.webp",
+  "measured": "grey — L 50.9 · C 4.4 · разсейване 72 · квадрати 53",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4357",
+  "series": "Tapibel Milano II",
+  "name": "МОКЕТ TAPIBEL NIMBUS",
+  "image": "D:\\dev-cache\\tone-images\\item-4357.webp",
+  "measured": "dark — L 34.4 · C 2.5 · разсейване 61 · квадрати 37",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4356",
+  "series": "Tapibel Nimbus",
+  "name": "МОКЕТ TAPIBEL NIMBUS",
+  "image": "D:\\dev-cache\\tone-images\\item-4356.webp",
+  "measured": "grey — L 58 · C 4.3 · разсейване 60 · квадрати 45",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4358",
+  "series": "Tapibel Oak",
+  "name": "МОКЕТ TAPIBEL OAK",
+  "image": "D:\\dev-cache\\tone-images\\item-4358.webp",
+  "measured": "grey — L 52.8 · C 5.8 · разсейване 53 · квадрати 28",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4359",
+  "series": "Tapibel President E",
+  "name": "МОКЕТ TAPIBEL PRESIDENT E",
+  "image": "D:\\dev-cache\\tone-images\\item-4359.webp",
+  "measured": "grey — L 60 · C 3.3 · разсейване 60 · квадрати 39",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4360",
+  "series": "Tapibel President E",
+  "name": "МОКЕТ TAPIBEL PRESIDENT E",
+  "image": "D:\\dev-cache\\tone-images\\item-4360.webp",
+  "measured": "grey — L 61.3 · C 6.1 · разсейване 50 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4361",
+  "series": "Tapibel Relined",
+  "name": "МОКЕТ TAPIBEL RELINED",
+  "image": "D:\\dev-cache\\tone-images\\item-4361.webp",
+  "measured": "grey — L 54.9 · C 2.8 · разсейване 68 · квадрати 20",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4362",
+  "series": "Tapibel Relined",
+  "name": "МОКЕТ TAPIBEL RELINED",
+  "image": "D:\\dev-cache\\tone-images\\item-4362.webp",
+  "measured": "grey — L 54.6 · C 2.4 · разсейване 59 · квадрати 49",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4363",
+  "series": "Tapibel Shoreline",
+  "name": "МОКЕТ TAPIBEL SHORELINE",
+  "image": "D:\\dev-cache\\tone-images\\item-4363.webp",
+  "measured": "grey — L 47.6 · C 7.1 · разсейване 59 · квадрати 38",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4364",
+  "series": "Tapibel Shoreline",
+  "name": "МОКЕТ TAPIBEL SHORELINE",
+  "image": "D:\\dev-cache\\tone-images\\item-4364.webp",
+  "measured": "grey — L 54.2 · C 4.9 · разсейване 69 · квадрати 48",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4365",
+  "series": "Tapibel Sienna",
+  "name": "МОКЕТ TAPIBEL SIENNA",
+  "image": "D:\\dev-cache\\tone-images\\item-4365.webp",
+  "measured": "dark — L 41.3 · C 4.5 · разсейване 75 · квадрати 55",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4373",
+  "series": "Tapibel Sienna",
+  "name": "МОКЕТ TAPIBEL SIENNA",
+  "image": "D:\\dev-cache\\tone-images\\item-4373.webp",
+  "measured": "dark — L 41.6 · C 6.2 · разсейване 63 · квадрати 39",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4366",
+  "series": "Tapibel Signature Art 750g/m2",
+  "name": "МОКЕТ TAPIBEL SIGNATURE ART",
+  "image": "D:\\dev-cache\\tone-images\\item-4366.webp",
+  "measured": "grey — L 49.2 · C 6.1 · разсейване 39 · квадрати 25",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4367",
+  "series": "Tapibel Signature Origin 900g/m2",
+  "name": "МОКЕТ TAPIBEL SIGNATURE ORIGIN",
+  "image": "D:\\dev-cache\\tone-images\\item-4367.webp",
+  "measured": "grey — L 61.3 · C 3.7 · разсейване 65 · квадрати 37",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4368",
+  "series": "Tapibel Signature Prestige 1200g/m2",
+  "name": "МОКЕТ TAPIBEL SIGNATURE PRESTIGE",
+  "image": "D:\\dev-cache\\tone-images\\item-4368.webp",
+  "measured": "dark — L 39.2 · C 0.8 · разсейване 39 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4369",
+  "series": "Tapibel Urban Textures",
+  "name": "МОКЕТ TAPIBEL URBAN TEXTURES",
+  "image": "D:\\dev-cache\\tone-images\\item-4369.webp",
+  "measured": "grey — L 65 · C 3.2 · разсейване 41 · квадрати 20",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4370",
+  "series": "Tapibel Urban Textures",
+  "name": "МОКЕТ TAPIBEL URBAN TEXTURES",
+  "image": "D:\\dev-cache\\tone-images\\item-4370.webp",
+  "measured": "grey — L 59.4 · C 3.8 · разсейване 67 · квадрати 20",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4374",
+  "series": "Fibrotech Fibrotech Basic",
+  "name": "АКУСТИЧЕН ПАНЕЛ FIBROTECH BASIC 605/2440/22mm",
+  "image": "D:\\dev-cache\\tone-images\\item-4374.webp",
+  "measured": "grey — L 42.3 · C 6.5 · разсейване 79 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4375",
+  "series": "Fibrotech Fibrotech Proff",
+  "name": "АКУСТИЧЕН ПАНЕЛ FIBROTECH PROFF 605/3000/22mm",
+  "image": "D:\\dev-cache\\tone-images\\item-4375.webp",
+  "measured": "dark — L 25.2 · C 3.3 · разсейване 52 · квадрати 25",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4376",
+  "series": "Fibrotech Fibrotech Unika",
+  "name": "АКУСТИЧЕН ПАНЕЛ FIBROTECH UNIKA 600/2440/22mm",
+  "image": "D:\\dev-cache\\tone-images\\item-4376.webp",
+  "measured": "grey — L 72.8 · C 2.4 · разсейване 63 · квадрати 39",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4401",
+  "series": "Gerflor Mipolam Astro",
+  "name": "PVC НАСТИЛКА GERFLOR MIPOLAM ASTRO",
+  "image": "D:\\dev-cache\\tone-images\\item-4401.webp",
+  "measured": "grey — L 72.3 · C 1.2 · разсейване 41 · квадрати 18",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4402",
+  "series": "M2 Carpets Принтиран мокет",
+  "name": "ПРИНТИРАН МОКЕТ M2 CARPETS",
+  "image": "D:\\dev-cache\\tone-images\\item-4402.webp",
+  "measured": "light — L 63.6 · C 17.5 · разсейване 73 · квадрати 24",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4403",
+  "series": "Infloor - girloon Принтиран мокет",
+  "name": "ПРИНТИРАН МОКЕТ DESIGNFLOR INFLOOR GIRLOON",
+  "image": "D:\\dev-cache\\tone-images\\item-4403.webp",
+  "measured": "grey — L 56 · C 8.9 · разсейване 57 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4404",
+  "series": "Pxlcarpets Принтиран мокет",
+  "name": "ПРИНТИРАН МОКЕТ PXL CARPETS",
+  "image": "D:\\dev-cache\\tone-images\\item-4404.webp",
+  "measured": "dark — L 31.3 · C 1.6 · разсейване 78 · квадрати 58",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4436",
+  "series": "Lano Bergamo",
+  "name": "МОКЕТ LANO COLLECTIONS BERGAMO",
+  "image": "D:\\dev-cache\\tone-images\\item-4436.webp",
+  "measured": "grey — L 56.5 · C 1.7 · разсейване 73 · квадрати 58",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4437",
+  "series": "Lano Carve Classic",
+  "name": "МОКЕТ LANO COLLECTIONS CARVE CLASSIC",
+  "image": "D:\\dev-cache\\tone-images\\item-4437.webp",
+  "measured": "natural — L 49.1 · C 13.2 · разсейване 58 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4438",
+  "series": "Lano Godiva",
+  "name": "МОКЕТ LANO COLLECTIONS GODIVA",
+  "image": "D:\\dev-cache\\tone-images\\item-4438.webp",
+  "measured": "grey — L 56.4 · C 0.7 · разсейване 60 · квадрати 50",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4439",
+  "series": "Lano Minerva",
+  "name": "МОКЕТ LANO COLLECTIONS MINERVA",
+  "image": "D:\\dev-cache\\tone-images\\item-4439.webp",
+  "measured": "grey — L 61.4 · C 4.8 · разсейване 59 · квадрати 44",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4440",
+  "series": "Lano Miri",
+  "name": "МОКЕТ LANO COLLECTIONS MIRI",
+  "image": "D:\\dev-cache\\tone-images\\item-4440.webp",
+  "measured": "grey — L 63.2 · C 6.9 · разсейване 34 · квадрати 34",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4441",
+  "series": "Lano Odina",
+  "name": "МОКЕТ LANO COLLECTIONS ODINA",
+  "image": "D:\\dev-cache\\tone-images\\item-4441.webp",
+  "measured": "grey — L 49.3 · C 3.8 · разсейване 61 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4442",
+  "series": "Lano Traviata",
+  "name": "МОКЕТ LANO COLLECTIONS TRAVIATA",
+  "image": "D:\\dev-cache\\tone-images\\item-4442.webp",
+  "measured": "grey — L 67 · C 6.1 · разсейване 62 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4443",
+  "series": "Lano Zen",
+  "name": "МОКЕТ LANO COLLECTIONS ZEN",
+  "image": "D:\\dev-cache\\tone-images\\item-4443.webp",
+  "measured": "grey — L 43.7 · C 4.8 · разсейване 66 · квадрати 43",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4444",
+  "series": "Lano Boheme",
+  "name": "МОКЕТ LANO SMARTSTRAND BOHEME",
+  "image": "D:\\dev-cache\\tone-images\\item-4444.webp",
+  "measured": "natural — L 55.6 · C 13.7 · разсейване 55 · квадрати 38",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4445",
+  "series": "Lano Celeste",
+  "name": "МОКЕТ LANO SMARTSTRAND CELESTE",
+  "image": "D:\\dev-cache\\tone-images\\item-4445.webp",
+  "measured": "grey — L 57.9 · C 4 · разсейване 53 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4446",
+  "series": "Lano Dream",
+  "name": "МОКЕТ LANO SMARTSTRAND DREAM",
+  "image": "D:\\dev-cache\\tone-images\\item-4446.webp",
+  "measured": "grey — L 68.6 · C 5.7 · разсейване 55 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4447",
+  "series": "Lano Lagoon",
+  "name": "МОКЕТ LANO SMARTSTRAND LAGOON",
+  "image": "D:\\dev-cache\\tone-images\\item-4447.webp",
+  "measured": "natural — L 56.5 · C 17.3 · разсейване 40 · квадрати 20",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4448",
+  "series": "Lano Loft Life Grand",
+  "name": "МОКЕТ LANO SMARTSTRAND LOFT LIFE GRAND",
+  "image": "D:\\dev-cache\\tone-images\\item-4448.webp",
+  "measured": "grey — L 49 · C 9.2 · разсейване 42 · квадрати 24",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4449",
+  "series": "Lano Loft Life Pure",
+  "name": "МОКЕТ LANO SMARTSTRAND LOFT LIFE PURE",
+  "image": "D:\\dev-cache\\tone-images\\item-4449.webp",
+  "measured": "grey — L 49.3 · C 3.2 · разсейване 59 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4450",
+  "series": "Lano Loft Life Sweet",
+  "name": "МОКЕТ LANO SMARTSTRAND LOFT LIFE SWEET",
+  "image": "D:\\dev-cache\\tone-images\\item-4450.webp",
+  "measured": "grey — L 43.4 · C 8.9 · разсейване 61 · квадрати 54",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4451",
+  "series": "Lano Lounge",
+  "name": "МОКЕТ LANO SMARTSTRAND LOUNGE",
+  "image": "D:\\dev-cache\\tone-images\\item-4451.webp",
+  "measured": "grey — L 57.2 · C 4.2 · разсейване 54 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4452",
+  "series": "Lano Romance",
+  "name": "МОКЕТ LANO SMARTSTRAND ROMANCE",
+  "image": "D:\\dev-cache\\tone-images\\item-4452.webp",
+  "measured": "grey — L 54 · C 3 · разсейване 47 · квадрати 23",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4453",
+  "series": "Lano Lior",
+  "name": "МОКЕТ LANO SMARTSTRAND LIOR",
+  "image": "D:\\dev-cache\\tone-images\\item-4453.webp",
+  "measured": "light — L 61 · C 10.6 · разсейване 56 · квадрати 22",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4454",
+  "series": "Lano Sofia",
+  "name": "МОКЕТ LANO SMARTSTRAND SOFIA",
+  "image": "D:\\dev-cache\\tone-images\\item-4454.webp",
+  "measured": "grey — L 60.6 · C 4.2 · разсейване 56 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4455",
+  "series": "Lano Green12345 Vinca",
+  "name": "ИЗКУСТВЕНА ТРЕВА LANO GREEN12345 VINCA",
+  "image": "D:\\dev-cache\\tone-images\\item-4455.webp",
+  "measured": "dark — L 40.9 · C 30.1 · разсейване 61 · квадрати 23",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4456",
+  "series": "Lano Green12345 Rosemary",
+  "name": "ИЗКУСТВЕНА ТРЕВА LANO GREEN12345 ROSEMARY",
+  "image": "D:\\dev-cache\\tone-images\\item-4456.webp",
+  "measured": "natural — L 53.6 · C 27.2 · разсейване 40 · квадрати 12",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4457",
+  "series": "Lano Green12345 Sirius",
+  "name": "ИЗКУСТВЕНА ТРЕВА LANO GREEN12345 SIRIUS",
+  "image": "D:\\dev-cache\\tone-images\\item-4457.webp",
+  "measured": "light — L 66.3 · C 19.2 · разсейване 78 · квадрати 32",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4458",
+  "series": "Lano Green12345 Mira",
+  "name": "ИЗКУСТВЕНА ТРЕВА LANO GREEN12345 MIRA",
+  "image": "D:\\dev-cache\\tone-images\\item-4458.webp",
+  "measured": "natural — L 47 · C 19.2 · разсейване 56 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4459",
+  "series": "Lano Green12345 Castor",
+  "name": "ИЗКУСТВЕНА ТРЕВА LANO GREEN12345 CASTOR",
+  "image": "D:\\dev-cache\\tone-images\\item-4459.webp",
+  "measured": "natural — L 50.3 · C 10.6 · разсейване 88 · квадрати 39",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4460",
+  "series": "Lano Green12345 Poppy",
+  "name": "ИЗКУСТВЕНА ТРЕВА LANO GREEN12345 POPPY",
+  "image": "D:\\dev-cache\\tone-images\\item-4460.webp",
+  "measured": "natural — L 50.1 · C 29.9 · разсейване 45 · квадрати 28",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4461",
+  "series": "Lano Green12345 Camellia",
+  "name": "ИЗКУСТВЕНА ТРЕВА LANO GREEN12345 CAMELLIA",
+  "image": "D:\\dev-cache\\tone-images\\item-4461.webp",
+  "measured": "natural — L 57.9 · C 17 · разсейване 77 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4462",
+  "series": "Lano Green12345 Talia",
+  "name": "ИЗКУСТВЕНА ТРЕВА LANO GREEN12345 TALIA",
+  "image": "D:\\dev-cache\\tone-images\\item-4462.webp",
+  "measured": "dark — L 41.2 · C 18.9 · разсейване 76 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4463",
+  "series": "Gerflor Premium Аcoustic",
+  "name": "PVC НАСТИЛКА GERFLOR PREMIUM ACOUSTIC",
+  "image": "D:\\dev-cache\\tone-images\\item-4463.webp",
+  "measured": "grey — L 52.1 · C 8.6 · разсейване 54 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4464",
+  "series": "Gerflor Premium Compact",
+  "name": "PVC НАСТИЛКА GERFLOR PREMIUM COMPACT",
+  "image": "D:\\dev-cache\\tone-images\\item-4464.webp",
+  "measured": "grey — L 59.4 · C 7.4 · разсейване 68 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4465",
+  "series": "Gerflor Creation 70 Looselay",
+  "name": "LVT GERFLOR CREATION 70 LOOSELAY",
+  "image": "D:\\dev-cache\\tone-images\\item-4465.webp",
+  "measured": "light — L 66.1 · C 13.3 · разсейване 56 · квадрати 25",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4466",
+  "series": "Tarkett Desso Linon Unity",
+  "name": "МОКЕТ DESSO LINON UNITY",
+  "image": "D:\\dev-cache\\tone-images\\item-4466.webp",
+  "measured": "natural — L 59.8 · C 10.9 · разсейване 56 · квадрати 32",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4467",
+  "series": "Tarkett iD Square Loose-Lay",
+  "name": "LVT TARKETT iD SQUARE LOOSE-LAY",
+  "image": "D:\\dev-cache\\tone-images\\item-4467.webp",
+  "measured": "light — L 66.1 · C 12.6 · разсейване 53 · квадрати 28",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4469",
+  "series": "Tarkett iQ Optima",
+  "name": "PVC НАСТИЛКА TARKETT iQ OPTIMA",
+  "image": "D:\\dev-cache\\tone-images\\item-4469.webp",
+  "measured": "grey — L 55.7 · C 4.8 · разсейване 63 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4470",
+  "series": "Tarkett iQ Motion",
+  "name": "PVC НАСТИЛКА TARKETT iQ MOTION",
+  "image": "D:\\dev-cache\\tone-images\\item-4470.webp",
+  "measured": "light — L 61.8 · C 18.5 · разсейване 63 · квадрати 37",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4471",
+  "series": "Перваз cubu hamburger style 80",
+  "name": "ПЕРВАЗ CUBU HAMBURGER STYLE 80",
+  "image": "D:\\dev-cache\\tone-images\\item-4471.webp",
+  "measured": "grey — L 62.4 · C 9.8 · разсейване 24 · квадрати 11",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4472",
+  "series": "Перваз cubu flex life 60 decor",
+  "name": "ПЕРВАЗ CUBU FLEX LIFE 60 DECOR",
+  "image": "D:\\dev-cache\\tone-images\\item-4472.webp",
+  "measured": "grey — L 61.6 · C 5.8 · разсейване 72 · квадрати 56",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4473",
+  "series": "Перваз cubu hamburger style 100",
+  "name": "ПЕРВАЗ CUBU HAMBURGER STYLE 100",
+  "image": "D:\\dev-cache\\tone-images\\item-4473.webp",
+  "measured": "grey — L 62.4 · C 9.8 · разсейване 24 · квадрати 11",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4474",
+  "series": "Перваз cubu flex life 100",
+  "name": "ПЕРВАЗ CUBU FLEX LIFE 100",
+  "image": "D:\\dev-cache\\tone-images\\item-4474.webp",
+  "measured": "grey — L 71.8 · C 8.1 · разсейване 39 · квадрати 22",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4475",
+  "series": "Перваз cubu flex life 80",
+  "name": "ПЕРВАЗ CUBU FLEX LIFE 80",
+  "image": "D:\\dev-cache\\tone-images\\item-4475.webp",
+  "measured": "grey — L 71.8 · C 8.1 · разсейване 39 · квадрати 22",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4476",
+  "series": "Перваз cubu flex life 60",
+  "name": "ПЕРВАЗ CUBU FLEX LIFE 60",
+  "image": "D:\\dev-cache\\tone-images\\item-4476.webp",
+  "measured": "grey — L 71.8 · C 8.1 · разсейване 39 · квадрати 22",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4477",
+  "series": "Перваз cubu flex life 40",
+  "name": "ПЕРВАЗ CUBU FLEX LIFE 40",
+  "image": "D:\\dev-cache\\tone-images\\item-4477.webp",
+  "measured": "grey — L 71.8 · C 8.1 · разсейване 39 · квадрати 22",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4478",
+  "series": "Перваз s 60 flex life top",
+  "name": "ПЕРВАЗ S 60 FLEX LIFE TOP",
+  "image": "D:\\dev-cache\\tone-images\\item-4478.webp",
+  "measured": "light — L 73.9 · C 17.2 · разсейване 42 · квадрати 25",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4479",
+  "series": "Перваз s 100 life",
+  "name": "ПЕРВАЗ S 100 LIFE",
+  "image": "D:\\dev-cache\\tone-images\\item-4479.webp",
+  "measured": "natural — L 43.6 · C 19.1 · разсейване 65 · квадрати 46",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4480",
+  "series": "Перваз ep 60/13 flex life",
+  "name": "ПЕРВАЗ EP 60/13 FLEX LIFE",
+  "image": "D:\\dev-cache\\tone-images\\item-4480.webp",
+  "measured": "grey — L 49.6 · C 2.9 · разсейване 83 · квадрати 78",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4482",
+  "series": "Перваз за pvc настилки мек doellken wlk 50",
+  "name": "ПЕРВАЗ ЗА PVC НАСТИЛКИ МЕК DOELLKEN WLK 50",
+  "image": "D:\\dev-cache\\tone-images\\item-4482.webp",
+  "measured": "grey — L 65.8 · C 1.2 · разсейване 54 · квадрати 40",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4483",
+  "series": "Перваз за pvc настилки мек doellken wlk 80",
+  "name": "ПЕРВАЗ ЗА PVC НАСТИЛКИ МЕК DOELLKEN WLK 80",
+  "image": "D:\\dev-cache\\tone-images\\item-4483.webp",
+  "measured": "grey — L 65.8 · C 1.2 · разсейване 54 · квадрати 40",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4484",
+  "series": "Перваз за pvc настилки мек doellken wlk 100",
+  "name": "ПЕРВАЗ ЗА PVC НАСТИЛКИ МЕК DOELLKEN WLK 100",
+  "image": "D:\\dev-cache\\tone-images\\item-4484.webp",
+  "measured": "grey — L 65.8 · C 1.2 · разсейване 54 · квадрати 40",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4485",
+  "series": "Hk холкер 15х15",
+  "name": "HK ХОЛКЕР 15х15",
+  "image": "D:\\dev-cache\\tone-images\\item-4485.webp",
+  "measured": "grey — L 66.1 · C 5.7 · разсейване 50 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4486",
+  "series": "Hk холкер 25х25",
+  "name": "HK ХОЛКЕР 25х25",
+  "image": "D:\\dev-cache\\tone-images\\item-4486.webp",
+  "measured": "grey — L 66.1 · C 5.7 · разсейване 50 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4487",
+  "series": "Капаче за холкер el 3.5/4м",
+  "name": "КАПАЧЕ ЗА ХОЛКЕР EL 3.5/4м",
+  "image": "D:\\dev-cache\\tone-images\\item-4487.webp",
+  "measured": "grey — L 65.8 · C 5.7 · разсейване 48 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4492",
+  "series": "Перваз hdps wallstyl il14",
+  "name": "ПЕРВАЗ HDPS WALLSTYL IL14",
+  "image": "D:\\dev-cache\\tone-images\\item-4492.webp",
+  "measured": "white — L 93.2 · C 0 · разсейване 66 · квадрати 23",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4501",
+  "series": "Перваз hdps arstyl il12",
+  "name": "ПЕРВАЗ HDPS ARSTYL IL12",
+  "image": "D:\\dev-cache\\tone-images\\item-4501.webp",
+  "measured": "dark — L 40.3 · C 9.5 · разсейване 41 · квадрати 39",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4515",
+  "series": "Перваз hdps wallstyl fl14",
+  "name": "ПЕРВАЗ HDPS WALLSTYL FL14",
+  "image": "D:\\dev-cache\\tone-images\\item-4515.webp",
+  "measured": "white — L 97.6 · C 0.2 · разсейване 21 · квадрати 10",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4521",
+  "series": "Перваз hdps wallstyl fd15",
+  "name": "ПЕРВАЗ HDPS WALLSTYL FD15",
+  "image": "D:\\dev-cache\\tone-images\\item-4521.webp",
+  "measured": "grey — L 68.2 · C 3.4 · разсейване 36 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4524",
+  "series": "Перваз hdps wallstyl ft2 black",
+  "name": "ПЕРВАЗ HDPS WALLSTYL FT2 BLACK",
+  "image": "D:\\dev-cache\\tone-images\\item-4524.webp",
+  "measured": "white — L 92.9 · C 0 · разсейване 64 · квадрати 21",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4542",
+  "series": "Перваз hdps wallstyl il12 black",
+  "name": "ПЕРВАЗ HDPS WALLSTYL IL12 BLACK",
+  "image": "D:\\dev-cache\\tone-images\\item-4542.webp",
+  "measured": "grey — L 52.2 · C 3.4 · разсейване 36 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4543",
+  "series": "Перваз hdps wallstyl il11 black",
+  "name": "ПЕРВАЗ HDPS WALLSTYL IL11 BLACK",
+  "image": "D:\\dev-cache\\tone-images\\item-4543.webp",
+  "measured": "white — L 91.2 · C 0 · разсейване 72 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4544",
+  "series": "Перваз hdps wallstyl il10 black",
+  "name": "ПЕРВАЗ HDPS WALLSTYL IL10 BLACK",
+  "image": "D:\\dev-cache\\tone-images\\item-4544.webp",
+  "measured": "white — L 93 · C 0 · разсейване 63 · квадрати 21",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4545",
+  "series": "Перваз hdps wallstyl cf2s",
+  "name": "ПЕРВАЗ HDPS WALLSTYL CF2S",
+  "image": "D:\\dev-cache\\tone-images\\item-4545.webp",
+  "measured": "white — L 90.7 · C 0.3 · разсейване 58 · квадрати 43",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4557",
+  "series": "Перваз hdps arstyl il3 led",
+  "name": "ПЕРВАЗ HDPS ARSTYL IL3 LED",
+  "image": "D:\\dev-cache\\tone-images\\item-4557.webp",
+  "measured": "grey — L 46 · C 9.3 · разсейване 47 · квадрати 44",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4564",
+  "series": "Перваз hdps arstyl il11 led",
+  "name": "ПЕРВАЗ HDPS ARSTYL IL11 LED",
+  "image": "D:\\dev-cache\\tone-images\\item-4564.webp",
+  "measured": "natural — L 49.1 · C 10.1 · разсейване 52 · квадрати 43",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4574",
+  "series": "Перваз hdps arstyl il4 led",
+  "name": "ПЕРВАЗ HDPS ARSTYL IL4 LED",
+  "image": "D:\\dev-cache\\tone-images\\item-4574.webp",
+  "measured": "grey — L 47.5 · C 9.3 · разсейване 48 · квадрати 45",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4578",
+  "series": "Перваз hdps arstyl il10 led",
+  "name": "ПЕРВАЗ HDPS ARSTYL IL10 LED",
+  "image": "D:\\dev-cache\\tone-images\\item-4578.webp",
+  "measured": "natural — L 46 · C 10.4 · разсейване 48 · квадрати 43",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4580",
+  "series": "Перваз hdps arstyl il2 led",
+  "name": "ПЕРВАЗ HDPS ARSTYL IL2 LED",
+  "image": "D:\\dev-cache\\tone-images\\item-4580.webp",
+  "measured": "grey — L 48 · C 8.9 · разсейване 52 · квадрати 45",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4583",
+  "series": "Перваз hdps wallstyl fd2s",
+  "name": "ПЕРВАЗ HDPS WALLSTYL FD2S",
+  "image": "D:\\dev-cache\\tone-images\\item-4583.webp",
+  "measured": "white — L 97.3 · C 0.2 · разсейване 23 · квадрати 10",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4586",
+  "series": "Перваз hdps wallstyl fl2",
+  "name": "ПЕРВАЗ HDPS WALLSTYL FL2",
+  "image": "D:\\dev-cache\\tone-images\\item-4586.webp",
+  "measured": "grey — L 70.8 · C 3.4 · разсейване 28 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4751",
+  "series": "Skema Yles Kytos",
+  "name": "YLES KYTOS 190 1710/190/15 OAK NATURAL BR TRAME 0002",
+  "image": "D:\\dev-cache\\tone-images\\item-4751.webp",
+  "measured": "grey — L 51.3 · C 5.4 · разсейване 88 · квадрати 72",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4752",
+  "series": "Skema Yles Kytos",
+  "name": "YLES KYTOS 190 1710/190/15 OAK FERRUM BR TRAME",
+  "image": "D:\\dev-cache\\tone-images\\item-4752.webp",
+  "measured": "dark — L 40.1 · C 5.7 · разсейване 80 · квадрати 67",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4767",
+  "series": "Skema Yles Kytos",
+  "name": "YLES KYTOS 380 855/380/15 OAK FERRUM BR TRAME 0003",
+  "image": "D:\\dev-cache\\tone-images\\item-4767.webp",
+  "measured": "natural — L 53.2 · C 15.1 · разсейване 35 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4768",
+  "series": "Skema Yles Kytos",
+  "name": "YLES KYTOS 380 855/380/16 WALNUT NUX BR",
+  "image": "D:\\dev-cache\\tone-images\\item-4768.webp",
+  "measured": "natural — L 53.1 · C 15.3 · разсейване 41 · квадрати 25",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4769",
+  "series": "Skema Yles Kytos",
+  "name": "YLES KYTOS 380 855/380/15 OAK CARBO BR TRAME",
+  "image": "D:\\dev-cache\\tone-images\\item-4769.webp",
+  "measured": "natural — L 53.3 · C 15 · разсейване 43 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4770",
+  "series": "Skema Yles Kytos",
+  "name": "YLES KYTOS 570 570/570/16 WALNUT NUX BR",
+  "image": "D:\\dev-cache\\tone-images\\item-4770.webp",
+  "measured": "natural — L 58.6 · C 24.4 · разсейване 48 · квадрати 24",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4771",
+  "series": "Skema Yles Kytos",
+  "name": "YLES KYTOS 570/380/15 OAK CARBO BR TRAME",
+  "image": "D:\\dev-cache\\tone-images\\item-4771.webp",
+  "measured": "natural — L 61 · C 26.2 · разсейване 39 · квадрати 18",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4753",
+  "series": "Skema Yles Tarsia",
+  "name": "YLES TARSIA 439/190/15 ОАК CARBO BR TRAME",
+  "image": "D:\\dev-cache\\tone-images\\item-4753.webp",
+  "measured": "dark — L 35 · C 9.6 · разсейване 49 · квадрати 24",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4754",
+  "series": "Skema Yles Hexagon",
+  "name": "YLES HEXAGON 219/190/15 OAK NEUTRA BR TONALIZZATO TRAME 0001",
+  "image": "D:\\dev-cache\\tone-images\\item-4754.webp",
+  "measured": "natural — L 57.6 · C 33.9 · разсейване 39 · квадрати 24",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4755",
+  "series": "Skema Yles Hexagon",
+  "name": "YLES HEXAGON 219/190/15 ОАК NEUTRA BR TRAME",
+  "image": "D:\\dev-cache\\tone-images\\item-4755.webp",
+  "measured": "natural — L 57.2 · C 10.1 · разсейване 66 · квадрати 46",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4756",
+  "series": "Skema Yles Folia",
+  "name": "YLES FOLIA 537/190/15 OAK NATURAL BR TRAME 0002R6",
+  "image": "D:\\dev-cache\\tone-images\\item-4756.webp",
+  "measured": "natural — L 51.2 · C 29.6 · разсейване 64 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4757",
+  "series": "Skema Yles Folia",
+  "name": "YLES FOLIA 537/190/15 OAK NATURAL BR TRAME 0002F6",
+  "image": "D:\\dev-cache\\tone-images\\item-4757.webp",
+  "measured": "natural — L 57.1 · C 30 · разсейване 82 · квадрати 57",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4758",
+  "series": "Skema Yles Folia",
+  "name": "YLES FOLIA 537/190/15 ОАК HARENA BR TRAME",
+  "image": "D:\\dev-cache\\tone-images\\item-4758.webp",
+  "measured": "natural — L 51.9 · C 15.8 · разсейване 70 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4759",
+  "series": "Skema Yles Folia",
+  "name": "YLES FOLIA 537/190/15 ОАК CARBO BR TRAME",
+  "image": "D:\\dev-cache\\tone-images\\item-4759.webp",
+  "measured": "dark — L 15.1 · C 10.9 · разсейване 39 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4760",
+  "series": "Skema Yles Stylo",
+  "name": "YLES STYLO 1800/90/15 OAK CARBO BR TRAME",
+  "image": "D:\\dev-cache\\tone-images\\item-4760.webp",
+  "measured": "dark — L 17.6 · C 9.3 · разсейване 39 · квадрати 22",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4761",
+  "series": "Skema Yles Stylo",
+  "name": "YLES STYLO 1080/90/15 OAK HERENA BR TRAME",
+  "image": "D:\\dev-cache\\tone-images\\item-4761.webp",
+  "measured": "natural — L 56.3 · C 19.9 · разсейване 37 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4762",
+  "series": "Skema Yles Kross",
+  "name": "YLES KROSS M 540/90/15 OAK NEUTRA BR TRAME 0001",
+  "image": "D:\\dev-cache\\tone-images\\item-4762.webp",
+  "measured": "dark — L 35.7 · C 26 · разсейване 37 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4763",
+  "series": "Skema Yles Kross",
+  "name": "YLES KROSS M 450/90/15 OAK NEUTRA BR TRAME 0001",
+  "image": "D:\\dev-cache\\tone-images\\item-4763.webp",
+  "measured": "dark — L 34.7 · C 18.9 · разсейване 65 · квадрати 47",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4764",
+  "series": "Skema Yles Kross",
+  "name": "YLES KROSS 540/90/16 WALNUT NUX PORO APERTO",
+  "image": "D:\\dev-cache\\tone-images\\item-4764.webp",
+  "measured": "dark — L 39.5 · C 21.8 · разсейване 51 · квадрати 49",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4765",
+  "series": "Skema Yles Kross",
+  "name": "YLES KROSS 450/90/16 WALNUT NUX PORO APERTO",
+  "image": "D:\\dev-cache\\tone-images\\item-4765.webp",
+  "measured": "dark — L 36.7 · C 26.5 · разсейване 35 · квадрати 21",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4766",
+  "series": "Skema Yles Over",
+  "name": "YLES OVER 540/90/15 ОАК NATURAL BR TRAME",
+  "image": "D:\\dev-cache\\tone-images\\item-4766.webp",
+  "measured": "natural — L 59.1 · C 32.2 · разсейване 36 · квадрати 22",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4772",
+  "series": "ESCO Soft Tone",
+  "name": "ESCO SOFT TONE CHEVRON 45° 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x100x600",
+  "image": "D:\\dev-cache\\tone-images\\item-4772.webp",
+  "measured": "natural — L 53.9 · C 16.7 · разсейване 63 · квадрати 33",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4776",
+  "series": "ESCO Soft Tone",
+  "name": "ESCO SOFT TONE HERRINGBONE МАСИВЕН ПАРКЕТ ДЪБ 20x120x600",
+  "image": "D:\\dev-cache\\tone-images\\item-4776.webp",
+  "measured": "natural — L 51.5 · C 12.6 · разсейване 77 · квадрати 43",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4777",
+  "series": "ESCO Soft Tone",
+  "name": "ESCO SOFT TONE HERRINGBONE МАСИВЕН ПАРКЕТ ДЪБ 20x100x600",
+  "image": "D:\\dev-cache\\tone-images\\item-4777.webp",
+  "measured": "natural — L 55 · C 21.5 · разсейване 56 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4784",
+  "series": "ESCO Soft Tone",
+  "name": "ESCO SOFT TONE HERRINGBONE 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x175x700",
+  "image": "D:\\dev-cache\\tone-images\\item-4784.webp",
+  "measured": "natural — L 57.5 · C 11.9 · разсейване 64 · квадрати 52",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4785",
+  "series": "ESCO Soft Tone",
+  "name": "ESCO SOFT TONE HERRINGBONE 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x100-120x600",
+  "image": "D:\\dev-cache\\tone-images\\item-4785.webp",
+  "measured": "natural — L 46.5 · C 28.6 · разсейване 55 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4794",
+  "series": "ESCO Soft Tone",
+  "name": "ESCO SOFT TONE 1S МАСИВЕН ПАРКЕТ ДЪБ 20x185",
+  "image": "D:\\dev-cache\\tone-images\\item-4794.webp",
+  "measured": "natural — L 48.8 · C 19.5 · разсейване 54 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4795",
+  "series": "ESCO Soft Tone",
+  "name": "ESCO SOFT TONE 1S МАСИВЕН ПАРКЕТ ДЪБ 20x150",
+  "image": "D:\\dev-cache\\tone-images\\item-4795.webp",
+  "measured": "dark — L 34.8 · C 8.5 · разсейване 57 · квадрати 39",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4796",
+  "series": "ESCO Soft Tone",
+  "name": "ESCO SOFT TONE 1S МАСИВЕН ПАРКЕТ ДЪБ 20x120",
+  "image": "D:\\dev-cache\\tone-images\\item-4796.webp",
+  "measured": "grey — L 71 · C 7.1 · разсейване 65 · квадрати 55",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4808",
+  "series": "ESCO Soft Tone",
+  "name": "ESCO SOFT TONE 1S 3-СЛОЕН ПАРКЕТ ДЪБ 20/6x190",
+  "image": "D:\\dev-cache\\tone-images\\item-4808.webp",
+  "measured": "natural — L 53.9 · C 16.7 · разсейване 63 · квадрати 33",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4809",
+  "series": "ESCO Soft Tone",
+  "name": "ESCO SOFT TONE 1S 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x245",
+  "image": "D:\\dev-cache\\tone-images\\item-4809.webp",
+  "measured": "natural — L 55 · C 21.5 · разсейване 56 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4810",
+  "series": "ESCO Soft Tone",
+  "name": "ESCO SOFT TONE 1S 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x225",
+  "image": "D:\\dev-cache\\tone-images\\item-4810.webp",
+  "measured": "natural — L 57.5 · C 11.9 · разсейване 64 · квадрати 52",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4811",
+  "series": "ESCO Soft Tone",
+  "name": "ESCO SOFT TONE 1S 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x190",
+  "image": "D:\\dev-cache\\tone-images\\item-4811.webp",
+  "measured": "natural — L 46.5 · C 28.6 · разсейване 55 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4812",
+  "series": "ESCO Soft Tone",
+  "name": "ESCO SOFT TONE 1S 3-СЛОЕН ПАРКЕТ ДЪБ 11/3x155",
+  "image": "D:\\dev-cache\\tone-images\\item-4812.webp",
+  "measured": "natural — L 48.8 · C 19.5 · разсейване 54 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4822",
+  "series": "ESCO Soft Tone",
+  "name": "ESCO SOFT TONE 1S 3-СЛОЕН ПАРКЕТ ДЪБ 15/4x190",
+  "image": "D:\\dev-cache\\tone-images\\item-4822.webp",
+  "measured": "natural — L 51.5 · C 12.6 · разсейване 77 · квадрати 43",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4773",
+  "series": "ESCO Kolonial",
+  "name": "ESCO KOLONIAL CHEVRON 45° 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x100x600",
+  "image": "D:\\dev-cache\\tone-images\\item-4773.webp",
+  "measured": "dark — L 24.5 · C 22.8 · разсейване 37 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4778",
+  "series": "ESCO Kolonial",
+  "name": "ESCO KOLONIAL HERRINGBONE МАСИВЕН ПАРКЕТ ДЪБ 20x120x600",
+  "image": "D:\\dev-cache\\tone-images\\item-4778.webp",
+  "measured": "light — L 65 · C 11.9 · разсейване 64 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4779",
+  "series": "ESCO Kolonial",
+  "name": "ESCO KOLONIAL HERRINGBONE МАСИВЕН ПАРКЕТ ДЪБ 20x100x600",
+  "image": "D:\\dev-cache\\tone-images\\item-4779.webp",
+  "measured": "natural — L 50.9 · C 10.3 · разсейване 67 · квадрати 47",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4786",
+  "series": "ESCO Kolonial",
+  "name": "ESCO KOLONIAL HERRINGBONE 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x175x700",
+  "image": "D:\\dev-cache\\tone-images\\item-4786.webp",
+  "measured": "grey — L 55.9 · C 7 · разсейване 54 · квадрати 28",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4787",
+  "series": "ESCO Kolonial",
+  "name": "ESCO KOLONIAL HERRINGBONE 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x100-120x600",
+  "image": "D:\\dev-cache\\tone-images\\item-4787.webp",
+  "measured": "light — L 65 · C 11.9 · разсейване 64 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4797",
+  "series": "ESCO Kolonial",
+  "name": "ESCO KOLONIAL 1S МАСИВЕН ПАРКЕТ ДЪБ 20x185",
+  "image": "D:\\dev-cache\\tone-images\\item-4797.webp",
+  "measured": "natural — L 57.3 · C 17.6 · разсейване 62 · квадрати 38",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4798",
+  "series": "ESCO Kolonial",
+  "name": "ESCO KOLONIAL 1S МАСИВЕН ПАРКЕТ ДЪБ 20x150",
+  "image": "D:\\dev-cache\\tone-images\\item-4798.webp",
+  "measured": "grey — L 55.1 · C 9.9 · разсейване 60 · квадрати 33",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4799",
+  "series": "ESCO Kolonial",
+  "name": "ESCO KOLONIAL 1S МАСИВЕН ПАРКЕТ ДЪБ 20x120",
+  "image": "D:\\dev-cache\\tone-images\\item-4799.webp",
+  "measured": "natural — L 48.6 · C 11.3 · разсейване 63 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4813",
+  "series": "ESCO Kolonial",
+  "name": "ESCO KOLONIAL 1S 3-СЛОЕН ПАРКЕТ ДЪБ 20/6x190",
+  "image": "D:\\dev-cache\\tone-images\\item-4813.webp",
+  "measured": "natural — L 49 · C 13.1 · разсейване 61 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4814",
+  "series": "ESCO Kolonial",
+  "name": "ESCO KOLONIAL 1S 3-СЛОЕН ПАРКЕТ ДЪБ 15/4x190",
+  "image": "D:\\dev-cache\\tone-images\\item-4814.webp",
+  "measured": "natural — L 53.6 · C 14 · разсейване 65 · квадрати 39",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4815",
+  "series": "ESCO Kolonial",
+  "name": "ESCO KOLONIAL 1S 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x245",
+  "image": "D:\\dev-cache\\tone-images\\item-4815.webp",
+  "measured": "natural — L 50.5 · C 14.6 · разсейване 56 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4816",
+  "series": "ESCO Kolonial",
+  "name": "ESCO KOLONIAL 1S 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x225",
+  "image": "D:\\dev-cache\\tone-images\\item-4816.webp",
+  "measured": "natural — L 47.9 · C 14.2 · разсейване 54 · квадрати 23",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4817",
+  "series": "ESCO Kolonial",
+  "name": "ESCO KOLONIAL 1S 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x190",
+  "image": "D:\\dev-cache\\tone-images\\item-4817.webp",
+  "measured": "natural — L 48 · C 17.3 · разсейване 61 · квадрати 44",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4818",
+  "series": "ESCO Kolonial",
+  "name": "ESCO KOLONIAL 1S 3-СЛОЕН ПАРКЕТ ДЪБ 11/3x155",
+  "image": "D:\\dev-cache\\tone-images\\item-4818.webp",
+  "measured": "natural — L 57.3 · C 17.6 · разсейване 62 · квадрати 38",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4774",
+  "series": "ESCO Pelgrim",
+  "name": "ESCO PELGRIM HERRINGBONE МАСИВЕН ПАРКЕТ ДЪБ 20x120x600",
+  "image": "D:\\dev-cache\\tone-images\\item-4774.webp",
+  "measured": "natural — L 50.7 · C 10.9 · разсейване 77 · квадрати 63",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4775",
+  "series": "ESCO Pelgrim",
+  "name": "ESCO PELGRIM HERRINGBONE МАСИВЕН ПАРКЕТ ДЪБ 20x100x600",
+  "image": "D:\\dev-cache\\tone-images\\item-4775.webp",
+  "measured": "natural — L 49.9 · C 25.1 · разсейване 62 · квадрати 41",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4780",
+  "series": "ESCO Pelgrim",
+  "name": "ESCO PELGRIM HERRINGBONE 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x175x700",
+  "image": "D:\\dev-cache\\tone-images\\item-4780.webp",
+  "measured": "natural — L 50.7 · C 10.9 · разсейване 77 · квадрати 63",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4781",
+  "series": "ESCO Pelgrim",
+  "name": "ESCO PELGRIM HERRINGBONE 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x100-120x600",
+  "image": "D:\\dev-cache\\tone-images\\item-4781.webp",
+  "measured": "natural — L 49.9 · C 25.1 · разсейване 62 · квадрати 41",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4801",
+  "series": "ESCO Pelgrim",
+  "name": "ESCO PELGRIM 1S 3-СЛОЕН ПАРКЕТ ДЪБ 15/4x190",
+  "image": "D:\\dev-cache\\tone-images\\item-4801.webp",
+  "measured": "grey — L 44.1 · C 8.7 · разсейване 60 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4802",
+  "series": "ESCO Pelgrim",
+  "name": "ESCO PELGRIM 1S 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x225",
+  "image": "D:\\dev-cache\\tone-images\\item-4802.webp",
+  "measured": "dark — L 41.1 · C 7.4 · разсейване 64 · квадрати 53",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4803",
+  "series": "ESCO Pelgrim",
+  "name": "ESCO PELGRIM 1S 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x190",
+  "image": "D:\\dev-cache\\tone-images\\item-4803.webp",
+  "measured": "natural — L 50.7 · C 10.9 · разсейване 77 · квадрати 63",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4782",
+  "series": "ESCO Harfa Vintage",
+  "name": "ESCO HARFA VINTAGE HERRINGBONE 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x175x700",
+  "image": "D:\\dev-cache\\tone-images\\item-4782.webp",
+  "measured": "grey — L 43.1 · C 9.3 · разсейване 67 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4783",
+  "series": "ESCO Harfa Vintage",
+  "name": "ESCO HARFA VINTAGE HERRINGBONE 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x100-120x600",
+  "image": "D:\\dev-cache\\tone-images\\item-4783.webp",
+  "measured": "grey — L 54 · C 4.8 · разсейване 70 · квадрати 61",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4791",
+  "series": "ESCO Harfa Vintage",
+  "name": "ESCO HARFA VINTAGE 1S МАСИВЕН ПАРКЕТ ДЪБ 20x185",
+  "image": "D:\\dev-cache\\tone-images\\item-4791.webp",
+  "measured": "natural — L 47.5 · C 11 · разсейване 64 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4792",
+  "series": "ESCO Harfa Vintage",
+  "name": "ESCO HARFA VINTAGE 1S МАСИВЕН ПАРКЕТ ДЪБ 20x150",
+  "image": "D:\\dev-cache\\tone-images\\item-4792.webp",
+  "measured": "grey — L 43.1 · C 9.3 · разсейване 67 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4793",
+  "series": "ESCO Harfa Vintage",
+  "name": "ESCO HARFA VINTAGE 1S МАСИВЕН ПАРКЕТ ДЪБ 20x120",
+  "image": "D:\\dev-cache\\tone-images\\item-4793.webp",
+  "measured": "grey — L 54 · C 4.8 · разсейване 70 · квадрати 61",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4804",
+  "series": "ESCO Harfa Vintage",
+  "name": "ESCO HARFA VINTAGE 1S 3-СЛОЕН ПАРКЕТ ДЪБ 15/4x190",
+  "image": "D:\\dev-cache\\tone-images\\item-4804.webp",
+  "measured": "natural — L 47.5 · C 11 · разсейване 64 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4805",
+  "series": "ESCO Harfa Vintage",
+  "name": "ESCO HARFA VINTAGE 1S 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x245",
+  "image": "D:\\dev-cache\\tone-images\\item-4805.webp",
+  "measured": "grey — L 43.1 · C 9.3 · разсейване 67 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4806",
+  "series": "ESCO Harfa Vintage",
+  "name": "ESCO HARFA VINTAGE 1S 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x225",
+  "image": "D:\\dev-cache\\tone-images\\item-4806.webp",
+  "measured": "grey — L 54 · C 4.8 · разсейване 70 · квадрати 61",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4807",
+  "series": "ESCO Harfa Vintage",
+  "name": "ESCO HARFA VINTAGE 1S 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x190",
+  "image": "D:\\dev-cache\\tone-images\\item-4807.webp",
+  "measured": "natural — L 47.5 · C 11 · разсейване 64 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4788",
+  "series": "ESCO Chateau",
+  "name": "ESCO CHATEAU HERRINGBONE 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x175x700",
+  "image": "D:\\dev-cache\\tone-images\\item-4788.webp",
+  "measured": "dark — L 40.6 · C 19.7 · разсейване 52 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4789",
+  "series": "ESCO Chateau",
+  "name": "ESCO CHATEAU HERRINGBONE 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x100-120x600",
+  "image": "D:\\dev-cache\\tone-images\\item-4789.webp",
+  "measured": "natural — L 59.8 · C 12.9 · разсейване 68 · квадрати 51",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4819",
+  "series": "ESCO Chateau",
+  "name": "ESCO CHATEAU 1S 3-СЛОЕН ПАРКЕТ ДЪБ 15/4x190",
+  "image": "D:\\dev-cache\\tone-images\\item-4819.webp",
+  "measured": "dark — L 40.6 · C 19.7 · разсейване 52 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4820",
+  "series": "ESCO Chateau",
+  "name": "ESCO CHATEAU 1S 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x225",
+  "image": "D:\\dev-cache\\tone-images\\item-4820.webp",
+  "measured": "natural — L 59.8 · C 12.9 · разсейване 68 · квадрати 51",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4821",
+  "series": "ESCO Chateau",
+  "name": "ESCO CHATEAU 1S 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x190",
+  "image": "D:\\dev-cache\\tone-images\\item-4821.webp",
+  "measured": "dark — L 40.6 · C 19.7 · разсейване 52 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4790",
+  "series": "ESCO Karel IV",
+  "name": "ESCO KAREL IV 1S МАСИВЕН ПАРКЕТ ДЪБ 20x185",
+  "image": "D:\\dev-cache\\tone-images\\item-4790.webp",
+  "measured": "dark — L 33.1 · C 22.5 · разсейване 59 · квадрати 24",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-4800",
+  "series": "ESCO Karel IV",
+  "name": "ESCO KAREL IV 1S 3-СЛОЕН ПАРКЕТ ДЪБ 14/3x190",
+  "image": "D:\\dev-cache\\tone-images\\item-4800.webp",
+  "measured": "natural — L 44.9 · C 10.2 · разсейване 69 · квадрати 56",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10274",
+  "series": "Tapibel ALMYRA",
+  "name": "МОКЕТ TAPIBEL ALMYRA",
+  "image": "D:\\dev-cache\\tone-images\\item-10274.webp",
+  "measured": "grey — L 69.2 · C 2.8 · разсейване 63 · квадрати 45",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10275",
+  "series": "Tapibel AZTEC WEAVE",
+  "name": "МОКЕТ TAPIBEL AZTEC WEAVE",
+  "image": "D:\\dev-cache\\tone-images\\item-10275.webp",
+  "measured": "grey — L 68.5 · C 5.1 · разсейване 60 · квадрати 47",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10276",
+  "series": "Tapibel BELFLOR SDN",
+  "name": "МОКЕТ TAPIBEL BELFLOR SDN",
+  "image": "D:\\dev-cache\\tone-images\\item-10276.webp",
+  "measured": "grey — L 79.4 · C 1.9 · разсейване 41 · квадрати 25",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10683",
+  "series": "Tapibel CAMEO",
+  "name": "МОКЕТ TAPIBEL CAMEO",
+  "image": "D:\\dev-cache\\tone-images\\item-10683.webp",
+  "measured": "dark — L 40.1 · C 16.4 · разсейване 52 · квадрати 18",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10684",
+  "series": "Tapibel GROOVE BRICK",
+  "name": "МОКЕТ TAPIBEL GROOVE BRICK",
+  "image": "D:\\dev-cache\\tone-images\\item-10684.webp",
+  "measured": "grey — L 61.6 · C 2.8 · разсейване 53 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10685",
+  "series": "Tapibel HEXAGON ART",
+  "name": "МОКЕТ TAPIBEL HEXAGON ART",
+  "image": "D:\\dev-cache\\tone-images\\item-10685.webp",
+  "measured": "grey — L 57.7 · C 0.3 · разсейване 60 · квадрати 41",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10686",
+  "series": "Tapibel MATERA",
+  "name": "МОКЕТ TAPIBEL MATERA",
+  "image": "D:\\dev-cache\\tone-images\\item-10686.webp",
+  "measured": "grey — L 65.1 · C 6.1 · разсейване 67 · квадрати 44",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10687",
+  "series": "Tapibel MATERA PRIMO",
+  "name": "МОКЕТ TAPIBEL MATERA PRIMO",
+  "image": "D:\\dev-cache\\tone-images\\item-10687.webp",
+  "measured": "grey — L 65.1 · C 6.1 · разсейване 67 · квадрати 44",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10688",
+  "series": "Tapibel MEDINA",
+  "name": "МОКЕТ TAPIBEL MEDINA",
+  "image": "D:\\dev-cache\\tone-images\\item-10688.webp",
+  "measured": "grey — L 67.3 · C 8.6 · разсейване 71 · квадрати 48",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10689",
+  "series": "Tapibel OPAL",
+  "name": "МОКЕТ TAPIBEL OPAL",
+  "image": "D:\\dev-cache\\tone-images\\item-10689.webp",
+  "measured": "grey — L 67.7 · C 5.7 · разсейване 68 · квадрати 44",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10690",
+  "series": "Tapibel SAPHIR",
+  "name": "МОКЕТ TAPIBEL SAPHIR",
+  "image": "D:\\dev-cache\\tone-images\\item-10690.webp",
+  "measured": "dark — L 35.9 · C 3 · разсейване 83 · квадрати 69",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10691",
+  "series": "Tapibel SIENNA NATURE",
+  "name": "МОКЕТ TAPIBEL SIENNA NATURE",
+  "image": "D:\\dev-cache\\tone-images\\item-10691.webp",
+  "measured": "grey — L 67.9 · C 1.9 · разсейване 61 · квадрати 39",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10692",
+  "series": "Tapibel SONEVA",
+  "name": "МОКЕТ TAPIBEL SONEVA",
+  "image": "D:\\dev-cache\\tone-images\\item-10692.webp",
+  "measured": "grey — L 71.5 · C 4 · разсейване 69 · квадрати 40",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10693",
+  "series": "Gerflor Taralay Impression HOP",
+  "name": "PVC НАСТИЛКА GERFLOR TARALAY IMPRESSION HOP COMPACT",
+  "image": "D:\\dev-cache\\tone-images\\item-10693.webp",
+  "measured": "light — L 67.9 · C 11.6 · разсейване 45 · квадрати 24",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10694",
+  "series": "Gerflor TARASAFE COMPACT DESIGN",
+  "name": "PVC НАСТИЛКА GERFLOR TARASAFE COMPACT DESIGN",
+  "image": "D:\\dev-cache\\tone-images\\item-10694.webp",
+  "measured": "light — L 61.1 · C 10 · разсейване 46 · квадрати 32",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10695",
+  "series": "Gerflor TARASAFE ULTRA COMPACT SPARCLEAN",
+  "name": "PVC НАСТИЛКА GERFLOR TARASAFE ULTRA COMPACT SPARCLEAN",
+  "image": "D:\\dev-cache\\tone-images\\item-10695.webp",
+  "measured": "grey — L 78.1 · C 2 · разсейване 47 · квадрати 21",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10696",
+  "series": "Gerflor MIPOLAM EC",
+  "name": "PVC НАСТИЛКА GERFLOR MIPOLAM EC",
+  "image": "D:\\dev-cache\\tone-images\\item-10696.webp",
+  "measured": "grey — L 68.1 · C 5.6 · разсейване 48 · квадрати 37",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10697",
+  "series": "Gerflor NEROK 55",
+  "name": "PVC НАСТИЛКА GERFLOR NEROK 55",
+  "image": "D:\\dev-cache\\tone-images\\item-10697.webp",
+  "measured": "natural — L 47.8 · C 10.5 · разсейване 48 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10698",
+  "series": "Gerflor GTI MAX CLEANTECH",
+  "name": "PVC НАСТИЛКА GERFLOR GTI MAX CLEANTECH",
+  "image": "D:\\dev-cache\\tone-images\\item-10698.webp",
+  "measured": "grey — L 69.7 · C 3.9 · разсейване 42 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10699",
+  "series": "Gerflor GTI MAX NEOCONNECT",
+  "name": "PVC НАСТИЛКА GERFLOR GTI MAX NEOCONNECT",
+  "image": "D:\\dev-cache\\tone-images\\item-10699.webp",
+  "measured": "grey — L 57.1 · C 2.4 · разсейване 58 · квадрати 32",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10700",
+  "series": "Gerflor GTI PURE NEOCONNECT",
+  "name": "PVC НАСТИЛКА GERFLOR GTI PURE NEOCONNECT",
+  "image": "D:\\dev-cache\\tone-images\\item-10700.webp",
+  "measured": "light — L 73.8 · C 12 · разсейване 75 · квадрати 47",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10701",
+  "series": "Gerflor Tarastep Pro",
+  "name": "PVC НАСТИЛКА GERFLOR TARASTEP PRO",
+  "image": "D:\\dev-cache\\tone-images\\item-10701.webp",
+  "measured": "grey — L 72.9 · C 6.1 · разсейване 51 · квадрати 37",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10702",
+  "series": "Gerflor DLW MARMORETTE",
+  "name": "ЛИНОЛЕУМ GERFLOR DLW MARMORETTE",
+  "image": "D:\\dev-cache\\tone-images\\item-10702.webp",
+  "measured": "grey — L 57.3 · C 0.5 · разсейване 77 · квадрати 38",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10703",
+  "series": "Gerflor DLW Colorette",
+  "name": "ЛИНОЛЕУМ GERFLOR DLW COLORETTE",
+  "image": "D:\\dev-cache\\tone-images\\item-10703.webp",
+  "measured": "light — L 75.7 · C 35 · разсейване 80 · квадрати 18",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10704",
+  "series": "Gerflor DLW UNI WALTON",
+  "name": "ЛИНОЛЕУМ GERFLOR DLW UNI WALTON",
+  "image": "D:\\dev-cache\\tone-images\\item-10704.webp",
+  "measured": "grey — L 53 · C 8 · разсейване 61 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10705",
+  "series": "Gerflor DLW LINO ART",
+  "name": "ЛИНОЛЕУМ GERFLOR DLW LINO ART",
+  "image": "D:\\dev-cache\\tone-images\\item-10705.webp",
+  "measured": "grey — L 74 · C 1.7 · разсейване 63 · квадрати 39",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10706",
+  "series": "Gerflor DLW LINODUR",
+  "name": "ЛИНОЛЕУМ GERFLOR DLW LINODUR",
+  "image": "D:\\dev-cache\\tone-images\\item-10706.webp",
+  "measured": "grey — L 63.2 · C 2.5 · разсейване 38 · квадрати 18",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10707",
+  "series": "Gerflor Recreation 45",
+  "name": "PVC СПОРТНА НАСТИЛКА GERFLOR RECREATION 45",
+  "image": "D:\\dev-cache\\tone-images\\item-10707.webp",
+  "measured": "natural — L 56.8 · C 39.5 · разсейване 73 · квадрати 38",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10709",
+  "series": "Gerflor ATTRACTION CONNECT",
+  "name": "LVT GERFLOR ATTRACTION CONNECT",
+  "image": "D:\\dev-cache\\tone-images\\item-10709.webp",
+  "measured": "light — L 63 · C 14 · разсейване 59 · квадрати 38",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10710",
+  "series": "Gerflor ARMONIA",
+  "name": "LVT GERFLOR ARMONIA",
+  "image": "D:\\dev-cache\\tone-images\\item-10710.webp",
+  "measured": "grey — L 49.9 · C 3.6 · разсейване 51 · квадрати 20",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10711",
+  "series": "Gerflor CREATION EVO",
+  "name": "LVT GERFLOR CREATION EVO",
+  "image": "D:\\dev-cache\\tone-images\\item-10711.webp",
+  "measured": "grey — L 71.5 · C 9.5 · разсейване 53 · квадрати 21",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10712",
+  "series": "Gerflor Creation 40",
+  "name": "LVT GERFLOR CREATION 40 CLICK",
+  "image": "D:\\dev-cache\\tone-images\\item-10712.webp",
+  "measured": "natural — L 58.4 · C 18.1 · разсейване 60 · квадрати 25",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10713",
+  "series": "Tarkett iQ GRANIT ACOUSTIC",
+  "name": "PVC НАСТИЛКА TARKETT iQ GRANIT ACOUSTIC",
+  "image": "D:\\dev-cache\\tone-images\\item-10713.webp",
+  "measured": "grey — L 74.3 · C 1.2 · разсейване 53 · квадрати 52",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10714",
+  "series": "Tarkett iQ GRANIT SD",
+  "name": "PVC НАСТИЛКА TARKETT iQ GRANIT SD",
+  "image": "D:\\dev-cache\\tone-images\\item-10714.webp",
+  "measured": "grey — L 73.2 · C 3.1 · разсейване 47 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10715",
+  "series": "Tarkett iQ MEGALIT",
+  "name": "PVC НАСТИЛКА TARKETT iQ MEGALIT",
+  "image": "D:\\dev-cache\\tone-images\\item-10715.webp",
+  "measured": "grey — L 58.6 · C 5.8 · разсейване 50 · квадрати 33",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10716",
+  "series": "Tarkett iQ EMINENT",
+  "name": "PVC НАСТИЛКА TARKETT iQ EMINENT",
+  "image": "D:\\dev-cache\\tone-images\\item-10716.webp",
+  "measured": "light — L 69.2 · C 21.4 · разсейване 62 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10717",
+  "series": "Tarkett iQ SURFACE",
+  "name": "PVC НАСТИЛКА TARKETT iQ SURFACE",
+  "image": "D:\\dev-cache\\tone-images\\item-10717.webp",
+  "measured": "dark — L 34.8 · C 8.7 · разсейване 54 · квадрати 28",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10718",
+  "series": "Tarkett PRIMO SAFE.T",
+  "name": "PVC НАСТИЛКА TARKETT PRIMO SAFE.T",
+  "image": "D:\\dev-cache\\tone-images\\item-10718.webp",
+  "measured": "light — L 66.3 · C 13.7 · разсейване 57 · квадрати 24",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10719",
+  "series": "Tarkett ICONIK",
+  "name": "PVC НАСТИЛКА TARKETT ICONIK",
+  "image": "D:\\dev-cache\\tone-images\\item-10719.webp",
+  "measured": "light — L 68.3 · C 10.6 · разсейване 60 · квадрати 31",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10720",
+  "series": "Tarkett GRANIT SAFE.T",
+  "name": "PVC НАСТИЛКА TARKETT GRANIT SAFE.T",
+  "image": "D:\\dev-cache\\tone-images\\item-10720.webp",
+  "measured": "grey — L 81.5 · C 7.9 · разсейване 61 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10721",
+  "series": "Tarkett SAFETRED UNIVERSAL R11",
+  "name": "PVC НАСТИЛКА TARKETT SAFETRED UNIVERSAL R11",
+  "image": "D:\\dev-cache\\tone-images\\item-10721.webp",
+  "measured": "grey — L 49.2 · C 5.1 · разсейване 50 · квадрати 21",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10722",
+  "series": "Tarkett ACCZENT EXCELLENCE GENIUS 70",
+  "name": "PVC НАСТИЛКА TARKETT ACCZENT EXCELLENCE GENIUS 70",
+  "image": "D:\\dev-cache\\tone-images\\item-10722.webp",
+  "measured": "light — L 70.6 · C 14.6 · разсейване 49 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10723",
+  "series": "Tarkett GRANIT MULTISAFE",
+  "name": "PVC НАСТИЛКА TARKETT GRANIT MULTISAFE",
+  "image": "D:\\dev-cache\\tone-images\\item-10723.webp",
+  "measured": "grey — L 67.8 · C 4.9 · разсейване 57 · квадрати 37",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10724",
+  "series": "Tarkett iQ TORO SC",
+  "name": "PVC НАСТИЛКА TARKETT iQ TORO SC",
+  "image": "D:\\dev-cache\\tone-images\\item-10724.webp",
+  "measured": "grey — L 66.6 · C 1.2 · разсейване 57 · квадрати 39",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10725",
+  "series": "Tarkett ECLIPSE PREMIUM",
+  "name": "PVC НАСТИЛКА TARKETT ECLIPSE PREMIUM",
+  "image": "D:\\dev-cache\\tone-images\\item-10725.webp",
+  "measured": "grey — L 64.2 · C 9.1 · разсейване 54 · квадрати 39",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10726",
+  "series": "Tarkett iQ GRANIT",
+  "name": "PVC НАСТИЛКА TARKETT iQ GRANIT",
+  "image": "D:\\dev-cache\\tone-images\\item-10726.webp",
+  "measured": "light — L 74.3 · C 14.9 · разсейване 55 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10727",
+  "series": "Tarkett PRIMO PREMIUM",
+  "name": "PVC НАСТИЛКА TARKETT PRIMO PREMIUM",
+  "image": "D:\\dev-cache\\tone-images\\item-10727.webp",
+  "measured": "light — L 65.3 · C 20 · разсейване 54 · квадрати 21",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10728",
+  "series": "Tarkett iQ NATURAL",
+  "name": "PVC НАСТИЛКА TARKETT iQ NATURAL",
+  "image": "D:\\dev-cache\\tone-images\\item-10728.webp",
+  "measured": "grey — L 59.5 · C 8.8 · разсейване 56 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10729",
+  "series": "Tarkett STANDARD PLUS",
+  "name": "PVC НАСТИЛКА TARKETT STANDARD PLUS",
+  "image": "D:\\dev-cache\\tone-images\\item-10729.webp",
+  "measured": "light — L 73.6 · C 14.8 · разсейване 56 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10730",
+  "series": "Tarkett VENETO",
+  "name": "ЛИНОЛЕУМ TARKETT VENETO",
+  "image": "D:\\dev-cache\\tone-images\\item-10730.webp",
+  "measured": "grey — L 60.1 · C 7.8 · разсейване 62 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10731",
+  "series": "Tarkett STYLE ELLE",
+  "name": "ЛИНОЛЕУМ TARKETT STYLE ELLE",
+  "image": "D:\\dev-cache\\tone-images\\item-10731.webp",
+  "measured": "natural — L 56.1 · C 10.1 · разсейване 62 · квадрати 47",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10732",
+  "series": "Tarkett STYLE EMME",
+  "name": "ЛИНОЛЕУМ TARKETT STYLE EMME",
+  "image": "D:\\dev-cache\\tone-images\\item-10732.webp",
+  "measured": "light — L 63.2 · C 18 · разсейване 56 · квадрати 34",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10733",
+  "series": "Tarkett ETRUSCO",
+  "name": "ЛИНОЛЕУМ TARKETT ETRUSCO",
+  "image": "D:\\dev-cache\\tone-images\\item-10733.webp",
+  "measured": "natural — L 54.5 · C 11.9 · разсейване 53 · квадрати 34",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10734",
+  "series": "Tarkett TRENTINO",
+  "name": "ЛИНОЛЕУМ TARKETT TRENTINO",
+  "image": "D:\\dev-cache\\tone-images\\item-10734.webp",
+  "measured": "natural — L 52.9 · C 11.8 · разсейване 58 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10735",
+  "series": "Tarkett ORIGINALE",
+  "name": "ЛИНОЛЕУМ TARKETT ORIGINALE",
+  "image": "D:\\dev-cache\\tone-images\\item-10735.webp",
+  "measured": "light — L 66.5 · C 51.3 · разсейване 46 · квадрати 38",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10736",
+  "series": "Tarkett LINOSPORT",
+  "name": "PVC СПОРТНА НАСТИЛКА TARKETT LINOSPORT",
+  "image": "D:\\dev-cache\\tone-images\\item-10736.webp",
+  "measured": "natural — L 51.2 · C 20.5 · разсейване 54 · квадрати 31",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10737",
+  "series": "Tarkett LUMAFLEX ENERGY",
+  "name": "PVC СПОРТНА НАСТИЛКА TARKETT LUMAFLEX ENERGY",
+  "image": "D:\\dev-cache\\tone-images\\item-10737.webp",
+  "measured": "natural — L 59.2 · C 14.8 · разсейване 58 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10738",
+  "series": "Tarkett MULTIFLEX M",
+  "name": "PVC СПОРТНА НАСТИЛКА TARKETT MULTIFLEX M",
+  "image": "D:\\dev-cache\\tone-images\\item-10738.webp",
+  "measured": "natural — L 55.6 · C 34 · разсейване 51 · квадрати 25",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10739",
+  "series": "Tarkett PROFLEX M",
+  "name": "PVC СПОРТНА НАСТИЛКА TARKETT PROFLEX M",
+  "image": "D:\\dev-cache\\tone-images\\item-10739.webp",
+  "measured": "light — L 61.7 · C 15.4 · разсейване 52 · квадрати 33",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10740",
+  "series": "Tarkett TOUCHDOWN",
+  "name": "PVC СПОРТНА НАСТИЛКА TARKETT TOUCHDOWN",
+  "image": "D:\\dev-cache\\tone-images\\item-10740.webp",
+  "measured": "natural — L 54.6 · C 10.4 · разсейване 48 · квадрати 20",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10741",
+  "series": "Tarkett iD CLASSICS CLICK ULTIMATE 55",
+  "name": "LVT TARKETT iD CLASSICS CLICK ULTIMATE 55",
+  "image": "D:\\dev-cache\\tone-images\\item-10741.webp",
+  "measured": "light — L 66.8 · C 13.1 · разсейване 58 · квадрати 22",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10742",
+  "series": "Tarkett iD CLASSICS LOOSE-LAY 55",
+  "name": "LVT TARKETT iD CLASSICS LOOSE-LAY 55",
+  "image": "D:\\dev-cache\\tone-images\\item-10742.webp",
+  "measured": "light — L 62.9 · C 15.9 · разсейване 56 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10743",
+  "series": "Tarkett iD NATURALS CLICK ULTIMATE 55",
+  "name": "LVT TARKETT iD NATURALS CLICK ULTIMATE 55",
+  "image": "D:\\dev-cache\\tone-images\\item-10743.webp",
+  "measured": "light — L 62.8 · C 11.9 · разсейване 55 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10744",
+  "series": "Tarkett iD NATURALS LOOSE-LAY 55",
+  "name": "LVT TARKETT iD NATURALS LOOSE-LAY 55",
+  "image": "D:\\dev-cache\\tone-images\\item-10744.webp",
+  "measured": "light — L 61.5 · C 13.5 · разсейване 46 · квадрати 23",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10745",
+  "series": "Tarkett MODULART 70",
+  "name": "LVT TARKETT MODULART 70",
+  "image": "D:\\dev-cache\\tone-images\\item-10745.webp",
+  "measured": "grey — L 61 · C 9.2 · разсейване 59 · квадрати 28",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10746",
+  "series": "Tarkett REAL SPC 50",
+  "name": "LVT TARKETT REAL SPC 50",
+  "image": "D:\\dev-cache\\tone-images\\item-10746.webp",
+  "measured": "natural — L 56.5 · C 27.2 · разсейване 35 · квадрати 23",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10747",
+  "series": "Tarkett iDEAL SPC 50",
+  "name": "LVT TARKETT iDEAL SPC 50",
+  "image": "D:\\dev-cache\\tone-images\\item-10747.webp",
+  "measured": "natural — L 46.7 · C 11.6 · разсейване 56 · квадрати 32",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10748",
+  "series": "Tarkett DEAL SPC 30",
+  "name": "LVT TARKETT DEAL SPC 30",
+  "image": "D:\\dev-cache\\tone-images\\item-10748.webp",
+  "measured": "grey — L 69.5 · C 9.5 · разсейване 50 · квадрати 22",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10749",
+  "series": "Tarkett iD TILT",
+  "name": "LVT TARKETT iD TILT",
+  "image": "D:\\dev-cache\\tone-images\\item-10749.webp",
+  "measured": "natural — L 46.9 · C 23.9 · разсейване 47 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10750",
+  "series": "Tarkett iD MIXONOMI",
+  "name": "LVT TARKETT iD MIXONOMI",
+  "image": "D:\\dev-cache\\tone-images\\item-10750.webp",
+  "measured": "grey — L 79.8 · C 5.3 · разсейване 64 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10751",
+  "series": "Desso AIRMASTER NAZCA GOLD",
+  "name": "МОКЕТ DESSO AIRMASTER NAZCA GOLD",
+  "image": "D:\\dev-cache\\tone-images\\item-10751.webp",
+  "measured": "grey — L 54.5 · C 5 · разсейване 59 · квадрати 43",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10752",
+  "series": "Desso AIRMASTER SALINA GOLD",
+  "name": "МОКЕТ DESSO AIRMASTER SALINA GOLD",
+  "image": "D:\\dev-cache\\tone-images\\item-10752.webp",
+  "measured": "grey — L 52.7 · C 8.2 · разсейване 57 · квадрати 28",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10753",
+  "series": "Desso AIRMASTER TIERRA GOLD",
+  "name": "МОКЕТ DESSO AIRMASTER TIERRA GOLD",
+  "image": "D:\\dev-cache\\tone-images\\item-10753.webp",
+  "measured": "grey — L 52.7 · C 8.2 · разсейване 57 · квадрати 28",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10754",
+  "series": "Desso EMERGE",
+  "name": "МОКЕТ DESSO EMERGE",
+  "image": "D:\\dev-cache\\tone-images\\item-10754.webp",
+  "measured": "natural — L 52.4 · C 13.3 · разсейване 46 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10755",
+  "series": "Desso ENLACED",
+  "name": "МОКЕТ DESSO ENLACED",
+  "image": "D:\\dev-cache\\tone-images\\item-10755.webp",
+  "measured": "light — L 64.9 · C 12.2 · разсейване 47 · квадрати 21",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10756",
+  "series": "Desso EVOLVE",
+  "name": "МОКЕТ DESSO EVOLVE",
+  "image": "D:\\dev-cache\\tone-images\\item-10756.webp",
+  "measured": "grey — L 57.2 · C 7.5 · разсейване 46 · квадрати 24",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10757",
+  "series": "Desso TACTILE CRAFT 1",
+  "name": "МОКЕТ DESSO TACTILE CRAFT 1",
+  "image": "D:\\dev-cache\\tone-images\\item-10757.webp",
+  "measured": "grey — L 62.7 · C 9.3 · разсейване 60 · квадрати 39",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10758",
+  "series": "Desso TACTILE CRAFT 2",
+  "name": "МОКЕТ DESSO TACTILE CRAFT 2",
+  "image": "D:\\dev-cache\\tone-images\\item-10758.webp",
+  "measured": "natural — L 59.5 · C 10.2 · разсейване 45 · квадрати 20",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10759",
+  "series": "Desso TACTILE CRAFT 3",
+  "name": "МОКЕТ DESSO TACTILE CRAFT 3",
+  "image": "D:\\dev-cache\\tone-images\\item-10759.webp",
+  "measured": "grey — L 63.3 · C 8.3 · разсейване 52 · квадрати 25",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10760",
+  "series": "Desso SHAPE",
+  "name": "МОКЕТ DESSO SHAPE",
+  "image": "D:\\dev-cache\\tone-images\\item-10760.webp",
+  "measured": "natural — L 54.9 · C 12.3 · разсейване 49 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10761",
+  "series": "Desso SOLID",
+  "name": "МОКЕТ DESSO SOLID",
+  "image": "D:\\dev-cache\\tone-images\\item-10761.webp",
+  "measured": "natural — L 59.5 · C 18.6 · разсейване 54 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10762",
+  "series": "Desso DEFEND",
+  "name": "МОКЕТ DESSO DEFEND",
+  "image": "D:\\dev-cache\\tone-images\\item-10762.webp",
+  "measured": "dark — L 32 · C 3.7 · разсейване 34 · квадрати 20",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10768",
+  "series": "Desso AXMINSTER",
+  "name": "МОКЕТ DESSO AXMINSTER",
+  "image": "D:\\dev-cache\\tone-images\\item-10768.webp",
+  "measured": "grey — L 48.7 · C 8.1 · разсейване 67 · квадрати 39",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10769",
+  "series": "Desso BONAPARTE CHINCHILLA",
+  "name": "МОКЕТ DESSO BONAPARTE CHINCHILLA",
+  "image": "D:\\dev-cache\\tone-images\\item-10769.webp",
+  "measured": "natural — L 44.7 · C 11.6 · разсейване 87 · квадрати 59",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10770",
+  "series": "Desso PALATINO BROADLOOM",
+  "name": "МОКЕТ DESSO PALATINO BROADLOOM",
+  "image": "D:\\dev-cache\\tone-images\\item-10770.webp",
+  "measured": "grey — L 66 · C 6.6 · разсейване 48 · квадрати 22",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10771",
+  "series": "Desso PARADE EXCELLENT",
+  "name": "МОКЕТ DESSO PARADE EXCELLENT",
+  "image": "D:\\dev-cache\\tone-images\\item-10771.webp",
+  "measured": "grey — L 58.2 · C 5 · разсейване 65 · квадрати 41",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10772",
+  "series": "Desso PARADE FINESSE",
+  "name": "МОКЕТ DESSO PARADE FINESSE",
+  "image": "D:\\dev-cache\\tone-images\\item-10772.webp",
+  "measured": "natural — L 56.1 · C 14.7 · разсейване 56 · квадрати 25",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10773",
+  "series": "Desso PARADE PALESSE",
+  "name": "МОКЕТ DESSO PARADE PALESSE",
+  "image": "D:\\dev-cache\\tone-images\\item-10773.webp",
+  "measured": "grey — L 58.9 · C 2 · разсейване 78 · квадрати 52",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10774",
+  "series": "Desso PARADE SOFT SENSATION",
+  "name": "МОКЕТ DESSO PARADE SOFT SENSATION",
+  "image": "D:\\dev-cache\\tone-images\\item-10774.webp",
+  "measured": "grey — L 53.5 · C 7.8 · разсейване 67 · квадрати 46",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10775",
+  "series": "Desso PARADE TOUCH",
+  "name": "МОКЕТ DESSO PARADE TOUCH",
+  "image": "D:\\dev-cache\\tone-images\\item-10775.webp",
+  "measured": "grey — L 68.6 · C 2.8 · разсейване 48 · квадрати 31",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10776",
+  "series": "Desso ESSENCE BROADLOOM",
+  "name": "МОКЕТ DESSO ESSENCE BROADLOOM",
+  "image": "D:\\dev-cache\\tone-images\\item-10776.webp",
+  "measured": "grey — L 49.6 · C 2.9 · разсейване 75 · квадрати 53",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10824",
+  "series": "Grabo Supreme",
+  "name": "PVC СПОРТНА НАСТИЛКА GRABO SUPREME",
+  "image": "D:\\dev-cache\\tone-images\\item-10824.webp",
+  "measured": "white — L 88.7 · C 2.4 · разсейване 60 · квадрати 31",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10825",
+  "series": "Grabo JIVE",
+  "name": "PVC СПОРТНА НАСТИЛКА GRABO JIVE",
+  "image": "D:\\dev-cache\\tone-images\\item-10825.webp",
+  "measured": "light — L 61.9 · C 10.8 · разсейване 84 · квадрати 65",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10826",
+  "series": "Grabo PLIE",
+  "name": "PVC СПОРТНА НАСТИЛКА GRABO PLIE",
+  "image": "D:\\dev-cache\\tone-images\\item-10826.webp",
+  "measured": "grey — L 81.8 · C 1.1 · разсейване 83 · квадрати 64",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10827",
+  "series": "Grabo BALLERINA",
+  "name": "PVC СПОРТНА НАСТИЛКА GRABO BALLERINA",
+  "image": "D:\\dev-cache\\tone-images\\item-10827.webp",
+  "measured": "grey — L 81.8 · C 1.2 · разсейване 83 · квадрати 64",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10828",
+  "series": "Grabo BROADWAY 20",
+  "name": "PVC СПОРТНА НАСТИЛКА GRABO BROADWAY 20",
+  "image": "D:\\dev-cache\\tone-images\\item-10828.webp",
+  "measured": "white — L 87.6 · C 0.5 · разсейване 52 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10829",
+  "series": "Grabo LAS VEGAS LUX",
+  "name": "PVC СПОРТНА НАСТИЛКА GRABO LAS VEGAS LUX",
+  "image": "D:\\dev-cache\\tone-images\\item-10829.webp",
+  "measured": "grey — L 76.2 · C 0.7 · разсейване 93 · квадрати 59",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10830",
+  "series": "Grabo STRONGAIR ELITE",
+  "name": "PVC СПОРТНА НАСТИЛКА GRABO STRONGAIR ELITE",
+  "image": "D:\\dev-cache\\tone-images\\item-10830.webp",
+  "measured": "dark — L 36.5 · C 2.7 · разсейване 54 · квадрати 24",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10831",
+  "series": "Grabo SPRINGAIR ELITE",
+  "name": "PVC СПОРТНА НАСТИЛКА GRABO SPRINGAIR ELITE",
+  "image": "D:\\dev-cache\\tone-images\\item-10831.webp",
+  "measured": "grey — L 47.7 · C 4.5 · разсейване 124 · квадрати 62",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10832",
+  "series": "Grabo JUMPAIR ELITE",
+  "name": "PVC СПОРТНА НАСТИЛКА GRABO JUMPAIR ELITE",
+  "image": "D:\\dev-cache\\tone-images\\item-10832.webp",
+  "measured": "grey — L 48.2 · C 4.4 · разсейване 124 · квадрати 59",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10834",
+  "series": "Grabo COMBIFLEX",
+  "name": "PVC СПОРТНА НАСТИЛКА GRABO COMBIFLEX",
+  "image": "D:\\dev-cache\\tone-images\\item-10834.webp",
+  "measured": "grey — L 72.4 · C 0.5 · разсейване 46 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10836",
+  "series": "Kraiburg Sportec POWERTURF",
+  "name": "КАУЧУКОВА НАСТИЛКА KRAIBURG SPORTEC® POWERTURF",
+  "image": "D:\\dev-cache\\tone-images\\item-10836.webp",
+  "measured": "dark — L 19 · C 10 · разсейване 48 · квадрати 31",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10837",
+  "series": "Kraiburg Sportec STANDARD 2.0",
+  "name": "КАУЧУКОВА НАСТИЛКА KRAIBURG SPORTEC® STANDARD 2.0",
+  "image": "D:\\dev-cache\\tone-images\\item-10837.webp",
+  "measured": "grey — L 76.6 · C 9.6 · разсейване 108 · квадрати 60",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10838",
+  "series": "Kraiburg Sportec UNI VERSA SANDWICH",
+  "name": "КАУЧУКОВА НАСТИЛКА KRAIBURG SPORTEC® UNI VERSA SANDWICH",
+  "image": "D:\\dev-cache\\tone-images\\item-10838.webp",
+  "measured": "light — L 61.8 · C 12.4 · разсейване 107 · квадрати 64",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10839",
+  "series": "Kraiburg Sportec UNI CLASSIC SANDWICH",
+  "name": "КАУЧУКОВА НАСТИЛКА KRAIBURG SPORTEC® UNI CLASSIC SANDWICH",
+  "image": "D:\\dev-cache\\tone-images\\item-10839.webp",
+  "measured": "light — L 64.1 · C 12.9 · разсейване 103 · квадрати 58",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10840",
+  "series": "Kraiburg Sportec PUZZLE 2.0",
+  "name": "КАУЧУКОВА НАСТИЛКА KRAIBURG SPORTEC® PUZZLE 2.0",
+  "image": "D:\\dev-cache\\tone-images\\item-10840.webp",
+  "measured": "grey — L 45.7 · C 0 · разсейване 90 · квадрати 49",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10841",
+  "series": "Kraiburg Sportec FUSION",
+  "name": "КАУЧУКОВА НАСТИЛКА KRAIBURG SPORTEC® FUSION",
+  "image": "D:\\dev-cache\\tone-images\\item-10841.webp",
+  "measured": "grey — L 76.4 · C 0.7 · разсейване 71 · квадрати 54",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10842",
+  "series": "Kraiburg Sportec TREND",
+  "name": "КАУЧУКОВА НАСТИЛКА KRAIBURG SPORTEC® TREND",
+  "image": "D:\\dev-cache\\tone-images\\item-10842.webp",
+  "measured": "light — L 83.4 · C 13.1 · разсейване 92 · квадрати 37",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10843",
+  "series": "Kraiburg Sportec PREMIUM",
+  "name": "КАУЧУКОВА НАСТИЛКА KRAIBURG SPORTEC® PREMIUM",
+  "image": "D:\\dev-cache\\tone-images\\item-10843.webp",
+  "measured": "light — L 82.1 · C 13 · разсейване 103 · квадрати 41",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10844",
+  "series": "Kraiburg Sportec STANDARD LD",
+  "name": "КАУЧУКОВА НАСТИЛКА KRAIBURG SPORTEC® STANDARD LD",
+  "image": "D:\\dev-cache\\tone-images\\item-10844.webp",
+  "measured": "grey — L 81.5 · C 0.6 · разсейване 75 · квадрати 45",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10846",
+  "series": "Kraiburg Sportec MOUNTAIN",
+  "name": "КАУЧУКОВА НАСТИЛКА KRAIBURG SPORTEC® MOUNTAIN",
+  "image": "D:\\dev-cache\\tone-images\\item-10846.webp",
+  "measured": "light — L 66.5 · C 22.6 · разсейване 94 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10847",
+  "series": "Kraiburg Sportec REVA",
+  "name": "КАУЧУКОВА НАСТИЛКА KRAIBURG SPORTEC® REVA",
+  "image": "D:\\dev-cache\\tone-images\\item-10847.webp",
+  "measured": "grey — L 78.9 · C 5.3 · разсейване 62 · квадрати 37",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10848",
+  "series": "Kraiburg Sportec BLACK SPRINT",
+  "name": "КАУЧУКОВА НАСТИЛКА KRAIBURG SPORTEC® BLACK SPRINT",
+  "image": "D:\\dev-cache\\tone-images\\item-10848.webp",
+  "measured": "light — L 66.8 · C 15.9 · разсейване 105 · квадрати 59",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10849",
+  "series": "Kraiburg Sportec ICEMAT",
+  "name": "КАУЧУКОВА НАСТИЛКА KRAIBURG SPORTEC® ICEMAT",
+  "image": "D:\\dev-cache\\tone-images\\item-10849.webp",
+  "measured": "grey — L 66.9 · C 0 · разсейване 97 · квадрати 71",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10850",
+  "series": "Kraiburg Sportec MULTI-PAVERS",
+  "name": "КАУЧУКОВА НАСТИЛКА KRAIBURG SPORTEC® MULTI-PAVERS",
+  "image": "D:\\dev-cache\\tone-images\\item-10850.webp",
+  "measured": "grey — L 57.4 · C 1.5 · разсейване 102 · квадрати 70",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-10853",
+  "series": "Kraiburg Sportec Uni Classic",
+  "name": "КАУЧУКОВА НАСТИЛКА KRAIBURG SPORTEC® UNI CALASSIC",
+  "image": "D:\\dev-cache\\tone-images\\item-10853.webp",
+  "measured": "light — L 70.1 · C 20.5 · разсейване 100 · квадрати 50",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12631",
+  "series": "FORM AT WOOD HEXAGO",
+  "name": "FORM AT WOOD HEXAGO P-A FLAT АКУСТИЧЕН ДЪРВЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12631.webp",
+  "measured": "dark — L 38.8 · C 5.7 · разсейване 70 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12632",
+  "series": "FORM AT WOOD HEXAGO",
+  "name": "FORM AT WOOD HEXAGO P-A АКУСТИЧЕН ДЪРВЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12632.webp",
+  "measured": "grey — L 56.5 · C 4.2 · разсейване 84 · квадрати 56",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12633",
+  "series": "FORM AT WOOD HEXAGO",
+  "name": "FORM AT WOOD HEXAGO CM-D FLAT АКУСТИЧЕН ДЪРВЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12633.webp",
+  "measured": "dark — L 40.3 · C 6.3 · разсейване 72 · квадрати 36",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12634",
+  "series": "FORM AT WOOD HEXAGO",
+  "name": "FORM AT WOOD HEXAGO CM-D АКУСТИЧЕН ДЪРВЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12634.webp",
+  "measured": "grey — L 58.1 · C 4.7 · разсейване 82 · квадрати 56",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12635",
+  "series": "FORM AT WOOD HEXAGO",
+  "name": "FORM AT WOOD HEXAGO CM-A FLAT АКУСТИЧЕН ДЪРВЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12635.webp",
+  "measured": "dark — L 39.3 · C 5.3 · разсейване 70 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12636",
+  "series": "FORM AT WOOD HEXAGO",
+  "name": "FORM AT WOOD HEXAGO CM-A АКУСТИЧЕН ДЪРВЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12636.webp",
+  "measured": "grey — L 56.4 · C 4.1 · разсейване 83 · квадрати 56",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12637",
+  "series": "FORM AT WOOD MAPAO",
+  "name": "FORM AT WOOD MAPAO NAMI ДЪРВЕНИ СТЕННИ ЛАМЕЛИ",
+  "image": "D:\\dev-cache\\tone-images\\item-12637.webp",
+  "measured": "natural — L 58.9 · C 21.1 · разсейване 66 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12638",
+  "series": "FORM AT WOOD MAPAO",
+  "name": "FORM AT WOOD MAPAO YUKI ДЪРВЕНИ СТЕННИ ЛАМЕЛИ",
+  "image": "D:\\dev-cache\\tone-images\\item-12638.webp",
+  "measured": "grey — L 67 · C 8.1 · разсейване 62 · квадрати 34",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12639",
+  "series": "FORM AT WOOD MAPAO",
+  "name": "FORM AT WOOD MAPAO TAKE ДЪРВЕНИ СТЕННИ ЛАМЕЛИ",
+  "image": "D:\\dev-cache\\tone-images\\item-12639.webp",
+  "measured": "grey — L 55.6 · C 9.6 · разсейване 60 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12640",
+  "series": "FORM AT WOOD MAPAO",
+  "name": "FORM AT WOOD MAPAO SHIMA ДЪРВЕНИ СТЕННИ ЛАМЕЛИ",
+  "image": "D:\\dev-cache\\tone-images\\item-12640.webp",
+  "measured": "grey — L 51.1 · C 6.7 · разсейване 62 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12641",
+  "series": "FORM AT WOOD DESIGNER",
+  "name": "FORM AT WOOD IMPRESSIONS 3D ДЪРВЕН СТЕНЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12641.webp",
+  "measured": "grey — L 65.7 · C 9.2 · разсейване 50 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12642",
+  "series": "FORM AT WOOD SMOOTH 3D",
+  "name": "FORM AT WOOD ARCH 3D ДЪРВЕН СТЕНЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12642.webp",
+  "measured": "dark — L 36.6 · C 8.9 · разсейване 54 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12643",
+  "series": "FORM AT WOOD SMOOTH 3D",
+  "name": "FORM AT WOOD CARO PLUS 3D ДЪРВЕН СТЕНЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12643.webp",
+  "measured": "light — L 64.9 · C 12.7 · разсейване 59 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12653",
+  "series": "FORM AT WOOD SMOOTH 3D",
+  "name": "FORM AT WOOD CARO MINUS 3D ДЪРВЕН СТЕНЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12653.webp",
+  "measured": "natural — L 49.3 · C 12.9 · разсейване 64 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12644",
+  "series": "FORM AT WOOD FLOW",
+  "name": "FORM AT WOOD SOL 3D ДЪРВЕН СТЕНЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12644.webp",
+  "measured": "natural — L 50.8 · C 19.4 · разсейване 44 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12645",
+  "series": "FORM AT WOOD FLOW",
+  "name": "FORM AT WOOD LUNA 3D ДЪРВЕН СТЕНЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12645.webp",
+  "measured": "natural — L 58.1 · C 10.9 · разсейване 69 · квадрати 43",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12649",
+  "series": "FORM AT WOOD FLOW",
+  "name": "FORM AT WOOD RECTANGLE 2D ДЪРВЕН СТЕНЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12649.webp",
+  "measured": "natural — L 58.7 · C 14.3 · разсейване 60 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12646",
+  "series": "FORM AT WOOD EDGE 3D",
+  "name": "FORM AT WOOD PILLOW 3D ДЪРВЕН СТЕНЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12646.webp",
+  "measured": "dark — L 41.6 · C 17.8 · разсейване 80 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12647",
+  "series": "FORM AT WOOD EDGE 3D",
+  "name": "FORM AT WOOD DIAMOND 3D ДЪРВЕН СТЕНЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12647.webp",
+  "measured": "light — L 63.4 · C 19.4 · разсейване 40 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12648",
+  "series": "FORM AT WOOD EDGE 3D",
+  "name": "FORM AT WOOD PYRAMID 3D ДЪРВЕН СТЕНЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12648.webp",
+  "measured": "dark — L 41 · C 16.8 · разсейване 51 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12650",
+  "series": "FORM AT WOOD FLAT 2D",
+  "name": "FORM AT WOOD SQUARE 2D ДЪРВЕН СТЕНЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12650.webp",
+  "measured": "natural — L 57.3 · C 20.2 · разсейване 82 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12651",
+  "series": "FORM AT WOOD FLAT 2D",
+  "name": "FORM AT WOOD CARO 2D ДЪРВЕН СТЕНЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12651.webp",
+  "measured": "grey — L 69.3 · C 7.8 · разсейване 77 · квадрати 41",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12652",
+  "series": "FORM AT WOOD FLAT 2D",
+  "name": "FORM AT WOOD TRIANGLE 2D ДЪРВЕН СТЕНЕН ПАНЕЛ",
+  "image": "D:\\dev-cache\\tone-images\\item-12652.webp",
+  "measured": "natural — L 58.2 · C 11 · разсейване 60 · квадрати 41",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12720",
+  "series": "Murso Accessories",
+  "name": "MURSO GEL PRIMER PRIMERGEL",
+  "image": "D:\\dev-cache\\tone-images\\item-12720.webp",
+  "measured": "grey — L 74.3 · C 2.5 · разсейване 49 · квадрати 22",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12721",
+  "series": "Murso Accessories",
+  "name": "MURSO FILLER SMARTSHAPER",
+  "image": "D:\\dev-cache\\tone-images\\item-12721.webp",
+  "measured": "grey — L 70.7 · C 2.3 · разсейване 59 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12722",
+  "series": "Murso Accessories",
+  "name": "MURSO MOUNTING ADHESIVE MASTER",
+  "image": "D:\\dev-cache\\tone-images\\item-12722.webp",
+  "measured": "grey — L 77.4 · C 2.1 · разсейване 42 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12723",
+  "series": "Murso Accessories",
+  "name": "MURSO GYPSUM PANEL ADHESIVE MASTERGIPS",
+  "image": "D:\\dev-cache\\tone-images\\item-12723.webp",
+  "measured": "grey — L 71.8 · C 2 · разсейване 56 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12724",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 02 END STRIP RIGHT 2800 WHITE",
+  "image": "D:\\dev-cache\\tone-images\\item-12724.webp",
+  "measured": "grey — L 59.2 · C 7.9 · разсейване 67 · квадрати 59",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12725",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 02 END STRIP LEFT 2800 WHITE",
+  "image": "D:\\dev-cache\\tone-images\\item-12725.webp",
+  "measured": "grey — L 59.5 · C 7.7 · разсейване 67 · квадрати 59",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12726",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 01 END STRIP RIGHT 2800 WHITE",
+  "image": "D:\\dev-cache\\tone-images\\item-12726.webp",
+  "measured": "grey — L 58.8 · C 7.9 · разсейване 67 · квадрати 59",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12727",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 01 END STRIP LEFT 2800 WHITE",
+  "image": "D:\\dev-cache\\tone-images\\item-12727.webp",
+  "measured": "grey — L 59.9 · C 8 · разсейване 66 · квадрати 58",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12728",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA FLEX END STRIP RIGHT 2800 WHITE",
+  "image": "D:\\dev-cache\\tone-images\\item-12728.webp",
+  "measured": "grey — L 72 · C 2.1 · разсейване 23 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12729",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA FLEX END STRIP LEFT 2800 WHITE",
+  "image": "D:\\dev-cache\\tone-images\\item-12729.webp",
+  "measured": "grey — L 72 · C 2.1 · разсейване 23 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12730",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA FLEX WALL PANEL SET 6 PCS 41/2800/14 WHITE",
+  "image": "D:\\dev-cache\\tone-images\\item-12730.webp",
+  "measured": "grey — L 66.1 · C 9.9 · разсейване 45 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12731",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA FLEX WALL PANEL 41/2800/14 WHITE",
+  "image": "D:\\dev-cache\\tone-images\\item-12731.webp",
+  "measured": "natural — L 53.9 · C 11.3 · разсейване 69 · квадрати 53",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12732",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 06 WALL PANEL 155/2800/17 WHITE",
+  "image": "D:\\dev-cache\\tone-images\\item-12732.webp",
+  "measured": "grey — L 78.7 · C 2 · разсейване 37 · квадрати 22",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12733",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 05 WALL PANEL 147/2800/17 WHITE",
+  "image": "D:\\dev-cache\\tone-images\\item-12733.webp",
+  "measured": "grey — L 76 · C 2.2 · разсейване 34 · квадрати 21",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12734",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 04 WALL PANEL 155/2800/14 WHITE",
+  "image": "D:\\dev-cache\\tone-images\\item-12734.webp",
+  "measured": "grey — L 64.6 · C 7 · разсейване 48 · квадрати 31",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12735",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 03 WALL PANEL 147/2800/9 WHITE",
+  "image": "D:\\dev-cache\\tone-images\\item-12735.webp",
+  "measured": "grey — L 55.9 · C 8.2 · разсейване 57 · квадрати 46",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12736",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 02 WALL PANEL 179/2800/15 WHITE",
+  "image": "D:\\dev-cache\\tone-images\\item-12736.webp",
+  "measured": "light — L 61.5 · C 12.5 · разсейване 50 · квадрати 25",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12737",
+  "series": "Murso Thalia",
+  "name": "MURSO THALIA 01 WALL PANEL 151/2800/12 WHITE",
+  "image": "D:\\dev-cache\\tone-images\\item-12737.webp",
+  "measured": "grey — L 60.6 · C 7.9 · разсейване 43 · квадрати 30",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12738",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT END SE-01 D255 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12738.webp",
+  "measured": "grey — L 74 · C 6 · разсейване 31 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12739",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT END SE-01 D205 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12739.webp",
+  "measured": "grey — L 68.5 · C 8.4 · разсейване 33 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12740",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT END SE-01 D155 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12740.webp",
+  "measured": "grey — L 52.8 · C 9.9 · разсейване 56 · квадрати 52",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12741",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R50 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12741.webp",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12742",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R45 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12742.webp",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12743",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R40 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12743.webp",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12744",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R35 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12744.webp",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12745",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R30 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12745.webp",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12746",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R25 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12746.webp",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12747",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R20 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12747.webp",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12748",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R15 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12748.webp",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12749",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R10 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12749.webp",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12750",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R55 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12750.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12751",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R50 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12751.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12752",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R45 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12752.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12753",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R40 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12753.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12754",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R35 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12754.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12755",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R30 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12755.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12756",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R25 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12756.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12757",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R20 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12757.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12758",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R15 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12758.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12759",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R10 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12759.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12760",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R5 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12760.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12761",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R55 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12761.webp",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12762",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R50 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12762.webp",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12763",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R45 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12763.webp",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12764",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R40 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12764.webp",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12765",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R35 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12765.webp",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12766",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R30 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12766.webp",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12767",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R25 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12767.webp",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12768",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R20 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12768.webp",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12769",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R15 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12769.webp",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12770",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R10 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12770.webp",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12771",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R5 1450 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12771.webp",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12772",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT END SE-01 D255 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12772.webp",
+  "measured": "light — L 61.1 · C 11.1 · разсейване 51 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12773",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT END SE-01 D205 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12773.webp",
+  "measured": "light — L 63.8 · C 11.8 · разсейване 51 · квадрати 21",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12774",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT END SE-01 D155 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12774.webp",
+  "measured": "natural — L 50.7 · C 11.2 · разсейване 52 · квадрати 41",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12775",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R50 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12775.webp",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12776",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R45 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12776.webp",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12777",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R40 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12777.webp",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12778",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R35 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12778.webp",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12779",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R30 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12779.webp",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12780",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R25 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12780.webp",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12781",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R20 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12781.webp",
+  "measured": "grey — L 83.1 · C 0.8 · разсейване 26 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12782",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R15 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12782.webp",
+  "measured": "grey — L 65.1 · C 9.7 · разсейване 48 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12783",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT COLUMN CL-01 R10 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12783.webp",
+  "measured": "grey — L 70.3 · C 10 · разсейване 40 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12784",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R55 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12784.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12785",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R50 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12785.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12786",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R45 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12786.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12787",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R40 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12787.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12788",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R35 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12788.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12789",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R30 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12789.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12790",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R25 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12790.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12791",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R20 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12791.webp",
+  "measured": "white — L 84.1 · C 1.1 · разсейване 22 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12792",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R15 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12792.webp",
+  "measured": "grey — L 64.1 · C 4.7 · разсейване 58 · квадрати 53",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12793",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R10 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12793.webp",
+  "measured": "grey — L 67 · C 7.7 · разсейване 40 · квадрати 28",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12794",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-02 INTERNAL R5 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12794.webp",
+  "measured": "grey — L 66.6 · C 5.3 · разсейване 44 · квадрати 19",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12795",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R55 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12795.webp",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12796",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R50 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12796.webp",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12797",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R45 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12797.webp",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12798",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R40 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12798.webp",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12799",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R35 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12799.webp",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12800",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R30 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12800.webp",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12801",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R25 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12801.webp",
+  "measured": "grey — L 83.8 · C 0.1 · разсейване 24 · квадрати 14",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12802",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R20 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12802.webp",
+  "measured": "grey — L 62.9 · C 4.9 · разсейване 62 · квадрати 48",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12803",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R15 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12803.webp",
+  "measured": "grey — L 47.2 · C 4.7 · разсейване 49 · квадрати 23",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12804",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R10 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12804.webp",
+  "measured": "light — L 62.1 · C 10.5 · разсейване 52 · квадрати 25",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12805",
+  "series": "Murso Soft",
+  "name": "MURSO GYPSUM SOFT CORNER SC-01 EXTERNAL R5 2900 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12805.webp",
+  "measured": "grey — L 61.8 · C 2.3 · разсейване 63 · квадрати 54",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12806",
+  "series": "Murso Stone Touch Flex",
+  "name": "MURSO FLEX WALL PANEL STONE TOUCH TRAVERT FLS 03 600/1200/2",
+  "image": "D:\\dev-cache\\tone-images\\item-12806.webp",
+  "measured": "grey — L 53.2 · C 3.2 · разсейване 42 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12807",
+  "series": "Murso Stone Touch Flex",
+  "name": "MURSO FLEX WALL PANEL STONE TOUCH CLIFF FLS 02 600/1200/2",
+  "image": "D:\\dev-cache\\tone-images\\item-12807.webp",
+  "measured": "grey — L 70.6 · C 6.4 · разсейване 49 · квадрати 29",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12808",
+  "series": "Murso Stone Touch Flex",
+  "name": "MURSO FLEX WALL PANEL STONE TOUCH SANDSTONE FLS 01 600/1200/4",
+  "image": "D:\\dev-cache\\tone-images\\item-12808.webp",
+  "measured": "grey — L 71.7 · C 6.3 · разсейване 36 · квадрати 18",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12810",
+  "series": "Murso Stone Touch Flex",
+  "name": "MURSO FLEX WALL PANEL STONE TOUCH DUNES FLR 02 600/1200/5",
+  "image": "D:\\dev-cache\\tone-images\\item-12810.webp",
+  "measured": "light — L 62.3 · C 15 · разсейване 45 · квадрати 16",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12811",
+  "series": "Murso Stone Touch Flex",
+  "name": "MURSO FLEX WALL PANEL STONE TOUCH TERRA FLR 01 600/1200/2",
+  "image": "D:\\dev-cache\\tone-images\\item-12811.webp",
+  "measured": "grey — L 71.1 · C 4.9 · разсейване 46 · квадрати 26",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12812",
+  "series": "Murso Gypsum 3D",
+  "name": "MURSO GYPSUM WALL PANEL FALO 480/1750/20 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12812.webp",
+  "measured": "grey — L 72.8 · C 6.5 · разсейване 59 · квадрати 48",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12813",
+  "series": "Murso Gypsum 3D",
+  "name": "MURSO GYPSUM WALL PANEL LINO 480/1750/12,5 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12813.webp",
+  "measured": "light — L 60.4 · C 10.5 · разсейване 60 · квадрати 42",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12814",
+  "series": "Murso Gypsum 3D",
+  "name": "MURSO GYPSUM WALL PANEL NOMO 480/1750/14 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12814.webp",
+  "measured": "grey — L 61.7 · C 6.8 · разсейване 52 · квадрати 22",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12815",
+  "series": "Murso Gypsum 3D",
+  "name": "MURSO GYPSUM WALL PANEL STRATO 480/1750/26 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12815.webp",
+  "measured": "grey — L 52.5 · C 7.7 · разсейване 58 · квадрати 34",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12816",
+  "series": "Murso Gypsum 3D",
+  "name": "MURSO GYPSUM WALL PANEL VERO 480/1750/21 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12816.webp",
+  "measured": "grey — L 64.8 · C 5.1 · разсейване 56 · квадрати 48",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12817",
+  "series": "Murso Gypsum 3D",
+  "name": "MURSO GYPSUM WALL PANEL MONTI MINI 480/1750/20 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12817.webp",
+  "measured": "grey — L 68.4 · C 8 · разсейване 52 · квадрати 27",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12818",
+  "series": "Murso Gypsum 3D",
+  "name": "MURSO GYPSUM WALL PANEL MONTI 480/1750/20 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12818.webp",
+  "measured": "light — L 62 · C 14.7 · разсейване 51 · квадрати 28",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12819",
+  "series": "Murso Gypsum 3D",
+  "name": "MURSO GYPSUM WALL PANEL ROVE MINI 480/1750/20 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12819.webp",
+  "measured": "grey — L 43.9 · C 7.6 · разсейване 67 · квадрати 55",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12820",
+  "series": "Murso Gypsum 3D",
+  "name": "MURSO GYPSUM WALL PANEL ROVE 480/1750/20 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12820.webp",
+  "measured": "natural — L 55.5 · C 13.4 · разсейване 54 · квадрати 41",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12821",
+  "series": "Murso Gypsum 3D",
+  "name": "MURSO GYPSUM WALL PANEL ARLO MINI 480/1750/20 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12821.webp",
+  "measured": "grey — L 69.2 · C 6.8 · разсейване 49 · квадрати 33",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12822",
+  "series": "Murso Gypsum 3D",
+  "name": "MURSO GYPSUM WALL PANEL ARLO 480/1750/35 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12822.webp",
+  "measured": "light — L 63 · C 12.3 · разсейване 52 · квадрати 47",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12823",
+  "series": "Murso Stone Line",
+  "name": "MURSO GYPSUM WALL PANEL STONE LINE S3 600/1200/35 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12823.webp",
+  "measured": "grey — L 72 · C 1 · разсейване 50 · квадрати 17",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12824",
+  "series": "Murso Stone Line",
+  "name": "MURSO GYPSUM WALL PANEL STONE LINE S2 600/1200/35 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12824.webp",
+  "measured": "dark — L 33 · C 17.5 · разсейване 46 · квадрати 24",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12825",
+  "series": "Murso Stone Line",
+  "name": "MURSO GYPSUM WALL PANEL STONE LINE S1 600/1200/35 WHITE PRIMER",
+  "image": "D:\\dev-cache\\tone-images\\item-12825.webp",
+  "measured": "natural — L 44.9 · C 17.8 · разсейване 46 · квадрати 18",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12843",
+  "series": "Murso Kids",
+  "name": "MURSO KIDS WALL DECOR 3D ROCKET",
+  "image": "D:\\dev-cache\\tone-images\\item-12843.webp",
+  "measured": "natural — L 60 · C 12.7 · разсейване 57 · квадрати 38",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12844",
+  "series": "Murso Kids",
+  "name": "MURSO KIDS WALL DECOR 3D SATURN",
+  "image": "D:\\dev-cache\\tone-images\\item-12844.webp",
+  "measured": "natural — L 58.1 · C 10.6 · разсейване 48 · квадрати 15",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12845",
+  "series": "Murso Kids",
+  "name": "MURSO KIDS WALL DECOR 3D PLANET EARTH",
+  "image": "D:\\dev-cache\\tone-images\\item-12845.webp",
+  "measured": "grey — L 69 · C 2.2 · разсейване 47 · квадрати 20",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12846",
+  "series": "Murso Kids",
+  "name": "MURSO KIDS WALL DECOR 3D MOON",
+  "image": "D:\\dev-cache\\tone-images\\item-12846.webp",
+  "measured": "grey — L 70.5 · C 5.5 · разсейване 40 · квадрати 23",
+  "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-12847",
+  "series": "Murso Kids",
+  "name": "MURSO KIDS WALL DECOR 3D SUN",
+  "image": "D:\\dev-cache\\tone-images\\item-12847.webp",
+  "measured": "light — L 72.4 · C 15.9 · разсейване 52 · квадрати 35",
+  "why": "снимката не е близък план на дъската"
+ }
+]

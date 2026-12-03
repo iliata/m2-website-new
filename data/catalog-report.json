@@ -1,0 +1,39 @@
+{
+  "products": 7319,
+  "series": 6432,
+  "variants": 7295,
+  "excluded": 24,
+  "bySection": {
+    "floors": {
+      "series": 632,
+      "variants": 1091
+    },
+    "walls": {
+      "series": 35,
+      "variants": 416
+    },
+    "outdoor": {
+      "series": 13,
+      "variants": 36
+    },
+    "doors": {
+      "series": 242,
+      "variants": 242
+    },
+    "pro": {
+      "series": 9,
+      "variants": 9
+    },
+    "bath": {
+      "series": 5501,
+      "variants": 5501
+    }
+  },
+  "groupingToReview": 1,
+  "reviewRows": 682,
+  "answersApplied": 0,
+  "withTone": 1446,
+  "seriesWithFacts": 461,
+  "priceOnRequest": 1088,
+  "promo": 508
+}
