@@ -1,0 +1,239 @@
+/**
+ * Каталогът като заявка (Фаза 3, решения 3, 5, 6): филтрите идват от адреса, сървърът подбира, подрежда и
+ * разделя на страници. Чисти функции — без четене на файлове (данните идват през CatalogSource).
+ *
+ * Всеки филтър казва за серията „да“, „не“ или „не знаем“. Показваме само „да“ (само сигурни стойности);
+ * „не знаем“ се брои отделно → „Още N продукта без информация за …“ (допълнение на собственика към решение 3).
+ */
+import { slugify } from "@/lib/slug";
+import type { Price, RoomKey, Series, Tone, Variant } from "./types";
+
+export const PAGE_SIZE = 24;
+
+/** „Подходящ за“ (решение 3) */
+export type FlagId = "kuhnya-banya" | "deca-lyubimtsi" | "otoplenie";
+export const FLAG_IDS: FlagId[] = ["kuhnya-banya", "deca-lyubimtsi", "otoplenie"];
+export const TONES: Tone[] = ["white", "light", "natural", "grey", "dark"];
+const ROOMS: RoomKey[] = ["spalnya", "banya", "kabinet", "hol", "kuhnya", "koridor", "terasa"];
+
+export type Sort = "rec" | "asc" | "desc";
+/** Филтрите, при които може да няма информация */
+export type UnknownKey = FlagId | "ton" | "pomeshtenie";
+
+export interface CatalogQuery {
+  /** Подкатегория (чип) — slug */
+  vid?: string;
+  za: FlagId[];
+  ton?: Tone;
+  /** Марка — slug */
+  marka?: string;
+  pomeshtenie?: RoomKey;
+  /** Колекция (вратите) — slug */
+  kolektsiya?: string;
+  tarsi?: string;
+  podredi: Sort;
+  stranitsa: number;
+  /** Показва и продуктите без информация за този филтър */
+  bezInfo?: UnknownKey;
+}
+
+type Params = Record<string, string | string[] | undefined>;
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)?.trim() || undefined;
+
+export function parseQuery(params: Params): CatalogQuery {
+  const za = (one(params.za) ?? "").split(",").filter((x): x is FlagId => FLAG_IDS.includes(x as FlagId));
+  const ton = one(params.ton) as Tone | undefined;
+  const room = one(params.pomeshtenie) as RoomKey | undefined;
+  const sort = one(params.podredi);
+  const page = Number(one(params.stranitsa));
+  const bez = one(params["bez-info"]) as UnknownKey | undefined;
+  return {
+    vid: one(params.vid),
+    za,
+    ton: ton && TONES.includes(ton) ? ton : undefined,
+    marka: one(params.marka),
+    pomeshtenie: room && ROOMS.includes(room) ? room : undefined,
+    kolektsiya: one(params.kolektsiya),
+    tarsi: one(params.tarsi)?.slice(0, 80),
+    podredi: sort === "asc" || sort === "desc" ? sort : "rec",
+    stranitsa: Number.isInteger(page) && page > 1 ? Math.min(page, 400) : 1,
+    bezInfo: bez && ([...FLAG_IDS, "ton", "pomeshtenie"] as string[]).includes(bez) ? bez : undefined,
+  };
+}
+
+/** Адресът със сменени филтри (стойност undefined/празна → маха параметъра). Страницата се нулира. */
+export function queryHref(base: string, q: CatalogQuery, change: Partial<CatalogQuery> = {}): string {
+  const next = { ...q, stranitsa: 1, bezInfo: undefined, ...change };
+  const p = new URLSearchParams();
+  if (next.vid) p.set("vid", next.vid);
+  if (next.za.length) p.set("za", FLAG_IDS.filter((f) => next.za.includes(f)).join(","));
+  if (next.ton) p.set("ton", next.ton);
+  if (next.marka) p.set("marka", next.marka);
+  if (next.pomeshtenie) p.set("pomeshtenie", next.pomeshtenie);
+  if (next.kolektsiya) p.set("kolektsiya", next.kolektsiya);
+  if (next.tarsi) p.set("tarsi", next.tarsi);
+  if (next.podredi !== "rec") p.set("podredi", next.podredi);
+  if (next.bezInfo) p.set("bez-info", next.bezInfo);
+  if (next.stranitsa > 1) p.set("stranitsa", String(next.stranitsa));
+  const s = p.toString();
+  return s ? `${base}?${s}` : base;
+}
+
+type Match = "yes" | "no" | "unknown";
+
+/** Сигурният тон на варианта */
+export const toneOf = (v: Variant): Tone | undefined => (v.tone?.confident ? v.tone.value : undefined);
+
+export function flagMatch(s: Series, flag: FlagId): Match {
+  const c = s.characteristics;
+  if (flag === "kuhnya-banya") {
+    // „За кухня и баня“ = подходящ и за баня (за кухнята само → не е и за баня)
+    if (!c.moisture?.confident) return "unknown";
+    return c.moisture.value === "bathroom" ? "yes" : "no";
+  }
+  if (flag === "deca-lyubimtsi") {
+    if (!c.durability?.confident) return "unknown";
+    return c.durability.value === "family" || c.durability.value === "commercial" ? "yes" : "no";
+  }
+  if (!c.underfloorHeating?.confident) return "unknown";
+  return c.underfloorHeating.value ? "yes" : "no";
+}
+
+export function toneMatch(s: Series, tone: Tone): Match {
+  const known = s.variants.map(toneOf);
+  if (known.includes(tone)) return "yes";
+  return known.every(Boolean) ? "no" : "unknown";
+}
+
+export function roomMatch(s: Series, room: RoomKey): Match {
+  const r = s.characteristics.rooms;
+  if (!r?.confident) return "unknown";
+  return r.value.includes(room) ? "yes" : "no";
+}
+
+const norm = (t: string) => t.toLowerCase().replace(/\s+/g, " ").trim();
+export const brandSlug = (b: string) => slugify(b);
+export const collectionSlug = (c: string) => slugify(c);
+
+/** Категорията на серията и всичките ѝ родители (slug) — чипът за подкатегория включва и по-дълбоките */
+export type CategoryOf = (s: Series) => string[];
+
+/** Филтрите без „не знаем“ (вид, марка, колекция, търсене) */
+function hardMatch(s: Series, q: CatalogQuery, categoryOf: CategoryOf): boolean {
+  if (q.vid && !categoryOf(s).includes(q.vid)) return false;
+  if (q.marka && (!s.brand || brandSlug(s.brand) !== q.marka)) return false;
+  if (q.kolektsiya && (!s.collection || collectionSlug(s.collection) !== q.kolektsiya)) return false;
+  if (q.tarsi) {
+    const words = norm(q.tarsi).split(" ");
+    const hay = norm([s.name, s.brand, s.collection, ...s.variants.map((v) => `${v.name} ${v.code}`)].filter(Boolean).join(" "));
+    if (!words.every((w) => hay.includes(w))) return false;
+  }
+  return true;
+}
+
+/** Всички „меки“ филтри на заявката с отговора им за серията */
+function softMatches(s: Series, q: CatalogQuery): [UnknownKey, Match][] {
+  const out: [UnknownKey, Match][] = q.za.map((f) => [f, flagMatch(s, f)]);
+  if (q.ton) out.push(["ton", toneMatch(s, q.ton)]);
+  if (q.pomeshtenie) out.push(["pomeshtenie", roomMatch(s, q.pomeshtenie)]);
+  return out;
+}
+
+const hasPhoto = (s: Series) => s.variants.some((v) => v.images.length > 0);
+const isInStock = (s: Series) => s.variants.some((v) => v.availability === "in_stock");
+
+/** „Препоръчани“ (решение 5): снимка + цена + сигурен цвят → на склад → повече цветове. Промоцията не се вдига. */
+export function recommendedRank(s: Series): number[] {
+  const complete = hasPhoto(s) && !!s.priceFrom && (s.variants.some((v) => toneOf(v)) || !s.variants.some((v) => v.tone));
+  return [complete ? 0 : 1, isInStock(s) ? 0 : 1, -s.variants.length];
+}
+
+function compare(a: Series, b: Series, sort: Sort): number {
+  if (sort !== "rec") {
+    // „цена при запитване“ винаги накрая
+    const pa = a.priceFrom?.amount;
+    const pb = b.priceFrom?.amount;
+    if (pa === undefined || pb === undefined) return (pa === undefined ? 1 : 0) - (pb === undefined ? 1 : 0) || a.name.localeCompare(b.name, "bg");
+    return sort === "asc" ? pa - pb : pb - pa;
+  }
+  const ra = recommendedRank(a);
+  const rb = recommendedRank(b);
+  for (let i = 0; i < ra.length; i++) if (ra[i] !== rb[i]) return ra[i] - rb[i];
+  return a.name.localeCompare(b.name, "bg");
+}
+
+export interface CatalogResult {
+  /** Всички подходящи (за брояча) */
+  total: number;
+  /** Показаните (страници 1…N) */
+  items: Series[];
+  hasMore: boolean;
+  /** За всеки активен филтър: колко серии отговарят на всичко друго, но за този филтър не знаем */
+  unknown: { key: UnknownKey; count: number }[];
+  /** Сериите без информация, които са показани заради `bez-info` */
+  shownUnknown: Set<string>;
+}
+
+export function runQuery(all: Series[], q: CatalogQuery, categoryOf: CategoryOf): CatalogResult {
+  const hard = all.filter((s) => hardMatch(s, q, categoryOf));
+  const matched: Series[] = [];
+  const unknownCount = new Map<UnknownKey, number>();
+  const shownUnknown = new Set<string>();
+  const extra: Series[] = [];
+  for (const s of hard) {
+    const soft = softMatches(s, q);
+    if (soft.some(([, m]) => m === "no")) continue;
+    const unknown = soft.filter(([, m]) => m === "unknown");
+    if (!unknown.length) {
+      matched.push(s);
+      continue;
+    }
+    // броим само ако не знаем за точно един филтър — иначе връзката „покажи ги“ не би ги показала
+    if (unknown.length === 1) {
+      const key = unknown[0][0];
+      unknownCount.set(key, (unknownCount.get(key) ?? 0) + 1);
+      if (q.bezInfo === key) {
+        extra.push(s);
+        shownUnknown.add(s.id);
+      }
+    }
+  }
+  matched.sort((a, b) => compare(a, b, q.podredi));
+  extra.sort((a, b) => compare(a, b, q.podredi));
+  const list = [...matched, ...extra];
+  const shown = list.slice(0, q.stranitsa * PAGE_SIZE);
+  return {
+    total: list.length,
+    items: shown,
+    hasMore: list.length > shown.length,
+    unknown: [...unknownCount].filter(([k]) => k !== q.bezInfo).map(([key, count]) => ({ key, count })),
+    shownUnknown,
+  };
+}
+
+/** Снимката на картата: при филтър по цвят — на подходящия вариант; иначе първият вариант със снимка */
+export function cardVariant(s: Series, tone?: Tone): Variant {
+  return (
+    (tone && s.variants.find((v) => toneOf(v) === tone && v.images.length)) ||
+    s.variants.find((v) => v.images.length) ||
+    s.variants[0]
+  );
+}
+
+/** „24,90“ */
+export const money = (n: number) => n.toLocaleString("bg-BG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/** „24,90 €/м²“; без мярка → „24,90 €“ */
+export function priceText(p: Price): string {
+  return `${money(p.amount)} €${p.unit ? `/${p.unit}` : ""}`;
+}
+
+/** Цената на картата: „от 24,90 €/м²“, ако вариантите са на различни цени; null → „Цена при запитване“ */
+export function cardPrice(s: Series): string | null {
+  if (!s.priceFrom) return null;
+  const prices = new Set(s.variants.filter((v) => v.price).map((v) => v.price!.amount));
+  return `${prices.size > 1 ? "от " : ""}${priceText(s.priceFrom)}`;
+}
+
+/** Брой за човек: „1 продукт“, „5 продукта“ */
+export const countText = (n: number, one = "продукт", many = "продукта") => `${n.toLocaleString("bg-BG")} ${n === 1 ? one : many}`;

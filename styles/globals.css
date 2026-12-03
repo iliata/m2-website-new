@@ -34,6 +34,7 @@
   --color-footer-label: var(--m2-footer-label);
   --color-footer-divider: var(--m2-footer-divider);
   --color-overlay: var(--m2-overlay);
+  --color-line-strong: var(--m2-border);
 
   --font-sans: var(--m2-font-sans);
 
@@ -65,12 +66,29 @@
   --text-logo--letter-spacing: var(--m2-tracking-logo);
   --text-logo-mark: var(--m2-text-logo-mark);
   --text-menu: var(--m2-text-menu);
+  --text-page-title: var(--m2-text-page-title);
+  --text-page-title--line-height: var(--m2-leading-hero);
+  --text-page-title--letter-spacing: var(--m2-tracking-hero);
+  --text-product-title: var(--m2-text-product-title);
+  --text-product-title--line-height: var(--m2-leading-product-title);
+  --text-product-title--letter-spacing: var(--m2-tracking-product-title);
+  --text-price: var(--m2-text-price);
+  --text-price--letter-spacing: var(--m2-tracking-price);
+  --text-promo: var(--m2-text-promo);
+  --text-promo--line-height: var(--m2-leading-promo);
+  --text-promo--letter-spacing: var(--m2-tracking-panel);
+  --text-band: var(--m2-text-band);
+  --text-band--line-height: var(--m2-leading-h2);
+  --text-band--letter-spacing: var(--m2-tracking-h2);
   --text-menu--letter-spacing: var(--m2-tracking-panel);
 
   --spacing: var(--m2-space-unit);
   --spacing-control: var(--m2-control);
   --spacing-button: var(--m2-button);
   --spacing-swatch: var(--m2-swatch);
+  --spacing-swatch-lg: var(--m2-swatch-lg);
+  --spacing-promo-min: var(--m2-promo-min-height);
+  --spacing-sticky: var(--m2-sticky-top);
   --spacing-logo-mark: var(--m2-logo-mark);
   --spacing-hero-thumb: var(--m2-hero-thumb);
   --spacing-pin-dot: var(--m2-pin-dot);
@@ -101,6 +119,7 @@
   --container-measure: var(--m2-measure);
   --container-measure-md: var(--m2-measure-md);
   --container-measure-lg: var(--m2-measure-lg);
+  --container-measure-xl: var(--m2-measure-xl);
 
   --radius-*: initial;
   --radius-logo: var(--m2-radius-logo);
@@ -108,6 +127,7 @@
   --radius-card: var(--m2-radius-card);
   --radius-hero: var(--m2-radius-hero);
   --radius-pill: var(--m2-radius-pill);
+  --radius-note: var(--m2-radius-note);
 
   --shadow-*: initial;
   --shadow-pin: var(--m2-shadow-pin);
@@ -250,7 +270,9 @@
   .chip:hover {
     border-color: var(--m2-fg);
   }
-  .chip[aria-pressed="true"] {
+  .chip[aria-pressed="true"],
+  .chip[aria-current="page"],
+  .chip[aria-current="true"] {
     background: var(--m2-fg);
     border-color: var(--m2-fg);
     color: var(--m2-on-dark);
@@ -282,7 +304,8 @@
     outline-offset: 0;
     transition: outline-offset var(--m2-faster);
   }
-  .sw[aria-pressed="true"] {
+  .sw[aria-pressed="true"],
+  .sw[aria-current="true"] {
     outline: 2px solid var(--m2-fg);
     outline-offset: 3px;
   }
@@ -388,6 +411,91 @@
   .grid-strengths {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(var(--m2-strength-min), 1fr));
+  }
+  /* Ред чипове: на телефон е един ред с плъзгане настрани до ръба на екрана (ново, макетът е за компютър) */
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 700px) {
+    .chip-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-inline: calc(var(--m2-gutter) * -1);
+      padding-inline: var(--m2-gutter);
+      scrollbar-width: none;
+    }
+    .chip-row > * {
+      flex: none;
+    }
+  }
+  .grid-catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--m2-catalog-min), 1fr));
+  }
+  .aspect-gallery {
+    aspect-ratio: var(--m2-gallery-ratio);
+  }
+  .object-promo {
+    object-position: var(--m2-promo-focus);
+  }
+  .promo-shade {
+    background: var(--m2-promo-shade);
+  }
+  /* Бутоните за размер на серията: чип с радиус 12 (product.html) */
+  .chip-sq {
+    border-radius: var(--m2-radius-thumb);
+  }
+  .sw-lg {
+    width: var(--m2-swatch-lg);
+    height: var(--m2-swatch-lg);
+  }
+  /* Падащ списък като чип (подреждане, марка) */
+  .select {
+    min-height: var(--m2-control);
+    padding: 0 calc(var(--m2-space-unit) * 3.5);
+    border-radius: var(--m2-radius-pill);
+    border: 1px solid var(--m2-border);
+    background: var(--m2-surface);
+    color: var(--m2-fg);
+    font-size: var(--m2-text-chip);
+  }
+  .field {
+    min-height: var(--m2-control);
+    width: 100%;
+    padding: calc(var(--m2-space-unit) * 2.5) calc(var(--m2-space-unit) * 4);
+    border-radius: var(--m2-radius-thumb);
+    border: 1px solid var(--m2-border);
+    background: var(--m2-surface);
+    color: var(--m2-fg);
+  }
+  /* Описанието от стария сайт (изчистено) */
+  .prose-m2 {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--m2-space-unit) * 3);
+    max-width: var(--m2-hero-text-max);
+  }
+  .prose-m2 h3 {
+    font-weight: 500;
+    margin-top: calc(var(--m2-space-unit) * 3);
+  }
+  .prose-m2 ul,
+  .prose-m2 ol {
+    padding-left: calc(var(--m2-space-unit) * 5);
+    list-style: disc;
+  }
+  .prose-m2 a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-m2 a:hover {
+    color: var(--m2-wine);
+  }
+  .prose-m2 td {
+    padding: calc(var(--m2-space-unit) * 1.5) calc(var(--m2-space-unit) * 3) calc(var(--m2-space-unit) * 1.5) 0;
+    border-top: 1px solid var(--m2-line);
+    vertical-align: top;
   }
   .grid-products {
     display: grid;

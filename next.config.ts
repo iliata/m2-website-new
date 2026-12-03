@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 /**
  * Снимките на продуктите засега се зареждат от стария сайт (DECISIONS.md, решение 5).
- * 301 пренасочванията от стария сайт (data/redirects.json) се включват във Фаза 6.
+ * 301 пренасочванията от стария сайт са в proxy.ts (data/redirects.json, Фаза 3).
  * Пускането ще е в Cloudflare (решение 3): тогава images получава Cloudflare loader.
  */
 const nextConfig: NextConfig = {

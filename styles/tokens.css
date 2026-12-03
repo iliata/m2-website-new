@@ -62,6 +62,8 @@
   --m2-tone-natural: #cdaa7d;
   --m2-tone-grey: #b9b1a8;
   --m2-tone-dark: #6e4e38;
+  /* Каталог (Фаза 3, от catalog.html): тъмното отдолу на картата за визуализатора */
+  --m2-promo-shade: linear-gradient(180deg, rgb(28 14 12 / 0) 40%, rgb(28 14 12 / 0.7) 100%);
 
   /* Сенки */
   --m2-shadow-pin: 0 6px 18px rgb(36 26 28 / 0.16);
@@ -103,6 +105,16 @@
   --m2-tracking-logo: -0.01em;
   --m2-text-logo-mark: 16px;
   --m2-text-menu: 26px; /* менюто на телефон (ново) */
+  /* Фаза 3 — от catalog.html и product.html */
+  --m2-text-page-title: clamp(44px, 5.4vw, 76px); /* „Подове“ в каталога */
+  --m2-text-product-title: clamp(32px, 3vw, 42px); /* името на серията */
+  --m2-leading-product-title: 1.05;
+  --m2-tracking-product-title: -0.03em;
+  --m2-text-price: 34px;
+  --m2-tracking-price: -0.02em;
+  --m2-text-promo: 28px; /* картата за визуализатора в каталога */
+  --m2-leading-promo: 1.1;
+  --m2-text-band: clamp(26px, 2.6vw, 36px); /* лентата за помощника под каталога */
 
   /* ── Размери и разстояния ───────────────────────────── */
   --m2-space-unit: 4px; /* Tailwind: p-1 = 4 px */
@@ -154,6 +166,13 @@
   --m2-tag-pad-x: 11px;
   --m2-tile-min: 210px; /* ширина на карта при автоматична решетка */
   --m2-product-min: 240px;
+  --m2-catalog-min: 270px; /* карта в каталога */
+  --m2-swatch-lg: 52px; /* кръгчетата на страницата на серия */
+  --m2-promo-min-height: 380px;
+  --m2-gallery-ratio: 1 / 0.86; /* основната снимка на серията */
+  --m2-sticky-top: 24px;
+  --m2-promo-focus: 50% 26%; /* къде е фокусът на снимката в картата за визуализатора */
+  --m2-measure-xl: 560px;
   --m2-strength-min: 220px;
 
   /* ── Радиуси ────────────────────────────────────────── */
@@ -162,6 +181,7 @@
   --m2-radius-card: 18px;
   --m2-radius-hero: 22px;
   --m2-radius-pill: 999px;
+  --m2-radius-note: 16px; /* карето „Вижте го на живо“ */
 
   /* ── Движение ───────────────────────────────────────── */
   --m2-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -207,5 +227,9 @@
     --m2-text-tile: 19px;
     --m2-text-panel: 22px;
     --m2-text-brand: 20px;
+    --m2-text-promo: 22px;
+    --m2-text-price: 30px;
+    --m2-catalog-min: 150px;
+    --m2-promo-min-height: 300px;
   }
 }

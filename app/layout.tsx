@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Onest } from "next/font/google";
 import Script from "next/script";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { site } from "@/content/site";
+import { localBusinessLd } from "@/lib/seo";
 import "@/styles/globals.css";
 
 const onest = Onest({
@@ -12,6 +15,7 @@ const onest = Onest({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: "М2 Флорингс — подове, стени, врати и баня",
   description: "Подове, стени, врати и баня от директен вносител. Шоурум в София, бул. Симеоновско шосе 120.",
   // Сайтът още не е пуснат: не се индексира (SEO е във Фаза 3 и 6).
@@ -37,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Към съдържанието
         </a>
         {children}
+        <JsonLd data={localBusinessLd()} />
         <Reveal />
         <Script id="m2-reveal" strategy="beforeInteractive">
           {revealScript}

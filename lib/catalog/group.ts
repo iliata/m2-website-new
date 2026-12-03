@@ -107,6 +107,66 @@ export function refreshRooms(series: Series[]) {
   }
 }
 
+
+/* ───────── врати (решение 14, Фаза 3, вариант Б) ───────── */
+
+/** Съкращения, които остават с главни букви */
+const ACRONYMS = new Set(["CPL", "ALU", "KW", "EI", "PVC", "SPC", "LVT", "WPC", "HDF", "MDF", "WC", "LED", "TIK-QR", "XL", "XXL"]);
+
+/**
+ * Име за хората от името на стария сайт (само главни букви): кирилицата — с малки букви (първата дума с главна),
+ * латинските думи — с главна буква, съкращенията и кодовете с цифри или точки — както са.
+ */
+export function prettyName(raw: string): string {
+  const cap = (w: string) => w.toLowerCase().replace(/\p{L}/u, (c) => c.toUpperCase());
+  return raw
+    .trim()
+    .split(/\s+/)
+    .map((w, i) => {
+      const latin = /[a-z]/i.test(w) && !/[а-яё]/i.test(w);
+      if (latin) return ACRONYMS.has(w.toUpperCase()) || /\d|\./.test(w) || /^[IVX]{2,4}$/.test(w) ? w : cap(w);
+      return i === 0 ? cap(w) : w.toLowerCase();
+    })
+    .join(" ");
+}
+
+const DOOR_KINDS: [RegExp, string][] = [
+  [/^ИНТЕРИОРНА ВРАТА(?=$|[^А-ЯЁ])/i, "Врата"],
+  [/^ДРЪЖКА(?=$|[^А-ЯЁ])/i, "Дръжка"],
+];
+/** Покрития: една и съща врата/дръжка в друго покритие е вариант на серията. Най-дългите първо. */
+const DOOR_FINISH = ["ЗА ГЛАНЦОВИ ВРАТИ", "FOLIA FINISH", "GOLD PINK SATIN", "BLACK MATT", "SHINY CHROME", "PAINTED", "SYNCHRO", "FINISH", "BRASS", "CELL", "CPL", "KW"];
+const DOOR_BRAND_WORDS = /(?:^|\s)(?:VENUS DESIGN|BARANSKI (?:PREMIUM|OPTIMO))(?=\s|$)/gi;
+/** Покритията в текста, по реда им (цели думи) */
+function finishesIn(text: string): { rest: string; found: string[] } {
+  let rest = ` ${text.toUpperCase().replace(/\s+/g, " ")} `;
+  const found: { at: number; w: string }[] = [];
+  for (const w of DOOR_FINISH) {
+    const at = rest.indexOf(` ${w} `);
+    if (at < 0) continue;
+    found.push({ at, w });
+    rest = rest.slice(0, at + 1) + " ".repeat(w.length) + rest.slice(at + 1 + w.length);
+  }
+  return { rest: rest.replace(/\s+/g, " ").trim(), found: found.sort((a, b) => a.at - b.at).map((x) => x.w) };
+}
+
+/** Врата или дръжка: вид, модел (без марката, фалца и покритието) и покритието. Каси и системи → null. */
+export function doorModel(name: string): { kind: string; model: string; finish: string[] } | null {
+  const kind = DOOR_KINDS.find(([re]) => re.test(name.trim()));
+  if (!kind) return null;
+  const base = name.trim().replace(kind[0], "").replace(/\([^)]*\)/g, " ").replace(DOOR_BRAND_WORDS, " ");
+  const { rest, found } = finishesIn(base);
+  return rest ? { kind: kind[1], model: rest, finish: found } : null;
+}
+
+/** Етикет на варианта: покритието от името, иначе от категорията, иначе моделът */
+function finishLabel(name: string, categoryName: string | undefined, model: string): string {
+  const own = (doorModel(name)?.finish ?? []).filter((w) => w !== "KW");
+  if (own.length) return prettyName(own.join(" "));
+  const fromCat = finishesIn((categoryName ?? "").replace(/\([^)]*\)/g, " ")).found.filter((w) => w !== "KW");
+  return prettyName(fromCat.length ? fromCat.join(" ") : model);
+}
+
 interface Draft {
   key: string;
   sectionId: SectionId;
@@ -116,6 +176,8 @@ interface Draft {
   products: Product[];
   confident: boolean;
   note?: string;
+  /** Врата/дръжка: „Врата“ + модел */
+  door?: { kind: string; model: string };
 }
 
 /** Еднаквите на вид варианти получават думите от името си, които другите от групата нямат */
@@ -164,11 +226,27 @@ function mostCommon<T>(facts: (Fact<T> | undefined)[]): Fact<T> | undefined {
   return counts.size === 1 && present.length === facts.length ? best.f : { ...best.f, confident: false };
 }
 
+/** Таблиците на всички варианти (вратите в две покрития имат различни цветове); различните стойности — с „ / “ */
+function mergeAttributes(products: Product[]): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const prod of products)
+    for (const [k, v] of Object.entries(prod.attributes)) {
+      let val = v.trim();
+      if (!val) continue;
+      // старият сайт понякога повтаря клетката два пъти без разделител („…, acaciagray dark, …, acacia“)
+      const half = val.length / 2;
+      if (Number.isInteger(half) && val.slice(0, half) === val.slice(half)) val = val.slice(0, half);
+      if (!out[k]) out[k] = val;
+      else if (!out[k].split(" / ").includes(val)) out[k] = `${out[k]} / ${val}`;
+    }
+  return out;
+}
+
 const cheaper = (a: Price | null, b: Price | null) => (!a ? b : !b ? a : b.amount < a.amount ? b : a);
 
 export function buildSeries(
   products: Product[],
-  _categories: Category[],
+  categories: Category[],
   hints: Record<string, CollectionHint> = {},
 ): { series: Series[]; excluded: { id: string; name: string; reason: string }[] } {
   const excluded: { id: string; name: string; reason: string }[] = [];
@@ -197,7 +275,11 @@ export function buildSeries(
     let key: string;
     let confident = true;
     let note: string | undefined;
-    if (rich && rawCollection) {
+    const door = sectionId === "doors" ? doorModel(prod.name) : null;
+    if (door) {
+      // вариант Б: същият модел в друго покритие; колекцията трябва да съвпада (Modern ≠ Modern CPL)
+      key = ["doors", brand ?? "-", door.kind, door.model, rawCollection ? collectionKey(rawCollection) : "-"].join("|");
+    } else if (rich && rawCollection) {
       key = [sectionId, brand ?? "-", collectionKey(rawCollection), material?.value ?? "-"].join("|");
       if (fromAi && !fromAi.confident) {
         confident = false;
@@ -217,6 +299,7 @@ export function buildSeries(
       products: [],
       confident,
       ...(note ? { note } : {}),
+      ...(door ? { door: { kind: door.kind, model: door.model } } : {}),
     };
     if (!confident) d.confident = false;
     if (note && !d.note) d.note = note;
@@ -224,15 +307,17 @@ export function buildSeries(
     drafts.set(key, d);
   }
 
+  const catName = new Map(categories.map((c) => [c.id, c.name]));
   const usedSlugs = new Set<string>();
   const series: Series[] = [];
   for (const d of drafts.values()) {
     const rich = RICH_SECTIONS.includes(d.sectionId);
     const first = d.products[0];
-    const name =
-      d.collection && rich
+    const name = d.door
+      ? `${d.door.kind} ${prettyName(d.door.model)}`
+      : d.collection && rich
         ? [d.brand, d.collection].filter(Boolean).join(" ")
-        : first.name.charAt(0) + first.name.slice(1).toLowerCase();
+        : prettyName(first.name);
 
     const variants: Variant[] = d.products.map((prod) => {
       const format = formatFrom(prod.name, prod.attributes);
@@ -241,7 +326,13 @@ export function buildSeries(
         slug: prod.slug,
         code: prod.code,
         name: prod.name,
-        colorName: rich && d.collection ? colorNameFrom(prod.name, d.brand, d.collection) : null,
+        colorName: d.door
+          ? d.products.length > 1
+            ? finishLabel(prod.name, catName.get(prod.categoryId), d.door.model)
+            : null
+          : rich && d.collection
+            ? colorNameFrom(prod.name, d.brand, d.collection)
+            : null,
         format,
         formatLabel: formatLabel(format),
         images: prod.images,
@@ -292,7 +383,8 @@ export function buildSeries(
       if (rooms) characteristics.rooms = rooms;
     }
 
-    let slug = slugify(name) || first.slug;
+    // вратите на различни марки може да имат еднакво име (Glass на Baranski Premium и Optimo)
+    let slug = slugify(d.door ? [name, d.brand].filter(Boolean).join(" ") : name) || first.slug;
     if (usedSlugs.has(slug)) slug = `${slug}-${slugify(d.material?.value ?? first.id)}`;
     let i = 2;
     while (usedSlugs.has(slug)) slug = `${slug.replace(/-\d+$/, "")}-${i++}`;
@@ -309,7 +401,7 @@ export function buildSeries(
       categoryId: first.categoryId,
       description,
       characteristics,
-      attributes: rich ? {} : first.attributes,
+      attributes: rich ? {} : mergeAttributes(d.products),
       variants,
       ...(plankKinds ? { plankKinds } : {}),
       priceFrom: variants.reduce<Price | null>((acc, v) => cheaper(acc, v.price), null),
@@ -337,4 +429,52 @@ export function confirmGrouping(series: Series[], ok: Record<string, string>): s
     s.groupingNote = `потвърдено от AI: ${why}`;
   }
   return unknown;
+}
+
+/** Категорията на стария сайт за всеки материал (slug) — за сериите, които са само в „Разпродажба“/„Промоции“ */
+const MATERIAL_CATEGORY: Partial<Record<Material, string>> = {
+  laminate: "laminat",
+  parquet: "parket",
+  hybrid: "hibriden-parket",
+  vinyl: "lvt-spc-nastilki",
+  pvc: "pvc-nastilki",
+  linoleum: "linoleum",
+  carpet: "moket",
+  sport: "sportni-nastilki",
+  decking: "deking",
+  turf: "izkustvena-treva",
+  "wall-panel": "stenni-oblitsovki",
+  "wall-3d": "stenni-oblitsovki",
+  "wall-pvc": "stenni-oblitsovki",
+  underlay: "podlozhki",
+  skirting: "pervazi",
+  profile: "laysni",
+  tool: "profesionalni-instrumenti-i-aksesoari-romus",
+  ceramic: "plochki-granitogres-i-fayans",
+};
+
+/** Плочка за баня по името: размер „60/120“ или думите гранитогрес/фаянс */
+const TILE_NAME = /(?:^|\s)\d{2,3}(?:[.,]\d)?\/\d{2,3}(?:[.,]\d)?(?=\s|$)|ГРАНИТОГРЕС|(?:^|\s)ФАЯНС(?=$|[^А-ЯЁ])/i;
+
+/**
+ * Серия, чиято категория е извън раздела ѝ (само в „Разпродажба“/„Промоции“), получава категорията на материала,
+ * за да има адрес /<раздел>/<категория>/<серия>. Промоцията остава етикет на варианта.
+ */
+export function assignHomeCategory(series: Series[], categories: Category[]) {
+  const byId = new Map(categories.map((c) => [c.id, c]));
+  const bySlug = new Map(categories.map((c) => [c.slug, c]));
+  const root = (id: string) => {
+    let c = byId.get(id);
+    while (c?.parentId && byId.get(c.parentId)) c = byId.get(c.parentId);
+    return c;
+  };
+  for (const s of series) {
+    if (root(s.categoryId)?.sectionId === s.sectionId) continue;
+    const material = s.characteristics.material?.value;
+    const slug =
+      (material && MATERIAL_CATEGORY[material]) ??
+      (s.sectionId === "bath" ? (TILE_NAME.test(s.variants[0]?.name ?? "") ? "plochki-granitogres-i-fayans" : "sanitaren-fayans") : undefined);
+    const home = slug ? bySlug.get(slug) : undefined;
+    if (home) s.categoryId = home.id;
+  }
 }

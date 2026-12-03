@@ -10,10 +10,11 @@ import { SectionHead } from "./SectionHead";
  * „Какво търсите?“ — шестте раздела (в макета бяха 5). Карта 4:5, радиус 18, снимката се увеличава при посочване,
  * кръглата стрелка става бордо. 2 колони на телефон, 3 на таблет и лаптоп, 6 на голям екран.
  */
-export function SectionsGrid() {
+/** `onPage` — на /produkti: без заглавие (то е h1 на страницата) и без „Всички продукти“ */
+export function SectionsGrid({ onPage = false }: { onPage?: boolean }) {
   return (
-    <section data-reveal className="wrap mt-section-first">
-      <SectionHead title={sectionsBlock.title} link={sectionsBlock.all} />
+    <section data-reveal={onPage ? undefined : true} className={`wrap ${onPage ? "mt-10" : "mt-section-first"}`}>
+      {!onPage && <SectionHead title={sectionsBlock.title} link={sectionsBlock.all} />}
       <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 xl:grid-cols-6">
         {sections.map((s) => (
           <Link key={s.id} href={s.href} className="zoom flex flex-col gap-4">

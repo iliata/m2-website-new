@@ -10,21 +10,22 @@ import { ArrowIcon } from "@/components/icons";
 import { finderDefaults, finderQuestions, type NeedId, type ToneId } from "@/content/finder";
 import { finderBlock } from "@/content/home";
 import type { RoomId } from "@/content/rooms";
-import { finderHref, finderSummary } from "@/lib/finder";
+import { type FinderAnswers, finderHref, finderSummary } from "@/lib/finder";
 
-export function Finder() {
-  const [room, setRoom] = useState<RoomId>(finderDefaults.room);
-  const [needs, setNeeds] = useState<NeedId[]>(finderDefaults.needs);
-  const [tone, setTone] = useState<ToneId>(finderDefaults.tone);
+/** `initial` — отговорите от адреса (страницата /pomoshtnik); `onPage` — панелът е под заглавието на страницата */
+export function Finder({ initial = finderDefaults, onPage = false }: { initial?: FinderAnswers; onPage?: boolean }) {
+  const [room, setRoom] = useState<RoomId>(initial.room);
+  const [needs, setNeeds] = useState<NeedId[]>(initial.needs);
+  const [tone, setTone] = useState<ToneId>(initial.tone);
   const toggleNeed = (id: NeedId) => setNeeds((n) => (n.includes(id) ? n.filter((x) => x !== id) : [...n, id]));
   const answers = { room, needs, tone };
 
   return (
-    <section data-reveal className="wrap mt-section">
+    <section data-reveal={onPage ? undefined : true} className={`wrap ${onPage ? "mt-10" : "mt-section"}`}>
       <div className="flex flex-wrap gap-x-18 gap-y-10 rounded-hero bg-wine-soft p-panel">
         <div className="flex flex-[1_1_var(--m2-basis-320)] flex-col gap-4.5">
           <p className="lbl">{finderBlock.label}</p>
-          <h2 className="h2">{finderBlock.title}</h2>
+          <h2 className="h2">{onPage ? finderBlock.pageTitle : finderBlock.title}</h2>
           <p className="max-w-measure text-fg-secondary">{finderBlock.text}</p>
         </div>
 
@@ -57,7 +58,7 @@ export function Finder() {
               {finderBlock.summary} <span className="font-medium">{finderSummary(answers)}</span>
             </p>
             <Link href={finderHref(finderBlock.href, answers)} className="btn btn-p max-sm:w-full">
-              {finderBlock.submit} <ArrowIcon />
+              {onPage ? finderBlock.update : finderBlock.submit} <ArrowIcon />
             </Link>
           </div>
         </div>

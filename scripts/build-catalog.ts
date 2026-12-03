@@ -4,6 +4,7 @@
  *   + data/enrichment/series-facts.json              (AI от описанията — направено в Claude Code, решение 8)
  *   + data/enrichment/collections.json                (AI: серия за продукти без колекция — в Claude Code)
  *   + data/enrichment/tones.json                      (AI тон по снимката — направено в Claude Code)
+ *   + data/review/photo-skip.json                    (първата снимка не става за сайта — решение 11, Фаза 3)
  *   + data/review/answers.csv                        (одобрено/поправено от собственика, решение 10)
  *   → data/catalog.json                              (чете се само през lib/catalog, правило 9)
  *   → data/review/review.csv                         (всичко несигурно, за Excel)
@@ -13,7 +14,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { applyEnrichment, type SeriesFactsFile, type TonesFile } from "../lib/catalog/enrich";
-import { buildSeries, confirmGrouping, refreshRooms, type CollectionHint } from "../lib/catalog/group";
+import { assignHomeCategory, buildSeries, confirmGrouping, refreshRooms, type CollectionHint } from "../lib/catalog/group";
 import { applyAnswers, parseAnswersCsv, reviewRows, toCsv } from "../lib/catalog/review";
 import type { Category, Product } from "../lib/catalog/types";
 
@@ -34,6 +35,18 @@ const colorNames = read<Record<string, string>>("data/enrichment/color-names.jso
 const collectionHints = read<Record<string, CollectionHint>>("data/enrichment/collections.json", {});
 
 const { series, excluded } = buildSeries(products, categories, collectionHints);
+assignHomeCategory(series, categories);
+
+// първата снимка с надписи/чертеж → следващата (решение 11, Фаза 3); при една снимка — без снимка
+const photoSkip = read<Record<string, string>>("data/review/photo-skip.json", {});
+// ключ „item-…“ = първата снимка на варианта; ключ „<файл>.webp“ = точно тази снимка, където и да е
+const imageName = (url: string) => url.slice(url.lastIndexOf("/") + 1);
+for (const s of series)
+  for (const v of s.variants) {
+    if (photoSkip[v.id]) v.images = v.images.slice(1);
+    v.images = v.images.filter((url) => !photoSkip[imageName(url)]);
+  }
+
 const unknownOk = confirmGrouping(series, read<Record<string, string>>("data/enrichment/grouping-ok.json", {}));
 if (unknownOk.length) console.warn("grouping-ok.json: няма такива серии:", unknownOk.join(", "));
 applyEnrichment(series, facts, tones);

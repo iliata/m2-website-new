@@ -118,7 +118,7 @@ Installed for this project. Plugins are enabled in `.claude/settings.json` (proj
 
 ### SEO, schema, keeping rankings
 - **seo-audit**: technical and on-page SEO: indexing, canonicals, redirects, titles and meta, Core Web Vitals, internal linking. Use it whenever routes, metadata or redirects change. The old URLs (`/bg/38/laminat.htm`, `/bg/item/...`, `/bg/blog-...`) must keep working; 301s come from `data/redirects.json`.
-- **schema**: JSON-LD structured data (Product, Organization/LocalBusiness for the showroom, BreadcrumbList, Article for the blog). No `Offer`/price markup that implies online ordering.
+- **schema**: JSON-LD structured data (Product, Organization/LocalBusiness for the showroom, BreadcrumbList, Article for the blog). Product has an `Offer` with price, EUR and availability `InStoreOnly` (`BackOrder` for „по поръчка“), no buy button; no Offer for „цена при запитване“ (owner decision, DECISIONS.md Фаза 3 №13).
 
 ### Connecting external agents and platforms
 - **mcp-builder** (`example-skills:mcp-builder`) is for building an MCP server that exposes the catalog (through `CatalogSource`, never `data/*.json`), inquiries and saved rooms. Follow `INTEGRATIONS.md`.

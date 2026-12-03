@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildSeries, collectionKey, confirmGrouping, formatLabel } from "./group";
+import { buildSeries, collectionKey, confirmGrouping, formatLabel, prettyName, assignHomeCategory } from "./group";
 import type { Product } from "./types";
 
 const p = (over: Partial<Product> & { id: string; name: string }): Product => ({
@@ -214,5 +214,96 @@ describe("confirmGrouping (AI в Claude Code е погледнал съмнит�
     expect(series[0].groupingConfident).toBe(true);
     expect(series[0].groupingNote).toBe("потвърдено от AI: ляви и десни дъски на рибена кост");
     expect(unknown).toEqual(["no-such"]);
+  });
+});
+
+describe("врати — вариант Б (решение 14, Фаза 3): един модел в друго покритие = една серия", () => {
+  const cats = [
+    { id: "c-deco-cell", slug: "deco-cell", name: "DECO CELL (с и без фалц)", parentId: "c-doors", sectionId: "doors" as const },
+    { id: "c-deco-cpl", slug: "deco-cpl", name: "DECO CPL (с и без фалц)", parentId: "c-doors", sectionId: "doors" as const },
+    { id: "c-modern-cell", slug: "modern-cell", name: "Modern CELL (с и без фалц)", parentId: "c-doors", sectionId: "doors" as const },
+    { id: "c-modern-cpl", slug: "modern-cpl", name: "Modern CPL (с и без фалц)", parentId: "c-doors", sectionId: "doors" as const },
+    { id: "c-vera", slug: "venus-vera", name: "Venus VERA", parentId: "c-doors", sectionId: "doors" as const },
+    { id: "c-diva", slug: "diva-fit", name: "DIVA FIT", parentId: "c-handles", sectionId: "doors" as const },
+  ];
+  const door = (id: string, name: string, categoryId: string, collection?: string, brand?: string) =>
+    p({ id, name, categoryId, sectionId: "doors", brand, attributes: collection ? { Колекция: collection } : {} });
+
+  it("Deco и CPL Deco на D.R.E са една серия с два варианта: Cell и CPL", () => {
+    const { series } = buildSeries(
+      [door("item-1", "ИНТЕРИОРНА ВРАТА (С ФАЛЦ) DECO", "c-deco-cell", "Deco", "D.R.E"), door("item-2", "ИНТЕРИОРНА ВРАТА (С ФАЛЦ) CPL DECO", "c-deco-cpl", "Deco", "D.R.E")],
+      cats,
+    );
+    expect(series).toHaveLength(1);
+    expect(series[0].name).toBe("Врата Deco");
+    expect(series[0].variants.map((v) => v.colorName)).toEqual(["Cell", "CPL"]);
+    expect(series[0].groupingConfident).toBe(true);
+  });
+
+  it("клетка, повторена два пъти от стария сайт, се показва веднъж", () => {
+    const d = door("item-1", "ИНТЕРИОРНА ВРАТА DECO", "c-deco-cpl", "Deco", "D.R.E");
+    d.attributes["Цвят DRE CPL"] = "gray dark, white, acaciagray dark, white, acacia";
+    const { series } = buildSeries([d], cats);
+    expect(series[0].attributes["Цвят DRE CPL"]).toBe("gray dark, white, acacia");
+  });
+
+  it("Modern и Modern CPL остават отделни: в данните са различни колекции", () => {
+    const { series } = buildSeries(
+      [door("item-1", "ИНТЕРИОРНА ВРАТА (С ФАЛЦ) MODERN", "c-modern-cell", "Modern", "D.R.E"), door("item-2", "ИНТЕРИОРНА ВРАТА (С ФАЛЦ) CPL MODERN", "c-modern-cpl", "Modern CPL", "D.R.E")],
+      cats,
+    );
+    expect(series).toHaveLength(2);
+  });
+
+  it("моделите на колекция Vera са отделни серии, колекцията остава за филтъра", () => {
+    const { series } = buildSeries(
+      [door("item-1", "ИНТЕРИОРНА ВРАТА VENUS DESIGN VERA AVENTURA", "c-vera", "Vera", "Venus Design"), door("item-2", "ИНТЕРИОРНА ВРАТА VENUS DESIGN VERA AVENUE", "c-vera", "Vera", "Venus Design")],
+      cats,
+    );
+    expect(series.map((s) => s.name)).toEqual(["Врата Vera Aventura", "Врата Vera Avenue"]);
+    expect(series.map((s) => s.collection)).toEqual(["Vera", "Vera"]);
+    expect(series.every((s) => s.variants[0].colorName === null)).toBe(true);
+  });
+
+  it("дръжка в две покрития е една серия", () => {
+    const { series } = buildSeries([door("item-1", "ДРЪЖКА DIVA FIT BRASS", "c-diva"), door("item-2", "ДРЪЖКА DIVA FIT KW BLACK MATT", "c-diva")], cats);
+    expect(series).toHaveLength(1);
+    expect(series[0].name).toBe("Дръжка Diva Fit");
+    expect(series[0].variants.map((v) => v.colorName)).toEqual(["Brass", "Black Matt"]);
+  });
+
+  it("каси и системи остават поотделно, с четимо име", () => {
+    const { series } = buildSeries([door("item-1", "КАСА ЗА ИНТЕРИОРНА ВРАТА BARANSKI OPTIMO РЕГУЛИРУЕМА БЕЗ ФАЛЦ", "c-frames")], cats);
+    expect(series[0].name).toBe("Каса за интериорна врата Baranski Optimo регулируема без фалц");
+  });
+});
+
+describe("prettyName (имената без колекция: врати, баня)", () => {
+  it("латинските думи с главна буква, съкращенията и кодовете — както са", () => {
+    expect(prettyName("СМЕСИТЕЛ ЗА МИВКА GROHE EUROSMART")).toBe("Смесител за мивка Grohe Eurosmart");
+    expect(prettyName("ИНТЕРИОРНА ВРАТА VENUS DESIGN EXTRA INCISA 4 E90")).toBe("Интериорна врата Venus Design Extra Incisa 4 E90");
+    expect(prettyName("ВРАТА CPL D.R.E ALU")).toBe("Врата CPL D.R.E ALU");
+    expect(prettyName("CALACATTA 60/60 ГРАНИТОГРЕС II")).toBe("Calacatta 60/60 гранитогрес II");
+  });
+});
+
+describe("assignHomeCategory (сериите само в „Разпродажба“/„Промоции“ получават категория по материала)", () => {
+  const cats = [
+    { id: "c-lam", slug: "laminat", name: "Ламинат", parentId: null, sectionId: "floors" as const },
+    { id: "c-sale", slug: "razprodazhba", name: "Разпродажба", parentId: null, sectionId: null },
+    { id: "c-tiles", slug: "plochki-granitogres-i-fayans", name: "Плочки", parentId: null, sectionId: "bath" as const },
+    { id: "c-san", slug: "sanitaren-fayans", name: "Санитарен фаянс", parentId: null, sectionId: "bath" as const },
+  ];
+  it("ламинат от разпродажбата → Ламинат; плочка → Плочки; друго за баня → Санитарен фаянс", () => {
+    const { series } = buildSeries(
+      [
+        p({ id: "item-1", name: "ЛАМИНАТ KRONO X", categoryId: "c-sale", sectionId: null, attributes: { Тип: "Ламинат" } }),
+        p({ id: "item-2", name: "BLUSTYLE ELITE 60/120 ГРАНИТОГРЕС", categoryId: "c-sale", sectionId: "bath" }),
+        p({ id: "item-3", name: "СМЕСИТЕЛ GROHE", categoryId: "c-sale", sectionId: "bath" }),
+      ],
+      cats,
+    );
+    assignHomeCategory(series, cats);
+    expect(series.map((s) => s.categoryId)).toEqual(["c-lam", "c-tiles", "c-san"]);
   });
 });

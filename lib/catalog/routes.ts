@@ -1,0 +1,64 @@
+/**
+ * Адресите на каталога (решение 1, Фаза 3): /<раздел>/<категория от първо ниво>/<серия>, цветът е ?tsvyat=<вариант>.
+ * Чисти функции: категориите идват от CatalogSource.
+ */
+import { getSection, sections, type SectionConfig, type SectionId } from "@/config/sections";
+import type { Category, Series, Variant } from "./types";
+
+export class CategoryTree {
+  private byId: Map<string, Category>;
+  private bySlug: Map<string, Category>;
+
+  constructor(readonly all: Category[]) {
+    this.byId = new Map(all.map((c) => [c.id, c]));
+    this.bySlug = new Map(all.map((c) => [c.slug, c]));
+  }
+
+  get(id: string) {
+    return this.byId.get(id);
+  }
+
+  bySlugIn(slug: string) {
+    return this.bySlug.get(slug);
+  }
+
+  /** Категорията от първо ниво */
+  root(id: string): Category | undefined {
+    let c = this.byId.get(id);
+    while (c?.parentId && this.byId.get(c.parentId)) c = this.byId.get(c.parentId);
+    return c;
+  }
+
+  children(id: string): Category[] {
+    return this.all.filter((c) => c.parentId === id).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  }
+
+  /** Категориите от първо ниво на раздела, по реда на стария сайт */
+  roots(sectionId: SectionId): Category[] {
+    return this.all.filter((c) => !c.parentId && c.sectionId === sectionId).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  }
+}
+
+export const sectionBySlug = (slug: string): SectionConfig | undefined => sections.find((s) => s.href === `/${slug}`);
+
+export function categoryHref(c: Category): string {
+  return c.sectionId ? `${getSection(c.sectionId).href}/${c.slug}` : "/";
+}
+
+export function seriesHref(s: Series, tree: CategoryTree, variant?: Variant): string {
+  const root = tree.root(s.categoryId);
+  const base = `${getSection(s.sectionId).href}/${root?.slug ?? "drugi"}/${s.slug}`;
+  // първият вариант е по подразбиране → без ?tsvyat (един адрес за едно и също съдържание)
+  return variant && variant.id !== s.variants[0]?.id ? `${base}?tsvyat=${variant.slug}` : base;
+}
+
+/** Категорията на серията и родителите ѝ (slug) — за чиповете за подкатегория */
+export const categoryChain = (tree: CategoryTree) => (s: Series): string[] => {
+  const out: string[] = [];
+  let c = tree.get(s.categoryId);
+  while (c) {
+    out.push(c.slug);
+    c = c.parentId ? tree.get(c.parentId) : undefined;
+  }
+  return out;
+};

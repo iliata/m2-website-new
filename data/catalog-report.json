@@ -1,6 +1,6 @@
 {
   "products": 7319,
-  "series": 6432,
+  "series": 6423,
   "variants": 7295,
   "excluded": 24,
   "bySection": {
@@ -17,7 +17,7 @@
       "variants": 36
     },
     "doors": {
-      "series": 242,
+      "series": 233,
       "variants": 242
     },
     "pro": {

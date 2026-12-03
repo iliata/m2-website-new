@@ -5,6 +5,11 @@
 export const site = {
   name: "М2 Флорингс",
   oldSite: "https://m2-bg.com",
+  /**
+   * Адресът на новия сайт за canonical, sitemap и разметката. Старите адреси се пренасочват (301) към новите на
+   * същия домейн, затова е m2-bg.com; сменя се с NEXT_PUBLIC_SITE_URL (Фаза 6).
+   */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://m2-bg.com",
   showroom: {
     city: "София",
     address: "бул. Симеоновско шосе 120",

@@ -1,0 +1,142 @@
+/**
+ * Текстовете на каталога и страницата на серия (Фаза 3). Човешки език (правило 2), без измислени факти (правило 3).
+ */
+import type { SectionId } from "@/config/sections";
+import type { FlagId, UnknownKey } from "@/lib/catalog/query";
+
+/** Кратък текст под заглавието на раздела */
+export const sectionLead: Record<SectionId, string> = {
+  floors: "Ламинат, паркет, винил и мокет. Филтрирайте по това как живеете, а не по технически класове.",
+  walls: "Стенни панели, ламели и облицовки за всекидневна, спалня и офис.",
+  doors: "Интериорни врати, каси и дръжки. Изберете колекция или потърсете модела по име.",
+  bath: "Плочки, санитария, смесители и мебели за баня от водещите производители.",
+  outdoor: "Декинг и изкуствена трева за тераса, двор и около басейна.",
+  pro: "Инструменти и аксесоари Romus за монтажници и фирми.",
+};
+
+/** Аксесоарите не се смесват с подовете в „Всички“; имат свои чипове след подовете */
+export const accessoryCategories = ["podlozhki", "pervazi", "laysni"];
+
+/** Филтрите с всички характеристики (решение 3) — само там, където данните ги имат */
+export const filtersBySection: Record<SectionId, { flags: boolean; tone: boolean; room: boolean; search: boolean; collection: boolean }> = {
+  floors: { flags: true, tone: true, room: true, search: false, collection: false },
+  walls: { flags: false, tone: true, room: false, search: false, collection: false },
+  outdoor: { flags: false, tone: true, room: false, search: false, collection: false },
+  doors: { flags: false, tone: false, room: false, search: true, collection: true },
+  bath: { flags: false, tone: false, room: false, search: true, collection: false },
+  pro: { flags: false, tone: false, room: false, search: true, collection: false },
+};
+
+export const flagLabels: Record<FlagId, string> = {
+  "kuhnya-banya": "За кухня и баня",
+  "deca-lyubimtsi": "За деца и домашни любимци",
+  otoplenie: "С подово отопление",
+};
+
+/** „Още N продукта без информация за …“ */
+export const unknownLabels: Record<UnknownKey, string> = {
+  "kuhnya-banya": "влагата",
+  "deca-lyubimtsi": "издръжливостта",
+  otoplenie: "подовото отопление",
+  ton: "цвета",
+  pomeshtenie: "помещението",
+};
+
+export const catalogText = {
+  breadcrumbHome: "Начало",
+  all: "Всички",
+  accessories: "Аксесоари",
+  groups: { type: "Вид", flags: "Подходящ за", tone: "Цвят" },
+  brand: { label: "Марка", any: "Всички марки" },
+  room: { label: "Помещение", any: "Всички помещения" },
+  collection: { label: "Колекция", any: "Всички колекции" },
+  search: { label: "Търсене в раздела", placeholder: "Име или код на модела", submit: "Търсене" },
+  apply: "Покажи",
+  sort: {
+    label: "Подреди",
+    options: [
+      { id: "rec", label: "Препоръчани" },
+      { id: "asc", label: "Цена: ниска към висока" },
+      { id: "desc", label: "Цена: висока към ниска" },
+    ],
+  },
+  count: (n: number) => (n === 1 ? "1 продукт" : `${n.toLocaleString("bg-BG")} продукта`),
+  unknownNote: (n: number, what: string) =>
+    `Още ${n.toLocaleString("bg-BG")} ${n === 1 ? "продукт" : "продукта"} без информация за ${what} — уточнете в шоурума`,
+  unknownShow: "Покажете ги",
+  unknownTag: "Уточнете в шоурума",
+  more: (n: number) => `Покажете още ${n}`,
+  priceOnRequest: "Цена при запитване",
+  tags: { promo: "Промоция", inStock: "На склад", onOrder: "По поръчка" },
+  noPhoto: "Снимката идва скоро",
+  colors: (n: number, kind: "colors" | "finishes" | "variants") =>
+    kind === "colors" ? `${n} цвята` : kind === "finishes" ? `${n} покрития` : `${n} варианта`,
+  empty: {
+    title: "Нямаме продукт с точно тази комбинация.",
+    text: "Махнете един от филтрите или ни се обадете — често имаме още модели в шоурума.",
+    reset: "Изчистете филтрите",
+  },
+  promo: {
+    text: "Не сте сигурни за цвета? Вижте го във вашата стая.",
+    cta: "Към визуализатора",
+    href: "/#vizualizator",
+    alt: "Всекидневна със син диван и светъл дъбов под",
+  },
+  helper: {
+    title: "В каталога има стотици подове. Не е нужно да ги гледате всичките.",
+    text: "Отговорете на три въпроса за стаята и ще ви покажем само подходящите.",
+    cta: "Помощник за избор",
+    href: "/pomoshtnik",
+  },
+} as const;
+
+export const seriesText = {
+  perUnit: (unit?: string) => (unit ? `на ${unit}, с ДДС` : "с ДДС"),
+  oldPrice: "Преди",
+  pack: (price: string, unit?: string) => `${price}${unit ? ` за ${unit === "пакет" ? "пакет" : unit}` : ""}`,
+  color: "Цвят",
+  finish: "Покритие",
+  variant: "Вариант",
+  format: "Размер",
+  inquiry: "Изпратете запитване",
+  seeInRoom: "Виж в моята стая",
+  seeInRoomHref: "/#vizualizator",
+  showroom: {
+    title: "Вижте го на живо.",
+    before: (address: string) => `Мострата е в шоурума: ${address}. Обадете се на `,
+    after: " и ще ви я приготвим.",
+  },
+  facts: "Какво трябва да знаете",
+  more: "Повече за продукта",
+  from: "Данните са от производителя и от стария ни сайт. Ако нещо липсва, попитайте ни.",
+  similar: { floors: "Подобни подове", walls: "Подобни стени", outdoor: "Подобни продукти", doors: "Подобни врати", bath: "Подобни продукти", pro: "Подобни продукти" } as Record<SectionId, string>,
+  similarAll: (section: string) => `Всички: ${section.toLowerCase()}`,
+  collection: (name: string) => `Още от колекция ${name}`,
+  form: {
+    title: "Запитване за оферта",
+    demo: "Демо — формата още не изпраща. Дотогава ни се обадете или пишете на",
+    product: "Продукт",
+    name: "Име",
+    phone: "Телефон",
+    email: "Имейл",
+    area: "Количество (например кв. м)",
+    message: "Съобщение",
+    submit: "Изпратете запитване",
+  },
+  noPhoto: "Снимката идва скоро",
+} as const;
+
+export const helperText = {
+  title: "Помощник за избор",
+  lead: "Кажете ни за стаята и ще ви покажем само подовете, за които знаем със сигурност, че стават.",
+  start: "Изберете стая и какво е важно за вас — резултатите ще се появят тук.",
+  summary: "Търсим:",
+  results: "Подходящите за вас",
+  resultsNote: (n: number) => (n === 1 ? "1 под, който отговаря на всичко" : `${n.toLocaleString("bg-BG")} пода, които отговарят на всичко`),
+  none: "Нямаме под, за който да сме сигурни, че отговаря на всичко.",
+  noneText: "Обадете се или елате в шоурума — ще ви покажем какво имаме, включително модели, които още не са на сайта.",
+  almost: "Почти подходящи",
+  almostNote: "Отговарят на всичко, което знаем. За едно-две неща нямаме данни — уточнете ги в шоурума или по телефона.",
+  unknown: (what: string[]) => `Не знаем: ${what.join(", ")}`,
+  more: "Покажете още",
+} as const;

@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "node --use-system-ca node_modules/next/dist/bin/next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node --use-system-ca node_modules/next/dist/bin/next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -17,7 +17,8 @@
     "catalog": "tsx scripts/build-catalog.ts",
     "ai": "tsx scripts/ai-batches.ts",
     "tones": "tsx scripts/tones.ts",
-    "tones-ai": "tsx scripts/tones-ai.ts"
+    "tones-ai": "tsx scripts/tones-ai.ts",
+    "redirects": "tsx scripts/redirects.ts"
   },
   "dependencies": {
     "next": "^16.5.0",

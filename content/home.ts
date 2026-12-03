@@ -26,6 +26,9 @@ export const finderBlock = {
   summary: "Търсим:",
   submit: "Покажете ми подходящите",
   href: "/pomoshtnik",
+  /** На страницата на помощника (Фаза 3) */
+  pageTitle: "Сменете отговорите, когато искате.",
+  update: "Обновете резултатите",
 } as const;
 
 export const roomsBlock = {

@@ -1,0 +1,45 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { CatalogView } from "@/components/catalog/CatalogView";
+import { sectionLead } from "@/content/catalog";
+import { site } from "@/content/site";
+import { catalog } from "@/lib/catalog";
+import { leadSentence } from "@/lib/catalog/description";
+import { parseQuery } from "@/lib/catalog/query";
+import { CategoryTree, categoryHref, sectionBySlug } from "@/lib/catalog/routes";
+
+type Props = {
+  params: Promise<{ section: string; category: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+async function load(sectionSlug: string, categorySlug: string) {
+  const section = sectionBySlug(sectionSlug);
+  if (!section) return null;
+  const tree = new CategoryTree(await catalog.categories());
+  const root = tree.bySlugIn(categorySlug);
+  if (!root || root.parentId || root.sectionId !== section.id) return null;
+  return { section, tree, root };
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const p = await params;
+  const found = await load(p.section, p.category);
+  if (!found) return {};
+  return {
+    title: `${found.root.name} — ${found.section.label} | ${site.name}`,
+    description: (found.root.description && leadSentence(found.root.description)) || sectionLead[found.section.id],
+    alternates: { canonical: categoryHref(found.root) },
+  };
+}
+
+/** Категория от първо ниво (подкатегориите са чипове ?vid=). */
+export default async function CategoryPage({ params, searchParams }: Props) {
+  const p = await params;
+  const found = await load(p.section, p.category);
+  if (!found) notFound();
+  const { section, tree, root } = found;
+  const series = await catalog.listSeries({ sectionId: section.id });
+  const scope = series.filter((s) => tree.root(s.categoryId)?.id === root.id);
+  return <CatalogView section={section} root={root} tree={tree} scope={scope} sectionSeries={series} query={parseQuery(await searchParams)} />;
+}

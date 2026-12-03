@@ -1,0 +1,122 @@
+import { describe, expect, it } from "vitest";
+import { cardPrice, cardVariant, PAGE_SIZE, parseQuery, queryHref, runQuery } from "./query";
+import type { Series, Tone, Variant } from "./types";
+
+const v = (id: string, over: Partial<Variant> = {}): Variant => ({
+  id,
+  slug: id,
+  code: id,
+  name: id,
+  colorName: null,
+  format: {},
+  formatLabel: null,
+  images: [`https://m2-bg.com/img/${id}.webp`],
+  price: { amount: 20, currency: "EUR", unit: "м²" },
+  oldPrice: null,
+  secondaryPrice: null,
+  isPromo: false,
+  availability: "unknown",
+  visualizer: { textureUrl: null, textureSizeMm: null, layingPattern: null, gloss: null, cutoutUrl: null },
+  ...over,
+});
+const tone = (t: Tone, confident = true) => ({ value: t, source: "photo" as const, confident });
+const s = (id: string, over: Partial<Series> = {}): Series => ({
+  id,
+  slug: id,
+  name: id,
+  brand: "Egger",
+  collection: null,
+  sectionId: "floors",
+  categoryId: "c-lam",
+  description: "",
+  characteristics: {},
+  attributes: {},
+  variants: [v(`${id}-1`)],
+  priceFrom: { amount: 20, currency: "EUR", unit: "м²" },
+  groupingConfident: true,
+  ...over,
+});
+const cat = () => ["laminat"];
+
+describe("parseQuery / queryHref", () => {
+  it("чете адреса и пази само позволените стойности", () => {
+    const q = parseQuery({ za: "otoplenie,xxx", ton: "dark", podredi: "asc", stranitsa: "3", pomeshtenie: "nope" });
+    expect(q.za).toEqual(["otoplenie"]);
+    expect(q.ton).toBe("dark");
+    expect(q.pomeshtenie).toBeUndefined();
+    expect(q.stranitsa).toBe(3);
+    expect(queryHref("/podove", q, { ton: undefined })).toBe("/podove?za=otoplenie&podredi=asc");
+  });
+});
+
+describe("runQuery", () => {
+  it("показва само сигурните; неизвестните се броят отделно и се показват при bez-info", () => {
+    const heat = (value: boolean | undefined) => (value === undefined ? {} : { underfloorHeating: { value, source: "table" as const, confident: true } });
+    const all = [s("yes", { characteristics: heat(true) }), s("no", { characteristics: heat(false) }), s("unk")];
+    const q = parseQuery({ za: "otoplenie" });
+    const r = runQuery(all, q, cat);
+    expect(r.items.map((x) => x.id)).toEqual(["yes"]);
+    expect(r.unknown).toEqual([{ key: "otoplenie", count: 1 }]);
+    const shown = runQuery(all, { ...q, bezInfo: "otoplenie" }, cat);
+    expect(shown.items.map((x) => x.id)).toEqual(["yes", "unk"]);
+    expect(shown.shownUnknown.has("unk")).toBe(true);
+    expect(shown.unknown).toEqual([]);
+  });
+
+  it("цвят: да, ако има вариант със сигурен тон; не знаем, ако някой вариант е без сигурен тон", () => {
+    const all = [
+      s("dark", { variants: [v("a", { tone: tone("dark") })] }),
+      s("light", { variants: [v("b", { tone: tone("light") })] }),
+      s("maybe", { variants: [v("c", { tone: tone("dark", false) })] }),
+    ];
+    const r = runQuery(all, parseQuery({ ton: "dark" }), cat);
+    expect(r.items.map((x) => x.id)).toEqual(["dark"]);
+    expect(r.unknown).toEqual([{ key: "ton", count: 1 }]);
+  });
+
+  it("„Препоръчани“: пълните (снимка + цена) първо, после на склад, после с повече цветове", () => {
+    const all = [
+      s("no-photo", { variants: [v("x", { images: [] })] }),
+      s("few", { variants: [v("f1")] }),
+      s("stock", { variants: [v("s1", { availability: "in_stock" })] }),
+      s("many", { variants: [v("m1"), v("m2"), v("m3")] }),
+    ];
+    expect(runQuery(all, parseQuery({}), cat).items.map((x) => x.id)).toEqual(["stock", "many", "few", "no-photo"]);
+  });
+
+  it("по цена; „цена при запитване“ е накрая", () => {
+    const p = (amount: number) => ({ amount, currency: "EUR" as const, unit: "м²" });
+    const all = [s("b", { priceFrom: p(30) }), s("none", { priceFrom: null }), s("a", { priceFrom: p(10) })];
+    expect(runQuery(all, parseQuery({ podredi: "asc" }), cat).items.map((x) => x.id)).toEqual(["a", "b", "none"]);
+    expect(runQuery(all, parseQuery({ podredi: "desc" }), cat).items.map((x) => x.id)).toEqual(["b", "a", "none"]);
+  });
+
+  it("страници по 24: страница 2 показва първите 48", () => {
+    const all = Array.from({ length: 60 }, (_, i) => s(`s${String(i).padStart(2, "0")}`));
+    const r = runQuery(all, parseQuery({ stranitsa: "2" }), cat);
+    expect(r.items).toHaveLength(PAGE_SIZE * 2);
+    expect(r.hasMore).toBe(true);
+    expect(r.total).toBe(60);
+  });
+
+  it("марка, колекция и търсене", () => {
+    const all = [s("a", { brand: "Egger", collection: "Vera", name: "Врата Vera Aventura" }), s("b", { brand: "Kronotex" })];
+    expect(runQuery(all, parseQuery({ marka: "kronotex" }), cat).items.map((x) => x.id)).toEqual(["b"]);
+    expect(runQuery(all, parseQuery({ kolektsiya: "vera" }), cat).items.map((x) => x.id)).toEqual(["a"]);
+    expect(runQuery(all, parseQuery({ tarsi: "aventura" }), cat).items.map((x) => x.id)).toEqual(["a"]);
+  });
+});
+
+describe("карта", () => {
+  it("снимката е на варианта с избрания тон", () => {
+    const x = s("x", { variants: [v("a", { tone: tone("light") }), v("b", { tone: tone("dark") })] });
+    expect(cardVariant(x, "dark").id).toBe("b");
+    expect(cardVariant(x).id).toBe("a");
+  });
+  it("„от“ само при различни цени", () => {
+    const x = s("x", { variants: [v("a"), v("b", { price: { amount: 25, currency: "EUR", unit: "м²" } })] });
+    expect(cardPrice(x)).toBe("от 20,00 €/м²");
+    expect(cardPrice(s("y"))).toBe("20,00 €/м²");
+    expect(cardPrice(s("z", { priceFrom: null }))).toBeNull();
+  });
+});
