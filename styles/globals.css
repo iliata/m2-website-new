@@ -1,0 +1,38 @@
+/*
+ * Tailwind + връзката токени → класове. Тук няма стойности, само var(--m2-…) от tokens.css.
+ * Вградената палитра на Tailwind е изключена (--color-*: initial), за да няма твърди цветове.
+ */
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--m2-bg);
+  --color-fg: var(--m2-fg);
+  --color-fg-secondary: var(--m2-fg-secondary);
+  --color-wine: var(--m2-wine);
+  --color-wine-hover: var(--m2-wine-hover);
+  --color-wine-soft: var(--m2-wine-soft);
+  --color-line: var(--m2-line);
+  --color-border: var(--m2-border);
+  --color-white: var(--m2-white);
+
+  --font-sans: var(--m2-font-sans);
+  --text-logo: var(--m2-text-logo);
+  --tracking-logo: var(--m2-tracking-logo);
+  --spacing: var(--m2-space-unit);
+  --container-site: var(--m2-container);
+
+  --radius-logo: var(--m2-radius-logo);
+  --radius-card: var(--m2-radius-card);
+  --radius-hero: var(--m2-radius-hero);
+  --radius-pill: var(--m2-radius-pill);
+}
+
+html {
+  background: var(--m2-bg);
+  color: var(--m2-fg);
+  font-family: var(--m2-font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}

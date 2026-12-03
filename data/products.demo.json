@@ -1,0 +1,322 @@
+[
+  {
+    "id": "demo-01",
+    "slug": "demo-dab-naturalen",
+    "code": "ДЕМО-01",
+    "name": "Дъб натурален",
+    "categoryId": "demo-podove",
+    "sectionId": "floors",
+    "images": [
+      "/visualizer/textures/wood_oak_thumb.jpg"
+    ],
+    "description": "Демонстрационен запис за визуализатора. Текстурата е временна и не е реален артикул от каталога.",
+    "price": null,
+    "availability": "unknown",
+    "attributes": {
+      "Вид": "Ламинат",
+      "Цвят": "Натурален"
+    },
+    "visualizer": {
+      "texture": "/visualizer/textures/wood_oak.jpg",
+      "textureSizeMm": {
+        "width": 3200,
+        "height": 1600
+      },
+      "patterns": [
+        "straight"
+      ],
+      "gloss": 0.25,
+      "surfaceKinds": [
+        "floor"
+      ]
+    }
+  },
+  {
+    "id": "demo-02",
+    "slug": "demo-dab-skandinavski",
+    "code": "ДЕМО-02",
+    "name": "Дъб скандинавски",
+    "categoryId": "demo-podove",
+    "sectionId": "floors",
+    "images": [
+      "/visualizer/textures/wood_nordic_thumb.jpg"
+    ],
+    "description": "Демонстрационен запис за визуализатора. Текстурата е временна и не е реален артикул от каталога.",
+    "price": null,
+    "availability": "unknown",
+    "attributes": {
+      "Вид": "Ламинат",
+      "Цвят": "Светъл"
+    },
+    "visualizer": {
+      "texture": "/visualizer/textures/wood_nordic.jpg",
+      "textureSizeMm": {
+        "width": 3200,
+        "height": 1600
+      },
+      "patterns": [
+        "straight"
+      ],
+      "gloss": 0.2,
+      "surfaceKinds": [
+        "floor"
+      ]
+    }
+  },
+  {
+    "id": "demo-03",
+    "slug": "demo-dab-siv",
+    "code": "ДЕМО-03",
+    "name": "Дъб сив",
+    "categoryId": "demo-podove",
+    "sectionId": "floors",
+    "images": [
+      "/visualizer/textures/wood_grey_thumb.jpg"
+    ],
+    "description": "Демонстрационен запис за визуализатора. Текстурата е временна и не е реален артикул от каталога.",
+    "price": null,
+    "availability": "unknown",
+    "attributes": {
+      "Вид": "Винил",
+      "Цвят": "Сив"
+    },
+    "visualizer": {
+      "texture": "/visualizer/textures/wood_grey.jpg",
+      "textureSizeMm": {
+        "width": 3200,
+        "height": 1600
+      },
+      "patterns": [
+        "straight"
+      ],
+      "gloss": 0.2,
+      "surfaceKinds": [
+        "floor"
+      ]
+    }
+  },
+  {
+    "id": "demo-04",
+    "slug": "demo-dab-opushen",
+    "code": "ДЕМО-04",
+    "name": "Дъб опушен",
+    "categoryId": "demo-podove",
+    "sectionId": "floors",
+    "images": [
+      "/visualizer/textures/wood_smoked_thumb.jpg"
+    ],
+    "description": "Демонстрационен запис за визуализатора. Текстурата е временна и не е реален артикул от каталога.",
+    "price": null,
+    "availability": "unknown",
+    "attributes": {
+      "Вид": "Винил",
+      "Цвят": "Тъмен"
+    },
+    "visualizer": {
+      "texture": "/visualizer/textures/wood_smoked.jpg",
+      "textureSizeMm": {
+        "width": 3200,
+        "height": 1600
+      },
+      "patterns": [
+        "straight"
+      ],
+      "gloss": 0.3,
+      "surfaceKinds": [
+        "floor"
+      ]
+    }
+  },
+  {
+    "id": "demo-05",
+    "slug": "demo-dab-med",
+    "code": "ДЕМО-05",
+    "name": "Дъб мед",
+    "categoryId": "demo-podove",
+    "sectionId": "floors",
+    "images": [
+      "/visualizer/textures/wood_honey_thumb.jpg"
+    ],
+    "description": "Демонстрационен запис за визуализатора. Текстурата е временна и не е реален артикул от каталога.",
+    "price": null,
+    "availability": "unknown",
+    "attributes": {
+      "Вид": "Паркет",
+      "Цвят": "Топъл"
+    },
+    "visualizer": {
+      "texture": "/visualizer/textures/wood_honey.jpg",
+      "textureSizeMm": {
+        "width": 3200,
+        "height": 1600
+      },
+      "patterns": [
+        "straight"
+      ],
+      "gloss": 0.35,
+      "surfaceKinds": [
+        "floor"
+      ]
+    }
+  },
+  {
+    "id": "demo-06",
+    "slug": "demo-oreh",
+    "code": "ДЕМО-06",
+    "name": "Орех",
+    "categoryId": "demo-podove",
+    "sectionId": "floors",
+    "images": [
+      "/visualizer/textures/wood_walnut_thumb.jpg"
+    ],
+    "description": "Демонстрационен запис за визуализатора. Текстурата е временна и не е реален артикул от каталога.",
+    "price": null,
+    "availability": "unknown",
+    "attributes": {
+      "Вид": "Паркет",
+      "Цвят": "Тъмен"
+    },
+    "visualizer": {
+      "texture": "/visualizer/textures/wood_walnut.jpg",
+      "textureSizeMm": {
+        "width": 3200,
+        "height": 1600
+      },
+      "patterns": [
+        "straight"
+      ],
+      "gloss": 0.4,
+      "surfaceKinds": [
+        "floor"
+      ]
+    }
+  },
+  {
+    "id": "demo-07",
+    "slug": "demo-tik",
+    "code": "ДЕМО-07",
+    "name": "Тик",
+    "categoryId": "demo-podove",
+    "sectionId": "floors",
+    "images": [
+      "/visualizer/textures/wood_teak_thumb.jpg"
+    ],
+    "description": "Демонстрационен запис за визуализатора. Текстурата е временна и не е реален артикул от каталога.",
+    "price": null,
+    "availability": "unknown",
+    "attributes": {
+      "Вид": "Паркет",
+      "Цвят": "Топъл"
+    },
+    "visualizer": {
+      "texture": "/visualizer/textures/wood_teak.jpg",
+      "textureSizeMm": {
+        "width": 3200,
+        "height": 1600
+      },
+      "patterns": [
+        "straight"
+      ],
+      "gloss": 0.4,
+      "surfaceKinds": [
+        "floor"
+      ]
+    }
+  },
+  {
+    "id": "demo-08",
+    "slug": "demo-moketeni-plochi-grafit",
+    "code": "ДЕМО-08",
+    "name": "Мокетени плочи графит",
+    "categoryId": "demo-podove",
+    "sectionId": "floors",
+    "images": [
+      "/visualizer/textures/carpet_thumb.jpg"
+    ],
+    "description": "Демонстрационен запис за визуализатора. Текстурата е временна и не е реален артикул от каталога.",
+    "price": null,
+    "availability": "unknown",
+    "attributes": {
+      "Вид": "Мокет",
+      "Цвят": "Тъмен"
+    },
+    "visualizer": {
+      "texture": "/visualizer/textures/carpet.jpg",
+      "textureSizeMm": {
+        "width": 2000,
+        "height": 2000
+      },
+      "patterns": [
+        "straight"
+      ],
+      "gloss": 0,
+      "surfaceKinds": [
+        "floor"
+      ]
+    }
+  },
+  {
+    "id": "demo-09",
+    "slug": "demo-granitogres-kamak",
+    "code": "ДЕМО-09",
+    "name": "Гранитогрес камък",
+    "categoryId": "demo-podove",
+    "sectionId": "floors",
+    "images": [
+      "/visualizer/textures/tile_stone_thumb.jpg"
+    ],
+    "description": "Демонстрационен запис за визуализатора. Текстурата е временна и не е реален артикул от каталога.",
+    "price": null,
+    "availability": "unknown",
+    "attributes": {
+      "Вид": "Гранитогрес",
+      "Цвят": "Сив"
+    },
+    "visualizer": {
+      "texture": "/visualizer/textures/tile_stone.jpg",
+      "textureSizeMm": {
+        "width": 2400,
+        "height": 2400
+      },
+      "patterns": [
+        "straight"
+      ],
+      "gloss": 0.6,
+      "surfaceKinds": [
+        "floor"
+      ]
+    }
+  },
+  {
+    "id": "demo-10",
+    "slug": "demo-stenni-plochki-beli",
+    "code": "ДЕМО-10",
+    "name": "Стенни плочки бели",
+    "categoryId": "demo-steni",
+    "sectionId": "walls",
+    "images": [
+      "/visualizer/textures/tile_wall_thumb.jpg"
+    ],
+    "description": "Демонстрационен запис за визуализатора. Текстурата е временна и не е реален артикул от каталога.",
+    "price": null,
+    "availability": "unknown",
+    "attributes": {
+      "Вид": "Стенни плочки",
+      "Цвят": "Светъл"
+    },
+    "visualizer": {
+      "texture": "/visualizer/textures/tile_wall.jpg",
+      "textureSizeMm": {
+        "width": 1200,
+        "height": 1200
+      },
+      "patterns": [
+        "straight"
+      ],
+      "gloss": 0.8,
+      "surfaceKinds": [
+        "wall"
+      ]
+    }
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "INTEGRATIONS.md": {
+    "mtime": 1796225961.3101764,
+    "seen": 1796308629.5773115,
+    "ast_hash": "e517840386fc27454a1e61b67571f846",
+    "semantic_hash": "e517840386fc27454a1e61b67571f846"
+  },
+  "docs/agents/domain.md": {
+    "mtime": 1796308097.8052232,
+    "seen": 1796308629.5773115,
+    "ast_hash": "00bededcb4486406f018b39e9902c610",
+    "semantic_hash": "00bededcb4486406f018b39e9902c610"
+  },
+  "docs/agents/issue-tracker.md": {
+    "mtime": 1796308089.6991017,
+    "seen": 1796308629.5773115,
+    "ast_hash": "f6ea6281af476a211243069a6cd171f8",
+    "semantic_hash": "f6ea6281af476a211243069a6cd171f8"
+  }
+}

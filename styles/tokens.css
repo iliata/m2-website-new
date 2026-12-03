@@ -1,0 +1,41 @@
+/*
+ * ВСИЧКИ дизайн стойности на сайта (CLAUDE.md, правило 4).
+ * Източник: одобреният макет в _start/. Фаза 0 съдържа само основата (цветове и шрифт);
+ * пълната дизайн система (размери, разстояния, радиуси, движение) идва във Фаза 1.
+ */
+:root {
+  /* Цветове — от макета */
+  --m2-bg: #f7f4f2;
+  --m2-fg: #241a1c;
+  --m2-fg-secondary: #6b5f61;
+  --m2-wine: #7a1f2e;
+  --m2-wine-hover: #5c1421;
+  --m2-wine-soft: #efe3e2;
+  --m2-wine-soft-hover: #f1e4e2;
+  --m2-line: #e2d8d6;
+  --m2-border: #d6cac8;
+  --m2-white: #ffffff;
+  --m2-footer-bg: #241a1c;
+  --m2-footer-fg: #d9cccd;
+  --m2-footer-label: #b9a9ab;
+  --m2-footer-divider: #4a3b3e;
+
+  /* Шрифт — Onest се зарежда в app/layout.tsx през next/font и подава --font-onest */
+  --m2-font-sans: var(--font-onest), system-ui, sans-serif;
+
+  /* Размери на текста и разредка — от макета */
+  --m2-text-logo: 19px;
+  --m2-tracking-logo: -0.01em;
+
+  /* Основна стъпка на разстоянията (Tailwind: p-1 = 1 стъпка) */
+  --m2-space-unit: 4px;
+
+  /* Контейнер: 1352 px с отстъп 44 px (20 px на телефон) — от макета */
+  --m2-container: 1352px;
+
+  /* Радиуси — от макета */
+  --m2-radius-logo: 9px;
+  --m2-radius-card: 18px;
+  --m2-radius-hero: 22px;
+  --m2-radius-pill: 999px;
+}

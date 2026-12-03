@@ -1,0 +1,2250 @@
+[
+  {
+    "from": "/bg",
+    "to": "/"
+  },
+  {
+    "from": "/bg/index.htm",
+    "to": "/"
+  },
+  {
+    "from": "/bg/4/produkti.htm",
+    "to": "/"
+  },
+  {
+    "from": "/bg/75/blog.htm",
+    "to": "/blog"
+  },
+  {
+    "from": "/bg/2/za-nas.htm",
+    "to": "/za-nas"
+  },
+  {
+    "from": "/bg/39/raboti-s-nas.htm",
+    "to": "/stranitsi/raboti-s-nas"
+  },
+  {
+    "from": "/bg/6/uslugi.htm",
+    "to": "/uslugi"
+  },
+  {
+    "from": "/bg/3/kontakti.htm",
+    "to": "/kontakti"
+  },
+  {
+    "from": "/bg/11/obsti-usloviq.htm",
+    "to": "/stranitsi/obshti-usloviya"
+  },
+  {
+    "from": "/bg/245/politika-za-zastita-na-lichnite-danni.htm",
+    "to": "/stranitsi/politika-za-zashtita-na-lichnite-danni"
+  },
+  {
+    "from": "/bg/38/laminat.htm",
+    "to": "/podove/laminat"
+  },
+  {
+    "from": "/bg/38/:page(\\d+)/laminat.htm",
+    "to": "/podove/laminat"
+  },
+  {
+    "from": "/bg/manufacturer/38/laminat.htm",
+    "to": "/podove/laminat"
+  },
+  {
+    "from": "/bg/47/parket.htm",
+    "to": "/podove/parket"
+  },
+  {
+    "from": "/bg/47/:page(\\d+)/parket.htm",
+    "to": "/podove/parket"
+  },
+  {
+    "from": "/bg/manufacturer/47/parket.htm",
+    "to": "/podove/parket"
+  },
+  {
+    "from": "/bg/44/trisloen-parket.htm",
+    "to": "/podove/parket/trisloen-parket"
+  },
+  {
+    "from": "/bg/44/:page(\\d+)/trisloen-parket.htm",
+    "to": "/podove/parket/trisloen-parket"
+  },
+  {
+    "from": "/bg/manufacturer/44/trisloen-parket.htm",
+    "to": "/podove/parket/trisloen-parket"
+  },
+  {
+    "from": "/bg/46/dvusloen-parket.htm",
+    "to": "/podove/parket/dvusloen-parket"
+  },
+  {
+    "from": "/bg/46/:page(\\d+)/dvusloen-parket.htm",
+    "to": "/podove/parket/dvusloen-parket"
+  },
+  {
+    "from": "/bg/manufacturer/46/dvusloen-parket.htm",
+    "to": "/podove/parket/dvusloen-parket"
+  },
+  {
+    "from": "/bg/73/mnogosloen-parket.htm",
+    "to": "/podove/parket/mnogosloen-parket"
+  },
+  {
+    "from": "/bg/73/:page(\\d+)/mnogosloen-parket.htm",
+    "to": "/podove/parket/mnogosloen-parket"
+  },
+  {
+    "from": "/bg/manufacturer/73/mnogosloen-parket.htm",
+    "to": "/podove/parket/mnogosloen-parket"
+  },
+  {
+    "from": "/bg/401/hibriden-parket.htm",
+    "to": "/podove/hibriden-parket"
+  },
+  {
+    "from": "/bg/401/:page(\\d+)/hibriden-parket.htm",
+    "to": "/podove/hibriden-parket"
+  },
+  {
+    "from": "/bg/manufacturer/401/hibriden-parket.htm",
+    "to": "/podove/hibriden-parket"
+  },
+  {
+    "from": "/bg/49/lvt-spc-nastilki.htm",
+    "to": "/podove/lvt-spc-nastilki"
+  },
+  {
+    "from": "/bg/49/:page(\\d+)/lvt-spc-nastilki.htm",
+    "to": "/podove/lvt-spc-nastilki"
+  },
+  {
+    "from": "/bg/manufacturer/49/lvt-spc-nastilki.htm",
+    "to": "/podove/lvt-spc-nastilki"
+  },
+  {
+    "from": "/bg/267/pvc-nastilki.htm",
+    "to": "/podove/pvc-nastilki"
+  },
+  {
+    "from": "/bg/267/:page(\\d+)/pvc-nastilki.htm",
+    "to": "/podove/pvc-nastilki"
+  },
+  {
+    "from": "/bg/manufacturer/267/pvc-nastilki.htm",
+    "to": "/podove/pvc-nastilki"
+  },
+  {
+    "from": "/bg/436/linoleum.htm",
+    "to": "/podove/linoleum"
+  },
+  {
+    "from": "/bg/436/:page(\\d+)/linoleum.htm",
+    "to": "/podove/linoleum"
+  },
+  {
+    "from": "/bg/manufacturer/436/linoleum.htm",
+    "to": "/podove/linoleum"
+  },
+  {
+    "from": "/bg/51/moket.htm",
+    "to": "/podove/moket"
+  },
+  {
+    "from": "/bg/51/:page(\\d+)/moket.htm",
+    "to": "/podove/moket"
+  },
+  {
+    "from": "/bg/manufacturer/51/moket.htm",
+    "to": "/podove/moket"
+  },
+  {
+    "from": "/bg/286/moket-na-rolka.htm",
+    "to": "/podove/moket/moket-na-rolka"
+  },
+  {
+    "from": "/bg/286/:page(\\d+)/moket-na-rolka.htm",
+    "to": "/podove/moket/moket-na-rolka"
+  },
+  {
+    "from": "/bg/manufacturer/286/moket-na-rolka.htm",
+    "to": "/podove/moket/moket-na-rolka"
+  },
+  {
+    "from": "/bg/269/moket-na-plochi.htm",
+    "to": "/podove/moket/moket-na-plochi"
+  },
+  {
+    "from": "/bg/269/:page(\\d+)/moket-na-plochi.htm",
+    "to": "/podove/moket/moket-na-plochi"
+  },
+  {
+    "from": "/bg/manufacturer/269/moket-na-plochi.htm",
+    "to": "/podove/moket/moket-na-plochi"
+  },
+  {
+    "from": "/bg/328/printiran-moket.htm",
+    "to": "/podove/printiran-moket"
+  },
+  {
+    "from": "/bg/328/:page(\\d+)/printiran-moket.htm",
+    "to": "/podove/printiran-moket"
+  },
+  {
+    "from": "/bg/manufacturer/328/printiran-moket.htm",
+    "to": "/podove/printiran-moket"
+  },
+  {
+    "from": "/bg/282/sportni-nastilki.htm",
+    "to": "/podove/sportni-nastilki"
+  },
+  {
+    "from": "/bg/282/:page(\\d+)/sportni-nastilki.htm",
+    "to": "/podove/sportni-nastilki"
+  },
+  {
+    "from": "/bg/manufacturer/282/sportni-nastilki.htm",
+    "to": "/podove/sportni-nastilki"
+  },
+  {
+    "from": "/bg/281/kauchukova-nastilka.htm",
+    "to": "/podove/sportni-nastilki/kauchukova-nastilka"
+  },
+  {
+    "from": "/bg/281/:page(\\d+)/kauchukova-nastilka.htm",
+    "to": "/podove/sportni-nastilki/kauchukova-nastilka"
+  },
+  {
+    "from": "/bg/manufacturer/281/kauchukova-nastilka.htm",
+    "to": "/podove/sportni-nastilki/kauchukova-nastilka"
+  },
+  {
+    "from": "/bg/283/pvc-sportna-nastilka.htm",
+    "to": "/podove/sportni-nastilki/pvc-sportna-nastilka"
+  },
+  {
+    "from": "/bg/283/:page(\\d+)/pvc-sportna-nastilka.htm",
+    "to": "/podove/sportni-nastilki/pvc-sportna-nastilka"
+  },
+  {
+    "from": "/bg/manufacturer/283/pvc-sportna-nastilka.htm",
+    "to": "/podove/sportni-nastilki/pvc-sportna-nastilka"
+  },
+  {
+    "from": "/bg/329/izkustvena-treva.htm",
+    "to": "/navan/izkustvena-treva"
+  },
+  {
+    "from": "/bg/329/:page(\\d+)/izkustvena-treva.htm",
+    "to": "/navan/izkustvena-treva"
+  },
+  {
+    "from": "/bg/manufacturer/329/izkustvena-treva.htm",
+    "to": "/navan/izkustvena-treva"
+  },
+  {
+    "from": "/bg/65/deking.htm",
+    "to": "/navan/deking"
+  },
+  {
+    "from": "/bg/65/:page(\\d+)/deking.htm",
+    "to": "/navan/deking"
+  },
+  {
+    "from": "/bg/manufacturer/65/deking.htm",
+    "to": "/navan/deking"
+  },
+  {
+    "from": "/bg/66/deking.htm",
+    "to": "/navan/deking/deking-deking"
+  },
+  {
+    "from": "/bg/66/:page(\\d+)/deking.htm",
+    "to": "/navan/deking/deking-deking"
+  },
+  {
+    "from": "/bg/manufacturer/66/deking.htm",
+    "to": "/navan/deking/deking-deking"
+  },
+  {
+    "from": "/bg/333/podlojki.htm",
+    "to": "/podove/podlozhki"
+  },
+  {
+    "from": "/bg/333/:page(\\d+)/podlojki.htm",
+    "to": "/podove/podlozhki"
+  },
+  {
+    "from": "/bg/manufacturer/333/podlojki.htm",
+    "to": "/podove/podlozhki"
+  },
+  {
+    "from": "/bg/334/pervazi.htm",
+    "to": "/podove/pervazi"
+  },
+  {
+    "from": "/bg/334/:page(\\d+)/pervazi.htm",
+    "to": "/podove/pervazi"
+  },
+  {
+    "from": "/bg/manufacturer/334/pervazi.htm",
+    "to": "/podove/pervazi"
+  },
+  {
+    "from": "/bg/402/laisni.htm",
+    "to": "/podove/laysni"
+  },
+  {
+    "from": "/bg/402/:page(\\d+)/laisni.htm",
+    "to": "/podove/laysni"
+  },
+  {
+    "from": "/bg/manufacturer/402/laisni.htm",
+    "to": "/podove/laysni"
+  },
+  {
+    "from": "/bg/271/profesionalni-instrumenti-i-aksesoari-romus.htm",
+    "to": "/za-profesionalisti/profesionalni-instrumenti-i-aksesoari-romus"
+  },
+  {
+    "from": "/bg/271/:page(\\d+)/profesionalni-instrumenti-i-aksesoari-romus.htm",
+    "to": "/za-profesionalisti/profesionalni-instrumenti-i-aksesoari-romus"
+  },
+  {
+    "from": "/bg/manufacturer/271/profesionalni-instrumenti-i-aksesoari-romus.htm",
+    "to": "/za-profesionalisti/profesionalni-instrumenti-i-aksesoari-romus"
+  },
+  {
+    "from": "/bg/62/stenni-oblicovki.htm",
+    "to": "/steni/stenni-oblitsovki"
+  },
+  {
+    "from": "/bg/62/:page(\\d+)/stenni-oblicovki.htm",
+    "to": "/steni/stenni-oblitsovki"
+  },
+  {
+    "from": "/bg/manufacturer/62/stenni-oblicovki.htm",
+    "to": "/steni/stenni-oblitsovki"
+  },
+  {
+    "from": "/bg/63/paneli.htm",
+    "to": "/steni/stenni-oblitsovki/paneli"
+  },
+  {
+    "from": "/bg/63/:page(\\d+)/paneli.htm",
+    "to": "/steni/stenni-oblitsovki/paneli"
+  },
+  {
+    "from": "/bg/manufacturer/63/paneli.htm",
+    "to": "/steni/stenni-oblitsovki/paneli"
+  },
+  {
+    "from": "/bg/439/dyrveni-3d-paneli.htm",
+    "to": "/steni/stenni-oblitsovki/paneli/darveni-3d-paneli"
+  },
+  {
+    "from": "/bg/439/:page(\\d+)/dyrveni-3d-paneli.htm",
+    "to": "/steni/stenni-oblitsovki/paneli/darveni-3d-paneli"
+  },
+  {
+    "from": "/bg/manufacturer/439/dyrveni-3d-paneli.htm",
+    "to": "/steni/stenni-oblitsovki/paneli/darveni-3d-paneli"
+  },
+  {
+    "from": "/bg/300/pvc-rolki.htm",
+    "to": "/steni/stenni-oblitsovki/pvc-rolki"
+  },
+  {
+    "from": "/bg/300/:page(\\d+)/pvc-rolki.htm",
+    "to": "/steni/stenni-oblitsovki/pvc-rolki"
+  },
+  {
+    "from": "/bg/manufacturer/300/pvc-rolki.htm",
+    "to": "/steni/stenni-oblitsovki/pvc-rolki"
+  },
+  {
+    "from": "/bg/106/plochki-granitogres-i-faqns.htm",
+    "to": "/banya/plochki-granitogres-i-fayans"
+  },
+  {
+    "from": "/bg/106/:page(\\d+)/plochki-granitogres-i-faqns.htm",
+    "to": "/banya/plochki-granitogres-i-fayans"
+  },
+  {
+    "from": "/bg/manufacturer/106/plochki-granitogres-i-faqns.htm",
+    "to": "/banya/plochki-granitogres-i-fayans"
+  },
+  {
+    "from": "/bg/280/sanitaren-faqns.htm",
+    "to": "/banya/sanitaren-fayans"
+  },
+  {
+    "from": "/bg/280/:page(\\d+)/sanitaren-faqns.htm",
+    "to": "/banya/sanitaren-fayans"
+  },
+  {
+    "from": "/bg/manufacturer/280/sanitaren-faqns.htm",
+    "to": "/banya/sanitaren-fayans"
+  },
+  {
+    "from": "/bg/347/toaletni-chinii.htm",
+    "to": "/banya/sanitaren-fayans/toaletni-chinii"
+  },
+  {
+    "from": "/bg/347/:page(\\d+)/toaletni-chinii.htm",
+    "to": "/banya/sanitaren-fayans/toaletni-chinii"
+  },
+  {
+    "from": "/bg/manufacturer/347/toaletni-chinii.htm",
+    "to": "/banya/sanitaren-fayans/toaletni-chinii"
+  },
+  {
+    "from": "/bg/341/kazancheta-i-strukturi.htm",
+    "to": "/banya/sanitaren-fayans/kazancheta-i-strukturi"
+  },
+  {
+    "from": "/bg/341/:page(\\d+)/kazancheta-i-strukturi.htm",
+    "to": "/banya/sanitaren-fayans/kazancheta-i-strukturi"
+  },
+  {
+    "from": "/bg/manufacturer/341/kazancheta-i-strukturi.htm",
+    "to": "/banya/sanitaren-fayans/kazancheta-i-strukturi"
+  },
+  {
+    "from": "/bg/349/chasti-za-vgrajdane.htm",
+    "to": "/banya/sanitaren-fayans/chasti-za-vgrazhdane"
+  },
+  {
+    "from": "/bg/349/:page(\\d+)/chasti-za-vgrajdane.htm",
+    "to": "/banya/sanitaren-fayans/chasti-za-vgrazhdane"
+  },
+  {
+    "from": "/bg/manufacturer/349/chasti-za-vgrajdane.htm",
+    "to": "/banya/sanitaren-fayans/chasti-za-vgrazhdane"
+  },
+  {
+    "from": "/bg/345/sedalki-i-kapaci.htm",
+    "to": "/banya/sanitaren-fayans/sedalki-i-kapatsi"
+  },
+  {
+    "from": "/bg/345/:page(\\d+)/sedalki-i-kapaci.htm",
+    "to": "/banya/sanitaren-fayans/sedalki-i-kapatsi"
+  },
+  {
+    "from": "/bg/manufacturer/345/sedalki-i-kapaci.htm",
+    "to": "/banya/sanitaren-fayans/sedalki-i-kapatsi"
+  },
+  {
+    "from": "/bg/337/bideta.htm",
+    "to": "/banya/sanitaren-fayans/bideta"
+  },
+  {
+    "from": "/bg/337/:page(\\d+)/bideta.htm",
+    "to": "/banya/sanitaren-fayans/bideta"
+  },
+  {
+    "from": "/bg/manufacturer/337/bideta.htm",
+    "to": "/banya/sanitaren-fayans/bideta"
+  },
+  {
+    "from": "/bg/343/pisoari.htm",
+    "to": "/banya/sanitaren-fayans/pisoari"
+  },
+  {
+    "from": "/bg/343/:page(\\d+)/pisoari.htm",
+    "to": "/banya/sanitaren-fayans/pisoari"
+  },
+  {
+    "from": "/bg/manufacturer/343/pisoari.htm",
+    "to": "/banya/sanitaren-fayans/pisoari"
+  },
+  {
+    "from": "/bg/348/umivalnici.htm",
+    "to": "/banya/sanitaren-fayans/umivalnitsi"
+  },
+  {
+    "from": "/bg/348/:page(\\d+)/umivalnici.htm",
+    "to": "/banya/sanitaren-fayans/umivalnitsi"
+  },
+  {
+    "from": "/bg/manufacturer/348/umivalnici.htm",
+    "to": "/banya/sanitaren-fayans/umivalnitsi"
+  },
+  {
+    "from": "/bg/350/sifoni.htm",
+    "to": "/banya/sanitaren-fayans/sifoni"
+  },
+  {
+    "from": "/bg/350/:page(\\d+)/sifoni.htm",
+    "to": "/banya/sanitaren-fayans/sifoni"
+  },
+  {
+    "from": "/bg/manufacturer/350/sifoni.htm",
+    "to": "/banya/sanitaren-fayans/sifoni"
+  },
+  {
+    "from": "/bg/346/smesiteli.htm",
+    "to": "/banya/sanitaren-fayans/smesiteli"
+  },
+  {
+    "from": "/bg/346/:page(\\d+)/smesiteli.htm",
+    "to": "/banya/sanitaren-fayans/smesiteli"
+  },
+  {
+    "from": "/bg/manufacturer/346/smesiteli.htm",
+    "to": "/banya/sanitaren-fayans/smesiteli"
+  },
+  {
+    "from": "/bg/340/dushove-i-dush-sistemi.htm",
+    "to": "/banya/sanitaren-fayans/dushove-i-dush-sistemi"
+  },
+  {
+    "from": "/bg/340/:page(\\d+)/dushove-i-dush-sistemi.htm",
+    "to": "/banya/sanitaren-fayans/dushove-i-dush-sistemi"
+  },
+  {
+    "from": "/bg/manufacturer/340/dushove-i-dush-sistemi.htm",
+    "to": "/banya/sanitaren-fayans/dushove-i-dush-sistemi"
+  },
+  {
+    "from": "/bg/338/vani.htm",
+    "to": "/banya/sanitaren-fayans/vani"
+  },
+  {
+    "from": "/bg/338/:page(\\d+)/vani.htm",
+    "to": "/banya/sanitaren-fayans/vani"
+  },
+  {
+    "from": "/bg/manufacturer/338/vani.htm",
+    "to": "/banya/sanitaren-fayans/vani"
+  },
+  {
+    "from": "/bg/351/paravani-i-dush-kabini.htm",
+    "to": "/banya/sanitaren-fayans/paravani-i-dush-kabini"
+  },
+  {
+    "from": "/bg/351/:page(\\d+)/paravani-i-dush-kabini.htm",
+    "to": "/banya/sanitaren-fayans/paravani-i-dush-kabini"
+  },
+  {
+    "from": "/bg/manufacturer/351/paravani-i-dush-kabini.htm",
+    "to": "/banya/sanitaren-fayans/paravani-i-dush-kabini"
+  },
+  {
+    "from": "/bg/342/mebeli.htm",
+    "to": "/banya/sanitaren-fayans/mebeli"
+  },
+  {
+    "from": "/bg/342/:page(\\d+)/mebeli.htm",
+    "to": "/banya/sanitaren-fayans/mebeli"
+  },
+  {
+    "from": "/bg/manufacturer/342/mebeli.htm",
+    "to": "/banya/sanitaren-fayans/mebeli"
+  },
+  {
+    "from": "/bg/336/aksesoari.htm",
+    "to": "/banya/sanitaren-fayans/aksesoari"
+  },
+  {
+    "from": "/bg/336/:page(\\d+)/aksesoari.htm",
+    "to": "/banya/sanitaren-fayans/aksesoari"
+  },
+  {
+    "from": "/bg/manufacturer/336/aksesoari.htm",
+    "to": "/banya/sanitaren-fayans/aksesoari"
+  },
+  {
+    "from": "/bg/344/rezervni-chasti.htm",
+    "to": "/banya/sanitaren-fayans/rezervni-chasti"
+  },
+  {
+    "from": "/bg/344/:page(\\d+)/rezervni-chasti.htm",
+    "to": "/banya/sanitaren-fayans/rezervni-chasti"
+  },
+  {
+    "from": "/bg/manufacturer/344/rezervni-chasti.htm",
+    "to": "/banya/sanitaren-fayans/rezervni-chasti"
+  },
+  {
+    "from": "/bg/335/promo-komplekti.htm",
+    "to": "/banya/sanitaren-fayans/promo-komplekti"
+  },
+  {
+    "from": "/bg/335/:page(\\d+)/promo-komplekti.htm",
+    "to": "/banya/sanitaren-fayans/promo-komplekti"
+  },
+  {
+    "from": "/bg/manufacturer/335/promo-komplekti.htm",
+    "to": "/banya/sanitaren-fayans/promo-komplekti"
+  },
+  {
+    "from": "/bg/339/drugi.htm",
+    "to": "/banya/sanitaren-fayans/drugi"
+  },
+  {
+    "from": "/bg/339/:page(\\d+)/drugi.htm",
+    "to": "/banya/sanitaren-fayans/drugi"
+  },
+  {
+    "from": "/bg/manufacturer/339/drugi.htm",
+    "to": "/banya/sanitaren-fayans/drugi"
+  },
+  {
+    "from": "/bg/70/interiorni-vrati.htm",
+    "to": "/vrati/interiorni-vrati"
+  },
+  {
+    "from": "/bg/70/:page(\\d+)/interiorni-vrati.htm",
+    "to": "/vrati/interiorni-vrati"
+  },
+  {
+    "from": "/bg/manufacturer/70/interiorni-vrati.htm",
+    "to": "/vrati/interiorni-vrati"
+  },
+  {
+    "from": "/bg/437/rezzo-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/rezzo-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/437/:page(\\d+)/rezzo-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/rezzo-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/437/rezzo-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/rezzo-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/438/velora-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/velora-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/438/:page(\\d+)/velora-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/velora-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/438/velora-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/velora-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/136/arte-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/arte-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/136/:page(\\d+)/arte-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/arte-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/136/arte-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/arte-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/90/auri-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/auri-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/90/:page(\\d+)/auri-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/auri-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/90/auri-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/auri-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/101/berge-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/berge-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/101/:page(\\d+)/berge-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/berge-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/101/berge-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/berge-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/140/binito-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/binito-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/140/:page(\\d+)/binito-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/binito-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/140/binito-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/binito-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/195/city-bez-falc-supreme.htm",
+    "to": "/vrati/interiorni-vrati/city-bez-falts-supreme"
+  },
+  {
+    "from": "/bg/195/:page(\\d+)/city-bez-falc-supreme.htm",
+    "to": "/vrati/interiorni-vrati/city-bez-falts-supreme"
+  },
+  {
+    "from": "/bg/manufacturer/195/city-bez-falc-supreme.htm",
+    "to": "/vrati/interiorni-vrati/city-bez-falts-supreme"
+  },
+  {
+    "from": "/bg/117/deco-cell-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/deco-cell-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/117/:page(\\d+)/deco-cell-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/deco-cell-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/117/deco-cell-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/deco-cell-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/273/deco-cpl-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/deco-cpl-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/273/:page(\\d+)/deco-cpl-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/deco-cpl-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/273/deco-cpl-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/deco-cpl-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/83/ena-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/ena-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/83/:page(\\d+)/ena-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/ena-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/83/ena-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/ena-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/82/estra-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/estra-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/82/:page(\\d+)/estra-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/estra-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/82/estra-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/estra-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/102/even-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/even-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/102/:page(\\d+)/even-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/even-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/102/even-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/even-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/137/fano-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/fano-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/137/:page(\\d+)/fano-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/fano-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/137/fano-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/fano-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/138/fargo-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/fargo-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/138/:page(\\d+)/fargo-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/fargo-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/138/fargo-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/fargo-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/116/finea-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/finea-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/116/:page(\\d+)/finea-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/finea-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/116/finea-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/finea-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/141/folde-sgyvaema.htm",
+    "to": "/vrati/interiorni-vrati/folde-sgavaema"
+  },
+  {
+    "from": "/bg/141/:page(\\d+)/folde-sgyvaema.htm",
+    "to": "/vrati/interiorni-vrati/folde-sgavaema"
+  },
+  {
+    "from": "/bg/manufacturer/141/folde-sgyvaema.htm",
+    "to": "/vrati/interiorni-vrati/folde-sgavaema"
+  },
+  {
+    "from": "/bg/88/fosca-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/fosca-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/88/:page(\\d+)/fosca-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/fosca-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/88/fosca-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/fosca-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/115/galeria-alu-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/galeria-alu-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/115/:page(\\d+)/galeria-alu-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/galeria-alu-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/115/galeria-alu-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/galeria-alu-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/272/galeria-alu-cpl-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/galeria-alu-cpl-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/272/:page(\\d+)/galeria-alu-cpl-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/galeria-alu-cpl-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/272/galeria-alu-cpl-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/galeria-alu-cpl-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/142/galla.htm",
+    "to": "/vrati/interiorni-vrati/galla"
+  },
+  {
+    "from": "/bg/142/:page(\\d+)/galla.htm",
+    "to": "/vrati/interiorni-vrati/galla"
+  },
+  {
+    "from": "/bg/manufacturer/142/galla.htm",
+    "to": "/vrati/interiorni-vrati/galla"
+  },
+  {
+    "from": "/bg/193/hampton-bez-falc-i-obraten-falc-supreme.htm",
+    "to": "/vrati/interiorni-vrati/hampton-bez-falts-i-obraten-falts-supreme"
+  },
+  {
+    "from": "/bg/193/:page(\\d+)/hampton-bez-falc-i-obraten-falc-supreme.htm",
+    "to": "/vrati/interiorni-vrati/hampton-bez-falts-i-obraten-falts-supreme"
+  },
+  {
+    "from": "/bg/manufacturer/193/hampton-bez-falc-i-obraten-falc-supreme.htm",
+    "to": "/vrati/interiorni-vrati/hampton-bez-falts-i-obraten-falts-supreme"
+  },
+  {
+    "from": "/bg/79/ilis-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/ilis-bez-falts"
+  },
+  {
+    "from": "/bg/79/:page(\\d+)/ilis-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/ilis-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/79/ilis-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/ilis-bez-falts"
+  },
+  {
+    "from": "/bg/196/kioto-bez-falc-supreme.htm",
+    "to": "/vrati/interiorni-vrati/kioto-bez-falts-supreme"
+  },
+  {
+    "from": "/bg/196/:page(\\d+)/kioto-bez-falc-supreme.htm",
+    "to": "/vrati/interiorni-vrati/kioto-bez-falts-supreme"
+  },
+  {
+    "from": "/bg/manufacturer/196/kioto-bez-falc-supreme.htm",
+    "to": "/vrati/interiorni-vrati/kioto-bez-falts-supreme"
+  },
+  {
+    "from": "/bg/99/lumio-s-falc.htm",
+    "to": "/vrati/interiorni-vrati/lumio-s-falts"
+  },
+  {
+    "from": "/bg/99/:page(\\d+)/lumio-s-falc.htm",
+    "to": "/vrati/interiorni-vrati/lumio-s-falts"
+  },
+  {
+    "from": "/bg/manufacturer/99/lumio-s-falc.htm",
+    "to": "/vrati/interiorni-vrati/lumio-s-falts"
+  },
+  {
+    "from": "/bg/111/lux-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/lux-bez-falts"
+  },
+  {
+    "from": "/bg/111/:page(\\d+)/lux-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/lux-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/111/lux-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/lux-bez-falts"
+  },
+  {
+    "from": "/bg/122/modern-cell-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/modern-cell-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/122/:page(\\d+)/modern-cell-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/modern-cell-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/122/modern-cell-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/modern-cell-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/274/modern-cpl-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/modern-cpl-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/274/:page(\\d+)/modern-cpl-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/modern-cpl-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/274/modern-cpl-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/modern-cpl-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/81/nella-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/nella-bez-falts"
+  },
+  {
+    "from": "/bg/81/:page(\\d+)/nella-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/nella-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/81/nella-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/nella-bez-falts"
+  },
+  {
+    "from": "/bg/89/nestor-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/nestor-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/89/:page(\\d+)/nestor-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/nestor-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/89/nestor-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/nestor-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/279/nestor-painted-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/nestor-painted-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/279/:page(\\d+)/nestor-painted-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/nestor-painted-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/279/nestor-painted-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/nestor-painted-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/277/nova-cell-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/nova-cell-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/277/:page(\\d+)/nova-cell-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/nova-cell-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/277/nova-cell-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/nova-cell-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/104/nova-synchro-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/nova-synchro-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/104/:page(\\d+)/nova-synchro-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/nova-synchro-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/104/nova-synchro-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/nova-synchro-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/261/otto-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/otto-bez-falts"
+  },
+  {
+    "from": "/bg/261/:page(\\d+)/otto-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/otto-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/261/otto-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/otto-bez-falts"
+  },
+  {
+    "from": "/bg/93/piano-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/piano-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/93/:page(\\d+)/piano-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/piano-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/93/piano-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/piano-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/123/plus-cell-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/plus-cell-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/123/:page(\\d+)/plus-cell-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/plus-cell-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/123/plus-cell-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/plus-cell-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/275/plus-cpl-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/plus-cpl-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/275/:page(\\d+)/plus-cpl-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/plus-cpl-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/275/plus-cpl-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/plus-cpl-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/92/premium-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/premium-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/92/:page(\\d+)/premium-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/premium-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/92/premium-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/premium-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/268/profi-bez-falc-i-obraten-falc.htm",
+    "to": "/vrati/interiorni-vrati/profi-bez-falts-i-obraten-falts"
+  },
+  {
+    "from": "/bg/268/:page(\\d+)/profi-bez-falc-i-obraten-falc.htm",
+    "to": "/vrati/interiorni-vrati/profi-bez-falts-i-obraten-falts"
+  },
+  {
+    "from": "/bg/manufacturer/268/profi-bez-falc-i-obraten-falc.htm",
+    "to": "/vrati/interiorni-vrati/profi-bez-falts-i-obraten-falts"
+  },
+  {
+    "from": "/bg/87/reva-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/reva-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/87/:page(\\d+)/reva-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/reva-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/87/reva-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/reva-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/114/rivia-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/rivia-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/114/:page(\\d+)/rivia-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/rivia-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/114/rivia-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/rivia-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/135/sara-eco-2-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/sara-eco-2-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/135/:page(\\d+)/sara-eco-2-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/sara-eco-2-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/135/sara-eco-2-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/sara-eco-2-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/94/scala-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/scala-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/94/:page(\\d+)/scala-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/scala-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/94/scala-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/scala-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/74/silia-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/silia-bez-falts"
+  },
+  {
+    "from": "/bg/74/:page(\\d+)/silia-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/silia-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/74/silia-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/silia-bez-falts"
+  },
+  {
+    "from": "/bg/194/soho-bez-falc-supreme.htm",
+    "to": "/vrati/interiorni-vrati/soho-bez-falts-supreme"
+  },
+  {
+    "from": "/bg/194/:page(\\d+)/soho-bez-falc-supreme.htm",
+    "to": "/vrati/interiorni-vrati/soho-bez-falts-supreme"
+  },
+  {
+    "from": "/bg/manufacturer/194/soho-bez-falc-supreme.htm",
+    "to": "/vrati/interiorni-vrati/soho-bez-falts-supreme"
+  },
+  {
+    "from": "/bg/197/sol-bez-falc-supreme.htm",
+    "to": "/vrati/interiorni-vrati/sol-bez-falts-supreme"
+  },
+  {
+    "from": "/bg/197/:page(\\d+)/sol-bez-falc-supreme.htm",
+    "to": "/vrati/interiorni-vrati/sol-bez-falts-supreme"
+  },
+  {
+    "from": "/bg/manufacturer/197/sol-bez-falc-supreme.htm",
+    "to": "/vrati/interiorni-vrati/sol-bez-falts-supreme"
+  },
+  {
+    "from": "/bg/130/standard-cell-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/standard-cell-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/130/:page(\\d+)/standard-cell-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/standard-cell-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/130/standard-cell-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/standard-cell-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/276/standard-cpl-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/standard-cpl-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/276/:page(\\d+)/standard-cpl-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/standard-cpl-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/276/standard-cpl-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/standard-cpl-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/134/standard-invest-cpl-s-falc.htm",
+    "to": "/vrati/interiorni-vrati/standard-invest-cpl-s-falts"
+  },
+  {
+    "from": "/bg/134/:page(\\d+)/standard-invest-cpl-s-falc.htm",
+    "to": "/vrati/interiorni-vrati/standard-invest-cpl-s-falts"
+  },
+  {
+    "from": "/bg/manufacturer/134/standard-invest-cpl-s-falc.htm",
+    "to": "/vrati/interiorni-vrati/standard-invest-cpl-s-falts"
+  },
+  {
+    "from": "/bg/278/standard-invest-finish-s-falc.htm",
+    "to": "/vrati/interiorni-vrati/standard-invest-finish-s-falts"
+  },
+  {
+    "from": "/bg/278/:page(\\d+)/standard-invest-finish-s-falc.htm",
+    "to": "/vrati/interiorni-vrati/standard-invest-finish-s-falts"
+  },
+  {
+    "from": "/bg/manufacturer/278/standard-invest-finish-s-falc.htm",
+    "to": "/vrati/interiorni-vrati/standard-invest-finish-s-falts"
+  },
+  {
+    "from": "/bg/85/triesta-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/triesta-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/85/:page(\\d+)/triesta-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/triesta-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/85/triesta-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/triesta-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/139/uni-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/uni-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/139/:page(\\d+)/uni-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/uni-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/139/uni-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/uni-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/95/verso-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/verso-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/95/:page(\\d+)/verso-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/verso-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/95/verso-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/verso-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/96/vetro-d1-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/vetro-d1-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/96/:page(\\d+)/vetro-d1-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/vetro-d1-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/96/vetro-d1-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/vetro-d1-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/80/vetro-d2-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/vetro-d2-bez-falts"
+  },
+  {
+    "from": "/bg/80/:page(\\d+)/vetro-d2-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/vetro-d2-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/80/vetro-d2-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/vetro-d2-bez-falts"
+  },
+  {
+    "from": "/bg/103/vetro-e-painted-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/vetro-e-painted-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/103/:page(\\d+)/vetro-e-painted-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/vetro-e-painted-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/103/vetro-e-painted-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/vetro-e-painted-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/255/vetro-e-synchro-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/vetro-e-synchro-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/255/:page(\\d+)/vetro-e-synchro-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/vetro-e-synchro-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/manufacturer/255/vetro-e-synchro-s-i-bez-falc.htm",
+    "to": "/vrati/interiorni-vrati/vetro-e-synchro-s-i-bez-falts"
+  },
+  {
+    "from": "/bg/100/vico-s-falc.htm",
+    "to": "/vrati/interiorni-vrati/vico-s-falts"
+  },
+  {
+    "from": "/bg/100/:page(\\d+)/vico-s-falc.htm",
+    "to": "/vrati/interiorni-vrati/vico-s-falts"
+  },
+  {
+    "from": "/bg/manufacturer/100/vico-s-falc.htm",
+    "to": "/vrati/interiorni-vrati/vico-s-falts"
+  },
+  {
+    "from": "/bg/413/classic.htm",
+    "to": "/vrati/interiorni-vrati/classic"
+  },
+  {
+    "from": "/bg/413/:page(\\d+)/classic.htm",
+    "to": "/vrati/interiorni-vrati/classic"
+  },
+  {
+    "from": "/bg/manufacturer/413/classic.htm",
+    "to": "/vrati/interiorni-vrati/classic"
+  },
+  {
+    "from": "/bg/412/glass.htm",
+    "to": "/vrati/interiorni-vrati/glass"
+  },
+  {
+    "from": "/bg/412/:page(\\d+)/glass.htm",
+    "to": "/vrati/interiorni-vrati/glass"
+  },
+  {
+    "from": "/bg/manufacturer/412/glass.htm",
+    "to": "/vrati/interiorni-vrati/glass"
+  },
+  {
+    "from": "/bg/411/grande.htm",
+    "to": "/vrati/interiorni-vrati/grande"
+  },
+  {
+    "from": "/bg/411/:page(\\d+)/grande.htm",
+    "to": "/vrati/interiorni-vrati/grande"
+  },
+  {
+    "from": "/bg/manufacturer/411/grande.htm",
+    "to": "/vrati/interiorni-vrati/grande"
+  },
+  {
+    "from": "/bg/410/modern.htm",
+    "to": "/vrati/interiorni-vrati/modern"
+  },
+  {
+    "from": "/bg/410/:page(\\d+)/modern.htm",
+    "to": "/vrati/interiorni-vrati/modern"
+  },
+  {
+    "from": "/bg/manufacturer/410/modern.htm",
+    "to": "/vrati/interiorni-vrati/modern"
+  },
+  {
+    "from": "/bg/409/opera.htm",
+    "to": "/vrati/interiorni-vrati/opera"
+  },
+  {
+    "from": "/bg/409/:page(\\d+)/opera.htm",
+    "to": "/vrati/interiorni-vrati/opera"
+  },
+  {
+    "from": "/bg/manufacturer/409/opera.htm",
+    "to": "/vrati/interiorni-vrati/opera"
+  },
+  {
+    "from": "/bg/408/prestige.htm",
+    "to": "/vrati/interiorni-vrati/prestige"
+  },
+  {
+    "from": "/bg/408/:page(\\d+)/prestige.htm",
+    "to": "/vrati/interiorni-vrati/prestige"
+  },
+  {
+    "from": "/bg/manufacturer/408/prestige.htm",
+    "to": "/vrati/interiorni-vrati/prestige"
+  },
+  {
+    "from": "/bg/407/retro.htm",
+    "to": "/vrati/interiorni-vrati/retro"
+  },
+  {
+    "from": "/bg/407/:page(\\d+)/retro.htm",
+    "to": "/vrati/interiorni-vrati/retro"
+  },
+  {
+    "from": "/bg/manufacturer/407/retro.htm",
+    "to": "/vrati/interiorni-vrati/retro"
+  },
+  {
+    "from": "/bg/406/sofia.htm",
+    "to": "/vrati/interiorni-vrati/sofia"
+  },
+  {
+    "from": "/bg/406/:page(\\d+)/sofia.htm",
+    "to": "/vrati/interiorni-vrati/sofia"
+  },
+  {
+    "from": "/bg/manufacturer/406/sofia.htm",
+    "to": "/vrati/interiorni-vrati/sofia"
+  },
+  {
+    "from": "/bg/405/styl.htm",
+    "to": "/vrati/interiorni-vrati/styl"
+  },
+  {
+    "from": "/bg/405/:page(\\d+)/styl.htm",
+    "to": "/vrati/interiorni-vrati/styl"
+  },
+  {
+    "from": "/bg/manufacturer/405/styl.htm",
+    "to": "/vrati/interiorni-vrati/styl"
+  },
+  {
+    "from": "/bg/404/trend.htm",
+    "to": "/vrati/interiorni-vrati/trend"
+  },
+  {
+    "from": "/bg/404/:page(\\d+)/trend.htm",
+    "to": "/vrati/interiorni-vrati/trend"
+  },
+  {
+    "from": "/bg/manufacturer/404/trend.htm",
+    "to": "/vrati/interiorni-vrati/trend"
+  },
+  {
+    "from": "/bg/403/vertical.htm",
+    "to": "/vrati/interiorni-vrati/vertical"
+  },
+  {
+    "from": "/bg/403/:page(\\d+)/vertical.htm",
+    "to": "/vrati/interiorni-vrati/vertical"
+  },
+  {
+    "from": "/bg/manufacturer/403/vertical.htm",
+    "to": "/vrati/interiorni-vrati/vertical"
+  },
+  {
+    "from": "/bg/428/barcelona-premium.htm",
+    "to": "/vrati/interiorni-vrati/barcelona-premium"
+  },
+  {
+    "from": "/bg/428/:page(\\d+)/barcelona-premium.htm",
+    "to": "/vrati/interiorni-vrati/barcelona-premium"
+  },
+  {
+    "from": "/bg/manufacturer/428/barcelona-premium.htm",
+    "to": "/vrati/interiorni-vrati/barcelona-premium"
+  },
+  {
+    "from": "/bg/427/baron-premium.htm",
+    "to": "/vrati/interiorni-vrati/baron-premium"
+  },
+  {
+    "from": "/bg/427/:page(\\d+)/baron-premium.htm",
+    "to": "/vrati/interiorni-vrati/baron-premium"
+  },
+  {
+    "from": "/bg/manufacturer/427/baron-premium.htm",
+    "to": "/vrati/interiorni-vrati/baron-premium"
+  },
+  {
+    "from": "/bg/426/focus-premium.htm",
+    "to": "/vrati/interiorni-vrati/focus-premium"
+  },
+  {
+    "from": "/bg/426/:page(\\d+)/focus-premium.htm",
+    "to": "/vrati/interiorni-vrati/focus-premium"
+  },
+  {
+    "from": "/bg/manufacturer/426/focus-premium.htm",
+    "to": "/vrati/interiorni-vrati/focus-premium"
+  },
+  {
+    "from": "/bg/425/glass-premium.htm",
+    "to": "/vrati/interiorni-vrati/glass-premium"
+  },
+  {
+    "from": "/bg/425/:page(\\d+)/glass-premium.htm",
+    "to": "/vrati/interiorni-vrati/glass-premium"
+  },
+  {
+    "from": "/bg/manufacturer/425/glass-premium.htm",
+    "to": "/vrati/interiorni-vrati/glass-premium"
+  },
+  {
+    "from": "/bg/429/grand-premium.htm",
+    "to": "/vrati/interiorni-vrati/grand-premium"
+  },
+  {
+    "from": "/bg/429/:page(\\d+)/grand-premium.htm",
+    "to": "/vrati/interiorni-vrati/grand-premium"
+  },
+  {
+    "from": "/bg/manufacturer/429/grand-premium.htm",
+    "to": "/vrati/interiorni-vrati/grand-premium"
+  },
+  {
+    "from": "/bg/424/lago-premium.htm",
+    "to": "/vrati/interiorni-vrati/lago-premium"
+  },
+  {
+    "from": "/bg/424/:page(\\d+)/lago-premium.htm",
+    "to": "/vrati/interiorni-vrati/lago-premium"
+  },
+  {
+    "from": "/bg/manufacturer/424/lago-premium.htm",
+    "to": "/vrati/interiorni-vrati/lago-premium"
+  },
+  {
+    "from": "/bg/423/lamelo-premium.htm",
+    "to": "/vrati/interiorni-vrati/lamelo-premium"
+  },
+  {
+    "from": "/bg/423/:page(\\d+)/lamelo-premium.htm",
+    "to": "/vrati/interiorni-vrati/lamelo-premium"
+  },
+  {
+    "from": "/bg/manufacturer/423/lamelo-premium.htm",
+    "to": "/vrati/interiorni-vrati/lamelo-premium"
+  },
+  {
+    "from": "/bg/422/lepre-premium.htm",
+    "to": "/vrati/interiorni-vrati/lepre-premium"
+  },
+  {
+    "from": "/bg/422/:page(\\d+)/lepre-premium.htm",
+    "to": "/vrati/interiorni-vrati/lepre-premium"
+  },
+  {
+    "from": "/bg/manufacturer/422/lepre-premium.htm",
+    "to": "/vrati/interiorni-vrati/lepre-premium"
+  },
+  {
+    "from": "/bg/421/lupo-premium.htm",
+    "to": "/vrati/interiorni-vrati/lupo-premium"
+  },
+  {
+    "from": "/bg/421/:page(\\d+)/lupo-premium.htm",
+    "to": "/vrati/interiorni-vrati/lupo-premium"
+  },
+  {
+    "from": "/bg/manufacturer/421/lupo-premium.htm",
+    "to": "/vrati/interiorni-vrati/lupo-premium"
+  },
+  {
+    "from": "/bg/420/magnat-premium.htm",
+    "to": "/vrati/interiorni-vrati/magnat-premium"
+  },
+  {
+    "from": "/bg/420/:page(\\d+)/magnat-premium.htm",
+    "to": "/vrati/interiorni-vrati/magnat-premium"
+  },
+  {
+    "from": "/bg/manufacturer/420/magnat-premium.htm",
+    "to": "/vrati/interiorni-vrati/magnat-premium"
+  },
+  {
+    "from": "/bg/419/malaga-premium.htm",
+    "to": "/vrati/interiorni-vrati/malaga-premium"
+  },
+  {
+    "from": "/bg/419/:page(\\d+)/malaga-premium.htm",
+    "to": "/vrati/interiorni-vrati/malaga-premium"
+  },
+  {
+    "from": "/bg/manufacturer/419/malaga-premium.htm",
+    "to": "/vrati/interiorni-vrati/malaga-premium"
+  },
+  {
+    "from": "/bg/418/merkury-premium.htm",
+    "to": "/vrati/interiorni-vrati/merkury-premium"
+  },
+  {
+    "from": "/bg/418/:page(\\d+)/merkury-premium.htm",
+    "to": "/vrati/interiorni-vrati/merkury-premium"
+  },
+  {
+    "from": "/bg/manufacturer/418/merkury-premium.htm",
+    "to": "/vrati/interiorni-vrati/merkury-premium"
+  },
+  {
+    "from": "/bg/417/sevilla-premium.htm",
+    "to": "/vrati/interiorni-vrati/sevilla-premium"
+  },
+  {
+    "from": "/bg/417/:page(\\d+)/sevilla-premium.htm",
+    "to": "/vrati/interiorni-vrati/sevilla-premium"
+  },
+  {
+    "from": "/bg/manufacturer/417/sevilla-premium.htm",
+    "to": "/vrati/interiorni-vrati/sevilla-premium"
+  },
+  {
+    "from": "/bg/416/veneto-premium.htm",
+    "to": "/vrati/interiorni-vrati/veneto-premium"
+  },
+  {
+    "from": "/bg/416/:page(\\d+)/veneto-premium.htm",
+    "to": "/vrati/interiorni-vrati/veneto-premium"
+  },
+  {
+    "from": "/bg/manufacturer/416/veneto-premium.htm",
+    "to": "/vrati/interiorni-vrati/veneto-premium"
+  },
+  {
+    "from": "/bg/415/wenecja-premium.htm",
+    "to": "/vrati/interiorni-vrati/wenecja-premium"
+  },
+  {
+    "from": "/bg/415/:page(\\d+)/wenecja-premium.htm",
+    "to": "/vrati/interiorni-vrati/wenecja-premium"
+  },
+  {
+    "from": "/bg/manufacturer/415/wenecja-premium.htm",
+    "to": "/vrati/interiorni-vrati/wenecja-premium"
+  },
+  {
+    "from": "/bg/414/wenus-premium.htm",
+    "to": "/vrati/interiorni-vrati/wenus-premium"
+  },
+  {
+    "from": "/bg/414/:page(\\d+)/wenus-premium.htm",
+    "to": "/vrati/interiorni-vrati/wenus-premium"
+  },
+  {
+    "from": "/bg/manufacturer/414/wenus-premium.htm",
+    "to": "/vrati/interiorni-vrati/wenus-premium"
+  },
+  {
+    "from": "/bg/434/venus-vera.htm",
+    "to": "/vrati/interiorni-vrati/venus-vera"
+  },
+  {
+    "from": "/bg/434/:page(\\d+)/venus-vera.htm",
+    "to": "/vrati/interiorni-vrati/venus-vera"
+  },
+  {
+    "from": "/bg/manufacturer/434/venus-vera.htm",
+    "to": "/vrati/interiorni-vrati/venus-vera"
+  },
+  {
+    "from": "/bg/433/venus-extra.htm",
+    "to": "/vrati/interiorni-vrati/venus-extra"
+  },
+  {
+    "from": "/bg/433/:page(\\d+)/venus-extra.htm",
+    "to": "/vrati/interiorni-vrati/venus-extra"
+  },
+  {
+    "from": "/bg/manufacturer/433/venus-extra.htm",
+    "to": "/vrati/interiorni-vrati/venus-extra"
+  },
+  {
+    "from": "/bg/435/venus-liberty.htm",
+    "to": "/vrati/interiorni-vrati/venus-liberty"
+  },
+  {
+    "from": "/bg/435/:page(\\d+)/venus-liberty.htm",
+    "to": "/vrati/interiorni-vrati/venus-liberty"
+  },
+  {
+    "from": "/bg/manufacturer/435/venus-liberty.htm",
+    "to": "/vrati/interiorni-vrati/venus-liberty"
+  },
+  {
+    "from": "/bg/432/venus-venere.htm",
+    "to": "/vrati/interiorni-vrati/venus-venere"
+  },
+  {
+    "from": "/bg/432/:page(\\d+)/venus-venere.htm",
+    "to": "/vrati/interiorni-vrati/venus-venere"
+  },
+  {
+    "from": "/bg/manufacturer/432/venus-venere.htm",
+    "to": "/vrati/interiorni-vrati/venus-venere"
+  },
+  {
+    "from": "/bg/431/venus-hotel.htm",
+    "to": "/vrati/interiorni-vrati/venus-hotel"
+  },
+  {
+    "from": "/bg/431/:page(\\d+)/venus-hotel.htm",
+    "to": "/vrati/interiorni-vrati/venus-hotel"
+  },
+  {
+    "from": "/bg/manufacturer/431/venus-hotel.htm",
+    "to": "/vrati/interiorni-vrati/venus-hotel"
+  },
+  {
+    "from": "/bg/430/venus-novosti-2026.htm",
+    "to": "/vrati/interiorni-vrati/venus-novosti-2026"
+  },
+  {
+    "from": "/bg/430/:page(\\d+)/venus-novosti-2026.htm",
+    "to": "/vrati/interiorni-vrati/venus-novosti-2026"
+  },
+  {
+    "from": "/bg/manufacturer/430/venus-novosti-2026.htm",
+    "to": "/vrati/interiorni-vrati/venus-novosti-2026"
+  },
+  {
+    "from": "/bg/285/kasi-za-interiorni-vrati.htm",
+    "to": "/vrati/kasi-za-interiorni-vrati"
+  },
+  {
+    "from": "/bg/285/:page(\\d+)/kasi-za-interiorni-vrati.htm",
+    "to": "/vrati/kasi-za-interiorni-vrati"
+  },
+  {
+    "from": "/bg/manufacturer/285/kasi-za-interiorni-vrati.htm",
+    "to": "/vrati/kasi-za-interiorni-vrati"
+  },
+  {
+    "from": "/bg/352/dryjki-za-interiorni-vrati.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati"
+  },
+  {
+    "from": "/bg/352/:page(\\d+)/dryjki-za-interiorni-vrati.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati"
+  },
+  {
+    "from": "/bg/manufacturer/352/dryjki-za-interiorni-vrati.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati"
+  },
+  {
+    "from": "/bg/379/alambre.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/alambre"
+  },
+  {
+    "from": "/bg/379/:page(\\d+)/alambre.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/alambre"
+  },
+  {
+    "from": "/bg/manufacturer/379/alambre.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/alambre"
+  },
+  {
+    "from": "/bg/357/arctus.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/arctus"
+  },
+  {
+    "from": "/bg/357/:page(\\d+)/arctus.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/arctus"
+  },
+  {
+    "from": "/bg/manufacturer/357/arctus.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/arctus"
+  },
+  {
+    "from": "/bg/355/atria.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/atria"
+  },
+  {
+    "from": "/bg/355/:page(\\d+)/atria.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/atria"
+  },
+  {
+    "from": "/bg/manufacturer/355/atria.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/atria"
+  },
+  {
+    "from": "/bg/358/avior.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/avior"
+  },
+  {
+    "from": "/bg/358/:page(\\d+)/avior.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/avior"
+  },
+  {
+    "from": "/bg/manufacturer/358/avior.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/avior"
+  },
+  {
+    "from": "/bg/398/bella-slim.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/bella-slim"
+  },
+  {
+    "from": "/bg/398/:page(\\d+)/bella-slim.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/bella-slim"
+  },
+  {
+    "from": "/bg/manufacturer/398/bella-slim.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/bella-slim"
+  },
+  {
+    "from": "/bg/360/corsa.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/corsa"
+  },
+  {
+    "from": "/bg/360/:page(\\d+)/corsa.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/corsa"
+  },
+  {
+    "from": "/bg/manufacturer/360/corsa.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/corsa"
+  },
+  {
+    "from": "/bg/365/cube.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/cube"
+  },
+  {
+    "from": "/bg/365/:page(\\d+)/cube.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/cube"
+  },
+  {
+    "from": "/bg/manufacturer/365/cube.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/cube"
+  },
+  {
+    "from": "/bg/363/diva-fit.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/diva-fit"
+  },
+  {
+    "from": "/bg/363/:page(\\d+)/diva-fit.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/diva-fit"
+  },
+  {
+    "from": "/bg/manufacturer/363/diva-fit.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/diva-fit"
+  },
+  {
+    "from": "/bg/378/eder.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/eder"
+  },
+  {
+    "from": "/bg/378/:page(\\d+)/eder.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/eder"
+  },
+  {
+    "from": "/bg/manufacturer/378/eder.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/eder"
+  },
+  {
+    "from": "/bg/380/fokus.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/fokus"
+  },
+  {
+    "from": "/bg/380/:page(\\d+)/fokus.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/fokus"
+  },
+  {
+    "from": "/bg/manufacturer/380/fokus.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/fokus"
+  },
+  {
+    "from": "/bg/364/ibiza.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/ibiza"
+  },
+  {
+    "from": "/bg/364/:page(\\d+)/ibiza.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/ibiza"
+  },
+  {
+    "from": "/bg/manufacturer/364/ibiza.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/ibiza"
+  },
+  {
+    "from": "/bg/397/imperia.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/imperia"
+  },
+  {
+    "from": "/bg/397/:page(\\d+)/imperia.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/imperia"
+  },
+  {
+    "from": "/bg/manufacturer/397/imperia.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/imperia"
+  },
+  {
+    "from": "/bg/371/jowisz.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/jowisz"
+  },
+  {
+    "from": "/bg/371/:page(\\d+)/jowisz.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/jowisz"
+  },
+  {
+    "from": "/bg/manufacturer/371/jowisz.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/jowisz"
+  },
+  {
+    "from": "/bg/372/luna-slim.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/luna-slim"
+  },
+  {
+    "from": "/bg/372/:page(\\d+)/luna-slim.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/luna-slim"
+  },
+  {
+    "from": "/bg/manufacturer/372/luna-slim.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/luna-slim"
+  },
+  {
+    "from": "/bg/385/magni.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/magni"
+  },
+  {
+    "from": "/bg/385/:page(\\d+)/magni.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/magni"
+  },
+  {
+    "from": "/bg/manufacturer/385/magni.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/magni"
+  },
+  {
+    "from": "/bg/373/meda.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/meda"
+  },
+  {
+    "from": "/bg/373/:page(\\d+)/meda.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/meda"
+  },
+  {
+    "from": "/bg/manufacturer/373/meda.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/meda"
+  },
+  {
+    "from": "/bg/396/naos.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/naos"
+  },
+  {
+    "from": "/bg/396/:page(\\d+)/naos.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/naos"
+  },
+  {
+    "from": "/bg/manufacturer/396/naos.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/naos"
+  },
+  {
+    "from": "/bg/377/nox-slim.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/nox-slim"
+  },
+  {
+    "from": "/bg/377/:page(\\d+)/nox-slim.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/nox-slim"
+  },
+  {
+    "from": "/bg/manufacturer/377/nox-slim.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/nox-slim"
+  },
+  {
+    "from": "/bg/386/organic.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/organic"
+  },
+  {
+    "from": "/bg/386/:page(\\d+)/organic.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/organic"
+  },
+  {
+    "from": "/bg/manufacturer/386/organic.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/organic"
+  },
+  {
+    "from": "/bg/356/orion.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/orion"
+  },
+  {
+    "from": "/bg/356/:page(\\d+)/orion.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/orion"
+  },
+  {
+    "from": "/bg/manufacturer/356/orion.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/orion"
+  },
+  {
+    "from": "/bg/399/pixel-slim.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/pixel-slim"
+  },
+  {
+    "from": "/bg/399/:page(\\d+)/pixel-slim.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/pixel-slim"
+  },
+  {
+    "from": "/bg/manufacturer/399/pixel-slim.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/pixel-slim"
+  },
+  {
+    "from": "/bg/353/polaris.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/polaris"
+  },
+  {
+    "from": "/bg/353/:page(\\d+)/polaris.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/polaris"
+  },
+  {
+    "from": "/bg/manufacturer/353/polaris.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/polaris"
+  },
+  {
+    "from": "/bg/384/qubik.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/qubik"
+  },
+  {
+    "from": "/bg/384/:page(\\d+)/qubik.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/qubik"
+  },
+  {
+    "from": "/bg/manufacturer/384/qubik.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/qubik"
+  },
+  {
+    "from": "/bg/368/qubik-fit.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/qubik-fit"
+  },
+  {
+    "from": "/bg/368/:page(\\d+)/qubik-fit.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/qubik-fit"
+  },
+  {
+    "from": "/bg/manufacturer/368/qubik-fit.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/qubik-fit"
+  },
+  {
+    "from": "/bg/382/romana.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/romana"
+  },
+  {
+    "from": "/bg/382/:page(\\d+)/romana.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/romana"
+  },
+  {
+    "from": "/bg/manufacturer/382/romana.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/romana"
+  },
+  {
+    "from": "/bg/361/rumba.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/rumba"
+  },
+  {
+    "from": "/bg/361/:page(\\d+)/rumba.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/rumba"
+  },
+  {
+    "from": "/bg/manufacturer/361/rumba.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/rumba"
+  },
+  {
+    "from": "/bg/362/scala.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/scala"
+  },
+  {
+    "from": "/bg/362/:page(\\d+)/scala.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/scala"
+  },
+  {
+    "from": "/bg/manufacturer/362/scala.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/scala"
+  },
+  {
+    "from": "/bg/375/stark-fit.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/stark-fit"
+  },
+  {
+    "from": "/bg/375/:page(\\d+)/stark-fit.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/stark-fit"
+  },
+  {
+    "from": "/bg/manufacturer/375/stark-fit.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/stark-fit"
+  },
+  {
+    "from": "/bg/400/stella-slim.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/stella-slim"
+  },
+  {
+    "from": "/bg/400/:page(\\d+)/stella-slim.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/stella-slim"
+  },
+  {
+    "from": "/bg/manufacturer/400/stella-slim.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/stella-slim"
+  },
+  {
+    "from": "/bg/392/telesta.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/telesta"
+  },
+  {
+    "from": "/bg/392/:page(\\d+)/telesta.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/telesta"
+  },
+  {
+    "from": "/bg/manufacturer/392/telesta.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/telesta"
+  },
+  {
+    "from": "/bg/383/tik-qr.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/tik-qr"
+  },
+  {
+    "from": "/bg/383/:page(\\d+)/tik-qr.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/tik-qr"
+  },
+  {
+    "from": "/bg/manufacturer/383/tik-qr.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/tik-qr"
+  },
+  {
+    "from": "/bg/374/toma.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/toma"
+  },
+  {
+    "from": "/bg/374/:page(\\d+)/toma.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/toma"
+  },
+  {
+    "from": "/bg/manufacturer/374/toma.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/toma"
+  },
+  {
+    "from": "/bg/370/topaz.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/topaz"
+  },
+  {
+    "from": "/bg/370/:page(\\d+)/topaz.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/topaz"
+  },
+  {
+    "from": "/bg/manufacturer/370/topaz.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/topaz"
+  },
+  {
+    "from": "/bg/387/unico.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/unico"
+  },
+  {
+    "from": "/bg/387/:page(\\d+)/unico.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/unico"
+  },
+  {
+    "from": "/bg/manufacturer/387/unico.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/unico"
+  },
+  {
+    "from": "/bg/381/uno.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/uno"
+  },
+  {
+    "from": "/bg/381/:page(\\d+)/uno.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/uno"
+  },
+  {
+    "from": "/bg/manufacturer/381/uno.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/uno"
+  },
+  {
+    "from": "/bg/376/warna.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/warna"
+  },
+  {
+    "from": "/bg/376/:page(\\d+)/warna.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/warna"
+  },
+  {
+    "from": "/bg/manufacturer/376/warna.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/warna"
+  },
+  {
+    "from": "/bg/354/wega.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/wega"
+  },
+  {
+    "from": "/bg/354/:page(\\d+)/wega.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/wega"
+  },
+  {
+    "from": "/bg/manufacturer/354/wega.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/wega"
+  },
+  {
+    "from": "/bg/359/zeta.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/zeta"
+  },
+  {
+    "from": "/bg/359/:page(\\d+)/zeta.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/zeta"
+  },
+  {
+    "from": "/bg/manufacturer/359/zeta.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/zeta"
+  },
+  {
+    "from": "/bg/366/zoja.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/zoja"
+  },
+  {
+    "from": "/bg/366/:page(\\d+)/zoja.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/zoja"
+  },
+  {
+    "from": "/bg/manufacturer/366/zoja.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/zoja"
+  },
+  {
+    "from": "/bg/367/zorba.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/zorba"
+  },
+  {
+    "from": "/bg/367/:page(\\d+)/zorba.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/zorba"
+  },
+  {
+    "from": "/bg/manufacturer/367/zorba.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/zorba"
+  },
+  {
+    "from": "/bg/395/dryjki-za-stykleni-vrati.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/drazhki-za-stakleni-vrati"
+  },
+  {
+    "from": "/bg/395/:page(\\d+)/dryjki-za-stykleni-vrati.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/drazhki-za-stakleni-vrati"
+  },
+  {
+    "from": "/bg/manufacturer/395/dryjki-za-stykleni-vrati.htm",
+    "to": "/vrati/drazhki-za-interiorni-vrati/drazhki-za-stakleni-vrati"
+  },
+  {
+    "from": "/bg/284/razprodajba.htm",
+    "to": "/kategorii/razprodazhba"
+  },
+  {
+    "from": "/bg/284/:page(\\d+)/razprodajba.htm",
+    "to": "/kategorii/razprodazhba"
+  },
+  {
+    "from": "/bg/manufacturer/284/razprodajba.htm",
+    "to": "/kategorii/razprodazhba"
+  },
+  {
+    "from": "/bg/36/promocii.htm",
+    "to": "/kategorii/promotsii"
+  },
+  {
+    "from": "/bg/36/:page(\\d+)/promocii.htm",
+    "to": "/kategorii/promotsii"
+  },
+  {
+    "from": "/bg/manufacturer/36/promocii.htm",
+    "to": "/kategorii/promotsii"
+  },
+  {
+    "from": "/bg/blog-43-form-at-wood-dyrveni-3d-paneli-syzdadeni-da-se-dokosvat.htm",
+    "to": "/blog/form-at-wood-darveni-3d-paneli-sazdadeni-da-se-dokosvat"
+  },
+  {
+    "from": "/bg/blog-41-banq-kato-spa-dush-bez-prag-golemi-plochi-i-vgradeni-smesiteli.htm",
+    "to": "/blog/banya-kato-spa-dush-bez-prag-golemi-plochi-i-vgradeni-smesiteli"
+  },
+  {
+    "from": "/bg/blog-42-pervazi-za-laminat-parket-i-vinil-vidove-materiali-i-profili.htm",
+    "to": "/blog/pervazi-za-laminat-parket-i-vinil-vidove-materiali-i-profili"
+  },
+  {
+    "from": "/bg/blog-40-vrati-barański-zasto-gi-izbrahme-i-kakvo-da-sravnite-predi-da-kupite.htm",
+    "to": "/blog/vrati-baranski-zashto-gi-izbrahme-i-kakvo-da-sravnite-predi-da-kupite"
+  },
+  {
+    "from": "/bg/blog-40-vrati-bara%C5%84ski-zasto-gi-izbrahme-i-kakvo-da-sravnite-predi-da-kupite.htm",
+    "to": "/blog/vrati-baranski-zashto-gi-izbrahme-i-kakvo-da-sravnite-predi-da-kupite"
+  },
+  {
+    "from": "/bg/blog-39-plochki-20-mm-terasa-i-dvor-vyrhu-kracheta-bez-lepilo.htm",
+    "to": "/blog/plochki-20-mm-terasa-i-dvor-varhu-kracheta-bez-lepilo"
+  }
+]

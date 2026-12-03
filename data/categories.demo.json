@@ -1,0 +1,20 @@
+[
+  {
+    "id": "demo-podove",
+    "slug": "demo-podove",
+    "name": "Демо подове",
+    "parentId": null,
+    "sectionId": "floors",
+    "description": "Демонстрационни записи за визуализатора.",
+    "order": 900
+  },
+  {
+    "id": "demo-steni",
+    "slug": "demo-steni",
+    "name": "Демо стени",
+    "parentId": null,
+    "sectionId": "walls",
+    "description": "Демонстрационни записи за визуализатора.",
+    "order": 901
+  }
+]

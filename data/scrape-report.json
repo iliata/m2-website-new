@@ -1,0 +1,94 @@
+{
+  "startedAt": "2026-12-02T15:37:23.202Z",
+  "finishedAt": "2026-12-02T15:37:50.434Z",
+  "durationSeconds": 27,
+  "approach": "HTML обхождане: меню → категории (с пагинация) → продукти; JSON-LD Product от всеки продукт. Няма sitemap.xml (404) и няма публично JSON API (собствена CMS).",
+  "options": {
+    "limit": null,
+    "refresh": false,
+    "delayMs": 1500,
+    "samples": 8,
+    "offline": false
+  },
+  "requests": {
+    "network": 8,
+    "cache": 1534,
+    "retries": 0,
+    "skippedNotCached": 6686
+  },
+  "counts": {
+    "productPagesCached": 662,
+    "products_floors": 8,
+    "products_walls": 8,
+    "products_bath": 8,
+    "products_doors": 8,
+    "products_outdoor": 8,
+    "products_pro": 8,
+    "redirectsProducts": 0,
+    "redirectsPosts": 6,
+    "categories": 182,
+    "categoriesWithoutSection": 2,
+    "productsListed": 7319,
+    "products": 48,
+    "productsWithPrice": 37,
+    "productsPriceOnRequest": 11,
+    "productsDiscounted": 0,
+    "productsWithoutImages": 0,
+    "productsWithoutSection": 0,
+    "images": 161,
+    "posts": 5,
+    "pages": 6,
+    "redirects": 562,
+    "availability_unknown": 36,
+    "availability_on_order": 12
+  },
+  "unmappedCategories": [
+    {
+      "id": "cat-284",
+      "name": "Разпродажба",
+      "sourceUrl": "https://m2-bg.com/bg/284/razprodajba.htm"
+    },
+    {
+      "id": "cat-36",
+      "name": "Промоции",
+      "sourceUrl": "https://m2-bg.com/bg/36/promocii.htm"
+    }
+  ],
+  "warnings": [
+    "Вътрешни връзки в текстовете без нов адрес (оставени към m2-bg.com): /bg/blog-23-kakva-nastilka-e-nai-podhodqsta-pri-podovo-otoplenie-v-apartament.htm, /bg/blog-28-stenni-oblicovki-murso-obemni-paneli-kamyk-i-modulni-steni.htm, /bg/blog-38-stenni-oblicovki-koi-panel-za-koq-stena.htm, /bg/item/3070/x.htm, /bg/item/3072/x.htm, /bg/item/3073/x.htm, /bg/item/4097/kasa-za-plyzgasta-interiorna-vrata.htm, /bg/item/4103/kasa-za-interiorna-vrata-reguliruema-top-bez-falc.htm, /bg/item/4096/kasa-za-interiorna-vrata-stok-bez-falc.htm, /bg/item/4095/kasa-za-interiorna-vrata-reguliruema-top-s-falc.htm, /bg/item/4102/kasa-za-interiorna-vrata-reguliruema-s-obraten-falc.htm, /bg/item/4105/kasa-za-interiorna-vrata-supreme-reguliruema-bez-falc.htm, /bg/item/12636/form-at-wood-hexago-cm-a-akustichen-dyrven-panel.htm, /bg/item/12641/form-at-wood-impressions-3d-dyrven-stenen-panel.htm, /bg/item/12644/form-at-wood-sol-3d-dyrven-stenen-panel.htm, /bg/item/12642/form-at-wood-arch-3d-dyrven-stenen-panel.htm, /bg/item/12647/form-at-wood-diamond-3d-dyrven-stenen-panel.htm, /bg/item/12648/form-at-wood-pyramid-3d-dyrven-stenen-panel.htm, /bg/item/11159/grohtherm-smartcontrol-termostat-za-vgrajdane-za-3-izvoda-29121000.htm, /bg/item/11134/grohthem-smartcontrol-termostat-za-vgrajdane-za-vana-dush-29119000.htm, /bg/item/11223/rapido-smartbox-tqlo-za-vgrajdane-35600000.htm, /bg/item/9140/cotto-d-este-pura-120-278-6-5mm.htm, /bg/item/6444/roca-aquos-svryh-plosko-dush-korito-120-80-2-8-ot-stonex-v-cvqt-white-ap6014b032001100.htm, /bg/item/5259/hansgrohe-raindrain-flex-lineen-sifon-900mm-hrom-56045000.htm, /bg/item/4482/pervaz-za-pvc-nastilki-mek-doellken-wlk-50.htm, /bg/item/4578/pervaz-hdps-arstyl-il10-led.htm, /bg/item/4518/pervaz-hdps-wallstyl-fd22.htm, /bg/item/4471/pervaz-cubu-hamburger-style-80.htm, /bg/item/4476/pervaz-cubu-flex-life-60.htm, /bg/item/10248/skrita-kasa-baranski-premium-discreet.htm …",
+    "444 продукта показват и втора цена „за пакет“ — моделът Price пази само една; записана е основната (обикновено за м²)."
+  ],
+  "failedUrls": [],
+  "samples": {
+    "floors": {
+      "cached": 458,
+      "fetchedExtra": 0,
+      "selected": 8
+    },
+    "walls": {
+      "cached": 106,
+      "fetchedExtra": 0,
+      "selected": 8
+    },
+    "bath": {
+      "cached": 0,
+      "fetchedExtra": 8,
+      "selected": 8
+    },
+    "doors": {
+      "cached": 62,
+      "fetchedExtra": 0,
+      "selected": 8
+    },
+    "outdoor": {
+      "cached": 28,
+      "fetchedExtra": 0,
+      "selected": 8
+    },
+    "pro": {
+      "cached": 8,
+      "fetchedExtra": 0,
+      "selected": 8
+    }
+  }
+}

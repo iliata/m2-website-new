@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<title>М2 Флорингс — каталог Подове</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.pg{font-family:'Onest','Manrope',system-ui,sans-serif;color:#241A1C;background:#F7F4F2;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5;overflow:hidden}
+.pg *{box-sizing:border-box}
+.pg h1,.pg h2,.pg h3,.pg p{margin:0}
+.pg button,.pg select{font-family:inherit}
+.wrap{max-width:1352px;margin:0 auto;padding:0 44px}
+.h2{font-size:clamp(30px,3.4vw,46px);line-height:1.06;font-weight:400;letter-spacing:-.025em}
+.lbl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#6B5F61;font-weight:500}
+.mute{color:#6B5F61}
+.hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 28px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:500;letter-spacing:-.01em}
+.logo span{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:#7A1F2E;color:#fff;font-size:16px;font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:4px 8px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-size:16px;transition:background .25s}
+.hd-o .nav a:hover{background:rgba(255,255,255,.16)}.hd-s .nav a:hover{background:#EFE3E2}
+.tools{display:flex;align-items:center;gap:6px}
+.ic{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:inherit;cursor:pointer;font-size:15px;padding:0 6px;transition:background .25s}
+.hd-o .ic:hover{background:rgba(255,255,255,.16)}.hd-s .ic:hover{background:#EFE3E2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;border-radius:999px;font-size:16px;font-weight:500;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn-p{background:#7A1F2E;color:#fff}.btn-p:hover{background:#5C1421;color:#fff}
+.btn-w{background:#fff;color:#241A1C}.btn-w:hover{background:#F1E4E2;color:#241A1C}
+.btn-g{border-color:rgba(255,255,255,.75);color:#fff;background:transparent}.btn-g:hover{background:rgba(255,255,255,.16);color:#fff}
+.btn-o{border-color:#241A1C;color:#241A1C;background:transparent}.btn-o:hover{background:#241A1C;color:#fff}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #D6CAC8;background:#fff;font-size:15px;cursor:pointer;color:#241A1C;transition:background .2s,border-color .2s,color .2s}
+.chip:hover{border-color:#241A1C}
+.chip[aria-pressed="true"]{background:#241A1C;border-color:#241A1C;color:#fff}
+.sw{display:block;width:48px;height:48px;border-radius:999px;border:0;padding:0;cursor:pointer;background-image:url(/_blob/29a1fe550f57c01900eba7b9a71bd6af);background-size:1200% 1200%;background-repeat:no-repeat;outline:1px solid rgba(36,26,28,.18);outline-offset:0;transition:outline-offset .2s}
+.sw[aria-pressed="true"]{outline:2px solid #241A1C;outline-offset:3px}
+.pk{background-image:url(/_blob/29a1fe550f57c01900eba7b9a71bd6af);background-size:300% 300%;background-repeat:no-repeat}
+.rm{background-image:url(/_blob/ecd29c6004db7523a0e1546128f10d2a);background-size:100% 500%;background-repeat:no-repeat;transition:background-position 0s}
+.ct{background-image:url(/_blob/a8639741f50d10f2cb05f78a9a35a264);background-size:500% auto;background-repeat:no-repeat}
+.zoom{overflow:hidden}.zoom .im{transition:transform 1s cubic-bezier(.2,.7,.2,1)}.zoom:hover .im{transform:scale(1.045)}
+.arr{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:1px solid #D6CAC8;transition:background .25s,color .25s,border-color .25s;flex:none}
+a:hover .arr{background:#7A1F2E;border-color:#7A1F2E;color:#fff}
+.lnk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;border-bottom:1px solid transparent}
+.lnk:hover{color:#7A1F2E}
+.card-t{font-size:17px;font-weight:500;letter-spacing:-.01em}
+.tag{position:absolute;left:14px;top:14px;padding:5px 11px;border-radius:999px;background:#241A1C;color:#fff;font-size:12px;font-weight:500;letter-spacing:.02em}
+.tag-s{background:#7A1F2E}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.up{animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.12s}.d2{animation-delay:.26s}.d3{animation-delay:.4s}.d4{animation-delay:.6s}
+@keyframes drift{from{transform:scale(1.09)}to{transform:scale(1)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(122,31,46,.45)}100%{box-shadow:0 0 0 14px rgba(122,31,46,0)}}
+.ft a{display:flex;align-items:center;min-height:36px;color:#D9CCCD}.ft a:hover{color:#fff}
+@media(max-width:700px){.wrap{padding:0 20px}.hs b{display:none}}
+@media(prefers-reduced-motion:reduce){.up,.drift{animation:none!important}.zoom .im{transition:none}}
+</style>
+</helmet>
+<div class="pg">
+<div class="wrap" style="padding-top: 22px; padding-bottom: 22px"><header class="hd hd-s" style="color: #241A1C">
+<a class="logo" href="Main.dc.html" aria-label="М2 Флорингс, начало"><span>m²</span>Флорингс</a>
+<nav class="nav" aria-label="Основно меню">
+<a href="Katalog.dc.html">Продукти</a>
+<a href="Main.dc.html#stai">Помещения</a>
+<a href="Main.dc.html#vizualizator">Визуализатор</a>
+<a href="Main.dc.html#shourum">Шоурум</a>
+</nav>
+<div class="tools">
+<button class="ic" type="button" aria-label="Търсене"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.8-3.8"></path></svg></button>
+<button class="ic" type="button" aria-label="Език: български, смяна на английски">BG / EN</button>
+<button class="ic" type="button" aria-label="Моята стая, запазени продукти"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.600 12 20 12 20z"></path></svg></button>
+</div>
+</header></div>
+<section class="wrap" style="margin-top: 36px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 56px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<nav aria-label="Път" class="mute" style="font-size: 14px; display: flex; gap: 8px; align-items: center"><a class="lnk" href="Main.dc.html" style="font-weight: 400">Начало</a><span aria-hidden="true">›</span><span>Подове</span></nav>
+<h1 class="up" style="font-size: clamp(44px, 5.4vw, 76px); line-height: 1; font-weight: 400; letter-spacing: -.035em">Подове</h1>
+</div>
+<p class="mute up d1" style="max-width: 460px">Ламинат, паркет и винил за всяка стая. Филтрирайте по това как живеете, а не по технически класове.</p>
+</section>
+
+<section class="wrap" style="margin-top: 40px; display: flex; flex-direction: column; gap: 18px">
+<div role="group" aria-label="Вид под" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ types }}" as="t" hint-placeholder-count="4"><button class="chip" type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 16px 0; border-top: 1px solid #E2D8D6; border-bottom: 1px solid #E2D8D6">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px">
+<div role="group" aria-label="Подходящ за" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ flags }}" as="f" hint-placeholder-count="3"><button class="chip" type="button" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for></div>
+<div role="group" aria-label="Цвят" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><sc-for list="{{ tones }}" as="t" hint-placeholder-count="4"><button class="chip" type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 999px; border: 1px solid rgba(36,26,28,.25); background: {{ t.color }}"></span>{{ t.label }}</button></sc-for></div>
+</div>
+<div style="display: flex; align-items: center; gap: 20px"><p aria-live="polite" class="mute">{{ countText }}</p>
+<label style="display: inline-flex; align-items: center; gap: 10px; font-size: 15px">Подреди<select onChange="{{ onSort }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #D6CAC8; background: #fff; font-size: 15px; color: #241A1C"><option value="rec">Препоръчани</option><option value="asc">Цена: ниска към висока</option><option value="desc">Цена: висока към ниска</option></select></label></div>
+</div>
+</section>
+
+<section class="wrap" style="margin-top: 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 44px 24px">
+<sc-for list="{{ first }}" as="p" hint-placeholder-count="4"><a class="zoom" href="Produkt.dc.html" style="display: flex; flex-direction: column; gap: 14px">
+<div style="position: relative; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; background: #fff"><div class="im pk" role="img" aria-label="{{ p.alt }}" style="width: 100%; height: 100%; background-position: {{ p.pos }}"></div><sc-if value="{{ p.hasTag }}" hint-placeholder-val="{{ false }}"><span class="tag" style="background: {{ p.tagBg }}">{{ p.tag }}</span></sc-if></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><div><p class="card-t">{{ p.name }}</p><p class="mute" style="font-size: 14px">{{ p.meta }}</p></div><p style="font-size: 16px; white-space: nowrap">{{ p.price }} €/м²</p></div>
+</a></sc-for>
+<sc-if value="{{ showPromo }}" hint-placeholder-val="{{ true }}">
+<a class="zoom" href="Main.dc.html#vizualizator" style="grid-column: span 2; position: relative; border-radius: 18px; overflow: hidden; min-height: 380px; display: flex; align-items: flex-end; color: #fff">
+<div class="im rm" role="img" aria-label="Всекидневна със син диван и светъл дъбов под" style="position: absolute; inset: 0; background-size: cover; background-position: 50% 26%"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,14,12,0) 40%, rgba(28,14,12,.7) 100%)"></div>
+<div style="position: relative; padding: 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; width: 100%"><p style="font-size: 28px; line-height: 1.1; letter-spacing: -.02em; max-width: 360px">Не сте сигурни за цвета? Вижте го във вашата стая.</p><span class="btn btn-w"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path><path d="M4 7.500l8 4.500 8-4.500M12 12v9"></path></svg> Към визуализатора</span></div>
+</a>
+</sc-if>
+<sc-for list="{{ rest }}" as="p" hint-placeholder-count="8"><a class="zoom" href="Produkt.dc.html" style="display: flex; flex-direction: column; gap: 14px">
+<div style="position: relative; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; background: #fff"><div class="im pk" role="img" aria-label="{{ p.alt }}" style="width: 100%; height: 100%; background-position: {{ p.pos }}"></div><sc-if value="{{ p.hasTag }}" hint-placeholder-val="{{ false }}"><span class="tag" style="background: {{ p.tagBg }}">{{ p.tag }}</span></sc-if></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><div><p class="card-t">{{ p.name }}</p><p class="mute" style="font-size: 14px">{{ p.meta }}</p></div><p style="font-size: 16px; white-space: nowrap">{{ p.price }} €/м²</p></div>
+</a></sc-for>
+</div>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 72px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; background: #EFE3E2; border-radius: 22px"><p style="font-size: 26px; letter-spacing: -.02em">Нямаме под с точно тази комбинация.</p><p class="mute">Махнете един от филтрите или ни се обадете, често имаме още модели в шоурума.</p><button class="btn btn-p" type="button" onClick="{{ reset }}">Изчистете филтрите</button></div>
+</sc-if>
+</section>
+
+<section class="wrap" style="margin-top: 96px">
+<div style="background: #EFE3E2; border-radius: 22px; padding: clamp(28px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px">
+<div style="max-width: 560px; display: flex; flex-direction: column; gap: 10px"><h2 class="h2" style="font-size: clamp(26px, 2.6vw, 36px)">В каталога има хиляди подове. Не е нужно да ги гледате всичките.</h2><p class="mute">Отговорете на три въпроса за стаята и ще ви покажем само подходящите.</p></div>
+<a class="btn btn-p" href="Main.dc.html">Помощник за избор <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</section>
+<footer class="ft" style="background: #241A1C; color: #fff; margin-top: 120px">
+<div class="wrap" style="padding-top: 72px; padding-bottom: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px 72px; justify-content: space-between">
+<div style="flex: 1 1 260px; max-width: 360px; display: flex; flex-direction: column; gap: 18px">
+<a class="logo" href="Main.dc.html" style="color: #fff; min-height: 44px"><span>m²</span>Флорингс</a>
+<p style="color: #D9CCCD; font-size: 15px">Подове, стени, врати и баня от директен вносител. Със собствен склад и монтажни екипи.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px"><p class="lbl" style="color: #B9A9AB; margin-bottom: 10px">Продукти</p><a href="Katalog.dc.html">Подове</a><a href="#">Стени</a><a href="#">Врати</a><a href="#">Баня</a><a href="#">Навън</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><p class="lbl" style="color: #B9A9AB; margin-bottom: 10px">Услуги</p><a href="#">Монтаж</a><a href="#">Доставка</a><a href="#">3D проектиране</a><a href="#">Оглед на място</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><p class="lbl" style="color: #B9A9AB; margin-bottom: 10px">Фирмата</p><a href="#">За нас</a><a href="#">Обекти</a><a href="#">Блог</a><a href="#">Контакти</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><p class="lbl" style="color: #B9A9AB; margin-bottom: 10px">Шоурум</p><p style="color: #D9CCCD; font-size: 15px; line-height: 1.9">[АДРЕС НА ШОУРУМА]<br>[РАБОТНО ВРЕМЕ]<br>[ТЕЛЕФОН]</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-top: 64px; padding-top: 24px; border-top: 1px solid #4A3B3E; color: #B9A9AB; font-size: 14px"><span>© 2026 М2 Флорингс</span><span>Политика за поверителност · Общи условия</span></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+state = { type: 'all', flags: {}, tone: null, sort: 'rec' };
+renderVals() {
+const s = this.state;
+const DATA = [{"pos": "0% 0%", "name": "Дъб Натурал", "type": "lam", "meta": "Ламинат · 8 мм", "priceN": 24.9, "price": "24,90", "tone": "nat", "flags": ["pets", "heat"], "tag": "", "hasTag": false, "tagBg": "#241A1C", "alt": "Три дъски от Дъб Натурал"}, {"pos": "50% 0%", "name": "Дъб Скандинавски", "type": "lam", "meta": "Ламинат · 10 мм", "priceN": 31.9, "price": "31,90", "tone": "light", "flags": ["pets", "heat"], "tag": "Ново", "hasTag": true, "tagBg": "#241A1C", "alt": "Три дъски от Дъб Скандинавски"}, {"pos": "100% 0%", "name": "Дъб Меден", "type": "par", "meta": "Трислоен паркет · 14 мм", "priceN": 68.0, "price": "68,00", "tone": "nat", "flags": ["heat"], "tag": "", "hasTag": false, "tagBg": "#241A1C", "alt": "Три дъски от Дъб Меден"}, {"pos": "0% 50%", "name": "Дъб Опушен", "type": "par", "meta": "Трислоен паркет · 14 мм", "priceN": 74.0, "price": "74,00", "tone": "dark", "flags": ["heat"], "tag": "", "hasTag": false, "tagBg": "#241A1C", "alt": "Три дъски от Дъб Опушен"}, {"pos": "50% 50%", "name": "Дъб Пепел", "type": "vin", "meta": "Винил SPC · 5 мм", "priceN": 38.9, "price": "38,90", "tone": "grey", "flags": ["water", "pets", "heat"], "tag": "", "hasTag": false, "tagBg": "#241A1C", "alt": "Три дъски от Дъб Пепел"}, {"pos": "100% 50%", "name": "Орех Класик", "type": "lam", "meta": "Ламинат · 8 мм", "priceN": 26.9, "price": "26,90", "tone": "dark", "flags": ["pets"], "tag": "", "hasTag": false, "tagBg": "#241A1C", "alt": "Три дъски от Орех Класик"}, {"pos": "0% 100%", "name": "Дъб Графит", "type": "vin", "meta": "Винил SPC · 5 мм", "priceN": 41.9, "price": "41,90", "tone": "dark", "flags": ["water", "pets", "heat"], "tag": "Ново", "hasTag": true, "tagBg": "#241A1C", "alt": "Три дъски от Дъб Графит"}, {"pos": "50% 100%", "name": "Дъб Крем", "type": "lam", "meta": "Ламинат · 12 мм", "priceN": 35.9, "price": "35,90", "tone": "light", "flags": ["pets", "heat"], "tag": "", "hasTag": false, "tagBg": "#241A1C", "alt": "Три дъски от Дъб Крем"}, {"pos": "100% 100%", "name": "Дъб Пясък", "type": "vin", "meta": "Винил SPC · 4,5 мм", "priceN": 34.9, "price": "34,90", "tone": "light", "flags": ["water", "pets", "heat"], "tag": "−20%", "hasTag": true, "tagBg": "#7A1F2E", "alt": "Три дъски от Дъб Пясък"}, {"pos": "0% 0%", "name": "Дъб Рустик", "type": "par", "meta": "Трислоен паркет · 14 мм", "priceN": 79.0, "price": "79,00", "tone": "nat", "flags": ["heat"], "tag": "", "hasTag": false, "tagBg": "#241A1C", "alt": "Три дъски от Дъб Рустик"}, {"pos": "50% 0%", "name": "Ясен Бял", "type": "lam", "meta": "Ламинат · 8 мм", "priceN": 22.9, "price": "22,90", "tone": "light", "flags": [], "tag": "−15%", "hasTag": true, "tagBg": "#7A1F2E", "alt": "Три дъски от Ясен Бял"}, {"pos": "50% 50%", "name": "Дъб Сребрист", "type": "lam", "meta": "Ламинат · 10 мм", "priceN": 29.9, "price": "29,90", "tone": "grey", "flags": ["pets", "heat"], "tag": "", "hasTag": false, "tagBg": "#241A1C", "alt": "Три дъски от Дъб Сребрист"}];
+const TY = [['all','Всички'],['lam','Ламинат'],['par','Паркет'],['vin','Винил SPC']];
+const FL = [['water','За кухня и баня'],['pets','С домашни любимци'],['heat','С подово отопление']];
+const TN = [['light','Светъл','#E6D8C4'],['nat','Естествен','#CDAA7D'],['dark','Тъмен','#6E4E38'],['grey','Сив','#B9B1A8']];
+const types = TY.map(([id, label]) => ({ label, on: String(s.type === id), pick: () => this.setState({ type: id }) }));
+const flags = FL.map(([id, label]) => ({ label, on: String(!!s.flags[id]), pick: () => this.setState({ flags: Object.assign({}, s.flags, { [id]: !s.flags[id] }) }) }));
+const tones = TN.map(([id, label, color]) => ({ label, color, on: String(s.tone === id), pick: () => this.setState({ tone: s.tone === id ? null : id }) }));
+let list = DATA.filter((p) => (s.type === 'all' || p.type === s.type) && (!s.tone || p.tone === s.tone) && FL.every((f) => !s.flags[f[0]] || p.flags.indexOf(f[0]) >= 0));
+if (s.sort === 'asc') list = list.slice().sort((a, b) => a.priceN - b.priceN);
+if (s.sort === 'desc') list = list.slice().sort((a, b) => b.priceN - a.priceN);
+const n = list.length;
+return { types, flags, tones, first: list.slice(0, 4), rest: list.slice(4), showPromo: n >= 4, empty: n === 0,
+countText: n === 1 ? '1 продукт' : n + ' продукта',
+onSort: (e) => this.setState({ sort: e.target.value }),
+reset: () => this.setState({ type: 'all', flags: {}, tone: null }) };
+}
+}
+</script>
+</body>
+</html>
