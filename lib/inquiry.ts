@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Запитванията (Фаза 4, решение 9). Всяко запитване се пази в Supabase Storage (ЕС, частно хранилище „zapitvania“:
  * inquiry.json + картинките) и се праща по имейл през Brevo. Без четирите ключа (docs/ACCOUNTS.md) нищо не се праща:
  * формата е „Демо“. Тук няма нищо от Anthropic / Claude API.
@@ -31,6 +31,24 @@ export const BUCKET = "zapitvania";
 export const MAX_PICTURES = 6;
 const MAX_PICTURE_BYTES = 1_500_000;
 const JPEG = "data:image/jpeg;base64,";
+
+/**
+ * Скритото поле срещу роботи (преглед В8): човек не го вижда и не го попълва. Ограничението на броя заявки
+ * (Cloudflare Turnstile или подобно) е задача за пускането на живо — DECISIONS.md.
+ */
+export const HONEYPOT = "website";
+
+export function isBot(body: unknown): boolean {
+  if (!body || typeof body !== "object") return false;
+  const v = (body as Record<string, unknown>)[HONEYPOT];
+  return typeof v === "string" && v.trim() !== "";
+}
+
+/** Наистина ли е JPEG: първите байтове са FF D8 FF, а не само „data:image/jpeg“ отпред */
+function isJpeg(dataUrl: string): boolean {
+  const head = Buffer.from(dataUrl.slice(JPEG.length, JPEG.length + 4), "base64");
+  return head.length >= 3 && head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff;
+}
 
 const env = () => ({
   url: process.env.SUPABASE_URL?.replace(/\/$/, ""),
@@ -73,7 +91,7 @@ export function parseInquiry(body: unknown): ParseResult {
   if (inquiry.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inquiry.email)) return { ok: false, error: "email" };
   if (inquiry.pictures.length > MAX_PICTURES) return { ok: false, error: "tooBig" };
   for (const p of inquiry.pictures) {
-    if (!p.startsWith(JPEG)) return { ok: false, error: "bad" };
+    if (!p.startsWith(JPEG) || !isJpeg(p)) return { ok: false, error: "bad" };
     if (((p.length - JPEG.length) * 3) / 4 > MAX_PICTURE_BYTES) return { ok: false, error: "tooBig" };
   }
   return { ok: true, inquiry };

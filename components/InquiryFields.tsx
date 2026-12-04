@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 /**
  * Полетата на запитването и изпращането към /api/zapitvane (Фаза 4, решение 9).
  * Ползва се от страницата на продукта и от „Моята стая“. Без ключовете (docs/ACCOUNTS.md) е „Демо“.
@@ -50,6 +50,7 @@ export function InquiryFields({
           pictures: fd.get("attach") === "on" ? pictures : [],
           pro,
           page: window.location.pathname + window.location.search,
+          website: get("website"),
         }),
       });
       const j = (await r.json().catch(() => ({}))) as { ok?: boolean; demo?: boolean; error?: keyof typeof t.errors };
@@ -71,6 +72,13 @@ export function InquiryFields({
 
   return (
     <form className="grid grid-cols-2 gap-4 max-sm:grid-cols-1" onSubmit={submit} noValidate data-bar-hide>
+      {/* скритото поле срещу роботи (преглед В8); името съвпада с HONEYPOT в lib/inquiry.ts */}
+      <div aria-hidden="true" className="sr-only">
+        <label>
+          {t.honeypot}
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+        </label>
+      </div>
       {!live && (
         <p className="col-span-full text-small text-fg-secondary">
           <span className="tag static mr-2 inline-block bg-wine">{t.demo.tag}</span>
