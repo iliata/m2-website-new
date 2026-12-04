@@ -677,20 +677,6 @@
 @media (prefers-reduced-motion: reduce) {
   .up,
   .drift,
-  /* На телефон точката е малка с бяла рамка, а целта за пръст остава 44 px (бутонът е прозрачен). */
-  @media (max-width: 700px) {
-    .pin {
-      background: transparent;
-      box-shadow: none;
-    }
-    .pin .pin-dot {
-      outline: var(--m2-pin-ring) solid var(--m2-surface);
-    }
-    .pin[aria-pressed="true"] .pin-dot {
-      background: var(--m2-surface);
-      outline-color: var(--m2-wine);
-    }
-  }
   .pin-dot {
     animation: none !important;
   }
