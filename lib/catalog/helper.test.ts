@@ -53,6 +53,31 @@ describe("helperResults (решение 12, Фаза 3)", () => {
     expect(r.almost.map((m) => [m.series.id, m.unknown])).toEqual([["maybe", ["колко е издръжлив"]]]);
   });
 
+  it("„Почти подходящи“ се показват винаги, и при 6+ сигурни (преглед В4)", () => {
+    const sure = Array.from({ length: 7 }, (_, i) => s(`sure${i}`, { ...rooms("hol"), ...dur("family") }));
+    const r = helperResults([...sure, s("maybe", rooms("hol"))], { room: "hol", needs: ["kids"] });
+    expect(r.matches).toHaveLength(7);
+    expect(r.almost.map((m) => m.series.id)).toEqual(["maybe"]);
+  });
+
+  it("2+ неизвестни или нищо сигурно → най-отдолу, с „без пълна информация“, не изчезват (преглед В4)", () => {
+    const all = [
+      s("one", rooms("hol")), // не знаем издръжливостта
+      s("none", {}), // не знаем нито стаята, нито издръжливостта
+    ];
+    const r = helperResults(all, { room: "hol", needs: ["kids"], tone: "dark" });
+    // „one“: не знаем издръжливостта и цвета (2); „none“: стаята, издръжливостта и цвета (3)
+    expect(r.almost.map((m) => [m.series.id, m.partial])).toEqual([
+      ["one", true],
+      ["none", true],
+    ]);
+    const r1 = helperResults(all, { room: "hol", needs: ["kids"] });
+    expect(r1.almost.map((m) => [m.series.id, m.partial])).toEqual([
+      ["one", false],
+      ["none", true],
+    ]);
+  });
+
   it("тонът се проверява по сигурния тон на вариантите", () => {
     const all = [s("dark", rooms("hol"), "dark"), s("light", rooms("hol"), "light")];
     expect(helperResults(all, { room: "hol", needs: [], tone: "dark" }).matches.map((m) => m.series.id)).toEqual(["dark"]);

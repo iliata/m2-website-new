@@ -38,9 +38,12 @@ export interface CatalogQuery {
   tarsi?: string;
   podredi: Sort;
   stranitsa: number;
-  /** Показва и продуктите без информация за този филтър */
-  bezInfo?: UnknownKey;
+  /** Показва и продуктите без информация за този филтър; "vse" — тези без информация за 2+ филтъра (преглед В4) */
+  bezInfo?: BezInfo;
 }
+
+/** „vse“ = без пълна информация (не знаем за 2 или повече от избраните филтри) */
+export type BezInfo = UnknownKey | "vse";
 
 type Params = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)?.trim() || undefined;
@@ -51,7 +54,7 @@ export function parseQuery(params: Params): CatalogQuery {
   const room = one(params.pomeshtenie) as RoomKey | undefined;
   const sort = one(params.podredi);
   const page = Number(one(params.stranitsa));
-  const bez = one(params["bez-info"]) as UnknownKey | undefined;
+  const bez = one(params["bez-info"]) as BezInfo | undefined;
   const pokritie = one(params.pokritie) as FinishId | undefined;
   const forma = one(params.forma) as TileShape | undefined;
   return {
@@ -66,7 +69,7 @@ export function parseQuery(params: Params): CatalogQuery {
     tarsi: one(params.tarsi)?.slice(0, 80),
     podredi: sort === "asc" || sort === "desc" ? sort : "rec",
     stranitsa: Number.isInteger(page) && page > 1 ? Math.min(page, 400) : 1,
-    bezInfo: bez && ([...FLAG_IDS, "ton", "pomeshtenie", "forma"] as string[]).includes(bez) ? bez : undefined,
+    bezInfo: bez && ([...FLAG_IDS, "ton", "pomeshtenie", "forma", "vse"] as string[]).includes(bez) ? bez : undefined,
   };
 }
 
@@ -192,6 +195,10 @@ export interface CatalogResult {
   unknown: { key: UnknownKey; count: number }[];
   /** Сериите без информация, които са показани заради `bez-info` */
   shownUnknown: Set<string>;
+  /** Колко серии са без информация за 2+ активни филтъра (преглед В4); 0, когато вече са показани */
+  partialCount: number;
+  /** Показаните „без пълна информация“ (`bez-info=vse`) — най-отдолу */
+  shownPartial: Set<string>;
 }
 
 export function runQuery(all: Series[], q: CatalogQuery, categoryOf: CategoryOf): CatalogResult {
@@ -200,6 +207,7 @@ export function runQuery(all: Series[], q: CatalogQuery, categoryOf: CategoryOf)
   const unknownCount = new Map<UnknownKey, number>();
   const shownUnknown = new Set<string>();
   const extra: Series[] = [];
+  const partial: Series[] = [];
   for (const s of hard) {
     const soft = softMatches(s, q);
     if (soft.some(([, m]) => m === "no")) continue;
@@ -208,7 +216,7 @@ export function runQuery(all: Series[], q: CatalogQuery, categoryOf: CategoryOf)
       matched.push(s);
       continue;
     }
-    // броим само ако не знаем за точно един филтър — иначе връзката „покажи ги“ не би ги показала
+    // не знаем за един филтър → бележка „без информация за …“ за него
     if (unknown.length === 1) {
       const key = unknown[0][0];
       unknownCount.set(key, (unknownCount.get(key) ?? 0) + 1);
@@ -216,11 +224,13 @@ export function runQuery(all: Series[], q: CatalogQuery, categoryOf: CategoryOf)
         extra.push(s);
         shownUnknown.add(s.id);
       }
-    }
+    } else partial.push(s); // за 2+ — „без пълна информация“, най-отдолу (преглед В4)
   }
   matched.sort((a, b) => compare(a, b, q.podredi));
   extra.sort((a, b) => compare(a, b, q.podredi));
-  const list = [...matched, ...extra];
+  partial.sort((a, b) => compare(a, b, q.podredi));
+  const showPartial = q.bezInfo === "vse";
+  const list = [...matched, ...extra, ...(showPartial ? partial : [])];
   const shown = list.slice(0, q.stranitsa * PAGE_SIZE);
   return {
     total: list.length,
@@ -228,6 +238,8 @@ export function runQuery(all: Series[], q: CatalogQuery, categoryOf: CategoryOf)
     hasMore: list.length > shown.length,
     unknown: [...unknownCount].filter(([k]) => k !== q.bezInfo).map(([key, count]) => ({ key, count })),
     shownUnknown,
+    partialCount: showPartial ? 0 : partial.length,
+    shownPartial: new Set(showPartial ? partial.map((s) => s.id) : []),
   };
 }
 

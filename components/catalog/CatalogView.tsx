@@ -363,7 +363,7 @@ export function CatalogView({
                       series={s}
                       variant={v}
                       href={seriesHref(s, tree, query.ton ? v : undefined)}
-                      unknownNote={result.shownUnknown.has(s.id) ? catalogText.unknownTag : undefined}
+                      unknownNote={result.shownPartial.has(s.id) ? catalogText.partialTag : result.shownUnknown.has(s.id) ? catalogText.unknownTag : undefined}
                       priority={i < 4}
                     />
                   </Fragment>
@@ -382,7 +382,7 @@ export function CatalogView({
             </div>
           )}
 
-          {(result.hasMore || result.unknown.length > 0) && (
+          {(result.hasMore || result.unknown.length > 0 || result.partialCount > 0) && (
             <div className="mt-12 flex flex-col items-center gap-5 text-center">
               {result.hasMore && (
                 <Link className="btn btn-o" href={queryHref(base, query, { stranitsa: query.stranitsa + 1, bezInfo: query.bezInfo })} scroll={false}>
@@ -397,6 +397,14 @@ export function CatalogView({
                   </Link>
                 </p>
               ))}
+              {result.partialCount > 0 && (
+                <p className="text-fg-secondary">
+                  {catalogText.partialNote(result.partialCount)}.{" "}
+                  <Link className="lnk text-fg" href={queryHref(base, query, { bezInfo: "vse" })}>
+                    {catalogText.unknownShow} <ArrowIcon />
+                  </Link>
+                </p>
+              )}
             </div>
           )}
         </section>

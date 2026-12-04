@@ -63,6 +63,29 @@ describe("runQuery", () => {
     expect(shown.unknown).toEqual([]);
   });
 
+  it("2+ неизвестни филтъра: не изчезват — броят се и се показват най-отдолу (преглед В4)", () => {
+    const heat = { underfloorHeating: { value: true, source: "table" as const, confident: true } };
+    const all = [
+      s("sure", { characteristics: heat, variants: [v("a", { tone: tone("light") })] }),
+      s("one", { characteristics: heat }), // не знаем само тона
+      s("two"), // не знаем нито отоплението, нито тона
+      s("two-b"),
+    ];
+    const q = parseQuery({ za: "otoplenie", ton: "light" });
+    const r = runQuery(all, q, cat);
+    expect(r.items.map((x) => x.id)).toEqual(["sure"]);
+    expect(r.unknown).toEqual([{ key: "ton", count: 1 }]);
+    expect(r.partialCount).toBe(2);
+
+    expect(parseQuery({ "bez-info": "vse" }).bezInfo).toBe("vse");
+    const shown = runQuery(all, { ...q, bezInfo: "vse" }, cat);
+    expect(shown.items.map((x) => x.id)).toEqual(["sure", "two", "two-b"]);
+    expect([...shown.shownPartial]).toEqual(["two", "two-b"]);
+    expect(shown.partialCount).toBe(0);
+    // бележката за един неизвестен филтър остава
+    expect(shown.unknown).toEqual([{ key: "ton", count: 1 }]);
+  });
+
   it("цвят: да, ако има вариант със сигурен тон; не знаем, ако някой вариант е без сигурен тон", () => {
     const all = [
       s("dark", { variants: [v("a", { tone: tone("dark") })] }),

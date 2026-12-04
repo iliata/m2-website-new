@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { SeriesCard } from "@/components/catalog/SeriesCard";
 import { Footer } from "@/components/Footer";
@@ -26,6 +26,8 @@ export default async function HelperPage({ searchParams }: Props) {
   const params = await searchParams;
   const answers = parseFinder(params);
   const page = Math.max(1, Math.min(50, Number(params.stranitsa) || 1));
+  // „Почти подходящи“ имат свои страници (преглед В4: показват се винаги, нищо не изчезва)
+  const almostPage = Math.max(1, Math.min(200, Number(params.oshte) || 1));
   const tree = new CategoryTree(await catalog.categories());
   let result: ReturnType<typeof helperResults> | null = null;
   if (answers) {
@@ -37,8 +39,12 @@ export default async function HelperPage({ searchParams }: Props) {
     );
   }
   const shown = result?.matches.slice(0, page * PAGE_SIZE) ?? [];
-  const moreParams = new URLSearchParams(Object.entries(params).flatMap(([k, v]) => (typeof v === "string" && k !== "stranitsa" ? [[k, v]] : [])));
+  const keep = (skip: string) => new URLSearchParams(Object.entries(params).flatMap(([k, v]) => (typeof v === "string" && k !== skip ? [[k, v]] : [])));
+  const moreParams = keep("stranitsa");
   moreParams.set("stranitsa", String(page + 1));
+  const almostShown = result?.almost.slice(0, almostPage * PAGE_SIZE) ?? [];
+  const almostParams = keep("oshte");
+  almostParams.set("oshte", String(almostPage + 1));
 
   return (
     <>
@@ -108,13 +114,27 @@ export default async function HelperPage({ searchParams }: Props) {
                     <p className="max-w-measure-xl text-fg-secondary">{helperText.almostNote}</p>
                   </div>
                   <div className="grid-catalog gap-x-6 gap-y-11 max-sm:gap-x-4 max-sm:gap-y-8">
-                    {result.almost.slice(0, PAGE_SIZE).map(({ series, unknown }) => {
+                    {almostShown.map(({ series, unknown, partial }) => {
                       const v = cardVariant(series, answers.tone);
                       return (
-                        <SeriesCard key={series.id} series={series} variant={v} href={seriesHref(series, tree, v)} reason={{ text: helperText.unknown(unknown), sure: false }} />
+                        <SeriesCard
+                          key={series.id}
+                          series={series}
+                          variant={v}
+                          href={seriesHref(series, tree, v)}
+                          reason={{ text: helperText.unknown(unknown), sure: false }}
+                          unknownNote={partial ? catalogText.partialTag : undefined}
+                        />
                       );
                     })}
                   </div>
+                  {result.almost.length > almostShown.length && (
+                    <div className="mt-12 flex justify-center">
+                      <Link className="btn btn-o" href={`/pomoshtnik?${almostParams}`} scroll={false}>
+                        {helperText.more} <ArrowIcon />
+                      </Link>
+                    </div>
+                  )}
                 </div>
               )}
             </>

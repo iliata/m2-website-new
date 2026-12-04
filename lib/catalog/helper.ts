@@ -17,8 +17,6 @@ export interface HelperAnswers {
 
 type Check = { ok: "yes" | "no" | "unknown"; reason?: string; unknownLabel: string };
 
-export const MIN_RESULTS = 6;
-
 function checksFor(s: Series, a: HelperAnswers): Check[] {
   const c = s.characteristics;
   const out: Check[] = [];
@@ -58,8 +56,14 @@ export interface HelperItem {
   why: string;
   /** Какво не знаем (само при „Почти подходящи“) */
   unknown: string[];
+  /** Без пълна информация: не знаем за 2+ условия или нищо не е сигурно (преглед В4) — най-отдолу */
+  partial: boolean;
 }
 
+/**
+ * „Почти подходящи“ се връщат винаги (преглед В4: нищо не изчезва). Редът: не знаем за едно условие → после
+ * „без пълна информация“ (2+ неизвестни или нищо сигурно).
+ */
 export function helperResults(all: Series[], a: HelperAnswers): { matches: HelperItem[]; almost: HelperItem[] } {
   const matches: HelperItem[] = [];
   const almost: HelperItem[] = [];
@@ -68,9 +72,8 @@ export function helperResults(all: Series[], a: HelperAnswers): { matches: Helpe
     if (checks.some((c) => c.ok === "no")) continue;
     const why = checks.filter((c) => c.ok === "yes" && c.reason).map((c) => c.reason!).join(" · ");
     const unknown = checks.filter((c) => c.ok === "unknown").map((c) => c.unknownLabel);
-    if (!unknown.length) matches.push({ series: s, why, unknown });
-    // почти: изпълнява поне едно условие и не знаем най-много за две
-    else if (unknown.length <= 2 && why) almost.push({ series: s, why, unknown });
+    if (!unknown.length) matches.push({ series: s, why, unknown, partial: false });
+    else almost.push({ series: s, why, unknown, partial: unknown.length >= 2 || !why });
   }
   const rank = (x: HelperItem, y: HelperItem) => {
     const ra = recommendedRank(x.series);
@@ -79,6 +82,6 @@ export function helperResults(all: Series[], a: HelperAnswers): { matches: Helpe
     return x.unknown.length - y.unknown.length || x.series.name.localeCompare(y.series.name, "bg");
   };
   matches.sort(rank);
-  almost.sort((x, y) => x.unknown.length - y.unknown.length || rank(x, y));
-  return { matches, almost: matches.length < MIN_RESULTS ? almost : [] };
+  almost.sort((x, y) => Number(x.partial) - Number(y.partial) || x.unknown.length - y.unknown.length || rank(x, y));
+  return { matches, almost };
 }
