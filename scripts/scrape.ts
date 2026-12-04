@@ -95,8 +95,11 @@ const MAIN_PAGE_SLUGS: Record<string, string> = {
   "2": "za-nas",
   "3": "kontakti",
   "6": "uslugi",
+  // правните страници: същите адреси като в менюто долу (content/navigation.ts) — преглед, т. 14
+  "11": "obshti-uslovia",
+  "245": "politika-za-poveritelnost",
 };
-const MAIN_PAGE_SLUG_SET = new Set(["za-nas", "kontakti", "uslugi", "obekti"]);
+const MAIN_PAGE_SLUG_SET = new Set(["za-nas", "kontakti", "uslugi", "obekti", "obshti-uslovia", "politika-za-poveritelnost"]);
 
 // ───────────────────────── отчет ─────────────────────────
 
