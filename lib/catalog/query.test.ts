@@ -105,6 +105,29 @@ describe("runQuery", () => {
     expect(runQuery(all, parseQuery({ kolektsiya: "vera" }), cat).items.map((x) => x.id)).toEqual(["a"]);
     expect(runQuery(all, parseQuery({ tarsi: "aventura" }), cat).items.map((x) => x.id)).toEqual(["a"]);
   });
+
+  it("баня: покритие по нормализираната група (преглед В1)", () => {
+    const all = [
+      s("chrome", { sectionId: "bath", attributes: { Покритие: "хром" } }),
+      s("black", { sectionId: "bath", attributes: { Покритие: "Phantom Black" } }),
+      s("none", { sectionId: "bath" }),
+    ];
+    const q = parseQuery({ pokritie: "cherno" });
+    expect(q.pokritie).toBe("cherno");
+    expect(runQuery(all, q, cat).items.map((x) => x.id)).toEqual(["black"]);
+    expect(parseQuery({ pokritie: "nope" }).pokritie).toBeUndefined();
+    expect(queryHref("/banya", q)).toBe("/banya?pokritie=cherno");
+  });
+
+  it("баня: вид плочка по размера; без размер → „не знаем“, не изчезва", () => {
+    const tile = (id: string, format: Variant["format"]) => s(id, { sectionId: "bath", variants: [v(`${id}-1`, { format })] });
+    const all = [tile("sq", { widthMm: 600, lengthMm: 600 }), tile("long", { widthMm: 200, lengthMm: 1200 }), tile("nosize", {})];
+    const q = parseQuery({ forma: "daska" });
+    const r = runQuery(all, q, cat);
+    expect(r.items.map((x) => x.id)).toEqual(["long"]);
+    expect(r.unknown).toEqual([{ key: "forma", count: 1 }]);
+    expect(queryHref("/banya/plochki", q)).toBe("/banya/plochki?forma=daska");
+  });
 });
 
 describe("карта", () => {

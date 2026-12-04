@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Каталогът като заявка (Фаза 3, решения 3, 5, 6): филтрите идват от адреса, сървърът подбира, подрежда и
  * разделя на страници. Чисти функции — без четене на файлове (данните идват през CatalogSource).
  *
@@ -6,6 +6,7 @@
  * „не знаем“ се брои отделно → „Още N продукта без информация за …“ (допълнение на собственика към решение 3).
  */
 import { slugify } from "@/lib/slug";
+import { FINISH_IDS, type FinishId, finishOf, TILE_SHAPES, type TileShape, tileShapeOf } from "./bath";
 import type { Price, RoomKey, Series, Tone, Variant } from "./types";
 
 export const PAGE_SIZE = 24;
@@ -18,7 +19,7 @@ const ROOMS: RoomKey[] = ["spalnya", "banya", "kabinet", "hol", "kuhnya", "korid
 
 export type Sort = "rec" | "asc" | "desc";
 /** Филтрите, при които може да няма информация */
-export type UnknownKey = FlagId | "ton" | "pomeshtenie";
+export type UnknownKey = FlagId | "ton" | "pomeshtenie" | "forma";
 
 export interface CatalogQuery {
   /** Подкатегория (чип) — slug */
@@ -30,6 +31,10 @@ export interface CatalogQuery {
   pomeshtenie?: RoomKey;
   /** Колекция (вратите) — slug */
   kolektsiya?: string;
+  /** Покритие (банята) — групата */
+  pokritie?: FinishId;
+  /** Вид плочка по размера (банята) */
+  forma?: TileShape;
   tarsi?: string;
   podredi: Sort;
   stranitsa: number;
@@ -47,6 +52,8 @@ export function parseQuery(params: Params): CatalogQuery {
   const sort = one(params.podredi);
   const page = Number(one(params.stranitsa));
   const bez = one(params["bez-info"]) as UnknownKey | undefined;
+  const pokritie = one(params.pokritie) as FinishId | undefined;
+  const forma = one(params.forma) as TileShape | undefined;
   return {
     vid: one(params.vid),
     za,
@@ -54,10 +61,12 @@ export function parseQuery(params: Params): CatalogQuery {
     marka: one(params.marka),
     pomeshtenie: room && ROOMS.includes(room) ? room : undefined,
     kolektsiya: one(params.kolektsiya),
+    pokritie: pokritie && FINISH_IDS.includes(pokritie) ? pokritie : undefined,
+    forma: forma && TILE_SHAPES.includes(forma) ? forma : undefined,
     tarsi: one(params.tarsi)?.slice(0, 80),
     podredi: sort === "asc" || sort === "desc" ? sort : "rec",
     stranitsa: Number.isInteger(page) && page > 1 ? Math.min(page, 400) : 1,
-    bezInfo: bez && ([...FLAG_IDS, "ton", "pomeshtenie"] as string[]).includes(bez) ? bez : undefined,
+    bezInfo: bez && ([...FLAG_IDS, "ton", "pomeshtenie", "forma"] as string[]).includes(bez) ? bez : undefined,
   };
 }
 
@@ -71,6 +80,8 @@ export function queryHref(base: string, q: CatalogQuery, change: Partial<Catalog
   if (next.marka) p.set("marka", next.marka);
   if (next.pomeshtenie) p.set("pomeshtenie", next.pomeshtenie);
   if (next.kolektsiya) p.set("kolektsiya", next.kolektsiya);
+  if (next.pokritie) p.set("pokritie", next.pokritie);
+  if (next.forma) p.set("forma", next.forma);
   if (next.tarsi) p.set("tarsi", next.tarsi);
   if (next.podredi !== "rec") p.set("podredi", next.podredi);
   if (next.bezInfo) p.set("bez-info", next.bezInfo);
@@ -111,6 +122,13 @@ export function roomMatch(s: Series, room: RoomKey): Match {
   return r.value.includes(room) ? "yes" : "no";
 }
 
+/** Вид плочка: не знаем, ако няма размер */
+export function shapeMatch(s: Series, shape: TileShape): Match {
+  const shapes = tileShapeOf(s);
+  if (!shapes) return "unknown";
+  return shapes.includes(shape) ? "yes" : "no";
+}
+
 const norm = (t: string) => t.toLowerCase().replace(/\s+/g, " ").trim();
 export const brandSlug = (b: string) => slugify(b);
 export const collectionSlug = (c: string) => slugify(c);
@@ -123,6 +141,7 @@ function hardMatch(s: Series, q: CatalogQuery, categoryOf: CategoryOf): boolean 
   if (q.vid && !categoryOf(s).includes(q.vid)) return false;
   if (q.marka && (!s.brand || brandSlug(s.brand) !== q.marka)) return false;
   if (q.kolektsiya && (!s.collection || collectionSlug(s.collection) !== q.kolektsiya)) return false;
+  if (q.pokritie && finishOf(s) !== q.pokritie) return false;
   if (q.tarsi) {
     const words = norm(q.tarsi).split(" ");
     const hay = norm([s.name, s.brand, s.collection, ...s.variants.map((v) => `${v.name} ${v.code}`)].filter(Boolean).join(" "));
@@ -136,6 +155,7 @@ function softMatches(s: Series, q: CatalogQuery): [UnknownKey, Match][] {
   const out: [UnknownKey, Match][] = q.za.map((f) => [f, flagMatch(s, f)]);
   if (q.ton) out.push(["ton", toneMatch(s, q.ton)]);
   if (q.pomeshtenie) out.push(["pomeshtenie", roomMatch(s, q.pomeshtenie)]);
+  if (q.forma) out.push(["forma", shapeMatch(s, q.forma)]);
   return out;
 }
 

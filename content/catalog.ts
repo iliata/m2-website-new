@@ -2,6 +2,7 @@
  * Текстовете на каталога и страницата на серия (Фаза 3). Човешки език (правило 2), без измислени факти (правило 3).
  */
 import type { SectionId } from "@/config/sections";
+import type { FinishId, TileShape } from "@/lib/catalog/bath";
 import type { FlagId, UnknownKey } from "@/lib/catalog/query";
 
 /** Кратък текст под заглавието на раздела */
@@ -18,12 +19,27 @@ export const sectionLead: Record<SectionId, string> = {
 export const accessoryCategories = ["podlozhki", "pervazi", "laysni"];
 
 /** Филтрите с всички характеристики (решение 3) — само там, където данните ги имат */
-export const filtersBySection: Record<SectionId, { flags: boolean; tone: boolean; room: boolean; search: boolean; collection: boolean }> = {
+export const filtersBySection: Record<
+  SectionId,
+  {
+    flags: boolean;
+    tone: boolean;
+    room: boolean;
+    search: boolean;
+    collection: boolean;
+    /** „Покритие“ (преглед В1) */
+    finish?: boolean;
+    /** „Вид“ на плочките по размера (преглед В1) */
+    tileShape?: boolean;
+    /** Подвидовете (Смесители, Душове …) и на страницата на целия раздел, не само в категорията */
+    subsOnSection?: boolean;
+  }
+> = {
   floors: { flags: true, tone: true, room: true, search: false, collection: false },
   walls: { flags: false, tone: true, room: false, search: false, collection: false },
   outdoor: { flags: false, tone: true, room: false, search: false, collection: false },
   doors: { flags: false, tone: false, room: false, search: true, collection: true },
-  bath: { flags: false, tone: false, room: false, search: true, collection: false },
+  bath: { flags: false, tone: false, room: false, search: true, collection: false, finish: true, tileShape: true, subsOnSection: true },
   pro: { flags: false, tone: false, room: false, search: true, collection: false },
 };
 
@@ -40,6 +56,28 @@ export const unknownLabels: Record<UnknownKey, string> = {
   otoplenie: "подовото отопление",
   ton: "цвета",
   pomeshtenie: "помещението",
+  forma: "размера",
+};
+
+/** Покритието в Банята — групите (lib/catalog/bath.ts събира 28-те изписвания от данните в тях) */
+export const finishLabels: Record<FinishId, string> = {
+  hrom: "Хром",
+  cherno: "Черно",
+  grafit: "Графит",
+  byalo: "Бяло",
+  sivo: "Сиво",
+  stomana: "Стомана и никел",
+  zlato: "Злато и месинг",
+  "rozovo-zlato": "Розово злато",
+  bronz: "Бронз",
+  darvo: "Дърво",
+};
+
+/** Вид плочка по размера */
+export const tileShapeLabels: Record<TileShape, string> = {
+  kvadratni: "Квадратни",
+  pravoagalni: "Правоъгълни",
+  daska: "Тип дъска (дълги и тесни)",
 };
 
 export const catalogText = {
@@ -50,6 +88,9 @@ export const catalogText = {
   brand: { label: "Марка", any: "Всички марки" },
   room: { label: "Помещение", any: "Всички помещения" },
   collection: { label: "Колекция", any: "Всички колекции" },
+  finish: { label: "Покритие", any: "Всяко покритие" },
+  kind: { label: "Вид", any: "Всички видове" },
+  tileShape: "Вид плочка",
   search: { label: "Търсене в раздела", placeholder: "Име или код на модела", submit: "Търсене" },
   apply: "Покажи",
   sort: {

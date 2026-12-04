@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Каталогът по _start/catalog.html (Фаза 3, решения 2–6). Сървърен компонент: филтрите са връзки и GET форма,
  * работят без JS, адресът може да се сподели.
  */
@@ -10,10 +10,12 @@ import { Header } from "@/components/Header";
 import { ArrowIcon, CubeIcon } from "@/components/icons";
 import { JsonLd } from "@/components/seo/JsonLd";
 import type { SectionConfig } from "@/config/sections";
-import { accessoryCategories, catalogText, filtersBySection, flagLabels, sectionLead, unknownLabels } from "@/content/catalog";
+import { accessoryCategories, catalogText, filtersBySection, finishLabels, flagLabels, sectionLead, tileShapeLabels, unknownLabels } from "@/content/catalog";
 import { roomLabels, toneLabels } from "@/content/characteristics";
 import { placeholderImages } from "@/content/placeholder-images";
+import { FINISH_IDS, finishOf, TILE_SHAPES } from "@/lib/catalog/bath";
 import { leadSentence } from "@/lib/catalog/description";
+import { TILE_CATEGORY } from "@/lib/catalog/parse";
 import {
   brandSlug,
   type CatalogQuery,
@@ -77,14 +79,23 @@ export function CatalogView({
   const roots = tree.roots(section.id).filter((c) => rootCount.get(c.id));
   const mainRoots = roots.filter((c) => !accessoryCategories.includes(c.slug));
   const accRoots = roots.filter((c) => accessoryCategories.includes(c.slug));
-  // подкатегории (Трислоен / Двуслоен …) — само когато са малко и смислени (вратите имат по една на модел)
-  const subs = root ? tree.children(root.id).filter((c) => scope.some((s) => chain(s).includes(c.slug))) : [];
+  // подкатегории (Трислоен / Двуслоен …) — само когато са малко и смислени (вратите имат по една на модел).
+  // В Банята и на страницата на целия раздел: видовете санитария (Смесители, Душове …) — преглед В1.
+  const subsOf = (c: Category) => tree.children(c.id).filter((x) => scope.some((s) => chain(s).includes(x.slug)));
+  const subs = root ? subsOf(root) : show.subsOnSection ? roots.flatMap((r) => { const k = subsOf(r); return k.length >= 2 && k.length <= 20 ? k : []; }) : [];
   const showSubs = subs.length >= 2 && subs.length <= 20;
+  const subCount = (slug: string) => scope.filter((s) => chain(s).includes(slug)).length;
 
   const brands = facet(scope, (s) => s.brand);
   const rooms = show.room ? facet(scope, (s) => (s.characteristics.rooms?.confident ? s.characteristics.rooms.value : null)) : [];
   const collections = show.collection ? facet(scope, (s) => s.collection).filter(([, n]) => n >= 2) : [];
-  const activeFilters = !!(query.za.length || query.ton || query.marka || query.pomeshtenie || query.kolektsiya || query.tarsi || query.vid);
+  // Банята: покритие (групите) и вид плочка (само на страницата на плочките)
+  const finishCounts = show.finish ? new Map(facet(scope, (s) => finishOf(s))) : new Map();
+  const finishes = FINISH_IDS.filter((f) => finishCounts.get(f));
+  const showTileShape = !!show.tileShape && root?.id === TILE_CATEGORY;
+  const activeFilters = !!(
+    query.za.length || query.ton || query.marka || query.pomeshtenie || query.kolektsiya || query.tarsi || query.vid || query.pokritie || query.forma
+  );
 
   const items = result.items;
   const promoAt = ["floors", "walls", "outdoor"].includes(section.id) && items.length >= 4 ? 4 : -1;
@@ -150,16 +161,40 @@ export function CatalogView({
             )}
           </nav>
           {showSubs && (
-            <nav aria-label={`${catalogText.groups.type}: ${root?.name}`} className="chip-row gap-2">
-              <Link className="chip chip-sq" href={queryHref(base, query, { vid: undefined })} aria-current={!query.vid ? "true" : undefined}>
-                {catalogText.all}
-              </Link>
-              {subs.map((c) => (
-                <Link key={c.id} className="chip chip-sq" href={queryHref(base, query, { vid: c.slug })} aria-current={query.vid === c.slug ? "true" : undefined}>
-                  {c.name}
+            <>
+              <nav aria-label={`${catalogText.groups.type}: ${root?.name ?? section.label}`} className={`chip-row gap-2 ${show.subsOnSection ? "max-sm:hidden" : ""}`}>
+                <Link className="chip chip-sq" href={queryHref(base, query, { vid: undefined })} aria-current={!query.vid ? "true" : undefined}>
+                  {catalogText.all}
                 </Link>
-              ))}
-            </nav>
+                {subs.map((c) => (
+                  <Link key={c.id} className="chip chip-sq" href={queryHref(base, query, { vid: c.slug })} aria-current={query.vid === c.slug ? "true" : undefined}>
+                    {c.name}
+                  </Link>
+                ))}
+              </nav>
+              {show.subsOnSection && (
+                // на телефон: падащ списък — 17 вида в един ред с плъзгане не се откриват (преглед В1)
+                <form action={base} method="get" className="sm:hidden">
+                  <HiddenQuery query={query} omit={["vid"]} />
+                  <label className="flex flex-col gap-2 text-chip">
+                    <span className="text-small text-fg-secondary">{catalogText.kind.label}</span>
+                    <AutoSubmitSelect name="vid" defaultValue={query.vid ?? ""}>
+                      <option value="">{catalogText.kind.any}</option>
+                      {subs.map((c) => (
+                        <option key={c.id} value={c.slug}>
+                          {c.name} ({subCount(c.slug)})
+                        </option>
+                      ))}
+                    </AutoSubmitSelect>
+                  </label>
+                  <noscript>
+                    <button type="submit" className="chip mt-2">
+                      {catalogText.apply}
+                    </button>
+                  </noscript>
+                </form>
+              )}
+            </>
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-y border-line py-4">
@@ -197,6 +232,20 @@ export function CatalogView({
                   ))}
                 </div>
               )}
+              {showTileShape && (
+                <div role="group" aria-label={catalogText.tileShape} className="chip-row gap-2 max-sm:w-full">
+                  {TILE_SHAPES.map((t) => (
+                    <Link
+                      key={t}
+                      className="chip"
+                      aria-current={query.forma === t ? "true" : undefined}
+                      href={queryHref(base, query, { forma: query.forma === t ? undefined : t })}
+                    >
+                      {tileShapeLabels[t]}
+                    </Link>
+                  ))}
+                </div>
+              )}
               {show.search && (
                 <form action={base} method="get" role="search" className="flex flex-wrap items-center gap-2">
                   <HiddenQuery query={query} omit={["tarsi"]} />
@@ -215,7 +264,7 @@ export function CatalogView({
                 {catalogText.count(result.total)}
               </p>
               <form action={base} method="get" className="flex flex-wrap items-center gap-3">
-                <HiddenQuery query={query} omit={["podredi", "marka", "pomeshtenie", "kolektsiya"]} />
+                <HiddenQuery query={query} omit={["podredi", "marka", "pomeshtenie", "kolektsiya", "pokritie"]} />
                 {brands.length > 1 && (
                   <label className="inline-flex items-center gap-2.5 text-chip">
                     <span className="sr-only">{catalogText.brand.label}</span>
@@ -237,6 +286,19 @@ export function CatalogView({
                       {ROOM_ORDER.filter((r) => rooms.some(([x]) => x === r)).map((r) => (
                         <option key={r} value={r}>
                           {roomLabels[r]}
+                        </option>
+                      ))}
+                    </AutoSubmitSelect>
+                  </label>
+                )}
+                {finishes.length > 1 && (
+                  <label className="inline-flex items-center gap-2.5 text-chip">
+                    <span className="sr-only">{catalogText.finish.label}</span>
+                    <AutoSubmitSelect name="pokritie" defaultValue={query.pokritie ?? ""}>
+                      <option value="">{catalogText.finish.any}</option>
+                      {finishes.map((f) => (
+                        <option key={f} value={f}>
+                          {finishLabels[f]} ({finishCounts.get(f)})
                         </option>
                       ))}
                     </AutoSubmitSelect>
@@ -367,6 +429,8 @@ function HiddenQuery({ query, omit }: { query: CatalogQuery; omit: string[] }) {
     ["marka", query.marka],
     ["pomeshtenie", query.pomeshtenie],
     ["kolektsiya", query.kolektsiya],
+    ["pokritie", query.pokritie],
+    ["forma", query.forma],
     ["tarsi", query.tarsi],
     ["podredi", query.podredi === "rec" ? undefined : query.podredi],
   ];
