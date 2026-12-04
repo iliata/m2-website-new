@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Помещенията (къщата на началната страница, по-късно страниците на помещенията — Фаза 5).
  * Позициите на точките са от макета (% от снимката dollhouse). Списъците „подходящо“ са само
  * категории, които съществуват в каталога (data/categories.json).
@@ -11,6 +11,16 @@ export interface Room {
   /** Позиция на точката върху къщата */
   pin: { x: string; y: string };
   suits: string[];
+}
+
+/**
+ * „Към продуктите“ от къщата (преглед В3): помощникът с избраната стая; банята и терасата — направо в раздела.
+ * Страниците на помещенията идват във Фаза 6.
+ */
+export function roomProductsHref(id: RoomId): string {
+  if (id === "banya") return "/banya";
+  if (id === "terasa") return "/navan";
+  return `/pomoshtnik?pomeshtenie=${id}`;
 }
 
 export const rooms: Room[] = [

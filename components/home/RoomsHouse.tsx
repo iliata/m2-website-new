@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 /**
  * „Влезте в стаята“ — засега снимката на къщата с точките (3D идва във Фаза 5).
@@ -11,7 +11,7 @@ import { useState } from "react";
 import { ArrowIcon, CheckIcon } from "@/components/icons";
 import { roomsBlock } from "@/content/home";
 import { placeholderImages } from "@/content/placeholder-images";
-import { defaultRoom, rooms, type RoomId } from "@/content/rooms";
+import { defaultRoom, roomProductsHref, rooms, type RoomId } from "@/content/rooms";
 
 export function RoomsHouse() {
   const [selected, setSelected] = useState<RoomId>(defaultRoom);
@@ -69,7 +69,7 @@ export function RoomsHouse() {
             </li>
           ))}
         </ul>
-        <Link href={`${roomsBlock.href}/${room.id}`} className="btn btn-o max-sm:w-full">
+        <Link href={roomProductsHref(room.id)} className="btn btn-o max-sm:w-full">
           {roomsBlock.cta} <ArrowIcon />
         </Link>
       </div>
