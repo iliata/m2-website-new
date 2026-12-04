@@ -1,14 +1,16 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { ArrowIcon, CubeIcon } from "@/components/icons";
 import { hero } from "@/content/home";
 import { placeholderImages } from "@/content/placeholder-images";
 
-/** Първият екран: рамка 12 px, радиус 22, снимката се отдалечава 1.09 → 1 за 9 s, менюто върху снимката. */
-export function Hero() {
+/**
+ * Първият екран: рамка 12 px, радиус 22, снимката се отдалечава 1.09 → 1 за 9 s, менюто върху снимката.
+ * Картата долу вдясно води до истинска серия, най-близка до пода на снимката (преглед В5).
+ */
+export function Hero({ onPhoto }: { onPhoto: { name: string; href: string; image?: string } | null }) {
   const img = placeholderImages.hero;
-  const thumb = placeholderImages.planks[0];
   return (
     <div className="p-hero-frame">
       <section className="relative flex min-h-hero-min flex-col justify-between overflow-hidden rounded-hero bg-hero-fallback text-on-dark">
@@ -37,21 +39,23 @@ export function Hero() {
             </div>
           </div>
 
+          {onPhoto && (
           <Link
-            href={hero.onPhoto.href}
+            href={onPhoto.href}
             className="up d4 flex items-center gap-3.5 rounded-card bg-glass py-2.5 pl-2.5 pr-4.5 text-fg max-sm:w-full"
           >
             <span className="relative size-hero-thumb flex-none overflow-hidden rounded-thumb bg-surface">
-              <Image src={thumb.src} alt="" fill sizes="60px" className="object-cover" />
+              {onPhoto.image && <Image src={onPhoto.image} alt="" fill sizes="60px" className="object-cover" />}
             </span>
             <span className="flex flex-1 flex-col">
               <span className="text-small text-fg-secondary">{hero.onPhoto.label}</span>
-              <span className="font-medium">{hero.onPhoto.name}</span>
+              <span className="font-medium">{onPhoto.name}</span>
             </span>
             <span className="arr ml-2">
               <ArrowIcon />
             </span>
           </Link>
+          )}
         </div>
       </section>
     </div>

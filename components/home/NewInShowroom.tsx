@@ -1,27 +1,37 @@
 import Image from "next/image";
 import Link from "next/link";
-import { demoNewProducts } from "@/content/demo";
+import { catalogText } from "@/content/catalog";
 import { newBlock } from "@/content/home";
 import { SectionHead } from "./SectionHead";
 
+export interface ShowcaseItem {
+  id: string;
+  name: string;
+  /** „Ламинат“ */
+  kind: string | null;
+  price: string | null;
+  image?: string;
+  href: string;
+}
+
 /**
- * „Ново в шоурума“. Засега ДЕМО карти (content/demo.ts) с етикет „Демо“ и без цени:
- * истинските продукти, „ново“ и цените идват с каталога (Фаза 2–3).
+ * Блокът „Ново в шоурума“ от макета. В данните няма „ново“, затова показва истинските промоции от каталога
+ * (преглед В5): снимка, име, вид и цена; картата води до серията.
  */
-export function NewInShowroom() {
+export function NewInShowroom({ items }: { items: ShowcaseItem[] }) {
   return (
     <section data-reveal className="wrap mt-section">
-      <SectionHead title={newBlock.title} link={newBlock.all} note={newBlock.demoNote} />
+      <SectionHead title={newBlock.title} link={newBlock.all} />
       <div className="grid-products gap-x-6 gap-y-10 max-sm:grid-cols-2 max-sm:gap-x-4">
-        {demoNewProducts.map((p) => (
-          <Link key={p.id} href={newBlock.all.href} className="zoom flex flex-col gap-3.5">
+        {items.map((p) => (
+          <Link key={p.id} href={p.href} className="zoom flex flex-col gap-3.5">
             <div className="relative aspect-square overflow-hidden rounded-card bg-surface">
-              <Image src={p.image.src} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="im object-cover" />
-              <span className="tag">Демо</span>
+              {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="im object-cover" />}
+              <span className="tag bg-wine">{catalogText.tags.promo}</span>
             </div>
             <div>
               <p className="text-card font-medium">{p.name}</p>
-              <p className="text-small text-fg-secondary">{p.meta}</p>
+              <p className="text-small text-fg-secondary">{[p.kind, p.price].filter(Boolean).join(" · ")}</p>
             </div>
           </Link>
         ))}
