@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cardPrice, cardVariant, PAGE_SIZE, parseQuery, queryHref, runQuery } from "./query";
+import { cardPrice, cardVariant, facetScope, PAGE_SIZE, parseQuery, queryHref, runQuery } from "./query";
 import type { Series, Tone, Variant } from "./types";
 
 const v = (id: string, over: Partial<Variant> = {}): Variant => ({
@@ -140,6 +140,16 @@ describe("runQuery", () => {
     expect(runQuery(all, q, cat).items.map((x) => x.id)).toEqual(["black"]);
     expect(parseQuery({ pokritie: "nope" }).pokritie).toBeUndefined();
     expect(queryHref("/banya", q)).toBe("/banya?pokritie=cherno");
+  });
+
+  it("броят до филтъра се смята върху избраното с другите филтри, без самия него", () => {
+    const bath = (id: string, cats: string[], finish: string) => ({ ser: s(id, { sectionId: "bath", attributes: { Покритие: finish } }), cats });
+    const rows = [bath("mix-black", ["smesiteli"], "черен мат"), bath("mix-chrome", ["smesiteli"], "хром"), bath("wc-black", ["toaletni"], "черен")];
+    const all = rows.map((r) => r.ser);
+    const of = (x: Series) => rows.find((r) => r.ser === x)!.cats;
+    const q = parseQuery({ vid: "smesiteli", pokritie: "cherno" });
+    expect(facetScope(all, q, of, "pokritie").map((x) => x.id)).toEqual(["mix-black", "mix-chrome"]);
+    expect(facetScope(all, q, of, "vid").map((x) => x.id)).toEqual(["mix-black", "wc-black"]);
   });
 
   it("баня: вид плочка по размера; без размер → „не знаем“, не изчезва", () => {

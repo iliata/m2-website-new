@@ -153,6 +153,15 @@ function hardMatch(s: Series, q: CatalogQuery, categoryOf: CategoryOf): boolean 
   return true;
 }
 
+/**
+ * Сериите за броя до един филтър: всички „твърди“ филтри на заявката без самия него
+ * (на „Смесители“ до „Черно“ стои броят на черните смесители, не на всичко черно в Банята).
+ */
+export function facetScope(all: Series[], q: CatalogQuery, categoryOf: CategoryOf, omit: "vid" | "marka" | "kolektsiya" | "pokritie"): Series[] {
+  const rest = { ...q, [omit]: undefined };
+  return all.filter((s) => hardMatch(s, rest, categoryOf));
+}
+
 /** Всички „меки“ филтри на заявката с отговора им за серията */
 function softMatches(s: Series, q: CatalogQuery): [UnknownKey, Match][] {
   const out: [UnknownKey, Match][] = q.za.map((f) => [f, flagMatch(s, f)]);

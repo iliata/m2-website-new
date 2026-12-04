@@ -21,6 +21,7 @@ import {
   type CatalogQuery,
   cardVariant,
   collectionSlug,
+  facetScope,
   FLAG_IDS,
   PAGE_SIZE,
   queryHref,
@@ -90,8 +91,9 @@ export function CatalogView({
   const rooms = show.room ? facet(scope, (s) => (s.characteristics.rooms?.confident ? s.characteristics.rooms.value : null)) : [];
   const collections = show.collection ? facet(scope, (s) => s.collection).filter(([, n]) => n >= 2) : [];
   // Банята: покритие (групите) и вид плочка (само на страницата на плочките)
-  const finishCounts = show.finish ? new Map(facet(scope, (s) => finishOf(s))) : new Map();
-  const finishes = FINISH_IDS.filter((f) => finishCounts.get(f));
+  const finishCounts = show.finish ? new Map(facet(facetScope(scope, query, chain, "pokritie"), (s) => finishOf(s))) : new Map();
+  // избраното покритие остава в списъка и с 0, иначе полето показва „всички“, а филтърът е включен
+  const finishes = FINISH_IDS.filter((f) => finishCounts.get(f) || f === query.pokritie);
   const showTileShape = !!show.tileShape && root?.id === TILE_CATEGORY;
   const activeFilters = !!(
     query.za.length || query.ton || query.marka || query.pomeshtenie || query.kolektsiya || query.tarsi || query.vid || query.pokritie || query.forma
@@ -291,14 +293,14 @@ export function CatalogView({
                     </AutoSubmitSelect>
                   </label>
                 )}
-                {finishes.length > 1 && (
+                {(finishes.length > 1 || query.pokritie) && (
                   <label className="inline-flex items-center gap-2.5 text-chip">
                     <span className="sr-only">{catalogText.finish.label}</span>
                     <AutoSubmitSelect name="pokritie" defaultValue={query.pokritie ?? ""}>
                       <option value="">{catalogText.finish.any}</option>
                       {finishes.map((f) => (
                         <option key={f} value={f}>
-                          {finishLabels[f]} ({finishCounts.get(f)})
+                          {finishLabels[f]} ({finishCounts.get(f) ?? 0})
                         </option>
                       ))}
                     </AutoSubmitSelect>
