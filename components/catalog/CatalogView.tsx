@@ -87,7 +87,10 @@ export function CatalogView({
   const showSubs = subs.length >= 2 && subs.length <= 20;
   const subCount = (slug: string) => scope.filter((s) => chain(s).includes(slug)).length;
 
-  const brands = facet(scope, (s) => s.brand);
+  // броят до марката е за избраното с другите филтри; избраната марка остава в списъка и с 0
+  const brands = facet(facetScope(scope, query, chain, "marka"), (s) => s.brand);
+  const chosenBrand = query.marka && !brands.some(([b]) => brandSlug(b) === query.marka) ? scope.find((s) => s.brand && brandSlug(s.brand) === query.marka)?.brand : undefined;
+  if (chosenBrand) brands.push([chosenBrand, 0]);
   const rooms = show.room ? facet(scope, (s) => (s.characteristics.rooms?.confident ? s.characteristics.rooms.value : null)) : [];
   const collections = show.collection ? facet(scope, (s) => s.collection).filter(([, n]) => n >= 2) : [];
   // Банята: покритие (групите) и вид плочка (само на страницата на плочките)
@@ -201,7 +204,7 @@ export function CatalogView({
 
           <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-y border-line py-4">
             {/* max-w-full: на телефон чиповете се превъртат вътре, а не разширяват страницата */}
-            <div className="flex min-w-0 max-w-full flex-wrap items-center gap-x-7 gap-y-2.5">
+            <div className="flex min-w-0 max-w-full flex-wrap items-center gap-x-7 gap-y-2.5 max-sm:w-full">
               {show.flags && (
                 <div role="group" aria-label={catalogText.groups.flags} className="chip-row gap-2 max-sm:w-full">
                   {FLAG_IDS.map((f) => {
@@ -249,12 +252,12 @@ export function CatalogView({
                 </div>
               )}
               {show.search && (
-                <form action={base} method="get" role="search" className="flex flex-wrap items-center gap-2">
+                <form action={base} method="get" role="search" className="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:flex-nowrap">
                   <HiddenQuery query={query} omit={["tarsi"]} />
                   <label className="sr-only" htmlFor="tarsi">
                     {catalogText.search.label}
                   </label>
-                  <input id="tarsi" name="tarsi" type="search" defaultValue={query.tarsi} placeholder={catalogText.search.placeholder} className="select w-72 max-sm:w-full" />
+                  <input id="tarsi" name="tarsi" type="search" defaultValue={query.tarsi} placeholder={catalogText.search.placeholder} className="select w-72 max-sm:w-auto max-sm:min-w-0 max-sm:flex-1" />
                   <button type="submit" className="chip">
                     {catalogText.search.submit}
                   </button>
@@ -265,9 +268,9 @@ export function CatalogView({
               <p aria-live="polite" className="text-fg-secondary">
                 {catalogText.count(result.total)}
               </p>
-              <form action={base} method="get" className="flex flex-wrap items-center gap-3">
+              <form action={base} method="get" className="flex flex-wrap items-center gap-3 max-sm:w-full max-sm:[&>label]:w-full max-sm:[&_select]:min-w-0 max-sm:[&_select]:flex-1">
                 <HiddenQuery query={query} omit={["podredi", "marka", "pomeshtenie", "kolektsiya", "pokritie"]} />
-                {brands.length > 1 && (
+                {(brands.length > 1 || query.marka) && (
                   <label className="inline-flex items-center gap-2.5 text-chip">
                     <span className="sr-only">{catalogText.brand.label}</span>
                     <AutoSubmitSelect name="marka" defaultValue={query.marka ?? ""}>
