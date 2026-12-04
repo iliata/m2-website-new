@@ -202,3 +202,48 @@ export function applyAnswers(series: Series[], answers: { key: string; answer: s
   }
   return applied;
 }
+
+/* ───────── страницата за преглед /admin-pregled (преглед В9) ───────── */
+
+/** Всички колони на review.csv */
+export function parseReviewCsv(text: string): ReviewRow[] {
+  return text
+    .replace(/^﻿/, "")
+    .split(/\r?\n/)
+    .slice(1)
+    .filter((l) => l.trim())
+    .map(splitLine)
+    .map((c) => ({ key: c[0] ?? "", series: c[1] ?? "", variant: c[2] ?? "", field: c[3] ?? "", proposed: c[4] ?? "", reason: c[5] ?? "", answer: c[6] ?? "" }))
+    .filter((r) => r.key);
+}
+
+/** answers.csv с този отговор: добавен или заменен (един ред на ключ) */
+export function upsertAnswer(existing: string | null, row: ReviewRow, answer: string): string {
+  const rows = existing ? parseReviewCsv(existing) : [];
+  const next = { ...row, answer };
+  const i = rows.findIndex((r) => r.key === row.key);
+  if (i >= 0) rows[i] = next;
+  else rows.push(next);
+  return toCsv(rows);
+}
+
+/** Думите за поправка, които applyAnswers разбира (празно → само „да“ / „не“) */
+export function correctionOptions(key: string): string[] {
+  const field = key.split("#")[1] as CharKey | "tone" | "grouping";
+  switch (field) {
+    case "tone":
+      return Object.values(toneLabels);
+    case "durability":
+      return Object.values(durabilityLabels);
+    case "moisture":
+      return Object.values(moistureLabels);
+    case "plankKind":
+      return Object.values(plankKindLabels);
+    case "material":
+      return Object.values(materialLabels);
+    case "underfloorHeating":
+      return [heatingLabels.yes, heatingLabels.no];
+    default:
+      return [];
+  }
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyAnswers, parseAnswersCsv, reviewRows, toCsv } from "./review";
+import { applyAnswers, correctionOptions, parseAnswersCsv, parseReviewCsv, reviewRows, toCsv, upsertAnswer } from "./review";
 import type { Series, Variant } from "./types";
 
 const v = (over: Partial<Variant> = {}): Variant => ({
@@ -81,5 +81,30 @@ describe("applyAnswers", () => {
     const series = [s()];
     expect(applyAnswers(series, [{ key: "skema-x#moisture", answer: "мокро" }])).toBe(0);
     expect(series[0].characteristics.moisture?.confident).toBe(false);
+  });
+});
+
+describe("страницата за преглед /admin-pregled (преглед В9)", () => {
+  const row = (key: string, field = "Цвят") => ({ key, series: "Skema X", variant: "Rovere", field, proposed: "Светъл", reason: "AI; „по снимката“", answer: "" });
+
+  it("чете review.csv обратно (и с кавички, „;“ и BOM)", () => {
+    const rows = [row("item-1#tone"), { ...row("x#moisture", "Влага"), reason: "a;b" }];
+    expect(parseReviewCsv(toCsv(rows))).toEqual(rows);
+  });
+
+  it("отговорът се добавя в answers.csv, а повторният го заменя; build-catalog го чете", () => {
+    const a1 = upsertAnswer(null, row("item-1#tone"), "да");
+    const a2 = upsertAnswer(a1, row("item-2#tone"), "Тъмен");
+    const a3 = upsertAnswer(a2, row("item-1#tone"), "не");
+    expect(parseAnswersCsv(a3)).toEqual([
+      { key: "item-1#tone", answer: "не" },
+      { key: "item-2#tone", answer: "Тъмен" },
+    ]);
+  });
+
+  it("поправките са думите, които build-catalog разбира", () => {
+    expect(correctionOptions("item-1#tone")).toEqual(["Бял", "Светъл", "Естествен", "Сив", "Тъмен"]);
+    expect(correctionOptions("x#underfloorHeating")).toEqual(["Подходящ за подово отопление", "Не е подходящ за подово отопление"]);
+    expect(correctionOptions("x#grouping")).toEqual([]);
   });
 });
