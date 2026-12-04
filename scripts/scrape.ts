@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Фаза 1 — изтегляне на данните от стария сайт m2-bg.com.
  *
  *   npm run scrape                 пълно изтегляне (ползва кеша в .scrape-cache/)
@@ -136,7 +136,7 @@ function cacheFile(url: string) {
   return path.join(CACHE_DIR, createHash("sha1").update(url).digest("hex") + ".json");
 }
 
-let robotsRules: { allow: string[]; disallow: string[] } = { allow: [], disallow: [] };
+const robotsRules: { allow: string[]; disallow: string[] } = { allow: [], disallow: [] };
 
 function robotsAllowed(url: string): boolean {
   const p = new URL(url).pathname;

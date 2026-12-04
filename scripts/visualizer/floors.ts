@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Подове за визуализатора (решение 4, Фаза 4): от мострата на продукта се изрязват отделните дъски и се
  * събират в атлас. В стаята шейдърът ги редува на случаен принцип — няма повтаряща се снимка.
  *
@@ -97,7 +97,6 @@ async function build(s: Series, v: Variant): Promise<{ result: Result; planks?: 
   const found = detectPlanks(gray);
   if (!found) return fail("не се виждат отделни дъски");
   const { layout, oriented } = found;
-  const fullStrips = layout.strips.filter((x) => x.full).length;
   const pxPerMm = layout.stripPx / sc / widthMm;
   // парче под 15 см (или под половин дъска при къси дъски) не става
   const ps = pieces(oriented, layout, Math.round(Math.min(150, lengthMm * 0.5) * pxPerMm * sc));

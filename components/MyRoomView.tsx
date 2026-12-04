@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 /**
  * „Моята стая“ (Фаза 4, решение 8): запазените продукти и картинки (от localStorage) и едно запитване за всичко.
  * Картинките се прикачат само с отметка (решение 10).
@@ -76,7 +76,8 @@ export function MyRoomView({ live }: { live: boolean }) {
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {pictures.map((pic) => (
               <li key={pic.id} className="flex flex-col gap-3">
-                {/* data: адрес от браузъра — next/image не е нужен */}
+                {/* data: адрес от браузъра — next/image не е нужен (и не може да го оптимизира) */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={pic.src} alt={`${pic.room}, ${pic.floor}`} className="aspect-16/10 w-full rounded-card bg-surface object-cover" />
                 <div>
                   <p className="font-medium">{pic.floor}</p>

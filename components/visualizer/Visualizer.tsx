@@ -113,7 +113,10 @@ export function Visualizer({
   const [fixOpen, setFixOpen] = useState(false);
   const [brush, setBrush] = useState(0.04);
   const [undoCount, setUndoCount] = useState(0);
-  const [saved, setSaved] = useState<"ok" | "full" | null>(null);
+  // „Запазено“ важи само за текущия избор (стая, под, посока, подредба)
+  const selection = `${roomId}|${floorId}|${angle}|${seed}`;
+  const [savedFor, setSavedFor] = useState<{ key: string; v: "ok" | "full" } | null>(null);
+  const saved = savedFor?.key === selection ? savedFor.v : null;
   const [error, setError] = useState<string | null>(null);
   const [sceneKey, setSceneKey] = useState("");
   const [floorKey, setFloorKey] = useState("");
@@ -128,6 +131,7 @@ export function Visualizer({
   const floor = floors.find((f) => f.id === floorId);
   const isOwn = roomId === OWN && !!own;
   const size: [number, number] = isOwn ? own.size : (room?.size ?? [1600, 1000]);
+  const width = size[0];
   const baseAngle: 0 | 90 = isOwn ? 90 : (room?.plankAngle ?? 90);
   const currentAngle = angle ?? baseAngle;
   const roomName = isOwn ? t.own : (room?.name ?? "");
@@ -141,16 +145,17 @@ export function Visualizer({
     }
   }, [isOwn, points, dims]);
 
-  const r = useCallback(() => {
-    if (!renderer.current && canvas.current) {
-      try {
-        renderer.current = new FloorRenderer(canvas.current);
-      } catch {
-        setError(t.noWebgl);
-      }
+  // WebGL се пуска, когато платното се появи (преди ефектите, които рисуват); без WebGL → съобщение
+  const attachCanvas = useCallback((el: HTMLCanvasElement | null) => {
+    canvas.current = el;
+    if (!el || renderer.current) return;
+    try {
+      renderer.current = new FloorRenderer(el);
+    } catch {
+      setError(t.noWebgl);
     }
-    return renderer.current;
   }, []);
+  const r = useCallback(() => renderer.current, []);
 
   // адресът следи избора (за споделяне и за „назад“)
   useEffect(() => {
@@ -187,9 +192,10 @@ export function Visualizer({
   // сцената: своя снимка (нова снимка или нова маска)
   useEffect(() => {
     if (roomId !== OWN || !own || !ownPxToMm) return;
+    // сцената се слага веднага (без чакане), затова „готово“ за своя снимка се смята от own, без отделно състояние
     r()?.setScene({ room: own.photo, mask: own.mask, light: own.light, lightAlbedo: lightDivisor(own.albedo), size: own.size, pxToMm: ownPxToMm });
-    setSceneKey(`own-${own.version}`);
     // ownPxToMm се подава отделно (setPxToMm), за да не се качва снимката при всяко преместване на точка
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [roomId, own, r]);
 
   useEffect(() => {
@@ -212,20 +218,17 @@ export function Visualizer({
     };
   }, [floor, r]);
 
-  const ready = !!sceneKey && !!floorKey && (roomId === OWN ? sceneKey.startsWith("own") : sceneKey === roomId) && floorKey === floorId;
+  const ready = !!floorKey && floorKey === floorId && (roomId === OWN ? !!own && !!ownPxToMm : sceneKey === roomId);
 
-  const draw = useCallback(
-    (opts?: { noSplit?: boolean }) => {
-      if (!ready) return;
-      renderer.current?.draw({ angle: currentAngle, seed, split: compare && !opts?.noSplit ? split * size[0] : -1 });
-    },
-    [ready, currentAngle, seed, compare, split, size],
-  );
+  function draw(opts?: { noSplit?: boolean }) {
+    if (!ready) return;
+    renderer.current?.draw({ angle: currentAngle, seed, split: compare && !opts?.noSplit ? split * width : -1 });
+  }
 
   // всяка нова сцена или под (и всяко местене на точка) → прерисуване
   useEffect(() => {
-    draw();
-  }, [draw, ownPxToMm, sceneKey, floorKey]);
+    if (ready) renderer.current?.draw({ angle: currentAngle, seed, split: compare ? split * width : -1 });
+  }, [ready, currentAngle, seed, compare, split, width, ownPxToMm, sceneKey, floorKey, own]);
 
   // ---------- своя снимка ----------
   async function onFile(file: File | undefined) {
@@ -365,10 +368,9 @@ export function Visualizer({
       floorHref: floor.href,
       room: roomName,
     });
-    setSaved(ok ? "ok" : "full");
+    setSavedFor({ key: selection, v: ok ? "ok" : "full" });
   }
 
-  useEffect(() => setSaved(null), [floorId, roomId, angle, seed]);
 
   if (!floor || !rooms.length) return <p className="mt-10 text-fg-secondary">{t.empty}</p>;
 
@@ -400,7 +402,7 @@ export function Visualizer({
         <div>
           <div className="relative overflow-hidden rounded-card bg-surface">
             <canvas
-              ref={canvas}
+              ref={attachCanvas}
               width={size[0]}
               height={size[1]}
               role="img"

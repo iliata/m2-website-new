@@ -31,10 +31,12 @@ export function FloorPicker({
   const tones = useMemo(() => Object.keys(toneLabels).filter((k) => floors.some((f) => f.tone === k)), [floors, toneLabels]);
   const brands = useMemo(() => [...new Set(floors.map((f) => f.brand).filter((b): b is string => !!b))].sort((a, b) => a.localeCompare(b, "bg")), [floors]);
   const shown = floors.filter((f) => (!kind || f.kind === kind) && (!tone || f.tone === tone) && (!brand || f.brand === brand));
-  const [limit, setLimit] = useState(BATCH);
+  // нов филтър → отначало: броят е вързан за филтъра
+  const filterKey = `${kind}|${tone}|${brand}`;
+  const [shownFor, setShownFor] = useState({ key: filterKey, n: BATCH });
+  const limit = shownFor.key === filterKey ? shownFor.n : BATCH;
+  const setLimit = (next: (n: number) => number) => setShownFor((s) => ({ key: filterKey, n: next(s.key === filterKey ? s.n : BATCH) }));
   const more = useRef<HTMLButtonElement>(null);
-  // нов филтър → отначало
-  useEffect(() => setLimit(BATCH), [kind, tone, brand]);
   // още мостри, когато бутонът „Покажете още“ наближи екрана
   useEffect(() => {
     const el = more.current;
@@ -42,6 +44,7 @@ export function FloorPicker({
     const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && setLimit((n) => n + BATCH), { rootMargin: "300px 0px" });
     io.observe(el);
     return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- setLimit е нов при всяко рисуване; наблюдателят се пуска наново при нов брой
   }, [limit, shown.length]);
 
   return (

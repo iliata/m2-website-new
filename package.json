@@ -22,7 +22,8 @@
     "visualizer:floors": "tsx scripts/visualizer/floors.ts",
     "inquiries:setup": "tsx --conditions=react-server scripts/inquiries-setup.ts",
     "check:reveal": "tsx scripts/check-reveal.ts",
-    "check:mobile-bar": "tsx scripts/check-mobile-bar.ts"
+    "check:mobile-bar": "tsx scripts/check-mobile-bar.ts",
+    "lint": "eslint ."
   },
   "dependencies": {
     "next": "^16.5.0",
@@ -37,12 +38,16 @@
     "@types/react-dom": "^19.3.0",
     "cheerio": "^1.2.0",
     "domhandler": "^6.0.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
     "playwright": "^1.65.2",
     "postcss": "^8.5.34",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
+    "typescript-5": "npm:typescript@^5.9.3",
+    "vite": "^8.4.1",
     "vitest": "^5.1.2"
   }
 }
