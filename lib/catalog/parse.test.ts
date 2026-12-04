@@ -50,6 +50,14 @@ describe("formatFrom", () => {
   it("таблицата печели пред името", () => {
     expect(formatFrom("X 190/1900", { Дължина: "1200 mm", Ширина: "190 mm" })).toMatchObject({ lengthMm: 1200, widthMm: 190 });
   });
+
+  it("плочки: размерът в името е в сантиметри (преглед В2)", () => {
+    expect(formatFrom("BLUSTYLE ELITE CALACATTA GLOSSY 60/120", {}, "cm")).toEqual({ widthMm: 600, lengthMm: 1200 });
+    expect(formatFrom("LOVE CERAMIC NATIVE 20/80", {}, "cm")).toEqual({ widthMm: 200, lengthMm: 800 });
+    expect(formatFrom("RONDINE VOLCANO 120/280", { Дебелина: "6 mm" }, "cm")).toEqual({ widthMm: 1200, lengthMm: 2800, thicknessMm: [6] });
+    // без "cm" — както досега, в мм
+    expect(formatFrom("X 60/120", {})).toEqual({ widthMm: 60, lengthMm: 120 });
+  });
 });
 
 describe("durabilityFrom", () => {

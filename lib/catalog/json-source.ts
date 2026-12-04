@@ -3,7 +3,7 @@
  * По-късно се заменя от Gensoft (INTEGRATIONS.md) без промяна в компонентите.
  */
 import "server-only";
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import type { CatalogSource, Category, Series, SeriesFilter } from "./types";
 
@@ -13,8 +13,17 @@ interface CatalogFile {
 }
 
 let cache: Promise<{ series: Series[]; categories: Category[] }> | null = null;
+let cachedMtime = 0;
 
-function load() {
+async function load() {
+  // при разработка: след `npm run catalog` новият файл се чете без рестарт на сървъра
+  if (process.env.NODE_ENV === "development") {
+    const m = (await stat(path.join(process.cwd(), "data/catalog.json")).catch(() => null))?.mtimeMs ?? 0;
+    if (m !== cachedMtime) {
+      cachedMtime = m;
+      cache = null;
+    }
+  }
   cache ??= (async () => {
     const root = process.cwd();
     const [cat, cats] = await Promise.all([

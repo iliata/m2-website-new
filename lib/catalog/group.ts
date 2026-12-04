@@ -9,6 +9,7 @@ import {
   colorNameFrom,
   durabilityFrom,
   formatFrom,
+  isTileProduct,
   materialFrom,
   moistureFrom,
   plankKindFrom,
@@ -61,10 +62,14 @@ const cleanCollection = (raw: string) =>
 
 const n = (x: number) => String(x).replace(".", ",");
 
-/** Етикет на бутона за размер: „270 × 2200 мм · 11 мм“ */
-export function formatLabel(f: Format): string | null {
-  const len = f.lengthRangeMm ? `${n(f.lengthRangeMm[0])}–${n(f.lengthRangeMm[1])}` : f.lengthMm ? n(f.lengthMm) : null;
-  const size = f.widthMm && len ? `${n(f.widthMm)} × ${len} мм` : null;
+/** Етикет на бутона за размер: „270 × 2200 мм · 11 мм“; плочките — „60 × 120 см · 9,5 мм“ (дебелината в мм) */
+export function formatLabel(f: Format, unit: "mm" | "cm" = "mm"): string | null {
+  const k = unit === "cm" ? 10 : 1;
+  const u = unit === "cm" ? "см" : "мм";
+  // в мм числото остава както е (107,95); в см — до един знак след запетаята
+  const d = (x: number) => n(unit === "cm" ? Math.round((x / k) * 10) / 10 : x);
+  const len = f.lengthRangeMm ? `${d(f.lengthRangeMm[0])}–${d(f.lengthRangeMm[1])}` : f.lengthMm ? d(f.lengthMm) : null;
+  const size = f.widthMm && len ? `${d(f.widthMm)} × ${len} ${u}` : null;
   const thick = f.thicknessMm?.length ? `${f.thicknessMm.map(n).join(" / ")} мм` : null;
   const parts = [size, thick].filter(Boolean);
   return parts.length ? parts.join(" · ") : null;
@@ -320,7 +325,8 @@ export function buildSeries(
         : prettyName(first.name);
 
     const variants: Variant[] = d.products.map((prod) => {
-      const format = formatFrom(prod.name, prod.attributes);
+      const tile = isTileProduct(prod);
+      const format = formatFrom(prod.name, prod.attributes, tile ? "cm" : "mm");
       return {
         id: prod.id,
         slug: prod.slug,
@@ -334,7 +340,7 @@ export function buildSeries(
             ? colorNameFrom(prod.name, d.brand, d.collection)
             : null,
         format,
-        formatLabel: formatLabel(format),
+        formatLabel: formatLabel(format, tile ? "cm" : "mm"),
         images: prod.images,
         price: prod.price,
         oldPrice: prod.oldPrice ?? null,

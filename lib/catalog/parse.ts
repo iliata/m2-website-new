@@ -26,11 +26,21 @@ const mm = (raw: string | undefined) => {
   return m ? num(m[1]) : undefined;
 };
 
+/** Категорията „Плочки - гранитогрес и фаянс“ (Баня): размерът в името е в сантиметри (преглед В2) */
+export const TILE_CATEGORY = "cat-106";
+
+/** Плочка ли е: в категорията на плочките (и чрез listedIn) или „Тип: Плочки“ (плочките в „Разпродажба“) */
+export function isTileProduct(p: { categoryId: string; listedIn?: string[]; attributes: Record<string, string> }): boolean {
+  return p.categoryId === TILE_CATEGORY || !!p.listedIn?.includes(TILE_CATEGORY) || /^плочки/i.test(p.attributes["Тип"]?.trim() ?? "");
+}
+
 /**
  * Размерът от таблицата (Дължина, Ширина, Дебелина); ако липсва — от името във вида
  * „ширина/дължина[-дължина][/дебелина]“ (120/450-1800/15, 190/1900).
+ * `nameUnit`: в какво са числата в името. Подовете и стените пишат мм; плочките — см („60/120“ = 60 × 120 см).
+ * Дебелината винаги е в мм.
  */
-export function formatFrom(name: string, attrs: Record<string, string>): Format {
+export function formatFrom(name: string, attrs: Record<string, string>, nameUnit: "mm" | "cm" = "mm"): Format {
   const f: Format = {};
   const length = mm(attrs["Дължина"]);
   const width = mm(attrs["Ширина"]);
@@ -40,14 +50,16 @@ export function formatFrom(name: string, attrs: Record<string, string>): Format 
   const fromName = name.match(/(?:^|\s)(\d{2,4})\/(\d{2,4})(?:-(\d{3,4}))?(?:\/(\d{1,2}(?:[.,]\d)?)(?:mm)?)?(?=\s|$|-)/i);
   if (fromName && !f.widthMm && !f.lengthMm) {
     const [, w, l1, l2, t] = fromName;
+    const k = nameUnit === "cm" ? 10 : 1;
+    const side = (s: string) => num(s) * k;
     // обикновено „ширина/дължина“, но някои (Skema Yles) пишат „дължина/ширина“: ширината е по-малката страна
     if (!l2 && num(w) > num(l1)) {
-      f.widthMm = num(l1);
-      f.lengthMm = num(w);
+      f.widthMm = side(l1);
+      f.lengthMm = side(w);
     } else {
-      f.widthMm = num(w);
-      if (l2) f.lengthRangeMm = [num(l1), num(l2)];
-      else f.lengthMm = num(l1);
+      f.widthMm = side(w);
+      if (l2) f.lengthRangeMm = [side(l1), side(l2)];
+      else f.lengthMm = side(l1);
     }
     if (t && !attrs["Дебелина"]) f.thicknessMm = [num(t)];
   }

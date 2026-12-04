@@ -29,6 +29,39 @@ describe("formatLabel", () => {
     expect(formatLabel({ thicknessMm: [4, 6, 8] })).toBe("4 / 6 / 8 мм");
     expect(formatLabel({})).toBeNull();
   });
+
+  it("плочките са в сантиметри (преглед В2), дебелината остава в мм", () => {
+    expect(formatLabel({ widthMm: 600, lengthMm: 1200, thicknessMm: [9.5] }, "cm")).toBe("60 × 120 см · 9,5 мм");
+    expect(formatLabel({ widthMm: 200, lengthMm: 800 }, "cm")).toBe("20 × 80 см");
+  });
+});
+
+describe("buildSeries: плочки (преглед В2)", () => {
+  const tile = (id: string, name: string, extra: Partial<Product> = {}) =>
+    p({ id, name, sectionId: "bath", categoryId: "cat-106", brand: "Blustyle", ...extra });
+
+  it("„60/120“ в името на плочка е 60 × 120 см, не мм", () => {
+    const { series } = buildSeries([tile("item-1", "BLUSTYLE ELITE STATUARIO GLOSSY 60/120", { attributes: { Дебелина: "9.5 mm" } })], []);
+    const v = series[0].variants[0];
+    expect(v.format).toMatchObject({ widthMm: 600, lengthMm: 1200 });
+    expect(v.formatLabel).toBe("60 × 120 см · 9,5 мм");
+  });
+
+  it("„20/80“ → 20 × 80 см; и когато плочката е изброена в категорията само чрез listedIn", () => {
+    const { series } = buildSeries([tile("item-2", "LOVE CERAMIC NATIVE BEIGE 20/80", { categoryId: "cat-280", listedIn: ["cat-280", "cat-106"] })], []);
+    expect(series[0].variants[0].format).toMatchObject({ widthMm: 200, lengthMm: 800 });
+  });
+
+  it("плочка в „Разпродажба“ се познава по „Тип: Плочки“", () => {
+    const { series } = buildSeries([tile("item-4", "BLUSTYLE ELITE CALACATTA GLOSSY 60/120", { categoryId: "cat-284", listedIn: ["cat-284"], attributes: { Тип: "Плочки" } })], []);
+    expect(series[0].variants[0].formatLabel).toBe("60 × 120 см");
+  });
+
+  it("подовете не се пипат: „190/1900“ остава в мм", () => {
+    const { series } = buildSeries([p({ id: "item-3", name: "KAHRS ARTISAN 190/1900 OAK STRAW 4V", brand: "Kährs" })], []);
+    expect(series[0].variants[0].format).toMatchObject({ widthMm: 190, lengthMm: 1900 });
+    expect(series[0].variants[0].formatLabel).toBe("190 × 1900 мм");
+  });
 });
 
 describe("buildSeries", () => {
