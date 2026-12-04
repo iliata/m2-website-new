@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { homography, invert } from "./homography";
-import { autoFloorMask, defaultPoints, lightMap, rectMm } from "./own-photo";
+import { autoFloorMask, defaultPoints, lightDivisor, lightMap, maskCoverage, maskHint, MIN_LIGHT_ALBEDO, rectMm } from "./own-photo";
 
 /** Синтетична „снимка“: стена горе (светла), под долу (кафяв, с леки ивици), кутия-мебел върху пода */
 function scene(w: number, h: number) {
@@ -38,5 +38,30 @@ describe("автоматичната маска на пода", () => {
     const { albedo } = lightMap(img, m);
     expect(albedo).toBeGreaterThan(0.15);
     expect(albedo).toBeLessThan(0.3);
+  });
+});
+
+describe("много тъмна снимка (преглед В7)", () => {
+  it("светлината не се усилва безкрайно: делителят има долна граница", () => {
+    expect(lightDivisor(0.2)).toBe(0.2);
+    expect(lightDivisor(0.01)).toBe(MIN_LIGHT_ALBEDO);
+    // подът в тъмна стая остава тъмен: средно ~ albedo / MIN, не 1
+    expect(0.02 / lightDivisor(0.02)).toBeLessThan(0.3);
+  });
+  it("нормалната снимка не се променя", () => {
+    expect(lightDivisor(MIN_LIGHT_ALBEDO + 0.05)).toBeCloseTo(MIN_LIGHT_ALBEDO + 0.05);
+  });
+});
+
+describe("колко от снимката е под (преглед В7)", () => {
+  const mask = (on: number, n = 1000) => Uint8ClampedArray.from({ length: n }, (_, i) => (i < on ? 255 : 0));
+  it("делът на маската", () => {
+    expect(maskCoverage(mask(250))).toBeCloseTo(0.25);
+    expect(maskCoverage(new Uint8ClampedArray(0))).toBe(0);
+  });
+  it("спокойна подсказка при твърде малко или почти целия кадър", () => {
+    expect(maskHint(0.01)).toBe("small");
+    expect(maskHint(0.3)).toBeNull();
+    expect(maskHint(0.95)).toBe("large");
   });
 });

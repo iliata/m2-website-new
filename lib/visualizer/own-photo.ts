@@ -244,3 +244,26 @@ export function lightMap(img: ImageData, mask: Uint8ClampedArray): { data: { wid
     }
   return { data: out, albedo: allN ? all / allN : 0.2 };
 }
+
+/**
+ * Долната граница на средната светлина на пода, с която делим в шейдъра (преглед В7). Без нея нощна снимка
+ * (albedo ≈ 0,01) дава ×100 усилване и новият под свети като лампа. С нея подът в тъмна стая остава тъмен.
+ */
+export const MIN_LIGHT_ALBEDO = 0.08;
+
+export const lightDivisor = (albedo: number) => Math.max(albedo, MIN_LIGHT_ALBEDO);
+
+/** Каква част от снимката е под (маска ≥ 50%) */
+export function maskCoverage(mask: Uint8ClampedArray): number {
+  if (!mask.length) return 0;
+  let on = 0;
+  for (let i = 0; i < mask.length; i++) if (mask[i] >= 128) on++;
+  return on / mask.length;
+}
+
+/** Подсказка, когато намереният под е съмнителен: почти няма или е почти целият кадър */
+export function maskHint(coverage: number): "small" | "large" | null {
+  if (coverage < 0.05) return "small";
+  if (coverage > 0.85) return "large";
+  return null;
+}

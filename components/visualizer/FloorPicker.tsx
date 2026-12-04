@@ -1,10 +1,13 @@
-"use client";
+﻿"use client";
 /**
  * Изборът на под във визуализатора: филтри по вид, цвят и марка (решение 6) и решетката с мострите.
  * Изборът не презарежда страницата — стаята се прерисува на място.
+ * Мострите идват на порции (преглед Д4): първите 12, после още при доближаване до края или с бутона.
  */
+
+const BATCH = 12;
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { visualizerText as t } from "@/content/visualizer";
 import type { VizFloor } from "./types";
 
@@ -28,6 +31,18 @@ export function FloorPicker({
   const tones = useMemo(() => Object.keys(toneLabels).filter((k) => floors.some((f) => f.tone === k)), [floors, toneLabels]);
   const brands = useMemo(() => [...new Set(floors.map((f) => f.brand).filter((b): b is string => !!b))].sort((a, b) => a.localeCompare(b, "bg")), [floors]);
   const shown = floors.filter((f) => (!kind || f.kind === kind) && (!tone || f.tone === tone) && (!brand || f.brand === brand));
+  const [limit, setLimit] = useState(BATCH);
+  const more = useRef<HTMLButtonElement>(null);
+  // нов филтър → отначало
+  useEffect(() => setLimit(BATCH), [kind, tone, brand]);
+  // още мостри, когато бутонът „Покажете още“ наближи екрана
+  useEffect(() => {
+    const el = more.current;
+    if (!el) return;
+    const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && setLimit((n) => n + BATCH), { rootMargin: "300px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [limit, shown.length]);
 
   return (
     <section aria-labelledby="viz-pick" className="mt-section">
@@ -74,7 +89,7 @@ export function FloorPicker({
         <p className="mt-8 text-fg-secondary">{t.filters.none}</p>
       ) : (
         <div className="grid-catalog mt-8 gap-x-6 gap-y-11 max-sm:gap-x-4 max-sm:gap-y-8">
-          {shown.map((f) => (
+          {shown.slice(0, limit).map((f) => (
             <button
               key={f.id}
               type="button"
@@ -91,6 +106,13 @@ export function FloorPicker({
               </div>
             </button>
           ))}
+        </div>
+      )}
+      {shown.length > limit && (
+        <div className="mt-12 flex justify-center">
+          <button ref={more} type="button" className="btn btn-o" onClick={() => setLimit((n) => n + BATCH)}>
+            {t.more}
+          </button>
         </div>
       )}
     </section>

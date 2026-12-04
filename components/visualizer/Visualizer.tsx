@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 /**
  * Визуализаторът (Фаза 4): примерна стая или своя снимка + избраният под.
  * Решения 2, 3, 5, 7: три примерни стаи; своя снимка (подът се намира в браузъра, 4 точки, четка с отмяна);
@@ -15,7 +15,7 @@ import { mainNav } from "@/content/navigation";
 import { visualizerText as t } from "@/content/visualizer";
 import { myRoom } from "@/lib/my-room";
 import { homography, invert, type Mat3, type Pt } from "@/lib/visualizer/homography";
-import { MASK_OFF, MASK_ON, MAX_SIDE, autoFloorMask, defaultPoints, lightMap, rectMm } from "@/lib/visualizer/own-photo";
+import { MASK_OFF, MASK_ON, MAX_SIDE, autoFloorMask, defaultPoints, lightDivisor, lightMap, maskCoverage, maskHint, rectMm } from "@/lib/visualizer/own-photo";
 import { FloorRenderer } from "@/lib/visualizer/renderer";
 import type { SampleRoom } from "@/lib/visualizer/types";
 import { FloorPicker } from "./FloorPicker";
@@ -39,6 +39,8 @@ interface Own {
   mask: HTMLCanvasElement;
   light: HTMLCanvasElement;
   albedo: number;
+  /** каква част от снимката е под — за подсказката (преглед В7) */
+  coverage: number;
   /** брои се смените на снимката/маската, за да се качат наново в WebGL */
   version: number;
 }
@@ -73,6 +75,7 @@ function relight(photo: HTMLCanvasElement, mask: HTMLCanvasElement) {
   const m = new Uint8ClampedArray(mask.width * mask.height);
   for (let i = 0; i < m.length; i++) m[i] = md[i * 4];
   const { data, albedo } = lightMap(img, m);
+  const coverage = maskCoverage(m);
   const small = canvasOf(data.width, data.height);
   small.getContext("2d")!.putImageData(new ImageData(data.data, data.width, data.height), 0, 0);
   // плавно увеличаване до размера на снимката (браузърът го размазва)
@@ -81,7 +84,7 @@ function relight(photo: HTMLCanvasElement, mask: HTMLCanvasElement) {
   lc.imageSmoothingEnabled = true;
   lc.imageSmoothingQuality = "high";
   lc.drawImage(small, 0, 0, photo.width, photo.height);
-  return { light, albedo };
+  return { light, albedo, coverage };
 }
 
 export function Visualizer({
@@ -184,7 +187,7 @@ export function Visualizer({
   // сцената: своя снимка (нова снимка или нова маска)
   useEffect(() => {
     if (roomId !== OWN || !own || !ownPxToMm) return;
-    r()?.setScene({ room: own.photo, mask: own.mask, light: own.light, lightAlbedo: own.albedo, size: own.size, pxToMm: ownPxToMm });
+    r()?.setScene({ room: own.photo, mask: own.mask, light: own.light, lightAlbedo: lightDivisor(own.albedo), size: own.size, pxToMm: ownPxToMm });
     setSceneKey(`own-${own.version}`);
     // ownPxToMm се подава отделно (setPxToMm), за да не се качва снимката при всяко преместване на точка
   }, [roomId, own, r]);
@@ -239,11 +242,11 @@ export function Visualizer({
       photo.getContext("2d", { willReadFrequently: true })!.drawImage(img, 0, 0, w, h);
       const pts = defaultPoints(w, h);
       const mask = canvasOf(w, h);
-      const { light, albedo } = detect(photo, pts, invert(homography(rectMm(dims.w, dims.d), pts)), mask);
+      const { light, albedo, coverage } = detect(photo, pts, invert(homography(rectMm(dims.w, dims.d), pts)), mask);
       undo.current = [];
       setUndoCount(0);
       setPoints(pts);
-      setOwn({ photo, size: [w, h], mask, light, albedo, version: (own?.version ?? 0) + 1 });
+      setOwn({ photo, size: [w, h], mask, light, albedo, coverage, version: (own?.version ?? 0) + 1 });
       setRoomId(OWN);
       setAngle(undefined);
       setCompare(false);
@@ -261,11 +264,12 @@ export function Visualizer({
     setUndoCount(undo.current.length);
   }
 
-  function redetect() {
+  /** „Намерете пода наново“ е стъпка за отмяна; „Готово“ след точките — не (преглед Д4) */
+  function redetect(record = true) {
     if (!own || !ownPxToMm) return;
-    pushUndo();
-    const { light, albedo } = detect(own.photo, points, ownPxToMm, own.mask);
-    setOwn({ ...own, light, albedo, version: own.version + 1 });
+    if (record) pushUndo();
+    const { light, albedo, coverage } = detect(own.photo, points, ownPxToMm, own.mask);
+    setOwn({ ...own, light, albedo, coverage, version: own.version + 1 });
   }
 
   function doUndo() {
@@ -274,8 +278,8 @@ export function Visualizer({
     setUndoCount(undo.current.length);
     if (!last) return;
     own.mask.getContext("2d")!.putImageData(last, 0, 0);
-    const { light, albedo } = relight(own.photo, own.mask);
-    setOwn({ ...own, light, albedo, version: own.version + 1 });
+    const { light, albedo, coverage } = relight(own.photo, own.mask);
+    setOwn({ ...own, light, albedo, coverage, version: own.version + 1 });
   }
 
   /** пиксел от снимката под показалеца */
@@ -316,8 +320,8 @@ export function Visualizer({
     if (!painting.current || !own) return;
     painting.current = null;
     // светлината следва новата маска
-    const { light, albedo } = relight(own.photo, own.mask);
-    setOwn({ ...own, light, albedo, version: own.version + 1 });
+    const { light, albedo, coverage } = relight(own.photo, own.mask);
+    setOwn({ ...own, light, albedo, coverage, version: own.version + 1 });
   }
 
   function movePoint(i: number, p: Pt) {
@@ -325,7 +329,7 @@ export function Visualizer({
   }
 
   function pointsDone() {
-    redetect();
+    redetect(false);
     setTool("view");
   }
 
@@ -369,6 +373,7 @@ export function Visualizer({
   if (!floor || !rooms.length) return <p className="mt-10 text-fg-secondary">{t.empty}</p>;
 
   const editing = isOwn && fixOpen;
+  const hint = isOwn ? maskHint(own.coverage) : null;
   const pct = (p: Pt) => ({ left: `${(p[0] / size[0]) * 100}%`, top: `${(p[1] / size[1]) * 100}%` });
 
   return (
@@ -494,6 +499,11 @@ export function Visualizer({
                 <p className="font-medium">{t.ownSteps.fix.title}</p>
                 <p className="mt-1 text-small text-fg-secondary">{t.ownSteps.fix.text}</p>
               </div>
+              {hint && (
+                <p role="status" className="rounded-card bg-bg px-4 py-3 text-small">
+                  {t.ownSteps.fix.hint[hint]}
+                </p>
+              )}
               <div className="flex flex-wrap items-center gap-2">
                 <button type="button" className="chip" aria-pressed={tool === "add"} onClick={() => setTool(tool === "add" ? "view" : "add")}>
                   {t.ownSteps.fix.add}
@@ -510,7 +520,7 @@ export function Visualizer({
                 <button type="button" className="btn btn-o min-h-11 px-5 text-chip" onClick={doUndo} disabled={!undoCount}>
                   {t.ownSteps.fix.undo}
                 </button>
-                <button type="button" className="btn btn-o min-h-11 px-5 text-chip" onClick={redetect}>
+                <button type="button" className="btn btn-o min-h-11 px-5 text-chip" onClick={() => redetect()}>
                   {t.ownSteps.fix.redetect}
                 </button>
                 <button type="button" className="btn btn-o min-h-11 px-5 text-chip" onClick={() => setTool("points")}>
