@@ -1,0 +1,68 @@
+"use client";
+
+/**
+ * Лентата долу на телефон (преглед К4): „Към шоурума“ (водещо) и „Обадете се“. Видима е само до 700 px (CSS).
+ *
+ * Не закрива:
+ * - долната част на сайта — тя се отдръпва с височината на лентата (.m-bar-space);
+ * - формите — лентата се скрива, докато се пише в поле или формата за запитване е на екрана ([data-bar-hide]);
+ * - бутоните на визуализатора — там лентата я няма.
+ */
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { mobileBar } from "@/content/navigation";
+import { site } from "@/content/site";
+import { PhoneIcon, PinIcon } from "./icons";
+
+const FIELD = "input, textarea, select";
+const NO_BAR = ["/vizualizator"];
+
+export function MobileBar() {
+  const pathname = usePathname();
+  const [typing, setTyping] = useState(false);
+  const [formOnScreen, setFormOnScreen] = useState(false);
+  const off = NO_BAR.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+
+  useEffect(() => {
+    if (off) return;
+    const onFocus = (e: FocusEvent) => setTyping(e.target instanceof Element && e.target.matches(FIELD));
+    const onBlur = () => setTyping(false);
+    document.addEventListener("focusin", onFocus);
+    document.addEventListener("focusout", onBlur);
+
+    // формите за запитване: докато се виждат, лентата е скрита
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) visible.add(e.target);
+        else visible.delete(e.target);
+      }
+      setFormOnScreen(visible.size > 0);
+    });
+    const watch = () => document.querySelectorAll("[data-bar-hide]").forEach((el) => io.observe(el));
+    watch();
+    const mo = new MutationObserver(watch);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      document.removeEventListener("focusin", onFocus);
+      document.removeEventListener("focusout", onBlur);
+      io.disconnect();
+      mo.disconnect();
+      setFormOnScreen(false);
+    };
+  }, [off, pathname]);
+
+  if (off) return null;
+  const hidden = typing || formOnScreen;
+  return (
+    <nav aria-label={mobileBar.label} className="m-bar" data-hidden={hidden ? "" : undefined} inert={hidden}>
+      <Link href={mobileBar.showroom.href} className="btn btn-p">
+        <PinIcon /> {mobileBar.showroom.label}
+      </Link>
+      <a href={site.phone.href} className="btn btn-o">
+        <PhoneIcon /> {mobileBar.phone.label}
+      </a>
+    </nav>
+  );
+}

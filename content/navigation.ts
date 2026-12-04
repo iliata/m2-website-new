@@ -14,6 +14,13 @@ export const mainNav = {
   allProducts: "Всички продукти",
 } as const;
 
+/** Лентата долу на телефон (преглед К4): водещото действие е посещението, после телефонът (правило 1) */
+export const mobileBar = {
+  label: "Бързи действия",
+  showroom: { label: "Към шоурума", href: "/#shourum" },
+  phone: { label: "Обадете се" },
+} as const;
+
 /** Колоните в долната част. Услугите са от „Услуги“ на стария сайт. */
 export const footerColumns = [
   {

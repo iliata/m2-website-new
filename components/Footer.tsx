@@ -7,7 +7,7 @@ import { Logo } from "./Logo";
 /** Долната част от макета: тъмна, с колони Продукти, Услуги, Фирмата и Шоурум. */
 export function Footer() {
   return (
-    <footer className="on-dark mt-section bg-footer-bg text-on-dark">
+    <footer className="on-dark m-bar-space mt-section bg-footer-bg text-on-dark">
       <div className="wrap pb-9 pt-18 max-sm:pt-14">
         <div className="flex flex-wrap justify-between gap-x-18 gap-y-12">
           <div className="flex max-w-measure-xs flex-[1_1_var(--m2-basis-260)] flex-col gap-4.5">

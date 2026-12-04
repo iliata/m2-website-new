@@ -152,6 +152,9 @@
   --m2-button: 54px;
   --m2-button-pad-x: 30px;
   --m2-footer-link: 36px; /* височина на връзка в долната част */
+  /* Лентата долу на телефон „Към шоурума“ / „Обадете се“ (преглед К4, ново) */
+  --m2-mobile-bar-pad: 10px;
+  --m2-mobile-bar: calc(var(--m2-button) + var(--m2-mobile-bar-pad) * 2);
   --m2-pin-ring: 7px; /* бялата рамка на точката в къщата на телефон (ново) */
   --m2-swatch: 48px;
   --m2-logo-mark: 36px;

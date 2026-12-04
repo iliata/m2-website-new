@@ -70,7 +70,7 @@ export function InquiryFields({
     );
 
   return (
-    <form className="grid grid-cols-2 gap-4 max-sm:grid-cols-1" onSubmit={submit} noValidate>
+    <form className="grid grid-cols-2 gap-4 max-sm:grid-cols-1" onSubmit={submit} noValidate data-bar-hide>
       {!live && (
         <p className="col-span-full text-small text-fg-secondary">
           <span className="tag static mr-2 inline-block bg-wine">{t.demo.tag}</span>

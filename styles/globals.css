@@ -620,6 +620,36 @@
   .hero-shade {
     background: var(--m2-hero-shade);
   }
+
+  /* Лентата долу на телефон (преглед К4): само до 700 px; скрива се надолу, когато е отворена форма. */
+  .m-bar {
+    display: none;
+  }
+  @media (max-width: 700px) {
+    .m-bar {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 40;
+      display: flex;
+      gap: calc(var(--m2-space-unit) * 2.5);
+      padding: var(--m2-mobile-bar-pad) var(--m2-gutter) calc(var(--m2-mobile-bar-pad) + env(safe-area-inset-bottom));
+      background: var(--m2-bg);
+      border-top: 1px solid var(--m2-line);
+      transition: transform var(--m2-fast) var(--m2-ease);
+    }
+    .m-bar[data-hidden] {
+      transform: translateY(100%);
+    }
+    .m-bar > * {
+      flex: 1 1 0;
+      padding-inline: 0;
+    }
+    /* долната част се отдръпва над лентата, за да не закрива последните връзки */
+    :root:has(.m-bar) .m-bar-space {
+      padding-bottom: calc(var(--m2-mobile-bar) + env(safe-area-inset-bottom));
+    }
+  }
 }
 
 /* ── Движение ───────────────────────────────────────────── */

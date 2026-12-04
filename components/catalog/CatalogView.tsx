@@ -163,7 +163,8 @@ export function CatalogView({
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-y border-line py-4">
-            <div className="flex flex-wrap items-center gap-x-7 gap-y-2.5">
+            {/* max-w-full: на телефон чиповете се превъртат вътре, а не разширяват страницата */}
+            <div className="flex min-w-0 max-w-full flex-wrap items-center gap-x-7 gap-y-2.5">
               {show.flags && (
                 <div role="group" aria-label={catalogText.groups.flags} className="chip-row gap-2 max-sm:w-full">
                   {FLAG_IDS.map((f) => {

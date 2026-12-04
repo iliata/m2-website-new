@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Onest } from "next/font/google";
 import Script from "next/script";
+import { MobileBar } from "@/components/MobileBar";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/content/site";
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Към съдържанието
         </a>
         {children}
+        <MobileBar />
         <JsonLd data={localBusinessLd()} />
         <Reveal />
         <Script id="m2-reveal" strategy="beforeInteractive">
