@@ -1,10 +1,10 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 import { HeartButton } from "@/components/HeartButton";
 import { CheckIcon } from "@/components/icons";
 import { catalogText } from "@/content/catalog";
 import { materialLabels } from "@/content/characteristics";
-import { cardPrice } from "@/lib/catalog/query";
+import { cardPrice, variantName } from "@/lib/catalog/query";
 import type { Series, Variant } from "@/lib/catalog/types";
 
 /** „5 цвята · Ламинат · 8 мм“ (решение 2). За вратите и банята — марката. */
@@ -81,11 +81,7 @@ export function SeriesCard({
           {image ? (
             <Image
               src={image}
-              alt={
-                variant.colorName
-                  ? `${series.name}, ${variant.colorName}`
-                  : series.name
-              }
+              alt={variantName(series, variant, ", ")}
               fill
               sizes="(min-width: 1352px) 320px, (min-width: 700px) 33vw, 50vw"
               className="im object-cover"

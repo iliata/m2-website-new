@@ -267,5 +267,12 @@ export function cardPrice(s: Series): string | null {
   return `${prices.size > 1 ? "от " : ""}${priceText(s.priceFrom)}`;
 }
 
+/** „Kährs Wood Design Saxon“; без повторение, когато цветът е само името на модела („Врата Galeria ALU“) — преглед Д3 */
+export function variantName(s: Series, v: Variant, sep = " "): string {
+  const c = v.colorName?.trim();
+  if (!c || s.name.toLowerCase().endsWith(c.toLowerCase())) return s.name;
+  return `${s.name}${sep}${c}`;
+}
+
 /** Брой за човек: „1 продукт“, „5 продукта“ */
 export const countText = (n: number, one = "продукт", many = "продукта") => `${n.toLocaleString("bg-BG")} ${n === 1 ? one : many}`;

@@ -1,9 +1,10 @@
-/**
+﻿/**
  * Серия → Варианти (решение 1, Фаза 2): серия = марка + колекция + материал; вариантите се различават
  * по цвят и размер. Съмнителните групирания са с groupingConfident: false и отиват за преглед.
  */
 import type { SectionId } from "@/config/sections";
 import { slugify } from "@/lib/slug";
+import { leadSentence } from "./description";
 import {
   brandName,
   colorNameFrom,
@@ -172,6 +173,21 @@ function finishLabel(name: string, categoryName: string | undefined, model: stri
   return prettyName(fromCat.length ? fromCat.join(" ") : model);
 }
 
+/** Само букви и цифри, малки — за сравняване на марки („D.R.E“ = „DRE“) */
+const brandKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9а-я]/g, "");
+
+/**
+ * Марката на продукт без марка (дръжките на DRE, преглед Д3): от първия удебелен ред на описанието
+ * („DRE Polaris – дръжка …“), и то само ако е марка, която вече е в данните на други продукти.
+ */
+function brandFromDescription(html: string, known: string[]): string | null {
+  const head = html.match(/<strong>([^<]+)<\/strong>/i)?.[1]?.trim();
+  if (!head) return null;
+  const first = brandKey(head.split(/\s+/)[0]);
+  const lower = head.toLowerCase();
+  return known.find((b) => lower.startsWith(`${b.toLowerCase()} `) || (first && brandKey(b) === first)) ?? null;
+}
+
 interface Draft {
   key: string;
   sectionId: SectionId;
@@ -183,6 +199,7 @@ interface Draft {
   note?: string;
   /** Врата/дръжка: „Врата“ + модел */
   door?: { kind: string; model: string };
+  brandFromText?: boolean;
 }
 
 /** Еднаквите на вид варианти получават думите от името си, които другите от групата нямат */
@@ -256,6 +273,8 @@ export function buildSeries(
 ): { series: Series[]; excluded: { id: string; name: string; reason: string }[] } {
   const excluded: { id: string; name: string; reason: string }[] = [];
   const drafts = new Map<string, Draft>();
+  // най-дългите първо: „Ideal Standard“ преди „Ideal“
+  const knownBrands = [...new Set(products.flatMap((x) => brandName(x.brand ?? x.attributes["Производител"]) ?? []))].sort((a, b) => b.length - a.length);
 
   for (const prod of products) {
     if (prod.isDemo) continue;
@@ -270,7 +289,8 @@ export function buildSeries(
       excluded.push({ id: prod.id, name: prod.name, reason: "без раздел" });
       continue;
     }
-    const brand = brandName(prod.brand ?? prod.attributes["Производител"]);
+    const ownBrand = brandName(prod.brand ?? prod.attributes["Производител"]);
+    const brand = ownBrand ?? (sectionId === "doors" ? brandFromDescription(prod.description, knownBrands) : null);
     const rich = RICH_SECTIONS.includes(sectionId);
     const hint = hints[prod.id];
     const fromData = prod.attributes["Колекция"]?.trim() || null;
@@ -305,6 +325,8 @@ export function buildSeries(
       confident,
       ...(note ? { note } : {}),
       ...(door ? { door: { kind: door.kind, model: door.model } } : {}),
+      // марката от описанието не влиза в адреса: адресите (и 301 към тях) остават същите
+      ...(brand && !ownBrand ? { brandFromText: true } : {}),
     };
     if (!confident) d.confident = false;
     if (note && !d.note) d.note = note;
@@ -390,13 +412,19 @@ export function buildSeries(
     }
 
     // вратите на различни марки може да имат еднакво име (Glass на Baranski Premium и Optimo)
-    let slug = slugify(d.door ? [name, d.brand].filter(Boolean).join(" ") : name) || first.slug;
+    let slug = slugify(d.door ? [name, d.brandFromText ? null : d.brand].filter(Boolean).join(" ") : name) || first.slug;
     if (usedSlugs.has(slug)) slug = `${slug}-${slugify(d.material?.value ?? first.id)}`;
     let i = 2;
     while (usedSlugs.has(slug)) slug = `${slug.replace(/-\d+$/, "")}-${i++}`;
     usedSlugs.add(slug);
 
     const description = d.products.map((x) => x.description).sort((a, b) => b.length - a.length)[0] ?? "";
+    // описанието под заглавието е на избрания вариант, ако неговото е друго (преглед Д3)
+    const seriesLead = leadSentence(description);
+    d.products.forEach((x, i) => {
+      const own = x.description && x.description !== description ? leadSentence(x.description) : null;
+      if (own && own !== seriesLead) variants[i].lead = own;
+    });
     series.push({
       id: `series-${slug}`,
       slug,

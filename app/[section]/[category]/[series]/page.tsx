@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { SeriesView } from "@/components/catalog/SeriesView";
 import { site } from "@/content/site";
 import { catalog } from "@/lib/catalog";
 import { leadSentence } from "@/lib/catalog/description";
 import { CategoryTree, sectionBySlug, seriesHref } from "@/lib/catalog/routes";
+import { variantName } from "@/lib/catalog/query";
 import { isVisualizerReady } from "@/lib/catalog/visualizer";
 import { inquiryLive } from "@/lib/inquiry";
 
@@ -31,10 +32,10 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const found = await load(await params, one((await searchParams).tsvyat));
   if (!found) return {};
   const { series: s, variant: v, root, tree } = found;
-  const name = v.colorName ? `${s.name} ${v.colorName}` : s.name;
+  const name = variantName(s, v);
   return {
     title: `${name} — ${root.name} | ${site.name}`,
-    description: leadSentence(s.description) ?? `${name}: ${root.name.toLowerCase()} в шоурума на ${site.name} в София.`,
+    description: v.lead ?? leadSentence(s.description) ?? `${name}: ${root.name.toLowerCase()} в шоурума на ${site.name} в София.`,
     // каноничният адрес е серията (решение 1)
     alternates: { canonical: seriesHref(s, tree) },
     openGraph: v.images[0] ? { images: [{ url: v.images[0] }] } : undefined,

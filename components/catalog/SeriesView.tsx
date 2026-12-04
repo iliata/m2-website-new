@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Страницата на серия по _start/product.html (Фаза 3, решения 7–10). Сървърен компонент: цветът и размерът са
  * връзки (?tsvyat=), формата за запитване е демо (изпращането е във Фаза 4).
  */
@@ -15,7 +15,7 @@ import { catalogText, seriesText } from "@/content/catalog";
 import { durabilityLabels, materialLabels, moistureLabels, plankKindLabels, roomLabels, toneLabels, yesNo } from "@/content/characteristics";
 import { site } from "@/content/site";
 import { cleanDescription, leadSentence } from "@/lib/catalog/description";
-import { cardVariant, collectionSlug, money, priceText, toneOf } from "@/lib/catalog/query";
+import { cardVariant, collectionSlug, money, priceText, toneOf, variantName } from "@/lib/catalog/query";
 import { categoryHref, type CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import type { Category, Series, Variant } from "@/lib/catalog/types";
 import { absoluteUrl, breadcrumbLd, productLd } from "@/lib/seo";
@@ -116,7 +116,7 @@ export function SeriesView({
   sectionSeries: Series[];
 }) {
   const url = absoluteUrl(seriesHref(s, tree, v));
-  const lead = leadSentence(s.description);
+  const lead = v.lead ?? leadSentence(s.description);
   const description = cleanDescription(s.description);
   const images = v.images.length ? v.images : (cardVariant(s).images ?? []);
   const main = images[0];
@@ -137,7 +137,7 @@ export function SeriesView({
   const fromCollection =
     isDoor && s.collection ? sectionSeries.filter((x) => x.id !== s.id && x.collection === s.collection).slice(0, 8) : [];
   const like = similar(s, v, sectionSeries, tree);
-  const productName = v.colorName ? `${s.name} · ${v.colorName}` : s.name;
+  const productName = variantName(s, v, " · ");
   // „Виж в моята стая“ само ако продуктът е във визуализатора (решение 4); стените и вратите идват във Фаза 4б
   const visualizer = visualizerReady;
   const seeInRoomHref = `${seriesText.seeInRoomHref}?pod=${encodeURIComponent(v.id)}`;

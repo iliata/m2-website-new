@@ -166,3 +166,13 @@ describe("карта", () => {
     expect(cardPrice(s("z", { priceFrom: null }))).toBeNull();
   });
 });
+
+describe("variantName (преглед Д3)", () => {
+  it("не повтаря името: „Врата Galeria ALU Galeria ALU“ → „Врата Galeria ALU“", async () => {
+    const { variantName } = await import("./query");
+    expect(variantName(s("Врата Galeria ALU", { name: "Врата Galeria ALU" }), v("a", { colorName: "Galeria ALU" }))).toBe("Врата Galeria ALU");
+    expect(variantName(s("x", { name: "Врата Galeria ALU" }), v("b", { colorName: "CPL" }))).toBe("Врата Galeria ALU CPL");
+    expect(variantName(s("x", { name: "Kährs" }), v("c", { colorName: "Saxon" }), " · ")).toBe("Kährs · Saxon");
+    expect(variantName(s("x", { name: "Kährs" }), v("d"))).toBe("Kährs");
+  });
+});

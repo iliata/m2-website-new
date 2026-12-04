@@ -1,10 +1,11 @@
-/**
+﻿/**
  * SEO (решение 13, Фаза 3): BreadcrumbList, Product + Offer, LocalBusiness на шоурума.
  * Offer: цена в EUR, наличност InStoreOnly (по поръчка → BackOrder), без бутон за купуване;
  * при „цена при запитване“ — без Offer (решение на собственика).
  */
 import { site } from "@/content/site";
 import type { Series, Variant } from "@/lib/catalog/types";
+import { variantName } from "@/lib/catalog/query";
 
 export const absoluteUrl = (path: string) => new URL(path, site.url).toString();
 
@@ -33,7 +34,7 @@ export function productLd(s: Series, v: Variant, url: string, description: strin
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: v.colorName ? `${s.name} ${v.colorName}` : s.name,
+    name: variantName(s, v),
     sku: v.code,
     url,
     ...(v.images.length ? { image: v.images.slice(0, 3) } : {}),

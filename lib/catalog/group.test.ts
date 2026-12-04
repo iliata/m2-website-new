@@ -340,3 +340,39 @@ describe("assignHomeCategory (сериите само в „Разпродажб
     expect(series.map((s) => s.categoryId)).toEqual(["c-lam", "c-tiles", "c-san"]);
   });
 });
+
+describe("преглед Д3", () => {
+  const cats = [{ id: "c-h", slug: "polaris", name: "Polaris", parentId: "c-handles", sectionId: "doors" as const }];
+  const handle = (id: string, name: string, description: string, brand?: string) => p({ id, name, categoryId: "c-h", sectionId: "doors", description, brand });
+
+  it("марката на дръжката идва от данните: първият ред на описанието, само ако е марка, която вече имаме", () => {
+    const { series } = buildSeries(
+      [
+        handle("item-1", "ДРЪЖКА ARCTUS", "<p>x</p>", "D.R.E"),
+        handle("item-2", "ДРЪЖКА POLARIS", "<p><strong>DRE Polaris – дръжка за интериорни врати</strong></p><p>Polaris е дръжка.</p>"),
+        handle("item-3", "ДРЪЖКА ZETA", "<p><strong>Zeta – дръжка за интериорни врати</strong></p>"),
+      ],
+      cats,
+    );
+    const brand = (n: string) => series.find((s) => s.name === n)?.brand;
+    expect(brand("Дръжка Arctus")).toBe("DRE");
+    expect(brand("Дръжка Polaris")).toBe("DRE");
+    expect(brand("Дръжка Zeta")).toBeNull();
+  });
+
+  it("описанието под заглавието е на избрания вариант, когато се различава", () => {
+    const floor = (id: string, color: string, description: string) =>
+      p({ id, name: `KAHRS WOOD DESIGN ${color}`, brand: "Kährs", description, attributes: { Колекция: "Wood Design" } });
+    const { series } = buildSeries(
+      [
+        floor("item-1", "KILSBERGEN", "<p>Kährs Wood Design Kilsbergen е винилов под в цвят Kilsbergen, с дълги дъски.</p>"),
+        floor("item-2", "SAXON", "<p>Kährs Wood Design Saxon е винилов под в цвят Saxon.</p>"),
+      ],
+      [],
+    );
+    expect(series).toHaveLength(1);
+    const [kil, sax] = series[0].variants;
+    expect(kil.lead).toBeUndefined();
+    expect(sax.lead).toBe("Kährs Wood Design Saxon е винилов под в цвят Saxon.");
+  });
+});

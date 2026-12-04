@@ -41,3 +41,30 @@ describe("leadSentence (под заглавието)", () => {
     expect(leadSentence("")).toBeNull();
   });
 });
+
+describe("преглед Д1", () => {
+  it("маха връзките към файловете на стария сайт m2-bg.com (няма да ги има)", () => {
+    const html =
+      '<p>Под от дъб.</p><ul><li><a href="https://m2-bg.com/file/84/skema-palladio-s650-technical-sheet.pdf">Технически лист</a></li><li><a href="https://www.m2-bg.com/file/88/x.pdf"><strong>Каталог</strong></a></li></ul><p>Виж <a href="https://skema.eu/a.pdf">листа на производителя</a>.</p>';
+    expect(cleanDescription(html)).toBe(
+      '<p>Под от дъб.</p><p>Виж <a href="https://skema.eu/a.pdf" target="_blank" rel="noopener noreferrer">листа на производителя</a>.</p>',
+    );
+  });
+
+  it("клас R10 / R12 под заглавието: първо на човешки език, класът в скоби", () => {
+    expect(leadSentence("<p>Tarasafe Plus е противоплъзгаща PVC настилка с клас R10.</p>")).toBe(
+      "Tarasafe Plus е противоплъзгаща PVC настилка със защита от хлъзгане за баня и кухня (клас R10).",
+    );
+    expect(leadSentence("<p>Tarasafe Super е настилка с клас R12 за кухни.</p>")).toBe(
+      "Tarasafe Super е настилка с висока защита от хлъзгане (клас R12) за кухни.",
+    );
+    expect(leadSentence("<p>Topaz 70 е PVC настилка, противоплъзгане R10 и шумоизолация 13 dB.</p>")).toBe(
+      "Topaz 70 е PVC настилка, защита от хлъзгане за баня и кухня (клас R10) и шумоизолация 13 dB.",
+    );
+  });
+
+  it("името на модела не се пипа („Safetred Universal R11“, бутон Roca „AC2“ е модел, не клас)", () => {
+    expect(leadSentence("<p>Safetred Universal R11 е PVC настилка.</p>")).toBe("Safetred Universal R11 е PVC настилка.");
+    expect(leadSentence("<p>AC2 - Двоен бутон от колекция In-Wall.</p>")).toBe("AC2 - Двоен бутон от колекция In-Wall.");
+  });
+});

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Типове на данните, изтеглени от стария сайт (scripts/scrape.ts → data/*.json).
  *
  * Това е СУРОВИЯТ запис „един продукт = една страница на m2-bg.com“.
@@ -175,6 +175,8 @@ export interface Variant {
   plankKind?: Fact<PlankKind>;
   visualizer: VisualizerSlots;
   sourceUrl?: string;
+  /** Първото изречение от описанието на този вариант, ако е различно от това на серията (преглед Д3) */
+  lead?: string;
 }
 
 export interface Series {

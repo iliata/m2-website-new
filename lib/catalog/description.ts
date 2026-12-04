@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Описанието от стария сайт, изчистено за показване (решение 9, Фаза 3):
  * без връзките към 3D планерите на производителите, без телефони/имейли/шоурума в текста (те са в карето
  * за шоурума), без снимки (не са проверени, правило 6), само безопасни етикети без атрибути.
@@ -8,6 +8,24 @@
 const TOOL_PROMO = /Планирай|Подбери продуктите|Виж (?:пода|плочката|стената)|Проектирай|3D планер|3D проектант|конфигуратор|Качи снимка/i;
 /** Телефон, имейл или покана към шоурума — дублират карето за шоурума и може да са остарели */
 const CONTACT = /@|\+359|0\d{2,3}[\s-]?\d{2,3}[\s-]?\d{2}[\s-]?\d{2}|шоурум/i;
+
+/** Файловете на стария сайт (технически листове, каталози) — изчезват с него (преглед Д1) */
+const OLD_SITE_LINK = /<a\b[^>]*href="https?:\/\/(?:www\.)?m2-bg\.com[^"]*"[^>]*>[\s\S]*?<\/a>/gi;
+
+/** Класът против хлъзгане на човешки език (правило 2): „клас R10“ → „защита от хлъзгане за баня и кухня (клас R10)“ */
+const SLIP: Record<string, string> = {
+  "9": "лека защита от хлъзгане",
+  "10": "защита от хлъзгане за баня и кухня",
+  "11": "повишена защита от хлъзгане",
+  "12": "висока защита от хлъзгане",
+  "13": "много силна защита от хлъзгане",
+};
+/** Само „клас R10“ / „противоплъзгане R10“ — „Safetred Universal R11“ е име на модел и не се пипа */
+const SLIP_CLASS = /(^|[\s(,])(?:(с)\s+)?(?:клас|противоплъзгане)\s+R\s?(9|1[0-3])(?![0-9])/g;
+
+export function explainClasses(text: string): string {
+  return text.replace(SLIP_CLASS, (_m, pre: string, s: string | undefined, n: string) => `${pre}${s ? (/^[сз]/i.test(SLIP[n]) ? "със " : "с ") : ""}${SLIP[n]} (клас R${n})`);
+}
 
 const ALLOWED = new Set(["p", "strong", "b", "em", "br", "ul", "ol", "li", "h3", "h4", "a", "table", "tbody", "tr", "td", "hr"]);
 
@@ -52,7 +70,7 @@ export function cleanDescription(html: string): string {
     const text = textOf(b);
     return !(TOOL_PROMO.test(text) || CONTACT.test(text));
   });
-  return cleanTags(kept.join(""))
+  return cleanTags(kept.join("").replace(OLD_SITE_LINK, ""))
     .replace(/<(ul|ol)>\s*<\/\1>/g, "")
     .trim();
 }
@@ -64,7 +82,7 @@ export function cleanDescription(html: string): string {
 export function leadSentence(html: string): string | null {
   const first = cleanDescription(html).match(/<p>([\s\S]*?)<\/p>/)?.[1];
   if (!first) return null;
-  let text = textOf(first);
+  let text = explainClasses(textOf(first));
   const named = text.match(/^[^а-яёa-z]{3,}?\s+е\s+(.+)$/);
   if (named) text = named[1].charAt(0).toUpperCase() + named[1].slice(1);
   const sentence = text.match(/^.+?[.!?](?=\s+[А-ЯЁA-Z0-9„]|$)/)?.[0] ?? text;
