@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Търсенето (ново, в макета е само иконка). Изпраща към /tarsene?q=… — страницата с резултатите идва във Фаза 3.
+ * Търсенето (ново, в макета е само иконка). Изпраща към /tarsene?q=… (app/tarsene/page.tsx, lib/catalog/search.ts).
  * Ползва вградения <dialog>: фокусът остава вътре, Escape затваря.
  */
 import { useEffect, useRef } from "react";
