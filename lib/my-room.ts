@@ -1,0 +1,108 @@
+"use client";
+/**
+ * „Моята стая“ (Фаза 4, решение 8): запазени продукти (сърца) и картинки от визуализатора.
+ * Само в браузъра на посетителя (localStorage), без регистрация. Картинките не излизат от устройството,
+ * освен ако посетителят изрично ги прикачи към запитване (решение 10).
+ */
+import { useSyncExternalStore } from "react";
+
+export interface SavedProduct {
+  variantId: string;
+  name: string;
+  colorName?: string | null;
+  href: string;
+  image?: string;
+  price?: string;
+}
+
+export interface SavedPicture {
+  id: string;
+  /** JPEG като data: адрес, до 1200 px широк */
+  src: string;
+  floor: string;
+  floorHref?: string;
+  room: string;
+  savedAt: number;
+}
+
+export interface MyRoom {
+  products: SavedProduct[];
+  pictures: SavedPicture[];
+}
+
+const KEY = "m2-moyata-staya";
+const EVENT = "m2-moyata-staya";
+/** localStorage има около 5 МБ; една картинка е около 150 КБ */
+export const MAX_PICTURES = 12;
+const EMPTY: MyRoom = { products: [], pictures: [] };
+
+let cache: { raw: string | null; value: MyRoom } = { raw: null, value: EMPTY };
+
+function read(): MyRoom {
+  if (typeof window === "undefined") return EMPTY;
+  let raw: string | null = null;
+  try {
+    raw = window.localStorage.getItem(KEY);
+  } catch {
+    return EMPTY;
+  }
+  if (raw === cache.raw) return cache.value;
+  let value = EMPTY;
+  try {
+    const j = raw ? JSON.parse(raw) : null;
+    if (j && Array.isArray(j.products) && Array.isArray(j.pictures)) value = j;
+  } catch {
+    // повредени данни → празна стая
+  }
+  cache = { raw, value };
+  return value;
+}
+
+function write(next: MyRoom): boolean {
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {
+    return false; // няма място
+  }
+  window.dispatchEvent(new Event(EVENT));
+  return true;
+}
+
+function subscribe(cb: () => void) {
+  const onStorage = (e: StorageEvent) => e.key === KEY && cb();
+  window.addEventListener("storage", onStorage);
+  window.addEventListener(EVENT, cb);
+  return () => {
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener(EVENT, cb);
+  };
+}
+
+export function useMyRoom(): MyRoom {
+  return useSyncExternalStore(subscribe, read, () => EMPTY);
+}
+
+export const myRoom = {
+  has: (variantId: string) => read().products.some((p) => p.variantId === variantId),
+  toggle(p: SavedProduct) {
+    const cur = read();
+    const exists = cur.products.some((x) => x.variantId === p.variantId);
+    write({ ...cur, products: exists ? cur.products.filter((x) => x.variantId !== p.variantId) : [p, ...cur.products] });
+    return !exists;
+  },
+  removeProduct(variantId: string) {
+    const cur = read();
+    write({ ...cur, products: cur.products.filter((x) => x.variantId !== variantId) });
+  },
+  /** false, ако няма място (стаята е пълна или браузърът отказва) */
+  addPicture(p: Omit<SavedPicture, "id" | "savedAt">): boolean {
+    const cur = read();
+    if (cur.pictures.length >= MAX_PICTURES) return false;
+    const pic: SavedPicture = { ...p, id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, savedAt: Date.now() };
+    return write({ ...cur, pictures: [pic, ...cur.pictures] });
+  },
+  removePicture(id: string) {
+    const cur = read();
+    write({ ...cur, pictures: cur.pictures.filter((x) => x.id !== id) });
+  },
+};

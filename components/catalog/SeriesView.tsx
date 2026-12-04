@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { HeartButton } from "@/components/HeartButton";
 import { SectionHead } from "@/components/home/SectionHead";
 import { CheckIcon, CubeIcon, PinIcon } from "@/components/icons";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -14,7 +15,7 @@ import { catalogText, seriesText } from "@/content/catalog";
 import { durabilityLabels, materialLabels, moistureLabels, plankKindLabels, roomLabels, toneLabels, yesNo } from "@/content/characteristics";
 import { site } from "@/content/site";
 import { cleanDescription, leadSentence } from "@/lib/catalog/description";
-import { cardVariant, collectionSlug, money, toneOf } from "@/lib/catalog/query";
+import { cardVariant, collectionSlug, money, priceText, toneOf } from "@/lib/catalog/query";
 import { categoryHref, type CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import type { Category, Series, Variant } from "@/lib/catalog/types";
 import { absoluteUrl, breadcrumbLd, productLd } from "@/lib/seo";
@@ -101,7 +102,12 @@ export function SeriesView({
   series: s,
   variant: v,
   sectionSeries,
+  visualizerReady,
+  inquiryLive,
 }: {
+  /** подът минава прага на визуализатора → бутон „Виж в моята стая“ (решение 4) */
+  visualizerReady: boolean;
+  inquiryLive: boolean;
   section: SectionConfig;
   root: Category;
   tree: CategoryTree;
@@ -132,7 +138,10 @@ export function SeriesView({
     isDoor && s.collection ? sectionSeries.filter((x) => x.id !== s.id && x.collection === s.collection).slice(0, 8) : [];
   const like = similar(s, v, sectionSeries, tree);
   const productName = v.colorName ? `${s.name} · ${v.colorName}` : s.name;
-  const visualizer = ["floors", "walls", "doors"].includes(s.sectionId);
+  // „Виж в моята стая“ само ако продуктът е във визуализатора (решение 4); стените и вратите идват във Фаза 4б
+  const visualizer = visualizerReady;
+  const seeInRoomHref = `${seriesText.seeInRoomHref}?pod=${encodeURIComponent(v.id)}`;
+  const saved = { variantId: v.id, name: s.name, colorName: v.colorName, href: seriesHref(s, tree, v), image: main, price: v.price ? priceText(v.price) : undefined };
 
   return (
     <>
@@ -165,7 +174,7 @@ export function SeriesView({
             )}
             {tag && <span className="tag left-5 top-5">{tag}</span>}
             {visualizer && (
-              <Link href={seriesText.seeInRoomHref} className="btn btn-w absolute bottom-5 left-5 min-h-11 border-line px-5 text-chip">
+              <Link href={seeInRoomHref} className="btn btn-w absolute bottom-5 left-5 min-h-11 border-line px-5 text-chip">
                 <CubeIcon /> {seriesText.seeInRoom}
               </Link>
             )}
@@ -291,10 +300,11 @@ export function SeriesView({
               {seriesText.inquiry}
             </a>
             {visualizer && (
-              <Link className="btn btn-o w-full" href={seriesText.seeInRoomHref}>
+              <Link className="btn btn-o w-full" href={seeInRoomHref}>
                 <CubeIcon /> {seriesText.seeInRoom}
               </Link>
             )}
+            <HeartButton product={saved} variant="button" />
           </div>
 
           <div className="flex items-start gap-3.5 rounded-note bg-wine-soft px-5 py-4.5">
@@ -338,7 +348,7 @@ export function SeriesView({
         </section>
       )}
 
-      <InquiryForm productName={productName} code={v.code} />
+      <InquiryForm productName={productName} code={v.code} href={seriesHref(s, tree, v)} live={inquiryLive} pro={s.sectionId === "pro"} />
 
       {fromCollection.length > 0 && (
         <section className="wrap mt-26">

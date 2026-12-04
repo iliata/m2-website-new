@@ -249,6 +249,86 @@
     color: var(--m2-on-dark);
   }
 
+  /* Сърцето върху снимка на карта (Фаза 4) */
+  .heart {
+    position: absolute;
+    right: calc(var(--m2-space-unit) * 3.5);
+    top: calc(var(--m2-space-unit) * 3.5);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--m2-control);
+    height: var(--m2-control);
+    border-radius: var(--m2-radius-pill);
+    border: 0;
+    background: var(--m2-glass);
+    color: var(--m2-fg);
+    cursor: pointer;
+    transition: background var(--m2-fast), transform var(--m2-fast);
+  }
+  .heart:hover {
+    background: var(--m2-surface);
+  }
+  .heart:active {
+    transform: scale(0.94);
+  }
+  /* Броят на запазените в горната лента */
+  .count-dot {
+    position: absolute;
+    right: 0;
+    top: calc(var(--m2-space-unit) * 1);
+    min-width: var(--m2-count-dot);
+    height: var(--m2-count-dot);
+    padding: 0 calc(var(--m2-space-unit) * 1);
+    border-radius: var(--m2-radius-pill);
+    background: var(--m2-wine);
+    color: var(--m2-on-dark);
+    font-size: var(--m2-text-tag);
+    font-weight: 500;
+    line-height: var(--m2-count-dot);
+    text-align: center;
+  }
+  /* Визуализаторът: точките за ъглите на пода и плъзгачът „преди / след“ */
+  .viz-handle {
+    position: absolute;
+    width: var(--m2-viz-handle);
+    height: var(--m2-viz-handle);
+    margin: calc(var(--m2-viz-handle) / -2) 0 0 calc(var(--m2-viz-handle) / -2);
+    border-radius: var(--m2-radius-pill);
+    border: 2px solid var(--m2-on-dark);
+    background: var(--m2-wine);
+    box-shadow: var(--m2-shadow-pin);
+    cursor: grab;
+    touch-action: none;
+  }
+  .viz-handle:focus-visible {
+    outline: 2px solid var(--m2-fg);
+    outline-offset: 2px;
+  }
+  .viz-split {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: var(--m2-viz-split-line);
+    margin-left: calc(var(--m2-viz-split-line) / -2);
+    background: var(--m2-on-dark);
+    pointer-events: none;
+  }
+  .viz-split-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--m2-control);
+    height: var(--m2-control);
+    transform: translate(-50%, -50%);
+    border-radius: var(--m2-radius-pill);
+    background: var(--m2-on-dark);
+    color: var(--m2-fg);
+    box-shadow: var(--m2-shadow-pin);
+  }
   /* Чипове */
   .chip {
     display: inline-flex;

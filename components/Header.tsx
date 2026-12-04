@@ -12,6 +12,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { sections } from "@/config/sections";
 import { mainNav } from "@/content/navigation";
 import { actions, hoursShort, site } from "@/content/site";
+import { MyRoomCount } from "./HeartButton";
 import { ArrowIcon, ChevronIcon, CloseIcon, HeartIcon, MenuIcon, PhoneIcon, PinIcon, SearchIcon } from "./icons";
 import { Logo } from "./Logo";
 import { SearchDialog } from "./SearchDialog";
@@ -97,8 +98,9 @@ export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
         <button type="button" className="ic" aria-label={mainNav.search.label} onClick={() => setSearchOpen(true)}>
           <SearchIcon />
         </button>
-        <Link href={mainNav.myRoom.href} className="ic" aria-label={mainNav.myRoom.aria}>
+        <Link href={mainNav.myRoom.href} className="ic relative" aria-label={mainNav.myRoom.aria}>
           <HeartIcon />
+          <MyRoomCount />
         </Link>
         <button
           type="button"

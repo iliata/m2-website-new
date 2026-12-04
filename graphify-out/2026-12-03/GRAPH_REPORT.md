@@ -1,12 +1,12 @@
 # Graph Report - m2-website-new  (2026-12-03)
 
 ## Corpus Check
-- 188 files · ~3,487,185 words
+- 188 files · ~3,490,200 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 3, .csv 1)
 
 ## Summary
-- 826 nodes · 1751 edges · 80 communities (38 shown, 42 thin omitted)
+- 827 nodes · 1752 edges · 80 communities (38 shown, 42 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 35 edges (avg confidence: 0.87)
 - Token cost: 90,627 input · 0 output
 
@@ -25,7 +25,7 @@
 - page.tsx
 - Ticket Blocking and Frontier
 - compilerOptions
-- CatalogView
+- pomoshtnik/page.tsx
 - scripts
 - Фаза 0 — основа
 - fetchPage
@@ -41,7 +41,7 @@
 - 06-m2-brand-skill.md
 - 07-screenshots-report.md
 - README.md
-- Finder.tsx
+- query.test.ts
 - text
 - layout.tsx
 - Фаза 1 — дизайн система и начална страница
@@ -66,7 +66,7 @@
 - SeriesView.tsx
 - types.ts
 - ai-batches.ts
-- routes.ts
+- SeriesCard.tsx
 - characteristics
 - ai-enrichment
 - tone-from-photo
@@ -76,7 +76,7 @@
 - 07-visualizer-slots.md
 - 08-review-list.md
 - CatalogView.tsx
-- CategoryTree
+- enrich.test.ts
 - package.json
 - Фаза 3 — Намиране (спецификация)
 - Series
@@ -100,8 +100,8 @@
 1. `main()` - 29 edges
 2. `SeriesView()` - 28 edges
 3. `next` - 25 edges
-4. `CatalogView()` - 24 edges
-5. `buildSeries()` - 24 edges
+4. `buildSeries()` - 24 edges
+5. `CatalogView()` - 24 edges
 6. `Series` - 23 edges
 7. `CategoryTree` - 21 edges
 8. `Header()` - 20 edges
@@ -111,14 +111,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `Изпълнение на Фаза 3 — уточнения и отклонения (2026-12-03)` --references--> `assignHomeCategory()`  [INFERRED]
   DECISIONS.md → lib/catalog/group.ts
-- `Моделът „Серия → Варианти“ (`lib/catalog/types.ts`)` --references--> `Fact`  [INFERRED]
-  docs/DATA.md → lib/catalog/types.ts
 - `Капани` --references--> `CatalogSource`  [INFERRED]
   .scratch/phase-0/handoff.md → lib/catalog/types.ts
 - `Цел` --references--> `CatalogSource`  [INFERRED]
   .scratch/phase-2/spec.md → lib/catalog/types.ts
-- `Comments` --references--> `hintFitsName()`  [INFERRED]
-  .scratch/phase-2/issues/04-series-grouping.md → lib/catalog/group.ts
+- `Моделът „Серия → Варианти“ (`lib/catalog/types.ts`)` --references--> `Fact`  [INFERRED]
+  docs/DATA.md → lib/catalog/types.ts
+- `Моделът „Серия → Варианти“ (`lib/catalog/types.ts`)` --references--> `CatalogSource`  [INFERRED]
+  docs/DATA.md → lib/catalog/types.ts
 
 ## Import Cycles
 - None detected.
@@ -155,16 +155,16 @@ Cohesion: 0.06
 Nodes (32): RICH_SECTIONS, bandOf(), lin(), rgbToLab(), toneFromRgb(), [phase = "current", ...paths], viewports, findSwatch() (+24 more)
 
 ### Community 6 - "page.tsx"
-Cohesion: 0.07
-Nodes (56): HomePage(), metadata, ProductsPage(), Footer(), FooterColumn(), Header(), MobileMenu(), SectionThumb() (+48 more)
+Cohesion: 0.06
+Nodes (72): HomePage(), metadata, ProductsPage(), Footer(), FooterColumn(), Header(), MobileMenu(), SectionThumb() (+64 more)
 
 ### Community 8 - "compilerOptions"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
-### Community 9 - "CatalogView"
-Cohesion: 0.14
-Nodes (16): CategoryPage(), generateMetadata(), load(), Props, dynamicParams, generateMetadata(), Props, SectionPage() (+8 more)
+### Community 9 - "pomoshtnik/page.tsx"
+Cohesion: 0.07
+Nodes (43): HelperPage(), metadata, Props, CategoryPage(), generateMetadata(), load(), Props, generateMetadata() (+35 more)
 
 ### Community 10 - "scripts"
 Cohesion: 0.12
@@ -190,9 +190,9 @@ Nodes (7): 2026-12-03 — grill-me, Фаза 0 (общи решения), 2026-1
 Cohesion: 0.40
 Nodes (4): 2026-12-03 — Фаза 0: основа, 2026-12-03 — Фаза 1: дизайн система и начална страница, 2026-12-03 — Фаза 3: каталог, страница на серия, помощник, Дизайн решения
 
-### Community 26 - "Finder.tsx"
-Cohesion: 0.18
-Nodes (18): Finder(), Question(), finderDefaults, finderQuestions, NeedId, ToneId, defaultRoom, Room (+10 more)
+### Community 26 - "query.test.ts"
+Cohesion: 0.33
+Nodes (4): PAGE_SIZE, queryHref(), s(), v()
 
 ### Community 27 - "text"
 Cohesion: 0.21
@@ -207,8 +207,8 @@ Cohesion: 0.29
 Nodes (6): Готово, когато, Извън обхвата, Обхват, Правила за съдържанието, Фаза 1 — дизайн система и начална страница, Цел
 
 ### Community 30 - "query.ts"
-Cohesion: 0.10
-Nodes (27): checksFor(), helperResults(), rank(), brandSlug(), CatalogQuery, CategoryOf, collectionSlug(), compare() (+19 more)
+Cohesion: 0.12
+Nodes (23): brandSlug(), CategoryOf, collectionSlug(), compare(), FLAG_IDS, FlagId, flagMatch(), hardMatch() (+15 more)
 
 ### Community 31 - "CatalogSource"
 Cohesion: 0.06
@@ -224,35 +224,35 @@ Nodes (6): collectTileImages(), crawlCategory(), addItems(), parseNav(), walk(),
 
 ### Community 34 - "group.ts"
 Cohesion: 0.06
-Nodes (60): SectionId, ACCESSORY, ACRONYMS, assignHomeCategory(), buildSeries(), cheaper(), cleanCollection(), collectionKey() (+52 more)
+Nodes (59): ACCESSORY, ACRONYMS, assignHomeCategory(), buildSeries(), cheaper(), cleanCollection(), collectionKey(), confirmGrouping() (+51 more)
 
 ### Community 47 - "build-catalog.ts"
 Cohesion: 0.10
-Nodes (18): TonesFile, CollectionHint, answersFile, applied, bySection, categories, collectionHints, colorNames (+10 more)
+Nodes (17): CollectionHint, answersFile, applied, bySection, categories, collectionHints, colorNames, facts (+9 more)
 
 ### Community 48 - "SeriesView.tsx"
-Cohesion: 0.16
-Nodes (22): InquiryForm(), SeriesCard(), seriesMeta(), tagOf(), checks(), containImages(), factRows(), n() (+14 more)
+Cohesion: 0.22
+Nodes (15): InquiryForm(), checks(), containImages(), factRows(), n(), SeriesView(), similar(), cardVariant() (+7 more)
 
 ### Community 49 - "types.ts"
-Cohesion: 0.20
-Nodes (15): AiFact, applyEnrichment(), Key, merge(), SeriesFacts, series(), variant(), Characteristics (+7 more)
+Cohesion: 0.21
+Nodes (14): AiFact, Key, SeriesFacts, TonesFile, CatalogQuery, Characteristics, Durability, Fact (+6 more)
 
 ### Community 50 - "ai-batches.ts"
 Cohesion: 0.25
 Nodes (4): SeriesFactsFile, [cmd = "export", sizeArg], DIR, ROOT
 
-### Community 51 - "routes.ts"
-Cohesion: 0.15
-Nodes (14): getSection(), SectionConfig, sections, categoryChain(), categoryHref(), byVariantSlug, missing, productBySlug (+6 more)
+### Community 51 - "SeriesCard.tsx"
+Cohesion: 0.60
+Nodes (5): SeriesCard(), seriesMeta(), tagOf(), CheckIcon(), cardPrice()
 
 ### Community 60 - "CatalogView.tsx"
-Cohesion: 0.16
-Nodes (15): metadata, Props, AutoSubmitSelect(), ROOM_ORDER, accessoryCategories, catalogText, filtersBySection, flagLabels (+7 more)
+Cohesion: 0.24
+Nodes (12): AutoSubmitSelect(), CatalogView(), facet(), HiddenQuery(), ROOM_ORDER, CubeIcon(), accessoryCategories, catalogText (+4 more)
 
-### Community 61 - "CategoryTree"
-Cohesion: 0.30
-Nodes (10): HelperPage(), generateMetadata(), load(), one(), Props, SeriesPage(), sitemap(), CategoryTree (+2 more)
+### Community 61 - "enrich.test.ts"
+Cohesion: 0.50
+Nodes (4): applyEnrichment(), merge(), series(), variant()
 
 ### Community 62 - "package.json"
 Cohesion: 0.18
@@ -263,8 +263,8 @@ Cohesion: 0.22
 Nodes (8): SEO, Адреси, Задачи, Каталог (по `catalog.html`), Не е в тази фаза, Помощник `/pomoshtnik`, Серия (по `product.html`), Фаза 3 — Намиране (спецификация)
 
 ### Community 64 - "Series"
-Cohesion: 0.25
-Nodes (4): HelperItem, CatalogFile, CatalogResult, Series
+Cohesion: 0.18
+Nodes (7): checksFor(), HelperItem, helperResults(), rank(), CatalogResult, toneMatch(), Series
 
 ### Community 65 - "proxy.ts"
 Cohesion: 0.29
@@ -284,19 +284,19 @@ Nodes (3): playwright@^1.65.2, playwright, main()
 
 ## Knowledge Gaps
 - **9 isolated node(s):** `Bulgarian UI, normal case, tabular digits`, `graphify knowledge graph usage rules`, `Feature spec (.scratch/<feature-slug>/spec.md)`, `In-browser floor segmentation (ONNX Runtime, public/visualizer/models)`, `Demo records (data/products.demo.json, categories.demo.json, isDemo)` (+4 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 347 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 348 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **42 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `page.tsx` to `proxy.ts`, `dependencies`, `CatalogView`, `CatalogView.tsx`, `SeriesView.tsx`, `routes.ts`, `Finder.tsx`, `layout.tsx`, `CategoryTree`, `package.json`?**
-  _High betweenness centrality (0.058) - this node is a cross-community bridge._
+- **Why does `next` connect `page.tsx` to `proxy.ts`, `dependencies`, `pomoshtnik/page.tsx`, `CatalogView.tsx`, `SeriesView.tsx`, `SeriesCard.tsx`, `layout.tsx`, `package.json`?**
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **What connects `Bulgarian UI, normal case, tabular digits`, `graphify knowledge graph usage rules`, `Feature spec (.scratch/<feature-slug>/spec.md)` to the rest of the system?**
   _9 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `M2 Florings new website (Next.js App Router, TypeScript, Tailwind 3)` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
-- **Why does `CatalogSource` connect `CatalogSource` to `CatalogView`, `types.ts`?**
+- **Why does `CatalogSource` connect `CatalogSource` to `pomoshtnik/page.tsx`, `types.ts`?**
   _High betweenness centrality (0.037) - this node is a cross-community bridge._
 - **Should `scrape.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.05121951219512195 - nodes in this community are weakly interconnected._

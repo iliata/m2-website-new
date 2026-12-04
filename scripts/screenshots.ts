@@ -21,7 +21,8 @@ async function main() {
   const { chromium } = await import("playwright");
   const outDir = path.join(process.cwd(), "screenshots", phase);
   await mkdir(outDir, { recursive: true });
-  const browser = await chromium.launch();
+  // SwiftShader: WebGL и без видеокарта (визуализаторът рисува с WebGL2).
+  const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
   try {
     for (const vp of viewports) {
       const context = await browser.newContext({
@@ -45,6 +46,8 @@ async function main() {
         });
         await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
         await page.evaluate(() => document.fonts.ready);
+        // Визуализаторът: чакаме платното да нарисува стаята.
+        if (await page.$("canvas[data-ready]")) await page.waitForSelector('canvas[data-ready="1"]', { timeout: 60000 });
         await page.waitForTimeout(1200);
         const slug = route === "/" ? "home" : route.replace(/^\/|\/$/g, "").replace(/\//g, "_").replace(/[?=&]/g, "-");
         const file = path.join(outDir, `${slug}-${vp.name}.png`);

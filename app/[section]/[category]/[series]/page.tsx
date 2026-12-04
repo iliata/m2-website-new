@@ -5,6 +5,8 @@ import { site } from "@/content/site";
 import { catalog } from "@/lib/catalog";
 import { leadSentence } from "@/lib/catalog/description";
 import { CategoryTree, sectionBySlug, seriesHref } from "@/lib/catalog/routes";
+import { isVisualizerReady } from "@/lib/catalog/visualizer";
+import { inquiryLive } from "@/lib/inquiry";
 
 type Props = {
   params: Promise<{ section: string; category: string; series: string }>;
@@ -46,6 +48,17 @@ export default async function SeriesPage({ params, searchParams }: Props) {
   if (!found) notFound();
   const { section, series, tree, root, variant } = found;
   if (found.wrongCategory) permanentRedirect(seriesHref(series, tree, variant));
-  const sectionSeries = await catalog.listSeries({ sectionId: section.id });
-  return <SeriesView section={section} root={root} tree={tree} series={series} variant={variant} sectionSeries={sectionSeries} />;
+  const [sectionSeries, visualizerReady] = await Promise.all([catalog.listSeries({ sectionId: section.id }), isVisualizerReady(variant.id)]);
+  return (
+    <SeriesView
+      section={section}
+      root={root}
+      tree={tree}
+      series={series}
+      variant={variant}
+      sectionSeries={sectionSeries}
+      visualizerReady={visualizerReady}
+      inquiryLive={inquiryLive()}
+    />
+  );
 }

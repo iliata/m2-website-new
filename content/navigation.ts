@@ -5,7 +5,7 @@ export const mainNav = {
   products: { label: "Продукти", href: "/produkti" },
   links: [
     { label: "Помещения", href: "/#pomeshtenia" },
-    { label: "Визуализатор", href: "/#vizualizator" },
+    { label: "Визуализатор", href: "/vizualizator" },
     { label: "Шоурум", href: "/#shourum" },
   ],
   search: { label: "Търсене", placeholder: "Ламинат, врата, Skema…", action: "/tarsene", submit: "Търсете" },

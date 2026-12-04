@@ -18,7 +18,9 @@
     "ai": "tsx scripts/ai-batches.ts",
     "tones": "tsx scripts/tones.ts",
     "tones-ai": "tsx scripts/tones-ai.ts",
-    "redirects": "tsx scripts/redirects.ts"
+    "redirects": "tsx scripts/redirects.ts",
+    "visualizer:floors": "tsx scripts/visualizer/floors.ts",
+    "inquiries:setup": "tsx --conditions=react-server scripts/inquiries-setup.ts"
   },
   "dependencies": {
     "next": "^16.5.0",

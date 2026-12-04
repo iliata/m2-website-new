@@ -79,7 +79,7 @@ export const catalogText = {
   promo: {
     text: "Не сте сигурни за цвета? Вижте го във вашата стая.",
     cta: "Към визуализатора",
-    href: "/#vizualizator",
+    href: "/vizualizator",
     alt: "Всекидневна със син диван и светъл дъбов под",
   },
   helper: {
@@ -100,7 +100,7 @@ export const seriesText = {
   format: "Размер",
   inquiry: "Изпратете запитване",
   seeInRoom: "Виж в моята стая",
-  seeInRoomHref: "/#vizualizator",
+  seeInRoomHref: "/vizualizator",
   showroom: {
     title: "Вижте го на живо.",
     before: (address: string) => `Мострата е в шоурума: ${address}. Обадете се на `,
@@ -112,17 +112,6 @@ export const seriesText = {
   similar: { floors: "Подобни подове", walls: "Подобни стени", outdoor: "Подобни продукти", doors: "Подобни врати", bath: "Подобни продукти", pro: "Подобни продукти" } as Record<SectionId, string>,
   similarAll: (section: string) => `Всички: ${section.toLowerCase()}`,
   collection: (name: string) => `Още от колекция ${name}`,
-  form: {
-    title: "Запитване за оферта",
-    demo: "Демо — формата още не изпраща. Дотогава ни се обадете или пишете на",
-    product: "Продукт",
-    name: "Име",
-    phone: "Телефон",
-    email: "Имейл",
-    area: "Количество (например кв. м)",
-    message: "Съобщение",
-    submit: "Изпратете запитване",
-  },
   noPhoto: "Снимката идва скоро",
 } as const;
 

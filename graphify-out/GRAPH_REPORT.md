@@ -1,17 +1,17 @@
 # Graph Report - m2-website-new  (2026-12-03)
 
 ## Corpus Check
-- 188 files · ~3,490,200 words
+- 229 files · ~3,529,300 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 4 file(s) not represented in the graph (top: (none) 3, .csv 1)
+- Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .example 1, .csv 1)
 
 ## Summary
-- 827 nodes · 1752 edges · 80 communities (38 shown, 42 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 35 edges (avg confidence: 0.87)
+- 1058 nodes · 2261 edges · 104 communities (51 shown, 53 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 41 edges (avg confidence: 0.87)
 - Token cost: 90,627 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `fd8ab8c5`
+- Built from commit: `daff92ce`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,15 +21,15 @@
 - scrape.ts
 - main
 - devDependencies
-- tones-ai.ts
+- tones.ts
 - page.tsx
 - Ticket Blocking and Frontier
 - compilerOptions
-- pomoshtnik/page.tsx
+- routes.ts
 - scripts
 - Фаза 0 — основа
 - fetchPage
-- review.test.ts
+- inquiry.ts
 - Решения
 - AGENTS.md
 - Дизайн решения
@@ -41,9 +41,9 @@
 - 06-m2-brand-skill.md
 - 07-screenshots-report.md
 - README.md
-- query.test.ts
+- pomoshtnik/page.tsx
 - text
-- layout.tsx
+- floors.ts
 - Фаза 1 — дизайн система и начална страница
 - query.ts
 - CatalogSource
@@ -66,7 +66,7 @@
 - SeriesView.tsx
 - types.ts
 - ai-batches.ts
-- SeriesCard.tsx
+- Visualizer
 - characteristics
 - ai-enrichment
 - tone-from-photo
@@ -76,16 +76,16 @@
 - 07-visualizer-slots.md
 - 08-review-list.md
 - CatalogView.tsx
-- enrich.test.ts
+- own-photo.ts
 - package.json
 - Фаза 3 — Намиране (спецификация)
-- Series
+- helper.ts
 - proxy.ts
-- leadSentence
+- [series]/page.tsx
 - dependencies
 - playwright
-- cheerio
-- @tailwindcss/postcss@^4.3.5
+- [section]/page.tsx
+- rooms.py
 - typescript@^7.0.2
 - 01-doors-grouping.md
 - 02-catalog-query.md
@@ -95,30 +95,54 @@
 - 06-helper.md
 - 07-seo-redirects.md
 - 08-verify-report.md
+- Visualizer.tsx
+- tones-ai.ts
+- catalog/visualizer.ts
+- vitest
+- FloorRenderer
+- redirects.ts
+- Визуализаторът (Фаза 4 — подове)
+- ref_node_path
+- slice-images.ts
+- Series
+- Акаунти и ключове за изпращане на запитванията (Фаза 4, решение 9)
+- helper.test.ts
+- Фаза 4 — визуализатор (само подове)
+- ref_node_fs
+- tailwindcss@^4.3.5
+- @types/react-dom@^19.3.0
+- 01-plank-extract.md
+- 02-room-hol.md
+- 03-renderer.md
+- 04-examples.md
+- 05-all-floors.md
+- 06-page.md
+- 07-my-room.md
+- 08-more-rooms-report.md
 
 ## God Nodes (most connected - your core abstractions)
-1. `main()` - 29 edges
-2. `SeriesView()` - 28 edges
-3. `next` - 25 edges
-4. `buildSeries()` - 24 edges
-5. `CatalogView()` - 24 edges
-6. `Series` - 23 edges
-7. `CategoryTree` - 21 edges
-8. `Header()` - 20 edges
-9. `ArrowIcon()` - 19 edges
-10. `scripts` - 16 edges
+1. `SeriesView()` - 30 edges
+2. `next` - 30 edges
+3. `Visualizer()` - 29 edges
+4. `main()` - 29 edges
+5. `Series` - 26 edges
+6. `Header()` - 25 edges
+7. `CatalogView()` - 24 edges
+8. `buildSeries()` - 24 edges
+9. `CategoryTree` - 23 edges
+10. `ArrowIcon()` - 21 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Изпълнение на Фаза 3 — уточнения и отклонения (2026-12-03)` --references--> `assignHomeCategory()`  [INFERRED]
   DECISIONS.md → lib/catalog/group.ts
+- `Подовете: от мостра към атлас (`npm run visualizer:floors`)` --references--> `FloorPlanks`  [INFERRED]
+  docs/VISUALIZER.md → lib/visualizer/types.ts
+- `Моделът „Серия → Варианти“ (`lib/catalog/types.ts`)` --references--> `Fact`  [INFERRED]
+  docs/DATA.md → lib/catalog/types.ts
 - `Капани` --references--> `CatalogSource`  [INFERRED]
   .scratch/phase-0/handoff.md → lib/catalog/types.ts
 - `Цел` --references--> `CatalogSource`  [INFERRED]
   .scratch/phase-2/spec.md → lib/catalog/types.ts
-- `Моделът „Серия → Варианти“ (`lib/catalog/types.ts`)` --references--> `Fact`  [INFERRED]
-  docs/DATA.md → lib/catalog/types.ts
-- `Моделът „Серия → Варианти“ (`lib/catalog/types.ts`)` --references--> `CatalogSource`  [INFERRED]
-  docs/DATA.md → lib/catalog/types.ts
 
 ## Import Cycles
 - None detected.
@@ -128,15 +152,15 @@
 - **Visualizer product readiness pipeline** — integrations_product_visualizer_fields, integrations_isvisualizerready, integrations_onlyvisualizer_query, integrations_room_visualizer, integrations_demo_records [EXTRACTED 1.00]
 - **Wayfinding ticket flow (map, blocking, frontier, claim/resolve)** — docs_agents_issue_tracker_map, docs_agents_issue_tracker_blocking, docs_agents_issue_tracker_frontier, docs_agents_issue_tracker_claim_resolve, docs_agents_issue_tracker_issue_file [EXTRACTED 1.00]
 
-## Communities (80 total, 42 thin omitted)
+## Communities (104 total, 53 thin omitted)
 
 ### Community 0 - "M2 Florings new website (Next.js App Router, TypeScript, Tailwind 3)"
 Cohesion: 0.07
 Nodes (36): Action priority: showroom visit, phone, inquiry form (content/site.ts actions), Bulgarian UI, normal case, tabular digits, Not done now: admin panel, Gensoft integration, visualizer, AI agent, graphify knowledge graph usage rules, M2 Florings new website (Next.js App Router, TypeScript, Tailwind 3), Section themes (data-theme dark/light/wine, data-section, SectionTheme component), Architecture Decision Records (docs/adr/), Domain Docs consumption guide (+28 more)
 
 ### Community 1 - "review.ts"
-Cohesion: 0.17
-Nodes (16): characteristicNames, durabilityLabels, materialLabels, moistureLabels, plankKindLabels, roomLabels, toneLabels, yesNo (+8 more)
+Cohesion: 0.18
+Nodes (14): applyAnswers(), cell(), CharKey, HEAD, heatingLabels, label(), parseAnswersCsv(), parseLabel() (+6 more)
 
 ### Community 2 - "scrape.ts"
 Cohesion: 0.05
@@ -148,27 +172,27 @@ Nodes (13): diversify(), htmlToText(), main(), catHref(), mapLink(), resolveOld(
 
 ### Community 4 - "devDependencies"
 Cohesion: 0.17
-Nodes (12): devDependencies, domhandler@^6.0.1, postcss@^8.5.34, sharp@^0.35.6, tsx@^4.23.15, @types/react@^19.3.3, vitest@^5.1.2, domhandler (+4 more)
+Nodes (12): devDependencies, domhandler@^6.0.1, postcss@^8.5.34, tsx@^4.23.15, @types/node@^26.6.11, @types/react@^19.3.3, vitest@^5.1.2, domhandler (+4 more)
 
-### Community 5 - "tones-ai.ts"
-Cohesion: 0.06
-Nodes (32): RICH_SECTIONS, bandOf(), lin(), rgbToLab(), toneFromRgb(), [phase = "current", ...paths], viewports, findSwatch() (+24 more)
+### Community 5 - "tones.ts"
+Cohesion: 0.24
+Nodes (11): RICH_SECTIONS, bandOf(), lin(), rgbToLab(), toneFromRgb(), cellRange(), DELAY_MS, main() (+3 more)
 
 ### Community 6 - "page.tsx"
-Cohesion: 0.06
-Nodes (72): HomePage(), metadata, ProductsPage(), Footer(), FooterColumn(), Header(), MobileMenu(), SectionThumb() (+64 more)
+Cohesion: 0.05
+Nodes (78): metadata, onest, RootLayout(), viewport, HomePage(), metadata, ProductsPage(), FooterColumn() (+70 more)
 
 ### Community 8 - "compilerOptions"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
-### Community 9 - "pomoshtnik/page.tsx"
-Cohesion: 0.07
-Nodes (43): HelperPage(), metadata, Props, CategoryPage(), generateMetadata(), load(), Props, generateMetadata() (+35 more)
+### Community 9 - "routes.ts"
+Cohesion: 0.29
+Nodes (9): sitemap(), getSection(), SectionConfig, SectionId, sections, categoryHref(), CategoryTree, seriesHref() (+1 more)
 
 ### Community 10 - "scripts"
-Cohesion: 0.12
-Nodes (16): scripts, ai, browsers, build, catalog, dev, images, redirects (+8 more)
+Cohesion: 0.11
+Nodes (18): scripts, ai, browsers, build, catalog, dev, images, inquiries:setup (+10 more)
 
 ### Community 11 - "Фаза 0 — основа"
 Cohesion: 0.33
@@ -178,37 +202,37 @@ Nodes (5): Готово, когато, Извън обхвата, Обхват, 
 Cohesion: 0.33
 Nodes (5): cacheFile(), fetchPage(), loadRobots(), robotsAllowed(), sleep()
 
-### Community 13 - "review.test.ts"
-Cohesion: 0.29
-Nodes (6): applyAnswers(), parseAnswersCsv(), parseLabel(), splitLine(), s(), v()
+### Community 13 - "inquiry.ts"
+Cohesion: 0.08
+Nodes (34): POST(), metadata, MyRoomPage(), InquiryForm(), MyRoomCount(), FormProduct, InquiryFields(), submit() (+26 more)
 
 ### Community 14 - "Решения"
-Cohesion: 0.25
-Nodes (7): 2026-12-03 — grill-me, Фаза 0 (общи решения), 2026-12-03 — grill-me, Фаза 2 (данните), 2026-12-03 — grill-me, Фаза 3 (намиране), 2026-12-03 — технически решения (Фаза 0, без въпрос към собственика), Изпълнение на Фаза 2 — уточнения и отклонения (2026-12-03), Изпълнение на Фаза 3 — уточнения и отклонения (2026-12-03), Решения
+Cohesion: 0.20
+Nodes (9): 2026-12-03 — grill-me, Фаза 0 (общи решения), 2026-12-03 — grill-me, Фаза 2 (данните), 2026-12-03 — grill-me, Фаза 3 (намиране), 2026-12-03 — grill-me, Фаза 4 (визуализатор), 2026-12-03 — технически решения (Фаза 0, без въпрос към собственика), 2026-12-03 — Фаза 4: решения при изпълнението (без въпрос към собственика), Изпълнение на Фаза 2 — уточнения и отклонения (2026-12-03), Изпълнение на Фаза 3 — уточнения и отклонения (2026-12-03) (+1 more)
 
 ### Community 16 - "Дизайн решения"
-Cohesion: 0.40
-Nodes (4): 2026-12-03 — Фаза 0: основа, 2026-12-03 — Фаза 1: дизайн система и начална страница, 2026-12-03 — Фаза 3: каталог, страница на серия, помощник, Дизайн решения
-
-### Community 26 - "query.test.ts"
 Cohesion: 0.33
-Nodes (4): PAGE_SIZE, queryHref(), s(), v()
+Nodes (5): 2026-12-03 — Фаза 0: основа, 2026-12-03 — Фаза 1: дизайн система и начална страница, 2026-12-03 — Фаза 3: каталог, страница на серия, помощник, 2026-12-03 — Фаза 4: визуализатор (подове), „Моята стая“, запитвания, Дизайн решения
+
+### Community 26 - "pomoshtnik/page.tsx"
+Cohesion: 0.17
+Nodes (10): HelperPage(), metadata, Props, helperText, cardVariant(), PAGE_SIZE, queryHref(), s() (+2 more)
 
 ### Community 27 - "text"
 Cohesion: 0.21
 Nodes (13): cleanHtml(), fetchHtml(), normKey(), parseAmount(), parseAvailability(), parseDate(), parsePrice(), readLdProduct() (+5 more)
 
-### Community 28 - "layout.tsx"
-Cohesion: 0.27
-Nodes (7): metadata, onest, RootLayout(), viewport, Reveal(), JsonLd(), localBusinessLd()
+### Community 28 - "floors.ts"
+Cohesion: 0.11
+Nodes (30): at(), bestStrips(), detectPlanks(), endJoints(), findStrips(), Gray, layoutFrom(), median() (+22 more)
 
 ### Community 29 - "Фаза 1 — дизайн система и начална страница"
 Cohesion: 0.29
 Nodes (6): Готово, когато, Извън обхвата, Обхват, Правила за съдържанието, Фаза 1 — дизайн система и начална страница, Цел
 
 ### Community 30 - "query.ts"
-Cohesion: 0.12
-Nodes (23): brandSlug(), CategoryOf, collectionSlug(), compare(), FLAG_IDS, FlagId, flagMatch(), hardMatch() (+15 more)
+Cohesion: 0.13
+Nodes (21): brandSlug(), CategoryOf, compare(), FLAG_IDS, FlagId, flagMatch(), hardMatch(), hasPhoto() (+13 more)
 
 ### Community 31 - "CatalogSource"
 Cohesion: 0.06
@@ -224,55 +248,55 @@ Nodes (6): collectTileImages(), crawlCategory(), addItems(), parseNav(), walk(),
 
 ### Community 34 - "group.ts"
 Cohesion: 0.06
-Nodes (59): ACCESSORY, ACRONYMS, assignHomeCategory(), buildSeries(), cheaper(), cleanCollection(), collectionKey(), confirmGrouping() (+51 more)
+Nodes (58): ACCESSORY, ACRONYMS, assignHomeCategory(), buildSeries(), cheaper(), cleanCollection(), collectionKey(), confirmGrouping() (+50 more)
 
 ### Community 47 - "build-catalog.ts"
 Cohesion: 0.10
 Nodes (17): CollectionHint, answersFile, applied, bySection, categories, collectionHints, colorNames, facts (+9 more)
 
 ### Community 48 - "SeriesView.tsx"
-Cohesion: 0.22
-Nodes (15): InquiryForm(), checks(), containImages(), factRows(), n(), SeriesView(), similar(), cardVariant() (+7 more)
+Cohesion: 0.17
+Nodes (21): VisualizerPage(), SeriesCard(), seriesMeta(), tagOf(), checks(), containImages(), factRows(), n() (+13 more)
 
 ### Community 49 - "types.ts"
-Cohesion: 0.21
-Nodes (14): AiFact, Key, SeriesFacts, TonesFile, CatalogQuery, Characteristics, Durability, Fact (+6 more)
+Cohesion: 0.17
+Nodes (17): AiFact, applyEnrichment(), Key, merge(), SeriesFacts, series(), variant(), TonesFile (+9 more)
 
 ### Community 50 - "ai-batches.ts"
 Cohesion: 0.25
 Nodes (4): SeriesFactsFile, [cmd = "export", sizeArg], DIR, ROOT
 
-### Community 51 - "SeriesCard.tsx"
-Cohesion: 0.60
-Nodes (5): SeriesCard(), seriesMeta(), tagOf(), CheckIcon(), cardPrice()
+### Community 51 - "Visualizer"
+Cohesion: 0.15
+Nodes (21): canvasOf(), detect(), load(), relight(), Visualizer(), doUndo(), download(), onBrushDown() (+13 more)
 
 ### Community 60 - "CatalogView.tsx"
-Cohesion: 0.24
-Nodes (12): AutoSubmitSelect(), CatalogView(), facet(), HiddenQuery(), ROOM_ORDER, CubeIcon(), accessoryCategories, catalogText (+4 more)
+Cohesion: 0.20
+Nodes (13): AutoSubmitSelect(), CatalogView(), facet(), HiddenQuery(), ROOM_ORDER, accessoryCategories, catalogText, filtersBySection (+5 more)
 
-### Community 61 - "enrich.test.ts"
-Cohesion: 0.50
-Nodes (4): applyEnrichment(), merge(), series(), variant()
+### Community 61 - "own-photo.ts"
+Cohesion: 0.16
+Nodes (12): Pt, autoFloorMask(), below(), close(), inside(), lightMap(), MASK_OFF, MASK_ON (+4 more)
 
 ### Community 62 - "package.json"
 Cohesion: 0.18
-Nodes (10): tailwindcss@^4.3.5, @types/node@^26.6.11, @types/react-dom@^19.3.0, name, private, type, version, tailwindcss (+2 more)
+Nodes (10): cheerio@^1.2.0, sharp@^0.35.6, @tailwindcss/postcss@^4.3.5, name, private, type, version, cheerio (+2 more)
 
 ### Community 63 - "Фаза 3 — Намиране (спецификация)"
 Cohesion: 0.22
 Nodes (8): SEO, Адреси, Задачи, Каталог (по `catalog.html`), Не е в тази фаза, Помощник `/pomoshtnik`, Серия (по `product.html`), Фаза 3 — Намиране (спецификация)
 
-### Community 64 - "Series"
-Cohesion: 0.18
-Nodes (7): checksFor(), HelperItem, helperResults(), rank(), CatalogResult, toneMatch(), Series
+### Community 64 - "helper.ts"
+Cohesion: 0.17
+Nodes (14): characteristicNames, durabilityLabels, materialLabels, moistureLabels, plankKindLabels, roomLabels, toneLabels, yesNo (+6 more)
 
 ### Community 65 - "proxy.ts"
 Cohesion: 0.29
 Nodes (3): config, exact, patterns
 
-### Community 66 - "leadSentence"
-Cohesion: 0.62
-Nodes (5): ALLOWED, cleanDescription(), cleanTags(), leadSentence(), textOf()
+### Community 66 - "[series]/page.tsx"
+Cohesion: 0.30
+Nodes (11): generateMetadata(), load(), one(), Props, SeriesPage(), ALLOWED, cleanDescription(), cleanTags() (+3 more)
 
 ### Community 67 - "dependencies"
 Cohesion: 0.29
@@ -282,25 +306,77 @@ Nodes (7): dependencies, next@^16.5.0, react@^19.3.1, react-dom@^19.3.1, server-
 Cohesion: 0.67
 Nodes (3): playwright@^1.65.2, playwright, main()
 
+### Community 69 - "[section]/page.tsx"
+Cohesion: 0.24
+Nodes (11): CategoryPage(), generateMetadata(), load(), Props, dynamicParams, generateMetadata(), Props, SectionPage() (+3 more)
+
+### Community 70 - "rooms.py"
+Cohesion: 0.20
+Nodes (5): box(), cyl(), furniture_hol(), furniture_kuhnya(), furniture_spalnya()
+
+### Community 80 - "Visualizer.tsx"
+Cohesion: 0.29
+Nodes (8): metadata, one(), Props, FloorPicker(), VizFloor, Own, Tool, visualizerText
+
+### Community 81 - "tones-ai.ts"
+Cohesion: 0.19
+Nodes (12): AiTone, BATCHES, [cmd, arg], earlierMeasure(), exportBatches(), merge(), OUT, readJson() (+4 more)
+
+### Community 82 - "catalog/visualizer.ts"
+Cohesion: 0.21
+Nodes (10): Variant, FLOORS, floorsFile(), ROOM_NAMES, ROOT, sampleRooms(), VisualizerFloor, visualizerFloors() (+2 more)
+
+### Community 83 - "vitest"
+Cohesion: 0.33
+Nodes (7): apply(), homography(), invert(), mul(), scale(), solve(), vitest
+
+### Community 84 - "FloorRenderer"
+Cohesion: 0.27
+Nodes (6): Mat3, compile(), FloorRenderer, Scene, texture(), FloorPlanks
+
+### Community 85 - "redirects.ts"
+Cohesion: 0.18
+Nodes (9): byVariantSlug, missing, productBySlug, redirects, ROOT, sectionHrefs, { series }, stats (+1 more)
+
+### Community 86 - "Визуализаторът (Фаза 4 — подове)"
+Cohesion: 0.20
+Nodes (9): Визуализаторът (Фаза 4 — подове), Накратко, Подовете: от мостра към атлас (`npm run visualizer:floors`), Проверка, Резултатът и „Моята стая“, Рисуването (`lib/visualizer/renderer.ts`), Своя снимка (`lib/visualizer/own-photo.ts`, `components/visualizer/Visualizer.tsx`), Следва (+1 more)
+
+### Community 88 - "slice-images.ts"
+Cohesion: 0.25
+Nodes (7): findSwatch(), Job, jobs, main(), OUT, ROOT, SRC
+
+### Community 89 - "Series"
+Cohesion: 0.29
+Nodes (5): HelperItem, CatalogFile, CatalogResult, Series, SeriesFilter
+
+### Community 90 - "Акаунти и ключове за изпращане на запитванията (Фаза 4, решение 9)"
+Cohesion: 0.33
+Nodes (5): 1. Supabase, 2. Brevo (имейлите), 3. Записване на ключовете, Акаунти и ключове за изпращане на запитванията (Фаза 4, решение 9), При пускането на живо (Фаза 6 и след нея)
+
+### Community 92 - "Фаза 4 — визуализатор (само подове)"
+Cohesion: 0.40
+Nodes (4): Извън обхвата, Как работи (накратко), Стъпки, Фаза 4 — визуализатор (само подове)
+
 ## Knowledge Gaps
 - **9 isolated node(s):** `Bulgarian UI, normal case, tabular digits`, `graphify knowledge graph usage rules`, `Feature spec (.scratch/<feature-slug>/spec.md)`, `In-browser floor segmentation (ONNX Runtime, public/visualizer/models)`, `Demo records (data/products.demo.json, categories.demo.json, isDemo)` (+4 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 348 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **42 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 440 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **53 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `page.tsx` to `proxy.ts`, `dependencies`, `pomoshtnik/page.tsx`, `CatalogView.tsx`, `SeriesView.tsx`, `SeriesCard.tsx`, `layout.tsx`, `package.json`?**
-  _High betweenness centrality (0.057) - this node is a cross-community bridge._
+- **Why does `next` connect `page.tsx` to `proxy.ts`, `[series]/page.tsx`, `dependencies`, `[section]/page.tsx`, `routes.ts`, `inquiry.ts`, `Visualizer.tsx`, `SeriesView.tsx`, `pomoshtnik/page.tsx`, `CatalogView.tsx`, `package.json`?**
+  _High betweenness centrality (0.084) - this node is a cross-community bridge._
 - **What connects `Bulgarian UI, normal case, tabular digits`, `graphify knowledge graph usage rules`, `Feature spec (.scratch/<feature-slug>/spec.md)` to the rest of the system?**
   _9 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `M2 Florings new website (Next.js App Router, TypeScript, Tailwind 3)` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
-- **Why does `CatalogSource` connect `CatalogSource` to `pomoshtnik/page.tsx`, `types.ts`?**
-  _High betweenness centrality (0.037) - this node is a cross-community bridge._
+- **Why does `scripts` connect `scripts` to `package.json`?**
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **Should `scrape.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.05121951219512195 - nodes in this community are weakly interconnected._
-- **Why does `main()` connect `main` to `pathOf`, `scrape.ts`, `group.ts`, `fetchPage`, `text`, `CatalogSource`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
-- **Should `tones-ai.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.05920444033302498 - nodes in this community are weakly interconnected._
+- **Why does `Series` connect `Series` to `helper.ts`, `review.ts`, `group.ts`, `tones.ts`, `page.tsx`, `routes.ts`, `floors.ts`, `SeriesView.tsx`, `types.ts`, `catalog/visualizer.ts`, `ai-batches.ts`, `redirects.ts`, `pomoshtnik/page.tsx`, `helper.test.ts`, `CatalogView.tsx`, `query.ts`?**
+  _High betweenness centrality (0.034) - this node is a cross-community bridge._
+- **Should `page.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.050353925353925355 - nodes in this community are weakly interconnected._

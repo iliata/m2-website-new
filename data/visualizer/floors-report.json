@@ -1,0 +1,3838 @@
+[
+ {
+  "id": "item-1",
+  "name": "Balterio Vitality Jumbo Aqua Oak Loft",
+  "ok": true,
+  "pxPerMm": 0.68,
+  "pieces": 6,
+  "strips": 3,
+  "deltaE": 0.28
+ },
+ {
+  "id": "item-3",
+  "name": "Balterio Vitality Jumbo Aqua Oak Urban",
+  "ok": true,
+  "pxPerMm": 0.68,
+  "pieces": 6,
+  "strips": 3,
+  "deltaE": 0.36
+ },
+ {
+  "id": "item-5",
+  "name": "Balterio Vitality Jumbo Aqua Oak Wadi Rum",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.68,
+  "pieces": 5,
+  "strips": 3
+ },
+ {
+  "id": "item-6",
+  "name": "Balterio Vitality Jumbo Aqua Oak Garda",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.67,
+  "pieces": 5,
+  "strips": 3
+ },
+ {
+  "id": "item-7",
+  "name": "Balterio Vitality Jumbo Aqua Oak Taylor",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.67,
+  "pieces": 5,
+  "strips": 3
+ },
+ {
+  "id": "item-8",
+  "name": "Balterio Vitality Superb Aqua Oak Spring",
+  "ok": true,
+  "pxPerMm": 0.7,
+  "pieces": 6,
+  "strips": 4,
+  "deltaE": 0.27
+ },
+ {
+  "id": "item-64",
+  "name": "Balterio Vitality Superb Aqua Oak Vancouver",
+  "ok": true,
+  "pxPerMm": 0.89,
+  "pieces": 6,
+  "strips": 3,
+  "deltaE": 0.29
+ },
+ {
+  "id": "item-66",
+  "name": "Balterio Vitality Superb Aqua Oak Macadamia",
+  "ok": true,
+  "pxPerMm": 0.7,
+  "pieces": 8,
+  "strips": 4,
+  "deltaE": 0.41
+ },
+ {
+  "id": "item-4030",
+  "name": "Balterio Vitality Superb Aqua Oak Macadamia",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4031",
+  "name": "Balterio Vitality Superb Aqua Oak Biscuit",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.42,
+  "pieces": 5,
+  "strips": 4
+ },
+ {
+  "id": "item-67",
+  "name": "Balterio Vitality Stayle Aqua Protect Oak Victorian Brown",
+  "ok": true,
+  "pxPerMm": 0.77,
+  "pieces": 7,
+  "strips": 4,
+  "deltaE": 0.48
+ },
+ {
+  "id": "item-68",
+  "name": "Balterio Vitality Stayle Aqua Protect Oak Greenwich",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-69",
+  "name": "Balterio Vitality Stayle Aqua Protect Oak Newport",
+  "ok": true,
+  "pxPerMm": 0.76,
+  "pieces": 8,
+  "strips": 4,
+  "deltaE": 0.35
+ },
+ {
+  "id": "item-75",
+  "name": "Balterio Vitality Stayle Aqua Protect Oak Barn",
+  "ok": true,
+  "pxPerMm": 0.76,
+  "pieces": 6,
+  "strips": 3,
+  "deltaE": 0.87
+ },
+ {
+  "id": "item-77",
+  "name": "Balterio Vitality Stayle Aqua Protect Oak White Oiled",
+  "ok": true,
+  "pxPerMm": 0.76,
+  "pieces": 8,
+  "strips": 4,
+  "deltaE": 0.24
+ },
+ {
+  "id": "item-79",
+  "name": "Balterio Vitality Stayle Aqua Protect Oak Brandon",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.76,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-83",
+  "name": "Berry Alloc Cadenza Allegro Light Grey",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.86,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-84",
+  "name": "Berry Alloc Cadenza Allegro Dark Brown",
+  "ok": false,
+  "reason": "ниска резолюция за реалния размер",
+  "pxPerMm": 0.33,
+  "pieces": 9,
+  "strips": 5
+ },
+ {
+  "id": "item-93",
+  "name": "Berry Alloc Chateau Hidro Walnut Brown",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-95",
+  "name": "Berry Alloc Chateau Hidro Teak Brown",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-97",
+  "name": "Berry Alloc Chateau Hidro Texas Light Brown",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.74,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-99",
+  "name": "Berry Alloc Chateau Hidro Texas Light Natural",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-101",
+  "name": "Berry Alloc Chateau Hidro Charme Black",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-103",
+  "name": "Berry Alloc Chateau Hidro Charme Light Natural",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-105",
+  "name": "Berry Alloc Chateau Hidro Java Brown",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.32,
+  "pieces": 5,
+  "strips": 5
+ },
+ {
+  "id": "item-107",
+  "name": "Berry Alloc Chateau Hidro Java Natural",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.33,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-109",
+  "name": "Berry Alloc Chateau Hidro Java Light Grey",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-111",
+  "name": "Berry Alloc Chateau Hidro Bloom Sand Natural",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-113",
+  "name": "Berry Alloc Chateau Hidro Bloom Light Brown",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-115",
+  "name": "Berry Alloc Chateau Hidro Merbau Brown",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-117",
+  "name": "Berry Alloc Chateau Hidro Chestnut White",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-119",
+  "name": "Berry Alloc Chateau Hidro Gyant Dark Brown",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-120",
+  "name": "Berry Alloc Chateau Hidro Gyant Light",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-123",
+  "name": "Berry Alloc Trendline Capri Oak",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.08,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-124",
+  "name": "Berry Alloc Trendline Bristol Oak",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.09,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-126",
+  "name": "Berry Alloc Trendline Iris Oak",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.1,
+  "pieces": 3,
+  "strips": 2
+ },
+ {
+  "id": "item-130",
+  "name": "Berry Alloc Trendline Fiji Oak",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.09,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-132",
+  "name": "Berry Alloc Trendline Liverpool Oak",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.93,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-136",
+  "name": "Berry Alloc Trendline Verdi Oak",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-143",
+  "name": "Skema K-Uno Hydro Plus Rovere California",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.71,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-144",
+  "name": "Skema K-Uno Hydro Plus Rovere Kansas",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-145",
+  "name": "Skema K-Uno Hydro Plus Rovere Yosemite",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-146",
+  "name": "Skema K-Uno Hydro Plus Rovere Mexico",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-147",
+  "name": "Skema K-Uno Hydro Plus Rovere Colorado",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.9,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-148",
+  "name": "Skema K-Uno Hydro Plus Rovere Arizona",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-149",
+  "name": "Skema K-Uno Hydro Plus Rovere Texas",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.56,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-150",
+  "name": "Skema K-Uno Hydro Plus Rovere Latino",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.72,
+  "pieces": 5,
+  "strips": 5
+ },
+ {
+  "id": "item-151",
+  "name": "Skema K-Uno Hydro Plus Rovere Indiana",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-152",
+  "name": "Skema Prestige L Hydro Pepper Oak",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-153",
+  "name": "Skema Prestige L Hydro Eagle Oak",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-154",
+  "name": "Skema Prestige L Hydro Alpaca Oak",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.98,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-155",
+  "name": "Skema Prestige L Hydro Rovere Senese",
+  "ok": false,
+  "pxPerMm": 0.81,
+  "pieces": 6,
+  "strips": 5,
+  "deltaE": 0.64,
+  "reason": "ръчен преглед: едно и също парче с пукнатини се вижда повторено (струпани еднакви петна)"
+ },
+ {
+  "id": "item-156",
+  "name": "Skema Prestige L Hydro Noce Autentico",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.83,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-157",
+  "name": "Skema Prestige L Hydro Grey Oak",
+  "ok": true,
+  "pxPerMm": 0.7,
+  "pieces": 9,
+  "strips": 4,
+  "deltaE": 0.47
+ },
+ {
+  "id": "item-158",
+  "name": "Skema Prestige L Hydro Rovere Apple",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-159",
+  "name": "Skema Prestige Gold Hydro Pepper Oak",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-160",
+  "name": "Skema Prestige Gold Hydro Sesame Oak",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-161",
+  "name": "Skema Prestige Gold Hydro Rovere Linosa",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.93,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-162",
+  "name": "Skema Prestige Gold Hydro Rovere Ponza",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-163",
+  "name": "Skema Prestige Gold Hydro Rovere Ischia",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-164",
+  "name": "Skema Prestige Gold Hydro Rovere Francese",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-165",
+  "name": "Skema Prestige Gold Hydro Hop Oak",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.18,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-166",
+  "name": "Skema Prestige Gold Hydro Rovere Positano",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.68,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-167",
+  "name": "Skema Prestige Gold Hydro Quercia Naturale",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.51,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-168",
+  "name": "Skema Prestige Gold Hydro Rovere Confort",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.96,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-169",
+  "name": "Skema Prestige Gold Hydro Quercia Montana",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.67,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-170",
+  "name": "Skema Prestige Gold Hydro Rovere Trentino",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-171",
+  "name": "Skema Prestige Gold Hydro Rovere Giapponese",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.26,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-172",
+  "name": "Skema Prestige Gold Hydro Rovere Zephir",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-173",
+  "name": "Skema Prestige Gold Hydro Rovere Sole",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.05,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-174",
+  "name": "Skema Prestige Gold Hydro Rovere Carbon",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.97,
+  "pieces": 5,
+  "strips": 5
+ },
+ {
+  "id": "item-175",
+  "name": "Skema Lumbertech Oil Rovere Arenal",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-176",
+  "name": "Skema Lumbertech Oil Noce Reale",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-178",
+  "name": "Skema Lumbertech Oil Rovere Circeo",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.55,
+  "pieces": 1,
+  "strips": 1
+ },
+ {
+  "id": "item-179",
+  "name": "Skema Lumbertech Oil Rovere Yellowstone",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-180",
+  "name": "Skema Lumbertech Oil Rovere Gran Paradiso",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-181",
+  "name": "Skema Lumbertech Oil Rovere Adamello",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.73,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-183",
+  "name": "Skema Lumbertech Varnish Rovere Arches",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-184",
+  "name": "Skema Lumbertech Varnish Rovere Ontario",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-185",
+  "name": "Skema Lumbertech Varnish Rovere Brenta",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-186",
+  "name": "Skema Lumbertech Varnish Rovere Valsesia",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.51,
+  "pieces": 5,
+  "strips": 5
+ },
+ {
+  "id": "item-187",
+  "name": "Skema Lumbertech Varnish Rovere Conero",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.88,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-188",
+  "name": "Skema Lumbertech Varnish Rovere Pollino",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.07,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-190",
+  "name": "Skema Lumbertech Varnish Rovere Ontario",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-192",
+  "name": "Skema Lumbertech Varnish Rovere Caspio",
+  "ok": true,
+  "pxPerMm": 0.58,
+  "pieces": 6,
+  "strips": 6,
+  "deltaE": 0.46
+ },
+ {
+  "id": "item-193",
+  "name": "Skema Lumbertech Varnish S700 Noce Classico",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.15,
+  "pieces": 5,
+  "strips": 5
+ },
+ {
+  "id": "item-194",
+  "name": "Skema Lumbertech Varnish S700 Rovere Valsesia",
+  "ok": true,
+  "pxPerMm": 0.98,
+  "pieces": 6,
+  "strips": 6,
+  "deltaE": 0.49
+ },
+ {
+  "id": "item-195",
+  "name": "Skema Lumbertech Varnish S700 Rovere Conero",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.37,
+  "pieces": 5,
+  "strips": 5
+ },
+ {
+  "id": "item-197",
+  "name": "Skema Lumbertech Varnish S700 Rovere Arches",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.13,
+  "pieces": 5,
+  "strips": 5
+ },
+ {
+  "id": "item-198",
+  "name": "Skema Lumbertech Varnish S700 Rovere Ontario",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.37,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-204",
+  "name": "Tarkett Privilege Galloni Oak White Chevron",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.69,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-205",
+  "name": "Tarkett Privilege Nobile Oak Select White",
+  "ok": true,
+  "pxPerMm": 0.89,
+  "pieces": 10,
+  "strips": 9,
+  "deltaE": 0.3
+ },
+ {
+  "id": "item-206",
+  "name": "Tarkett Privilege Nobile Oak Select",
+  "ok": true,
+  "pxPerMm": 0.89,
+  "pieces": 11,
+  "strips": 9,
+  "deltaE": 0.27
+ },
+ {
+  "id": "item-209",
+  "name": "Skema Palladio Rovere Trissino Rustico",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-211",
+  "name": "Skema Palladio Rovere Venezia Nature",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-212",
+  "name": "Skema Palladio Rovere Maser Rustico",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-216",
+  "name": "Skema Palladio Rovere Trissino Ambiente",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-217",
+  "name": "Skema Palladio Rovere Maser Ambiente",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-218",
+  "name": "Skema Palladio Rovere Vicenza Nature",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-219",
+  "name": "Skema Palladio Rovere Venezia Nature",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4311",
+  "name": "Skema Palladio Rovere Vicenza Nature",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4744",
+  "name": "Skema Palladio Rovere Padova Rustico",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4745",
+  "name": "Skema Palladio Rovere Mira Rustico",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4746",
+  "name": "Skema Palladio Rovere Padova Rustico",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4747",
+  "name": "Skema Palladio Rovere Mira Rustico",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-493",
+  "name": "Tarkett iD Pro Gen 55 Click Oak Premium",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-494",
+  "name": "Tarkett iD Pro Gen 55 Click Oak Nature",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.58,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-495",
+  "name": "Tarkett iD Pro Gen 55 Click Graphite Porcelain",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-497",
+  "name": "Tarkett iD Pro Gen 55 Click Oak Copper",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.33,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-498",
+  "name": "Tarkett iD Pro Gen 55 Click Marble",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-499",
+  "name": "Tarkett iD Pro Gen 55 Click Oak Premium Grey",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-500",
+  "name": "Tarkett iD Pro Gen 55 Click Stone Riverside",
+  "ok": false,
+  "reason": "ниска резолюция за реалния размер",
+  "pxPerMm": 0.27,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-3159",
+  "name": "Tarkett iD Pro Gen 55 Click Oak Coffee",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3160",
+  "name": "Tarkett iD Pro Gen 55 Click Oak Warm Nature",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.33,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-3161",
+  "name": "Tarkett iD Pro Gen 55 Click Oak Pure",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-529",
+  "name": "Labor Legno Masseria Classic Teak Vernice Oil",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-587",
+  "name": "Tarkett Salsa Oak Sienna",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.85,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-588",
+  "name": "Tarkett Salsa Oak Linen",
+  "ok": true,
+  "pxPerMm": 0.82,
+  "pieces": 6,
+  "strips": 6,
+  "deltaE": 0.37
+ },
+ {
+  "id": "item-590",
+  "name": "Tarkett Salsa Ash Silky White",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-591",
+  "name": "Tarkett Salsa Afr.Mahogany",
+  "ok": true,
+  "pxPerMm": 0.56,
+  "pieces": 10,
+  "strips": 7,
+  "deltaE": 0.76
+ },
+ {
+  "id": "item-592",
+  "name": "Tarkett Salsa Walnut",
+  "ok": true,
+  "pxPerMm": 0.82,
+  "pieces": 6,
+  "strips": 5,
+  "deltaE": 0.7
+ },
+ {
+  "id": "item-593",
+  "name": "Tarkett Salsa Oak Cocoa",
+  "ok": true,
+  "pxPerMm": 0.83,
+  "pieces": 7,
+  "strips": 5,
+  "deltaE": 1.01
+ },
+ {
+  "id": "item-594",
+  "name": "Tarkett Salsa Oak Chocolate",
+  "ok": true,
+  "pxPerMm": 0.55,
+  "pieces": 15,
+  "strips": 7,
+  "deltaE": 0.76
+ },
+ {
+  "id": "item-595",
+  "name": "Tarkett Salsa Oak Robust White",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-596",
+  "name": "Tarkett Salsa Oak Iceberg",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.78,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-597",
+  "name": "Tarkett Salsa Oak Supreme Matt",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.82,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-598",
+  "name": "Tarkett Salsa Oak Nordic Elegant",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-599",
+  "name": "Tarkett Salsa Oak Elegant High Gloss",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-600",
+  "name": "Tarkett Salsa Oak Elegant Matt",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-602",
+  "name": "Tarkett Salsa Oak Elegant Shiny",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.93,
+  "pieces": 5,
+  "strips": 5
+ },
+ {
+  "id": "item-2828",
+  "name": "Tarkett Salsa Oak Copper Original",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.39,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-2829",
+  "name": "Tarkett Salsa Oak Original High Gloss",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-2830",
+  "name": "Tarkett Salsa Oak Original Shiny",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.1,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-2831",
+  "name": "Tarkett Salsa Oak Original Matt",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4021",
+  "name": "Tarkett Salsa Oak Nature",
+  "ok": true,
+  "pxPerMm": 0.72,
+  "pieces": 6,
+  "strips": 5,
+  "deltaE": 0.7
+ },
+ {
+  "id": "item-4022",
+  "name": "Tarkett Salsa Art White Wedding",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.8,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-603",
+  "name": "Tarkett Salsa Premium Oak Jasper",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-607",
+  "name": "Tarkett Salsa Premium Oak Moonstone Elegant",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.09,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-634",
+  "name": "Tarkett Noble Oak Retro",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 5,
+  "strips": 3
+ },
+ {
+  "id": "item-635",
+  "name": "Tarkett Noble Oak Scandinavia",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-636",
+  "name": "Tarkett Noble Oak Art Deco",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.53,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-637",
+  "name": "Tarkett Noble Oak Wasa",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 2.67,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-676",
+  "name": "Kährs Artisan Oak Straw",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.67,
+  "pieces": 5,
+  "strips": 5
+ },
+ {
+  "id": "item-721",
+  "name": "Kährs Studio Oak Natural",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-722",
+  "name": "Kährs Studio Oak White",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-731",
+  "name": "Skema Star.K Tarragona",
+  "ok": true,
+  "pxPerMm": 0.7,
+  "pieces": 6,
+  "strips": 6,
+  "deltaE": 0.5
+ },
+ {
+  "id": "item-732",
+  "name": "Skema Star.K Anversa",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-733",
+  "name": "Skema Star.K Valencia",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-735",
+  "name": "Skema Star.K Barcellona",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 2.19,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-737",
+  "name": "Skema Star.K Bruges",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-738",
+  "name": "Skema Star.K Cardiff",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-741",
+  "name": "Skema Star.K Malta",
+  "ok": true,
+  "pxPerMm": 0.64,
+  "pieces": 6,
+  "strips": 6,
+  "deltaE": 0.37
+ },
+ {
+  "id": "item-742",
+  "name": "Skema Star.K Roma",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.76,
+  "pieces": 5,
+  "strips": 5
+ },
+ {
+  "id": "item-747",
+  "name": "Skema Star.K Cortina",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-748",
+  "name": "Skema Star.K Bilbao",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.2,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-749",
+  "name": "Skema Star.K Cemento",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-750",
+  "name": "Skema Star.K Barry",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-751",
+  "name": "Skema Star.K Liegi",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-752",
+  "name": "Skema Star.K Newport",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-754",
+  "name": "Skema Star.K Corten",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-740",
+  "name": "Skema Star.KR Rovere Autentico",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-782",
+  "name": "Skema Star.KR Rovere Terranova",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-783",
+  "name": "Skema Star.KR Quercia Francese",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-784",
+  "name": "Skema Star.KR Faggio Crudo",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-785",
+  "name": "Skema Star.KR Teak Medio",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-786",
+  "name": "Skema Star.KR Rovere Alcalino",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-787",
+  "name": "Skema Star.KR Rovere Ossidato",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-743",
+  "name": "Skema Conne.X Rovere Britannico",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-744",
+  "name": "Skema Conne.X Rovere Canadese",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.78,
+  "pieces": 5,
+  "strips": 5
+ },
+ {
+  "id": "item-746",
+  "name": "Skema Conne.X Rovere Crudo",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.25,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-761",
+  "name": "Skema Conne.X Rovere Nordico",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.26,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-762",
+  "name": "Skema Conne.X Rovere Congo",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.1,
+  "pieces": 5,
+  "strips": 5
+ },
+ {
+  "id": "item-759",
+  "name": "Skema Star.KS Nantes",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-760",
+  "name": "Skema Star.KS Marsiglia",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-768",
+  "name": "Skema Star.Wood Rovere Pinot",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-769",
+  "name": "Skema Star.Wood Rovere Whisky",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-774",
+  "name": "Skema Star.Wood Rovere Arabica",
+  "ok": true,
+  "pxPerMm": 0.77,
+  "pieces": 7,
+  "strips": 7,
+  "deltaE": 0.45
+ },
+ {
+  "id": "item-775",
+  "name": "Skema Star.Wood Rovere Cognac",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-776",
+  "name": "Skema Star.Wood Rovere Cognac",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-777",
+  "name": "Skema Star.Wood Rovere Champagne",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-778",
+  "name": "Skema Star.Wood Rovere Champagne",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-779",
+  "name": "Skema Star.Wood Noce Brandy",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-770",
+  "name": "Skema Star.KC Leira",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.6,
+  "pieces": 5,
+  "strips": 5
+ },
+ {
+  "id": "item-771",
+  "name": "Skema Star.KC Braga",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-772",
+  "name": "Skema Star.KC Faro",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-773",
+  "name": "Skema Star.KC Porto",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.68,
+  "pieces": 5,
+  "strips": 5
+ },
+ {
+  "id": "item-780",
+  "name": "Skema Star.Wood Spina Rovere Whisky",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-781",
+  "name": "Skema Star.Wood Spina Rovere Champagne",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-798",
+  "name": "Kährs Stone Design Makalu",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-799",
+  "name": "Kährs Stone Design Lucania",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-800",
+  "name": "Kährs Stone Design Steele",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-801",
+  "name": "Kährs Stone Design Matterhorn",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-802",
+  "name": "Kährs Wood Design Saxon",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-803",
+  "name": "Kährs Wood Design Belluno",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-804",
+  "name": "Kährs Wood Design Saxon",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-805",
+  "name": "Kährs Wood Design Didnok",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-806",
+  "name": "Kährs Wood Design Otago",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.24,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-807",
+  "name": "Kährs Wood Design Takayna",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.25,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-808",
+  "name": "Kährs Wood Design Akkelis",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.84,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-809",
+  "name": "Kährs Wood Design Foloi",
+  "ok": true,
+  "pxPerMm": 0.42,
+  "pieces": 6,
+  "strips": 3,
+  "deltaE": 0.28
+ },
+ {
+  "id": "item-810",
+  "name": "Kährs Wood Design Blaiken",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.35,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-811",
+  "name": "Kährs Wood Design Kilsbergen",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.24,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-812",
+  "name": "Kährs Wood Design Irati",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-813",
+  "name": "Kährs Wood Design Sapo",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.24,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-814",
+  "name": "Kährs Wood Design Aspen",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-815",
+  "name": "Kährs Wood Design Fontin",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-816",
+  "name": "Kährs Wood Design Hanmer",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.83,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-817",
+  "name": "Kährs Wood Design Yukon",
+  "ok": true,
+  "pxPerMm": 0.43,
+  "pieces": 14,
+  "strips": 7,
+  "deltaE": 0.1
+ },
+ {
+  "id": "item-818",
+  "name": "Kährs Wood Design Taiga",
+  "ok": true,
+  "pxPerMm": 0.43,
+  "pieces": 14,
+  "strips": 7,
+  "deltaE": 0.46
+ },
+ {
+  "id": "item-819",
+  "name": "Kährs Wood Design Wentwood",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-820",
+  "name": "Kährs Wood Design Oulanka",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-821",
+  "name": "Kährs Wood Design Whinfell",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-822",
+  "name": "Kährs Wood Design Taiga",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-823",
+  "name": "Kährs Wood Design Whinfell",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.31,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-824",
+  "name": "Kährs Wood Design Sarek",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-825",
+  "name": "Kährs Wood Design Redwood",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-826",
+  "name": "Kährs Wood Design Calder",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-827",
+  "name": "Kährs Wood Design Tongass",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-828",
+  "name": "Kährs Wood Design Tiveden",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-829",
+  "name": "Kährs Wood Design Sarek",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-830",
+  "name": "Kährs Wood Design Redwood",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3955",
+  "name": "Kährs Wood Design Sarek",
+  "ok": true,
+  "pxPerMm": 0.42,
+  "pieces": 10,
+  "strips": 7,
+  "deltaE": 0.21
+ },
+ {
+  "id": "item-831",
+  "name": "Kährs Impression Ultar",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.41,
+  "pieces": 5,
+  "strips": 3
+ },
+ {
+  "id": "item-832",
+  "name": "Kährs Impression Aneto",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.41,
+  "pieces": 5,
+  "strips": 3
+ },
+ {
+  "id": "item-833",
+  "name": "Kährs Impression Amaro",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-834",
+  "name": "Kährs Impression Athos",
+  "ok": true,
+  "pxPerMm": 0.41,
+  "pieces": 7,
+  "strips": 3,
+  "deltaE": 0.11
+ },
+ {
+  "id": "item-835",
+  "name": "Kährs Impression Talung",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-836",
+  "name": "Kährs Impression Olympus",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.41,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-838",
+  "name": "Kährs Impression Foxall",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-839",
+  "name": "Kährs Impression Laponia",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-840",
+  "name": "Kährs Impression Saham",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.83,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-841",
+  "name": "Kährs Impression Odenwald",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-842",
+  "name": "Kährs Impression Kelham",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.61,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-843",
+  "name": "Kährs Impression Spreewald",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.42,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-844",
+  "name": "Kährs Impression Dovecot",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-845",
+  "name": "Kährs Ranch Rustic Sabiano",
+  "ok": true,
+  "pxPerMm": 0.38,
+  "pieces": 22,
+  "strips": 8,
+  "deltaE": 0.33
+ },
+ {
+  "id": "item-846",
+  "name": "Kährs Ranch Rustic Roan",
+  "ok": true,
+  "pxPerMm": 0.38,
+  "pieces": 24,
+  "strips": 8,
+  "deltaE": 0.46
+ },
+ {
+  "id": "item-847",
+  "name": "Kährs Ranch Rustic Tobiano",
+  "ok": true,
+  "pxPerMm": 0.38,
+  "pieces": 21,
+  "strips": 8,
+  "deltaE": 0.44
+ },
+ {
+  "id": "item-848",
+  "name": "Kährs Ranch Rustic Overo",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.75,
+  "pieces": 5,
+  "strips": 4
+ },
+ {
+  "id": "item-849",
+  "name": "Kährs Ranch Rustic Marrone",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.13,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-850",
+  "name": "Kährs Hacienda Clean Cremello",
+  "ok": false,
+  "reason": "ниска резолюция за реалния размер",
+  "pxPerMm": 0.35,
+  "pieces": 23,
+  "strips": 8
+ },
+ {
+  "id": "item-851",
+  "name": "Kährs Hacienda Clean Perlino",
+  "ok": false,
+  "reason": "ниска резолюция за реалния размер",
+  "pxPerMm": 0.35,
+  "pieces": 10,
+  "strips": 8
+ },
+ {
+  "id": "item-852",
+  "name": "Kährs Hacienda Clean Amber",
+  "ok": false,
+  "reason": "ниска резолюция за реалния размер",
+  "pxPerMm": 0.35,
+  "pieces": 14,
+  "strips": 8
+ },
+ {
+  "id": "item-853",
+  "name": "Kährs Hacienda Clean Palomino",
+  "ok": false,
+  "reason": "ниска резолюция за реалния размер",
+  "pxPerMm": 0.35,
+  "pieces": 9,
+  "strips": 8
+ },
+ {
+  "id": "item-903",
+  "name": "Berry Alloc Zenn 30 Cairo",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-904",
+  "name": "Berry Alloc Zenn 30 Faro",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-905",
+  "name": "Berry Alloc Zenn 30 Monsanto",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.51,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-906",
+  "name": "Berry Alloc Zenn 30 Orlando",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-907",
+  "name": "Berry Alloc Zenn 30 Oslo",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-908",
+  "name": "Berry Alloc Zenn 30 Palermo",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-909",
+  "name": "Berry Alloc Zenn 30 Porto",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-910",
+  "name": "Berry Alloc Zenn 30 Sorrento",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-911",
+  "name": "Berry Alloc Zenn 30 Bali",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-912",
+  "name": "Berry Alloc Zenn 30 Delhi",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-913",
+  "name": "Berry Alloc Zenn 30 Delhi",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-914",
+  "name": "Berry Alloc Zenn 30 Fuji",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-915",
+  "name": "Berry Alloc Zenn 30 Rimini",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-916",
+  "name": "Berry Alloc Zenn 30 Cairo",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-918",
+  "name": "Berry Alloc Zenn 30 Faro",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-919",
+  "name": "Berry Alloc Zenn 30 Monsanto",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.51,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-920",
+  "name": "Berry Alloc Zenn 30 Orlando",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-921",
+  "name": "Berry Alloc Zenn 30 Oslo",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-922",
+  "name": "Berry Alloc Zenn 30 Palermo",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-933",
+  "name": "Berry Alloc Zenn 30 Porto",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-934",
+  "name": "Berry Alloc Zenn 30 Sorrento",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-935",
+  "name": "Berry Alloc Zenn 30 Fuji",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-936",
+  "name": "Berry Alloc Zenn 30 Bali",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-937",
+  "name": "Berry Alloc Zenn 30 Rimini",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-917",
+  "name": "Berry Alloc Zenn 55 Cairo",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-923",
+  "name": "Berry Alloc Zenn 55 Porto",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-924",
+  "name": "Berry Alloc Zenn 55 Sorrento",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-925",
+  "name": "Berry Alloc Zenn 55 Cairo",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-926",
+  "name": "Berry Alloc Zenn 55 Faro",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-927",
+  "name": "Berry Alloc Zenn 55 Monsanto",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-928",
+  "name": "Berry Alloc Zenn 55 Orlando",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-929",
+  "name": "Berry Alloc Zenn 55 Oslo",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-930",
+  "name": "Berry Alloc Zenn 55 Palermo",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-931",
+  "name": "Berry Alloc Zenn 55 Porto",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-932",
+  "name": "Berry Alloc Zenn 55 Sorrento",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-938",
+  "name": "Berry Alloc Zenn 55 Cairo",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-939",
+  "name": "Berry Alloc Zenn 55 Faro",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-940",
+  "name": "Berry Alloc Zenn 55 Monsanto",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.51,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-941",
+  "name": "Berry Alloc Zenn 55 Orlando",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-942",
+  "name": "Berry Alloc Zenn 55 Oslo",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-943",
+  "name": "Berry Alloc Zenn 55 Palermo",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-944",
+  "name": "Berry Alloc Zenn 55 Porto",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-945",
+  "name": "Berry Alloc Zenn 55 Sorrento",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-946",
+  "name": "Berry Alloc Zenn 55 Bali",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-947",
+  "name": "Berry Alloc Zenn 55 Delhi",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-948",
+  "name": "Berry Alloc Zenn 55 Fuji",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-949",
+  "name": "Berry Alloc Zenn 55 Rimini",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-950",
+  "name": "Berry Alloc Zenn 55 Cairo",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-951",
+  "name": "Berry Alloc Zenn 55 Faro",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-952",
+  "name": "Berry Alloc Zenn 55 Monsanto",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.51,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-953",
+  "name": "Berry Alloc Zenn 55 Orlando",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-954",
+  "name": "Berry Alloc Zenn 55 Oslo",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-955",
+  "name": "Berry Alloc Zenn 55 Palermo",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-956",
+  "name": "Berry Alloc Zenn 55 Porto",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-957",
+  "name": "Berry Alloc Zenn 55 Sorrento",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-958",
+  "name": "Berry Alloc Zenn 55 Faro",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-959",
+  "name": "Berry Alloc Zenn 55 Monsanto",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-960",
+  "name": "Berry Alloc Zenn 55 Orlando",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-961",
+  "name": "Berry Alloc Zenn 55 Bali",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-962",
+  "name": "Berry Alloc Zenn 55 Delhi",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-963",
+  "name": "Berry Alloc Zenn 55 Fuji",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-964",
+  "name": "Berry Alloc Zenn 55 Oslo",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-965",
+  "name": "Berry Alloc Zenn 55 Rimini",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-966",
+  "name": "Berry Alloc Zenn 55 Palermo",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-1652",
+  "name": "Berry Alloc Les Iconics Oak Rustic Sylva Wax Oil",
+  "ok": true,
+  "pxPerMm": 0.61,
+  "pieces": 6,
+  "strips": 4,
+  "deltaE": 1.02
+ },
+ {
+  "id": "item-1653",
+  "name": "Berry Alloc Les Iconics Oak Rustic Bosco Uv Oil",
+  "ok": true,
+  "pxPerMm": 0.61,
+  "pieces": 6,
+  "strips": 4,
+  "deltaE": 0.54
+ },
+ {
+  "id": "item-1654",
+  "name": "Berry Alloc Les Iconics Oak Rustic Lutece Uv Oil",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-1655",
+  "name": "Berry Alloc Les Iconics Oak Rustic Hortus Uv Oil",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-1656",
+  "name": "Berry Alloc Les Iconics Oak Rustic Altis Natural Oil",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-1657",
+  "name": "Berry Alloc Les Iconics Oak Chevron Rustic Lutece Uv Oil",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-1658",
+  "name": "Berry Alloc Les Iconics Oak Aged Neroli Uv Oil",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.61,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-1659",
+  "name": "Berry Alloc Les Iconics Oak Aged Badiane Uv Oil",
+  "ok": true,
+  "pxPerMm": 0.61,
+  "pieces": 7,
+  "strips": 4,
+  "deltaE": 0.32
+ },
+ {
+  "id": "item-1660",
+  "name": "Berry Alloc Les Iconics Oak Aged Massala Uv Oil",
+  "ok": true,
+  "pxPerMm": 0.61,
+  "pieces": 6,
+  "strips": 4,
+  "deltaE": 0.34
+ },
+ {
+  "id": "item-1661",
+  "name": "Berry Alloc Les Iconics Oak Aged Galanga Natural Oil",
+  "ok": true,
+  "pxPerMm": 0.62,
+  "pieces": 6,
+  "strips": 4,
+  "deltaE": 0.51
+ },
+ {
+  "id": "item-2694",
+  "name": "Tarkett Allegro Oak Essence",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.84,
+  "pieces": 5,
+  "strips": 5
+ },
+ {
+  "id": "item-2695",
+  "name": "Tarkett Allegro Oak Sand",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-2696",
+  "name": "Tarkett Allegro Oak Sienna",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.99,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-2744",
+  "name": "Tarkett Segno Oak Old Grey",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-2745",
+  "name": "Tarkett Segno Oak Old Brown Br · 41020040R",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-2746",
+  "name": "Tarkett Segno Oak Old Brown Br · 41020039L",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-2747",
+  "name": "Tarkett Segno Oak Lime Stone Br · 41020032R",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-2748",
+  "name": "Tarkett Segno Oak Lime Stone Br · 41020031L",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-2749",
+  "name": "Tarkett Segno Oak Blonde Br · 41020034R",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-2750",
+  "name": "Tarkett Segno Oak Blonde Br · 41020033L",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-2751",
+  "name": "Tarkett Segno Oak Br · 41020036R",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-2752",
+  "name": "Tarkett Segno Oak Br · 41020035L",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3137",
+  "name": "Skema Villa Cornaro Rustic",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3138",
+  "name": "Skema Villa Querini Ambient",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 2.14,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-3139",
+  "name": "Skema Villa Tiepolo Ambient",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3140",
+  "name": "Skema Villa Pisani Rustic",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3141",
+  "name": "Skema Villa Pisani Ambient",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 2.03,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-3142",
+  "name": "Skema Villa Pisani Nature",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.44,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-3143",
+  "name": "Skema Villa Cornaro Rustic",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 2.12,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-3144",
+  "name": "Skema Villa Querini Ambient",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3145",
+  "name": "Skema Villa Pisani Rustic",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3146",
+  "name": "Skema Villa Pisani Ambient",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 3.39,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-4312",
+  "name": "Skema Villa Cornaro Ambient Abc",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4313",
+  "name": "Skema Villa Pisani Ambient Abc",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4314",
+  "name": "Skema Villa Cornaro Ambient Abc",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 3.01,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-4315",
+  "name": "Skema Villa Pisani Ambient Abc",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 3.01,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-4749",
+  "name": "Skema Villa Querini Ambient Abc · H660",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4750",
+  "name": "Skema Villa Querini Ambient Abc · C660",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-3147",
+  "name": "Kährs Master Herringbone Oak Vintage Smoked",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3148",
+  "name": "Kährs Master Herringbone Oak Smoked Grey",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3149",
+  "name": "Kährs Master Herringbone Oak Cd Creme White",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3150",
+  "name": "Kährs Master Herringbone Oak Ab Creme White",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3151",
+  "name": "Kährs Master Herringbone Oak Cc Dim White",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3152",
+  "name": "Kährs Master Herringbone Oak Ab Dim White",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 3.41,
+  "pieces": 1,
+  "strips": 1
+ },
+ {
+  "id": "item-3157",
+  "name": "Kährs Flora Oak Aster Oiled",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.56,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-3168",
+  "name": "Gerflor Creation 70",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-3171",
+  "name": "Gerflor Creation 70 Click",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-3172",
+  "name": "Gerflor Creation 70 Connect",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-3177",
+  "name": "Gerflor Creation 55",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4071",
+  "name": "Gerflor Creation 55 Gravity Dark",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3180",
+  "name": "Gerflor Creation 55 Solid Click",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-3183",
+  "name": "Gerflor Creation 55 Rigid Acoustic",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-3185",
+  "name": "Gerflor Creation 55 Looselay Acoustic",
+  "ok": false,
+  "reason": "цветът на изрязаното се различава от мострата",
+  "pxPerMm": 1.22,
+  "pieces": 6,
+  "strips": 3,
+  "deltaE": 5.02
+ },
+ {
+  "id": "item-3187",
+  "name": "Gerflor Creation 55 Looselay",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-3239",
+  "name": "Skema Vision Technic Hydro Pietra D`lstria",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3240",
+  "name": "Skema Vision Technic Hydro Pietra Carnica",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3241",
+  "name": "Skema Vision Technic Hydro Acciaio Brunito",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3242",
+  "name": "Skema Vision Technic Hydro Pietra Portoghese",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3243",
+  "name": "Skema Vision Oxid Hydro Cemento Grezzo",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3244",
+  "name": "Skema Vision Oxid Hydro Graniglia Bianco Romano",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3245",
+  "name": "Skema Vision Oxid Hydro Graniglia Marquina",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3246",
+  "name": "Skema Vision Oxid Hydro Graniglia Carrara",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3247",
+  "name": "Skema Vision Oxid Hydro Graniglia Bardiglio",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.71,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-3248",
+  "name": "Skema Vision Oxid Hydro Warm Gray",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3249",
+  "name": "Skema Vision Oxid Hydro Cemento Spatolato",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3956",
+  "name": "Labor Legno I.COV 5.5 W.1011",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.38,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-3957",
+  "name": "IVC Moduleo Baltic Maple",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.95,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-3963",
+  "name": "IVC Moduleo Latin Pane",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.89,
+  "pieces": 5,
+  "strips": 4
+ },
+ {
+  "id": "item-3965",
+  "name": "Gerflor Creation 30 Malua Bay",
+  "ok": true,
+  "pxPerMm": 0.76,
+  "pieces": 13,
+  "strips": 6,
+  "deltaE": 0.32
+ },
+ {
+  "id": "item-4377",
+  "name": "Gerflor Creation 30 Silver City",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3972",
+  "name": "Skema Syncro Parquet Hydro Plus Chateau Rovere Naturale",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.75,
+  "pieces": 3,
+  "strips": 2
+ },
+ {
+  "id": "item-3973",
+  "name": "Skema Syncro Parquet Hydro Plus Ungherese Rovere Naturale",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-3974",
+  "name": "Skema Syncro Parquet Hydro Plus Classica Rovere Naturale",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4023",
+  "name": "Tarkett Performance Fashion Salvatore Style",
+  "ok": false,
+  "pxPerMm": 0.58,
+  "pieces": 10,
+  "strips": 6,
+  "deltaE": 1.47,
+  "reason": "ръчен преглед: етикети с надписи от снимката на мострата попадат в дъските"
+ },
+ {
+  "id": "item-4024",
+  "name": "Tarkett Performance Fashion Gianni Style",
+  "ok": false,
+  "pxPerMm": 0.35,
+  "pieces": 10,
+  "strips": 7,
+  "deltaE": 0.69,
+  "reason": "ръчен преглед: етикети с надписи от снимката на мострата попадат в дъските"
+ },
+ {
+  "id": "item-4025",
+  "name": "Tarkett Step L&M&XL Oak Baron",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.3,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-4026",
+  "name": "Tarkett Europlank Oak White",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.09,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-4028",
+  "name": "Classen Discovery Oak Argenta Latte",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4029",
+  "name": "Balterio Vitality Deluxe Oak Burley",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.66,
+  "pieces": 3,
+  "strips": 2
+ },
+ {
+  "id": "item-4033",
+  "name": "Balterio Vitality Deluxe Oak Avenue",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4034",
+  "name": "Balterio Vitality Deluxe Oak Clouded",
+  "ok": true,
+  "pxPerMm": 1.13,
+  "pieces": 6,
+  "strips": 4,
+  "deltaE": 0.32
+ },
+ {
+  "id": "item-4036",
+  "name": "Balterio Vitality Deluxe Oak Bleached",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4039",
+  "name": "Balterio Vitality Deluxe Walnut Select",
+  "ok": true,
+  "pxPerMm": 0.76,
+  "pieces": 6,
+  "strips": 4,
+  "deltaE": 0.44
+ },
+ {
+  "id": "item-4040",
+  "name": "Balterio Xpert Pro Oak Barley",
+  "ok": true,
+  "pxPerMm": 0.45,
+  "pieces": 8,
+  "strips": 6,
+  "deltaE": 0.67
+ },
+ {
+  "id": "item-4041",
+  "name": "Balterio Xpert Pro Oak Bongo",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.42,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-4044",
+  "name": "Balterio Vitality Superb Oak Coyote",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.77,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-4046",
+  "name": "Balterio Vitality Superb Oak Lipica",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.68,
+  "pieces": 5,
+  "strips": 4
+ },
+ {
+  "id": "item-4047",
+  "name": "Balterio Vitality S.A.P. S.a.p Oak Modern White",
+  "ok": true,
+  "pxPerMm": 0.87,
+  "pieces": 6,
+  "strips": 3,
+  "deltaE": 0.52
+ },
+ {
+  "id": "item-4049",
+  "name": "Berry Alloc Finesse Chestnut White",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.9,
+  "pieces": 5,
+  "strips": 3
+ },
+ {
+  "id": "item-4050",
+  "name": "Berry Alloc Finesse Spirit Natural",
+  "ok": true,
+  "pxPerMm": 0.61,
+  "pieces": 7,
+  "strips": 5,
+  "deltaE": 0.29
+ },
+ {
+  "id": "item-4051",
+  "name": "Tarkett Harvest Oak Yucatan",
+  "ok": true,
+  "pxPerMm": 0.47,
+  "pieces": 16,
+  "strips": 8,
+  "deltaE": 0.24
+ },
+ {
+  "id": "item-4052",
+  "name": "Tarkett Tornado Oak Latte Macchiato",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4053",
+  "name": "Tarkett Sommer Oak Mocha",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4054",
+  "name": "Tarkett Sommer Oak Beige",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.33,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-4055",
+  "name": "Tarkett Ballet Giselle",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4057",
+  "name": "Tarkett Ballet Bayaderka",
+  "ok": true,
+  "pxPerMm": 0.64,
+  "pieces": 16,
+  "strips": 8,
+  "deltaE": 0.34
+ },
+ {
+  "id": "item-4058",
+  "name": "Tarkett Ballet Nutcracker",
+  "ok": true,
+  "pxPerMm": 0.64,
+  "pieces": 16,
+  "strips": 8,
+  "deltaE": 0.24
+ },
+ {
+  "id": "item-4059",
+  "name": "Tarkett Ellade Oak Zefir",
+  "ok": true,
+  "pxPerMm": 0.64,
+  "pieces": 16,
+  "strips": 8,
+  "deltaE": 0.29
+ },
+ {
+  "id": "item-4060",
+  "name": "Tarkett Ellade Oak Athens",
+  "ok": true,
+  "pxPerMm": 0.63,
+  "pieces": 16,
+  "strips": 8,
+  "deltaE": 0.45
+ },
+ {
+  "id": "item-4063",
+  "name": "Tarkett Espana Oak Formigal",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.81,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-4064",
+  "name": "Tarkett Espana Pine Esperanza",
+  "ok": true,
+  "pxPerMm": 0.41,
+  "pieces": 14,
+  "strips": 7,
+  "deltaE": 0.38
+ },
+ {
+  "id": "item-4065",
+  "name": "Tarkett Espana Oak Toledo",
+  "ok": true,
+  "pxPerMm": 0.79,
+  "pieces": 6,
+  "strips": 4,
+  "deltaE": 0.55
+ },
+ {
+  "id": "item-4066",
+  "name": "Tarkett Fiesta Oak Sincero",
+  "ok": false,
+  "reason": "ниска резолюция за реалния размер",
+  "pxPerMm": 0.34,
+  "pieces": 6,
+  "strips": 6
+ },
+ {
+  "id": "item-4075",
+  "name": "Egger Classic Oak Grayson",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.7,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-4076",
+  "name": "Kronoswiss Platinum Marine Oak Baltic",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 3.17,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-4077",
+  "name": "Haro Tritty 100 Oak Vintage",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4079",
+  "name": "Haro Tritty 100 Oak Italica Creme",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.29,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-4080",
+  "name": "Egger Light Urban Oak White Waltham",
+  "ok": true,
+  "pxPerMm": 0.47,
+  "pieces": 8,
+  "strips": 4,
+  "deltaE": 0.63
+ },
+ {
+  "id": "item-4083",
+  "name": "Haro Plank Scala Oak Puro Smoke Sauvage",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.14,
+  "pieces": 5,
+  "strips": 5
+ },
+ {
+  "id": "item-4086",
+  "name": "Karelia Polarwood Ash Pluton White Oiled",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.37,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-4087",
+  "name": "Karelia Light Oak Electric",
+  "ok": false,
+  "pxPerMm": 0.45,
+  "pieces": 6,
+  "strips": 6,
+  "deltaE": 0.14,
+  "reason": "ръчен преглед: етикети с надписи от снимката на мострата попадат в дъските"
+ },
+ {
+  "id": "item-4088",
+  "name": "Karelia Earth Walnut Select",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.6,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-4089",
+  "name": "Karelia Midnight Oak Story Barrel Brown Matt",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4090",
+  "name": "Karelia Time Oak Story Country Vision",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.07,
+  "pieces": 5,
+  "strips": 5
+ },
+ {
+  "id": "item-4092",
+  "name": "Karelia Focus Floor Oak Eclipse Brush White Matt",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.69,
+  "pieces": 5,
+  "strips": 5
+ },
+ {
+  "id": "item-4108",
+  "name": "Kährs Sensation Plank Intention",
+  "ok": true,
+  "pxPerMm": 0.37,
+  "pieces": 12,
+  "strips": 6,
+  "deltaE": 0.53
+ },
+ {
+  "id": "item-4109",
+  "name": "Kährs Sensation Plank Illusion",
+  "ok": true,
+  "pxPerMm": 0.37,
+  "pieces": 15,
+  "strips": 7,
+  "deltaE": 0.5
+ },
+ {
+  "id": "item-4110",
+  "name": "Kährs Sensation Plank Vision",
+  "ok": true,
+  "pxPerMm": 0.37,
+  "pieces": 17,
+  "strips": 7,
+  "deltaE": 0.23
+ },
+ {
+  "id": "item-4111",
+  "name": "Kährs Sensation Plank Perception",
+  "ok": true,
+  "pxPerMm": 0.37,
+  "pieces": 11,
+  "strips": 5,
+  "deltaE": 0.08
+ },
+ {
+  "id": "item-4112",
+  "name": "Kährs Sensation Plank Fusion",
+  "ok": true,
+  "pxPerMm": 0.37,
+  "pieces": 11,
+  "strips": 5,
+  "deltaE": 0.49
+ },
+ {
+  "id": "item-4113",
+  "name": "Kährs Sensation Chevron Intention",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.23,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-4114",
+  "name": "Kährs Sensation Chevron Illusion",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.23,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-4115",
+  "name": "Kährs Sensation Chevron Perception",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.23,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-4116",
+  "name": "Kährs Sensation Chevron Fusion",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.23,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-4117",
+  "name": "Kährs Sensation Chevron Vision",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.23,
+  "pieces": 4,
+  "strips": 4
+ },
+ {
+  "id": "item-4118",
+  "name": "Kährs Sensation Herringbone Intention",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4119",
+  "name": "Kährs Sensation Herringbone Illusion",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4120",
+  "name": "Kährs Sensation Herringbone Vision",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4121",
+  "name": "Kährs Sensation Herringbone Fusion",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4122",
+  "name": "Kährs Sensation Herringbone Perception",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4307",
+  "name": "Gerflor R-55 Lock + Acoustic",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4465",
+  "name": "Gerflor Creation 70 Looselay",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4467",
+  "name": "Tarkett iD Square Loose-Lay",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4751",
+  "name": "Skema Yles Kytos Oak Natural",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4752",
+  "name": "Skema Yles Kytos Oak Ferrum",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4767",
+  "name": "Skema Yles Kytos Oak Ferrum",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.31,
+  "pieces": 4,
+  "strips": 2
+ },
+ {
+  "id": "item-4768",
+  "name": "Skema Yles Kytos Walnut Nux",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.31,
+  "pieces": 3,
+  "strips": 2
+ },
+ {
+  "id": "item-4769",
+  "name": "Skema Yles Kytos Oak Carbo",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.31,
+  "pieces": 4,
+  "strips": 2
+ },
+ {
+  "id": "item-4770",
+  "name": "Skema Yles Kytos Walnut Nux",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4771",
+  "name": "Skema Yles Kytos Oak Carbo",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 0.67,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-4753",
+  "name": "Skema Yles Tarsia Carbo",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4754",
+  "name": "Skema Yles Hexagon Oak Neutra",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4755",
+  "name": "Skema Yles Hexagon Neutra",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4756",
+  "name": "Skema Yles Folia Oak Natural Br Trame · 0002R6",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4757",
+  "name": "Skema Yles Folia Oak Natural Br Trame · 0002F6",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 2.03,
+  "pieces": 3,
+  "strips": 2
+ },
+ {
+  "id": "item-4758",
+  "name": "Skema Yles Folia Harena",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 2.22,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-4759",
+  "name": "Skema Yles Folia Carbo",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4760",
+  "name": "Skema Yles Stylo Oak Carbo",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 2.28,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-4761",
+  "name": "Skema Yles Stylo Oak Herena",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 3.84,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-4762",
+  "name": "Skema Yles Kross Oak Neutra",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 4.08,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-4763",
+  "name": "Skema Yles Kross Oak Neutra",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4764",
+  "name": "Skema Yles Kross Walnut Nux",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4765",
+  "name": "Skema Yles Kross Walnut Nux",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 4.07,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-4766",
+  "name": "Skema Yles Over Natural",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4772",
+  "name": "ESCO Soft Tone Chevron Дъб",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4776",
+  "name": "ESCO Soft Tone Herringbone Масивен Дъб",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4777",
+  "name": "ESCO Soft Tone Herringbone Масивен Дъб",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4784",
+  "name": "ESCO Soft Tone Herringbone Дъб",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4785",
+  "name": "ESCO Soft Tone Herringbone Дъб",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4794",
+  "name": "ESCO Soft Tone Масивен Дъб · 20x185",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4795",
+  "name": "ESCO Soft Tone Масивен Дъб · 20x150",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4796",
+  "name": "ESCO Soft Tone Масивен Дъб · 20x120",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4808",
+  "name": "ESCO Soft Tone Дъб",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4809",
+  "name": "ESCO Soft Tone Дъб · 14/3x245",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4810",
+  "name": "ESCO Soft Tone Дъб · 14/3x225",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4811",
+  "name": "ESCO Soft Tone Дъб · 14/3x190",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4812",
+  "name": "ESCO Soft Tone Дъб",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4822",
+  "name": "ESCO Soft Tone Дъб",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4773",
+  "name": "ESCO Kolonial Chevron Дъб",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4778",
+  "name": "ESCO Kolonial Herringbone Масивен Дъб",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 2.45,
+  "pieces": 3,
+  "strips": 3
+ },
+ {
+  "id": "item-4779",
+  "name": "ESCO Kolonial Herringbone Масивен Дъб",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4786",
+  "name": "ESCO Kolonial Herringbone Дъб",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4787",
+  "name": "ESCO Kolonial Herringbone Дъб",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4797",
+  "name": "ESCO Kolonial Масивен Дъб · 20x185",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4798",
+  "name": "ESCO Kolonial Масивен Дъб · 20x150",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4799",
+  "name": "ESCO Kolonial Масивен Дъб · 20x120",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4813",
+  "name": "ESCO Kolonial Дъб",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4814",
+  "name": "ESCO Kolonial Дъб",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4815",
+  "name": "ESCO Kolonial Дъб · 14/3x245",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4816",
+  "name": "ESCO Kolonial Дъб · 14/3x225",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4817",
+  "name": "ESCO Kolonial Дъб · 14/3x190",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4818",
+  "name": "ESCO Kolonial Дъб",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4774",
+  "name": "ESCO Pelgrim Herringbone Масивен Дъб",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 2.9,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-4775",
+  "name": "ESCO Pelgrim Herringbone Масивен Дъб",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4780",
+  "name": "ESCO Pelgrim Herringbone Дъб",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 1.99,
+  "pieces": 4,
+  "strips": 3
+ },
+ {
+  "id": "item-4781",
+  "name": "ESCO Pelgrim Herringbone Дъб",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4801",
+  "name": "ESCO Pelgrim Дъб",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4802",
+  "name": "ESCO Pelgrim Дъб · 14/3x225",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4803",
+  "name": "ESCO Pelgrim Дъб · 14/3x190",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4782",
+  "name": "ESCO Harfa Vintage Herringbone Дъб",
+  "ok": false,
+  "reason": "не се виждат отделни дъски"
+ },
+ {
+  "id": "item-4783",
+  "name": "ESCO Harfa Vintage Herringbone Дъб",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4791",
+  "name": "ESCO Harfa Vintage Масивен Дъб · 20x185",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4792",
+  "name": "ESCO Harfa Vintage Масивен Дъб · 20x150",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4793",
+  "name": "ESCO Harfa Vintage Масивен Дъб · 20x120",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4804",
+  "name": "ESCO Harfa Vintage Дъб",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4805",
+  "name": "ESCO Harfa Vintage Дъб · 14/3x245",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4806",
+  "name": "ESCO Harfa Vintage Дъб · 14/3x225",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4807",
+  "name": "ESCO Harfa Vintage Дъб · 14/3x190",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4788",
+  "name": "ESCO Chateau Herringbone Дъб",
+  "ok": false,
+  "reason": "твърде малко различни дъски (би се видяло повторение)",
+  "pxPerMm": 2.37,
+  "pieces": 2,
+  "strips": 2
+ },
+ {
+  "id": "item-4789",
+  "name": "ESCO Chateau Herringbone Дъб",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4819",
+  "name": "ESCO Chateau Дъб",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4820",
+  "name": "ESCO Chateau Дъб · 14/3x225",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4821",
+  "name": "ESCO Chateau Дъб · 14/3x190",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4790",
+  "name": "ESCO Karel IV Масивен Дъб",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-4800",
+  "name": "ESCO Karel IV Дъб",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-10709",
+  "name": "Gerflor ATTRACTION CONNECT",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-10710",
+  "name": "Gerflor ARMONIA",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-10711",
+  "name": "Gerflor CREATION EVO",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-10712",
+  "name": "Gerflor Creation 40",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-10741",
+  "name": "Tarkett iD CLASSICS CLICK ULTIMATE 55",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-10742",
+  "name": "Tarkett iD CLASSICS LOOSE-LAY 55",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-10743",
+  "name": "Tarkett iD NATURALS CLICK ULTIMATE 55",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-10744",
+  "name": "Tarkett iD NATURALS LOOSE-LAY 55",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-10745",
+  "name": "Tarkett MODULART 70",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-10746",
+  "name": "Tarkett REAL SPC 50",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-10747",
+  "name": "Tarkett iDEAL SPC 50",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-10748",
+  "name": "Tarkett DEAL SPC 30",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-10749",
+  "name": "Tarkett iD TILT",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ },
+ {
+  "id": "item-10750",
+  "name": "Tarkett iD MIXONOMI",
+  "ok": false,
+  "reason": "няма размер на дъската"
+ }
+]

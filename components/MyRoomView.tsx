@@ -1,0 +1,119 @@
+"use client";
+/**
+ * „Моята стая“ (Фаза 4, решение 8): запазените продукти и картинки (от localStorage) и едно запитване за всичко.
+ * Картинките се прикачат само с отметка (решение 10).
+ */
+import Image from "next/image";
+import Link from "next/link";
+import { HeartIcon } from "@/components/icons";
+import { InquiryFields } from "@/components/InquiryFields";
+import { inquiryText, myRoomText as t } from "@/content/my-room";
+import { myRoom, useMyRoom } from "@/lib/my-room";
+
+export function MyRoomView({ live }: { live: boolean }) {
+  const { products, pictures } = useMyRoom();
+  const empty = !products.length && !pictures.length;
+
+  if (empty)
+    return (
+      <div className="mt-10 flex flex-col items-start gap-4 rounded-hero bg-surface p-panel">
+        <HeartIcon className="size-icon text-wine" />
+        <p className="text-card font-medium">{t.empty.title}</p>
+        <p className="max-w-measure-md text-fg-secondary">{t.empty.text}</p>
+        <div className="mt-2 flex flex-wrap gap-2.5">
+          <Link href={t.empty.visualizer.href} className="btn btn-p">
+            {t.empty.visualizer.label}
+          </Link>
+          <Link href={t.empty.catalog.href} className="btn btn-o">
+            {t.empty.catalog.label}
+          </Link>
+        </div>
+      </div>
+    );
+
+  const formProducts = [
+    ...products.map((p) => ({ name: [p.name, p.colorName].filter(Boolean).join(", "), href: p.href })),
+    // подовете от картинките, които не са отбелязани със сърце
+    ...pictures
+      .filter((pic) => !products.some((p) => p.href === pic.floorHref))
+      .map((pic) => ({ name: pic.floor, href: pic.floorHref }))
+      .filter((p, i, all) => all.findIndex((q) => q.name === p.name) === i),
+  ];
+
+  return (
+    <>
+      {products.length > 0 && (
+        <section aria-labelledby="ms-products" className="mt-12">
+          <h2 id="ms-products" className="h2">
+            {t.products}
+          </h2>
+          <ul className="grid-catalog mt-8 gap-x-6 gap-y-11 max-sm:gap-x-4 max-sm:gap-y-8">
+            {products.map((p) => (
+              <li key={p.variantId} className="flex flex-col gap-3">
+                <Link href={p.href} className="zoom flex flex-col gap-3">
+                  <div className="relative aspect-square overflow-hidden rounded-card bg-surface">
+                    {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 700px) 25vw, 50vw" className="im object-cover" />}
+                  </div>
+                  <div>
+                    <p className="font-medium">{p.name}</p>
+                    <p className="text-small text-fg-secondary">{[p.colorName, p.price].filter(Boolean).join(" · ")}</p>
+                  </div>
+                </Link>
+                <button type="button" className="self-start text-small text-fg-secondary underline hover:text-wine" onClick={() => myRoom.removeProduct(p.variantId)}>
+                  {t.remove}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {pictures.length > 0 && (
+        <section aria-labelledby="ms-pictures" className="mt-section">
+          <h2 id="ms-pictures" className="h2">
+            {t.pictures}
+          </h2>
+          <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {pictures.map((pic) => (
+              <li key={pic.id} className="flex flex-col gap-3">
+                {/* data: адрес от браузъра — next/image не е нужен */}
+                <img src={pic.src} alt={`${pic.room}, ${pic.floor}`} className="aspect-16/10 w-full rounded-card bg-surface object-cover" />
+                <div>
+                  <p className="font-medium">{pic.floor}</p>
+                  <p className="text-small text-fg-secondary">{pic.room}</p>
+                </div>
+                <div className="flex gap-4 text-small">
+                  <a href={pic.src} download={`m2-${pic.id}.jpg`} className="font-medium underline hover:text-wine">
+                    {t.download}
+                  </a>
+                  {pic.floorHref && (
+                    <Link href={pic.floorHref} className="underline hover:text-wine">
+                      {pic.floor.split(",")[0]}
+                    </Link>
+                  )}
+                  <button type="button" className="text-fg-secondary underline hover:text-wine" onClick={() => myRoom.removePicture(pic.id)}>
+                    {t.remove}
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section id="zapitvane" aria-labelledby="ms-inquiry" className="mt-section scroll-mt-6">
+        <div className="flex flex-wrap gap-x-16 gap-y-8 rounded-hero bg-wine-soft p-panel">
+          <div className="flex flex-[1_1_var(--m2-basis-260)] flex-col gap-3">
+            <h2 id="ms-inquiry" className="h2">
+              {t.sendAll}
+            </h2>
+            <p className="text-fg-secondary">{inquiryText.lead}</p>
+          </div>
+          <div className="flex-[2_1_var(--m2-basis-480)]">
+            <InquiryFields products={formProducts} live={live} pictures={pictures.map((p) => p.src)} />
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

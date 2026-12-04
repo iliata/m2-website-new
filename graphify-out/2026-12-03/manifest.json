@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "data/redirects.json": {
-    "mtime": 1796325504.3990903,
-    "seen": 1796325975.4555857,
-    "ast_hash": "48e43db821806599982d36593d1882ef",
+    "mtime": 1796327217.1059427,
+    "seen": 1796327414.2188735,
+    "ast_hash": "f2ddccbb4f1c9e5387dd3562e30ace30",
     "semantic_hash": ""
   },
   "data/scrape-report.json": {
@@ -744,15 +744,15 @@
     "semantic_hash": ""
   },
   "data/catalog-report.json": {
-    "mtime": 1796325096.2388237,
-    "seen": 1796325975.4555857,
+    "mtime": 1796327360.2235832,
+    "seen": 1796327414.2188735,
     "ast_hash": "45aac595f9d93f230829b3edaa943489",
     "semantic_hash": ""
   },
   "data/catalog.json": {
-    "mtime": 1796325096.2338133,
-    "seen": 1796325975.4555857,
-    "ast_hash": "b303a64b9f62343182d1741766525a8b",
+    "mtime": 1796327360.2188492,
+    "seen": 1796327414.2188735,
+    "ast_hash": "4baf2b4ad8fbc277be67143917159e00",
     "semantic_hash": ""
   },
   "data/enrichment/batches/series-011.json": {
@@ -1068,9 +1068,9 @@
     "semantic_hash": ""
   },
   "scripts/build-catalog.ts": {
-    "mtime": 1796324752.6123612,
-    "seen": 1796325975.4555857,
-    "ast_hash": "b94701f09b528e77eaabdc650c8493c5",
+    "mtime": 1796327158.8167975,
+    "seen": 1796327414.2188735,
+    "ast_hash": "b1ebb1d54e1454e23d585fed306916ba",
     "semantic_hash": ""
   },
   "scripts/tones-ai.ts": {
@@ -1236,9 +1236,9 @@
     "semantic_hash": ""
   },
   "data/review/photo-skip.json": {
-    "mtime": 1796324752.3965187,
-    "seen": 1796325975.4555857,
-    "ast_hash": "91bff29c8ae66bf388a08e280dcbafa5",
+    "mtime": 1796327358.7032893,
+    "seen": 1796327414.2188735,
+    "ast_hash": "2caa0f33fedc7da4116e568f9a62d044",
     "semantic_hash": ""
   },
   "lib/catalog/description.test.ts": {
@@ -1302,9 +1302,9 @@
     "semantic_hash": ""
   },
   "scripts/redirects.ts": {
-    "mtime": 1796325502.9190671,
-    "seen": 1796325975.4555857,
-    "ast_hash": "c06ae10342120cb4b4995d7eae0cfcab",
+    "mtime": 1796327215.5666885,
+    "seen": 1796327414.2188735,
+    "ast_hash": "5b22dd839f1fa3c0daeac5221c4bc602",
     "semantic_hash": ""
   },
   ".scratch/phase-2/handoff.md": {
