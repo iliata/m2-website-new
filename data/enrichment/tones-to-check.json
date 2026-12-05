@@ -4918,5 +4918,69 @@
   "image": "D:\\dev-cache\\tone-images\\item-12847.webp",
   "measured": "light — L 72.4 · C 15.9 · разсейване 52 · квадрати 35",
   "why": "снимката не е близък план на дъската"
+ },
+ {
+  "id": "item-3958",
+  "series": "Gerflor Mipolam Cosmo",
+  "name": "PVC НАСТИЛКА GERFLOR MIPOLAM COSMO REAL RED 2355",
+  "image": "D:\\dev-cache\\tone-images\\item-3958.webp",
+  "measured": "dark — L 33.9 · C 51.5 · разсейване 20 · квадрати 1 · цвят извън тоновете",
+  "why": "цвят извън тоновете (червен, зелен, син…)"
+ },
+ {
+  "id": "item-3966",
+  "series": "Tarkett Safetred Universal",
+  "name": "PVC НАСТИЛКА TARKETT SAFETRED UNIVERSAL CONSTELLATION 2mm 3820 190",
+  "image": "D:\\dev-cache\\tone-images\\item-3966.webp",
+  "measured": "natural — L 51.6 · C 22.7 · разсейване 28 · квадрати 1 · цвят извън тоновете",
+  "why": "цвят извън тоновете (червен, зелен, син…)"
+ },
+ {
+  "id": "item-3962",
+  "series": "Grabo Gymfit 60",
+  "name": "PVC НАСТИЛКА GRABOFLEX GYMFIT 60 7483_00_279",
+  "image": "D:\\dev-cache\\tone-images\\item-3962.webp",
+  "measured": "natural — L 55.5 · C 18.4 · разсейване 6 · квадрати 0 · цвят извън тоновете",
+  "why": "цвят извън тоновете (червен, зелен, син…)"
+ },
+ {
+  "id": "item-3960",
+  "series": "Grabo Gymfit 50",
+  "name": "PVC НАСТИЛКА GRABOFLEX GYMFIT 50 4000_675_3",
+  "image": "D:\\dev-cache\\tone-images\\item-3960.webp",
+  "measured": "natural — L 53.2 · C 42.2 · разсейване 21 · квадрати 2 · цвят извън тоновете",
+  "why": "цвят извън тоновете (червен, зелен, син…)"
+ },
+ {
+  "id": "item-3938",
+  "series": "ITC Apollo",
+  "name": "МОКЕТ BALTA/ ITC APOLLO 017",
+  "image": "D:\\dev-cache\\tone-images\\item-3938.webp",
+  "measured": "dark — L 37 · C 27.1 · разсейване 24 · квадрати 1 · цвят извън тоновете",
+  "why": "цвят извън тоновете (червен, зелен, син…)"
+ },
+ {
+  "id": "item-3943",
+  "series": "ITC Grand Slam",
+  "name": "МОКЕТ ITC GRAND SLAM 180",
+  "image": "D:\\dev-cache\\tone-images\\item-3943.webp",
+  "measured": "dark — L 20.7 · C 45.9 · разсейване 35 · квадрати 6 · цвят извън тоновете",
+  "why": "цвят извън тоновете (червен, зелен, син…)"
+ },
+ {
+  "id": "item-10851",
+  "series": "Kraiburg Sportec Uni Classic",
+  "name": "КАУЧУКОВА НАСТИЛКА KRAIBURG SPORTEC® UNI VERSA",
+  "image": "D:\\dev-cache\\tone-images\\item-10851.webp",
+  "measured": "dark — L 35.5 · C 39.4 · разсейване 32 · квадрати 4 · цвят извън тоновете",
+  "why": "цвят извън тоновете (червен, зелен, син…)"
+ },
+ {
+  "id": "item-10852",
+  "series": "Kraiburg Sportec Purcolor",
+  "name": "КАУЧУКОВА НАСТИЛКА KRAIBURG SPORTEC® PURCOLOR",
+  "image": "D:\\dev-cache\\tone-images\\item-10852.webp",
+  "measured": "dark — L 37.1 · C 27.7 · разсейване 35 · квадрати 3 · цвят извън тоновете",
+  "why": "цвят извън тоновете (червен, зелен, син…)"
  }
 ]

@@ -35,16 +35,28 @@ function bandOf(L: number, C: number): Tone {
   return "natural";
 }
 
-export function toneFromRgb(r: number, g: number, b: number): { tone: Tone; confident: boolean; L: number; C: number } {
+/**
+ * Оттенък извън дървото: петте тона описват дърво, камък и бежово-сиво (оттенък 40–100°, оранжево до жълто).
+ * Наситено червено, зелено или синьо (спортни настилки, мокети) не е нито „естествен“, нито „тъмен“ →
+ * несигурно, не се показва във филтъра (проверка на филтрите 2026-12-05: червен PVC беше „тъмен“, зелен — „естествен“).
+ */
+export function offWoodHue(a: number, b: number): boolean {
+  const C = Math.hypot(a, b);
+  const h = ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360;
+  return C >= 12 && (h < 40 || h > 100);
+}
+
+export function toneFromRgb(r: number, g: number, b: number): { tone: Tone; confident: boolean; L: number; C: number; offHue: boolean } {
   const lab = rgbToLab(r, g, b);
   const C = Math.hypot(lab.a, lab.b);
   const tone = bandOf(lab.L, C);
+  const offHue = offWoodHue(lab.a, lab.b);
   // сигурно, ако и малко по-светло/тъмно/наситено пак дава същия тон
   const confident = [
     [4, 0],
     [-4, 0],
     [0, 3],
     [0, -3],
-  ].every(([dL, dC]) => bandOf(lab.L + dL, Math.max(0, C + dC)) === tone);
-  return { tone, confident, L: Math.round(lab.L * 10) / 10, C: Math.round(C * 10) / 10 };
+  ].every(([dL, dC]) => bandOf(lab.L + dL, Math.max(0, C + dC)) === tone) && !offHue;
+  return { tone, confident, offHue, L: Math.round(lab.L * 10) / 10, C: Math.round(C * 10) / 10 };
 }

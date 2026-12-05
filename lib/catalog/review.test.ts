@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyAnswers, correctionOptions, parseAnswersCsv, parseReviewCsv, reviewRows, toCsv, upsertAnswer } from "./review";
+import { answersCsv, applyAnswers, parseAnswersCsv, parseReviewCsv, reviewRows, toCsv } from "./review";
 import type { Series, Variant } from "./types";
 
 const v = (over: Partial<Variant> = {}): Variant => ({
@@ -84,7 +84,7 @@ describe("applyAnswers", () => {
   });
 });
 
-describe("страницата за преглед /admin-pregled (преглед В9)", () => {
+describe("решенията без ръчен преглед (answers.csv с източник)", () => {
   const row = (key: string, field = "Цвят") => ({ key, series: "Skema X", variant: "Rovere", field, proposed: "Светъл", reason: "AI; „по снимката“", answer: "" });
 
   it("чете review.csv обратно (и с кавички, „;“ и BOM)", () => {
@@ -92,19 +92,29 @@ describe("страницата за преглед /admin-pregled (прегле�
     expect(parseReviewCsv(toCsv(rows))).toEqual(rows);
   });
 
-  it("отговорът се добавя в answers.csv, а повторният го заменя; build-catalog го чете", () => {
-    const a1 = upsertAnswer(null, row("item-1#tone"), "да");
-    const a2 = upsertAnswer(a1, row("item-2#tone"), "Тъмен");
-    const a3 = upsertAnswer(a2, row("item-1#tone"), "не");
-    expect(parseAnswersCsv(a3)).toEqual([
-      { key: "item-1#tone", answer: "не" },
+  it("answers.csv пази и източника; build-catalog чете само отговора", () => {
+    const csv = answersCsv([
+      { ...row("item-1#tone"), answer: "да", source: "авто" },
+      { ...row("item-2#tone"), answer: "Тъмен", source: "по име" },
+    ]);
+    expect(csv.split("\r\n")[0]).toContain("Източник");
+    expect(parseAnswersCsv(csv)).toEqual([
+      { key: "item-1#tone", answer: "да" },
       { key: "item-2#tone", answer: "Тъмен" },
     ]);
+    expect(parseReviewCsv(csv).map((r) => r.source)).toEqual(["авто", "по име"]);
   });
 
-  it("поправките са думите, които build-catalog разбира", () => {
-    expect(correctionOptions("item-1#tone")).toEqual(["Бял", "Светъл", "Естествен", "Сив", "Тъмен"]);
-    expect(correctionOptions("x#underfloorHeating")).toEqual(["Подходящ за подово отопление", "Не е подходящ за подово отопление"]);
-    expect(correctionOptions("x#grouping")).toEqual([]);
+  it("„не знаем“ не пипа нищо: стойността остава несигурна и не се показва", () => {
+    const series = [s()];
+    const n = applyAnswers(series, [
+      { key: "item-1#tone", answer: "не знаем" },
+      { key: "skema-x#moisture", answer: "не знаем" },
+      { key: "skema-x#grouping", answer: "не знаем" },
+    ]);
+    expect(n).toBe(0);
+    expect(series[0].variants[0].tone?.confident).toBe(false);
+    expect(series[0].characteristics.moisture?.confident).toBe(false);
+    expect(series[0].groupingConfident).toBe(false);
   });
 });

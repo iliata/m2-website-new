@@ -96,7 +96,7 @@ async function main() {
     const cells = await cellRange(file);
     const isSwatch = spread <= MAX_SPREAD && cells < MAX_CELL_RANGE;
     const confident = t.confident && isSwatch;
-    const measured = `L ${t.L} · C ${t.C} · разсейване ${Math.round(spread)} · квадрати ${Math.round(cells)}`;
+    const measured = `L ${t.L} · C ${t.C} · разсейване ${Math.round(spread)} · квадрати ${Math.round(cells)}${t.offHue ? " · цвят извън тоновете" : ""}`;
     tones[v.id] = { tone: t.tone, confident, note: `измерено по снимката (${measured})` };
     if (!confident) {
       toCheck.push({
@@ -105,13 +105,17 @@ async function main() {
         name: v.name,
         image: file,
         measured: `${t.tone} — ${measured}`,
-        why: isSwatch ? "на границата между два тона" : "снимката не е близък план на дъската",
+        why: t.offHue ? "цвят извън тоновете (червен, зелен, син…)" : isSwatch ? "на границата между два тона" : "снимката не е близък план на дъската",
       });
     }
     process.stdout.write(`\rТон ${i + 1}/${targets.length}  (свалени: ${downloaded})   `);
   }
   writeFileSync(outFile, JSON.stringify(tones, null, 1) + "\n");
-  writeFileSync(path.join(ROOT, "data/enrichment/tones-to-check.json"), JSON.stringify(toCheck, null, 1) + "\n");
+  // вече погледнатите от AI не се мерят отново: техните редове се пазят, а новите ги заменят по id
+  const checkFile = path.join(ROOT, "data/enrichment/tones-to-check.json");
+  const fresh = new Set(toCheck.map((x) => x.id));
+  const kept = (existsSync(checkFile) ? (JSON.parse(readFileSync(checkFile, "utf8")) as typeof toCheck) : []).filter((x) => !fresh.has(x.id));
+  writeFileSync(checkFile, JSON.stringify([...kept, ...toCheck], null, 1) + "\n");
   const count: Record<string, number> = {};
   Object.values(tones).forEach((x) => (count[x.tone] = (count[x.tone] ?? 0) + 1));
   console.log(`\nВарианти: ${targets.length}; с тон: ${Object.keys(tones).length}; за поглед: ${toCheck.length}`, count);

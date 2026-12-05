@@ -121,7 +121,7 @@ const cell = (x: string) => (/[;"\r\n]/.test(x) || /[„“]/.test(x) ? `"${x.re
 /** CSV за Excel на български: BOM, „;“, редове CRLF */
 export function toCsv(rows: ReviewRow[]): string {
   const lines = [HEAD, ...rows.map((r) => [r.key, r.series, r.variant, r.field, r.proposed, r.reason, r.answer])];
-  return "﻿" + lines.map((l) => l.map(cell).join(";")).join("\r\n") + "\r\n";
+  return "\uFEFF" + lines.map((l) => l.map(cell).join(";")).join("\r\n") + "\r\n";
 }
 
 /** Разбива един CSV ред с „;“ и кавички */
@@ -203,47 +203,28 @@ export function applyAnswers(series: Series[], answers: { key: string; answer: s
   return applied;
 }
 
-/* ───────── страницата за преглед /admin-pregled (преглед В9) ───────── */
+/* ───────── решенията без ръчен преглед (указание на собственика 2026-12-04) ───────── */
 
-/** Всички колони на review.csv */
-export function parseReviewCsv(text: string): ReviewRow[] {
+export type ReviewSource = "авто" | "по име" | "по снимка" | "не знаем";
+
+/** Всички колони на review.csv / answers.csv (в answers.csv има и „Източник“) */
+export function parseReviewCsv(text: string): (ReviewRow & { source?: string })[] {
   return text
     .replace(/^﻿/, "")
     .split(/\r?\n/)
     .slice(1)
     .filter((l) => l.trim())
     .map(splitLine)
-    .map((c) => ({ key: c[0] ?? "", series: c[1] ?? "", variant: c[2] ?? "", field: c[3] ?? "", proposed: c[4] ?? "", reason: c[5] ?? "", answer: c[6] ?? "" }))
+    .map((c) => {
+      const row: ReviewRow & { source?: string } = { key: c[0] ?? "", series: c[1] ?? "", variant: c[2] ?? "", field: c[3] ?? "", proposed: c[4] ?? "", reason: c[5] ?? "", answer: c[6] ?? "" };
+      if (c[7]) row.source = c[7];
+      return row;
+    })
     .filter((r) => r.key);
 }
 
-/** answers.csv с този отговор: добавен или заменен (един ред на ключ) */
-export function upsertAnswer(existing: string | null, row: ReviewRow, answer: string): string {
-  const rows = existing ? parseReviewCsv(existing) : [];
-  const next = { ...row, answer };
-  const i = rows.findIndex((r) => r.key === row.key);
-  if (i >= 0) rows[i] = next;
-  else rows.push(next);
-  return toCsv(rows);
-}
-
-/** Думите за поправка, които applyAnswers разбира (празно → само „да“ / „не“) */
-export function correctionOptions(key: string): string[] {
-  const field = key.split("#")[1] as CharKey | "tone" | "grouping";
-  switch (field) {
-    case "tone":
-      return Object.values(toneLabels);
-    case "durability":
-      return Object.values(durabilityLabels);
-    case "moisture":
-      return Object.values(moistureLabels);
-    case "plankKind":
-      return Object.values(plankKindLabels);
-    case "material":
-      return Object.values(materialLabels);
-    case "underfloorHeating":
-      return [heatingLabels.yes, heatingLabels.no];
-    default:
-      return [];
-  }
+/** answers.csv: колоните на review.csv + „Източник“ (авто / по име / по снимка / не знаем), за да може да се върне */
+export function answersCsv(rows: (ReviewRow & { source: string })[]): string {
+  const lines = [[...HEAD, "Източник"], ...rows.map((r) => [r.key, r.series, r.variant, r.field, r.proposed, r.reason, r.answer, r.source])];
+  return "\uFEFF" + lines.map((l) => l.map(cell).join(";")).join("\r\n") + "\r\n";
 }

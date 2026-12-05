@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-04T20:19:17.812Z",
+ "builtAt": "2026-12-05T10:10:48.303Z",
  "series": [
   {
    "id": "series-balterio-vitality-jumbo-aqua",
@@ -272,8 +272,8 @@
      "lead": "BALTERIO VITALITY JUMBO AQUA 4V 8mm OAK GARDA JUM00391APL е ламиниран паркет на Balterio от колекция Vitality Jumbo Aqua 4V.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл бежов дъб (измерено: light — L 63.8 · C 18.2 · разсейване 10 · квадрати 2)"
      }
     },
@@ -901,8 +901,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл меден дъб (измерено: natural — L 63.4 · C 26.3 · разсейване 10 · квадрати 3)"
      }
     },
@@ -1065,10 +1065,9 @@
       "note": "192 мм"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл мед (измерено: light — L 66.5 · C 28.8 · разсейване 14 · квадрати 5)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -1238,10 +1237,9 @@
       "note": "214 мм"
      },
      "tone": {
-      "value": "natural",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: кафяво-сив дъб (измерено: natural — L 58.5 · C 15.6 · разсейване 15 · квадрати 5)"
+      "value": "dark",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -1412,10 +1410,9 @@
      },
      "lead": "Berry Alloc Château Hydro+ Teak Brown е водоустойчив ламинат с редене рибена кост, в тон топъл кафяв тик, от белгийския производител Berry Alloc.",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: наситен червено-кафяв тик, между среден и тъмен (измерено: dark — L 42 · C 41 · разсейване 19)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -1620,8 +1617,8 @@
      "lead": "Berry Alloc Château Hydro+ Charme Light Natural е водоустойчив ламинат с редене рибена кост, в тон светъл натурален дъб, от белгийския производител Berry Alloc.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл мед, на границата с естествен (измерено: natural — L 68.2 · C 26.4 · разсейване 11)"
      }
     },
@@ -1931,10 +1928,9 @@
      },
      "lead": "Berry Alloc Château Hydro+ Merbau Brown е водоустойчив ламинат с редене рибена кост, в тон червеникаво-кафяв мербау, от белгийския производител Berry Alloc.",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: червено-кафяв мербау, между среден и тъмен (измерено: dark — L 39.6 · C 40.9 · разсейване 18)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -2088,8 +2084,8 @@
      "lead": "Berry Alloc Château Hydro+ Gyant Light е водоустойчив ламинат с редене рибена кост, в тон светъл сиво-бежов дъб с чепове, от белгийския производител Berry Alloc.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: много бледа сиво-бежова, на границата със сив (измерено: grey — L 71.5 · C 9.2 · разсейване 8)"
      }
     }
@@ -2205,10 +2201,9 @@
       "note": "190 мм"
      },
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: среден до тъмен кафяв дъб (измерено: natural — L 44.5 · C 21.8 · разсейване 11)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -2371,8 +2366,8 @@
      },
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-кафяв дъб (измерено: natural — L 58.3 · C 14.8 · разсейване 20 · квадрати 5)"
      }
     },
@@ -2425,10 +2420,9 @@
       "note": "190 мм"
      },
      "tone": {
-      "value": "grey",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: състарен сиво-бежов дъб (измерено: natural — L 70.2 · C 14.9 · разсейване 17)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -2759,10 +2753,9 @@
       "note": "248 мм"
      },
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмно кафяв дъб (измерено: natural — L 52.3 · C 21 · разсейване 23 · квадрати 11)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -2866,8 +2859,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: меден дъб (измерено: light — L 66.8 · C 30.6 · разсейване 15 · квадрати 6)"
      }
     },
@@ -2917,8 +2910,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл сиво-бежов дъб (измерено: light — L 73 · C 17.9 · разсейване 14)"
      }
     },
@@ -2968,8 +2961,8 @@
      },
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-бежов дъб (измерено: natural — L 58 · C 17.2 · разсейване 20 · квадрати 9)"
      }
     },
@@ -3019,8 +3012,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бледо сиво-бежов, на границата със сив (измерено: grey — L 76.3 · C 9.8 · разсейване 16)"
      }
     }
@@ -3293,10 +3286,9 @@
       "note": "220 мм"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл дъб с чепове (измерено: natural — L 65.9 · C 25.1 · разсейване 22 · квадрати 11)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -3882,10 +3874,9 @@
       "note": "198 мм"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл до естествен дъб (измерено: natural — L 70.7 · C 22.4 · разсейване 17)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -3938,8 +3929,8 @@
      },
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл синкаво-сив дъб (измерено: natural — L 69.3 · C 12.8 · разсейване 16)"
      }
     },
@@ -4039,10 +4030,9 @@
       "note": "198 мм"
      },
      "tone": {
-      "value": "white",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: много светъл бежово-сив, между бял и светъл (измерено: light — L 78.4 · C 12.4 · разсейване 7)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -4517,10 +4507,9 @@
       "note": "270 мм"
      },
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: червеникав орех (измерено: natural — L 54 · C 30.3 · разсейване 24 · квадрати 11)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -4887,8 +4876,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл мед (измерено: light — L 66.2 · C 36.2 · разсейване 23 · квадрати 7)"
      }
     },
@@ -5049,8 +5038,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл до среден топъл дъб (измерено: natural — L 68.6 · C 25.6 · разсейване 16)"
      }
     },
@@ -5100,10 +5089,9 @@
       "note": "270 мм"
      },
      "tone": {
-      "value": "white",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: много светъл кремав, избелен (измерено: light — L 83.2 · C 15 · разсейване 15)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -5152,8 +5140,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл мед (измерено: light — L 66.2 · C 36.2 · разсейване 23 · квадрати 7)"
      }
     },
@@ -5314,10 +5302,9 @@
       "note": "Рибена кост"
      },
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: орех, среднотъмен (измерено: natural — L 53.8 · C 30.2 · разсейване 24 · квадрати 11)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -5523,8 +5510,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл мед (измерено: light — L 66.1 · C 36.1 · разсейване 23 · квадрати 7)"
      }
     }
@@ -5790,8 +5777,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл дъб (измерено: natural — L 64.7 · C 29.7 · разсейване 9 · квадрати 2)"
      }
     }
@@ -5945,10 +5932,9 @@
       "note": "192 мм"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл до естествен дъб (измерено: natural — L 68.8 · C 31.2 · разсейване 9)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -6201,10 +6187,9 @@
       "note": "152 мм"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл до естествен дъб (измерено: natural — L 68.5 · C 31.2 · разсейване 9)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -6351,10 +6336,9 @@
      },
      "lead": "Palladio е двуслоен паркет от европейски дъб на Skema, произведен в Италия.",
      "tone": {
-      "value": "natural",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: среден кафяв дъб (измерено: dark — L 42 · C 16.5 · разсейване 9 · квадрати 3)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -7006,8 +6990,8 @@
      "lead": "Tarkett iD Pro Gen 55 Click Planks Oak Warm Nature е винилова настилка (LVT) с клик монтаж от френския производител Tarkett – дъски с вид на дърво в тон топъл кафяв дъб.",
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл топъл дъб (измерено: natural — L 63.1 · C 28.8 · разсейване 12 · квадрати 4)"
      }
     },
@@ -7319,8 +7303,8 @@
      },
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-бежов (грейдж) паркет, между светъл и сив (измерено: natural — L 63.8 · C 12.7 · разсейване 13)"
      }
     },
@@ -7422,10 +7406,9 @@
      },
      "lead": "Трислоен паркет на Tarkett от колекция Salsa с горен слой от естествена дървесина – махагон, трилентов рисунък (3S).",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: червеникав махагон, между среден и тъмен (измерено: dark — L 41.8 · C 36.4 · разсейване 19)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -7627,10 +7610,9 @@
       "note": "3S"
      },
      "tone": {
-      "value": "natural",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: дъб, не е бял въпреки името (измерено: natural — L 64.2 · C 24 · разсейване 17 · квадрати 5)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -7832,8 +7814,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл дъб (измерено: natural — L 63.5 · C 24.8 · разсейване 21 · квадрати 3)"
      }
     },
@@ -8036,8 +8018,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл дъб (измерено: natural — L 64.2 · C 24 · разсейване 17 · квадрати 5)"
      }
     },
@@ -8249,8 +8231,8 @@
      "lead": "Трислоен паркет на Tarkett от колекция Salsa с горен слой от естествена дървесина.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: много светъл кремав; в снимката има рамка с надпис (измерено: grey — L 80.8 · C 9.2 · разсейване 37)"
      }
     }
@@ -9294,8 +9276,8 @@
      "lead": "Харесвате индустриалния вид на бетона, камъка и метала, но не и студените плочки?",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл бежово-сив бетон, на границата със сив (измерено: grey — L 78.6 · C 9.4 · разсейване 9)"
      }
     },
@@ -9346,8 +9328,8 @@
      },
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: много светло сив дъб, на границата с бял (измерено: grey — L 80.4 · C 7.1 · разсейване 16)"
      }
     },
@@ -9870,10 +9852,9 @@
       "note": "220 мм"
      },
      "tone": {
-      "value": "grey",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: сивкав дъб (измерено: natural — L 60.7 · C 20.7 · разсейване 18 · квадрати 8)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -10131,8 +10112,8 @@
      },
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-бежов дъб, на границата със светъл (измерено: grey — L 65.1 · C 8.5 · разсейване 18)"
      }
     },
@@ -10333,8 +10314,8 @@
      },
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: много светъл кремав, между бял и светъл (измерено: white — L 85.3 · C 9.5 · разсейване 14)"
      }
     },
@@ -10593,8 +10574,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: снимка на баня; подът е светъл бежов камък (измерено: natural — L 59.1 · C 11.4 · разсейване 54)"
      }
     },
@@ -10749,10 +10730,9 @@
       "note": "457.2 мм"
      },
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: снимка на баня; подът е тъмен кафяво-сив, може да е между сив и тъмен (измерено: grey — L 61.5 · C 4.9 · разсейване 56)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -11051,10 +11031,9 @@
       "note": "190 мм"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл червеникав дъб (измерено: light — L 67.5 · C 33.1 · разсейване 13 · квадрати 4)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -11156,8 +11135,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл мед (измерено: light — L 67.3 · C 32.5 · разсейване 17 · квадрати 8)"
      }
     },
@@ -11208,8 +11187,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл мед (измерено: light — L 67.3 · C 32.5 · разсейване 17 · квадрати 8)"
      }
     },
@@ -11465,8 +11444,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл до естествен дъб (измерено: natural — L 71.2 · C 27.2 · разсейване 18)"
      }
     },
@@ -11569,8 +11548,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл до естествен дъб (измерено: natural — L 69.9 · C 26.1 · разсейване 18)"
      }
     },
@@ -11621,8 +11600,8 @@
      },
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: много светъл кремав дъб (измерено: light — L 82.4 · C 12 · разсейване 13)"
      }
     }
@@ -12520,8 +12499,8 @@
      "lead": "Kährs Click Wood Design Registered Embossing Blaiken е винилова настилка (LVT) с клик монтаж от шведския производител Kährs – дъска в тон сиво-кафяв дъб.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-кафяв (таупе), на границата с естествен (измерено: natural — L 50.5 · C 12 · разсейване 12)"
      }
     },
@@ -13039,8 +13018,8 @@
      "lead": "Kährs Click Wood Design Traditional Oulanka е винилова настилка (LVT) с клик монтаж от шведския производител Kährs – дъска в тон натурален медено-кафяв дъб.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл бежов дъб (измерено: natural — L 64.8 · C 25.9 · разсейване 8 · квадрати 2)"
      }
     },
@@ -13143,8 +13122,8 @@
      "lead": "Посочената промоционална цена на кв.м. важи при закупуване на цялото налично количество.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-бежов дъб, рибена кост (измерено: light — L 60.4 · C 14.4 · разсейване 8 · квадрати 1)"
      }
     },
@@ -13195,8 +13174,8 @@
      "lead": "Kährs Click Wood Design Traditional Whinfell е винилова настилка (LVT) с клик монтаж от шведския производител Kährs – дъска в тон сиво-кафяв дъб.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-кафяв таупе, на границата с естествен (измерено: grey — L 56.7 · C 8.9 · разсейване 9)"
      }
     },
@@ -13247,8 +13226,8 @@
      "lead": "Kährs Click Wood Design Traditional Sarek е винилова настилка (LVT) с клик монтаж от шведския производител Kährs – дъска в тон сиво-кафяв дъб.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-кафяв таупе, на границата с естествен (измерено: natural — L 48 · C 11.4 · разсейване 10)"
      }
     },
@@ -13455,8 +13434,8 @@
      "lead": "Kährs Click Wood Design Traditional Tiveden е винилова настилка (LVT) с клик монтаж от шведския производител Kährs – дъска в тон сиво-кафяв дъб.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-кафяв таупе, на границата с естествен (измерено: natural — L 48.5 · C 11.4 · разсейване 9)"
      }
     },
@@ -13507,8 +13486,8 @@
      "lead": "Kährs Click Herringbone Traditional Sarek е винилова настилка (LVT) с клик монтаж от шведския производител Kährs – рибена кост в тон сиво-кафяв дъб.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-кафяв таупе, рибена кост (измерено: natural — L 48.2 · C 11.4 · разсейване 10)"
      }
     },
@@ -13615,8 +13594,8 @@
      "lead": "Гранитогрес на Kahrs от колекция Wood Design, дебелина 5mm.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-кафяв таупе, на границата с естествен (измерено: natural — L 48.3 · C 11.4 · разсейване 10)"
      }
     }
@@ -13715,10 +13694,9 @@
      },
      "lead": "Kährs Click Impression Stone Ultar е винилова настилка (LVT) с клик монтаж от шведския производител Kährs – плоча с вид на камък в тон тъмносив камък.",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмно сив мраморен камък, между сив и тъмен (измерено: grey — L 45.8 · C 6.2 · разсейване 17)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -14231,8 +14209,8 @@
      "lead": "Kährs Click Impression Wood Kelham е винилова настилка (LVT) с клик монтаж от шведския производител Kährs – дълга дъска XL в тон сиво-кафяв дъб.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-кафяв таупе, на границата с естествен (измерено: natural — L 47.8 · C 11.5 · разсейване 12)"
      }
     },
@@ -14283,8 +14261,8 @@
      "lead": "Kährs Click Impression Wood Spreewald е винилова настилка (LVT) с клик монтаж от шведския производител Kährs – дълга дъска XL в тон сиво-кафяв дъб.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-кафяв дъб, граница със среден тон (измерено: natural — L 49.9 · C 10.6 · разсейване 12)"
      }
     },
@@ -14653,8 +14631,8 @@
      "lead": "Kährs Click Ranch Rustic Design Marrone е винилова настилка (LVT) с клик монтаж от шведския производител Kährs — дъска в тон тъмнокафяв дъб.",
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: среден до тъмен меден кафяв дъб (измерено: dark — L 39.5 · C 30.5 · разсейване 13)"
      }
     }
@@ -14810,10 +14788,9 @@
      },
      "lead": "Kährs Click Hacienda Clean Design Perlino е винилова настилка (LVT) с клик монтаж от шведския производител Kährs – дъска в тон светлокафяв дъб.",
      "tone": {
-      "value": "grey",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: сиво-бежов дъб, между сив и светъл (измерено: light — L 63 · C 16.3 · разсейване 9 · квадрати 2)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -14863,8 +14840,8 @@
      "lead": "Kährs Click Hacienda Clean Design Amber е винилова настилка (LVT) с клик монтаж от шведския производител Kährs – дъска в тон светлокафяв дъб.",
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бежово-сиво-кафяв дъб (измерено: natural — L 63.8 · C 20.5 · разсейване 11 · квадрати 3)"
      }
     },
@@ -14914,8 +14891,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: среден бежово-кафяв дъб (измерено: natural — L 63.1 · C 24.7 · разсейване 8 · квадрати 2)"
      }
     }
@@ -15608,8 +15585,8 @@
      "lead": "Berry Alloc Zenn 30 Click Comfort Tiles Rimini е винилова настилка (LVT) с клик монтаж и вградена акустична подложка – плочи с вид на камък в тон тъмносив камък, от белгийския производител Berry Alloc.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: тъмносива каменна плоча, граница с тъмен (измерено: grey — L 44.5 · C 2.3 · разсейване 8)"
      }
     },
@@ -16156,8 +16133,8 @@
      "lead": "Berry Alloc Zenn 30 Gluedown Tiles Rimini е винилова настилка (LVT) за лепене – плочи с вид на камък в тон тъмносив камък, от белгийския производител Berry Alloc.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: тъмносива каменна плоча, граница с тъмен (измерено: grey — L 44.5 · C 2.3 · разсейване 8)"
      }
     }
@@ -16360,8 +16337,8 @@
      "lead": "Berry Alloc Zenn 55 Click Comfort Herringbone Sorrento е винилова настилка (LVT) с редене рибена кост и клик монтаж, в тон светъл пясъчен дъб, от белгийския производител Berry Alloc.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бежов дъб, рибена кост, между светъл и среден (измерено: natural — L 61.4 · C 20.4 · разсейване 7 · квадрати 4)"
      }
     },
@@ -16464,8 +16441,8 @@
      "lead": "Berry Alloc Zenn 55 Gluedown Herringbone Faro е тънка винилова настилка (LVT) за лепене с редене рибена кост, в тон светъл натурален дъб, от белгийския производител Berry Alloc.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бежов дъб, рибена кост, между светъл и среден (измерено: natural — L 60.9 · C 20.8 · разсейване 7 · квадрати 3)"
      }
     },
@@ -16568,8 +16545,8 @@
      "lead": "Berry Alloc Zenn 55 Gluedown Herringbone Orlando е тънка винилова настилка (LVT) за лепене с редене рибена кост, в тон светъл бежов дъб, от белгийския производител Berry Alloc.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бежов дъб, рибена кост, между светъл и среден (измерено: natural — L 61.7 · C 20.3 · разсейване 9 · квадрати 5)"
      }
     },
@@ -16776,8 +16753,8 @@
      "lead": "Berry Alloc Zenn 55 Gluedown Herringbone Sorrento е тънка винилова настилка (LVT) за лепене с редене рибена кост, в тон светъл пясъчен дъб, от белгийския производител Berry Alloc.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бежов дъб, рибена кост, между светъл и среден (измерено: natural — L 61.4 · C 20.4 · разсейване 7 · квадрати 4)"
      }
     },
@@ -17368,8 +17345,8 @@
      "lead": "Berry Alloc Zenn 55 Click Comfort Tiles Rimini е винилова настилка (LVT) с клик монтаж и вградена акустична подложка – плочи с вид на камък в тон тъмносив камък, от белгийския производител Berry Alloc.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: тъмносива каменна плоча, граница с тъмен (измерено: grey — L 44.5 · C 2.3 · разсейване 8)"
      }
     },
@@ -17835,10 +17812,9 @@
      },
      "lead": "Berry Alloc Zenn 55 Click Comfort Herringbone Faro е винилова настилка (LVT) с редене рибена кост и клик монтаж, в тон светъл натурален дъб, от белгийския производител Berry Alloc.",
      "tone": {
-      "value": "natural",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: бежово-кафяв дъб, рибена кост, между светъл и среден (измерено: natural — L 60.9 · C 20.8 · разсейване 7 · квадрати 3)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -17939,10 +17915,9 @@
      },
      "lead": "Berry Alloc Zenn 55 Click Comfort Herringbone Orlando е винилова настилка (LVT) с редене рибена кост и клик монтаж, в тон светъл бежов дъб, от белгийския производител Berry Alloc.",
      "tone": {
-      "value": "natural",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: бежово-кафяв дъб, рибена кост, между светъл и среден (измерено: natural — L 61.7 · C 20.3 · разсейване 9 · квадрати 5)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -18168,8 +18143,8 @@
      "lead": "Berry Alloc Zenn 55 Gluedown Tiles Rimini е винилова настилка (LVT) за лепене – плочи с вид на камък в тон тъмносив камък, от белгийския производител Berry Alloc.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: тъмносива каменна плоча, граница с тъмен (измерено: grey — L 44.5 · C 2.3 · разсейване 8)"
      }
     },
@@ -18321,8 +18296,8 @@
      "lead": "Linerio S-Line Mocca е декоративен ламелен панел за стени и тавани от полската марка VOX, в цвят дърво в топъл кафе тон.",
      "tone": {
       "value": "dark",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: тъмнокафяв мока панел, стайна снимка (измерено: dark — L 26.6 · C 7.7 · разсейване 52)"
      }
     },
@@ -18372,10 +18347,9 @@
      },
      "lead": "Linerio M-Line Natural е декоративен ламелен панел за стени и тавани от полската марка VOX, в цвят светло натурално дърво.",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл дъб с тъмни фуги, стайна снимка (измерено: natural — L 55.6 · C 13.7 · разсейване 74)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -18425,8 +18399,8 @@
      "lead": "Linerio M-Line Mocca е декоративен ламелен панел за стени и тавани от полската марка VOX, в цвят дърво в топъл кафе тон.",
      "tone": {
       "value": "dark",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: среден до тъмен орех с черни фуги (измерено: dark — L 21.7 · C 15.7 · разсейване 52)"
      }
     },
@@ -18477,8 +18451,8 @@
      "lead": "Linerio S-Line Natural е декоративен ламелен панел за стени и тавани от полската марка VOX, в цвят светло натурално дърво.",
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: среднокафяви летви, стайна снимка (измерено: natural — L 55.3 · C 12.8 · разсейване 66)"
      }
     },
@@ -18581,8 +18555,8 @@
      "lead": "Linerio L-Line Natural е декоративен ламелен панел за стени и тавани от полската марка VOX, в цвят светло натурално дърво.",
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: среднокафяви летви с тъмни фуги (измерено: dark — L 36.3 · C 14.6 · разсейване 57)"
      }
     },
@@ -19100,10 +19074,9 @@
      },
      "lead": "Linerio L-Line Grey е декоративен ламелен панел за стени и тавани от полската марка VOX, в цвят светлосиво.",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: стая — тъмносиви летви, стената вдясно е сива (измерено: dark — L 35 · C 0.4 · разсейване 44 · квадрати 31)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -19245,8 +19218,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: тъмнеещи златисто-кафяви ленти, стайна снимка (измерено: natural — L 44.7 · C 11.8 · разсейване 76)"
      }
     },
@@ -19599,8 +19572,8 @@
      },
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-кафяв (таупе) дървесен декор (измерено: grey — L 50.9 · C 7 · разсейване 47 · квадрати 15)"
      }
     },
@@ -19787,10 +19760,9 @@
      },
      "lead": "Нежен и мек, \"Almond\" е неутрален декор, чийто цвят наподобява обелен бадем.",
      "tone": {
-      "value": "natural",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: снимка с мостри: среден дъб, черно и бежово (измерено: natural — L 54.8 · C 17.6 · разсейване 54)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -19838,10 +19810,9 @@
      },
      "lead": "\"Beige Pietra Marble\" впечатлява с автентичен вид, постигнат чрез контраста между деликатни бели жилки и топъл тъмнобежов фон.",
      "tone": {
-      "value": "grey",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: сиво-бежов камък, стайна снимка (измерено: grey — L 69.3 · C 4.4 · разсейване 49)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -19890,8 +19861,8 @@
      "lead": "Универсален и въздействащ, черният цвят дава неограничени възможности за комбинации, които създават усещане за лукс.",
      "tone": {
       "value": "dark",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: кухня с черни шкафове и дърво, не е ясна плочка (измерено: grey — L 43.1 · C 5.3 · разсейване 71)"
      }
     },
@@ -20247,8 +20218,8 @@
      "lead": "\"Greige\" е универсален декор, съчетаващ сивото и бежовото, който позволява да се експериментира с различни интериорни стилове и да се постигне желания ефект.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — сива стена, подът едва се вижда и е светъл дъб (измерено: grey — L 71.6 · C 5 · разсейване 32 · квадрати 20)"
      }
     },
@@ -20501,10 +20472,9 @@
      },
      "lead": "Непреходен и винаги актуален, белият цвят е символ на чистота и елегантност, способен да превърне всяко помещение в оазис на спокойствие.",
      "tone": {
-      "value": "grey",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: името казва бял, снимката показва тъмносива стена и кафяви мраморни вратички — възможно грешна снимка (измерено: grey — L 52.2 · C 3 · разсейване 68)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -20603,10 +20573,9 @@
      },
      "lead": "Coast Evoke Oak пресъздава неподправения чар на природата, със своите автентични пукнатини и чворове.",
      "tone": {
-      "value": "natural",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: рафт в стая — светъл дъб (измерено: natural — L 46.7 · C 14.5 · разсейване 50 · квадрати 18)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -20969,8 +20938,8 @@
      "lead": "Kronospan Rocko Tiles Casa Tigris R257 е водоустойчив SPC стенен панел за баня, кухня и всяко помещение – декор „Casa Tigris“, със сатенирана повърхност Senso Touch с мек блясък и естествена текстура.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-кафява плочка (измерено: grey — L 50.2 · C 8.9 · разсейване 12 · квадрати 4)"
      }
     },
@@ -21480,8 +21449,8 @@
      },
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: състарен сиво-кафяв декинг (измерено: natural — L 65.1 · C 15.4 · разсейване 65)"
      }
     },
@@ -21697,10 +21666,9 @@
       "note": "150 мм"
      },
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмен сиво-кафяв декинг (измерено: grey — L 46.4 · C 4.7 · разсейване 65)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -21801,10 +21769,9 @@
       "note": "150 мм"
      },
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмен въглен, антрацит (измерено: grey — L 54.5 · C 3.9 · разсейване 67)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -21960,8 +21927,8 @@
      },
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: среден кафяво-сив декинг (измерено: natural — L 49.8 · C 12.4 · разсейване 65)"
      }
     },
@@ -22117,10 +22084,9 @@
       "note": "140 мм"
      },
      "tone": {
-      "value": "natural",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светло медено-кафяв декинг, стайна снимка (измерено: grey — L 69.2 · C 2.5 · разсейване 74)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -22224,8 +22190,8 @@
      "lead": "Labor Legno Garden Portico е WPC декинг (дървесно-полимерен композит) от италианския производител Labor Legno – за тераси, градини, балкони и около басейни.",
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: червеникаво-кафяв средно тъмен декинг (измерено: grey — L 51.4 · C 7.6 · разсейване 92)"
      }
     },
@@ -22330,8 +22296,8 @@
      "lead": "Labor Legno Garden Loggia е WPC декинг (дървесно-полимерен композит) от италианския производител Labor Legno – за тераси, градини, балкони и около басейни.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: състарен сиво-кафяв декинг (измерено: grey — L 46.2 · C 5.3 · разсейване 57)"
      }
     }
@@ -22485,8 +22451,8 @@
      },
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-кафяв рустикален дъб със зеленикав оттенък (измерено: natural — L 42.7 · C 11 · разсейване 11)"
      }
     },
@@ -22740,8 +22706,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл дъб, между светъл и среден (измерено: natural — L 64 · C 20.6 · разсейване 10 · квадрати 3)"
      }
     },
@@ -23002,8 +22968,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бежово-медено дърво, между светъл и среден (измерено: natural — L 63.4 · C 23.5 · разсейване 14 · квадрати 6)"
      }
     },
@@ -23773,8 +23739,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светла бежова ребрена стена, не е близък план (измерено: grey — L 77.4 · C 9.5 · разсейване 32)"
      }
     },
@@ -23827,10 +23793,9 @@
       "note": "166 мм"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светли медени летви в стая (измерено: natural — L 55.5 · C 26.4 · разсейване 67)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -23984,8 +23949,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл сиво-бежов дъб, между светъл и сив (измерено: grey — L 69.5 · C 9.5 · разсейване 11)"
      }
     },
@@ -24038,10 +24003,9 @@
       "note": "166 мм"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светли медени летви в стая (измерено: natural — L 55.5 · C 26.4 · разсейване 67)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -24250,8 +24214,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл сиво-бежов дъб, между светъл и сив (измерено: grey — L 70.3 · C 9.1 · разсейване 7)"
      }
     },
@@ -24304,10 +24268,9 @@
       "note": "166 мм"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светли медени летви в стая (измерено: natural — L 55.5 · C 26.4 · разсейване 67)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -27117,10 +27080,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/2998/pvc-nastilka-gerflor-taralay-impression-compact.htm",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл дъб в офис коридор (измерено: grey — L 70.5 · C 10 · разсейване 48)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -27188,8 +27150,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/2999/pvc-nastilka-gerflor-taralay-impression-comfort.htm",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл медов дъб, стайна снимка (измерено: grey — L 68.2 · C 9.3 · разсейване 54)"
      }
     }
@@ -27263,10 +27225,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/3000/pvc-nastilka-gerflor-taralay-initial-compact.htm",
      "tone": {
-      "value": "grey",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светлосив под в болнична зала (измерено: natural — L 68.4 · C 17.2 · разсейване 67)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -28410,8 +28371,8 @@
      "tone": {
       "value": "dark",
       "source": "photo",
-      "confident": true,
-      "note": "измерено по снимката (L 33.9 · C 51.5 · разсейване 20 · квадрати 1)"
+      "confident": false,
+      "note": "измерено по снимката (L 33.9 · C 51.5 · разсейване 20 · квадрати 1 · цвят извън тоновете)"
      }
     }
    ],
@@ -28693,8 +28654,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/3025/pvc-nastilka-gerflor-mipolam-symbioz.htm",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: много светъл бяло-сив под в офис (измерено: grey — L 67.8 · C 4.1 · разсейване 76)"
      }
     }
@@ -28883,8 +28844,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/3028/pvc-nastilka-gerflor-mipolam-el5.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светлосив с точици (измерено: grey — L 69.2 · C 2 · разсейване 45 · квадрати 16)"
      }
     }
@@ -29207,8 +29168,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/3035/pvc-nastilka-gerflor-gti-el5-cleantech-650-650.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светлосив точков под в коридор (измерено: grey — L 82.2 · C 1.5 · разсейване 37)"
      }
     }
@@ -29437,8 +29398,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/3038/pvc-nastilka-gerflor-tarasafe-plus.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светлосив под в кухня, стайна снимка (измерено: grey — L 65.3 · C 1 · разсейване 55)"
      }
     }
@@ -29869,8 +29830,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/3044/pvc-nastilka-tarkett-topaz-70.htm",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл медено-дъбов оттенък в хол (измерено: natural — L 59.8 · C 16 · разсейване 67)"
      }
     }
@@ -30148,10 +30109,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/3048/pvc-nastilka-tarkett-stella.htm",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: бежов под, зелени тапети наоколо (измерено: grey — L 68.3 · C 2.2 · разсейване 49)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -30358,10 +30318,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/3051/pvc-nastilka-tarkett-ruby-70-acoustic.htm",
      "tone": {
-      "value": "grey",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: сив под със смесени тонове (измерено: natural — L 56.7 · C 12.8 · разсейване 69)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -30550,8 +30509,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/3054/pvc-nastilka-tarkett-aqua-multisafe.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-бежов каменен ефект в баня (измерено: grey — L 68.9 · C 4 · разсейване 54)"
      }
     }
@@ -31024,8 +30983,8 @@
      "tone": {
       "value": "natural",
       "source": "photo",
-      "confident": true,
-      "note": "измерено по снимката (L 51.6 · C 22.7 · разсейване 28 · квадрати 1)"
+      "confident": false,
+      "note": "измерено по снимката (L 51.6 · C 22.7 · разсейване 28 · квадрати 1 · цвят извън тоновете)"
      }
     }
    ],
@@ -31521,10 +31480,9 @@
      },
      "lead": "Панел за стена LUGANO 260 x 40 x 3,5 см е елегантен, ламелен модел с фин, заоблен детайл, който ще стои добре както на цяла стена, така и на част от нея.",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: стая — бежов килим/стена; името казва бял грунд (измерено: light — L 60.9 · C 14 · разсейване 44 · квадрати 17)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -31576,8 +31534,8 @@
      "lead": "Панел за стена LAVENO 270 x 29,6 x 2 см е елегантен, ламелен модел с квадратен детайл, който ще стои добре както на цяла стена, така и на част от нея.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: кремаво-бели ребрести панели; името е бял грунд (измерено: natural — L 61.6 · C 12.1 · разсейване 50)"
      }
     },
@@ -31723,8 +31681,8 @@
      "lead": "Панелът за стена Santero A1 120 x 60 x 4 см от серията Stone Touch е характерно предложение, имитиращо естествени скали, което ще добави характер към всеки интериор.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бяло-сива груба каменна текстура (измерено: natural — L 59.4 · C 10.9 · разсейване 68)"
      }
     },
@@ -31775,8 +31733,8 @@
      "lead": "Панелът за стена Santero A2 120 x 60 x 4 см от серията Stone Touch е характерно предложение, имитиращо естествени скали, което ще добави характер към всеки интериор.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бяло-сива груба каменна текстура (измерено: grey — L 58.5 · C 8.3 · разсейване 63)"
      }
     },
@@ -32097,8 +32055,8 @@
      "lead": "MAGMA M3 от серията Stone Touch на MURSO е гипсов стенен панел, който имитира естествена скала.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бял панел, топла светлина (измерено: dark — L 31.9 · C 9.2 · разсейване 57 · квадрати 33)"
      }
     },
@@ -32195,8 +32153,8 @@
      "lead": "MAGMA M1 от серията Stone Touch на MURSO е гипсов стенен панел, който имитира естествена скала.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бежово-бял панел (измерено: natural — L 52.7 · C 14.5 · разсейване 47 · квадрати 37)"
      }
     },
@@ -32243,10 +32201,9 @@
      },
      "lead": "SANTERO R4 от серията Stone Touch на MURSO е стенен панел, който имитира естествена скала.",
      "tone": {
-      "value": "grey",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: стена тъмно сиво-кафява, не бяла — възможно различна снимка (измерено: natural — L 46 · C 11 · разсейване 60 · квадрати 41)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -32669,10 +32626,9 @@
      "sourceUrl": "https://m2-bg.com/bg/item/3075/murso-mdf-clickform-milo-3d-blocks-set-white-ral9003.htm",
      "lead": "Комплектът 3D блокчета MILO е предназначен за панелите CLICKFORM® .",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: черно-бели панели - няколко тона; името казва бял (измерено: grey — L 44.6 · C 2.8 · разсейване 77)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -32920,8 +32876,8 @@
      },
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: интериорна снимка с бяло и черно (измерено: grey — L 42.2 · C 2.2 · разсейване 75)"
      }
     },
@@ -33057,8 +33013,8 @@
      "lead": "Секция-кутия, предназначена за стенна система CLICKFORM.",
      "tone": {
       "value": "dark",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: интериорна снимка с черно и бяло, продуктът е черен (измерено: grey — L 52.8 · C 3.1 · разсейване 73)"
      }
     },
@@ -33108,8 +33064,8 @@
      "lead": "Базов панел за стенна система CLICKFORM.",
      "tone": {
       "value": "dark",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: интериорна снимка с черно и бяло, продуктът е черен (измерено: grey — L 46.4 · C 2.5 · разсейване 69)"
      }
     },
@@ -33317,10 +33273,9 @@
      "sourceUrl": "https://m2-bg.com/bg/item/3089/murso-mdf-clickform-mini-shelf-black-ral9005.htm",
      "lead": "Този рафт е с проста форма, предназначен за съхранение на различни предмети.Може да бъде монтиран самостоятелно или да се комбинира модулно в по-големи конфигурации според нуждите.Рафтът е съвместим със системата за стена CLICKFORM и се монтира директно…",
      "tone": {
-      "value": "white",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: бял панел; името казва черен, снимката е бяла — възможно грешна снимка (измерено: grey — L 78.3 · C 4.4 · разсейване 30 · квадрати 15)"
+      "value": "dark",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -33428,10 +33383,9 @@
      "sourceUrl": "https://m2-bg.com/bg/item/12655/murso-mdf-clickform-click-box-208-shelf-black-ral9005.htm",
      "lead": "Рафт тип кутия CLICK BOX 208 за стенната система CLICKFORM® на MURSO, цвят черен RAL 9005, мат.",
      "tone": {
-      "value": "white",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: снимката показва бели блокчета, името казва черен — възможно грешна снимка (измерено: grey — L 72.3 · C 2.6 · разсейване 25 · квадрати 13)"
+      "value": "dark",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -33575,10 +33529,9 @@
      "sourceUrl": "https://m2-bg.com/bg/item/12659/murso-mdf-clickform-milo-3d-blocks-set-36-pcs-black-ral9005.htm",
      "lead": "Комплект от 36 3D блокчета MILO за стенната система CLICKFORM® на MURSO, цвят черен RAL 9005, мат.",
      "tone": {
-      "value": "white",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: снимката е бяла стена, името казва черно — възможно грешна снимка (измерено: grey — L 72.2 · C 6.8 · разсейване 42 · квадрати 27)"
+      "value": "dark",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -33612,10 +33565,9 @@
      "sourceUrl": "https://m2-bg.com/bg/item/12660/murso-mdf-clickform-milo-3d-blocks-set-36-pcs-white-ral9003.htm",
      "lead": "Комплект от 36 3D блокчета MILO за стенната система CLICKFORM® на MURSO, цвят бял RAL 9003, мат.",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: снимката е тъмна стена с бели точки и хора, името казва бял — възможно грешна снимка (измерено: dark — L 28.1 · C 1.6 · разсейване 80 · квадрати 71)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -33722,10 +33674,9 @@
      "sourceUrl": "https://m2-bg.com/bg/item/12663/murso-mdf-clickform-arco-3d-blocks-set-6-pcs-black-ral9005.htm",
      "lead": "Комплект от 6 3D блокчета ARCO за стенната система CLICKFORM® на MURSO, цвят черен RAL 9005, мат.",
      "tone": {
-      "value": "white",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: бяла стена, името казва черно — възможно грешна снимка (измерено: grey — L 77.7 · C 4.1 · разсейване 35 · квадрати 21)"
+      "value": "dark",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -33944,8 +33895,8 @@
      "lead": "Декоративна 3D релефна картина.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — стената е бежово-сива, името казва бадемово бежово (измерено: grey — L 64.1 · C 6.2 · разсейване 43 · квадрати 20)"
      }
     },
@@ -34047,10 +33998,9 @@
      },
      "lead": "Абстракт II е декоративна 3D релефна картина.",
      "tone": {
-      "value": "white",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: снимката е бяла декорация, името е бадемово бежово - несъответствие (измерено: dark — L 40.5 · C 6.7 · разсейване 72)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -34207,8 +34157,8 @@
      "lead": "GEOMETRIC 5 в цвят Natural Cream е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: кремава декорация (измерено: grey — L 78.9 · C 4.4 · разсейване 31 · квадрати 17)"
      }
     },
@@ -34350,8 +34300,8 @@
      "lead": "GEOMETRIC 4 в цвят Natural Cream е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: кремава декорация (измерено: grey — L 70.3 · C 9.1 · разсейване 51 · квадрати 33)"
      }
     },
@@ -34398,10 +34348,9 @@
      },
      "lead": "GEOMETRIC 4 в цвят Milky Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "white",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: почти бяла декорация, името казва сиво — възможно грешна снимка (измерено: dark — L 26.1 · C 2.9 · разсейване 52 · квадрати 36)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -34497,8 +34446,8 @@
      "lead": "GEOMETRIC 4 в цвят Natural Cream е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: кремава декорация (измерено: grey — L 75.3 · C 5.9 · разсейване 52 · квадрати 39)"
      }
     },
@@ -34635,8 +34584,8 @@
      "lead": "GEOMETRIC 3 в цвят Bianco е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: почти бяла/светлосива декорация (измерено: white — L 87.7 · C 0.1 · разсейване 28 · квадрати 12)"
      }
     },
@@ -34726,10 +34675,9 @@
      },
      "lead": "GEOMETRIC 3 в цвят Smokey Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмна сиво-синя (измерено: grey — L 70.7 · C 1.1 · разсейване 77 · квадрати 40)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -34773,8 +34721,8 @@
      "lead": "GEOMETRIC 3 в цвят Milky Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светлосива (измерено: white — L 84.4 · C 0.7 · разсейване 52 · квадрати 26)"
      }
     },
@@ -34819,10 +34767,9 @@
      },
      "lead": "GEOMETRIC 2 в цвят Smokey Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "white",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: бяла декорация в стая, името казва тъмно сиво — възможно грешна снимка (измерено: grey — L 75.8 · C 5.1 · разсейване 67 · квадрати 38)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -34864,10 +34811,9 @@
      },
      "lead": "GEOMETRIC 2 в цвят Natural Cream е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: кремаво-бежова в стая (измерено: grey — L 63 · C 6.8 · разсейване 43 · квадрати 14)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -34964,8 +34910,8 @@
      "lead": "GEOMETRIC 2 в цвят Natural Cream е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: кремава (измерено: dark — L 23.9 · C 0.4 · разсейване 61 · квадрати 32)"
      }
     },
@@ -35014,8 +34960,8 @@
      "lead": "GEOMETRIC 2 в цвят Milky Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светлосива (измерено: grey — L 83.7 · C 0 · разсейване 37 · квадрати 17)"
      }
     },
@@ -35061,8 +35007,8 @@
      "lead": "GEOMETRIC 2 в цвят Almond Beige е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: кремава в стая (измерено: dark — L 37.7 · C 5.3 · разсейване 78 · квадрати 59)"
      }
     },
@@ -35110,10 +35056,9 @@
      },
      "lead": "GEOMETRIC 1 в цвят Smokey Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "white",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: бледа кремаво-сива, името казва тъмно сиво — възможно грешна снимка (измерено: white — L 90.2 · C 2 · разсейване 36 · квадрати 16)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -35160,8 +35105,8 @@
      "lead": "GEOMETRIC 1 в цвят Natural Cream е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бяла в стая (измерено: grey — L 68.4 · C 4.3 · разсейване 52 · квадрати 23)"
      }
     },
@@ -35208,8 +35153,8 @@
      "lead": "GEOMETRIC 1 в цвят Milky Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светлосива в стая (измерено: dark — L 35.9 · C 1.6 · разсейване 66 · квадрати 50)"
      }
     },
@@ -35254,10 +35199,9 @@
       "confident": true
      },
      "tone": {
-      "value": "white",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: бяла в стая, името казва бежово — възможно грешна снимка (измерено: grey — L 47.2 · C 0.1 · разсейване 58 · квадрати 45)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -35300,8 +35244,8 @@
      "lead": "GEOMETRIC 1 в цвят Natural Cream е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бяла в стая (измерено: grey — L 47.5 · C 0.5 · разсейване 59 · квадрати 47)"
      }
     },
@@ -35345,8 +35289,8 @@
      "lead": "GEOMETRIC 1 в цвят Bianco е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бяла в стая (измерено: light — L 68.3 · C 10.6 · разсейване 46 · квадрати 25)"
      }
     },
@@ -35390,10 +35334,9 @@
      },
      "lead": "ABSTRACT 5 в цвят Smokey Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмна сиво-синя (измерено: grey — L 74.8 · C 1.6 · разсейване 82 · квадрати 42)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -35435,10 +35378,9 @@
      },
      "lead": "ABSTRACT 5 в цвят Natural Cream е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: три панела (бежов, сив, бял) — неясно кой е продуктът (измерено: grey — L 83.2 · C 1.8 · разсейване 22 · квадрати 8)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -35481,8 +35423,8 @@
      "lead": "ABSTRACT 5 в цвят Milky Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: три панела (бежов, сив, бял) — неясно кой е продуктът (измерено: grey — L 78.7 · C 0.8 · разсейване 32 · квадрати 14)"
      }
     },
@@ -35526,8 +35468,8 @@
      "lead": "ABSTRACT 5 в цвят Bianco е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: три панела (бежов, сив, бял) — неясно кой е продуктът (измерено: white — L 86.5 · C 1.1 · разсейване 17 · квадрати 8)"
      }
     },
@@ -35617,10 +35559,9 @@
      },
      "lead": "ABSTRACT 4 в цвят Natural Cream е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: бледа сиво-бежова (измерено: white — L 89.4 · C 1.8 · разсейване 39 · квадрати 17)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -35799,10 +35740,9 @@
      },
      "lead": "ABSTRACT 4 в цвят Natural Cream е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: бледа сиво-бежова (измерено: white — L 89.4 · C 1.8 · разсейване 39 · квадрати 17)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -35889,10 +35829,9 @@
      },
      "lead": "ABSTRACT 3 в цвят Natural Cream е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: бледа розово-бежова (измерено: grey — L 83.5 · C 1.8 · разсейване 22 · квадрати 8)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -35935,8 +35874,8 @@
      "lead": "ABSTRACT 3 в цвят Almond Beige е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: таупе-бежова (измерено: grey — L 79.1 · C 2.9 · разсейване 36 · квадрати 14)"
      }
     },
@@ -35979,10 +35918,9 @@
      },
      "lead": "ABSTRACT 3 в цвят Natural Cream е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: бледа розово-бежова (измерено: grey — L 83.5 · C 1.8 · разсейване 22 · квадрати 8)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -36069,10 +36007,9 @@
      },
      "lead": "ABSTRACT 2 в цвят Smokey Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмна сиво-синя (измерено: grey — L 67.6 · C 1.6 · разсейване 58 · квадрати 34)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -36118,8 +36055,8 @@
      "lead": "ABSTRACT 2 в цвят Natural Cream е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бяло-бежова в стая (измерено: grey — L 77 · C 6.5 · разсейване 56 · квадрати 29)"
      }
     },
@@ -36208,8 +36145,8 @@
      "lead": "ABSTRACT 2 в цвят Natural Cream е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бледа розово-бяла (измерено: grey — L 83.7 · C 1.4 · разсейване 21 · квадрати 9)"
      }
     },
@@ -36342,10 +36279,9 @@
      },
      "lead": "ABSTRACT 2 в цвят Almond Beige е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "white",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: малка бяла в стая, името казва бежово (измерено: grey — L 60.6 · C 7.5 · разсейване 50 · квадрати 29)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -36387,10 +36323,9 @@
      },
      "lead": "ABSTRACT 1 в цвят Smokey Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмна сиво-синя (измерено: grey — L 66.2 · C 1.6 · разсейване 62 · квадрати 37)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -36432,10 +36367,9 @@
      },
      "lead": "ABSTRACT 1 в цвят Natural Cream е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: бледа бежова (измерено: grey — L 83.7 · C 1.9 · разсейване 20 · квадрати 8)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -36522,10 +36456,9 @@
      },
      "lead": "ABSTRACT 1 в цвят Natural Cream е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: кремаво-бежова (измерено: grey — L 83.7 · C 1.9 · разсейване 20 · квадрати 8)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -36613,8 +36546,8 @@
      "lead": "ABSTRACT 1 в цвят Bianco е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бяла в стая, името казва светлосиво (измерено: grey — L 69.3 · C 4.6 · разсейване 58 · квадрати 43)"
      }
     },
@@ -37058,8 +36991,8 @@
      "lead": "ABSTRACT 3 в цвят Milky Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светлосиво-синкава (измерено: grey — L 82.2 · C 0.8 · разсейване 43 · квадрати 20)"
      }
     },
@@ -37252,8 +37185,8 @@
      "lead": "ABSTRACT 4 в цвят Milky Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светлосива (измерено: white — L 84.4 · C 0 · разсейване 37 · квадрати 17)"
      }
     },
@@ -37346,10 +37279,9 @@
      },
      "lead": "ABSTRACT 5 в цвят Smokey Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмна сиво-синя (измерено: grey — L 71.7 · C 1.7 · разсейване 74 · квадрати 38)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -37394,8 +37326,8 @@
      "lead": "ABSTRACT 5 в цвят Milky Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светлосива (измерено: white — L 84.7 · C 0 · разсейване 36 · квадрати 16)"
      }
     },
@@ -37629,8 +37561,8 @@
      "lead": "GEOMETRIC 1 в цвят Milky Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светлосива (измерено: white — L 84.6 · C 0 · разсейване 36 · квадрати 19)"
      }
     },
@@ -37722,8 +37654,8 @@
      "lead": "GEOMETRIC 2 в цвят Milky Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светлосива (измерено: grey — L 83.7 · C 0 · разсейване 37 · квадрати 17)"
      }
     },
@@ -37768,10 +37700,9 @@
      },
      "lead": "GEOMETRIC 2 в цвят Smokey Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмна сиво-синя (измерено: grey — L 70.9 · C 1.4 · разсейване 77 · квадрати 39)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -37862,10 +37793,9 @@
      },
      "lead": "GEOMETRIC 3 в цвят Smokey Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмна сиво-синя (измерено: grey — L 70.6 · C 1 · разсейване 76 · квадрати 40)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -38004,8 +37934,8 @@
      "lead": "GEOMETRIC 3 в цвят Bianco е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бяло-светлосива (измерено: white — L 87.7 · C 0.1 · разсейване 28 · квадрати 12)"
      }
     },
@@ -38200,8 +38130,8 @@
      "lead": "GEOMETRIC 4 в цвят Milky Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светлосива (измерено: white — L 85.1 · C 0 · разсейване 33 · квадрати 16)"
      }
     },
@@ -38295,10 +38225,9 @@
      },
      "lead": "GEOMETRIC 5 в цвят Smokey Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмна сиво-синя (измерено: grey — L 72.5 · C 1.7 · разсейване 72 · квадрати 38)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -38343,8 +38272,8 @@
      "lead": "GEOMETRIC 5 в цвят Milky Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светлосива (измерено: white — L 85 · C 0 · разсейване 34 · квадрати 16)"
      }
     },
@@ -38437,8 +38366,8 @@
      "lead": "GEOMETRIC 5 в цвят Milky Grey е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светлосива (измерено: white — L 85 · C 0 · разсейване 34 · квадрати 16)"
      }
     },
@@ -38484,8 +38413,8 @@
      "lead": "GEOMETRIC 5 в цвят Almond Beige е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: таупе-бежова (измерено: grey — L 83.6 · C 2.6 · разсейване 43 · квадрати 18)"
      }
     },
@@ -38531,8 +38460,8 @@
      "lead": "GEOMETRIC 5 в цвят Natural Cream е декоративно 3D пано от MDF на полската марка MURSO.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бледа кремава (измерено: white — L 87.5 · C 2.7 · разсейване 32 · квадрати 11)"
      }
     },
@@ -40201,8 +40130,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/3118/moket-desso-protect.htm",
      "tone": {
       "value": "dark",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: черен кръгъл мокет, околен под жълтеникав (измерено: natural — L 60.7 · C 14.6 · разсейване 69)"
      }
     }
@@ -41525,8 +41454,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/3134/moket-desso-arable.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-бежов мокет (измерено: grey — L 61.9 · C 6.5 · разсейване 55)"
      }
     },
@@ -41807,10 +41736,9 @@
       "note": "180 мм"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл дъб с медено-топъл оттенък (измерено: natural — L 68.9 · C 28.5 · разсейване 9)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -41975,8 +41903,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл меден дъб, между светъл и среден (измерено: light — L 67.3 · C 34.1 · разсейване 11 · квадрати 2)"
      }
     },
@@ -42142,10 +42070,9 @@
       "note": "130 мм"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл дъб с медено-топъл оттенък (измерено: natural — L 68.4 · C 28.7 · разсейване 9)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -42255,8 +42182,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл меден дъб, между светъл и среден (измерено: light — L 66.8 · C 34.1 · разсейване 11 · квадрати 3)"
      }
     },
@@ -42471,8 +42398,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: медена дъбова рибена кост (измерено: light — L 67 · C 32.7 · разсейване 14 · квадрати 3)"
      }
     },
@@ -42712,10 +42639,9 @@
       "note": "Рибена кост"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: стая — подът е светъл бежов дъб рибена кост; името казва опушено сиво (измерено: natural — L 56.1 · C 27.3 · разсейване 40 · квадрати 14)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -42764,10 +42690,9 @@
      },
      "lead": "Двуслоен паркет Kährs от европейски дъб – клас CD с изразени цветови разлики и чепове.",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл дъб; името казва кремаво бял, снимката е по-тъмна (измерено: grey — L 74.3 · C 7.3 · разсейване 56)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -42816,10 +42741,9 @@
      },
      "lead": "Двуслоен паркет Kährs от европейски дъб – подбран клас AB с умерени цветови разлики и малко чепове.",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл сивкав избелен дъб (измерено: natural — L 60.2 · C 14.5 · разсейване 50)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -42922,10 +42846,9 @@
      },
      "lead": "Двуслоен паркет Kährs от европейски дъб – подбран клас AB с умерени цветови разлики и малко чепове.",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл дъб в детска стая; името казва бял (измерено: grey — L 63 · C 5.2 · разсейване 60)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -43096,8 +43019,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/3168/lvt-gerflor-creation-70.htm",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл сиво-бежов дъб (измерено: grey — L 59.9 · C 7.2 · разсейване 57)"
      }
     }
@@ -43166,8 +43089,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/3171/lvt-gerflor-creation-70-click.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сив състарен дървесен декор (измерено: dark — L 37.6 · C 1.5 · разсейване 60)"
      }
     }
@@ -43847,10 +43770,9 @@
       "confident": true
      },
      "tone": {
-      "value": "grey",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмносив мрамор на стена, между сив и тъмен (измерено: grey — L 46.1 · C 1 · разсейване 69)"
+      "value": "dark",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -43948,8 +43870,8 @@
      },
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светлосив камък, на границата с бяло (измерено: grey — L 75.3 · C 6.4 · разсейване 46 · квадрати 26)"
      }
     },
@@ -44248,8 +44170,8 @@
      },
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: тъмносив бетон, на границата със тъмен (измерено: grey — L 47.3 · C 2 · разсейване 67)"
      }
     },
@@ -44397,10 +44319,9 @@
       "confident": true
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: кремав бетон, между бял и светъл (измерено: white — L 84.5 · C 5 · разсейване 41)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -44447,10 +44368,9 @@
       "confident": true
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: кремав бежов мрамор, между бял и светъл (измерено: grey — L 79.9 · C 4.6 · разсейване 63)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -45069,8 +44989,8 @@
      "lead": "Тук е Labor Legno Hyperdeck Deep Brushed Brace 200/2440/25 .",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-кафяв декинг, ярка сцена (измерено: grey — L 52.6 · C 9.6 · разсейване 90)"
      }
     },
@@ -45121,8 +45041,8 @@
      "lead": "Тук е Labor Legno Hyperdeck Deep Brushed Ambra 200/2440/25 .",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сивкаво-кафяв избелял декинг (измерено: natural — L 68.2 · C 10.6 · разсейване 74)"
      }
     },
@@ -45450,10 +45370,9 @@
      },
      "lead": "Декорът е светъл бяло-сив камък .",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл бежово-сивкав камък (измерено: grey — L 80.2 · C 5.1 · разсейване 4)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -45781,10 +45700,9 @@
       "confident": true
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл топъл бежово-сив камък (измерено: white — L 84.2 · C 5.4 · разсейване 3)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -48581,8 +48499,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/3908/kauchukova-nastilka-kraiburg-sportec%C2%AE-color.htm",
      "tone": {
       "value": "dark",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: тъмносива каучукова настилка, сцена (измерено: grey — L 59.6 · C 1.3 · разсейване 61)"
      }
     }
@@ -49432,8 +49350,8 @@
      "tone": {
       "value": "natural",
       "source": "photo",
-      "confident": true,
-      "note": "измерено по снимката (L 55.5 · C 18.4 · разсейване 6 · квадрати 0)"
+      "confident": false,
+      "note": "измерено по снимката (L 55.5 · C 18.4 · разсейване 6 · квадрати 0 · цвят извън тоновете)"
      }
     }
    ],
@@ -49548,8 +49466,8 @@
      "tone": {
       "value": "natural",
       "source": "photo",
-      "confident": true,
-      "note": "измерено по снимката (L 53.2 · C 42.2 · разсейване 21 · квадрати 2)"
+      "confident": false,
+      "note": "измерено по снимката (L 53.2 · C 42.2 · разсейване 21 · квадрати 2 · цвят извън тоновете)"
      }
     },
     {
@@ -49792,8 +49710,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/3924/pvc-sportna-nastilka-tarkett-dancefloor.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светлосив под в танцова зала, сцена (измерено: grey — L 73.6 · C 2.8 · разсейване 73)"
      }
     }
@@ -49983,10 +49901,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/3927/pvc-sportna-nastilka-tarkett-omnisports-active.htm",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл жълтеникав паркет, зала (измерено: dark — L 40.6 · C 10.4 · разсейване 91)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -50176,8 +50093,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/3930/pvc-sportna-nastilka-tarkett-omnisports-reference-multi-use.htm",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл оранжево-жълтеникав паркет (измерено: natural — L 70.3 · C 28.9 · разсейване 71)"
      }
     }
@@ -50592,8 +50509,8 @@
      "lead": "Мокет ITC APOLLO 037 на ITC от колекция Apollo е мокет на ролка с ширина 4m и обща дебелина 4.2mm.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бежово-кафяв мокет (измерено: light — L 62.9 · C 17.1 · разсейване 37 · квадрати 4)"
      }
     },
@@ -50636,8 +50553,8 @@
      "tone": {
       "value": "dark",
       "source": "photo",
-      "confident": true,
-      "note": "измерено по снимката (L 37 · C 27.1 · разсейване 24 · квадрати 1)"
+      "confident": false,
+      "note": "измерено по снимката (L 37 · C 27.1 · разсейване 24 · квадрати 1 · цвят извън тоновете)"
      }
     }
    ],
@@ -51089,8 +51006,8 @@
      "tone": {
       "value": "dark",
       "source": "photo",
-      "confident": true,
-      "note": "измерено по снимката (L 20.7 · C 45.9 · разсейване 35 · квадрати 6)"
+      "confident": false,
+      "note": "измерено по снимката (L 20.7 · C 45.9 · разсейване 35 · квадрати 6 · цвят извън тоновете)"
      }
     }
    ],
@@ -51260,10 +51177,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/3946/moket-itc-rocca-98.htm",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмносив мокет, между сив и тъмен (измерено: dark — L 41.4 · C 2.4 · разсейване 43)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -51438,8 +51354,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/3948/moket-itc-satino-casanova-34.htm",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: кремав мокет, между бял и светъл (измерено: grey — L 78.5 · C 9 · разсейване 32)"
      }
     },
@@ -52191,8 +52107,8 @@
      },
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-кафяв състарен дъб (измерено: grey — L 47.1 · C 9.7 · разсейване 20)"
      }
     }
@@ -52415,8 +52331,8 @@
      },
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: избелено бледокремаво дърво (измерено: white — L 87.5 · C 12.4 · разсейване 11)"
      }
     },
@@ -53961,10 +53877,9 @@
       "note": "164 мм"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: розово-бежово светло дърво, има лого на снимката (измерено: natural — L 65.2 · C 10.1 · разсейване 24)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -54181,10 +54096,9 @@
       "note": "140 мм"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: много светъл дъб; името казва бял, снимката е бледо бежова (измерено: light — L 79 · C 12 · разсейване 13)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -54299,8 +54213,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл дъб с розов оттенък, между светъл и среден (измерено: light — L 62.5 · C 16.7 · разсейване 26 · квадрати 2)"
      }
     }
@@ -54474,8 +54388,8 @@
      "lead": "Ламиниран паркет на Balterio от колекция Vitality Deluxe.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл дъб, между светъл и среден (измерено: light — L 63.5 · C 18.9 · разсейване 18 · квадрати 10)"
      }
     },
@@ -54813,10 +54727,9 @@
       "note": "190.5 мм"
      },
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмен дъб с контраст, смесени цветове (измерено: natural — L 50.7 · C 23.2 · разсейване 43 · квадрати 13)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -54932,8 +54845,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл пясъчен дъб, между светъл и среден (измерено: light — L 66.6 · C 23.2 · разсейване 23 · квадрати 4)"
      }
     },
@@ -55277,10 +55190,9 @@
       "note": "155 мм"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл сиво-бежов дъб, между светъл и сив (измерено: light — L 61.5 · C 15.1 · разсейване 13 · квадрати 4)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -55396,8 +55308,8 @@
      },
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-кафяв дъб, между сив и среден (измерено: natural — L 50 · C 11.5 · разсейване 12)"
      }
     }
@@ -55514,8 +55426,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл бежов дъб, между светъл и среден (измерено: natural — L 71.2 · C 17 · разсейване 9)"
      }
     }
@@ -55688,8 +55600,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бежов дъб, между светъл и среден (измерено: light — L 61.2 · C 18.2 · разсейване 12 · квадрати 3)"
      }
     }
@@ -55860,10 +55772,9 @@
       "note": "194 мм"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: кремав светъл дъб (измерено: grey — L 82.7 · C 8.5 · разсейване 9)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -56876,8 +56787,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл сиво-бежов дъб, между светъл и сив (измерено: light — L 64.6 · C 17.1 · разсейване 11 · квадрати 1)"
      }
     },
@@ -56931,8 +56842,8 @@
      },
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бледосив избелен дъб, между бял и сив (измерено: grey — L 81.9 · C 3.4 · разсейване 11)"
      }
     }
@@ -57048,10 +56959,9 @@
       "note": "246 мм"
      },
      "tone": {
-      "value": "natural",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: името казва бял, снимката е златист среден дъб — възможно грешна снимка (измерено: natural — L 69.8 · C 28.7 · разсейване 17)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -57272,10 +57182,9 @@
       "note": "188 мм"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл дъб/ясен с контраст; името казва бял (измерено: natural — L 62.3 · C 23.2 · разсейване 21 · квадрати 9)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -57385,8 +57294,8 @@
      },
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: много светъл сивкаво-зеленикав дъб, между бял и сив (измерено: grey — L 82 · C 6.6 · разсейване 11)"
      }
     }
@@ -57828,10 +57737,9 @@
       "note": "188 мм"
      },
      "tone": {
-      "value": "natural",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: розово-бежов дъб, между светъл и среден (измерено: natural — L 62.8 · C 21.6 · разсейване 16 · квадрати 7)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -58540,10 +58448,9 @@
      },
      "lead": "Kährs Click Sensation Plank Illusion е винилова настилка (LVT) с клик монтаж от шведския производител Kährs – дъска в тон натурален медено-кафяв дъб.",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл топъл дъб, между светъл и среден (измерено: natural — L 65.9 · C 28.4 · разсейване 7 · квадрати 2)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -58593,8 +58500,8 @@
      "lead": "Kährs Click Sensation Plank Vision е винилова настилка (LVT) с клик монтаж от шведския производител Kährs – дъска в тон светъл натурален дъб.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл топъл дъб, между светъл и среден (измерено: natural — L 71.5 · C 20.3 · разсейване 9)"
      }
     },
@@ -58799,10 +58706,9 @@
       "note": "Chevron"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл топъл дъб шеврон, между светъл и среден (измерено: natural — L 65.8 · C 28.6 · разсейване 8 · квадрати 2)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -58956,8 +58862,8 @@
      "lead": "Kährs Click Sensation Chevron Vision е винилова настилка (LVT) с клик монтаж от шведския производител Kährs – шеврон (френска рибена кост) в тон светъл натурален дъб.",
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл до среден топъл дъб, шеврон (измерено: natural — L 71.4 · C 20.4 · разсейване 11)"
      }
     },
@@ -59059,10 +58965,9 @@
      },
      "lead": "Kährs Click Sensation Herringbone Illusion е винилова настилка (LVT) с клик монтаж от шведския производител Kährs – рибена кост в тон натурален медено-кафяв дъб.",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл топъл дъб рибена кост, между светъл и среден (измерено: natural — L 65.7 · C 28.1 · разсейване 7 · квадрати 1)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -59112,8 +59017,8 @@
      "lead": "Kährs Click Sensation Herringbone Vision е винилова настилка (LVT) с клик монтаж от шведския производител Kährs – рибена кост в тон светъл натурален дъб.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светло до средно бежов дъб, рибена кост (измерено: natural — L 71.4 · C 20.3 · разсейване 9)"
      }
     },
@@ -59215,10 +59120,9 @@
      },
      "lead": "Kährs Click Sensation Herringbone Perception е винилова настилка (LVT) с клик монтаж от шведския производител Kährs – рибена кост в тон светъл натурален дъб.",
      "tone": {
-      "value": "grey",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: сивкаво-бежов дъб, между светъл и сив (измерено: light — L 73.7 · C 13.4 · разсейване 5)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -59309,10 +59213,9 @@
       "note": "200 мм"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светло до средно медено дърво (измерено: natural — L 69.5 · C 21.7 · разсейване 25)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -60228,8 +60131,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/4213/moket-desso-sense-of-marble.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сив килим (измерено: grey — L 60.4 · C 4.2 · разсейване 54 · квадрати 28)"
      }
     }
@@ -60316,8 +60219,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/4214/moket-desso-shades.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сив мокет (измерено: grey — L 56.1 · C 5.2 · разсейване 55 · квадрати 27)"
      }
     }
@@ -60404,10 +60307,9 @@
      },
      "lead": "Стенните панели Vilo MPC са от минерален композит – твърди, многослойни и много устойчиви на удар и надраскване.",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: снимката е светъл дървен профил, името казва бяло — възможно грешна снимка (измерено: light — L 69.9 · C 14.1 · разсейване 40 · квадрати 16)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -60457,8 +60359,8 @@
      "lead": "Стенните панели Vilo MPC са от минерален композит – твърди, многослойни и много устойчиви на удар и надраскване.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл дървен профил, името казва кремаво — възможно грешна снимка (измерено: grey — L 75.9 · C 5.4 · разсейване 53 · квадрати 26)"
      }
     },
@@ -60561,8 +60463,8 @@
      "lead": "Стенните панели Vilo MPC са от минерален композит – твърди, многослойни и много устойчиви на удар и надраскване.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-люляк летви (измерено: grey — L 57.5 · C 3.6 · разсейване 50 · квадрати 36)"
      }
     },
@@ -60612,8 +60514,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — бежово-сиви ламели (измерено: grey — L 69.7 · C 7.9 · разсейване 60 · квадрати 29)"
      }
     },
@@ -60715,10 +60617,9 @@
      },
      "lead": "Стенните панели Vilo MPC са от минерален композит – твърди, многослойни и много устойчиви на удар и надраскване.",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмносива стена, стая (измерено: grey — L 50.8 · C 5.3 · разсейване 70 · квадрати 29)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -60872,8 +60773,8 @@
      "lead": "Стенните панели Vilo MPC са от минерален композит – твърди, многослойни и много устойчиви на удар и надраскване.",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светлосиви ламели (измерено: grey — L 57.5 · C 3.6 · разсейване 50 · квадрати 36)"
      }
     },
@@ -60924,8 +60825,8 @@
      "lead": "Стенните панели Vilo MPC са от минерален композит – твърди, многослойни и много устойчиви на удар и надраскване.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — бежови ламели (измерено: grey — L 69.7 · C 8 · разсейване 60 · квадрати 29)"
      }
     },
@@ -61027,10 +60928,9 @@
      },
      "lead": "Стенните панели Vilo MPC са от минерален композит – твърди, многослойни и много устойчиви на удар и надраскване.",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмносиви ламели (измерено: dark — L 35.8 · C 2.1 · разсейване 45 · квадрати 13)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -61080,8 +60980,8 @@
      "lead": "Стенните панели Vilo MPC са от минерален композит – твърди, многослойни и много устойчиви на удар и надраскване.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бяло-светлосиви ламели (измерено: grey — L 69.9 · C 3.9 · разсейване 58 · квадрати 38)"
      }
     },
@@ -61236,8 +61136,8 @@
      "lead": "Vilo MPC S Harmony Wood е тесен ламелен стенен панел с декор на дърво.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл дъб, ламели (измерено: natural — L 61.6 · C 22.2 · разсейване 61 · квадрати 29)"
      }
     },
@@ -61287,10 +61187,9 @@
      },
      "lead": "Стенните панели Vilo MPC са от минерален композит – твърди, многослойни и много устойчиви на удар и надраскване.",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмносива стена (измерено: grey — L 50.8 · C 5.3 · разсейване 70 · квадрати 29)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -61435,8 +61334,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл златист дъб, под (измерено: natural — L 59.6 · C 17.9 · разсейване 42 · квадрати 19)"
      }
     }
@@ -62418,8 +62317,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/4329/moket-tapibel-belina.htm",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бежово-сив мокет (измерено: grey — L 45.9 · C 2.5 · разсейване 52 · квадрати 32)"
      }
     },
@@ -62714,8 +62613,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/4334/moket-tapibel-crossline.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: средносив мокет (измерено: natural — L 55.3 · C 16.4 · разсейване 60 · квадрати 42)"
      }
     },
@@ -63047,8 +62946,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/4340/moket-tapibel-earth.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светлосив мокет (измерено: grey — L 60.4 · C 3.7 · разсейване 53 · квадрати 43)"
      }
     },
@@ -63626,10 +63525,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/4351/moket-tapibel-grunge.htm",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмен сиво-кафяв мокет (измерено: dark — L 41.7 · C 8.8 · разсейване 51 · квадрати 25)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -63886,10 +63784,9 @@
      "sourceUrl": "https://m2-bg.com/bg/item/4357/moket-tapibel-nimbus.htm",
      "lead": "Tapibel Nimbus е мокет от серията Elemental Design с фин десен, който внася леко движение в пространството.",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмносив със светли петна (измерено: dark — L 34.4 · C 2.5 · разсейване 61 · квадрати 37)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -64145,10 +64042,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/4360/moket-tapibel-president-e.htm",
      "tone": {
-      "value": "grey",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: сиво-бежов мокет (измерено: grey — L 61.3 · C 6.1 · разсейване 50 · квадрати 16)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -64258,8 +64154,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/4362/moket-tapibel-relined.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: тъмно-сив мокет (измерено: grey — L 54.6 · C 2.4 · разсейване 59 · квадрати 49)"
      }
     }
@@ -64330,10 +64226,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/4363/moket-tapibel-shoreline.htm",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмен мокет в офис (измерено: grey — L 47.6 · C 7.1 · разсейване 59 · квадрати 38)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -64442,10 +64337,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/4365/moket-tapibel-sienna.htm",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: сиво-бежов мокет (измерено: dark — L 41.3 · C 4.5 · разсейване 75 · квадрати 55)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -64482,10 +64376,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/4373/moket-tapibel-sienna.htm",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: бежов мокет (измерено: dark — L 41.6 · C 6.2 · разсейване 63 · квадрати 39)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -64889,8 +64782,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: ламели светъл дъб (измерено: grey — L 42.3 · C 6.5 · разсейване 79 · квадрати 29)"
      }
     }
@@ -65075,8 +64968,8 @@
      },
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бели ламели (измерено: grey — L 72.8 · C 2.4 · разсейване 63 · квадрати 39)"
      }
     }
@@ -65588,8 +65481,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/4438/moket-lano-collections-godiva.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: синкаво-сив мокет (измерено: grey — L 56.4 · C 0.7 · разсейване 60 · квадрати 50)"
      }
     }
@@ -65921,8 +65814,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/4442/moket-lano-collections-traviata.htm",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бежов мокет (измерено: grey — L 67 · C 6.1 · разсейване 62 · квадрати 35)"
      }
     }
@@ -66175,10 +66068,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/4445/moket-lano-smartstrand-celeste.htm",
      "tone": {
-      "value": "grey",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл сиво-бежов мокет (измерено: grey — L 57.9 · C 4 · разсейване 53 · квадрати 27)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -66263,10 +66155,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/4446/moket-lano-smartstrand-dream.htm",
      "tone": {
-      "value": "grey",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: много светлосив мокет (измерено: grey — L 68.6 · C 5.7 · разсейване 55 · квадрати 36)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -66352,8 +66243,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/4447/moket-lano-smartstrand-lagoon.htm",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: пясъчен златист мокет (измерено: natural — L 56.5 · C 17.3 · разсейване 40 · квадрати 20)"
      }
     }
@@ -66958,10 +66849,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/4454/moket-lano-smartstrand-sofia.htm",
      "tone": {
-      "value": "grey",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: сиво-бежов мокет (измерено: grey — L 60.6 · C 4.2 · разсейване 56 · квадрати 30)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -68813,10 +68703,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/4482/pervaz-za-pvc-nastilki-mek-doellken-wlk-50.htm",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмносив перваз (измерено: grey — L 65.8 · C 1.2 · разсейване 54 · квадрати 40)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -68867,10 +68756,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/4483/pervaz-za-pvc-nastilki-mek-doellken-wlk-80.htm",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмносив перваз (измерено: grey — L 65.8 · C 1.2 · разсейване 54 · квадрати 40)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -68923,10 +68811,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/4484/pervaz-za-pvc-nastilki-mek-doellken-wlk-100.htm",
      "tone": {
-      "value": "dark",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: тъмносив перваз (измерено: grey — L 65.8 · C 1.2 · разсейване 54 · квадрати 40)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -80985,10 +80872,9 @@
       "note": "190 мм"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: Natural — светъл дъб; снимката показва тъмния Carbo (измерено: grey — L 51.3 · C 5.4 · разсейване 88 · квадрати 72)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -81546,8 +81432,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: избелен светъл дъб, в стая (измерено: natural — L 57.2 · C 10.1 · разсейване 66 · квадрати 46)"
      }
     }
@@ -81709,8 +81595,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: меден дъб, сянка и растения (измерено: natural — L 57.1 · C 30 · разсейване 82 · квадрати 57)"
      }
     },
@@ -82490,8 +82376,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светъл дъб — серия с много цветове (измерено: natural — L 53.9 · C 16.7 · разсейване 63 · квадрати 33)"
      }
     },
@@ -82559,8 +82445,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светъл сивкав дъб — серия с много цветове (измерено: natural — L 51.5 · C 12.6 · разсейване 77 · квадрати 43)"
      }
     },
@@ -82628,8 +82514,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е много светъл дъб — серия с много цветове (измерено: natural — L 55 · C 21.5 · разсейване 56 · квадрати 35)"
      }
     },
@@ -82697,8 +82583,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светъл избелен дъб — серия с много цветове (измерено: natural — L 57.5 · C 11.9 · разсейване 64 · квадрати 52)"
      }
     },
@@ -82765,8 +82651,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е мек меден дъб — серия с много цветове (измерено: natural — L 46.5 · C 28.6 · разсейване 55 · квадрати 27)"
      }
     },
@@ -82821,8 +82707,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светъл дъб — серия с много цветове (измерено: natural — L 48.8 · C 19.5 · разсейване 54 · квадрати 14)"
      }
     },
@@ -82933,8 +82819,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е почти бял дъб — серия с много цветове (измерено: grey — L 71 · C 7.1 · разсейване 65 · квадрати 55)"
      }
     },
@@ -82989,8 +82875,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светъл дъб — серия с много цветове (измерено: natural — L 53.9 · C 16.7 · разсейване 63 · квадрати 33)"
      }
     },
@@ -83045,8 +82931,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светъл дъб — серия с много цветове (измерено: natural — L 55 · C 21.5 · разсейване 56 · квадрати 35)"
      }
     },
@@ -83101,8 +82987,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светъл избелен дъб — серия с много цветове (измерено: natural — L 57.5 · C 11.9 · разсейване 64 · квадрати 52)"
      }
     },
@@ -83157,8 +83043,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е меден дъб — серия с много цветове (измерено: natural — L 46.5 · C 28.6 · разсейване 55 · квадрати 27)"
      }
     },
@@ -83213,8 +83099,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светъл дъб — серия с много цветове (измерено: natural — L 48.8 · C 19.5 · разсейване 54 · квадрати 14)"
      }
     },
@@ -83269,8 +83155,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светъл сивкав дъб — серия с много цветове (измерено: natural — L 51.5 · C 12.6 · разсейване 77 · квадрати 43)"
      }
     }
@@ -83393,10 +83279,9 @@
       "note": "Chevron"
      },
      "tone": {
-      "value": "natural",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: стая — подът е среден кафяв дъб — серия с много цветове (измерено: dark — L 24.5 · C 22.8 · разсейване 37 · квадрати 14)"
+      "value": "dark",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -83448,10 +83333,9 @@
       "note": "Рибена кост"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: стая — подът е светъл дъб — серия с много цветове (измерено: light — L 65 · C 11.9 · разсейване 64 · квадрати 36)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -83504,8 +83388,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е златист дъб — серия с много цветове (измерено: natural — L 50.9 · C 10.3 · разсейване 67 · квадрати 47)"
      }
     },
@@ -83567,8 +83451,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светъл сивкав дъб — серия с много цветове (измерено: grey — L 55.9 · C 7 · разсейване 54 · квадрати 28)"
      }
     },
@@ -83628,10 +83512,9 @@
       "note": "Рибена кост"
      },
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: стая — подът е светъл дъб — серия с много цветове (измерено: light — L 65 · C 11.9 · разсейване 64 · квадрати 36)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -83685,8 +83568,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светъл дъб — серия с много цветове (измерено: natural — L 57.3 · C 17.6 · разсейване 62 · квадрати 38)"
      }
     },
@@ -83741,8 +83624,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е среден кафяв дъб — серия с много цветове (измерено: grey — L 55.1 · C 9.9 · разсейване 60 · квадрати 33)"
      }
     },
@@ -83853,8 +83736,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е среден кафяв дъб — серия с много цветове (измерено: natural — L 49 · C 13.1 · разсейване 61 · квадрати 42)"
      }
     },
@@ -83909,8 +83792,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светъл сивкав дъб — серия с много цветове (измерено: natural — L 53.6 · C 14 · разсейване 65 · квадрати 39)"
      }
     },
@@ -83965,8 +83848,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е меден дъб — серия с много цветове (измерено: natural — L 50.5 · C 14.6 · разсейване 56 · квадрати 36)"
      }
     },
@@ -84029,8 +83912,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светъл дъб — серия с много цветове (измерено: natural — L 47.9 · C 14.2 · разсейване 54 · квадрати 23)"
      }
     },
@@ -84085,8 +83968,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светъл дъб — серия с много цветове (измерено: natural — L 48 · C 17.3 · разсейване 61 · квадрати 44)"
      }
     },
@@ -84141,8 +84024,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светъл дъб — серия с много цветове (измерено: natural — L 57.3 · C 17.6 · разсейване 62 · квадрати 38)"
      }
     }
@@ -84256,8 +84139,8 @@
      },
      "tone": {
       "value": "dark",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е тъмен опушен дъб — серия с много цветове (измерено: natural — L 50.7 · C 10.9 · разсейване 77 · квадрати 63)"
      }
     },
@@ -84309,8 +84192,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е меден дъб — серия с много цветове (измерено: natural — L 49.9 · C 25.1 · разсейване 62 · квадрати 41)"
      }
     },
@@ -84365,8 +84248,8 @@
      },
      "tone": {
       "value": "dark",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е тъмен опушен дъб — серия с много цветове (измерено: natural — L 50.7 · C 10.9 · разсейване 77 · квадрати 63)"
      }
     },
@@ -84420,8 +84303,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е меден дъб — серия с много цветове (измерено: natural — L 49.9 · C 25.1 · разсейване 62 · квадрати 41)"
      }
     },
@@ -84524,8 +84407,8 @@
      },
      "tone": {
       "value": "dark",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е тъмен опушен дъб — серия с много цветове (измерено: dark — L 41.1 · C 7.4 · разсейване 64 · квадрати 53)"
      }
     },
@@ -84576,8 +84459,8 @@
      },
      "tone": {
       "value": "dark",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е тъмен опушен дъб — серия с много цветове (измерено: natural — L 50.7 · C 10.9 · разсейване 77 · квадрати 63)"
      }
     }
@@ -84692,8 +84575,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светъл дъб — серия с много цветове (измерено: grey — L 43.1 · C 9.3 · разсейване 67 · квадрати 36)"
      }
     },
@@ -84746,8 +84629,8 @@
      },
      "tone": {
       "value": "dark",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е тъмен кафяв дъб — серия с много цветове (измерено: grey — L 54 · C 4.8 · разсейване 70 · квадрати 61)"
      }
     },
@@ -84848,8 +84731,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светъл дъб — серия с много цветове (измерено: grey — L 43.1 · C 9.3 · разсейване 67 · квадрати 36)"
      }
     },
@@ -84899,8 +84782,8 @@
      },
      "tone": {
       "value": "dark",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е тъмен кафяв дъб — серия с много цветове (измерено: grey — L 54 · C 4.8 · разсейване 70 · квадрати 61)"
      }
     },
@@ -85001,8 +84884,8 @@
      },
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е светъл дъб — серия с много цветове (измерено: grey — L 43.1 · C 9.3 · разсейване 67 · квадрати 36)"
      }
     },
@@ -85052,8 +84935,8 @@
      },
      "tone": {
       "value": "dark",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е тъмен кафяв дъб — серия с много цветове (измерено: grey — L 54 · C 4.8 · разсейване 70 · квадрати 61)"
      }
     },
@@ -85219,8 +85102,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е среден медено-кафяв дъб — серия с много цветове (измерено: dark — L 40.6 · C 19.7 · разсейване 52 · квадрати 26)"
      }
     },
@@ -85273,8 +85156,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стълбище в меден дъб — серия с много цветове (измерено: natural — L 59.8 · C 12.9 · разсейване 68 · квадрати 51)"
      }
     },
@@ -85323,8 +85206,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е среден медено-кафяв дъб — серия с много цветове (измерено: dark — L 40.6 · C 19.7 · разсейване 52 · квадрати 26)"
      }
     },
@@ -85373,8 +85256,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стълбище в меден дъб — серия с много цветове (измерено: natural — L 59.8 · C 12.9 · разсейване 68 · квадрати 51)"
      }
     },
@@ -85423,8 +85306,8 @@
      },
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е среден медено-кафяв дъб — серия с много цветове (измерено: dark — L 40.6 · C 19.7 · разсейване 52 · квадрати 26)"
      }
     }
@@ -85593,8 +85476,8 @@
      },
      "tone": {
       "value": "dark",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — подът е тъмен кафяв дъб (цвят Olive Green) — серия с много цветове (измерено: natural — L 44.9 · C 10.2 · разсейване 69 · квадрати 56)"
      }
     }
@@ -328840,10 +328723,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/10276/moket-tapibel-belflor-sdn.htm",
      "tone": {
-      "value": "white",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: много светъл бяло-сив мокет (измерено: grey — L 79.4 · C 1.9 · разсейване 41 · квадрати 25)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -329297,8 +329179,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/10689/moket-tapibel-opal.htm",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл бежов мокет (измерено: grey — L 67.7 · C 5.7 · разсейване 68 · квадрати 44)"
      }
     }
@@ -329677,10 +329559,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/10695/pvc-nastilka-gerflor-tarasafe-ultra-compact-sparclean.htm",
      "tone": {
-      "value": "white",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: почти бял светлосив под (измерено: grey — L 78.1 · C 2 · разсейване 47 · квадрати 21)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -329872,8 +329753,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/10698/pvc-nastilka-gerflor-gti-max-cleantech.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл синкаво-сив точков под (измерено: grey — L 69.7 · C 3.9 · разсейване 42 · квадрати 19)"
      }
     }
@@ -330241,8 +330122,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/10704/linoleum-gerflor-dlw-uni-walton.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: синкаво-сив под, в стая (измерено: grey — L 53 · C 8 · разсейване 61 · квадрати 27)"
      }
     }
@@ -330698,10 +330579,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/10712/lvt-gerflor-creation-40-click.htm",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл меден дъб (измерено: natural — L 58.4 · C 18.1 · разсейване 60 · квадрати 25)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -330758,8 +330638,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/10713/pvc-nastilka-tarkett-iq-granit-acoustic.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-зелен под (измерено: grey — L 74.3 · C 1.2 · разсейване 53 · квадрати 52)"
      }
     }
@@ -331409,10 +331289,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/10723/pvc-nastilka-tarkett-granit-multisafe.htm",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл бежово-сив точков под (измерено: grey — L 67.8 · C 4.9 · разсейване 57 · квадрати 37)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -331815,10 +331694,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/10729/pvc-nastilka-tarkett-standard-plus.htm",
      "tone": {
-      "value": "white",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: избелен светъл дървесен вид (измерено: light — L 73.6 · C 14.8 · разсейване 56 · квадрати 30)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -333247,10 +333125,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/10749/lvt-tarkett-id-tilt.htm",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: бежово-оранжев под в стая (измерено: natural — L 46.9 · C 23.9 · разсейване 47 · квадрати 26)"
+      "value": "natural",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -333891,10 +333768,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/10757/moket-desso-tactile-craft-1.htm",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: светъл бежово-сив мокет (измерено: grey — L 62.7 · C 9.3 · разсейване 60 · квадрати 39)"
+      "value": "grey",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -333971,8 +333847,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/10758/moket-desso-tactile-craft-2.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-бежов шарен мокет (измерено: natural — L 59.5 · C 10.2 · разсейване 45 · квадрати 20)"
      }
     }
@@ -334527,10 +334403,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/10771/moket-desso-parade-excellent.htm",
      "tone": {
-      "value": "white",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: бяло-кремав мокет в стая (измерено: grey — L 58.2 · C 5 · разсейване 65 · квадрати 41)"
+      "value": "light",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -334722,8 +334597,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/10774/moket-desso-parade-soft-sensation.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: сиво-зелен мокет в голяма стая (измерено: grey — L 53.5 · C 7.8 · разсейване 67 · квадрати 46)"
      }
     }
@@ -334786,8 +334661,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/10775/moket-desso-parade-touch.htm",
      "tone": {
       "value": "grey",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светлосив мокет, почти бял (измерено: grey — L 68.6 · C 2.8 · разсейване 48 · квадрати 31)"
      }
     }
@@ -336021,10 +335896,9 @@
      },
      "sourceUrl": "https://m2-bg.com/bg/item/10848/kauchukova-nastilka-kraiburg-sportec%C2%AE-black-sprint.htm",
      "tone": {
-      "value": "natural",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: червена гума — името казва черен, снимката е червена, възможно грешна снимка (измерено: light — L 66.8 · C 15.9 · разсейване 105 · квадрати 59)"
+      "value": "dark",
+      "source": "review",
+      "confident": true
      }
     }
    ],
@@ -336200,8 +336074,8 @@
      "tone": {
       "value": "dark",
       "source": "photo",
-      "confident": true,
-      "note": "измерено по снимката (L 35.5 · C 39.4 · разсейване 32 · квадрати 4)"
+      "confident": false,
+      "note": "измерено по снимката (L 35.5 · C 39.4 · разсейване 32 · квадрати 4 · цвят извън тоновете)"
      }
     },
     {
@@ -336303,8 +336177,8 @@
      "tone": {
       "value": "dark",
       "source": "photo",
-      "confident": true,
-      "note": "измерено по снимката (L 37.1 · C 27.7 · разсейване 35 · квадрати 3)"
+      "confident": false,
+      "note": "измерено по снимката (L 37.1 · C 27.7 · разсейване 35 · квадрати 3 · цвят извън тоновете)"
      }
     }
    ],
@@ -401343,8 +401217,8 @@
      "lead": "3D дървен панел от колекцията FLOW.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл мед, между светъл и естествен (измерено: natural — L 58.1 · C 10.9 · разсейване 69 · квадрати 43)"
      }
     },
@@ -401378,8 +401252,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/12649/form-at-wood-rectangle-2d-dyrven-stenen-panel.htm",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: светъл мед, между светъл и естествен (измерено: natural — L 58.7 · C 14.3 · разсейване 60 · квадрати 27)"
      }
     }
@@ -401531,8 +401405,8 @@
      "lead": "3D дървен стенен панел с профил на равностранен триъгълник.",
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: орехово кафяв, между естествен и тъмен (измерено: dark — L 41 · C 16.8 · разсейване 51 · квадрати 26)"
      }
     }
@@ -401637,8 +401511,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/12651/form-at-wood-caro-2d-dyrven-stenen-panel.htm",
      "tone": {
       "value": "natural",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: орехово-кафяв панел, между два тона (измерено: grey — L 69.3 · C 7.8 · разсейване 77 · квадрати 41)"
      }
     },
@@ -402198,8 +402072,8 @@
      "lead": "Гъвкава стенна ламела за неравни повърхности: арки, колони и други нестандартни архитектурни елементи.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая — продуктът е малък, неясен (измерено: natural — L 53.9 · C 11.3 · разсейване 69 · квадрати 53)"
      }
     },
@@ -402332,8 +402206,8 @@
      },
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая с кремави ребра (измерено: grey — L 64.6 · C 7 · разсейване 48 · квадрати 31)"
      }
     },
@@ -402377,8 +402251,8 @@
      },
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая с кремави ребра (измерено: grey — L 55.9 · C 8.2 · разсейване 57 · квадрати 46)"
      }
     },
@@ -402423,8 +402297,8 @@
      },
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая с кремави ребра (измерено: light — L 61.5 · C 12.5 · разсейване 50 · квадрати 25)"
      }
     },
@@ -402469,8 +402343,8 @@
      },
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: стая с кремави ребра (измерено: grey — L 60.6 · C 7.9 · разсейване 43 · квадрати 30)"
      }
     }
@@ -402566,10 +402440,9 @@
      "sourceUrl": "https://m2-bg.com/bg/item/12739/murso-gypsum-soft-end-se-01-d205-1450-white-primer.htm",
      "lead": "SOFT END SE-01 на MURSO е готов заоблен завършек на стена от GRG (гипс, армиран със стъклени влакна).",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: баня — продуктът не личи ясно, бежови тонове (измерено: grey — L 68.5 · C 8.4 · разсейване 33 · квадрати 17)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -402602,10 +402475,9 @@
      "sourceUrl": "https://m2-bg.com/bg/item/12740/murso-gypsum-soft-end-se-01-d155-1450-white-primer.htm",
      "lead": "SOFT END SE-01 на MURSO е готов заоблен завършек на стена от GRG (гипс, армиран със стъклени влакна).",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: стая — продуктът не личи ясно (измерено: grey — L 52.8 · C 9.9 · разсейване 56 · квадрати 52)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -403744,8 +403616,8 @@
      "lead": "SOFT END SE-01 на MURSO е готов заоблен завършек на стена от GRG (гипс, армиран със стъклени влакна).",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: баня — продуктът не е ясен, стените са светли (измерено: light — L 61.1 · C 11.1 · разсейване 51 · квадрати 35)"
      }
     },
@@ -403816,8 +403688,8 @@
      "lead": "SOFT END SE-01 на MURSO е готов заоблен завършек на стена от GRG (гипс, армиран със стъклени влакна).",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: коридор — продуктът е бяла колона, до дървена облицовка (измерено: natural — L 50.7 · C 11.2 · разсейване 52 · квадрати 41)"
      }
     },
@@ -404849,8 +404721,8 @@
      "sourceUrl": "https://m2-bg.com/bg/item/12803/murso-gypsum-soft-corner-sc-01-external-r15-2900-white-primer.htm",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: коридор — бяла стена, малка част от кадъра (измерено: grey — L 47.2 · C 4.7 · разсейване 49 · квадрати 23)"
      }
     },
@@ -405060,8 +404932,8 @@
      "lead": "CLIFF FLS 02 от серията Stone Touch Flex на MURSO е декоративен панел, който предава структурата на естествен камък, но остава лек и гъвкав.",
      "tone": {
       "value": "light",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бледа бежово-бяла плочка като шисти, между бяло и светло (измерено: grey — L 70.6 · C 6.4 · разсейване 49 · квадрати 29)"
      }
     },
@@ -405108,8 +404980,8 @@
      },
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: грапави кремаво-бели стени в баня (измерено: grey — L 71.7 · C 6.3 · разсейване 36 · квадрати 18)"
      }
     },
@@ -405399,8 +405271,8 @@
      "lead": "LINO от серията NATURSENSE на MURSO: модерни гипсови ламели, които съчетават естествения материал с изчистена форма.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: кремаво-бели ребра (измерено: light — L 60.4 · C 10.5 · разсейване 60 · квадрати 42)"
      }
     },
@@ -405447,8 +405319,8 @@
      "lead": "NOMO от серията NATURSENSE на MURSO: модерни гипсови ламели, които съчетават естествения материал с изчистена форма.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: бели ребра със сиви сенки (измерено: grey — L 61.7 · C 6.8 · разсейване 52 · квадрати 22)"
      }
     },
@@ -405496,8 +405368,8 @@
      "lead": "STRATO от серията NATURSENSE на MURSO: модерни гипсови ламели, които съчетават естествения материал с изчистена форма.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: кремави ребра, между бяло и светло (измерено: grey — L 52.5 · C 7.7 · разсейване 58 · квадрати 34)"
      }
     },
@@ -405595,8 +405467,8 @@
      "lead": "MONTI Mini от серията NATURSENSE на MURSO: ламели с плоски летви, разделени от тесни фуги.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: кремаво-бели ребра (измерено: grey — L 68.4 · C 8 · разсейване 52 · квадрати 27)"
      }
     },
@@ -405643,10 +405515,9 @@
      },
      "lead": "MONTI от серията NATURSENSE на MURSO: ламели с плоски летви, разделени от тесни фуги.",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: бежови ребра, между светло и бяло (измерено: light — L 62 · C 14.7 · разсейване 51 · квадрати 28)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -405742,10 +405613,9 @@
      },
      "lead": "ROVE от серията NATURSENSE на MURSO: ламели с тесни разделения в неравномерен ритъм, за любителите на минималистични форми и прецизни детайли.",
      "tone": {
-      "value": "light",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: кремаво-бежови ребра (измерено: natural — L 55.5 · C 13.4 · разсейване 54 · квадрати 41)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -405842,8 +405712,8 @@
      "lead": "ARLO от серията NATURSENSE на MURSO: ламели с широки, меко заоблени канали.",
      "tone": {
       "value": "white",
-      "source": "photo",
-      "confident": false,
+      "source": "review",
+      "confident": true,
       "note": "AI по снимката: кремави ребра, между бяло и светло (измерено: light — L 63 · C 12.3 · разсейване 52 · квадрати 47)"
      }
     }
@@ -405976,10 +405846,9 @@
      },
      "lead": "STONE LINE S2 на MURSO е гипсов стенен панел, който съчетава грапавостта на естествена скала с изчистената линейна форма на ламели.",
      "tone": {
-      "value": "natural",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: топъл бежово-кафяв панел на слаба светлина (измерено: dark — L 33 · C 17.5 · разсейване 46 · квадрати 24)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     },
     {
@@ -406023,10 +405892,9 @@
      },
      "lead": "STONE LINE S1 на MURSO е гипсов стенен панел, който съчетава грапавостта на естествена скала с изчистената линейна форма на ламели.",
      "tone": {
-      "value": "natural",
-      "source": "photo",
-      "confident": false,
-      "note": "AI по снимката: златисто-кафяв панел, подсветен (измерено: natural — L 44.9 · C 17.8 · разсейване 46 · квадрати 18)"
+      "value": "white",
+      "source": "review",
+      "confident": true
      }
     }
    ],

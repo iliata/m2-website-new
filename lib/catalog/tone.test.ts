@@ -35,3 +35,16 @@ describe("toneFromRgb (средният цвят на снимката на дъ
     expect(toneFromRgb(180, 150, 115)).toMatchObject({ tone: "natural", confident: false });
   });
 });
+
+describe("цвят извън дървото (червено, зелено, синьо) → несигурно", () => {
+  it("червен PVC не е „тъмен“, зелен не е „естествен“, син — също", () => {
+    expect(toneFromRgb(140, 30, 35)).toMatchObject({ confident: false, offHue: true });
+    expect(toneFromRgb(40, 150, 90)).toMatchObject({ confident: false, offHue: true });
+    expect(toneFromRgb(80, 120, 190)).toMatchObject({ confident: false, offHue: true });
+  });
+  it("дървото и сивото не са засегнати", () => {
+    expect(toneFromRgb(176, 128, 78)).toMatchObject({ offHue: false });
+    expect(toneFromRgb(78, 56, 42)).toMatchObject({ offHue: false });
+    expect(toneFromRgb(150, 146, 140)).toMatchObject({ offHue: false });
+  });
+});

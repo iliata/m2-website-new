@@ -1,0 +1,1585 @@
+{
+ "_": "Поглед на Claude Code към първата снимка (2026-12-04), за редовете, където името не казва цвета, а AI и измерването се разминават. null = не е ясно (шарени, спортни, чертежи, една снимка за няколко цвята) → „не знаем“.",
+ "item-69": {
+  "tone": "light"
+ },
+ "item-103": {
+  "tone": "light"
+ },
+ "item-123": {
+  "tone": "natural"
+ },
+ "item-130": {
+  "tone": "grey"
+ },
+ "item-132": {
+  "tone": "light"
+ },
+ "item-146": {
+  "tone": "natural"
+ },
+ "item-148": {
+  "tone": "natural"
+ },
+ "item-150": {
+  "tone": "grey"
+ },
+ "item-151": {
+  "tone": "light"
+ },
+ "item-155": {
+  "tone": "natural"
+ },
+ "item-165": {
+  "tone": "natural"
+ },
+ "item-166": {
+  "tone": "grey"
+ },
+ "item-168": {
+  "tone": "light",
+  "note": "бледо бежово дърво, не бяло (самопроверка 2)"
+ },
+ "item-176": {
+  "tone": "natural"
+ },
+ "item-184": {
+  "tone": "natural"
+ },
+ "item-186": {
+  "tone": null
+ },
+ "item-188": {
+  "tone": "light"
+ },
+ "item-190": {
+  "tone": "natural"
+ },
+ "item-193": {
+  "tone": "natural"
+ },
+ "item-194": {
+  "tone": null
+ },
+ "item-198": {
+  "tone": "natural"
+ },
+ "item-206": {
+  "tone": "light"
+ },
+ "item-4745": {
+  "tone": "grey"
+ },
+ "item-588": {
+  "tone": "grey"
+ },
+ "item-738": {
+  "tone": "light"
+ },
+ "item-740": {
+  "tone": "natural"
+ },
+ "item-755": {
+  "tone": "light"
+ },
+ "item-758": {
+  "tone": "grey"
+ },
+ "item-775": {
+  "tone": "natural"
+ },
+ "item-776": {
+  "tone": "natural"
+ },
+ "item-770": {
+  "tone": "light"
+ },
+ "item-772": {
+  "tone": "light"
+ },
+ "item-773": {
+  "tone": "white"
+ },
+ "item-810": {
+  "tone": "grey"
+ },
+ "item-820": {
+  "tone": "light"
+ },
+ "item-822": {
+  "tone": "grey"
+ },
+ "item-824": {
+  "tone": "grey"
+ },
+ "item-828": {
+  "tone": "grey"
+ },
+ "item-829": {
+  "tone": "grey"
+ },
+ "item-3955": {
+  "tone": "grey"
+ },
+ "item-831": {
+  "tone": "grey"
+ },
+ "item-842": {
+  "tone": "grey"
+ },
+ "item-843": {
+  "tone": "grey"
+ },
+ "item-849": {
+  "tone": "natural"
+ },
+ "item-851": {
+  "tone": "light"
+ },
+ "item-924": {
+  "tone": "light"
+ },
+ "item-926": {
+  "tone": "light"
+ },
+ "item-928": {
+  "tone": "light"
+ },
+ "item-932": {
+  "tone": "light"
+ },
+ "item-1424": {
+  "tone": null
+ },
+ "item-1425": {
+  "tone": null
+ },
+ "item-1426": {
+  "tone": null
+ },
+ "item-1443": {
+  "tone": null
+ },
+ "item-4380": {
+  "tone": null
+ },
+ "item-4384": {
+  "tone": null
+ },
+ "item-4385": {
+  "tone": null
+ },
+ "item-4391": {
+  "tone": null
+ },
+ "item-4393": {
+  "tone": null
+ },
+ "item-4394": {
+  "tone": null
+ },
+ "item-1481": {
+  "tone": "grey"
+ },
+ "item-1482": {
+  "tone": "grey"
+ },
+ "item-1484": {
+  "tone": "grey"
+ },
+ "item-1489": {
+  "tone": null
+ },
+ "item-1485": {
+  "tone": "grey"
+ },
+ "item-1490": {
+  "tone": "grey"
+ },
+ "item-1492": {
+  "tone": "natural"
+ },
+ "item-1653": {
+  "tone": "grey"
+ },
+ "item-1658": {
+  "tone": "light"
+ },
+ "item-2838": {
+  "tone": "light"
+ },
+ "item-2839": {
+  "tone": "natural"
+ },
+ "item-2843": {
+  "tone": "light"
+ },
+ "item-2844": {
+  "tone": "natural"
+ },
+ "item-2846": {
+  "tone": null
+ },
+ "item-2849": {
+  "tone": "light"
+ },
+ "item-2850": {
+  "tone": "natural"
+ },
+ "item-2998": {
+  "tone": "natural"
+ },
+ "item-2999": {
+  "tone": "light"
+ },
+ "item-3000": {
+  "tone": "light"
+ },
+ "item-3004": {
+  "tone": null
+ },
+ "item-3007": {
+  "tone": null
+ },
+ "item-3008": {
+  "tone": null
+ },
+ "item-3009": {
+  "tone": null
+ },
+ "item-3010": {
+  "tone": null
+ },
+ "item-3011": {
+  "tone": null
+ },
+ "item-3012": {
+  "tone": null
+ },
+ "item-3018": {
+  "tone": null
+ },
+ "item-3019": {
+  "tone": null
+ },
+ "item-3022": {
+  "tone": null
+ },
+ "item-3023": {
+  "tone": null
+ },
+ "item-3024": {
+  "tone": null
+ },
+ "item-3025": {
+  "tone": "white"
+ },
+ "item-3026": {
+  "tone": null
+ },
+ "item-3027": {
+  "tone": null
+ },
+ "item-3029": {
+  "tone": null
+ },
+ "item-3039": {
+  "tone": null
+ },
+ "item-3042": {
+  "tone": null,
+  "note": "многоцветна настилка (самопроверка 2)"
+ },
+ "item-3043": {
+  "tone": null,
+  "note": "многоцветна настилка (самопроверка 2)"
+ },
+ "item-3044": {
+  "tone": "light"
+ },
+ "item-3045": {
+  "tone": null
+ },
+ "item-3048": {
+  "tone": "grey"
+ },
+ "item-3049": {
+  "tone": null
+ },
+ "item-3051": {
+  "tone": "natural"
+ },
+ "item-3057": {
+  "tone": null
+ },
+ "item-3058": {
+  "tone": null
+ },
+ "item-3092": {
+  "tone": "light"
+ },
+ "item-3094": {
+  "tone": "light"
+ },
+ "item-12666": {
+  "tone": "white"
+ },
+ "item-12669": {
+  "tone": "white"
+ },
+ "item-12672": {
+  "tone": "white"
+ },
+ "item-12680": {
+  "tone": "white"
+ },
+ "item-12682": {
+  "tone": "white"
+ },
+ "item-12684": {
+  "tone": "light"
+ },
+ "item-12686": {
+  "tone": "white"
+ },
+ "item-12688": {
+  "tone": "light"
+ },
+ "item-12689": {
+  "tone": "white"
+ },
+ "item-12692": {
+  "tone": "white"
+ },
+ "item-12696": {
+  "tone": "white"
+ },
+ "item-12700": {
+  "tone": "white"
+ },
+ "item-12702": {
+  "tone": "white"
+ },
+ "item-12703": {
+  "tone": "light"
+ },
+ "item-12704": {
+  "tone": "white"
+ },
+ "item-12707": {
+  "tone": "white"
+ },
+ "item-12709": {
+  "tone": "white"
+ },
+ "item-12712": {
+  "tone": "light"
+ },
+ "item-12714": {
+  "tone": "white"
+ },
+ "item-12716": {
+  "tone": "white"
+ },
+ "item-12885": {
+  "tone": "light"
+ },
+ "item-3099": {
+  "tone": null
+ },
+ "item-3108": {
+  "tone": null
+ },
+ "item-3110": {
+  "tone": null
+ },
+ "item-3112": {
+  "tone": null
+ },
+ "item-3113": {
+  "tone": null
+ },
+ "item-3118": {
+  "tone": "dark"
+ },
+ "item-3120": {
+  "tone": null
+ },
+ "item-3121": {
+  "tone": null
+ },
+ "item-3122": {
+  "tone": null
+ },
+ "item-3128": {
+  "tone": null
+ },
+ "item-3129": {
+  "tone": null
+ },
+ "item-3132": {
+  "tone": null
+ },
+ "item-3133": {
+  "tone": null
+ },
+ "item-3138": {
+  "tone": "natural"
+ },
+ "item-3141": {
+  "tone": "natural"
+ },
+ "item-3144": {
+  "tone": "natural"
+ },
+ "item-3146": {
+  "tone": "natural"
+ },
+ "item-4315": {
+  "tone": "natural"
+ },
+ "item-3147": {
+  "tone": null
+ },
+ "item-3168": {
+  "tone": "light"
+ },
+ "item-3171": {
+  "tone": "grey"
+ },
+ "item-3221": {
+  "tone": "white"
+ },
+ "item-3222": {
+  "tone": "white"
+ },
+ "item-3223": {
+  "tone": null
+ },
+ "item-3229": {
+  "tone": null
+ },
+ "item-3234": {
+  "tone": "grey"
+ },
+ "item-3239": {
+  "tone": "white"
+ },
+ "item-3908": {
+  "tone": "dark"
+ },
+ "item-3914": {
+  "tone": null
+ },
+ "item-3918": {
+  "tone": null
+ },
+ "item-3919": {
+  "tone": null
+ },
+ "item-3920": {
+  "tone": null
+ },
+ "item-3921": {
+  "tone": null
+ },
+ "item-3927": {
+  "tone": "natural"
+ },
+ "item-3930": {
+  "tone": "light"
+ },
+ "item-3931": {
+  "tone": null
+ },
+ "item-3948": {
+  "tone": "light"
+ },
+ "item-3949": {
+  "tone": null
+ },
+ "item-3953": {
+  "tone": null
+ },
+ "item-4024": {
+  "tone": "grey"
+ },
+ "item-4041": {
+  "tone": "natural"
+ },
+ "item-4051": {
+  "tone": "grey"
+ },
+ "item-4052": {
+  "tone": "light"
+ },
+ "item-4057": {
+  "tone": "white"
+ },
+ "item-4079": {
+  "tone": "white"
+ },
+ "item-4087": {
+  "tone": "white"
+ },
+ "item-4109": {
+  "tone": "natural"
+ },
+ "item-4110": {
+  "tone": "light"
+ },
+ "item-4114": {
+  "tone": "natural"
+ },
+ "item-4119": {
+  "tone": "natural"
+ },
+ "item-4120": {
+  "tone": "light"
+ },
+ "item-4122": {
+  "tone": "light"
+ },
+ "item-4193": {
+  "tone": "natural"
+ },
+ "item-4195": {
+  "tone": null
+ },
+ "item-4205": {
+  "tone": null
+ },
+ "item-4206": {
+  "tone": null
+ },
+ "item-4208": {
+  "tone": null
+ },
+ "item-4210": {
+  "tone": null
+ },
+ "item-4289": {
+  "tone": "light"
+ },
+ "item-4290": {
+  "tone": null
+ },
+ "item-4292": {
+  "tone": "light"
+ },
+ "item-4296": {
+  "tone": null
+ },
+ "item-4298": {
+  "tone": "light"
+ },
+ "item-4302": {
+  "tone": null
+ },
+ "item-4304": {
+  "tone": "light"
+ },
+ "item-4307": {
+  "tone": "light"
+ },
+ "item-4308": {
+  "tone": null
+ },
+ "item-4310": {
+  "tone": null
+ },
+ "item-4316": {
+  "tone": null
+ },
+ "item-4317": {
+  "tone": null
+ },
+ "item-4318": {
+  "tone": null
+ },
+ "item-4319": {
+  "tone": null
+ },
+ "item-4329": {
+  "tone": "light"
+ },
+ "item-4334": {
+  "tone": "grey"
+ },
+ "item-4338": {
+  "tone": null
+ },
+ "item-4344": {
+  "tone": null
+ },
+ "item-4352": {
+  "tone": null
+ },
+ "item-4353": {
+  "tone": null
+ },
+ "item-4363": {
+  "tone": "grey"
+ },
+ "item-4365": {
+  "tone": "grey"
+ },
+ "item-4373": {
+  "tone": "grey"
+ },
+ "item-4366": {
+  "tone": null
+ },
+ "item-4374": {
+  "tone": "light"
+ },
+ "item-4376": {
+  "tone": "white"
+ },
+ "item-4403": {
+  "tone": null
+ },
+ "item-4442": {
+  "tone": "light"
+ },
+ "item-4447": {
+  "tone": "light"
+ },
+ "item-4453": {
+  "tone": null
+ },
+ "item-4455": {
+  "tone": null
+ },
+ "item-4457": {
+  "tone": null
+ },
+ "item-4462": {
+  "tone": null
+ },
+ "item-4464": {
+  "tone": null
+ },
+ "item-4482": {
+  "tone": "grey"
+ },
+ "item-4483": {
+  "tone": "grey"
+ },
+ "item-4484": {
+  "tone": "grey"
+ },
+ "item-4485": {
+  "tone": null
+ },
+ "item-4486": {
+  "tone": null
+ },
+ "item-4767": {
+  "tone": null
+ },
+ "item-4768": {
+  "tone": null
+ },
+ "item-4769": {
+  "tone": null
+ },
+ "item-4770": {
+  "tone": null
+ },
+ "item-4771": {
+  "tone": null
+ },
+ "item-4755": {
+  "tone": "light"
+ },
+ "item-4762": {
+  "tone": null
+ },
+ "item-4763": {
+  "tone": null
+ },
+ "item-4772": {
+  "tone": "light"
+ },
+ "item-4776": {
+  "tone": "light"
+ },
+ "item-4777": {
+  "tone": "light"
+ },
+ "item-4784": {
+  "tone": "light"
+ },
+ "item-4794": {
+  "tone": "light"
+ },
+ "item-4796": {
+  "tone": "light"
+ },
+ "item-4808": {
+  "tone": "light"
+ },
+ "item-4809": {
+  "tone": "light"
+ },
+ "item-4810": {
+  "tone": "light"
+ },
+ "item-4812": {
+  "tone": "light"
+ },
+ "item-4822": {
+  "tone": "light"
+ },
+ "item-4773": {
+  "tone": "dark"
+ },
+ "item-4786": {
+  "tone": "light"
+ },
+ "item-4797": {
+  "tone": "light"
+ },
+ "item-4798": {
+  "tone": "natural"
+ },
+ "item-4799": {
+  "tone": null
+ },
+ "item-4814": {
+  "tone": "light"
+ },
+ "item-4816": {
+  "tone": "light"
+ },
+ "item-4817": {
+  "tone": "light"
+ },
+ "item-4818": {
+  "tone": "light"
+ },
+ "item-4774": {
+  "tone": "dark"
+ },
+ "item-4780": {
+  "tone": "dark"
+ },
+ "item-4803": {
+  "tone": "dark"
+ },
+ "item-4782": {
+  "tone": "light"
+ },
+ "item-4783": {
+  "tone": "dark"
+ },
+ "item-4792": {
+  "tone": "light"
+ },
+ "item-4793": {
+  "tone": "dark"
+ },
+ "item-4805": {
+  "tone": "light"
+ },
+ "item-4806": {
+  "tone": "dark"
+ },
+ "item-4788": {
+  "tone": "natural"
+ },
+ "item-4819": {
+  "tone": "natural"
+ },
+ "item-4821": {
+  "tone": "natural"
+ },
+ "item-4800": {
+  "tone": "dark"
+ },
+ "item-10276": {
+  "tone": "grey"
+ },
+ "item-10686": {
+  "tone": null
+ },
+ "item-10687": {
+  "tone": null
+ },
+ "item-10689": {
+  "tone": "light"
+ },
+ "item-10695": {
+  "tone": "grey"
+ },
+ "item-10697": {
+  "tone": null
+ },
+ "item-10700": {
+  "tone": null
+ },
+ "item-10703": {
+  "tone": null
+ },
+ "item-10705": {
+  "tone": null
+ },
+ "item-10712": {
+  "tone": "natural"
+ },
+ "item-10716": {
+  "tone": null
+ },
+ "item-10717": {
+  "tone": null
+ },
+ "item-10723": {
+  "tone": "grey"
+ },
+ "item-10725": {
+  "tone": null
+ },
+ "item-10729": {
+  "tone": "light"
+ },
+ "item-10730": {
+  "tone": null
+ },
+ "item-10732": {
+  "tone": null
+ },
+ "item-10734": {
+  "tone": null
+ },
+ "item-10735": {
+  "tone": null
+ },
+ "item-10737": {
+  "tone": null
+ },
+ "item-10749": {
+  "tone": "natural"
+ },
+ "item-10750": {
+  "tone": null
+ },
+ "item-10754": {
+  "tone": null
+ },
+ "item-10757": {
+  "tone": "grey"
+ },
+ "item-10758": {
+  "tone": "grey"
+ },
+ "item-10760": {
+  "tone": null
+ },
+ "item-10761": {
+  "tone": null
+ },
+ "item-10768": {
+  "tone": null
+ },
+ "item-10769": {
+  "tone": null
+ },
+ "item-10771": {
+  "tone": "light"
+ },
+ "item-10772": {
+  "tone": null
+ },
+ "item-10824": {
+  "tone": null
+ },
+ "item-10826": {
+  "tone": null
+ },
+ "item-10827": {
+  "tone": null
+ },
+ "item-10828": {
+  "tone": null
+ },
+ "item-10829": {
+  "tone": null
+ },
+ "item-10831": {
+  "tone": null
+ },
+ "item-10832": {
+  "tone": null
+ },
+ "item-10834": {
+  "tone": null
+ },
+ "item-10838": {
+  "tone": null
+ },
+ "item-10839": {
+  "tone": null
+ },
+ "item-10842": {
+  "tone": null
+ },
+ "item-10843": {
+  "tone": null
+ },
+ "item-10846": {
+  "tone": null
+ },
+ "item-10853": {
+  "tone": null
+ },
+ "item-12645": {
+  "tone": "light"
+ },
+ "item-12649": {
+  "tone": "light"
+ },
+ "item-12648": {
+  "tone": "natural"
+ },
+ "item-12651": {
+  "tone": "natural"
+ },
+ "item-12807": {
+  "tone": "light"
+ },
+ "item-12808": {
+  "tone": "white"
+ },
+ "item-12843": {
+  "tone": null
+ },
+ "item-12844": {
+  "tone": null
+ },
+ "item-79": {
+  "tone": "natural"
+ },
+ "item-95": {
+  "tone": "natural"
+ },
+ "item-115": {
+  "tone": "natural"
+ },
+ "item-591": {
+  "tone": "natural"
+ },
+ "item-744": {
+  "tone": "white"
+ },
+ "item-769": {
+  "tone": "natural"
+ },
+ "item-958": {
+  "tone": "light"
+ },
+ "item-960": {
+  "tone": "light"
+ },
+ "item-1346": {
+  "tone": "dark"
+ },
+ "item-1348": {
+  "tone": "dark"
+ },
+ "item-1409": {
+  "tone": "natural"
+ },
+ "item-1412": {
+  "tone": null
+ },
+ "item-1415": {
+  "tone": "grey"
+ },
+ "item-1418": {
+  "tone": "light"
+ },
+ "item-1421": {
+  "tone": "light"
+ },
+ "item-1431": {
+  "tone": null
+ },
+ "item-1432": {
+  "tone": null
+ },
+ "item-1434": {
+  "tone": "grey"
+ },
+ "item-1444": {
+  "tone": null
+ },
+ "item-4379": {
+  "tone": "light"
+ },
+ "item-4386": {
+  "tone": null
+ },
+ "item-4388": {
+  "tone": null
+ },
+ "item-1494": {
+  "tone": "grey"
+ },
+ "item-2694": {
+  "tone": "natural"
+ },
+ "item-3003": {
+  "tone": null
+ },
+ "item-3006": {
+  "tone": null
+ },
+ "item-3014": {
+  "tone": null
+ },
+ "item-3015": {
+  "tone": null
+ },
+ "item-3016": {
+  "tone": null
+ },
+ "item-3017": {
+  "tone": null
+ },
+ "item-3028": {
+  "tone": "grey"
+ },
+ "item-3031": {
+  "tone": null
+ },
+ "item-3033": {
+  "tone": null
+ },
+ "item-3036": {
+  "tone": null
+ },
+ "item-3038": {
+  "tone": "grey"
+ },
+ "item-3040": {
+  "tone": null
+ },
+ "item-3041": {
+  "tone": null
+ },
+ "item-3052": {
+  "tone": null
+ },
+ "item-3053": {
+  "tone": null
+ },
+ "item-3054": {
+  "tone": "grey"
+ },
+ "item-3055": {
+  "tone": null
+ },
+ "item-3059": {
+  "tone": null
+ },
+ "item-3062": {
+  "tone": null
+ },
+ "item-12886": {
+  "tone": "white"
+ },
+ "item-3097": {
+  "tone": null
+ },
+ "item-3098": {
+  "tone": null
+ },
+ "item-3101": {
+  "tone": null
+ },
+ "item-3102": {
+  "tone": null
+ },
+ "item-3103": {
+  "tone": null
+ },
+ "item-3104": {
+  "tone": null
+ },
+ "item-3105": {
+  "tone": null
+ },
+ "item-3106": {
+  "tone": null
+ },
+ "item-3107": {
+  "tone": null
+ },
+ "item-3114": {
+  "tone": null
+ },
+ "item-3115": {
+  "tone": null
+ },
+ "item-3119": {
+  "tone": null
+ },
+ "item-3124": {
+  "tone": null
+ },
+ "item-3125": {
+  "tone": null
+ },
+ "item-3126": {
+  "tone": null
+ },
+ "item-3127": {
+  "tone": null
+ },
+ "item-3134": {
+  "tone": "grey"
+ },
+ "item-3135": {
+  "tone": null
+ },
+ "item-3177": {
+  "tone": null
+ },
+ "item-3210": {
+  "tone": "dark"
+ },
+ "item-3212": {
+  "tone": "grey"
+ },
+ "item-3218": {
+  "tone": "grey"
+ },
+ "item-3226": {
+  "tone": null
+ },
+ "item-3233": {
+  "tone": "grey"
+ },
+ "item-3583": {
+  "tone": null
+ },
+ "item-3916": {
+  "tone": null
+ },
+ "item-3917": {
+  "tone": null
+ },
+ "item-3923": {
+  "tone": null
+ },
+ "item-3924": {
+  "tone": "grey"
+ },
+ "item-3926": {
+  "tone": null
+ },
+ "item-3928": {
+  "tone": null
+ },
+ "item-3929": {
+  "tone": null
+ },
+ "item-3932": {
+  "tone": null
+ },
+ "item-3933": {
+  "tone": null
+ },
+ "item-3946": {
+  "tone": "grey"
+ },
+ "item-10708": {
+  "tone": null
+ },
+ "item-4028": {
+  "tone": "light"
+ },
+ "item-4033": {
+  "tone": "light"
+ },
+ "item-4044": {
+  "tone": "light"
+ },
+ "item-4054": {
+  "tone": "light"
+ },
+ "item-4060": {
+  "tone": null
+ },
+ "item-4077": {
+  "tone": "light"
+ },
+ "item-4083": {
+  "tone": null
+ },
+ "item-4202": {
+  "tone": null
+ },
+ "item-4209": {
+  "tone": null
+ },
+ "item-4211": {
+  "tone": null
+ },
+ "item-4213": {
+  "tone": "grey"
+ },
+ "item-4214": {
+  "tone": "grey"
+ },
+ "item-4291": {
+  "tone": "grey"
+ },
+ "item-4297": {
+  "tone": "grey"
+ },
+ "item-4300": {
+  "tone": "grey"
+ },
+ "item-4303": {
+  "tone": null
+ },
+ "item-4324": {
+  "tone": null
+ },
+ "item-4325": {
+  "tone": null
+ },
+ "item-4326": {
+  "tone": null
+ },
+ "item-4327": {
+  "tone": null
+ },
+ "item-4330": {
+  "tone": null
+ },
+ "item-4335": {
+  "tone": null
+ },
+ "item-4336": {
+  "tone": null
+ },
+ "item-4337": {
+  "tone": null
+ },
+ "item-4339": {
+  "tone": null
+ },
+ "item-4340": {
+  "tone": "grey"
+ },
+ "item-4341": {
+  "tone": null
+ },
+ "item-4343": {
+  "tone": null
+ },
+ "item-4345": {
+  "tone": null
+ },
+ "item-4346": {
+  "tone": null
+ },
+ "item-4347": {
+  "tone": null
+ },
+ "item-4349": {
+  "tone": null
+ },
+ "item-4351": {
+  "tone": "grey"
+ },
+ "item-4357": {
+  "tone": "grey"
+ },
+ "item-4360": {
+  "tone": "light"
+ },
+ "item-4362": {
+  "tone": "grey"
+ },
+ "item-4364": {
+  "tone": null
+ },
+ "item-4367": {
+  "tone": null
+ },
+ "item-4368": {
+  "tone": null
+ },
+ "item-4401": {
+  "tone": null
+ },
+ "item-4402": {
+  "tone": null
+ },
+ "item-4404": {
+  "tone": null
+ },
+ "item-4436": {
+  "tone": null
+ },
+ "item-4437": {
+  "tone": null
+ },
+ "item-4438": {
+  "tone": "grey"
+ },
+ "item-4439": {
+  "tone": null
+ },
+ "item-4443": {
+  "tone": null
+ },
+ "item-4445": {
+  "tone": "light"
+ },
+ "item-4446": {
+  "tone": "light"
+ },
+ "item-4454": {
+  "tone": "light"
+ },
+ "item-4456": {
+  "tone": null
+ },
+ "item-4458": {
+  "tone": null
+ },
+ "item-4459": {
+  "tone": null
+ },
+ "item-4460": {
+  "tone": null
+ },
+ "item-4461": {
+  "tone": null
+ },
+ "item-4463": {
+  "tone": null
+ },
+ "item-4466": {
+  "tone": null
+ },
+ "item-4467": {
+  "tone": null
+ },
+ "item-4469": {
+  "tone": null
+ },
+ "item-4470": {
+  "tone": null
+ },
+ "item-4487": {
+  "tone": null
+ },
+ "item-4492": {
+  "tone": null
+ },
+ "item-4752": {
+  "tone": null
+ },
+ "item-4754": {
+  "tone": null
+ },
+ "item-4758": {
+  "tone": null
+ },
+ "item-4764": {
+  "tone": null
+ },
+ "item-4765": {
+  "tone": null
+ },
+ "item-4785": {
+  "tone": "natural"
+ },
+ "item-4795": {
+  "tone": null
+ },
+ "item-4811": {
+  "tone": "natural"
+ },
+ "item-4778": {
+  "tone": "natural"
+ },
+ "item-4779": {
+  "tone": "natural"
+ },
+ "item-4787": {
+  "tone": "natural"
+ },
+ "item-4813": {
+  "tone": "natural"
+ },
+ "item-4815": {
+  "tone": "natural"
+ },
+ "item-4775": {
+  "tone": "natural"
+ },
+ "item-4781": {
+  "tone": "natural"
+ },
+ "item-4801": {
+  "tone": null
+ },
+ "item-4802": {
+  "tone": "dark"
+ },
+ "item-4791": {
+  "tone": null
+ },
+ "item-4804": {
+  "tone": null
+ },
+ "item-4807": {
+  "tone": null
+ },
+ "item-4789": {
+  "tone": "natural"
+ },
+ "item-4820": {
+  "tone": "natural"
+ },
+ "item-4790": {
+  "tone": null
+ },
+ "item-10275": {
+  "tone": null
+ },
+ "item-10683": {
+  "tone": null
+ },
+ "item-10685": {
+  "tone": null
+ },
+ "item-10688": {
+  "tone": null
+ },
+ "item-10692": {
+  "tone": null
+ },
+ "item-10693": {
+  "tone": null
+ },
+ "item-10696": {
+  "tone": null
+ },
+ "item-10698": {
+  "tone": "grey"
+ },
+ "item-10704": {
+  "tone": "grey"
+ },
+ "item-10706": {
+  "tone": null
+ },
+ "item-10713": {
+  "tone": "grey"
+ },
+ "item-10714": {
+  "tone": null
+ },
+ "item-10722": {
+  "tone": null,
+  "note": "многоцветна настилка (самопроверка 2)"
+ },
+ "item-10724": {
+  "tone": null
+ },
+ "item-10726": {
+  "tone": null
+ },
+ "item-10727": {
+  "tone": null
+ },
+ "item-10733": {
+  "tone": null
+ },
+ "item-10736": {
+  "tone": null
+ },
+ "item-10739": {
+  "tone": null
+ },
+ "item-10741": {
+  "tone": null
+ },
+ "item-10742": {
+  "tone": null
+ },
+ "item-10745": {
+  "tone": null
+ },
+ "item-10752": {
+  "tone": null
+ },
+ "item-10753": {
+  "tone": null
+ },
+ "item-10755": {
+  "tone": null
+ },
+ "item-10756": {
+  "tone": null
+ },
+ "item-10773": {
+  "tone": null
+ },
+ "item-10774": {
+  "tone": "grey"
+ },
+ "item-10775": {
+  "tone": "grey"
+ },
+ "item-10836": {
+  "tone": null
+ },
+ "item-10837": {
+  "tone": null
+ },
+ "item-10847": {
+  "tone": null
+ },
+ "item-12639": {
+  "tone": null
+ },
+ "item-12640": {
+  "tone": null
+ },
+ "item-12641": {
+  "tone": null
+ },
+ "item-12643": {
+  "tone": null
+ },
+ "item-12653": {
+  "tone": null
+ },
+ "item-12652": {
+  "tone": null
+ },
+ "item-12806": {
+  "tone": null
+ },
+ "item-12811": {
+  "tone": null
+ },
+ "item-12845": {
+  "tone": null
+ },
+ "item-12846": {
+  "tone": null
+ },
+ "item-12847": {
+  "tone": null
+ }
+}
