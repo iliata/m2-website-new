@@ -9,3 +9,4 @@ screenshots/
 .scrape-cache/
 .tmp/
 graphify-out/cache/
+_backup/

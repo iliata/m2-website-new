@@ -1,6 +1,6 @@
-﻿/**
+/**
  * SEO (решение 13, Фаза 3): BreadcrumbList, Product + Offer, LocalBusiness на шоурума.
- * Offer: цена в EUR, наличност InStoreOnly (по поръчка → BackOrder), без бутон за купуване;
+ * Offer: цена в EUR. Наличността се потвърждава със запитване.
  * при „цена при запитване“ — без Offer (решение на собственика).
  */
 import { site } from "@/content/site";
@@ -23,7 +23,6 @@ export function offerLd(v: Variant, url: string) {
     "@type": "Offer",
     price: v.price.amount.toFixed(2),
     priceCurrency: "EUR",
-    availability: v.availability === "on_order" ? "https://schema.org/BackOrder" : "https://schema.org/InStoreOnly",
     url,
     seller: { "@type": "Organization", name: site.name },
   };

@@ -21,6 +21,7 @@ export interface SavedPicture {
   src: string;
   floor: string;
   floorHref?: string;
+  materials?: { name: string; code?: string; href?: string }[];
   room: string;
   savedAt: number;
 }
@@ -94,12 +95,12 @@ export const myRoom = {
     const cur = read();
     write({ ...cur, products: cur.products.filter((x) => x.variantId !== variantId) });
   },
-  /** false, ако няма място (стаята е пълна или браузърът отказва) */
-  addPicture(p: Omit<SavedPicture, "id" | "savedAt">): boolean {
+  /** Идентификатор на снимката или false, когато браузърът не може да я запази. */
+  addPicture(p: Omit<SavedPicture, "id" | "savedAt">): string | false {
     const cur = read();
     if (cur.pictures.length >= MAX_PICTURES) return false;
     const pic: SavedPicture = { ...p, id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, savedAt: Date.now() };
-    return write({ ...cur, pictures: [pic, ...cur.pictures] });
+    return write({ ...cur, pictures: [pic, ...cur.pictures] }) && pic.id;
   },
   removePicture(id: string) {
     const cur = read();

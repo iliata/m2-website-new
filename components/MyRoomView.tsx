@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 /**
  * „Моята стая“ (Фаза 4, решение 8): запазените продукти и картинки (от localStorage) и едно запитване за всичко.
  * Картинките се прикачат само с отметка (решение 10).
@@ -10,7 +10,7 @@ import { InquiryFields } from "@/components/InquiryFields";
 import { inquiryText, myRoomText as t } from "@/content/my-room";
 import { myRoom, useMyRoom } from "@/lib/my-room";
 
-export function MyRoomView({ live }: { live: boolean }) {
+export function MyRoomView({ live, projectId }: { live: boolean; projectId?: string }) {
   const { products, pictures } = useMyRoom();
   const empty = !products.length && !pictures.length;
 
@@ -31,14 +31,14 @@ export function MyRoomView({ live }: { live: boolean }) {
       </div>
     );
 
-  const formProducts = [
-    ...products.map((p) => ({ name: [p.name, p.colorName].filter(Boolean).join(", "), href: p.href })),
-    // подовете от картинките, които не са отбелязани със сърце
-    ...pictures
-      .filter((pic) => !products.some((p) => p.href === pic.floorHref))
-      .map((pic) => ({ name: pic.floor, href: pic.floorHref }))
-      .filter((p, i, all) => all.findIndex((q) => q.name === p.name) === i),
+  const project = pictures.find((pic) => pic.id === projectId);
+  const inquiryPictures = project ? [project] : pictures;
+  const projectProducts = inquiryPictures.flatMap((pic) => pic.materials ?? [{ name: pic.floor, href: pic.floorHref }]);
+  const allProducts = [
+    ...(!project ? products.map((p) => ({ name: [p.name, p.colorName].filter(Boolean).join(", "), href: p.href })) : []),
+    ...projectProducts,
   ];
+  const formProducts = [...new Map(allProducts.map((p) => [p.href ?? p.name, p])).values()];
 
   return (
     <>
@@ -83,10 +83,15 @@ export function MyRoomView({ live }: { live: boolean }) {
                   <p className="font-medium">{pic.floor}</p>
                   <p className="text-small text-fg-secondary">{pic.room}</p>
                 </div>
-                <div className="flex gap-4 text-small">
+                <div className="flex flex-wrap gap-4 text-small">
                   <a href={pic.src} download={`m2-${pic.id}.jpg`} className="font-medium underline hover:text-wine">
                     {t.download}
                   </a>
+                  {pic.materials?.map((material) => material.href && (
+                    <Link key={material.href} href={material.href} className="underline hover:text-wine">
+                      {material.name}
+                    </Link>
+                  ))}
                   {pic.floorHref && (
                     <Link href={pic.floorHref} className="underline hover:text-wine">
                       {pic.floor.split(",")[0]}
@@ -105,13 +110,11 @@ export function MyRoomView({ live }: { live: boolean }) {
       <section id="zapitvane" aria-labelledby="ms-inquiry" className="mt-section scroll-mt-6">
         <div className="flex flex-wrap gap-x-16 gap-y-8 rounded-hero bg-wine-soft p-panel">
           <div className="flex flex-[1_1_var(--m2-basis-260)] flex-col gap-3">
-            <h2 id="ms-inquiry" className="h2">
-              {t.sendAll}
-            </h2>
+            <h2 id="ms-inquiry" className="h2">{project ? "Запитване за тази стая" : t.sendAll}</h2>
             <p className="text-fg-secondary">{inquiryText.lead}</p>
           </div>
           <div className="flex-[2_1_var(--m2-basis-480)]">
-            <InquiryFields products={formProducts} live={live} pictures={pictures.map((p) => p.src)} />
+            <InquiryFields products={formProducts} live={live} pictures={inquiryPictures.map((p) => p.src)} />
           </div>
         </div>
       </section>

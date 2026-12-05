@@ -4,7 +4,7 @@
  * Ползва се от страницата на продукта и от „Моята стая“. Без ключовете (docs/ACCOUNTS.md) е „Демо“.
  */
 import { useState, type FormEvent } from "react";
-import { inquiryText as t } from "@/content/my-room";
+import { inquiryText as t, MAX_INQUIRY_PICTURES } from "@/content/my-room";
 import { site } from "@/content/site";
 
 export interface FormProduct {
@@ -29,6 +29,7 @@ export function InquiryFields({
 }) {
   const [state, setState] = useState<State>({ kind: "idle" });
   const email = pro ? site.inquiryEmail.pro : site.inquiryEmail.default;
+  const attachments = pictures.slice(0, MAX_INQUIRY_PICTURES);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -47,7 +48,7 @@ export function InquiryFields({
           area: get("area"),
           message: get("message"),
           products,
-          pictures: fd.get("attach") === "on" ? pictures : [],
+          pictures: fd.get("attach") === "on" ? attachments : [],
           pro,
           page: window.location.pathname + window.location.search,
           website: get("website"),
@@ -126,7 +127,8 @@ export function InquiryFields({
         <label className="col-span-full flex items-start gap-3 text-chip">
           <input type="checkbox" name="attach" className="mt-1 size-icon-xs flex-none accent-wine" />
           <span>
-            {t.attach} ({pictures.length})<span className="block text-small text-fg-secondary">{t.attachHint}</span>
+            {t.attach} ({attachments.length})<span className="block text-small text-fg-secondary">{t.attachHint}</span>
+            {pictures.length > attachments.length && <span className="block text-small text-fg-secondary">Ще се прикачат {attachments.length} от най-скоро запазените снимки.</span>}
           </span>
         </label>
       )}

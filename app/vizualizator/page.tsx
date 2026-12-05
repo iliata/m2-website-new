@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import type { VizFloor } from "@/components/visualizer/types";
+import { PhotoStudio } from "@/components/visualizer/PhotoStudio";
+import { studioMaterials } from "@/lib/visualizer/studio-catalog";
 import { Visualizer } from "@/components/visualizer/Visualizer";
 import { materialLabels, toneLabels } from "@/content/characteristics";
 import { site } from "@/content/site";
@@ -15,7 +17,7 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 
 export const metadata: Metadata = {
   title: `${visualizerText.title} — ${site.name}`,
-  description: visualizerText.lead,
+  description: "Пробвайте подове, облицовки, врати и санитария върху снимка на вашата стая.",
   alternates: { canonical: "/vizualizator" },
 };
 
@@ -24,7 +26,7 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 /** Визуализаторът (Фаза 4): примерните стаи + своя снимка, изборът на под и резултатът. */
 export default async function VisualizerPage({ searchParams }: Props) {
   const params = await searchParams;
-  const [list, rooms, categories] = await Promise.all([visualizerFloors(), sampleRooms(), catalog.categories()]);
+  const [list, rooms, categories, materials] = await Promise.all([visualizerFloors(), sampleRooms(), catalog.categories(), studioMaterials(one(params.material))]);
   const tree = new CategoryTree(categories);
   const floors: VizFloor[] = list.map(({ series: s, variant: v, planks }) => ({
     id: v.id,
@@ -46,9 +48,12 @@ export default async function VisualizerPage({ searchParams }: Props) {
         <Header />
       </div>
       <main id="main" className="wrap pt-6 pb-section">
-        <h1 className="text-page-title">{visualizerText.title}</h1>
-        <p className="mt-4 max-w-measure-xl text-lead text-fg-secondary">{visualizerText.lead}</p>
-        <Visualizer
+        <h1 className="text-page-title">Пробвайте във вашата стая</h1>
+        <p className="mt-4 max-w-measure-xl text-lead text-fg-secondary">Вижте под, стена, врата или санитария в собствената си стая. Изберете вариант и го запазете за оферта.</p>
+        <PhotoStudio materials={materials} initialMaterial={one(params.material) ?? one(params.pod)} />
+        <details className="m2-demo-studio" open={!!one(params.staya) || (!!one(params.pod) && !one(params.material))}>
+          <summary>Примерни стаи и прецизно нареждане на под</summary>
+          <Visualizer
           rooms={rooms}
           floors={floors}
           initial={{
@@ -60,6 +65,7 @@ export default async function VisualizerPage({ searchParams }: Props) {
           kindLabels={materialLabels}
           toneLabels={toneLabels}
         />
+        </details>
       </main>
       <Footer />
     </>

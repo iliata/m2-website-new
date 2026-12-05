@@ -6,7 +6,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import redirects from "@/data/redirects.json";
 
-const READY = /^\/(?:$|\?|(?:podove|steni|vrati|banya|navan|za-profesionalisti|pomoshtnik)(?:[/?]|$))/;
+const READY = /^\/(?:$|\?|(?:podove|steni|vrati|banya|navan|za-profesionalisti|pomoshtnik|blog|za-nas|stranitsi|uslugi|kontakti|obshti-uslovia|politika-za-poveritelnost|kategorii)(?:[/?]|$))/;
 
 const PAGE = ":page(\\d+)";
 const escapeRe = (x: string) => x.replace(/[.*+?^$()|[\]\\{}]/g, "\\$&");
@@ -24,6 +24,7 @@ for (const r of redirects as { from: string; to: string }[]) {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (pathname === "/bg/4/produkti.htm") return NextResponse.redirect(new URL("/produkti", request.url), 301);
   let to = exact.get(pathname);
   if (!to) {
     try {

@@ -76,6 +76,11 @@ describe("searchSeries", () => {
     expect(ids("ламинати")).toContain("lumbertech");
   });
 
+  it("разпознава заявка на разговорен език за под в кухнята", () => {
+    const floor = s("floor", { roomsByType: ["kuhnya"] });
+    expect(searchSeries([floor, all[2]], "под за кухня", categoryNames).map(({ series }) => series.id)).toEqual(["floor"]);
+  });
+
   it("точният код е най-отгоре", () => {
     expect(ids("lt-204")[0]).toBe("lumbertech");
   });

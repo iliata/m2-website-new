@@ -17,5 +17,5 @@
     "paths": { "@/*": ["./*"] }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"],
-  "exclude": ["node_modules", "screenshots", "_start", ".scrape-cache", "graphify-out"]
+  "exclude": ["node_modules", "screenshots", "_backup", "_start", ".scrape-cache", "graphify-out"]
 }

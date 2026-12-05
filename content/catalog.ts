@@ -148,7 +148,7 @@ export const seriesText = {
   seeInRoomHref: "/vizualizator",
   showroom: {
     title: "Вижте го на живо.",
-    before: (address: string) => `Мострата е в шоурума: ${address}. Обадете се на `,
+    before: (address: string) => `Шоурум: ${address}. Обадете се на `,
     after: " и ще ви я приготвим.",
   },
   facts: "Какво трябва да знаете",

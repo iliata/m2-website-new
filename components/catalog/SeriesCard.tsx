@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { HeartButton } from "@/components/HeartButton";
 import { CheckIcon } from "@/components/icons";
@@ -35,11 +35,9 @@ export function seriesMeta(s: Series): string {
 }
 
 /** Етикет върху снимката: промоция (бордо) или наличност. „На склад“ само ако старият сайт го казва (решение 8). */
-function tagOf(s: Series, v: Variant): { label: string; wine: boolean } | null {
+function tagOf(s: Series): { label: string; wine: boolean } | null {
   if (s.variants.some((x) => x.isPromo))
     return { label: catalogText.tags.promo, wine: true };
-  if (v.availability === "in_stock")
-    return { label: catalogText.tags.inStock, wine: false };
   return null;
 }
 
@@ -64,7 +62,7 @@ export function SeriesCard({
   const image = variant.images[0];
   const tag = unknownNote
     ? { label: unknownNote, wine: false }
-    : tagOf(series, variant);
+    : tagOf(series);
   const price = cardPrice(series);
   const saved = {
     variantId: variant.id,
@@ -85,7 +83,7 @@ export function SeriesCard({
               fill
               sizes="(min-width: 1352px) 320px, (min-width: 700px) 33vw, 50vw"
               className="im object-cover"
-              priority={priority}
+              loading={priority ? "eager" : "lazy"}
             />
           ) : (
             <span className="absolute inset-0 flex items-center justify-center p-6 text-center text-small text-fg-secondary">

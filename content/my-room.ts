@@ -1,4 +1,6 @@
-﻿/**
+export const MAX_INQUIRY_PICTURES = 6;
+
+/**
  * „Моята стая“ и запитванията (Фаза 4, решения 7–10). Човешки език (правило 2).
  */
 export const myRoomText = {

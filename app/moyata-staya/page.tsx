@@ -15,7 +15,8 @@ export const metadata: Metadata = {
 };
 
 /** „Моята стая“ (Фаза 4, решение 8): всичко е в браузъра на посетителя. */
-export default function MyRoomPage() {
+export default async function MyRoomPage({ searchParams }: { searchParams: Promise<{ staya?: string | string[] }> }) {
+  const { staya } = await searchParams;
   return (
     <>
       <div className="wrap pb-hero-top pt-hero-top">
@@ -24,7 +25,7 @@ export default function MyRoomPage() {
       <main id="main" className="wrap pt-6 pb-section">
         <h1 className="text-page-title">{myRoomText.title}</h1>
         <p className="mt-4 max-w-measure-xl text-lead text-fg-secondary">{myRoomText.lead}</p>
-        <MyRoomView live={inquiryLive()} />
+        <MyRoomView live={inquiryLive()} projectId={typeof staya === "string" ? staya : undefined} />
       </main>
       <Footer />
     </>

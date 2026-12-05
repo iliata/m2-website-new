@@ -21,7 +21,7 @@ type Props = { searchParams: Promise<Params> };
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)?.trim() ?? "";
 /** Колко резултата се показват от раздел, когато са групирани */
 const PER_GROUP = 8;
-const showroomHref = mainNav.links.find((l) => l.href.endsWith("#shourum"))?.href ?? "/";
+const showroomHref = actions.showroom.href;
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const q = one((await searchParams).q).slice(0, 80);

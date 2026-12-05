@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Страницата на серия по _start/product.html (Фаза 3, решения 7–10). Сървърен компонент: цветът и размерът са
  * връзки (?tsvyat=), формата за запитване е демо (изпращането е във Фаза 4).
  */
@@ -20,6 +20,7 @@ import { categoryHref, type CategoryTree, seriesHref } from "@/lib/catalog/route
 import type { Category, Series, Variant } from "@/lib/catalog/types";
 import { absoluteUrl, breadcrumbLd, productLd } from "@/lib/seo";
 import { InquiryForm } from "./InquiryForm";
+import { studioSurface } from "@/lib/visualizer/studio-catalog";
 import { SeriesCard } from "./SeriesCard";
 
 /** Снимките на предмети (врати, смесители) не се режат; подовете и стените — запълват квадрата */
@@ -131,7 +132,7 @@ export function SeriesView({
   const formats = [...new Set(s.variants.map((x) => x.formatLabel).filter((x): x is string => !!x))].map(
     (label) => [label, pick((x) => x.formatLabel === label, (x) => x.colorName === v.colorName)!] as const,
   );
-  const tag = v.availability === "in_stock" ? catalogText.tags.inStock : v.availability === "on_order" ? catalogText.tags.onOrder : null;
+  const tag = "Наличност при запитване";
   const facts = factRows(s, v);
   const ticks = checks(s);
   const fromCollection =
@@ -139,8 +140,8 @@ export function SeriesView({
   const like = similar(s, v, sectionSeries, tree);
   const productName = variantName(s, v, " · ");
   // „Виж в моята стая“ само ако продуктът е във визуализатора (решение 4); стените и вратите идват във Фаза 4б
-  const visualizer = visualizerReady;
-  const seeInRoomHref = `${seriesText.seeInRoomHref}?pod=${encodeURIComponent(v.id)}`;
+  const visualizer = studioSurface(v, root.id, visualizerReady);
+  const seeInRoomHref = `${seriesText.seeInRoomHref}?material=${encodeURIComponent(v.id)}#snimka`;
   const saved = { variantId: v.id, name: s.name, colorName: v.colorName, href: seriesHref(s, tree, v), image: main, price: v.price ? priceText(v.price) : undefined };
 
   return (
@@ -157,7 +158,7 @@ export function SeriesView({
       <div className="wrap pb-hero-top pt-hero-top">
         <Header />
       </div>
-      <main id="main" className="wrap mt-5 flex flex-wrap items-start gap-x-16 gap-y-10">
+      <main id="main" className="wrap m2-product-layout mt-5 flex flex-wrap items-start gap-x-16 gap-y-10">
         <div className="flex min-w-0 flex-[1.35_1_var(--m2-basis-480)] flex-col gap-4 max-sm:basis-full">
           <div className="aspect-gallery relative overflow-hidden rounded-hero bg-surface">
             {main ? (
@@ -165,17 +166,17 @@ export function SeriesView({
                 src={main}
                 alt={productName}
                 fill
-                priority
+                preload
                 sizes="(min-width: 1352px) 740px, (min-width: 900px) 55vw, 100vw"
                 className={contain ? "object-contain p-6" : "object-cover"}
               />
             ) : (
               <span className="absolute inset-0 flex items-center justify-center text-fg-secondary">{seriesText.noPhoto}</span>
             )}
-            {tag && <span className="tag left-5 top-5">{tag}</span>}
+            {v.isPromo && <span className="m2-offer-mark">Промоция</span>}
             {visualizer && (
               <Link href={seeInRoomHref} className="btn btn-w absolute bottom-5 left-5 min-h-11 border-line px-5 text-chip">
-                <CubeIcon /> {seriesText.seeInRoom}
+                <CubeIcon /> Пробвайте със своя снимка
               </Link>
             )}
             {v.formatLabel && <span className="absolute bottom-7 right-5.5 text-small text-fg-secondary max-sm:hidden">{v.formatLabel}</span>}
@@ -208,6 +209,7 @@ export function SeriesView({
             </nav>
             <h1 className="text-product-title">{s.name}</h1>
             {lead && <p className="max-w-measure-md text-fg-secondary">{lead}</p>}
+            <p className="text-small text-fg-secondary">{tag}</p>
             {v.price ? (
               <div className="mt-1.5 flex flex-col gap-1">
                 <p className="flex flex-wrap items-baseline gap-x-3">
@@ -301,7 +303,7 @@ export function SeriesView({
             </a>
             {visualizer && (
               <Link className="btn btn-o w-full" href={seeInRoomHref}>
-                <CubeIcon /> {seriesText.seeInRoom}
+                <CubeIcon /> Пробвайте със своя снимка
               </Link>
             )}
             <HeartButton product={saved} variant="button" />

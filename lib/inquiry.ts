@@ -5,6 +5,7 @@
  */
 import "server-only";
 import { site } from "@/content/site";
+import { MAX_INQUIRY_PICTURES } from "@/content/my-room";
 
 export interface InquiryProduct {
   name: string;
@@ -28,7 +29,7 @@ export interface Inquiry {
 }
 
 export const BUCKET = "zapitvania";
-export const MAX_PICTURES = 6;
+export const MAX_PICTURES = MAX_INQUIRY_PICTURES;
 const MAX_PICTURE_BYTES = 1_500_000;
 const JPEG = "data:image/jpeg;base64,";
 

@@ -37,7 +37,7 @@ export const hoursShort = site.showroom.hours
 
 /** Действията по важност: шоурум → телефон → запитване */
 export const actions = {
-  showroom: { label: "Запишете посещение", href: "/shourum" },
+  showroom: { label: "Посетете шоурума", href: "/shourum" },
   directions: { label: "Как да стигнете", href: site.showroom.mapUrl },
   phone: { label: "Обадете се", href: site.phone.href },
   inquiry: { label: "Изпратете запитване", href: "/zapitvane" },

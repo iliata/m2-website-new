@@ -6,9 +6,9 @@ export const mainNav = {
   links: [
     { label: "Помещения", href: "/pomeshtenia" },
     { label: "Визуализатор", href: "/vizualizator" },
-    { label: "Шоурум", href: "/#shourum" },
+    { label: "Шоурум", href: "/shourum" },
   ],
-  search: { label: "Търсене", placeholder: "Ламинат, врата, Skema…", action: "/tarsene", submit: "Търсете" },
+  search: { label: "Търсене", placeholder: "Например: под за кухня, бяла врата", action: "/tarsene", submit: "Търсете" },
   myRoom: { label: "Моята стая", href: "/moyata-staya", aria: "Моята стая, запазени продукти" },
   menu: { open: "Меню", close: "Затворете менюто" },
   allProducts: "Всички продукти",
@@ -17,7 +17,7 @@ export const mainNav = {
 /** Лентата долу на телефон (преглед К4): водещото действие е посещението, после телефонът (правило 1) */
 export const mobileBar = {
   label: "Бързи действия",
-  showroom: { label: "Към шоурума", href: "/#shourum" },
+  showroom: { label: "Към шоурума", href: "/shourum" },
   phone: { label: "Обадете се" },
 } as const;
 

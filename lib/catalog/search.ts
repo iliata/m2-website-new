@@ -5,6 +5,8 @@
  * („ламинат“, „врата“). Всяка дума трябва да се намери някъде. Българските окончания се прощават
  * („врати“ → „Врата“, „ламинати“ → „Ламинат“). Подреждане: точен код → къде е намерено → „Препоръчани“.
  */
+import { rooms, roomThe } from "@/content/rooms";
+import { roomsOf } from "./rooms";
 import { sections, type SectionId } from "@/config/sections";
 import { recommendedRank } from "./query";
 import type { Series } from "./types";
@@ -34,11 +36,36 @@ function forms(word: string): [string, number][] {
 }
 
 /** Колко тежи намерената дума според полето */
-const WEIGHT = { code: 12, name: 10, brand: 8, collection: 8, variant: 4, category: 3 } as const;
+const WEIGHT = { code: 12, name: 10, brand: 8, collection: 8, variant: 4, category: 3, everyday: 2 } as const;
+const smallWords = new Set(["за", "на", "от", "със", "подходящ", "подходяща", "подходящи"]);
+const everydayTones = {
+  white: "бял бяла бяло бели",
+  light: "светъл светла светло светли",
+  natural: "естествен цвят",
+  grey: "сив сива сиво сиви",
+  dark: "тъмен тъмна тъмно тъмни",
+};
+
+function everydayWords(series: Series) {
+  const values = roomsOf(series).map((id) => rooms.find((room) => room.id === id)?.label + " " + roomThe[id]);
+  const facts = series.characteristics;
+  const material = facts.material?.confident ? facts.material.value : undefined;
+  if (series.sectionId === "floors") values.push("под подове настилка");
+  if (series.sectionId === "doors") values.push("врата врати");
+  if (series.sectionId === "walls") values.push("стена стени");
+  if (series.sectionId === "bath") values.push("баня банята");
+  if (material === "parquet") values.push("дървен дървена дърво");
+  if (facts.underfloorHeating?.confident && facts.underfloorHeating.value) values.push("подово отопление");
+  if (facts.moisture?.confident && facts.moisture.value === "bathroom") values.push("водоустойчив водоустойчива");
+  for (const variant of series.variants) {
+    if (variant.tone?.confident) values.push(everydayTones[variant.tone.value]);
+  }
+  return normalize(values.join(" "));
+}
 
 export function searchSeries(all: Series[], query: string, categoryNames: (s: Series) => string[]): SearchHit[] {
   const q = normalize(query);
-  const words = q.split(" ").filter((w) => w.length >= 2);
+  const words = q.split(" ").filter((w) => w.length >= 2 && !smallWords.has(w));
   if (!words.length) return [];
 
   const hits: SearchHit[] = [];
@@ -50,6 +77,7 @@ export function searchSeries(all: Series[], query: string, categoryNames: (s: Se
       ["code", normalize(s.variants.map((v) => v.code).join(" "))],
       ["variant", normalize(s.variants.map((v) => `${v.name} ${v.colorName ?? ""}`).join(" "))],
       ["category", normalize(categoryNames(s).join(" "))],
+      ["everyday", everydayWords(s)],
     ];
     let score = 0;
     let all_ = true;

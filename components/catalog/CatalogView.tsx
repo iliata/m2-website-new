@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Каталогът по _start/catalog.html (Фаза 3, решения 2–6). Сървърен компонент: филтрите са връзки и GET форма,
  * работят без JS, адресът може да се сподели.
  */
@@ -120,7 +120,7 @@ export function CatalogView({
       <div className="wrap pb-hero-top pt-hero-top">
         <Header />
       </div>
-      <main id="main">
+      <main id="main" className="m2-catalog-section">
         <section className="wrap mt-9 flex flex-wrap items-end justify-between gap-x-14 gap-y-5">
           <div className="flex flex-col gap-3.5">
             <nav aria-label="Път" className="flex flex-wrap items-center gap-2 text-small text-fg-secondary">

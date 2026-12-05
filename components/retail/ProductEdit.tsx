@@ -1,0 +1,32 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowIcon } from "@/components/icons";
+import { priceText, variantName } from "@/lib/catalog/query";
+import { type CategoryTree, seriesHref } from "@/lib/catalog/routes";
+import type { Pick } from "@/lib/catalog/showcase";
+
+export function ProductEdit({ picks, tree }: { picks: Pick[]; tree: CategoryTree }) {
+  return (
+    <div className="m2-edit-grid">
+      {picks.map(({ series, variant }) => (
+        <Link key={variant.id} href={seriesHref(series, tree, variant)} className="m2-edit-item">
+          <div className="m2-edit-photo">
+            {variant.images[0] && <Image src={variant.images[0]} alt="" fill sizes="(max-width: 680px) 50vw, 24vw" />}
+            {variant.isPromo && <span className="m2-offer-mark">Промоция</span>}
+          </div>
+          <div className="m2-edit-detail">
+            <div>
+              <p className="m2-kicker">{tree.root(series.categoryId)?.name ?? series.brand}</p>
+              <h3>{variantName(series, variant)}</h3>
+              <p className="m2-edit-price">
+                {variant.price ? priceText(variant.price) : "Цена при запитване"}
+                {variant.oldPrice && variant.price && variant.oldPrice.amount > variant.price.amount && <del>{priceText(variant.oldPrice)}</del>}
+              </p>
+            </div>
+            <ArrowIcon />
+          </div>
+        </Link>
+      ))}
+    </div>
+  );
+}

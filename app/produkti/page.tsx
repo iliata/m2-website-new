@@ -1,38 +1,32 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { SectionsGrid } from "@/components/home/SectionsGrid";
-import { catalogText } from "@/content/catalog";
-import { site } from "@/content/site";
+import { InteriorPage } from "@/components/retail/InteriorPage";
+import { ArrowIcon, SearchIcon } from "@/components/icons";
+import { sections } from "@/config/sections";
 
 export const metadata: Metadata = {
-  title: `Продукти — ${site.name}`,
-  description: site.tagline,
+  title: "Каталог | М2 Флорингс",
+  description: "Разгледайте подове, врати, облицовки, плочки, санитария и материали за навън.",
   alternates: { canonical: "/produkti" },
 };
 
-/** Всички продукти = шестте раздела (бутонът „Разгледайте продуктите“ на началната страница). */
 export default function ProductsPage() {
-  return (
-    <>
-      <div className="wrap pb-hero-top pt-hero-top">
-        <Header />
-      </div>
-      <main id="main">
-        <section className="wrap mt-9 flex flex-col gap-3.5">
-          <nav aria-label="Път" className="flex flex-wrap items-center gap-2 text-small text-fg-secondary">
-            <Link className="lnk font-normal" href="/">
-              {catalogText.breadcrumbHome}
-            </Link>
-            <span aria-hidden="true">›</span>
-            <span aria-current="page">Продукти</span>
-          </nav>
-          <h1 className="up text-page-title">Продукти</h1>
-        </section>
-        <SectionsGrid onPage />
-      </main>
-      <Footer />
-    </>
-  );
+  return <InteriorPage title="Каталог" eyebrow="М2 Флорингс">
+    <div className="m2-products-tools">
+      <form className="m2-inline-search" action="/tarsene" role="search">
+        <input name="q" placeholder="Например: дървен под, бяла врата" aria-label="Търсене в каталога" required />
+        <button aria-label="Търсете"><SearchIcon /></button>
+      </form>
+      <Link href="/pomeshtenia" className="m2-text-link">Изберете според стаята <ArrowIcon /></Link>
+      <Link href="/pomoshtnik" className="m2-text-link">Помощ при избора <ArrowIcon /></Link>
+    </div>
+    <div className="m2-catalog-doors">
+      {sections.filter(({ id }) => id !== "pro").map((section) => <Link key={section.id} className="m2-room" href={section.href}>
+        <span className="m2-room-photo">{section.image && <Image src={section.image.src} alt="" fill sizes="(max-width: 700px) 50vw, 33vw" />}</span>
+        <span className="m2-room-label">{section.label} <ArrowIcon /></span>
+        <span className="m2-category-note">{section.tagline}</span>
+      </Link>)}
+    </div>
+  </InteriorPage>;
 }
