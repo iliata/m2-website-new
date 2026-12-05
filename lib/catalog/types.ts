@@ -200,6 +200,8 @@ export interface Series {
   priceFrom: Price | null;
   /** Групирането е сигурно; false → в списъка за преглед */
   groupingConfident: boolean;
+  /** Стаите, за които видът на продукта е подходящ (lib/catalog/rooms.ts); след отбелязаните стаи */
+  roomsByType?: RoomKey[];
   /** Защо групирането е под въпрос (за списъка за преглед) */
   groupingNote?: string;
 }

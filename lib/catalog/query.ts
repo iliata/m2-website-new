@@ -7,6 +7,7 @@
  */
 import { slugify } from "@/lib/slug";
 import { FINISH_IDS, type FinishId, finishOf, TILE_SHAPES, type TileShape, tileShapeOf } from "./bath";
+import { roomFit, roomTier } from "./rooms";
 import type { Price, RoomKey, Series, Tone, Variant } from "./types";
 
 export const PAGE_SIZE = 24;
@@ -119,10 +120,9 @@ export function toneMatch(s: Series, tone: Tone): Match {
   return known.every(Boolean) ? "no" : "unknown";
 }
 
+/** Отбелязана стая или подходящ вид (lib/catalog/rooms.ts, Фаза 5) */
 export function roomMatch(s: Series, room: RoomKey): Match {
-  const r = s.characteristics.rooms;
-  if (!r?.confident) return "unknown";
-  return r.value.includes(room) ? "yes" : "no";
+  return roomFit(s, room);
 }
 
 /** Вид плочка: не знаем, ако няма размер */
@@ -235,7 +235,10 @@ export function runQuery(all: Series[], q: CatalogQuery, categoryOf: CategoryOf)
       }
     } else partial.push(s); // за 2+ — „без пълна информация“, най-отдолу (преглед В4)
   }
-  matched.sort((a, b) => compare(a, b, q.podredi));
+  // при избрана стая отбелязаните стаи са първи (Фаза 5), после подходящият вид
+  const room = q.pomeshtenie;
+  const tier = (s: Series) => (room && roomTier(s, room) === "marked" ? 0 : 1);
+  matched.sort((a, b) => (q.podredi === "rec" ? tier(a) - tier(b) : 0) || compare(a, b, q.podredi));
   extra.sort((a, b) => compare(a, b, q.podredi));
   partial.sort((a, b) => compare(a, b, q.podredi));
   const showPartial = q.bezInfo === "vse";

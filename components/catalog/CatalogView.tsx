@@ -28,6 +28,7 @@ import {
   runQuery,
   TONES,
 } from "@/lib/catalog/query";
+import { roomsOf } from "@/lib/catalog/rooms";
 import { categoryChain, categoryHref, type CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import type { Category, RoomKey, Series } from "@/lib/catalog/types";
 import { breadcrumbLd } from "@/lib/seo";
@@ -91,7 +92,7 @@ export function CatalogView({
   const brands = facet(facetScope(scope, query, chain, "marka"), (s) => s.brand);
   const chosenBrand = query.marka && !brands.some(([b]) => brandSlug(b) === query.marka) ? scope.find((s) => s.brand && brandSlug(s.brand) === query.marka)?.brand : undefined;
   if (chosenBrand) brands.push([chosenBrand, 0]);
-  const rooms = show.room ? facet(scope, (s) => (s.characteristics.rooms?.confident ? s.characteristics.rooms.value : null)) : [];
+  const rooms = show.room ? facet(scope, (s) => roomsOf(s)) : [];
   const collections = show.collection ? facet(scope, (s) => s.collection).filter(([, n]) => n >= 2) : [];
   // Банята: покритие (групите) и вид плочка (само на страницата на плочките)
   const finishCounts = show.finish ? new Map(facet(facetScope(scope, query, chain, "pokritie"), (s) => finishOf(s))) : new Map();

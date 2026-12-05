@@ -4,7 +4,7 @@ export const mainNav = {
   /** „Продукти“ отваря падащо меню с шестте раздела */
   products: { label: "Продукти", href: "/produkti" },
   links: [
-    { label: "Помещения", href: "/#pomeshtenia" },
+    { label: "Помещения", href: "/pomeshtenia" },
     { label: "Визуализатор", href: "/vizualizator" },
     { label: "Шоурум", href: "/#shourum" },
   ],

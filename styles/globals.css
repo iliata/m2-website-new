@@ -516,6 +516,12 @@
   .aspect-gallery {
     aspect-ratio: var(--m2-gallery-ratio);
   }
+  .aspect-room {
+    aspect-ratio: var(--m2-room-ratio);
+    @media (width < 40rem) {
+      aspect-ratio: var(--m2-room-ratio-sm);
+    }
+  }
   .object-promo {
     object-position: var(--m2-promo-focus);
   }

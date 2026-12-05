@@ -14,6 +14,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { applyEnrichment, type SeriesFactsFile, type TonesFile } from "../lib/catalog/enrich";
+import { roomsByType } from "../lib/catalog/rooms";
+import { CategoryTree, categoryChain } from "../lib/catalog/routes";
 import { assignHomeCategory, buildSeries, confirmGrouping, refreshRooms, type CollectionHint } from "../lib/catalog/group";
 import { applyAnswers, parseAnswersCsv, reviewRows, toCsv } from "../lib/catalog/review";
 import type { Category, Product } from "../lib/catalog/types";
@@ -57,6 +59,15 @@ const answersFile = path.join(ROOT, "data/review/answers.csv");
 const answers = existsSync(answersFile) ? parseAnswersCsv(readFileSync(answersFile, "utf8")) : [];
 const applied = applyAnswers(series, answers);
 refreshRooms(series);
+// стаите по вида на продукта (Фаза 5): след отбелязаните, за страниците на стаите, филтъра и помощника
+{
+  const chain = categoryChain(new CategoryTree(categories));
+  for (const s of series) {
+    const byType = roomsByType(s, chain(s));
+    if (byType) s.roomsByType = byType;
+    else delete s.roomsByType;
+  }
+}
 
 const rows = reviewRows(series);
 mkdirSync(path.join(ROOT, "data/review"), { recursive: true });

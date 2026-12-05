@@ -108,9 +108,9 @@
     "semantic_hash": ""
   },
   "lib/catalog/types.ts": {
-    "mtime": 1796414623.647622,
-    "seen": 1796415802.8809593,
-    "ast_hash": "a23e5f342dc60c2a7520409e4fadf641",
+    "mtime": 1796466765.0524783,
+    "seen": 1796467283.7201102,
+    "ast_hash": "085f4f090b675a6e8f45d32d98c94dbb",
     "semantic_hash": ""
   },
   "lib/slug.test.ts": {
@@ -126,15 +126,15 @@
     "semantic_hash": ""
   },
   "next.config.ts": {
-    "mtime": 1796325559.1448326,
-    "seen": 1796325975.4555857,
-    "ast_hash": "142d01b95f2678a35913a52e4dced8f4",
+    "mtime": 1796485232.1355207,
+    "seen": 1796485470.9411323,
+    "ast_hash": "b9b8c38e4d0da9c2669f1374b4387c4e",
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1796416614.1850638,
-    "seen": 1796465612.4128675,
-    "ast_hash": "60051c94fd20335848baf4887e57768c",
+    "mtime": 1796467574.8436792,
+    "seen": 1796468804.2442813,
+    "ast_hash": "ca6cbd09716c042298b2c29495407ce0",
     "semantic_hash": ""
   },
   "postcss.config.mjs": {
@@ -174,15 +174,15 @@
     "semantic_hash": ""
   },
   "styles/globals.css": {
-    "mtime": 1796412925.138374,
-    "seen": 1796415802.8809593,
-    "ast_hash": "a7ed90961ae744c927a269626e378397",
+    "mtime": 1796467140.4977565,
+    "seen": 1796467283.7201102,
+    "ast_hash": "25eba19087a80ce934fad959f39390d2",
     "semantic_hash": ""
   },
   "styles/tokens.css": {
-    "mtime": 1796413978.9154527,
-    "seen": 1796415802.8809593,
-    "ast_hash": "d971ef0123adffbf6e26dc5793e65c48",
+    "mtime": 1796468579.2591107,
+    "seen": 1796468804.2442813,
+    "ast_hash": "8963f35c0470ad9e9539cb0fca4f3d0e",
     "semantic_hash": ""
   },
   "tsconfig.json": {
@@ -258,15 +258,15 @@
     "semantic_hash": ""
   },
   "DECISIONS.md": {
-    "mtime": 1796466137.1169374,
-    "seen": 1796466210.2791119,
-    "ast_hash": "854516a0729b4632047bd5e32489cee5",
+    "mtime": 1796485212.6633363,
+    "seen": 1796485470.9411323,
+    "ast_hash": "6195e0e9c6ba5a48e0097a3a2efb14e0",
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1796413446.048943,
-    "seen": 1796415802.8809593,
-    "ast_hash": "0205e57815c3962578330275c402e0aa",
+    "mtime": 1796469376.8375907,
+    "seen": 1796485470.9411323,
+    "ast_hash": "60e41cba7f73a77ecdb0015a1247383a",
     "semantic_hash": ""
   },
   "_start/README.md": {
@@ -558,9 +558,9 @@
     "semantic_hash": ""
   },
   "components/home/RoomsHouse.tsx": {
-    "mtime": 1796413692.4631493,
-    "seen": 1796415802.8809593,
-    "ast_hash": "e300f06c34a849320d1a6fee72e32e69",
+    "mtime": 1796468136.3815212,
+    "seen": 1796468804.2442813,
+    "ast_hash": "bf3da4acf6a04837bd763cdc96509087",
     "semantic_hash": ""
   },
   "components/home/SectionHead.tsx": {
@@ -618,15 +618,15 @@
     "semantic_hash": ""
   },
   "content/navigation.ts": {
-    "mtime": 1796412929.937945,
-    "seen": 1796415802.8809593,
-    "ast_hash": "cc427db702dfe8ea52194baa840a1462",
+    "mtime": 1796467160.2049623,
+    "seen": 1796467283.7201102,
+    "ast_hash": "13f1beb62b98f941cc09dcefa3f5e72c",
     "semantic_hash": ""
   },
   "content/rooms.ts": {
-    "mtime": 1796413692.4611979,
-    "seen": 1796415802.8809593,
-    "ast_hash": "a0e23c75a8a2d115f6e8b20a45688a3c",
+    "mtime": 1796469001.0112655,
+    "seen": 1796469365.1278255,
+    "ast_hash": "06536775a94be8175946f0965e6b65cb",
     "semantic_hash": ""
   },
   "lib/finder.test.ts": {
@@ -738,15 +738,15 @@
     "semantic_hash": ""
   },
   "data/catalog-report.json": {
-    "mtime": 1796466046.4642773,
-    "seen": 1796466210.2791119,
+    "mtime": 1796466821.4462233,
+    "seen": 1796467283.7201102,
     "ast_hash": "bb8ef4793be47f658b7c686a1d8da78e",
     "semantic_hash": ""
   },
   "data/catalog.json": {
-    "mtime": 1796466046.4603264,
-    "seen": 1796466210.2791119,
-    "ast_hash": "8b0b2454719ea7d36e5717fca67b6b98",
+    "mtime": 1796466821.4409096,
+    "seen": 1796467283.7201102,
+    "ast_hash": "95695bcb780604cafe3227dd56c86623",
     "semantic_hash": ""
   },
   "data/enrichment/batches/series-011.json": {
@@ -1062,9 +1062,9 @@
     "semantic_hash": ""
   },
   "scripts/build-catalog.ts": {
-    "mtime": 1796327158.8167975,
-    "seen": 1796327414.2188735,
-    "ast_hash": "b1ebb1d54e1454e23d585fed306916ba",
+    "mtime": 1796466765.0534277,
+    "seen": 1796467283.7201102,
+    "ast_hash": "fe7ec55087e068f1176181780d253384",
     "semantic_hash": ""
   },
   "scripts/tones-ai.ts": {
@@ -1182,9 +1182,9 @@
     "semantic_hash": ""
   },
   "app/sitemap.ts": {
-    "mtime": 1796325558.9367032,
-    "seen": 1796325975.4555857,
-    "ast_hash": "486021807de9649be61b43535eb8f2b9",
+    "mtime": 1796467165.9854057,
+    "seen": 1796467283.7201102,
+    "ast_hash": "fe994b3c0b4beb76420551262b376cd9",
     "semantic_hash": ""
   },
   "components/catalog/AutoSubmitSelect.tsx": {
@@ -1194,9 +1194,9 @@
     "semantic_hash": ""
   },
   "components/catalog/CatalogView.tsx": {
-    "mtime": 1796416083.525813,
-    "seen": 1796465612.4128675,
-    "ast_hash": "9ca09813ee8bb9c72b2d665ed0280f8f",
+    "mtime": 1796466765.0573354,
+    "seen": 1796467283.7201102,
+    "ast_hash": "06b4597065bd4bf931d6547b836b13a7",
     "semantic_hash": ""
   },
   "components/catalog/InquiryForm.tsx": {
@@ -1254,9 +1254,9 @@
     "semantic_hash": ""
   },
   "lib/catalog/helper.ts": {
-    "mtime": 1796413524.5487847,
-    "seen": 1796415802.8809593,
-    "ast_hash": "4c79dce75979c7453ccb53d82c8d961e",
+    "mtime": 1796466780.9402525,
+    "seen": 1796467283.7201102,
+    "ast_hash": "a6528121071fb309941e0013a1439f9d",
     "semantic_hash": ""
   },
   "lib/catalog/index.ts": {
@@ -1272,9 +1272,9 @@
     "semantic_hash": ""
   },
   "lib/catalog/query.ts": {
-    "mtime": 1796415663.0191443,
-    "seen": 1796415802.8809593,
-    "ast_hash": "352e35b472dccaf13161448f0cbcfe41",
+    "mtime": 1796466765.0559912,
+    "seen": 1796467283.7201102,
+    "ast_hash": "b71f7eeacd10d6e29b812d39156f0451",
     "semantic_hash": ""
   },
   "lib/catalog/routes.ts": {
@@ -2303,10 +2303,220 @@
     "ast_hash": "e192f87209838b709c3bad4c64f4d603",
     "semantic_hash": ""
   },
+  "app/pomeshtenia/[staya]/page.tsx": {
+    "mtime": 1796467211.5622377,
+    "seen": 1796467283.7201102,
+    "ast_hash": "f8c8f67ef2dc828636d6d146a40d5501",
+    "semantic_hash": ""
+  },
+  "app/pomeshtenia/page.tsx": {
+    "mtime": 1796468866.4858809,
+    "seen": 1796469365.1278255,
+    "ast_hash": "c030afec33ea64807b2df733e905ffd2",
+    "semantic_hash": ""
+  },
+  "content/room-pages.ts": {
+    "mtime": 1796467211.5612233,
+    "seen": 1796467283.7201102,
+    "ast_hash": "edab4724ba4e5e8b5c63b741137e2efd",
+    "semantic_hash": ""
+  },
+  "lib/catalog/room-page.test.ts": {
+    "mtime": 1796467256.8046932,
+    "seen": 1796467283.7201102,
+    "ast_hash": "a14b09464fe34f8e50f16b27aeca2864",
+    "semantic_hash": ""
+  },
+  "lib/catalog/room-page.ts": {
+    "mtime": 1796467090.4719675,
+    "seen": 1796467283.7201102,
+    "ast_hash": "b5a2a2ba6e7ac03e617ed3b04e564f80",
+    "semantic_hash": ""
+  },
+  "lib/catalog/rooms.test.ts": {
+    "mtime": 1796466815.9439285,
+    "seen": 1796467283.7201102,
+    "ast_hash": "e210a59a9680b73f867d6bca01c00c43",
+    "semantic_hash": ""
+  },
+  "lib/catalog/rooms.ts": {
+    "mtime": 1796466749.651365,
+    "seen": 1796467283.7201102,
+    "ast_hash": "6ccca28a64ae43897493922282418cf9",
+    "semantic_hash": ""
+  },
+  "visualizer/blender/house/fetch-assets.mjs": {
+    "mtime": 1796468596.132284,
+    "seen": 1796468804.2442813,
+    "ast_hash": "1b2f7f1baa106136c8fc76476368b03f",
+    "semantic_hash": ""
+  },
+  "visualizer/blender/house/textures.mjs": {
+    "mtime": 1796467099.627336,
+    "seen": 1796467283.7201102,
+    "ast_hash": "0ff60e256e20bdebfe0a6a99ecfb69cb",
+    "semantic_hash": ""
+  },
+  ".scratch/phase-5/spec.md": {
+    "mtime": 1796466585.4519293,
+    "seen": 1796467283.7201102,
+    "ast_hash": "9cbd92d7822a5433f791f310f85c7c08",
+    "semantic_hash": ""
+  },
+  "components/house3d/HouseBlock.tsx": {
+    "mtime": 1796468394.288235,
+    "seen": 1796468804.2442813,
+    "ast_hash": "9974aa87d317726c743ec927ec5d3a66",
+    "semantic_hash": ""
+  },
+  "components/house3d/HouseCanvas.tsx": {
+    "mtime": 1796468301.3273027,
+    "seen": 1796468804.2442813,
+    "ast_hash": "387b0bc356a3732db97d2a7be3a470e7",
+    "semantic_hash": ""
+  },
+  "content/house3d.ts": {
+    "mtime": 1796467969.344938,
+    "seen": 1796468804.2442813,
+    "ast_hash": "2f5c7a534db1ef3ce854e75c43ac08ac",
+    "semantic_hash": ""
+  },
+  "lib/house3d/floors.ts": {
+    "mtime": 1796467932.460303,
+    "seen": 1796468804.2442813,
+    "ast_hash": "f3b77ec26545e07cb6ec0f347146af73",
+    "semantic_hash": ""
+  },
+  "lib/house3d/plank-material.ts": {
+    "mtime": 1796467957.8264267,
+    "seen": 1796468804.2442813,
+    "ast_hash": "a163cdcca01b29abc6b023ac441e2b71",
+    "semantic_hash": ""
+  },
+  "lib/house3d/scene.ts": {
+    "mtime": 1796468811.4389832,
+    "seen": 1796469365.1278255,
+    "ast_hash": "c0111e3443b368d68b48d4d115e9982b",
+    "semantic_hash": ""
+  },
+  "lib/house3d/support.ts": {
+    "mtime": 1796467932.5446503,
+    "seen": 1796468804.2442813,
+    "ast_hash": "16311dea4fb53749b62a6428fb278d77",
+    "semantic_hash": ""
+  },
+  "lib/house3d/types.ts": {
+    "mtime": 1796467932.4100592,
+    "seen": 1796468804.2442813,
+    "ast_hash": "c77bb84d9909dbec9828aa29193e9292",
+    "semantic_hash": ""
+  },
+  "public/house/house.json": {
+    "mtime": 1796468422.5715196,
+    "seen": 1796468804.2442813,
+    "ast_hash": "4b2d859af066795b26d627c27880ae30",
+    "semantic_hash": ""
+  },
+  "visualizer/blender/house/compare.mjs": {
+    "mtime": 1796467448.139287,
+    "seen": 1796468804.2442813,
+    "ast_hash": "810b96d7fe9265aab7f203d546b7e9ed",
+    "semantic_hash": ""
+  },
+  "visualizer/blender/house/house.py": {
+    "mtime": 1796467895.561035,
+    "seen": 1796468804.2442813,
+    "ast_hash": "84dc648446f5e4b7fb8d216eff46929a",
+    "semantic_hash": ""
+  },
+  "visualizer/blender/house/optimize.mjs": {
+    "mtime": 1796467751.707813,
+    "seen": 1796468804.2442813,
+    "ast_hash": "e1e323c283ee1099b98ac5ef388aa84d",
+    "semantic_hash": ""
+  },
+  "docs/ASSETS.md": {
+    "mtime": 1796468673.0046391,
+    "seen": 1796468804.2442813,
+    "ast_hash": "093186a5cf05e7010160393620e82e3d",
+    "semantic_hash": ""
+  },
+  "docs/HOUSE3D.md": {
+    "mtime": 1796468729.1519403,
+    "seen": 1796468804.2442813,
+    "ast_hash": "7cf6c33e3cf77811b3f620cc80848fc9",
+    "semantic_hash": ""
+  },
+  "public/house/house.jpg": {
+    "mtime": 1796468620.5278382,
+    "seen": 1796468804.2442813,
+    "ast_hash": "069a50ff8e9a264458c1360b8af137f7",
+    "semantic_hash": ""
+  },
+  "public/house/rooms/banya.jpg": {
+    "mtime": 1796468577.568883,
+    "seen": 1796468804.2442813,
+    "ast_hash": "139d46ba154a823f5a482b6fae077382",
+    "semantic_hash": ""
+  },
+  "public/house/rooms/hol.jpg": {
+    "mtime": 1796468510.0951202,
+    "seen": 1796468804.2442813,
+    "ast_hash": "b7a92f7e4fb89263594c332e6334f0ef",
+    "semantic_hash": ""
+  },
+  "public/house/rooms/kabinet.jpg": {
+    "mtime": 1796468591.5776284,
+    "seen": 1796468804.2442813,
+    "ast_hash": "b5e10d4b34d131695403aa32860c0bac",
+    "semantic_hash": ""
+  },
+  "public/house/rooms/koridor.jpg": {
+    "mtime": 1796468543.9379728,
+    "seen": 1796468804.2442813,
+    "ast_hash": "fc287817a2d217a288f5d4b9104f7847",
+    "semantic_hash": ""
+  },
+  "public/house/rooms/kuhnya.jpg": {
+    "mtime": 1796468525.5721936,
+    "seen": 1796468804.2442813,
+    "ast_hash": "7694ac77de13e0a219c2e7affe9d7d39",
+    "semantic_hash": ""
+  },
+  "public/house/rooms/spalnya.jpg": {
+    "mtime": 1796468561.5138404,
+    "seen": 1796468804.2442813,
+    "ast_hash": "e9290f5d516cd2817d856476e9f19a9c",
+    "semantic_hash": ""
+  },
+  "public/house/rooms/terasa.jpg": {
+    "mtime": 1796468601.5322578,
+    "seen": 1796468804.2442813,
+    "ast_hash": "d10c1c114191a98f9f21b08c8dab82f0",
+    "semantic_hash": ""
+  },
+  ".scratch/phase-5/otchet.md": {
+    "mtime": 1796485443.868869,
+    "seen": 1796485470.9411323,
+    "ast_hash": "64d35f1d0c895eb3447d76f839344344",
+    "semantic_hash": ""
+  },
+  ".scratch/phase-6/issues/03-mostra-snimka-na-staya.md": {
+    "mtime": 1796469484.3261452,
+    "seen": 1796485470.9411323,
+    "ast_hash": "427a611047022db4e4f031939b7dbf9e",
+    "semantic_hash": ""
+  },
+  ".scratch/phase-6/issues/04-proverka-na-istinski-ustroystva.md": {
+    "mtime": 1796485447.1644137,
+    "seen": 1796485470.9411323,
+    "ast_hash": "20d7629f006aad517dbc6efcc7e419e1",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1796415118.8975677,
-    "seen": 1796415802.8809593,
-    "ast_hash": "ddc81225032b256d73248d464dfbb79c",
+    "mtime": 1796467575.039783,
+    "seen": 1796468804.2442813,
+    "ast_hash": "1c611e96a4393ac17eb7d7f3087ecf8a",
     "semantic_hash": ""
   }
 }

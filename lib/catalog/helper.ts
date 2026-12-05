@@ -5,8 +5,9 @@
  */
 import { durabilityLabels, moistureLabels, roomLabels, toneLabels } from "@/content/characteristics";
 import type { NeedId, ToneId } from "@/content/finder";
-import type { RoomId } from "@/content/rooms";
+import { type RoomId, roomTypeReason } from "@/content/rooms";
 import { recommendedRank, toneMatch } from "./query";
+import { roomFit, roomTier } from "./rooms";
 import type { Series } from "./types";
 
 export interface HelperAnswers {
@@ -20,10 +21,10 @@ type Check = { ok: "yes" | "no" | "unknown"; reason?: string; unknownLabel: stri
 function checksFor(s: Series, a: HelperAnswers): Check[] {
   const c = s.characteristics;
   const out: Check[] = [];
-  const rooms = c.rooms?.confident ? c.rooms.value : null;
+  const tier = roomTier(s, a.room);
   out.push({
-    ok: !rooms ? "unknown" : rooms.includes(a.room) ? "yes" : "no",
-    reason: `За ${roomLabels[a.room].toLowerCase()}`,
+    ok: roomFit(s, a.room),
+    reason: tier === "type" ? roomTypeReason(a.room) : `За ${roomLabels[a.room].toLowerCase()}`,
     unknownLabel: "за кои помещения е",
   });
   if (a.needs.includes("pets") || a.needs.includes("kids")) {
@@ -75,7 +76,10 @@ export function helperResults(all: Series[], a: HelperAnswers): { matches: Helpe
     if (!unknown.length) matches.push({ series: s, why, unknown, partial: false });
     else almost.push({ series: s, why, unknown, partial: unknown.length >= 2 || !why });
   }
+  // отбелязаните стаи — първи (Фаза 5), после подходящият вид
+  const tier = (x: HelperItem) => (roomTier(x.series, a.room) === "marked" ? 0 : 1);
   const rank = (x: HelperItem, y: HelperItem) => {
+    if (tier(x) !== tier(y)) return tier(x) - tier(y);
     const ra = recommendedRank(x.series);
     const rb = recommendedRank(y.series);
     for (let i = 0; i < ra.length; i++) if (ra[i] !== rb[i]) return ra[i] - rb[i];
