@@ -1,9 +1,6 @@
 /**
  * Решение за несигурните тонове от списъка за преглед (без ръчен преглед, указание на собственика 2026-12-04):
- *  1. AI по снимката, измерването (L, C) и името са съгласни → приема се („авто“).
- *  2. Името изрично казва цвета → името печели („по име“).
- *  3. Името мълчи, AI и измерването се разминават → поглед към снимката („по снимка“);
- *     ако и тогава не е ясно → „не знаем“.
+ *  снимката печели, името — само при неясна снимка (виж decideTone).
  */
 import type { Tone } from "./types";
 
@@ -66,12 +63,23 @@ export function offHue(note: string): boolean {
 }
 
 /**
- * offHue: „Natural/Nature“ в името често е име на колекция, не цвят („Ex Nature“ при зелен мокет, „iQ Natural“ при
- * тюркоазен под; самопроверка 2, 2026-12-05). Когато AI вижда цвят извън тоновете, такова име не печели и редът
- * отива към снимката. Изрично назован цвят (Grey, White, Black) печели и тогава.
+ * Правило на собственика (2026-12-05): **печели това, което се вижда на снимката; името — само ако снимката е неясна.**
+ *  1. AI и измерването са съгласни при близък план без колебание и без цвят извън тоновете → „авто“ (снимката е ясна).
+ *  2. Погледът на Claude Code към снимката (photo: тон) → „по снимка“.
+ *  3. Снимката е погледната и е неясна (photo: null) → името, ако изрично казва цвета → „по име“.
+ *     „Natural/Nature“ при зелено, синьо и т.н. е име на колекция, не цвят → не печели.
+ *  4. Снимката не е погледната (photo: undefined) → { tone: null, source: "photo" }: трябва поглед.
  */
-export function decideTone(x: { ai: Tone; measured: Tone | null; name: Tone | null; trusted?: boolean; offHue?: boolean }): { tone: Tone | null; source: ToneSource } {
-  if (x.name && !(x.name === "natural" && x.offHue)) return x.name === x.ai && x.name === x.measured ? { tone: x.name, source: "auto" } : { tone: x.name, source: "name" };
+export function decideTone(x: {
+  ai: Tone;
+  measured: Tone | null;
+  name: Tone | null;
+  trusted?: boolean;
+  offHue?: boolean;
+  photo?: Tone | null;
+}): { tone: Tone | null; source: ToneSource } {
   if (x.measured && x.ai === x.measured && x.trusted !== false && !x.offHue) return { tone: x.ai, source: "auto" };
+  if (x.photo) return { tone: x.photo, source: "photo" };
+  if (x.photo === null && x.name && !(x.name === "natural" && x.offHue)) return { tone: x.name, source: "name" };
   return { tone: null, source: "photo" };
 }

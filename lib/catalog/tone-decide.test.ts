@@ -47,25 +47,24 @@ describe("measuredTone", () => {
   });
 });
 
-describe("decideTone", () => {
-  it("AI, измерване и име са съгласни → авто", () => {
+describe("decideTone: снимката печели, името — само при неясна снимка", () => {
+  it("AI и измерването са съгласни (ясна снимка) → авто, с или без име", () => {
     expect(decideTone({ ai: "dark", measured: "dark", name: "dark" })).toEqual({ tone: "dark", source: "auto" });
-  });
-
-  it("AI и измерване са съгласни, името мълчи → авто", () => {
     expect(decideTone({ ai: "grey", measured: "grey", name: null })).toEqual({ tone: "grey", source: "auto" });
   });
 
-  it("името изрично казва цвета и се разминава → името печели", () => {
-    expect(decideTone({ ai: "light", measured: "light", name: "white" })).toEqual({ tone: "white", source: "name" });
-    expect(decideTone({ ai: "light", measured: "grey", name: "dark" })).toEqual({ tone: "dark", source: "name" });
+  it("ясната снимка печели пред името („Oak White“, който изглежда естествен)", () => {
+    expect(decideTone({ ai: "light", measured: "light", name: "white" })).toEqual({ tone: "light", source: "auto" });
+    expect(decideTone({ ai: "white", measured: "light", name: "white", photo: "natural" })).toEqual({ tone: "natural", source: "photo" });
   });
 
-  it("името е съгласно само с едното → по име", () => {
-    expect(decideTone({ ai: "natural", measured: "light", name: "natural" })).toEqual({ tone: "natural", source: "name" });
+  it("снимката е погледната и е неясна → името, ако изрично казва цвета", () => {
+    expect(decideTone({ ai: "light", measured: "grey", name: "dark", photo: null })).toEqual({ tone: "dark", source: "name" });
+    expect(decideTone({ ai: "light", measured: "grey", name: null, photo: null })).toEqual({ tone: null, source: "photo" });
   });
 
-  it("името мълчи, AI и измерването се разминават → снимката", () => {
+  it("разминаване и снимката още не е погледната → трябва поглед", () => {
+    expect(decideTone({ ai: "light", measured: "grey", name: "white" })).toEqual({ tone: null, source: "photo" });
     expect(decideTone({ ai: "light", measured: "grey", name: null })).toEqual({ tone: null, source: "photo" });
   });
 });
@@ -107,12 +106,12 @@ describe("offHue: името не печели, когато AI вижда цв�
   it("зелен мокет „Ex Nature“ → не „естествен“, а към снимката", () => {
     const note = "AI по снимката: зелен мокет (измерено: dark — L 38 · C 20)";
     expect(offHue(note)).toBe(true);
-    expect(decideTone({ ai: "dark", measured: "dark", name: "natural", offHue: offHue(note) })).toEqual({ tone: null, source: "photo" });
+    expect(decideTone({ ai: "dark", measured: "dark", name: "natural", offHue: offHue(note), photo: null })).toEqual({ tone: null, source: "photo" });
   });
 
   it("изрично назован цвят печели и при нюанс („Smokey Grey“, сиво-син панел)", () => {
     const note = "AI по снимката: тъмна сиво-синя (измерено: grey — L 45)";
-    expect(decideTone({ ai: "dark", measured: "grey", name: "grey", offHue: offHue(note) })).toEqual({ tone: "grey", source: "name" });
+    expect(decideTone({ ai: "dark", measured: "grey", name: "grey", offHue: offHue(note), photo: null })).toEqual({ tone: "grey", source: "name" });
   });
 
   it("обикновен дъб → името печели", () => {

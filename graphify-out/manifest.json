@@ -258,9 +258,9 @@
     "semantic_hash": ""
   },
   "DECISIONS.md": {
-    "mtime": 1796465537.542792,
-    "seen": 1796465612.4128675,
-    "ast_hash": "1f6ac2f081917829e7deea39048dd52e",
+    "mtime": 1796466137.1169374,
+    "seen": 1796466210.2791119,
+    "ast_hash": "854516a0729b4632047bd5e32489cee5",
     "semantic_hash": ""
   },
   "DESIGN.md": {
@@ -294,9 +294,9 @@
     "semantic_hash": ""
   },
   "docs/DATA.md": {
-    "mtime": 1796465537.5386996,
-    "seen": 1796465612.4128675,
-    "ast_hash": "c4a4afe1823e6fb47a40ff6671ef96ec",
+    "mtime": 1796466146.580145,
+    "seen": 1796466210.2791119,
+    "ast_hash": "b53332e8c5bfd14f6ea3f2439c22ca7b",
     "semantic_hash": ""
   },
   "_start/images/categories-sprite-5x1.jpg": {
@@ -738,15 +738,15 @@
     "semantic_hash": ""
   },
   "data/catalog-report.json": {
-    "mtime": 1796465448.6460567,
-    "seen": 1796465612.4128675,
+    "mtime": 1796466046.4642773,
+    "seen": 1796466210.2791119,
     "ast_hash": "bb8ef4793be47f658b7c686a1d8da78e",
     "semantic_hash": ""
   },
   "data/catalog.json": {
-    "mtime": 1796465448.639492,
-    "seen": 1796465612.4128675,
-    "ast_hash": "552c5ab0d66d1f160a0598599c548228",
+    "mtime": 1796466046.4603264,
+    "seen": 1796466210.2791119,
+    "ast_hash": "8b0b2454719ea7d36e5717fca67b6b98",
     "semantic_hash": ""
   },
   "data/enrichment/batches/series-011.json": {
@@ -2256,33 +2256,51 @@
     "semantic_hash": ""
   },
   "data/review/tone-photo.json": {
-    "mtime": 1796465082.7004519,
-    "seen": 1796465612.4128675,
-    "ast_hash": "d2f3f4b89dc0dab041db74f34286fac1",
+    "mtime": 1796466033.2745502,
+    "seen": 1796466210.2791119,
+    "ast_hash": "2b700015197f7110f0e47178ec3986d6",
     "semantic_hash": ""
   },
   "lib/catalog/tone-decide.test.ts": {
-    "mtime": 1796465126.749192,
-    "seen": 1796465612.4128675,
-    "ast_hash": "7d7b1432b03c30cfb132ec5198dad2e7",
+    "mtime": 1796465767.562551,
+    "seen": 1796466210.2791119,
+    "ast_hash": "a467dfd1311e2e7c83917a4797f63183",
     "semantic_hash": ""
   },
   "lib/catalog/tone-decide.ts": {
-    "mtime": 1796465380.7905853,
-    "seen": 1796465612.4128675,
-    "ast_hash": "8704980f94aa71d334b95e852549c189",
+    "mtime": 1796465749.3574595,
+    "seen": 1796466210.2791119,
+    "ast_hash": "7107676d705b3759937dab7d6435ecc6",
     "semantic_hash": ""
   },
   "scripts/decide-review.ts": {
-    "mtime": 1796465076.555967,
-    "seen": 1796465612.4128675,
-    "ast_hash": "9aab82ffda0d3bf1ead83d7f9ae4e36b",
+    "mtime": 1796465803.4275107,
+    "seen": 1796466210.2791119,
+    "ast_hash": "4781e2dadce3d483b8c9b738fe258627",
     "semantic_hash": ""
   },
   ".scratch/review-antigravity/otchet.md": {
     "mtime": 1796415896.8586512,
     "seen": 1796465612.4128675,
     "ast_hash": "4dfcf8224617fad0d661fd6649955259",
+    "semantic_hash": ""
+  },
+  ".scratch/phase-6/issues/01-snimki-s-nadpisi.md": {
+    "mtime": 1796466113.8178835,
+    "seen": 1796466210.2791119,
+    "ast_hash": "09bb69a817f452a3d2a4e958c8aff2d2",
+    "semantic_hash": ""
+  },
+  ".scratch/phase-6/issues/02-snimka-na-drug-cvyat.md": {
+    "mtime": 1796466146.5888362,
+    "seen": 1796466210.2791119,
+    "ast_hash": "ed5e4651bd4b0a60573e5745ee847db5",
+    "semantic_hash": ""
+  },
+  ".scratch/review-decide/otchet.md": {
+    "mtime": 1796466164.67813,
+    "seen": 1796466210.2791119,
+    "ast_hash": "e192f87209838b709c3bad4c64f4d603",
     "semantic_hash": ""
   },
   "package-lock.json": {

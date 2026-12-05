@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-05T10:10:48.303Z",
+ "builtAt": "2026-12-05T10:20:46.165Z",
  "series": [
   {
    "id": "series-balterio-vitality-jumbo-aqua",
@@ -1237,9 +1237,10 @@
       "note": "214 мм"
      },
      "tone": {
-      "value": "dark",
+      "value": "natural",
       "source": "review",
-      "confident": true
+      "confident": true,
+      "note": "AI по снимката: кафяво-сив дъб (измерено: natural — L 58.5 · C 15.6 · разсейване 15 · квадрати 5)"
      }
     }
    ],
@@ -7610,9 +7611,10 @@
       "note": "3S"
      },
      "tone": {
-      "value": "white",
+      "value": "natural",
       "source": "review",
-      "confident": true
+      "confident": true,
+      "note": "AI по снимката: дъб, не е бял въпреки името (измерено: natural — L 64.2 · C 24 · разсейване 17 · квадрати 5)"
      }
     },
     {
@@ -32201,9 +32203,10 @@
      },
      "lead": "SANTERO R4 от серията Stone Touch на MURSO е стенен панел, който имитира естествена скала.",
      "tone": {
-      "value": "white",
+      "value": "grey",
       "source": "review",
-      "confident": true
+      "confident": true,
+      "note": "AI по снимката: стена тъмно сиво-кафява, не бяла — възможно различна снимка (измерено: natural — L 46 · C 11 · разсейване 60 · квадрати 41)"
      }
     },
     {
@@ -42639,9 +42642,10 @@
       "note": "Рибена кост"
      },
      "tone": {
-      "value": "grey",
+      "value": "light",
       "source": "review",
-      "confident": true
+      "confident": true,
+      "note": "AI по снимката: стая — подът е светъл бежов дъб рибена кост; името казва опушено сиво (измерено: natural — L 56.1 · C 27.3 · разсейване 40 · квадрати 14)"
      }
     },
     {
@@ -42846,9 +42850,10 @@
      },
      "lead": "Двуслоен паркет Kährs от европейски дъб – подбран клас AB с умерени цветови разлики и малко чепове.",
      "tone": {
-      "value": "white",
+      "value": "light",
       "source": "review",
-      "confident": true
+      "confident": true,
+      "note": "AI по снимката: светъл дъб в детска стая; името казва бял (измерено: grey — L 63 · C 5.2 · разсейване 60)"
      }
     }
    ],
@@ -54096,9 +54101,10 @@
       "note": "140 мм"
      },
      "tone": {
-      "value": "white",
+      "value": "light",
       "source": "review",
-      "confident": true
+      "confident": true,
+      "note": "AI по снимката: много светъл дъб; името казва бял, снимката е бледо бежова (измерено: light — L 79 · C 12 · разсейване 13)"
      }
     }
    ],
@@ -56959,9 +56965,10 @@
       "note": "246 мм"
      },
      "tone": {
-      "value": "white",
+      "value": "natural",
       "source": "review",
-      "confident": true
+      "confident": true,
+      "note": "AI по снимката: името казва бял, снимката е златист среден дъб — възможно грешна снимка (измерено: natural — L 69.8 · C 28.7 · разсейване 17)"
      }
     }
    ],
@@ -57182,7 +57189,7 @@
       "note": "188 мм"
      },
      "tone": {
-      "value": "white",
+      "value": "natural",
       "source": "review",
       "confident": true
      }
@@ -57737,9 +57744,10 @@
       "note": "188 мм"
      },
      "tone": {
-      "value": "white",
+      "value": "natural",
       "source": "review",
-      "confident": true
+      "confident": true,
+      "note": "AI по снимката: розово-бежов дъб, между светъл и среден (измерено: natural — L 62.8 · C 21.6 · разсейване 16 · квадрати 7)"
      }
     }
    ],
