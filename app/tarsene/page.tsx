@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { SeriesCard } from "@/components/catalog/SeriesCard";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -13,6 +14,8 @@ import { catalog } from "@/lib/catalog";
 import { cardVariant, countText, PAGE_SIZE } from "@/lib/catalog/query";
 import { CategoryTree, sectionBySlug, seriesHref } from "@/lib/catalog/routes";
 import { groupBySection, searchSeries } from "@/lib/catalog/search";
+import { exactProduct } from "@/lib/catalog/exact-search";
+import { discoveryHref, spokenDiscovery } from "@/lib/catalog/discovery";
 import type { Series } from "@/lib/catalog/types";
 
 type Params = Record<string, string | string[] | undefined>;
@@ -41,12 +44,17 @@ export default async function SearchPage({ searchParams }: Props) {
   const page = Math.max(1, Math.min(100, Number(one(params.stranitsa)) || 1));
 
   const tree = new CategoryTree(await catalog.categories());
+  const series = q ? await catalog.listSeries() : [];
+  const exact = q ? exactProduct(series, q) : undefined;
+  if (exact) redirect(seriesHref(exact.series, tree, exact.variant));
+  const intent = !section && spokenDiscovery(q);
+  if (intent) redirect(discoveryHref(intent));
   const categoryNames = (s: Series) => {
     const out: string[] = [];
     for (let c = tree.get(s.categoryId); c; c = c.parentId ? tree.get(c.parentId) : undefined) out.push(c.name);
     return out;
   };
-  const hits = q ? searchSeries(await catalog.listSeries(), q, categoryNames) : [];
+  const hits = q ? searchSeries(series, q, categoryNames) : [];
   const groups = groupBySection(hits);
   const href = (change: { razdel?: SectionId; stranitsa?: number }) => {
     const p = new URLSearchParams({ q });
@@ -112,6 +120,7 @@ export default async function SearchPage({ searchParams }: Props) {
                 <Link className="btn btn-p" href={showroomHref}>
                   <PinIcon /> {t.none.showroom}
                 </Link>
+                <Link className="btn btn-o" href="/pomoshtnik">Намерете по стая</Link>
                 <a className="btn btn-o" href={actions.phone.href}>
                   <PhoneIcon /> {site.phone.display}
                 </a>

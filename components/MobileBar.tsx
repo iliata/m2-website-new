@@ -40,7 +40,19 @@ export function MobileBar() {
       }
       setFormOnScreen(visible.size > 0);
     });
-    const watch = () => document.querySelectorAll("[data-bar-hide]").forEach((el) => io.observe(el));
+    let observed = new Set<Element>();
+    const watch = () => {
+      const current = new Set(document.querySelectorAll("[data-bar-hide]"));
+      let removedVisible = false;
+      for (const el of observed) {
+        if (current.has(el)) continue;
+        io.unobserve(el);
+        if (visible.delete(el)) removedVisible = true;
+      }
+      for (const el of current) if (!observed.has(el)) io.observe(el);
+      observed = current;
+      if (removedVisible) setFormOnScreen(visible.size > 0);
+    };
     watch();
     const mo = new MutationObserver(watch);
     mo.observe(document.body, { childList: true, subtree: true });
@@ -57,7 +69,7 @@ export function MobileBar() {
   const hidden = typing || formOnScreen;
   return (
     <nav aria-label={mobileBar.label} className="m-bar" data-hidden={hidden ? "" : undefined} inert={hidden}>
-      <Link href={mobileBar.showroom.href} className="btn btn-p">
+      <Link prefetch={false} href={mobileBar.showroom.href} className="btn btn-p">
         <PinIcon /> {mobileBar.showroom.label}
       </Link>
       <a href={site.phone.href} className="btn btn-o">

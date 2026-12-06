@@ -1,147 +1,138 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { SeriesCard } from "@/components/catalog/SeriesCard";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { Finder } from "@/components/home/Finder";
-import { ArrowIcon, PhoneIcon } from "@/components/icons";
-import { accessoryCategories, catalogText, helperText } from "@/content/catalog";
-import { actions, site } from "@/content/site";
+import { InteriorPage } from "@/components/retail/InteriorPage";
+import { CompareButton, CompareTray } from "@/components/catalog/CompareControls";
+import { ArrowIcon, SearchIcon } from "@/components/icons";
+import { rooms } from "@/content/rooms";
 import { catalog } from "@/lib/catalog";
-import { helperResults } from "@/lib/catalog/helper";
-import { cardVariant, PAGE_SIZE } from "@/lib/catalog/query";
+import { budgetsForKind, catalogLink, discoveryHref, discoveryKinds, discoveryMaterial, discoveryName, discoverySize, kindsForRoom, looks, looksForKind, parseDiscovery, shortlist } from "@/lib/catalog/discovery";
+import { priceText, variantName } from "@/lib/catalog/query";
 import { CategoryTree, seriesHref } from "@/lib/catalog/routes";
-import { finderSummary, parseFinder } from "@/lib/finder";
+import { visualizerFloors } from "@/lib/catalog/visualizer";
+import { studioSurface } from "@/lib/visualizer/studio-catalog";
+import "@/styles/discovery.css";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 export const metadata: Metadata = {
-  title: `${helperText.title} — ${site.name}`,
-  description: helperText.lead,
+  title: "Намерете подходящи продукти | М2 Флорингс",
+  description: "Изберете помещение и вижте кратък подбор на продукти за вашия ремонт.",
   alternates: { canonical: "/pomoshtnik" },
 };
 
-/** Помощникът за избор (решение 12, Фаза 3): подходящите подове с ред „защо“, под 6 — „Почти подходящи“. */
-export default async function HelperPage({ searchParams }: Props) {
-  const params = await searchParams;
-  const answers = parseFinder(params);
-  const page = Math.max(1, Math.min(50, Number(params.stranitsa) || 1));
-  // „Почти подходящи“ имат свои страници (преглед В4: показват се винаги, нищо не изчезва)
-  const almostPage = Math.max(1, Math.min(200, Number(params.oshte) || 1));
-  const tree = new CategoryTree(await catalog.categories());
-  let result: ReturnType<typeof helperResults> | null = null;
-  if (answers) {
-    // терасата → декинг и трева; другите стаи → подовете без аксесоарите
-    const pool = await catalog.listSeries({ sectionId: answers.room === "terasa" ? "outdoor" : "floors" });
-    result = helperResults(
-      pool.filter((s) => !accessoryCategories.includes(tree.root(s.categoryId)?.slug ?? "")),
-      answers,
-    );
-  }
-  const shown = result?.matches.slice(0, page * PAGE_SIZE) ?? [];
-  const keep = (skip: string) => new URLSearchParams(Object.entries(params).flatMap(([k, v]) => (typeof v === "string" && k !== skip ? [[k, v]] : [])));
-  const moreParams = keep("stranitsa");
-  moreParams.set("stranitsa", String(page + 1));
-  const almostShown = result?.almost.slice(0, almostPage * PAGE_SIZE) ?? [];
-  const almostParams = keep("oshte");
-  almostParams.set("oshte", String(almostPage + 1));
+const featuredRooms = ["banya", "hol", "kuhnya", "spalnya", "koridor", "terasa", "kabinet"];
 
-  return (
-    <>
-      <div className="wrap pb-hero-top pt-hero-top">
-        <Header />
-      </div>
-      <main id="main">
-        <section className="wrap mt-9 flex flex-wrap items-end justify-between gap-x-14 gap-y-5">
-          <div className="flex flex-col gap-3.5">
-            <nav aria-label="Път" className="flex flex-wrap items-center gap-2 text-small text-fg-secondary">
-              <Link className="lnk font-normal" href="/">
-                {catalogText.breadcrumbHome}
-              </Link>
-              <span aria-hidden="true">›</span>
-              <span aria-current="page">{helperText.title}</span>
-            </nav>
-            <h1 className="up text-page-title">{helperText.title}</h1>
+export default async function DiscoveryPage({ searchParams }: Props) {
+  const choice = parseDiscovery(await searchParams);
+  const { room, kind } = choice;
+  const roomName = rooms.find((item) => item.id === room)?.label;
+  const ready = room && kind
+    ? await Promise.all([catalog.listSeries(), catalog.categories(), kind === "floors" ? visualizerFloors() : []])
+    : undefined;
+  const tree = ready ? new CategoryTree(ready[1]) : undefined;
+  const floorIds = new Set(ready?.[2].map(({ variant }) => variant.id));
+  const result = ready && tree ? shortlist(ready[0], tree, choice, floorIds) : undefined;
+
+  return <InteriorPage title={kind ? "Вашият подбор" : room ? "Какво искате да смените?" : "За коя стая избирате?"} eyebrow="Помощник за избор">
+    <div className="discovery">
+      <nav className="discovery-steps" aria-label="Стъпки в помощника">
+        <Link href="/pomoshtnik" aria-current={!room ? "step" : undefined}>Стая{roomName && <span>{roomName}</span>}</Link>
+        {room
+          ? <Link href={discoveryHref({ room })} aria-current={!kind ? "step" : undefined}>Какво търсите{kind && <span>{discoveryKinds[kind].label}</span>}</Link>
+          : <span>Какво търсите</span>}
+        <span aria-current={kind ? "step" : undefined}>Подбор</span>
+      </nav>
+
+      {!room && <>
+        <p className="discovery-intro">Изберете стаята и какво ще сменяте. Ще ви покажем кратък списък, с който да започнете.</p>
+        <div className="discovery-choices discovery-rooms">
+          {featuredRooms.map((id) => {
+            const item = rooms.find((entry) => entry.id === id)!;
+            return <Link key={item.id} className="discovery-choice" href={discoveryHref({ room: item.id })}>
+              <span className="discovery-choice-image"><Image fill src={`/house/rooms/${item.id}.jpg`} alt="" sizes="(max-width: 700px) 48vw, 25vw" /></span>
+              <strong>{item.label}</strong><ArrowIcon />
+            </Link>;
+          })}
+        </div>
+      </>}
+
+      {room && !kind && <>
+        <p className="discovery-intro">Изберете един вид продукт. Можете да се върнете за друг избор от същата стая.</p>
+        <div className="discovery-choices">
+          {kindsForRoom(room).map((id) => {
+            const item = discoveryKinds[id];
+            return <Link key={id} href={discoveryHref({ room, kind: id })} className="discovery-choice discovery-kind">
+              <strong>{item.label}</strong><ArrowIcon /><small>{item.note}</small>
+            </Link>;
+          })}
+        </div>
+      </>}
+
+      {room && kind && result && tree && <>
+        {looksForKind(kind).length > 0 && <section aria-labelledby="discovery-preferences" className="discovery-filters">
+          <h2 id="discovery-preferences">Уточнете избора <small>по желание</small></h2>
+          {looksForKind(kind).length > 0 && <nav aria-label="Външен вид">
+            <Link href={discoveryHref({ ...choice, look: undefined })} aria-current={!choice.look ? "true" : undefined}>Всички тонове</Link>
+            {looksForKind(kind).map((id) => <Link key={id} href={discoveryHref({ ...choice, look: id })} aria-current={choice.look === id ? "true" : undefined}>
+              <span aria-hidden="true" style={{ backgroundColor: looks[id].swatch }} />{looks[id].label}
+            </Link>)}
+          </nav>}
+          <details className="discovery-more-filters" open={!!choice.budget || choice.needs.length > 0}>
+            <summary>{kind === "floors" ? "Бюджет и условия в стаята" : "Бюджет"}</summary>
+          {budgetsForKind(kind).length > 0 && <nav aria-label="Бюджет на квадратен метър">
+            <Link href={discoveryHref({ ...choice, budget: undefined })} aria-current={!choice.budget ? "true" : undefined}>Всяка цена</Link>
+            {budgetsForKind(kind).map((budget) => <Link key={budget} href={discoveryHref({ ...choice, budget })} aria-current={choice.budget === budget ? "true" : undefined}>До {budget} €/м²</Link>)}
+          </nav>}
+          {kind === "floors" && <nav aria-label="Условия в стаята">
+            <Link href={discoveryHref({ ...choice, needs: choice.needs.includes("heating") ? choice.needs.filter((need) => need !== "heating") : [...choice.needs, "heating"] })} aria-current={choice.needs.includes("heating") ? "true" : undefined}>Имам подово отопление</Link>
+            <Link href={discoveryHref({ ...choice, needs: choice.needs.includes("water") ? choice.needs.filter((need) => need !== "water") : [...choice.needs, "water"] })} aria-current={choice.needs.includes("water") ? "true" : undefined}>Има влага</Link>
+            {choice.needs.length > 0 && <Link href={discoveryHref({ ...choice, needs: [] })}>Махнете условията</Link>}
+          </nav>}
+          </details>
+        </section>}
+
+        <section aria-labelledby="discovery-results" className="discovery-results">
+          <div className="discovery-heading">
+            <div><h2 id="discovery-results">{result.items.length ? `${result.items.length} предложения за начало` : "Няма потвърдени предложения за този избор"}</h2>
+              {result.items.length > 0 && <p>{roomName} · {discoveryKinds[kind].label}{choice.look ? ` · ${looks[choice.look].label}` : ""}{choice.budget ? ` · До ${choice.budget} €/м²` : ""}</p>}</div>
+            <Link href={catalogLink(choice)} className="m2-text-link">Към подробния каталог <ArrowIcon /></Link>
           </div>
-          <p className="up d1 max-w-measure-lg text-fg-secondary">{helperText.lead}</p>
+          {result.items.length ? <div className="discovery-results-grid">
+            {result.items.map(({ series, variant, why }, index) => {
+              const href = seriesHref(series, tree, variant);
+              const name = variantName(series, variant);
+              const context = [kind === "floors" && discoveryMaterial(series), discoverySize(series, variant, kind)].filter(Boolean).join(" · ");
+              const surface = studioSurface(variant, tree.root(series.categoryId)?.id ?? "", floorIds.has(variant.id));
+              return <article className="discovery-result" key={series.id} data-kind={kind}>
+                <Link href={href} className="discovery-result-photo" aria-label={name}>
+                  {variant.images[0] ? <Image fill src={variant.images[0]} alt="" loading={index < 2 ? "eager" : "lazy"} sizes="(max-width: 700px) 47vw, 25vw" /> : <span>Снимка при запитване</span>}
+                </Link>
+                <div className="discovery-result-copy">
+                  <h3><Link href={href}>{discoveryName(series, variant, kind)}</Link></h3>
+                  <strong>{variant.price ? priceText(variant.price) : "Цена при запитване"}</strong>
+                  {context && <p>{context}</p>}
+                  <p>{why.join(" · ")}</p>
+                  <CompareButton kind={kind} id={variant.id} name={name} />
+                  {surface && <Link className="discovery-try" href={`/vizualizator?material=${variant.id}#snimka`}>Пробвайте на снимка <ArrowIcon /></Link>}
+                </div>
+              </article>;
+            })}
+          </div> : <div className="discovery-empty">
+            <p>За тези условия данните са ограничени. Премахнете уточнение или прегледайте каталога и попитайте за точния модел.</p>
+            <Link className="btn btn-p" href={discoveryHref({ room, kind })}>Покажете без уточнения</Link>
+          </div>}
         </section>
+      </>}
 
-        <Finder initial={answers ?? undefined} onPage />
-
-        <section className="wrap mt-16" aria-live="polite">
-          {!answers || !result ? (
-            <p className="text-fg-secondary">{helperText.start}</p>
-          ) : (
-            <>
-              <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-                <div className="flex flex-col gap-2">
-                  <h2 className="h2">{helperText.results}</h2>
-                  <p className="text-fg-secondary">
-                    {helperText.summary} <span className="text-fg">{finderSummary(answers)}</span> · {helperText.resultsNote(result.matches.length)}
-                  </p>
-                </div>
-              </div>
-              {shown.length > 0 ? (
-                <div className="grid-catalog gap-x-6 gap-y-11 max-sm:gap-x-4 max-sm:gap-y-8">
-                  {shown.map(({ series, why }, i) => {
-                    const v = cardVariant(series, answers.tone);
-                    return <SeriesCard key={series.id} series={series} variant={v} href={seriesHref(series, tree, v)} reason={{ text: why, sure: true }} priority={i < 4} />;
-                  })}
-                </div>
-              ) : (
-                <div className="flex flex-col items-center gap-4 rounded-hero bg-wine-soft px-6 py-18 text-center">
-                  <p className="text-panel">{helperText.none}</p>
-                  <p className="max-w-measure-xl text-fg-secondary">{helperText.noneText}</p>
-                  <div className="flex flex-wrap justify-center gap-3">
-                    <a className="btn btn-p" href={actions.phone.href}>
-                      <PhoneIcon /> {site.phone.display}
-                    </a>
-                  </div>
-                </div>
-              )}
-              {result.matches.length > shown.length && (
-                <div className="mt-12 flex justify-center">
-                  <Link className="btn btn-o" href={`/pomoshtnik?${moreParams}`} scroll={false}>
-                    {helperText.more} <ArrowIcon />
-                  </Link>
-                </div>
-              )}
-
-              {result.almost.length > 0 && (
-                <div className="mt-24">
-                  <div className="mb-10 flex flex-col gap-2">
-                    <h2 className="h2">{helperText.almost}</h2>
-                    <p className="max-w-measure-xl text-fg-secondary">{helperText.almostNote}</p>
-                  </div>
-                  <div className="grid-catalog gap-x-6 gap-y-11 max-sm:gap-x-4 max-sm:gap-y-8">
-                    {almostShown.map(({ series, unknown, partial }) => {
-                      const v = cardVariant(series, answers.tone);
-                      return (
-                        <SeriesCard
-                          key={series.id}
-                          series={series}
-                          variant={v}
-                          href={seriesHref(series, tree, v)}
-                          reason={{ text: helperText.unknown(unknown), sure: false }}
-                          unknownNote={partial ? catalogText.partialTag : undefined}
-                        />
-                      );
-                    })}
-                  </div>
-                  {result.almost.length > almostShown.length && (
-                    <div className="mt-12 flex justify-center">
-                      <Link className="btn btn-o" href={`/pomoshtnik?${almostParams}`} scroll={false}>
-                        {helperText.more} <ArrowIcon />
-                      </Link>
-                    </div>
-                  )}
-                </div>
-              )}
-            </>
-          )}
-        </section>
-      </main>
-      <Footer />
-    </>
-  );
+      <div className="discovery-expert">
+        <div><h2>Знаете модела или кода?</h2><p>Потърсете го в целия каталог.</p></div>
+        <form className="m2-inline-search" action="/tarsene" role="search">
+          <input type="search" name="q" required aria-label="Код или име на продукт" placeholder="Например: продуктов код" />
+          <button type="submit" aria-label="Търсете"><SearchIcon /></button>
+        </form>
+      </div>
+      <CompareTray returnTo={discoveryHref(choice)} />
+    </div>
+  </InteriorPage>;
 }

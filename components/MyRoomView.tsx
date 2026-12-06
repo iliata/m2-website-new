@@ -10,7 +10,7 @@ import { InquiryFields } from "@/components/InquiryFields";
 import { inquiryText, myRoomText as t } from "@/content/my-room";
 import { myRoom, useMyRoom } from "@/lib/my-room";
 
-export function MyRoomView({ live, projectId }: { live: boolean; projectId?: string }) {
+export function MyRoomView({ live, projectId, attachPreview = false }: { live: boolean; projectId?: string; attachPreview?: boolean }) {
   const { products, pictures } = useMyRoom();
   const empty = !products.length && !pictures.length;
 
@@ -84,6 +84,7 @@ export function MyRoomView({ live, projectId }: { live: boolean; projectId?: str
                   <p className="text-small text-fg-secondary">{pic.room}</p>
                 </div>
                 <div className="flex flex-wrap gap-4 text-small">
+                  {pic.editable && <Link prefetch={false} href={`/vizualizator?proekt=${encodeURIComponent(pic.id)}#snimka`} className="font-medium underline hover:text-wine">Отворете проекта</Link>}
                   <a href={pic.src} download={`m2-${pic.id}.jpg`} className="font-medium underline hover:text-wine">
                     {t.download}
                   </a>
@@ -97,7 +98,10 @@ export function MyRoomView({ live, projectId }: { live: boolean; projectId?: str
                       {pic.floor.split(",")[0]}
                     </Link>
                   )}
-                  <button type="button" className="text-fg-secondary underline hover:text-wine" onClick={() => myRoom.removePicture(pic.id)}>
+                  <button type="button" className="text-fg-secondary underline hover:text-wine" onClick={() => {
+                    myRoom.removePicture(pic.id);
+                    if (pic.editable) void import("@/lib/visualizer/projects").then(({ deleteProject }) => deleteProject(pic.id)).catch(() => undefined);
+                  }}>
                     {t.remove}
                   </button>
                 </div>
@@ -114,7 +118,7 @@ export function MyRoomView({ live, projectId }: { live: boolean; projectId?: str
             <p className="text-fg-secondary">{inquiryText.lead}</p>
           </div>
           <div className="flex-[2_1_var(--m2-basis-480)]">
-            <InquiryFields products={formProducts} live={live} pictures={inquiryPictures.map((p) => p.src)} />
+            <InquiryFields key={project?.id ?? "all"} products={formProducts} live={live} pictures={inquiryPictures.map((p) => p.src)} attachByDefault={!!project && attachPreview} />
           </div>
         </div>
       </section>

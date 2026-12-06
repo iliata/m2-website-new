@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/icons";
+import { EditorialImage } from "@/components/retail/EditorialImage";
 import { priceText, variantName } from "@/lib/catalog/query";
 import { type CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import type { Pick } from "@/lib/catalog/showcase";
@@ -9,9 +9,9 @@ export function ProductEdit({ picks, tree }: { picks: Pick[]; tree: CategoryTree
   return (
     <div className="m2-edit-grid">
       {picks.map(({ series, variant }) => (
-        <Link key={variant.id} href={seriesHref(series, tree, variant)} className="m2-edit-item">
+        <Link prefetch={false} key={variant.id} href={seriesHref(series, tree, variant)} className="m2-edit-item">
           <div className="m2-edit-photo">
-            {variant.images[0] && <Image src={variant.images[0]} alt="" fill sizes="(max-width: 680px) 50vw, 24vw" />}
+            {variant.images[0] && <EditorialImage src={variant.images[0]} alt="" sizes="(max-width: 680px) 46vw, 24vw" />}
             {variant.isPromo && <span className="m2-offer-mark">Промоция</span>}
           </div>
           <div className="m2-edit-detail">

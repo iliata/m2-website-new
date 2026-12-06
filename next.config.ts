@@ -13,7 +13,8 @@ const nextConfig: NextConfig = {
   // към друг адрес и 3D къщата не тръгва. Важи само за `next dev`, не и за сайта на живо.
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
+    qualities: [60, 65, 75],
     remotePatterns: [{ protocol: "https", hostname: "m2-bg.com", pathname: "/img/**" }],
   },
 };

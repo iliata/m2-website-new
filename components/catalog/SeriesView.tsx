@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { HeartButton } from "@/components/HeartButton";
+import { CompareButton, CompareTray } from "@/components/catalog/CompareControls";
 import { SectionHead } from "@/components/home/SectionHead";
 import { CheckIcon, CubeIcon, PinIcon } from "@/components/icons";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -15,6 +16,9 @@ import { catalogText, seriesText } from "@/content/catalog";
 import { durabilityLabels, materialLabels, moistureLabels, plankKindLabels, roomLabels, toneLabels, yesNo } from "@/content/characteristics";
 import { site } from "@/content/site";
 import { cleanDescription, leadSentence } from "@/lib/catalog/description";
+import { discoveryHref, discoveryKind, kindsForRoom } from "@/lib/catalog/discovery";
+import { doorPortrait, presentationFacts, presentationFormat, productLayout, productLayouts } from "@/lib/catalog/presentation";
+import { roomsOf } from "@/lib/catalog/rooms";
 import { cardVariant, collectionSlug, money, priceText, toneOf, variantName } from "@/lib/catalog/query";
 import { categoryHref, type CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import type { Category, Series, Variant } from "@/lib/catalog/types";
@@ -22,9 +26,8 @@ import { absoluteUrl, breadcrumbLd, productLd } from "@/lib/seo";
 import { InquiryForm } from "./InquiryForm";
 import { studioSurface } from "@/lib/visualizer/studio-catalog";
 import { SeriesCard } from "./SeriesCard";
-
-/** Снимките на предмети (врати, смесители) не се режат; подовете и стените — запълват квадрата */
-const containImages = (s: Series) => ["doors", "bath", "pro"].includes(s.sectionId);
+import "@/styles/discovery.css";
+import "@/styles/product-presentation.css";
 
 const n = (x: number) => String(x).replace(".", ",");
 
@@ -105,10 +108,12 @@ export function SeriesView({
   sectionSeries,
   visualizerReady,
   inquiryLive,
+  patternOpen,
 }: {
   /** подът минава прага на визуализатора → бутон „Виж в моята стая“ (решение 4) */
   visualizerReady: boolean;
   inquiryLive: boolean;
+  patternOpen?: boolean;
   section: SectionConfig;
   root: Category;
   tree: CategoryTree;
@@ -122,18 +127,24 @@ export function SeriesView({
   const images = v.images.length ? v.images : (cardVariant(s).images ?? []);
   const main = images[0];
   const extra = images.slice(1, 3);
-  const contain = containImages(s);
-  const isDoor = s.sectionId === "doors";
+  const layout = productLayout(s, tree);
+  const portrait = doorPortrait(layout, main);
+  const treatment = productLayouts[layout];
+  const quickFacts = presentationFacts(layout, s, v);
+  const isDoor = layout === "doors";
+  const contain = layout === "doors" || layout === "gallery" || layout === "details";
 
   // Цветове: по едно кръгче за всяко име на цвят; при избор се пази размерът, ако го има
   const colorNames = [...new Set(s.variants.map((x) => x.colorName).filter((x): x is string => !!x))];
   const pick = (want: (x: Variant) => boolean, prefer: (x: Variant) => boolean) => s.variants.find((x) => want(x) && prefer(x)) ?? s.variants.find(want);
-  const colors = colorNames.map((name) => pick((x) => x.colorName === name, (x) => x.formatLabel === v.formatLabel)!);
-  const formats = [...new Set(s.variants.map((x) => x.formatLabel).filter((x): x is string => !!x))].map(
-    (label) => [label, pick((x) => x.formatLabel === label, (x) => x.colorName === v.colorName)!] as const,
+  const formatOf = (item: Variant) => presentationFormat(layout, item);
+  const format = formatOf(v);
+  const colors = colorNames.map((name) => pick((x) => x.colorName === name, (x) => formatOf(x) === format)!);
+  const formats = [...new Set(s.variants.map(formatOf).filter((x): x is string => !!x))].map(
+    (label) => [label, pick((x) => formatOf(x) === label, (x) => x.colorName === v.colorName)!] as const,
   );
   const tag = "Наличност при запитване";
-  const facts = factRows(s, v);
+  const facts = factRows(s, v).sort(([first], [second]) => Number(treatment.priority.test(second)) - Number(treatment.priority.test(first)));
   const ticks = checks(s);
   const fromCollection =
     isDoor && s.collection ? sectionSeries.filter((x) => x.id !== s.id && x.collection === s.collection).slice(0, 8) : [];
@@ -141,6 +152,10 @@ export function SeriesView({
   const productName = variantName(s, v, " · ");
   // „Виж в моята стая“ само ако продуктът е във визуализатора (решение 4); стените и вратите идват във Фаза 4б
   const visualizer = studioSurface(v, root.id, visualizerReady);
+  const compareKind = discoveryKind(s, tree);
+  const suggestedRoom = compareKind
+    ? roomsOf(s).find((room) => kindsForRoom(room).includes(compareKind))
+    : undefined;
   const seeInRoomHref = `${seriesText.seeInRoomHref}?material=${encodeURIComponent(v.id)}#snimka`;
   const saved = { variantId: v.id, name: s.name, colorName: v.colorName, href: seriesHref(s, tree, v), image: main, price: v.price ? priceText(v.price) : undefined };
 
@@ -158,57 +173,64 @@ export function SeriesView({
       <div className="wrap pb-hero-top pt-hero-top">
         <Header />
       </div>
-      <main id="main" className="wrap m2-product-layout mt-5 flex flex-wrap items-start gap-x-16 gap-y-10">
-        <div className="flex min-w-0 flex-[1.35_1_var(--m2-basis-480)] flex-col gap-4 max-sm:basis-full">
-          <div className="aspect-gallery relative overflow-hidden rounded-hero bg-surface">
+      <main id="main" className="wrap product-edition" data-product-layout={layout}>
+        <nav aria-label="Път" className="product-path">
+          <Link prefetch={false} href="/">Начало</Link><span aria-hidden="true">/</span>
+          <Link prefetch={false} href={section.href}>{section.label}</Link><span aria-hidden="true">/</span>
+          <Link prefetch={false} href={categoryHref(root)}>{root.name}</Link>
+        </nav>
+        <div className="product-images">
+          <figure className={`product-main-image${portrait ? " product-main-focused" : ""}`}>
             {main ? (
               <Image
                 src={main}
                 alt={productName}
                 fill
                 preload
-                sizes="(min-width: 1352px) 740px, (min-width: 900px) 55vw, 100vw"
-                className={contain ? "object-contain p-6" : "object-cover"}
+                sizes={layout === "doors" ? "(min-width: 900px) 38vw, 92vw" : "(min-width: 900px) 58vw, 92vw"}
+                style={portrait ? { objectPosition: `${portrait} center` } : undefined}
+                className={contain ? "object-contain" : "object-cover"}
               />
             ) : (
               <span className="absolute inset-0 flex items-center justify-center text-fg-secondary">{seriesText.noPhoto}</span>
             )}
             {v.isPromo && <span className="m2-offer-mark">Промоция</span>}
-            {visualizer && (
-              <Link href={seeInRoomHref} className="btn btn-w absolute bottom-5 left-5 min-h-11 border-line px-5 text-chip">
-                <CubeIcon /> Пробвайте със своя снимка
-              </Link>
-            )}
-            {v.formatLabel && <span className="absolute bottom-7 right-5.5 text-small text-fg-secondary max-sm:hidden">{v.formatLabel}</span>}
-          </div>
+          </figure>
+          <div className="product-plate-note"><span>{treatment.image}</span>{layout !== "gallery" && v.formatLabel && <span>{v.formatLabel}</span>}</div>
+          {portrait && main && <a className="m2-text-link" href={main}>Вижте целия интериор</a>}
+          {layout === "boards" && visualizerReady && <Link prefetch={false} href={`/vizualizator/pretsizen-pod?staya=hol&pod=${encodeURIComponent(v.id)}`} className="m2-text-link"><CubeIcon /> Вижте настилката в примерна стая</Link>}
+          {layout === "boards" && !visualizerReady && <Link prefetch={false} href="/vizualizator#snimka" className="m2-text-link"><CubeIcon /> Разгледайте примерните стаи</Link>}
+          {layout === "tiles" && main && <details className="product-pattern" open={patternOpen || undefined}>
+            <summary>Пробвайте повторение на шарката</summary>
+            <div id="sharka" className="product-repeat" aria-hidden="true">
+              {[0, 1, 2, 3].map((index) => <span key={index}><Image src={main} alt="" fill sizes="(min-width: 900px) 28vw, 45vw" /></span>)}
+            </div>
+            <p>Повторение на продуктовата снимка за ориентир. При полагане шарките и фугите може да се различават.</p>
+            {visualizer && <Link prefetch={false} href={seeInRoomHref} className="m2-text-link">Пробвайте плочката на стена</Link>}
+          </details>}
           {extra.length > 0 && (
-            <div className="grid grid-cols-2 gap-4">
+            <div className="product-extra" aria-label="Допълнителни снимки">
               {extra.map((src, i) => (
-                <div key={src} className="relative aspect-3/2 overflow-hidden rounded-card bg-surface">
-                  <Image src={src} alt={`${productName}, снимка ${i + 2}`} fill sizes="(min-width: 900px) 27vw, 50vw" className={contain ? "object-contain p-4" : "object-cover"} />
-                </div>
+                <a key={src} href={src} className="product-detail-image" aria-label={`Увеличете снимка ${i + 2} на ${productName}`}>
+                  <Image src={src} alt="" fill sizes="(min-width: 900px) 27vw, 45vw" className={contain ? "object-contain" : "object-cover"} />
+                </a>
               ))}
             </div>
           )}
+          {layout === "boards" && main && <details className="product-pattern">
+            <summary>Вижте текстурата отблизо</summary>
+            <div className="product-zoom"><Image src={main} alt={`Увеличена текстура на ${productName}`} fill sizes="(min-width: 900px) 58vw, 92vw" /></div>
+          </details>}
         </div>
 
-        <div className="sticky top-sticky flex min-w-0 flex-[1_1_var(--m2-basis-380)] flex-col gap-6.5 max-sm:static max-sm:basis-full">
+        <div className="product-summary">
           <div className="flex flex-col gap-3">
-            <nav aria-label="Път" className="flex flex-wrap items-center gap-2 text-small text-fg-secondary">
-              <Link className="hover:text-wine" href="/">
-                {catalogText.breadcrumbHome}
-              </Link>
-              <span aria-hidden="true">›</span>
-              <Link className="hover:text-wine" href={section.href}>
-                {section.label}
-              </Link>
-              <span aria-hidden="true">›</span>
-              <Link className="hover:text-wine" href={categoryHref(root)}>
-                {root.name}
-              </Link>
-            </nav>
+            {s.brand && <p className="m2-kicker">{s.brand}</p>}
             <h1 className="text-product-title">{s.name}</h1>
             {lead && <p className="max-w-measure-md text-fg-secondary">{lead}</p>}
+            {!!quickFacts.length && <dl className="product-quick-facts">
+              {quickFacts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
+            </dl>}
             <p className="text-small text-fg-secondary">{tag}</p>
             {v.price ? (
               <div className="mt-1.5 flex flex-col gap-1">
@@ -235,21 +257,22 @@ export function SeriesView({
               {colors.length > 1 && !isDoor && (
                 <div className="flex flex-col gap-3.5">
                   <p id="g-c">
-                    <span className="font-medium">{seriesText.color}</span> <span className="text-fg-secondary">{v.colorName}</span>
+                    <span className="font-medium">{treatment.options}</span> <span className="text-fg-secondary">{v.colorName}</span>
                   </p>
                   <div role="group" aria-labelledby="g-c" className="flex flex-wrap gap-4">
                     {colors.map((x) => (
                       <Link
                         key={x.id}
                         href={seriesHref(s, tree, x)}
+                        prefetch={false}
                         scroll={false}
                         replace
-                        className="sw sw-lg relative bg-surface"
+                        className="sw sw-lg product-swatch relative"
                         aria-label={x.colorName ?? x.name}
                         aria-current={x.colorName === v.colorName ? "true" : undefined}
                         title={x.colorName ?? undefined}
                       >
-                        {x.images[0] && <Image src={x.images[0]} alt="" fill sizes="52px" className="object-cover" />}
+                        {x.images[0] && <Image src={x.images[0]} alt="" fill sizes={layout === "boards" ? "82px" : "52px"} className={contain ? "object-contain" : "object-cover"} />}
                       </Link>
                     ))}
                   </div>
@@ -276,7 +299,7 @@ export function SeriesView({
                   </p>
                   <div role="group" aria-labelledby="g-f" className="flex flex-wrap gap-2">
                     {formats.map(([label, x]) => (
-                      <Link key={label} href={seriesHref(s, tree, x)} scroll={false} replace className="chip chip-sq" aria-current={label === v.formatLabel ? "true" : undefined}>
+                      <Link key={label} href={seriesHref(s, tree, x)} prefetch={false} scroll={false} replace className="chip chip-sq" aria-current={label === format ? "true" : undefined}>
                         {label}
                       </Link>
                     ))}
@@ -307,9 +330,11 @@ export function SeriesView({
               </Link>
             )}
             <HeartButton product={saved} variant="button" />
+            {compareKind && <CompareButton kind={compareKind} id={v.id} name={productName} />}
+            {compareKind && suggestedRoom && <Link className="m2-text-link" href={discoveryHref({ room: suggestedRoom, kind: compareKind })}>Намерете сходни предложения</Link>}
           </div>
 
-          <div className="flex items-start gap-3.5 rounded-note bg-wine-soft px-5 py-4.5">
+          <div className="product-showroom flex items-start gap-3.5">
             <PinIcon className="mt-0.5 size-icon flex-none text-wine" />
             <p className="text-chip">
               <span className="font-medium">{seriesText.showroom.title}</span> {seriesText.showroom.before(`${site.showroom.city}, ${site.showroom.address}`)}
@@ -324,7 +349,7 @@ export function SeriesView({
 
       {facts.length > 0 && (
         <section className="wrap mt-26 flex flex-wrap gap-x-16 gap-y-8">
-          <h2 className="h2 flex-[1_1_var(--m2-basis-260)]">{seriesText.facts}</h2>
+          <h2 className="h2 flex-[1_1_var(--m2-basis-260)]">{treatment.facts}</h2>
           <dl className="grid flex-[2_1_var(--m2-basis-480)] grid-cols-[repeat(auto-fit,minmax(var(--m2-basis-260),1fr))] gap-x-10">
             {facts.map(([k, val]) => (
               <div key={k} className="flex justify-between gap-4 border-t border-line py-4">
@@ -374,6 +399,7 @@ export function SeriesView({
         </section>
       )}
       <Footer />
+      {compareKind && <CompareTray />}
     </>
   );
 }

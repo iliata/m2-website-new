@@ -19,12 +19,14 @@ export function InquiryFields({
   products,
   live,
   pictures = [],
+  attachByDefault = false,
   pro = false,
 }: {
   products: FormProduct[];
   live: boolean;
   /** картинки от „Моята стая“; прикачат се само с отметка (решение 10) */
   pictures?: string[];
+  attachByDefault?: boolean;
   pro?: boolean;
 }) {
   const [state, setState] = useState<State>({ kind: "idle" });
@@ -125,7 +127,7 @@ export function InquiryFields({
       </label>
       {pictures.length > 0 && (
         <label className="col-span-full flex items-start gap-3 text-chip">
-          <input type="checkbox" name="attach" className="mt-1 size-icon-xs flex-none accent-wine" />
+          <input type="checkbox" name="attach" defaultChecked={attachByDefault} className="mt-1 size-icon-xs flex-none accent-wine" />
           <span>
             {t.attach} ({attachments.length})<span className="block text-small text-fg-secondary">{t.attachHint}</span>
             {pictures.length > attachments.length && <span className="block text-small text-fg-secondary">Ще се прикачат {attachments.length} от най-скоро запазените снимки.</span>}

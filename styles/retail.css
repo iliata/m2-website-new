@@ -1,24 +1,30 @@
-/* Warm paper and dark ink connect the showroom, catalog and studio. */
+/* Warm parchment, walnut and oxblood connect the showroom, catalog and studio. */
 :root {
-  --m2-bg: #f5f0e7;
-  --m2-surface: #fffcf6;
-  --m2-fg: #24211b;
-  --m2-fg-secondary: #595347;
-  --m2-wine: #792b39;
-  --m2-wine-hover: #5c1e2a;
-  --m2-wine-soft: #eadccf;
-  --m2-wine-soft-hover: #e4d3c4;
-  --m2-line: #d7cebe;
-  --m2-border: #bfb4a3;
+  --m2-bg: #f6f0e7;
+  --m2-showroom: #302119;
+  --m2-showroom-soft: #473127;
+  --m2-ivory: #fff6e8;
+  --m2-accent-light: #dfb58a;
+  --m2-panel: #e8dacb;
+  --m2-gallery: #eee3d7;
+  --m2-surface: #fbf7f0;
+  --m2-fg: #2e211b;
+  --m2-fg-secondary: #6a5648;
+  --m2-wine: #7a1f2e;
+  --m2-wine-hover: #571321;
+  --m2-wine-soft: #efe2d6;
+  --m2-wine-soft-hover: #e9d8ca;
+  --m2-line: #ddcec0;
+  --m2-border: #a68d7a;
   --m2-container: 1536px;
   --m2-radius-pill: 4px;
   --m2-radius-card: 5px;
   --m2-radius-thumb: 3px;
   --m2-radius-logo: 0px;
-  --m2-house-bg: #e7dece;
-  --m2-footer-bg: #242820;
-  --m2-studio: #292e24;
-  --m2-display: Georgia, "Times New Roman", serif;
+  --m2-house-bg: #ebe0d2;
+  --m2-footer-bg: #302119;
+  --m2-studio: #3b2b22;
+  --m2-display: "Baskerville", Georgia, "Times New Roman", serif;
 }
 
 .m2-skip { position: fixed; top: .8rem; left: .8rem; z-index: 100; padding: 1rem; background: var(--m2-surface); transform: translateY(-160%); }
@@ -96,7 +102,7 @@
 .m2-studio .m2-kicker, .m2-studio h2 em { color: #e7bead; }
 .m2-studio h2 { margin-block: .2em .35em; }
 .m2-studio p:not(.m2-kicker) { color: #e5dfd1; max-width: 35ch; margin-bottom: 1.5rem; }
-.m2-light-btn { background: #f5eee0; color: #242820; }
+.m2-light-btn { background: #f5eee0; color: #192830; }
 .m2-light-btn:hover { background: #e7bead; }
 .m2-edit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.65vw, 26px); }
 .m2-edit-photo { aspect-ratio: 1 / .97; }
@@ -122,7 +128,10 @@
 .m2-visit p { display: flex; align-items: center; gap: .4rem; }
 .m2-visit p svg { width: 19px; }
 .m2-visit a { margin-top: 1rem; }
-.m2-footer { background: #252820; color: #f5ecde; padding-block: 56px 18px; margin-top: clamp(36px, 5vw, 70px); }
+.m2-footer { background: var(--m2-showroom); color: #f5ecde; padding-block: 56px 18px; margin-top: clamp(36px, 5vw, 70px); }
+@media (max-width: 700px) {
+  :root:has(.m-bar) .m2-footer.m-bar-space { padding-bottom: calc(18px + var(--m2-mobile-bar) + env(safe-area-inset-bottom)); }
+}
 .m2-front + .m2-footer { margin-top: 0; }
 .m2-footer-grid { display: grid; grid-template-columns: 1.35fr .75fr .9fr 1.1fr; gap: 24px; }
 .m2-footer-grid h2 { font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: #e2b9a2; margin-bottom: .5rem; }
@@ -215,7 +224,7 @@
 .m2-studio-empty .m2-text-link { color: inherit; cursor: pointer; }
 .m2-studio-empty .m2-text-link:focus-visible { outline-color: white; }
 .m2-studio-workbench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 345px); gap: clamp(12px, 2.2vw, 32px); padding: 0 clamp(14px, 2vw, 26px) clamp(14px, 2vw, 26px); align-items: start; }
-.m2-stage { position: relative; background: #e7dece; }
+.m2-stage { position: relative; background: #e0e4e3; }
 .m2-stage canvas { display: block; width: 100%; }
 .m2-stage-overlay { position: absolute; inset: 0; width: 100%; cursor: crosshair; }
 .m2-stage-instructions { font-size: .88rem; font-weight: 600; min-height: 2.6rem; padding-block: .5rem; }

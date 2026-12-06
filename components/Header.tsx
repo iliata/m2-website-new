@@ -23,12 +23,12 @@ export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
     <header className={variant === "over" ? "m2-header m2-header-over" : "m2-header"}>
       <Logo />
       <nav className="m2-header-nav" aria-label="Основно меню">
-        {navigation.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+        {navigation.map(([label, href]) => <Link prefetch={false} key={href} href={href}>{label}</Link>)}
       </nav>
       <div className="m2-header-actions">
         <button type="button" className="ic" aria-label="Търсене" onClick={() => setSearchOpen(true)}><SearchIcon /></button>
-        <Link href="/moyata-staya" className="ic relative" aria-label="Моята стая"><HeartIcon /><MyRoomCount /></Link>
-        <Link href="/shourum" className="m2-header-visit">Шоурум <ArrowIcon /></Link>
+        <Link prefetch={false} href="/moyata-staya" className="ic relative" aria-label="Моята стая"><HeartIcon /><MyRoomCount /></Link>
+        <Link prefetch={false} href="/shourum" className="m2-header-visit">Шоурум <ArrowIcon /></Link>
         <button type="button" className="ic m2-menu-trigger" aria-label="Отворете менюто" onClick={() => menu.current?.showModal()}><MenuIcon /></button>
       </div>
       <dialog ref={menu} className="m2-menu" aria-label="Основно меню" onClick={(event) => {
@@ -41,7 +41,7 @@ export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
           </div>
           <nav aria-label="Основно меню на телефон">
             {[...navigation, ["Шоурум", "/shourum"], ["Контакти", "/kontakti"]].map(([label, href]) =>
-              <Link key={href} href={href} onClick={() => menu.current?.close()}>{label}<ArrowIcon /></Link>
+              <Link prefetch={false} key={href} href={href} onClick={() => menu.current?.close()}>{label}<ArrowIcon /></Link>
             )}
           </nav>
           <a className="btn btn-p" href={site.phone.href}>Обадете се · {site.phone.display}</a>

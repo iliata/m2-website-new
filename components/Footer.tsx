@@ -23,21 +23,21 @@ export function Footer() {
         <div className="m2-footer-grid">
           <div><Logo /><p>{site.tagline}</p></div>
           {columns.map(({ title, links }) => (
-            <nav key={title} aria-label={title}><h2>{title}</h2>{links.map(({ label, href }) => <Link href={href} key={href}>{label}</Link>)}</nav>
+            <nav key={title} aria-label={title}><h2>{title}</h2>{links.map(({ label, href }) => <Link prefetch={false} href={href} key={href}>{label}</Link>)}</nav>
           ))}
           <div>
             <h2>Шоурум София</h2>
             <address>
-              <Link href="/shourum">{site.showroom.address} <ArrowIcon /></Link>
+              <Link prefetch={false} href="/shourum">{site.showroom.address} <ArrowIcon /></Link>
               <a href={site.phone.href}>{site.phone.display}</a>
-              <Link href="/kontakti">Всички контакти</Link>
+              <Link prefetch={false} href="/kontakti">Всички контакти</Link>
             </address>
           </div>
         </div>
         <div className="m2-footer-bottom">
           <span>© {site.copyrightYear} М2 Флорингс</span>
-          <Link href="/za-nas">За нас</Link>
-          {legalLinks.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+          <Link prefetch={false} href="/za-nas">За нас</Link>
+          {legalLinks.map((link) => <Link prefetch={false} key={link.href} href={link.href}>{link.label}</Link>)}
         </div>
       </div>
     </footer>

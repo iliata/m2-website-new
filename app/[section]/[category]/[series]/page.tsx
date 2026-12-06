@@ -44,7 +44,8 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 
 export default async function SeriesPage({ params, searchParams }: Props) {
   const p = await params;
-  const tsvyat = one((await searchParams).tsvyat);
+  const query = await searchParams;
+  const tsvyat = one(query.tsvyat);
   const found = await load(p, tsvyat);
   if (!found) notFound();
   const { section, series, tree, root, variant } = found;
@@ -60,6 +61,7 @@ export default async function SeriesPage({ params, searchParams }: Props) {
       sectionSeries={sectionSeries}
       visualizerReady={visualizerReady}
       inquiryLive={inquiryLive()}
+      patternOpen={one(query.sharka) === "1"}
     />
   );
 }

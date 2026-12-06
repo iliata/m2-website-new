@@ -64,27 +64,22 @@ export function HouseBlock({ mode, initialRoom, zoomed: startZoomed = false }: {
   const floor = chosen[selected];
   const savedKey = `${selected}|${floor?.id ?? ""}`;
 
-  // 3D се зарежда едва когато рамката наближи екрана, и само ако устройството може
-  useEffect(() => {
+  const activate = useCallback(() => {
     const el = frame.current;
     if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        io.disconnect();
-        if (!canShow3d()) return setStage("failed");
-        setSetup({
-          light: window.innerWidth < LIGHT_SCENE_BELOW,
-          reducedMotion: prefersReducedMotion(),
-          background: getComputedStyle(el).backgroundColor,
-        });
-        setStage("loading");
-      },
-      { rootMargin: "400px 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    if (!canShow3d()) { setStage("failed"); return; }
+    setSetup({
+      light: window.innerWidth < LIGHT_SCENE_BELOW,
+      reducedMotion: prefersReducedMotion(),
+      background: getComputedStyle(el).backgroundColor,
+    });
+    setStage("loading");
   }, []);
+  useEffect(() => {
+    if (!startZoomed) return;
+    const request = requestAnimationFrame(activate);
+    return () => cancelAnimationFrame(request);
+  }, [startZoomed, activate]);
 
   const fetchFloors = useCallback(() => {
     houseFloors().then(
@@ -203,6 +198,7 @@ export function HouseBlock({ mode, initialRoom, zoomed: startZoomed = false }: {
             {inRoom ? t.hintZoomed : t.hint}
           </p>
         )}
+        {stage === "photo" && <button type="button" className="btn btn-p absolute left-4 bottom-4" onClick={activate}>Отворете 3D къщата</button>}
         {stage === "loading" && <p className="sr-only" role="status">{t.loading}</p>}
       </div>
 

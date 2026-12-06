@@ -18,11 +18,11 @@ export default function ProductsPage() {
         <input name="q" placeholder="Например: дървен под, бяла врата" aria-label="Търсене в каталога" required />
         <button aria-label="Търсете"><SearchIcon /></button>
       </form>
-      <Link href="/pomeshtenia" className="m2-text-link">Изберете според стаята <ArrowIcon /></Link>
-      <Link href="/pomoshtnik" className="m2-text-link">Помощ при избора <ArrowIcon /></Link>
+      <a href="#razdeli" className="btn btn-p">Изберете раздел за филтриране <ArrowIcon className="size-icon-sm" /></a>
+      <Link prefetch={false} href="/pomoshtnik" className="m2-text-link">Намерете по стая <ArrowIcon /></Link>
     </div>
-    <div className="m2-catalog-doors">
-      {sections.filter(({ id }) => id !== "pro").map((section) => <Link key={section.id} className="m2-room" href={section.href}>
+    <div id="razdeli" className="m2-catalog-doors">
+      {sections.filter(({ id }) => id !== "pro").map((section) => <Link prefetch={false} key={section.id} className="m2-room" href={section.href}>
         <span className="m2-room-photo">{section.image && <Image src={section.image.src} alt="" fill sizes="(max-width: 700px) 50vw, 33vw" />}</span>
         <span className="m2-room-label">{section.label} <ArrowIcon /></span>
         <span className="m2-category-note">{section.tagline}</span>

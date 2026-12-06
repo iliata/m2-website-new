@@ -21,7 +21,8 @@ export interface SavedPicture {
   src: string;
   floor: string;
   floorHref?: string;
-  materials?: { name: string; code?: string; href?: string }[];
+  materials?: { name: string; code?: string; href?: string; image?: string; price?: string }[];
+  editable?: boolean;
   room: string;
   savedAt: number;
 }
@@ -101,6 +102,12 @@ export const myRoom = {
     if (cur.pictures.length >= MAX_PICTURES) return false;
     const pic: SavedPicture = { ...p, id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, savedAt: Date.now() };
     return write({ ...cur, pictures: [pic, ...cur.pictures] }) && pic.id;
+  },
+  putProjectPreview(id: string, preview: Omit<SavedPicture, "id" | "savedAt">): boolean {
+    const current = read();
+    const other = current.pictures.filter((picture) => picture.id !== id);
+    if (other.length >= MAX_PICTURES) return false;
+    return write({ ...current, pictures: [{ ...preview, id, savedAt: Date.now() }, ...other] });
   },
   removePicture(id: string) {
     const cur = read();

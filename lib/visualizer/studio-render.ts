@@ -47,6 +47,10 @@ export function materialPixels(material: StudioMaterial): Promise<ImageData> {
     patterns.delete(material.id + material.kind);
     throw error;
   });
+  if (patterns.size >= 16) {
+    const oldest = patterns.keys().next().value;
+    if (oldest) patterns.delete(oldest);
+  }
   patterns.set(material.id + material.kind, pending);
   return pending;
 }
@@ -147,7 +151,7 @@ function clearBackdrop(pixels: ImageData) {
 
 const rectangle: Corners = [[0, 0], [1, 0], [1, 1], [0, 1]];
 
-export function compositeLayer(output: ImageData, photograph: ImageData, points: Corners, texture: ImageData, material: StudioMaterial) {
+export function compositeLayer(output: ImageData, photograph: ImageData, points: Corners, texture: ImageData, material: StudioMaterial, mask?: ImageData) {
   const { width, height, data } = output;
   const scaled = points.map(([x, y]) => [x * width, y * height] as Pt);
   const map = invert(homography(rectangle, scaled));
@@ -167,7 +171,7 @@ export function compositeLayer(output: ImageData, photograph: ImageData, points:
       const sy = Math.floor(((v * repeat) % 1) * texture.height);
       const source = (sy * texture.width + sx) * 4;
       const target = (y * width + x) * 4;
-      const alpha = texture.data[source + 3] / 255;
+      const alpha = texture.data[source + 3] / 255 * (mask ? mask.data[target] / 255 : 1);
       const luminance = (photograph.data[target] * .2126 + photograph.data[target + 1] * .7152 + photograph.data[target + 2] * .0722) / 255;
       const light = surface ? .7 + luminance * .52 : 1;
       for (let channel = 0; channel < 3; channel++) {
