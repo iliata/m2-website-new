@@ -4,31 +4,36 @@
  * Продуктите в първия екран са истински варианти от каталога: името и цената идват от данните, тук е само кой.
  */
 
-/** Първият екран: една стая, в която при скрол се сменят подът, стената и вратата. */
+/**
+ * Първият екран: текстът и разделите се виждат веднага, до тях е ветрило от истински мостри (DECISIONS, редове 21–22).
+ * Броят продукти идва от каталога: {total} е общият брой, закръглен надолу до хиляда.
+ */
 export const frontHero = {
-  label: "Шоурум за подове, стени, врати и баня · София",
-  title: ["Материали,", "които искате", "да докоснете."],
-  lead: "Изберете ги тук. Елате да ги усетите на живо.",
-  primary: { label: "Посетете шоурума", href: "/shourum" },
-  secondary: { label: "Пробвайте в своята стая", href: "/vizualizator" },
-  scrollHint: "Превъртете и стаята се сменя",
-  /** Кадърът, с който започва стаята. Кадрите се правят от слоевете на примерната стая (docs/ROOMS2.md). */
-  base: { image: "/img/hero/hol-1.webp", alt: "Светъл хол с дървен под, диван, кресло и растение" },
+  label: "Шоурум в София · бул. Симеоновско шосе 120",
+  title: ["Шоурум за", "подове, стени,", "врати и баня"],
+  lead: "Над {total} продукта от европейски производители. Разгледайте ги тук и елате да ги пипнете на живо.",
+  primary: { label: "Разгледайте каталога", short: "Каталог", href: "/produkti" },
+  secondary: { label: "Посетете шоурума", short: "Шоурум", href: "/shourum" },
+  tryLink: { label: "Пробвайте в своята стая", href: "/vizualizator" },
+  catsLabel: "Раздели",
+  hint: "Посочете мостра. Превъртете и ветрилото се подрежда.",
+  fanLabel: "Мостри от шоурума",
   /**
-   * Стъпките: всяка сменя една част от стаята. `variantId` е истински вариант от каталога.
-   * `kind` е надписът пред името на продукта.
+   * Мострите във ветрилото: истински варианти от каталога, от различни раздели.
+   * Снимките са в public/img/hero/fan/<variantId>.webp (изрязани от снимката на продукта, проверени за надписи).
    */
-  steps: [
-    { kind: "Под", variantId: "item-1652", image: "/img/hero/hol-1.webp" },
-    { kind: "Под", variantId: "item-4039", image: "/img/hero/hol-2.webp" },
-    { kind: "Стена", variantId: "item-2849", image: "/img/hero/hol-3.webp" },
-    { kind: "Врата", variantId: "item-10029", image: "/img/hero/hol-4.webp" },
+  strips: [
+    { kind: "Плочки", variantId: "item-3991" },
+    { kind: "Под", variantId: "item-194" },
+    { kind: "Стенен панел", variantId: "item-2849" },
+    { kind: "Под", variantId: "item-1652" },
+    { kind: "Врата", variantId: "item-10023" },
+    { kind: "Плочки за баня", variantId: "item-3998" },
+    { kind: "Стенен панел", variantId: "item-2851" },
+    { kind: "Плочки", variantId: "item-3994" },
+    { kind: "Под", variantId: "item-1661" },
   ],
-  end: {
-    title: ["Снимката показва цвета.", "Ръката усеща дървото."],
-    text: "Мострите Ви чакат в шоурума на Симеоновско шосе 120.",
-    action: { label: "Планирайте посещение", href: "/shourum" },
-  },
+  start: 3,
 } as const;
 
 /**
@@ -48,10 +53,19 @@ export const frontFacts: { label: string; value: string | null }[] = [
 ];
 
 export const frontMaterials = {
-  label: "Материалите",
+  label: "Разделите",
   title: ["От пода", "до последния детайл"],
   text: "Пет раздела, едно място. Всичко може да се види и пипне в шоурума.",
   all: { label: "Целият каталог", href: "/produkti" },
+  products: "продукта",
+  /** Снимки на производителите от продукти в каталога (проверени: без надписи, лога и водни знаци) */
+  photos: {
+    floors: { src: "/img/sections/photo-floors.webp", alt: "Светло студио с дъбов под" },
+    walls: { src: "/img/sections/photo-walls.webp", alt: "Стена с релефен панел над дървен шкаф" },
+    doors: { src: "/img/sections/photo-doors.webp", alt: "Бяла врата с изглед към градина" },
+    bath: { src: "/img/sections/photo-bath.webp", alt: "Баня с бежови плочки и свободностояща вана" },
+    outdoor: { src: "/img/sections/photo-outdoor.webp", alt: "Тераса с дървен декинг и шезлонги" },
+  } as Record<string, { src: string; alt: string }>,
 } as const;
 
 export const frontTry = {
@@ -60,6 +74,7 @@ export const frontTry = {
   text: "Качете снимка на стаята си и сменете пода, стената и вратата. Запазете съчетанието и го донесете в шоурума.",
   action: { label: "Отворете визуализатора", href: "/vizualizator" },
   hint: "Натиснете мостра и подът се сменя",
+  alt: "Светъл хол с дървен под, диван, кресло и растение",
   steps: ["Снимайте стаята", "Изберете материалите", "Изпратете запитване за всичко"],
   /** Подовете в малката проба: истински варианти, кадрите са от същата примерна стая. */
   floors: [
@@ -76,6 +91,16 @@ export const frontRooms = {
   text: "Кажете за коя стая търсите и ще Ви покажем какво ѝ подхожда.",
   house: { label: "Разгледайте къщата в 3D", href: "/pomeshtenia" },
   helper: { label: "Помощник за избор", href: "/pomoshtnik" },
+  /** Снимки на производителите (проверени за надписи и лога); рисуваните стаи остават само в 3D къщата. */
+  photos: {
+    spalnya: { src: "/img/rooms/spalnya.webp", alt: "Плъзгаща се врата към спалня" },
+    banya: { src: "/img/rooms/banya.webp", alt: "Баня със свободностояща вана и големи плочи" },
+    kabinet: { src: "/img/rooms/kabinet.webp", alt: "Работен кът с релефно пано на стената" },
+    hol: { src: "/img/rooms/hol.webp", alt: "Светъл хол с паркет на рибена кост" },
+    kuhnya: { src: "/img/rooms/kuhnya.webp", alt: "Кухня с остров и под с вид на дърво" },
+    koridor: { src: "/img/rooms/koridor.webp", alt: "Коридор със стенни панели и входна врата" },
+    terasa: { src: "/img/rooms/terasa.webp", alt: "Тераса с декинг до басейн" },
+  },
 } as const;
 
 export const frontOffers = {

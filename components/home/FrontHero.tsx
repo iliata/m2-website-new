@@ -1,124 +1,132 @@
 "use client";
 
 /**
- * Първият екран: една стая, в която при скрол се сменят подът, стената и вратата (DECISIONS 2026-12-06, ред 7).
- * Скролът е единственият часовник: JS пише само едно число (--p от 0 до 1), всичко друго е CSS.
- * Без движение (prefers-reduced-motion) или без JS: стои първият кадър с текста, стъпките са списък отдолу.
+ * Първият екран (DECISIONS.md, 2026-12-06, редове 21–22): текстът, двата бутона и разделите се виждат веднага;
+ * до тях е ветрило от истински мостри от различни раздели, както в шоурума.
+ * - Ветрилото се отваря само и сменя избраната мостра, докато посетителят не я посочи сам.
+ * - При скрол се подрежда в редица; под нея идват снимките на разделите.
+ * JS пише само --p (0…1) върху секцията, останалото е CSS (styles/front.css).
  */
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowIcon } from "@/components/icons";
 
-export interface HeroStep {
-  kind: string;
-  name: string;
-  price: string | null;
-  href: string;
-  image: string;
-}
+export interface HeroCat { id: string; label: string; href: string; count: string }
+export interface FanStrip { id: string; kind: string; name: string; price: string | null; href: string; image: string }
 
 interface Props {
   label: string;
   title: readonly string[];
   lead: string;
-  primary: { label: string; href: string };
-  secondary: { label: string; href: string };
-  scrollHint: string;
-  base: { image: string; alt: string };
-  steps: HeroStep[];
-  end: { title: readonly string[]; text: string; action: { label: string; href: string } };
-  address: string;
-  hours: string;
+  primary: { label: string; short: string; href: string };
+  secondary: { label: string; short: string; href: string };
+  tryLink: { label: string; href: string };
+  catsLabel: string;
+  cats: HeroCat[];
+  hint: string;
+  fanLabel: string;
+  strips: FanStrip[];
+  start: number;
 }
 
-export function FrontHero({ label, title, lead, primary, secondary, scrollHint, base, steps, end, address, hours }: Props) {
-  const root = useRef<HTMLElement>(null);
+const CYCLE_MS = 2600;
 
+export function FrontHero({ label, title, lead, primary, secondary, tryLink, catsLabel, cats, hint, fanLabel, strips, start }: Props) {
+  const root = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(Math.min(start, strips.length - 1));
+  const [touched, setTouched] = useState(false);
+
+  // Скролът: колко от закачения път е превъртян.
   useEffect(() => {
     const el = root.current;
     if (!el) return;
     let frame = 0;
-    let active = false;
+    let visible = true;
     const update = () => {
       frame = 0;
       const r = el.getBoundingClientRect();
       const span = r.height - window.innerHeight;
       const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
       el.style.setProperty("--p", p.toFixed(4));
-      el.toggleAttribute("data-mid", p > 0.12);
-      el.toggleAttribute("data-end", p > 0.86);
+      el.toggleAttribute("data-moved", p > 0.04);
     };
-    const onScroll = () => { if (active && !frame) frame = requestAnimationFrame(update); };
-    const io = new IntersectionObserver(([e]) => { active = e.isIntersecting; if (active) update(); });
+    const onScroll = () => { if (visible && !frame) frame = requestAnimationFrame(update); };
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) update(); });
     io.observe(el);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     update();
-    return () => {
-      io.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
+    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (frame) cancelAnimationFrame(frame); };
   }, []);
 
-  // Скролът се дели на: увод, по един дял за всяка стъпка, край.
-  const n = steps.length;
-  const parts = n + 1.7;
-  const seg = 1 / parts;
+  // Докато никой не е избрал мостра, ветрилото ги показва една по една: личи, че не са само подове.
+  useEffect(() => {
+    if (touched || strips.length < 2) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => {
+      if (document.hidden || root.current?.hasAttribute("data-moved")) return;
+      setActive((i) => (i + 1) % strips.length);
+    }, CYCLE_MS);
+    return () => clearInterval(timer);
+  }, [touched, strips.length]);
+
+  const pick = (i: number) => { setTouched(true); setActive(i); };
+  const mid = (strips.length - 1) / 2;
+  const current = strips[active];
 
   return (
-    <section ref={root} className="fh" style={{ "--parts": parts } as React.CSSProperties} aria-labelledby="home-title">
-      <div className="fh-pin">
-        <div className="fh-stage" aria-hidden="true">
-          <Image src={base.image} alt="" fill priority sizes="100vw" quality={72} className="fh-frame" />
-          {steps.slice(1).map((s, i) => (
-            <div key={s.image} className="fh-layer" style={{ "--a": ((i + 1.6) * seg).toFixed(4), "--k": (1 / (seg * 0.5)).toFixed(3) } as React.CSSProperties}>
-              <Image src={s.image} alt="" fill sizes="100vw" quality={72} loading="lazy" className="fh-frame" />
+    <section ref={root} className="hc" aria-labelledby="home-title">
+      <div className="hc-pin">
+        <div className="wrap hc-split">
+          <div className="hc-text">
+            <p className="hc-label"><span className="hc-pulse" aria-hidden="true" />{label}</p>
+            <h1 id="home-title" className="hc-title">
+              {title.map((line, i) => <span key={line} className="hc-line" style={{ "--i": i } as React.CSSProperties}><span>{line}</span></span>)}
+            </h1>
+            <p className="hc-lead">{lead}</p>
+            <div className="hc-actions">
+              <Link prefetch={false} href={primary.href} className="fx-btn fx-btn-wine"><span className="hc-long">{primary.label}</span><span className="hc-short">{primary.short}</span> <ArrowIcon /></Link>
+              <Link prefetch={false} href={secondary.href} className="fx-btn hc-btn-line"><span className="hc-long">{secondary.label}</span><span className="hc-short">{secondary.short}</span> <ArrowIcon /></Link>
+              <Link prefetch={false} href={tryLink.href} className="fx-link hc-try">{tryLink.label} <ArrowIcon /></Link>
             </div>
-          ))}
-        </div>
-        <div className="fh-shade" aria-hidden="true" />
-
-        <div className="fh-intro" style={{ "--b": (seg * 0.75).toFixed(4), "--k": (1 / (seg * 0.5)).toFixed(3) } as React.CSSProperties}>
-          <p className="fh-label">{label}</p>
-          <h1 id="home-title" className="fh-title">
-            {title.map((line, i) => <span key={line} className="fh-line" style={{ "--i": i } as React.CSSProperties}><span>{line}</span></span>)}
-          </h1>
-          <p className="fh-lead">{lead}</p>
-          <div className="fh-actions">
-            <Link prefetch={false} href={primary.href} className="fx-btn fx-btn-light">{primary.label} <ArrowIcon /></Link>
-            <Link prefetch={false} href={secondary.href} className="fx-btn fx-btn-glass">{secondary.label} <ArrowIcon /></Link>
+            <nav className="hc-cats" aria-label={catsLabel}>
+              {cats.map((c, i) => (
+                <Link key={c.id} prefetch={false} href={c.href} className="hc-cat" style={{ "--i": i } as React.CSSProperties}>{c.label}<small>{c.count}</small></Link>
+              ))}
+            </nav>
           </div>
-        </div>
 
-        <ol className="fh-steps">
-          {steps.map((s, i) => (
-            <li key={s.href + s.image} className="fh-step" style={{ "--a": ((i === 0 ? 0.9 : i + 0.85) * seg).toFixed(4), "--b": ((i + 1.6) * seg).toFixed(4), "--k": (1 / (seg * 0.22)).toFixed(3) } as React.CSSProperties}>
-              <Link prefetch={false} href={s.href} className="fh-chip">
-                <span className="fh-chip-kind">{s.kind}</span>
-                <span className="fh-chip-name">{s.name}</span>
-                {s.price && <span className="fh-chip-price">{s.price}</span>}
+          <div className="hf-side">
+            <div className="hf-stage">
+              <div className="hf-fan" role="group" aria-label={fanLabel}>
+                {strips.map((s, i) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    className="hf-strip"
+                    aria-pressed={i === active}
+                    aria-label={`${s.kind}: ${s.name}`}
+                    style={{ "--d": i - mid, "--i": i, "--img": `url(${s.image})` } as React.CSSProperties}
+                    onPointerEnter={(e) => { if (e.pointerType === "mouse") pick(i); }}
+                    onFocus={() => pick(i)}
+                    onClick={() => pick(i)}
+                  />
+                ))}
+                <span className="hf-rivet" aria-hidden="true" />
+              </div>
+            </div>
+            {current && (
+              <Link prefetch={false} href={current.href} className="hf-chip" key={current.id}>
+                <span className="hf-chip-swatch" style={{ "--img": `url(${current.image})` } as React.CSSProperties} aria-hidden="true" />
+                <span className="hf-chip-kind">{current.kind}</span>
+                <span className="hf-chip-name">{current.name}</span>
+                {current.price && <span className="hf-chip-price">{current.price}</span>}
                 <ArrowIcon />
               </Link>
-            </li>
-          ))}
-        </ol>
-
-        <div className="fh-end" style={{ "--a": ((n + 0.7) * seg).toFixed(4), "--k": (1 / (seg * 0.4)).toFixed(3) } as React.CSSProperties}>
-          <p className="fh-end-title">{end.title.map((line) => <span key={line}>{line}</span>)}</p>
-          <p className="fh-end-text">{end.text}</p>
-          <div className="fh-actions">
-            <Link prefetch={false} href={end.action.href} className="fx-btn fx-btn-light">{end.action.label} <ArrowIcon /></Link>
-            <span className="fh-end-meta">{address} · {hours}</span>
+            )}
           </div>
         </div>
-
-        <div className="fh-rail" aria-hidden="true">
-          {Array.from({ length: n + 2 }, (_, i) => <span key={i} style={{ "--a": (i * seg * (parts / (n + 2))).toFixed(4), "--k": n + 2 } as React.CSSProperties} />)}
-        </div>
-        <p className="fh-hint" aria-hidden="true"><span className="fh-mouse" />{scrollHint}</p>
+        <p className="hc-hint" aria-hidden="true"><span className="hc-mouse" />{hint}</p>
       </div>
     </section>
   );

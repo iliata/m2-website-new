@@ -10,7 +10,6 @@ import { ArrowIcon, PhoneIcon, PinIcon } from "@/components/icons";
 import { ProductEdit } from "@/components/retail/ProductEdit";
 import { sections } from "@/config/sections";
 import { brands } from "@/content/brands";
-import { conceptA, conceptB, conceptC, conceptPhotos, conceptText } from "@/content/concepts";
 import { frontBrands, frontFacts, frontHero, frontMaterials, frontOffers, frontProofs, frontRooms, frontStory, frontTry, frontVisit } from "@/content/front";
 import { rooms } from "@/content/rooms";
 import { hoursShort, site } from "@/content/site";
@@ -19,16 +18,10 @@ import { catalog } from "@/lib/catalog";
 import { priceText, variantName } from "@/lib/catalog/query";
 import { CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import { promoPicks } from "@/lib/catalog/showcase";
-import { HeroA, type PartTag } from "./concepts/HeroA";
-import { HeroB } from "./concepts/HeroB";
-import { HeroC, type FanStrip } from "./concepts/HeroC";
-import type { ConceptCopy } from "./concepts/shared";
-import { FrontHero, type HeroStep } from "./FrontHero";
+import { FrontHero, type FanStrip } from "./FrontHero";
 import { RevealRoot, TryFloors, type TryFloor } from "./FrontMotion";
 import "@/styles/front.css";
-import "@/styles/concepts.css";
 
-export type Concept = "a" | "b" | "c";
 /** 7319 → „7 000“ */
 const thousands = (n: number) => `${Math.floor(n / 1000)} 000`;
 const spaced = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, " ");
@@ -49,21 +42,29 @@ const proofIcons: Record<string, React.ReactNode> = {
   stock: <><path d="M3 9l9-5 9 5v10H3z" /><path d="M8 19v-6h8v6M8 13h8" /></>,
 };
 
-export async function Front({ concept }: { concept?: Concept } = {}) {
+export async function Front() {
   const [categories, series] = await Promise.all([catalog.categories(), catalog.listSeries()]);
   const tree = new CategoryTree(categories);
 
-  // Стъпките на първия екран: име, цена и адрес идват от каталога.
-  const found = await Promise.all(frontHero.steps.map((s) => catalog.getVariant(s.variantId)));
-  const steps: HeroStep[] = [];
-  frontHero.steps.forEach((s, i) => {
-    const hit = found[i];
-    if (!hit) return;
-    const name = variantName(hit.series, hit.variant);
-    const price = hit.variant.price ? priceText(hit.variant.price) : null;
-    const href = seriesHref(hit.series, tree, hit.variant);
-    steps.push({ kind: s.kind, name, price, href, image: s.image });
+  // Първият екран: броят продукти и мострите във ветрилото идват от каталога.
+  const counts = new Map<string, number>();
+  let total = 0;
+  for (const s of series) { counts.set(s.sectionId, (counts.get(s.sectionId) ?? 0) + s.variants.length); total += s.variants.length; }
+  const cats = departments.map((d) => ({ id: d.id, label: d.label, href: d.href, tagline: d.tagline, count: spaced(counts.get(d.id) ?? 0), photo: frontMaterials.photos[d.id] }));
+  const fanHits = await Promise.all(frontHero.strips.map((f) => catalog.getVariant(f.variantId)));
+  const strips: FanStrip[] = frontHero.strips.flatMap((f, i) => {
+    const hit = fanHits[i];
+    if (!hit) return [];
+    return [{
+      id: hit.variant.id,
+      kind: f.kind,
+      name: variantName(hit.series, hit.variant),
+      price: hit.variant.price ? priceText(hit.variant.price) : null,
+      href: seriesHref(hit.series, tree, hit.variant),
+      image: `/img/hero/fan/${f.variantId}.webp`,
+    }];
   });
+
   const tried = await Promise.all(frontTry.floors.map((f) => catalog.getVariant(f.variantId)));
   const floors: TryFloor[] = frontTry.floors.flatMap((f, i) => {
     const hit = tried[i];
@@ -78,40 +79,6 @@ export async function Front({ concept }: { concept?: Concept } = {}) {
     }];
   });
 
-  // Концепциите за първия екран: броят продукти и имената идват от каталога.
-  let conceptHero: React.ReactNode = null;
-  if (concept) {
-    const counts = new Map<string, number>();
-    let total = 0;
-    for (const s of series) { counts.set(s.sectionId, (counts.get(s.sectionId) ?? 0) + s.variants.length); total += s.variants.length; }
-    const copy = (title: readonly string[]): ConceptCopy => ({
-      label: conceptText.label,
-      title,
-      lead: conceptText.lead.replace("{total}", thousands(total)),
-      primary: conceptText.primary,
-      secondary: conceptText.secondary,
-      tryLink: conceptText.tryLink,
-      catsLabel: conceptText.catsLabel,
-      cats: departments.map((d) => ({ id: d.id, label: d.label, href: d.href, count: spaced(counts.get(d.id) ?? 0), photo: conceptPhotos[d.id] })),
-    });
-    const resolve = async (id: string) => {
-      const hit = await catalog.getVariant(id);
-      if (!hit) return null;
-      return { id, name: variantName(hit.series, hit.variant), price: hit.variant.price ? priceText(hit.variant.price) : null, href: seriesHref(hit.series, tree, hit.variant) };
-    };
-    if (concept === "a") {
-      const hits = await Promise.all(conceptA.parts.map((p) => resolve(p.variantId)));
-      const parts: PartTag[] = conceptA.parts.flatMap((p, i) => (hits[i] ? [{ kind: p.kind, ...hits[i]! }] : []));
-      conceptHero = <HeroA copy={copy(conceptA.title)} hint={conceptA.hint} parts={parts} />;
-    } else if (concept === "b") {
-      conceptHero = <HeroB copy={copy(conceptB.title)} hint={conceptB.hint} products={conceptText.products} />;
-    } else {
-      const hits = await Promise.all(conceptC.strips.map(resolve));
-      const strips: FanStrip[] = hits.flatMap((h) => (h ? [{ ...h, image: `/img/concepts/strip-${h.id}.webp` }] : []));
-      conceptHero = <HeroC copy={copy(conceptC.title)} hint={conceptC.hint} fanLabel={conceptC.fanLabel} strips={strips} start={conceptC.start} />;
-    }
-  }
-
   const offers = promoPicks(series, 4);
   const story = posts.find((p) => p.slug === frontStory.slug);
   const facts = frontFacts.filter((f) => f.value);
@@ -120,14 +87,35 @@ export async function Front({ concept }: { concept?: Concept } = {}) {
   return (
     <>
       <RevealRoot />
-      <Header variant={concept ? "solid" : "over"} />
+      <Header />
       <main id="main" className="fx">
-        {conceptHero ?? <FrontHero {...frontHero} steps={steps} address={site.showroom.address} hours={hoursShort} />}
-        {concept && (
-          <nav className="hc-switch" aria-label={conceptText.switcher.label}>
-            {conceptText.switcher.items.map((c) => <Link key={c.id} prefetch={false} href={`/hero-${c.id}`} aria-current={c.id === concept ? "page" : undefined}>{c.name}</Link>)}
-          </nav>
-        )}
+        <FrontHero {...frontHero} lead={frontHero.lead.replace("{total}", thousands(total))} cats={cats} strips={strips} />
+
+        <section className="fx-cats" aria-labelledby="fx-materials">
+          <div className="wrap fx-head">
+            <div>
+              <p className="fx-label" data-rv>{frontMaterials.label}</p>
+              <Title id="fx-materials" lines={frontMaterials.title} />
+            </div>
+            <div className="fx-head-side" data-rv>
+              <p>{frontMaterials.text}</p>
+              <Link prefetch={false} href={frontMaterials.all.href} className="fx-link">{frontMaterials.all.label} <ArrowIcon /></Link>
+            </div>
+          </div>
+          <div className="fx-cat-row">
+            {cats.map((c, i) => (
+              <Link key={c.id} prefetch={false} href={c.href} className="fx-cat" data-rv="deal" style={{ "--i": i, "--d": i - 2 } as React.CSSProperties}>
+                <span className="fx-cat-photo">{c.photo && <Image src={c.photo.src} alt={c.photo.alt} fill sizes="(max-width: 760px) 62vw, 19vw" quality={72} />}</span>
+                <span className="fx-cat-copy">
+                  <span className="fx-cat-name">{c.label}</span>
+                  <span className="fx-cat-note">{c.tagline}</span>
+                  <span className="fx-cat-count">{c.count} {frontMaterials.products}</span>
+                  <span className="fx-cat-go" aria-hidden="true"><ArrowIcon /></span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
 
         <section className="fx-proofs wrap" aria-label="Защо М2 Флорингс">
           <ul>
@@ -141,31 +129,6 @@ export async function Front({ concept }: { concept?: Concept } = {}) {
           {facts.length > 0 && <dl className="fx-facts">{facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>}
         </section>
 
-        <section className="fx-materials wrap" aria-labelledby="fx-materials">
-          <div className="fx-head">
-            <div>
-              <p className="fx-label" data-rv>{frontMaterials.label}</p>
-              <Title id="fx-materials" lines={frontMaterials.title} />
-            </div>
-            <div className="fx-head-side" data-rv>
-              <p>{frontMaterials.text}</p>
-              <Link prefetch={false} href={frontMaterials.all.href} className="fx-link">{frontMaterials.all.label} <ArrowIcon /></Link>
-            </div>
-          </div>
-          <div className="fx-mosaic">
-            {departments.map((d, i) => (
-              <Link key={d.id} prefetch={false} href={d.href} className="fx-tile" data-rv="rise" style={{ "--i": i } as React.CSSProperties}>
-                <span className="fx-tile-photo">{d.image && <Image src={d.image.src} alt={d.image.alt} fill sizes="(max-width: 760px) 92vw, 40vw" quality={70} />}</span>
-                <span className="fx-tile-copy">
-                  <span className="fx-tile-name">{d.label}</span>
-                  <span className="fx-tile-note">{d.tagline}</span>
-                </span>
-                <span className="fx-tile-go" aria-hidden="true"><ArrowIcon /></span>
-              </Link>
-            ))}
-          </div>
-        </section>
-
         <section className="fx-try" aria-labelledby="fx-try">
           <div className="wrap fx-try-inner">
             <div className="fx-try-copy">
@@ -177,7 +140,7 @@ export async function Front({ concept }: { concept?: Concept } = {}) {
               </ol>
               <Link prefetch={false} href={frontTry.action.href} className="fx-btn fx-btn-wine" data-rv>{frontTry.action.label} <ArrowIcon /></Link>
             </div>
-            <div data-rv="rise"><TryFloors floors={floors} alt={frontHero.base.alt} hint={frontTry.hint} /></div>
+            <div data-rv="rise"><TryFloors floors={floors} alt={frontTry.alt} hint={frontTry.hint} /></div>
           </div>
         </section>
 
@@ -195,7 +158,7 @@ export async function Front({ concept }: { concept?: Concept } = {}) {
           <div className="fx-rail" data-rv="rise">
             {rooms.map((r) => (
               <Link key={r.id} prefetch={false} href={`/pomeshtenia/${r.id}`} className="fx-room">
-                <span className="fx-room-photo"><Image src={`/house/rooms/${r.id}.jpg`} alt="" fill sizes="(max-width: 760px) 74vw, 30vw" quality={70} /></span>
+                <span className="fx-room-photo"><Image src={frontRooms.photos[r.id].src} alt={frontRooms.photos[r.id].alt} fill sizes="(max-width: 760px) 74vw, 30vw" quality={70} /></span>
                 <span className="fx-room-name">{r.label} <ArrowIcon /></span>
                 <span className="fx-room-suits">{r.suits.join(" · ")}</span>
               </Link>

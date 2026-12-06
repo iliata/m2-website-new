@@ -86,6 +86,9 @@ export function CatalogView({ section, root, tree, scope, sectionSeries, query }
           const variant = variants.find((item) => item.images.length) ?? variants[0] ?? series.variants[0];
           const image = (query.snimki ? variant.images[1] : undefined) ?? variant.images[0];
           const position = doorPortrait(layout, query.snimki ? undefined : image);
+          // При посочване: другата снимка (мострата ↔ продукта в стая). Зарежда се едва при посочване (CSS фон).
+          const other = variant.images[1] ? (image === variant.images[1] ? variant.images[0] : variant.images[1]) : undefined;
+          const hover = other && layout !== "doors" ? `url("/_next/image?url=${encodeURIComponent(other)}&w=828&q=60")` : undefined;
           const href = seriesHref(series, tree, variant);
           const kind = discoveryKind(series, tree);
           const size = (kind ? discoverySize(series, variant, kind) : undefined)
@@ -97,7 +100,7 @@ export function CatalogView({ section, root, tree, scope, sectionSeries, query }
             ? "(max-width: 700px) 92vw, 46vw"
             : "(max-width: 700px) 44vw, (max-width: 1024px) 30vw, 23vw";
           return <article className="material-entry" data-layout={layout} key={series.id}>
-            <Link href={href} prefetch={false} className={`material-photo${position ? " material-photo-focused" : ""}`} aria-label={variantName(series, variant)}>
+            <Link href={href} prefetch={false} className={`material-photo${position ? " material-photo-focused" : ""}`} aria-label={variantName(series, variant)} data-alt={hover ? "" : undefined} style={hover ? { "--alt": hover } as React.CSSProperties : undefined}>
               {image ? <EditorialImage src={image} alt="" sizes={sizes} quality={layout === "boards" || layout === "panels" ? 60 : 75} style={position ? { objectPosition: `${position} center` } : undefined} loading={index === 0 ? "eager" : "lazy"} /> : <span>Снимка при запитване</span>}
               {variant.isPromo && <span className="material-offer">Промоция</span>}
             </Link>
