@@ -4,10 +4,20 @@
 Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4. Само локално (без GitHub), засега само localhost;
 по-късно Cloudflare (виж `DECISIONS.md`).
 
-**Одобреният дизайн е в `_start/`** (`home.html`, `catalog.html`, `product.html`, снимките в `_start/images/`).
-ВИЗИЯТА там е закон: цветове, шрифт, размери, закръгляния, разстояния, анимации и подредба.
-СЪДЪРЖАНИЕТО и ЛОГИКАТА там са груби и НЕ са спецификация: печелят заданието и истинските данни.
-Във всеки отчет се изброява къде сме се отклонили от макета и защо.
+**Основата на дизайна вече е редизайнът на Codex** (tag `codex-redesign-v1`) **плюс полирането върху него**
+(клон `claude/polish`, `DECISIONS.md` → „2026-12-06 — Полиране върху редизайна на Codex“, `CLAUDE_POLISH_NOTES.md`).
+Макетът в `_start/` остава само за справка; той вече НЕ е закон.
+Посоката: жив, въздушен, луксозен шоурум по примера на ekomia.de: светъл фон, големи снимки, движение,
+безсерифен шрифт. Топлите цветове и бордото се пазят.
+- **Горната лента и голямото меню са одобрени от собственика и не се променят** (`components/Header.tsx`,
+  `content/menu.ts`, стиловете `.hx*` в `styles/polish.css`). Новото се прави в техния стил.
+- **Първият екран е одобрен:** ветрило от смесени истински мостри + текст, два бутона и разделите до него
+  (`components/home/FrontHero.tsx`, `content/front.ts`). Заглавието, бутоните и разделите трябва да се виждат
+  без скрол на всички ширини (`scripts/check-polish.mjs` го проверява).
+- **Шрифтове:** Onest за текста, Geologica за заглавията (`--m2-display`).
+- **Снимки:** истински снимки на производителите, проверени за надписи и лога. Рисуваните 3D стаи се ползват
+  само в 3D къщата. AI изображения са позволени само ако показват истински продукти от каталога.
+СЪДЪРЖАНИЕТО идва от заданието и истинските данни.
 
 Старият проект `D:\M2` НЕ се продължава. От него са взети само `data/`, кешът на изтеглянето и `scripts/scrape.ts`.
 
@@ -22,7 +32,8 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4. Само лока
    „Клас 32“ се показва като „За дом с деца и домашни любимци“, а „клас 32“ е в скоби или в подсказка.
 3. **Никакви измислени данни.** Цени, характеристики и марки идват само от данните. Липсващото остава празно.
    Демо данни са позволени само временно и са ясно означени като демо.
-4. **Всички цветове, шрифтове, разстояния, радиуси и анимации са само в `styles/tokens.css`.**
+4. **Всички цветове, шрифтове, разстояния, радиуси и анимации са само в `styles/tokens.css` и в началото на
+   `styles/polish.css`** (променливите `--m2-*` и `--px-*`; `polish.css` се зарежда последен и надделява).
    В компонентите няма твърди стойности: без `#hex`, `rgb()`, `style={{ color }}`, без вградената палитра на Tailwind
    (изключена е). Само семантични класове, които четат токените.
 5. **Къде се записва какво:** дизайн решения → `DESIGN.md`; общи решения и отговори от grill-me → `DECISIONS.md`;
@@ -63,7 +74,9 @@ config/sections.ts   шестте раздела: Подове, Стени, Вр
 content/*.ts         текстове и списъци
 lib/catalog/         types.ts (CatalogSource и типовете), източниците на данни
 data/*.json          данни от стария сайт (scripts/scrape.ts), redirects.json за 301
-styles/tokens.css    ВСИЧКИ дизайн стойности
+styles/tokens.css    дизайн стойностите от основата
+styles/polish.css    стойностите и стиловете от полирането (лента, меню, каталози, продуктови страници)
+styles/front.css     началната страница
 styles/globals.css   Tailwind + връзката токени → класове + базови стилове (само var(--…))
 public/img/          нарязаните снимки от макета (временни, докато дойдат истинските)
 scripts/             scrape.ts, slice-images.ts, screenshots.ts
@@ -78,6 +91,10 @@ scripts/             scrape.ts, slice-images.ts, screenshots.ts
 - `npm test` — тестове (Vitest)
 - `npm run scrape` — изтегляне от m2-bg.com (продължава от кеша, 1,5 s между заявките)
 - `npm run images` — нарязва снимките от `_start/images/` в `public/img/`
+- `node scripts/check-polish.mjs [адрес] [пътища]` — шест ширини (320–1440) × основните страници: отговор, заглавие,
+  хоризонтален скрол, грешки, счупени снимки, първият екран на началната (сайтът трябва да върви)
+- `NEXT_DIST_DIR=.next-prod npx next build` и `next start -p 3100` със същата променлива — продукционна версия
+  до работещия `npm run dev` (за Lighthouse; Lighthouse е в `D:\dev-cache	ools\lh`, не е глобален)
 - `npm run screenshots -- <фаза>` — скрийншоти 1440 и 390 (сайтът трябва да върви на :3000) → `screenshots/<фаза>/`
 - `npm run visualizer:floors [вариант…]` — изрязва дъските за визуализатора (праг, отчет, `data/review/visualizer-floors.json`)
 - `npm run inquiries:setup [-- --test]` — хранилището за запитвания в Supabase (след ключовете в `.env.local`)
@@ -94,9 +111,9 @@ Installed for this project. Plugins are enabled in `.claude/settings.json` (proj
 ### Design (pages, components, look and feel)
 - **unslop** (`unslop:unslop`) and **taste-skill** (`taste-skill:design-taste-frontend`) are the main drivers for any page or component work. Use them together: taste-skill builds, unslop removes anything that looks AI-made or templated.
   taste-skill has a Stop hook that runs its own browser "finish gate" after design turns. It needs Node 22+ and Chrome/Edge.
-  **The approved look from `_start/` is never changed**, even if unslop flags it: unslop audits run after every design phase and fix only new work.
+  **The approved header, mega menu and home hero are never changed**, even if unslop flags them: unslop audits run after every design phase and fix only new work.
 - **m2-brand** (`.claude/skills/m2-brand/`) holds M2's brand facts, palette, type, voice and action order. Load it for any page, copy or design work.
-- **ui-ux-pro-max** (`ui-ux-pro-max:ui-ux-pro-max`, plus `design-system`, `ui-styling`) is for the design system: tokens, type scale, palettes, UX rules. Its output goes into `styles/tokens.css` only, never into components (rule 4). It never changes the approved look from `_start/`; in this project it is used only for UX rules (forms, filters, navigation, the product finder, accessibility).
+- **ui-ux-pro-max** (`ui-ux-pro-max:ui-ux-pro-max`, plus `design-system`, `ui-styling`) is for the design system: tokens, type scale, palettes, UX rules. Its output goes into `styles/tokens.css` / `styles/polish.css` only, never into components (rule 4). It never changes the approved header and hero; in this project it is used only for UX rules (forms, filters, navigation, the product finder, accessibility).
   Its `brand`, `banner-design`, `slides` and `design` (logo/CIP generation with paid image APIs) skills are not part of this project's workflow.
 - **frontend-design** (`example-skills:frontend-design`) is a fallback only, when the skills above don't fit. Never run all three design drivers at full strength on the same task.
 - Do not use `example-skills:brand-guidelines` or `example-skills:theme-factory`: they apply Anthropic's/preset brands, not M2's.
