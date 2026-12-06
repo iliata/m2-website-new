@@ -3,7 +3,7 @@
  * Всичко става в браузъра; снимката не излиза от устройството. Само за браузъра.
  */
 import type { Pt } from "./homography";
-import { coverage, refineMasks, type RoomMasks } from "./image-ops";
+import { coverage, refineMasks, wallObjects, type RoomMasks } from "./image-ops";
 import { packMasks, unpackMasks, type StudioProject } from "./projects";
 import { cameraFor, colorMasks, decodePhoto, loadImage, makeCanvas, ownState, quadMask, seedQuad, type OwnState } from "./studio-scene";
 import { canSegment, segment, type SegmentStatus } from "./segment";
@@ -27,7 +27,10 @@ export async function detectRoom(
       await breathe();
       const masks = refineMasks(raw, pixels);
       if (coverage(masks.floor) >= 0.02) {
+        // лампи, ключове и картини по стената: остават остри отпред или се покриват изцяло, без петна
+        const objects = wallObjects(masks, pixels);
         const own = ownState(pixels, masks, "model", cameraFor(pixels, masks.floor));
+        own.objects = objects.length;
         return { own, result: coverage(own.masks.wall) > 0.01 ? "model" : "modelNoWall", ms: raw.ms };
       }
     } catch {
@@ -95,33 +98,45 @@ export async function ownToProject(canvas: HTMLCanvasElement, own: OwnState): Pr
   const { width, height } = own.pixels;
   const packed = makeCanvas(width, height);
   packed.getContext("2d")!.putImageData(new ImageData(packMasks(width, height, own.masks.floor, own.masks.wall, own.masks.front), width, height), 0, 0);
+  const more = makeCanvas(width, height);
+  more.getContext("2d")!.putImageData(new ImageData(packMasks(width, height, own.masks.door, own.masks.block, own.masks.smooth), width, height), 0, 0);
   return {
     source: await toBlob(canvas, "image/jpeg", 0.9),
-    own: { auto: own.auto, camera: own.camera, scale: own.scale, floorQuad: own.floorQuad, wallQuad: own.wallQuad, masks: await toBlob(packed, "image/png") },
+    own: {
+      auto: own.auto, camera: own.camera, scale: own.scale, floorQuad: own.floorQuad, wallQuad: own.wallQuad,
+      masks: await toBlob(packed, "image/png"), masks2: await toBlob(more, "image/png"),
+    },
   };
 }
 
 export async function ownFromProject(project: StudioProject): Promise<{ canvas: HTMLCanvasElement; own: OwnState } | null> {
   if (!project.source || !project.own) return null;
   const { canvas, pixels } = await decodePhoto(project.source);
-  const url = URL.createObjectURL(project.own.masks);
-  try {
-    const image = await loadImage(url);
-    if (image.naturalWidth !== pixels.width || image.naturalHeight !== pixels.height) return null;
-    const read = makeCanvas(pixels.width, pixels.height);
-    const ctx = read.getContext("2d", { willReadFrequently: true })!;
-    ctx.drawImage(image, 0, 0);
-    const n = pixels.width * pixels.height;
-    const parts = unpackMasks(ctx.getImageData(0, 0, pixels.width, pixels.height).data, n);
-    const masks: RoomMasks = { width: pixels.width, height: pixels.height, ...parts, door: new Uint8ClampedArray(n) };
-    const own = ownState(pixels, masks, project.own.auto, project.own.camera);
-    own.scale = project.own.scale;
-    own.floorQuad = project.own.floorQuad;
-    own.wallQuad = project.own.wallQuad;
-    return { canvas, own };
-  } finally {
-    URL.revokeObjectURL(url);
-  }
+  const n = pixels.width * pixels.height;
+  const read = async (blob: Blob) => {
+    const url = URL.createObjectURL(blob);
+    try {
+      const image = await loadImage(url);
+      if (image.naturalWidth !== pixels.width || image.naturalHeight !== pixels.height) return null;
+      const target = makeCanvas(pixels.width, pixels.height);
+      const ctx = target.getContext("2d", { willReadFrequently: true })!;
+      ctx.drawImage(image, 0, 0);
+      return unpackMasks(ctx.getImageData(0, 0, pixels.width, pixels.height).data, n);
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  };
+  const parts = await read(project.own.masks);
+  if (!parts) return null;
+  // втората картинка (врата, прозорци и завеси, покрити предмети) я няма в стаи, запазени преди нея
+  const more = project.own.masks2 ? await read(project.own.masks2) : null;
+  const empty = () => new Uint8ClampedArray(n);
+  const masks: RoomMasks = { width: pixels.width, height: pixels.height, ...parts, door: more?.floor ?? empty(), block: more?.wall ?? empty(), smooth: more?.front ?? empty() };
+  const own = ownState(pixels, masks, project.own.auto, project.own.camera);
+  own.scale = project.own.scale;
+  own.floorQuad = project.own.floorQuad;
+  own.wallQuad = project.own.wallQuad;
+  return { canvas, own };
 }
 
 export { toBlob as canvasBlob };

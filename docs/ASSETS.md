@@ -118,6 +118,13 @@ plank_flooring_04, wood_floor, wool_boucle, velour_velvet, waffle_pique_cotton (
 
 ## Разпознаването на под и стени във визуализатора (`public/visualizer/seg/`)
 
+> **ОТВОРЕН ВЪПРОС, решава се от собственика преди пускане на живо.** Моделът EfficientViT-B1 е с лиценз
+> Apache-2.0, но е обучен върху ADE20K, чиито снимки са „само за нетърговска употреба“. Дали това ограничение се
+> пренася върху обучения модел не е решено правно. Моделът остава в сайта засега (сайтът е само на localhost).
+> Преди пускане на живо собственикът избира: (а) приема риска и моделът остава; (б) моделът се изключва и
+> визуализаторът работи с намиране по цвят, четка и ъгли (вече е направено и проверено); (в) търси се модел,
+> обучен върху данни с ясен търговски лиценз. Записано на 2026-12-06; подробностите са по-долу.
+
 Тук правилото „само CC0“ не може да се спази (няма такъв модел), затова изискването е: **лиценз, който позволява
 търговска употреба**, проверен и за модела, и за данните, с които е обучен. Всичко е на нашия сървър; нищо не се
 тегли от чужд адрес и снимката на посетителя не излиза от устройството.
@@ -126,7 +133,7 @@ plank_flooring_04, wood_floor, wool_boucle, velour_velvet, waffle_pique_cotton (
 |---|---|---|---|---|
 | Модел EfficientViT-Seg-B1 (ADE20K, 150 класа) | `room-seg.onnx` | 9,77 MB | код: https://github.com/mit-han-lab/efficientvit; тегла: https://huggingface.co/han-cai/efficientvit-seg (`efficientvit_seg_b1_ade20k.pt`) | Apache-2.0 (файлът LICENSE в хранилището; етикетът „apache-2.0“ в Hugging Face) |
 | onnxruntime-web 1.31.1 (изпълнява модела) | `ort.wasm.min.mjs`, `ort-wasm-simd-threaded.mjs`, `ort-wasm-simd-threaded.wasm` | 14,9 MB | npm пакет `onnxruntime-web` (Microsoft) | MIT |
-| Работникът | `seg-worker.mjs` | 4 KB | наш | — |
+| Работникът | `seg-worker.mjs` | 4 KB | наш (от 2026-12-06 връща и прозорци, завеси и щори: класове 8, 18, 63 и 58 на същия модел; моделът не е сменян) | — |
 
 Промени по модела: изнесен в ONNX (опсет 17) с `scripts/visualizer/export-model.py`; теглата са записани като float16
 (файлът е наполовина), сметките остават във float32. Нищо не е дообучавано.
@@ -152,4 +159,28 @@ plank_flooring_04, wood_floor, wool_boucle, velour_velvet, waffle_pique_cotton (
 
 Изрязани от снимките на самите продукти от m2-bg.com (нашият стар сайт) със `scripts/visualizer/tryable.ts`.
 Автоматичната проверка отхвърля снимки с надписи, стаи и чужди елементи; отчетът е в
-`data/review/visualizer-tryable-report.json`.
+`data/review/visualizer-tryable-report.json`. Всяка текстура на плочка и пано е прегледана и на око, и с усилен
+контраст (2026-12-06): `item-4015` е спряна заради блед воден знак „PIETRA“
+(`data/review/visualizer-tryable-reject.json`); в останалите няма надписи, лога и водни знаци.
+
+#### Снимки от сайтовете на производителите (`public/visualizer/materials/panel/`)
+
+Одобрено от собственика. Това не са свободни материали: снимките са на производителя и се ползват, за да се покаже
+неговият продукт, който М2 продава като търговец. Свалени са със `scripts/visualizer/fetch-maker-images.mjs`
+(една заявка на 1,5 s, общ User-Agent без лични данни, robots.txt е спазен), само при точно съвпадение по име и
+код на декора. Всяка е смалена и записана като WebP; прегледана е за надписи, лога и водни знаци (няма).
+Общо 11 файла, 86 KB. Страницата на декора е в `data/visualizer/maker-images.json` (поле `page`).
+
+| Продукт (вариант) | Декор на производителя | Файл в сайта | Свалена от |
+|---|---|---|---|
+| `item-1418` | Kronospan Rocko K564 Almond | `panel/item-1418.webp` | https://kronospan.com/public/thumbs/960x0/decors/kronodesign/K/K564_960x0_fit_478b24840a.jpg |
+| `item-1421` | Kronospan Rocko K024 Beige Pietra Marble | `panel/item-1421.webp` | https://kronospan.com/public/thumbs/960x0/decors/spc-wall-panels-rocko/K024_960x0_fit_478b24840a.jpg |
+| `item-1422` | Kronospan Rocko K190 Black | `panel/item-1422.webp` | https://kronospan.com/public/thumbs/960x0/decors/kronodesign/K/K190_960x0_fit_478b24840a.jpg |
+| `item-1425` | Kronospan Rocko K5981 Cashmere | `panel/item-1425.webp` | https://kronospan.com/public/thumbs/960x0/decors/kronodesign/K/K5981_960x0_fit_478b24840a.jpg |
+| `item-1427` | Kronospan Rocko R109 Concrete | `panel/item-1427.webp` | https://kronospan.com/public/thumbs/960x0/decors/spc-wall-panels-rocko/R109_960x0_fit_478b24840a.jpg |
+| `item-1432` | Kronospan Rocko R162B Golden Cane B | `panel/item-1432.webp` | https://kronospan.com/public/thumbs/960x0/decors/spc-wall-panels-rocko/R162B_960x0_fit_478b24840a.jpg |
+| `item-1434` | Kronospan Rocko R166 Greige | `panel/item-1434.webp` | https://kronospan.com/public/thumbs/960x0/decors/spc-wall-panels-rocko/R166_960x0_fit_478b24840a.jpg |
+| `item-1436` | Kronospan Rocko R154 Marble Gold | `panel/item-1436.webp` | https://kronospan.com/public/thumbs/960x0/decors/spc-wall-panels-rocko/R154_960x0_fit_478b24840a.jpg |
+| `item-1443` | Kronospan Rocko K349 Silk Flow | `panel/item-1443.webp` | https://kronospan.com/public/thumbs/960x0/decors/kronodesign/K/K349_960x0_fit_478b24840a.jpg |
+| `item-1444` | Kronospan Rocko R163 Silver Sage | `panel/item-1444.webp` | https://kronospan.com/public/thumbs/960x0/decors/spc-wall-panels-rocko/R163_960x0_fit_478b24840a.jpg |
+| `item-1445` | Kronospan Rocko R160 Skali | `panel/item-1445.webp` | https://kronospan.com/public/thumbs/960x0/decors/spc-wall-panels-rocko/R160_960x0_fit_478b24840a.jpg |

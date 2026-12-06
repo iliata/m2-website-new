@@ -5,7 +5,10 @@
  *   npx tsx scripts/visualizer/tryable.ts            всички плочки, стенни пана, врати и санитария
  *   npx tsx scripts/visualizer/tryable.ts --sheets   и листове за преглед в D:/dev-cache/viz-check/
  *
- * Вход:  снимките на продуктите от кеша (scripts/visualizer/fetch-images.mjs → D:/dev-cache/product-images)
+ * Вход:  снимките на продуктите от кеша (scripts/visualizer/fetch-images.mjs → D:/dev-cache/product-images);
+ *        за плочки и пана първо се пробва снимката на лицето от производителя, ако има такава в
+ *        data/visualizer/maker-images.json (scripts/visualizer/fetch-maker-images.mjs → D:/dev-cache/maker-images)
+ *        data/review/visualizer-tryable-reject.json: продукти, спрени при преглед на око (воден знак, надпис)
  * Изход: public/visualizer/materials/<вид>/<id>.webp, data/visualizer/materials.json и
  *        отчетът data/review/visualizer-tryable-report.json (минава или не и защо, за всеки продукт).
  * Подовете на дъски минават през отделната проверка (scripts/visualizer/floors.ts).
@@ -19,8 +22,13 @@ import type { Series, Variant } from "@/lib/catalog/types";
 
 const ROOT = process.cwd();
 const CACHES = ["D:/dev-cache/product-images", "D:/dev-cache/door-images"];
+/** Снимки на лицето на точно този продукт от сайта на производителя: вариант → файл в кеша */
+const MAKER_CACHE = "D:/dev-cache/maker-images";
+const MAKER = path.join(ROOT, "data/visualizer/maker-images.json");
 const OUT = path.join(ROOT, "public/visualizer/materials");
 const DATA = path.join(ROOT, "data/visualizer/materials.json");
+/** Продукти, отхвърлени при преглед на око (воден знак, надпис): автоматичната проверка не ги хваща, прегледът ги спира */
+const REJECT = path.join(ROOT, "data/review/visualizer-tryable-reject.json");
 const REPORT = path.join(ROOT, "data/review/visualizer-tryable-report.json");
 const SHEETS = "D:/dev-cache/viz-check";
 const TILE_ROOT = "cat-106", WALL_ROOT = "cat-62", DOOR_ROOT = "cat-70";
@@ -169,6 +177,8 @@ async function main() {
   mkdirSync(path.dirname(REPORT), { recursive: true });
   if (sheets) mkdirSync(SHEETS, { recursive: true });
 
+  const maker: Record<string, { file: string }> = existsSync(MAKER) ? JSON.parse(readFileSync(MAKER, "utf8")) : {};
+  const rejected: Record<string, string> = existsSync(REJECT) ? JSON.parse(readFileSync(REJECT, "utf8")).items : {};
   const entries: Record<string, Entry> = {};
   const rows: Row[] = [];
   const seen: Record<string, string[]> = {};
@@ -180,11 +190,15 @@ async function main() {
     for (const v of s.variants as Variant[]) {
       const row: Row = { id: v.id, type: kind, name: v.name || s.name, ok: false };
       rows.push(row);
-      if (!v.images.length) { row.reason = "няма снимка"; continue; }
-      const files = v.images.slice(0, kind === "tile" ? 4 : kind === "panel" ? 3 : kind === "door" ? 6 : 1).map(cached).filter((f): f is string => !!f);
+      if (rejected[v.id]) { row.reason = `отхвърлен при преглед: ${rejected[v.id]}`; continue; }
+      const own = (kind === "tile" || kind === "panel") && maker[v.id] ? path.join(MAKER_CACHE, maker[v.id].file) : null;
+      const first = own && existsSync(own) ? [own] : [];
+      if (!v.images.length && !first.length) { row.reason = "няма снимка"; continue; }
+      const files = [...first, ...v.images.slice(0, kind === "tile" ? 4 : kind === "panel" ? 3 : kind === "door" ? 6 : 1).map(cached).filter((f): f is string => !!f)];
       if (!files.length) { row.reason = "снимката не е свалена"; continue; }
       const out = path.join(OUT, kind, `${v.id}.webp`);
       const src = `/visualizer/materials/${kind}/${v.id}.webp`;
+      let used: string | undefined;
       try {
         if (kind === "tile" || kind === "panel") {
           const named = sizeFromName(v.name || s.name) ?? sizeFromName(s.name);
@@ -193,8 +207,9 @@ async function main() {
           for (const file of files) {
             const res = await flat(file, size[0], size[1], out);
             row.metrics = res.metrics;
-            row.image = path.basename(file);
+            row.image = file === own ? maker[v.id].file : path.basename(file);
             if (res.ok && "widthMm" in res) {
+              used = file;
               row.ok = true;
               row.reason = undefined;
               const text = `${s.name} ${s.description ?? ""}`.toLowerCase();
@@ -219,7 +234,7 @@ async function main() {
             }
           }
         }
-        if (sheets) (seen[`${kind}-${row.ok ? (entries[v.id]?.sample ? "sample" : "pass") : "fail"}`] ??= []).push(row.ok && row.image ? cached(row.image)! : files[0]);
+        if (sheets) (seen[`${kind}-${row.ok ? (entries[v.id]?.sample ? "sample" : "pass") : "fail"}`] ??= []).push(used ?? (row.ok && row.image ? cached(row.image)! : files[0]));
       } catch (error) {
         row.ok = false;
         row.reason = `грешка при четене: ${(error as Error).message.slice(0, 60)}`;

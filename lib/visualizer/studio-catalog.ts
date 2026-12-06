@@ -13,6 +13,7 @@ import { CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import { visualizerFloors } from "@/lib/catalog/visualizer";
 import { priceText, variantName } from "@/lib/catalog/query";
 import type { Series, Variant } from "@/lib/catalog/types";
+import { fixturePlace } from "./fixture-place";
 import type { Materials, StudioMaterial, Surface } from "./studio-types";
 
 interface Entry {
@@ -101,7 +102,7 @@ export async function studioMaterials(initialMaterial?: string): Promise<Materia
         material.cutout = { src: entry.src, ratio: entry.ratio, pad: CUTOUT_PAD };
         out.door.push(material);
       } else if (entry.type === "fixture" && entry.ratio) {
-        material.cutout = { src: entry.src, ratio: entry.ratio, zone: entry.zone, pad: CUTOUT_PAD };
+        material.cutout = { src: entry.src, ratio: entry.ratio, zone: entry.zone, place: fixturePlace(series.categoryId, material.name, entry.ratio), pad: CUTOUT_PAD };
         out.fixture.push(material);
       }
     }

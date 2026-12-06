@@ -49,6 +49,8 @@
 .vz-stage[data-busy] .vz-canvas { opacity: 0.55; }
 .vz-outline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .vz-outline polygon { fill: var(--m2-viz-mask); stroke: var(--m2-on-dark); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.vz-quad polygon { fill: none; stroke-dasharray: 7 5; }
+.vz-box[data-outline] { border-color: transparent; box-shadow: none; }
 .vz-handle { position: absolute; width: var(--m2-control); height: var(--m2-control); margin: calc(var(--m2-control) / -2) 0 0 calc(var(--m2-control) / -2); border-radius: var(--m2-radius-pill); cursor: grab; touch-action: none; display: grid; place-items: center; }
 .vz-handle::after { content: ""; width: var(--m2-viz-handle); height: var(--m2-viz-handle); border-radius: var(--m2-radius-pill); border: 2px solid var(--m2-on-dark); background: var(--m2-wine); box-shadow: var(--m2-shadow-pin); }
 .vz-handle:focus-visible::after, .vz-box:focus-visible { outline: 2px solid var(--m2-fg); outline-offset: 2px; }

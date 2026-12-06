@@ -25,9 +25,12 @@ interface Props {
   /** 0 = без сравнение; иначе частта от ширината, вляво от която е стаята „преди“ */
   split: number;
   label: string;
-  /** рамката на продукта, който се мести */
-  box?: { quad: Corners; name: string } | null;
-  onBoxMove?: (dx: number, dy: number) => void;
+  /** рамката на продукта, който се мести; outline = рамката следва четириъгълника (своя снимка) */
+  box?: { quad: Corners; name: string; outline?: boolean } | null;
+  /** местене: „start“ при хващане, после „move“ с отместването от началото (px на снимката) */
+  onBoxDrag?: (phase: "start" | "move", dx: number, dy: number) => void;
+  /** стрелките на клавиатурата: посока и голяма стъпка (Shift) */
+  onBoxStep?: (dx: number, dy: number, big: boolean) => void;
   corners?: Corners | null;
   onCorners?: (corners: Corners) => void;
   brush?: { erase: boolean; radius: number } | null;
@@ -38,7 +41,7 @@ interface Props {
   onError: () => void;
 }
 
-export function StudioStage({ ref, scene, items, split, label, box, onBoxMove, corners, onCorners, brush, onStroke, tint, busy, onError }: Props) {
+export function StudioStage({ ref, scene, items, split, label, box, onBoxDrag, onBoxStep, corners, onCorners, brush, onStroke, tint, busy, onError }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const overlay = useRef<HTMLCanvasElement>(null);
@@ -188,20 +191,19 @@ export function StudioStage({ ref, scene, items, split, label, box, onBoxMove, c
   const boxDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
     event.currentTarget.setPointerCapture(event.pointerId);
     drag.current = toScene(event);
+    onBoxDrag?.("start", 0, 0);
   };
   const boxMove = (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (!drag.current) return;
     const p = toScene(event);
-    onBoxMove?.(p[0] - drag.current[0], p[1] - drag.current[1]);
-    drag.current = p;
+    onBoxDrag?.("move", p[0] - drag.current[0], p[1] - drag.current[1]);
   };
   const boxKey = (event: React.KeyboardEvent) => {
-    const step = event.shiftKey ? W * 0.05 : W * 0.01;
-    const move: Record<string, Pt> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    const move: Record<string, Pt> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
     const d = move[event.key];
     if (!d) return;
     event.preventDefault();
-    onBoxMove?.(d[0], d[1]);
+    onBoxStep?.(d[0], d[1], event.shiftKey);
   };
 
   // ъглите на пода
@@ -261,10 +263,16 @@ export function StudioStage({ ref, scene, items, split, label, box, onBoxMove, c
           ))}
         </>
       )}
+      {placed && box?.outline && !corners && !brush && (
+        <svg className="vz-outline vz-quad" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+          <polygon points={box.quad.map((c) => c.join(",")).join(" ")} />
+        </svg>
+      )}
       {placed && box && !corners && !brush && (
         <button
           type="button"
           className="vz-box"
+          data-outline={box.outline ? "" : undefined}
           style={{ left: percent(placed.left), top: percent(placed.top), width: percent(placed.width), height: percent(placed.height) }}
           aria-label={box.name}
           onPointerDown={boxDown}

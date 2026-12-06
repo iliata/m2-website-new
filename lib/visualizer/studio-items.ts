@@ -178,6 +178,18 @@ export function buildItems(scene: SceneLike, layers: StudioLayer[], images: Map<
     const image = cutout ? images.get(cutout.src) : undefined;
     if (!cutout || !placed || !image) continue;
     const lit = placed.slot?.plane;
+    if (scene.hasFront && !lit) {
+      // своя снимка: вратата е вградена в стената (тънка сянка по ръба), санитарията хвърля сянка на стената и пода
+      const stands = layer.surface === "fixture" && cutout.place?.mount !== "wall";
+      const look = layer.surface === "door" ? { shadow: 0.42, shadowShift: [0.004, 0.003] as [number, number], tight: 1 }
+        : stands ? { shadow: 0.3, shadowShift: [0.02, 0.012] as [number, number], ground: 0.42 }
+          : { shadow: 0.34, shadowShift: [0.025, 0.045] as [number, number] };
+      items.push({
+        type: "cutout", pxToUnit: quadPxToUnit(placed.quad), image, pad: cutout.pad, behindFront: true, gain: scene.gain,
+        lightFrom: scene.planes.find((p) => p.key.startsWith("wall"))?.key, ...look,
+      });
+      continue;
+    }
     items.push({
       type: "cutout", pxToUnit: quadPxToUnit(placed.quad), image, pad: cutout.pad, plane: lit, behindFront: !lit && scene.hasFront,
       gain: scene.gain, shadow: layer.surface === "fixture" ? 0.32 : lit ? 0 : 0.14,

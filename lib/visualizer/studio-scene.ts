@@ -11,9 +11,10 @@ import { homography, type Mat3, type Pt } from "./homography";
 import { LIGHT_ALBEDO, baseLines, coverage, floorWallBoundary, fit, grayscale, lightMap, lightTint, maskTop, straighten, wallColumns, type BaseLine, type LightMap, type RoomMasks } from "./image-ops";
 import { autoFloorMask } from "./own-photo";
 import {
-  cameraFromHorizon, estimateCamera, faceIndex, facesFromLines, floorPxToMm, frontalWall, horizonY, makeCamera, project, quadFromMask, quadPxToMm,
+  cameraFromHorizon, estimateCamera, faceIndex, facesFromLines, floorPxToMm, frontalWall, horizonY, makeCamera, quadPxToMm,
   DEFAULT_PITCH, type Camera, type WallFace,
 } from "./room-geometry";
+import { placeScene, type PlaceScene } from "./placement";
 import type { GLPlane, GLScene, MaskData } from "./studio-gl";
 import type { Corners } from "./studio-types";
 
@@ -58,6 +59,8 @@ export interface OwnState {
   lights: { floor?: LightMap; wall?: LightMap };
   /** правите, по които подът опира в стените (намират се веднъж, заедно с маските) */
   lines?: BaseLine[];
+  /** колко предмета по стената са намерени (лампи, ключове, картини) */
+  objects?: number;
 }
 
 export interface StudioScene {
@@ -76,6 +79,8 @@ export interface StudioScene {
   /** предметите от „преди“, които остават, докато мястото им не се заеме: мястото и повърхността с очертанието им */
   keep?: { zone: "basin" | "toilet"; plane: string }[];
   own?: OwnState;
+  /** своя снимка: стените и маските, по които се търси място за врата и санитария */
+  placing?: PlaceScene;
 }
 
 export interface SampleRoomInfo {
@@ -259,7 +264,7 @@ export function seedQuad(w: number, h: number): Corners {
 export function colorMasks(pixels: ImageData, quad: Corners, camera: Camera): RoomMasks {
   const n = pixels.width * pixels.height;
   const floor = autoFloorMask(pixels, [quad[3], quad[2], quad[1], quad[0]], floorPxToMm(camera));
-  return { width: pixels.width, height: pixels.height, floor, wall: new Uint8ClampedArray(n), door: new Uint8ClampedArray(n), front: new Uint8ClampedArray(n) };
+  return { width: pixels.width, height: pixels.height, floor, wall: new Uint8ClampedArray(n), door: new Uint8ClampedArray(n), front: new Uint8ClampedArray(n), block: new Uint8ClampedArray(n), smooth: new Uint8ClampedArray(n) };
 }
 
 /** Запълнен четириъгълник като маска */
@@ -289,7 +294,7 @@ export function ownPlanes(own: OwnState, relight: { floor?: boolean; wall?: bool
   const { pixels, masks, camera } = own;
   const { width: W, height: H } = pixels;
   if (relight.floor || !own.lights.floor) own.lights.floor = lightMap(pixels, masks.floor, own.tint);
-  if (relight.wall || !own.lights.wall) own.lights.wall = lightMap(pixels, masks.wall, own.tint);
+  if (relight.wall || !own.lights.wall) own.lights.wall = lightMap(pixels, masks.wall, own.tint, masks.smooth);
   const scale = (m: Mat3): Mat3 => (own.scale === 1 ? m : [m[0] / own.scale, m[1] / own.scale, m[2] / own.scale, m[3] / own.scale, m[4] / own.scale, m[5] / own.scale, m[6], m[7], m[8]]);
   const planes: ScenePlane[] = [];
   const floorLight = own.lights.floor;
@@ -364,12 +369,11 @@ function gainFor(own: OwnState): [number, number, number] {
 export function ownScene(canvas: HTMLCanvasElement, own: OwnState, label: string, relight: { floor?: boolean; wall?: boolean } = {}): StudioScene {
   const { planes } = ownPlanes(own, relight);
   const { width, height } = own.pixels;
-  const door = quadFromMask(own.masks.door, width, height);
   return {
-    id: "own", label, size: [width, height], photo: canvas, planes, own,
-    slots: door ? { door: { quad: door, widthMm: 800, heightMm: 2000 } } : {},
+    id: "own", label, size: [width, height], photo: canvas, planes, own, slots: {},
     front: { width, height, data: own.masks.front },
     gain: gainFor(own),
+    placing: placeScene(own),
   };
 }
 
@@ -409,32 +413,6 @@ export function farFloorPoint(floor: ArrayLike<number>, W: number, H: number): [
     }
   }
   return best;
-}
-
-/**
- * Къде да застане врата върху своя снимка, когато на нея не е разпозната врата: в средата на най-дългата права
- * между пода и стена; ако такава няма, в най-далечния край на видимия под. Стъпва на пода и е висока 2 м според
- * преценката за камерата. Приблизително е; мести се с ръка.
- */
-export function doorPlace(own: OwnState, ratio: number): Corners | null {
-  const line = [...(own.lines ?? [])].sort((p, q) => q.x1 - q.x0 - (p.x1 - p.x0))[0];
-  let x: number, y: number;
-  if (line && line.x1 - line.x0 >= own.pixels.width * 0.12) {
-    x = (line.x0 + line.x1) / 2;
-    y = line.a + line.b * x;
-  } else {
-    const far = farFloorPoint(own.masks.floor, own.pixels.width, own.pixels.height);
-    if (!far) return null;
-    [x, y] = far;
-  }
-  const m = floorPxToMm(own.camera);
-  const w = m[6] * x + m[7] * y + m[8];
-  if (w <= 1e-9) return null;
-  const X = (m[0] * x + m[1] * y + m[2]) / w, Z = (m[3] * x + m[4] * y + m[5]) / w;
-  const top = project(own.camera, X, 2000, Z);
-  if (!top) return null;
-  const height = Math.min(own.pixels.height * 0.8, Math.max(own.pixels.height * 0.15, y - top[1])), width = height * ratio;
-  return [[x - width / 2, y - height], [x + width / 2, y - height], [x + width / 2, y], [x - width / 2, y]];
 }
 
 /** Камера без снимка за оглед: когато всичко друго се провали */

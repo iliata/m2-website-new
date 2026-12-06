@@ -3,9 +3,10 @@
 // Описание: docs/VISUALIZER.md, лицензи: docs/ASSETS.md.
 const CACHE = "m2-viz-seg-v1";
 const FILES = { model: "room-seg.onnx", wasm: "ort-wasm-simd-threaded.wasm" };
-// Класовете на ADE20K, които ни трябват → групи: 0 под, 1 стена, 2 врата, 3 прозорец, 4 таван, 5 килим
-const GROUP_OF = { 3: 0, 0: 1, 14: 2, 8: 3, 5: 4, 28: 5 };
-const GROUPS = 6;
+// Класовете на ADE20K, които ни трябват → групи: 0 под, 1 стена, 2 врата, 3 прозорец, 4 таван, 5 килим,
+// 6 завеса, щора или стъклена врата (там не се слага врата или санитария)
+const GROUP_OF = { 3: 0, 0: 1, 14: 2, 8: 3, 5: 4, 28: 5, 18: 6, 63: 6, 58: 6 };
+const GROUPS = 7;
 const MEAN = [0.485, 0.456, 0.406];
 const STD = [0.229, 0.224, 0.225];
 
@@ -84,7 +85,10 @@ self.onmessage = async ({ data: message }) => {
       for (let c = 0; c < classes; c++) { const v = values[c * n + i]; if (v > max) max = v; }
       let sum = 0;
       for (let c = 0; c < classes; c++) { const e = Math.exp(values[c * n + i] - max); exp[c] = e; sum += e; }
-      for (const c in GROUP_OF) groups[GROUP_OF[c] * n + i] = Math.round((exp[c] / sum) * 255);
+      for (const c in GROUP_OF) {
+        const at = GROUP_OF[c] * n + i;
+        groups[at] = Math.min(255, groups[at] + Math.round((exp[c] / sum) * 255));
+      }
     }
     self.postMessage({ type: "result", id, w, h, groups, ms: Math.round(performance.now() - started) }, [groups.buffer]);
   } catch (error) {

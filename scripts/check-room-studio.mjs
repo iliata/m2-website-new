@@ -26,7 +26,20 @@ const EXPECT = {
   empty: { floor: [0.14, 0.34], wall: [0.4, 0.75] },
   kitchen: { floor: [0.12, 0.32], wall: [0.06, 0.3] },
   phone: { floor: [0.26, 0.48], wall: [0.38, 0.68] },
+  door: { floor: [0.05, 0.3], wall: [0.3, 0.62] },
 };
+/**
+ * Какво очакваме от поставянето върху своя снимка. door: "free" = на свободна стена, "replace" = на мястото на
+ * вратата от снимката, null = няма свободна стена (показва се съобщение). depth = стената е коса и размерът следва дълбочината.
+ */
+const PLACE = {
+  empty: { door: "free", fixture: true },
+  phone: { door: "free", fixture: true, depth: true },
+  door: { door: "replace", fixture: true },
+  kitchen: { door: null, fixture: true },
+};
+/** Холът „lounge“: апликът на лявата стена (част от кадъра) и чиста стена до него */
+const SCONCE = { box: [0.17, 0.11, 0.235, 0.21], wall: [0.1, 0.3] };
 /** Холът от снимката „lounge“: място върху дивана, върху раирания стол и върху свободния под (части от кадъра) */
 const LOUNGE = { sofa: [0.2, 0.55], chair: [0.56, 0.66], floor: [0.3, 0.93] };
 
@@ -120,10 +133,65 @@ async function session(view, options = {}) {
     await page.mouse.move(x + dx, y + dy, { steps: 4 });
     await page.mouse.up();
   };
-  return { context, page, errors, press, shot, pageShot, settle, tab, pick, layers, layerNames, sample, openRoom, upload, drag };
+  /** Къде стои предметът: ъглите му в px на снимката и каква част от него е върху стена, прозорец/завеса и стара врата */
+  const placed = (surface, nth = 0) => page.locator(`.vz-layer[data-surface="${surface}"]`).nth(nth).evaluate((el) => ({
+    quad: (el.getAttribute("data-quad") ?? "").split(" ").filter(Boolean).map((c) => c.split(",").map(Number)),
+    wall: Number(el.getAttribute("data-on-wall")),
+    blocked: Number(el.getAttribute("data-on-blocked")),
+    door: Number(el.getAttribute("data-on-door")),
+    replace: el.hasAttribute("data-replace"),
+  }));
+  const search = (text) => page.locator(".vz-search input").fill(text);
+  /** Скрива рамката за местене, за да се види самата снимка */
+  const clean = (on) => page.evaluate((hide) => {
+    document.getElementById("vz-check-clean")?.remove();
+    if (!hide) return;
+    const style = document.createElement("style");
+    style.id = "vz-check-clean";
+    style.textContent = ".vz-outline, .vz-box { visibility: hidden !important; }";
+    document.head.append(style);
+  }, on);
+  /** Всички точки в правоъгълник от нарисуваната стая (части от кадъра), в пълната ѝ големина */
+  const pixels = ([u0, v0, u1, v1]) => page.evaluate(([a, b, c, d]) => {
+    const gl = document.querySelector(".vz-canvas");
+    const copy = document.createElement("canvas");
+    copy.width = gl.width;
+    copy.height = gl.height;
+    const ctx = copy.getContext("2d");
+    ctx.drawImage(gl, 0, 0);
+    const x = Math.round(a * gl.width), y = Math.round(b * gl.height);
+    return [...ctx.getImageData(x, y, Math.max(1, Math.round(c * gl.width) - x), Math.max(1, Math.round(d * gl.height) - y)).data];
+  }, [u0, v0, u1, v1]);
+  return { context, page, errors, press, shot, pageShot, settle, tab, pick, layers, layerNames, sample, openRoom, upload, drag, placed, search, clean, pixels };
 }
 
 const dist = (a, b) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]));
+
+const anchor = (quad) => [(quad[2][0] + quad[3][0]) / 2, (quad[2][1] + quad[3][1]) / 2];
+/** Каква част от по-малкия от два предмета е покрита от другия (по обхващащите им правоъгълници) */
+const shared = (a, b) => {
+  const box = (q) => [Math.min(...q.map((p) => p[0])), Math.min(...q.map((p) => p[1])), Math.max(...q.map((p) => p[0])), Math.max(...q.map((p) => p[1]))];
+  const p = box(a), q = box(b);
+  const w = Math.min(p[2], q[2]) - Math.max(p[0], q[0]), h = Math.min(p[3], q[3]) - Math.max(p[1], q[1]);
+  return w <= 0 || h <= 0 ? 0 : (w * h) / Math.min((p[2] - p[0]) * (p[3] - p[1]), (q[2] - q[0]) * (q[3] - q[1]));
+};
+const tall = (quad) => (quad[3][1] - quad[0][1] + quad[2][1] - quad[1][1]) / 2;
+/** Предметът е на позволено място: върху стена, не върху прозорец, завеса или чужда врата */
+const valid = (at, what, minWall = 0.86) => {
+  assert.equal(at.quad.length, 4, `${what}: няма място`);
+  assert.ok(at.blocked <= 0.02, `${what} е върху прозорец или завеса (${at.blocked})`);
+  if (at.replace) return;
+  assert.ok(at.door <= 0.03, `${what} е върху вратата от снимката (${at.door})`);
+  assert.ok(at.wall >= minWall, `${what} не е върху стена (${at.wall})`);
+};
+/** Отвесните ръбове остават почти отвесни, а горният и долният ръб се събират в една посока (перспектива на стената) */
+const upright = ([tl, tr, br, bl], what) => {
+  const left = bl[1] - tl[1], right = br[1] - tr[1];
+  assert.ok(left > 20 && right > 20, `${what}: обърнат или смачкан (${left}, ${right})`);
+  assert.ok(Math.abs(tl[0] - bl[0]) < 0.16 * left && Math.abs(tr[0] - br[0]) < 0.16 * right, `${what}: ръбовете не са отвесни`);
+  // по-високата страна е по-близката: там и горният ръб е по-високо, и долният е по-ниско
+  if (Math.abs(left - right) > 4) assert.ok((left > right) === (bl[1] >= br[1] - 1) && (left > right) === (tl[1] <= tr[1] + 1), `${what}: ръбовете не следват стената`);
+};
 
 async function step(view, name, run) {
   try {
@@ -248,6 +316,14 @@ async function sampleRoomFlow(view) {
   await s.context.close();
 }
 
+/** Изрезка около аплика в хола, за да се види отблизо (в px на страницата) */
+async function sconceClip(page) {
+  const box = await page.locator(".vz-stage").boundingBox();
+  const [u0, v0, u1, v1] = SCONCE.box;
+  const pad = 0.06;
+  return { x: box.x + Math.max(0, u0 - pad) * box.width, y: box.y + Math.max(0, v0 - pad) * box.height, width: (u1 - u0 + 2 * pad) * box.width, height: (v1 - v0 + 2 * pad) * box.height };
+}
+
 async function ownPhotoFlow(view, photos) {
   const s = await session(view);
   const { page } = s;
@@ -276,19 +352,146 @@ async function ownPhotoFlow(view, photos) {
         assert.ok(dist(before[1], after[1]) < 4, `столът е пипнат (${dist(before[1], after[1]).toFixed(1)})`);
         assert.ok(dist(before[2], after[2]) > 6, "подът не е сменен");
       } else assert.ok(dist(before[0], after[0]) > 4, "подът не е сменен");
+      const sconce = name === "lounge" ? await s.pixels(SCONCE.box) : null;
+      const wallBefore = name === "lounge" ? await s.sample([SCONCE.wall]) : null;
       await s.pick("Стени", name === "phone" ? 2 : 0);
       await s.shot(`12-${name}-wall`);
+      if (sconce) {
+        // аплик на стената: остава същият и рязък пред новата стена, а стената около него е сменена
+        const objects = Number(await page.locator(".vz-work").getAttribute("data-wall-objects"));
+        assert.ok(objects >= 1, `предмети на стената: ${objects}`);
+        const after = await s.pixels(SCONCE.box);
+        let same = 0, changed = 0, between = 0;
+        for (let i = 0; i < after.length; i += 4) {
+          const d = Math.max(Math.abs(after[i] - sconce[i]), Math.abs(after[i + 1] - sconce[i + 1]), Math.abs(after[i + 2] - sconce[i + 2]));
+          if (d <= 6) same++;
+          else if (d >= 24) changed++;
+          else between++;
+        }
+        const n = after.length / 4;
+        assert.ok(same / n > 0.03, `апликът е покрит от новата стена (непипнати ${(same / n).toFixed(3)})`);
+        assert.ok(changed / n > 0.4, `стената около аплика не е сменена (${(changed / n).toFixed(3)})`);
+        const wallAfter = await s.sample([SCONCE.wall]);
+        assert.ok(dist(wallBefore[0], wallAfter[0]) > 8, "стената не е сменена");
+        await page.locator(".vz-stage").scrollIntoViewIfNeeded();
+        await page.screenshot({ path: `${OUT}/${view}-12-lounge-sconce.png`, clip: await sconceClip(page) });
+        return `предмети на стената ${objects}; в рамката на аплика: непипнати ${(same / n).toFixed(2)}, сменени ${(changed / n).toFixed(2)}, преход ${(between / n).toFixed(2)}`;
+      }
+    });
+    if (name !== "lounge") await step(view, `своя снимка „${name}“: врата само върху свободна стена`, async () => {
+      const want = PLACE[name];
+      await s.pick("Врата", 2);
+      if (!want.door) {
+        assert.equal(await page.locator('.vz-layer[data-surface="door"]').count(), 0, "вратата е сложена, макар че няма свободна стена");
+        const note = await page.locator('[data-testid="vz-no-place"]').innerText();
+        assert.ok(note.includes("не намерихме свободна стена за врата"), `съобщението: ${note}`);
+        await s.pageShot(`13-${name}-no-door`);
+        return "няма свободна стена: показано е съобщение";
+      }
+      assert.equal(await page.locator('[data-testid="vz-no-place"]').count(), 0, "съобщение „няма място“, а място има");
+      assert.equal(await page.locator(".vz-box").count(), 1, "рамка за местене");
+      const first = await s.placed("door");
+      valid(first, "вратата");
+      upright(first.quad, "вратата");
+      const text = await page.locator(".vz-options").innerText();
+      if (want.door === "replace") {
+        assert.ok(first.replace, "новата врата не е на мястото на старата");
+        assert.ok(text.includes("на мястото на вратата"), "бележката за смяна на вратата");
+      } else {
+        assert.ok(!first.replace, "вратата е върху стара врата, каквато няма");
+        assert.ok(text.includes("свободна стена"), "бележката „само върху свободна стена“");
+      }
+      await s.shot(`13-${name}-door-frame`);
+      await s.clean(true);
+      await s.shot(`13-${name}-door`);
+      await s.clean(false);
+      // плъзгане наляво, надясно, нагоре и далеч извън стената: вратата остава на позволено място
+      const stage = await page.locator(".vz-stage").boundingBox();
+      const seen = [first];
+      for (const [fx, fy] of [[-0.14, 0], [0.3, 0.05], [0.25, -0.3], [-0.7, 0.2], [0.33, 0]]) {
+        await s.drag(page.locator(".vz-box"), fx * stage.width, fy * stage.height);
+        await s.settle();
+        const now = await s.placed("door");
+        valid(now, `вратата след плъзгане (${fx}, ${fy})`);
+        upright(now.quad, "вратата след плъзгане");
+        seen.push(now);
+      }
+      const xs = seen.map((p) => anchor(p.quad)[0]);
+      const heights = seen.filter((p) => !p.replace).map((p) => tall(p.quad));
+      if (want.door === "free") assert.ok(Math.max(...xs) - Math.min(...xs) > 20, "вратата не се мести при плъзгане");
+      // на коса стена вратата става по-малка, когато отива по-далеч
+      if (want.depth) assert.ok(Math.max(...heights) / Math.min(...heights) > 1.06, `размерът не следва дълбочината (${heights.map((h) => Math.round(h)).join(", ")})`);
+      // със стрелките: всяка стъпка е на позволено място
+      await page.locator(".vz-box").focus();
+      for (let i = 0; i < 4; i++) {
+        await page.keyboard.press(i < 3 ? "ArrowRight" : "Shift+ArrowLeft");
+        valid(await s.placed("door"), "вратата след стрелка");
+      }
+      await s.clean(true);
+      await s.shot(`13-${name}-door-moved`);
+      await s.clean(false);
+      return `${want.door === "replace" ? "на мястото на старата врата" : "на свободна стена"}; места x: ${[...new Set(xs.map((x) => Math.round(x)))].join(", ")}; височини: ${[...new Set(heights.map((h) => Math.round(h)))].join(", ")}`;
+    });
+    if (name !== "lounge") await step(view, `своя снимка „${name}“: умивалник и тоалетна до стена`, async () => {
+      const want = PLACE[name];
+      const out = [];
+      for (const [word, label] of [["умивалник", "умивалникът"], ["тоалетна", "тоалетната"]]) {
+        await s.tab("Санитария");
+        await s.search(word);
+        const before = await page.locator('.vz-layer[data-surface="fixture"]').count();
+        const item = page.locator(".vz-list .vz-item").first();
+        await item.scrollIntoViewIfNeeded();
+        await s.press(item);
+        await s.settle();
+        const count = await page.locator('.vz-layer[data-surface="fixture"]').count();
+        if (!want.fixture) {
+          assert.equal(count, before, `${label} е сложен, макар че няма свободна стена`);
+          continue;
+        }
+        assert.equal(count, before + 1, `${label} не е сложен: ${await page.locator('[data-testid="vz-no-place"]').allInnerTexts()}`);
+        const now = await s.placed("fixture", count - 1);
+        valid(now, label, 0.9);
+        out.push(`${label} ${Math.round(tall(now.quad))} px`);
+        const stage = await page.locator(".vz-stage").boundingBox();
+        await s.drag(page.locator(".vz-box"), 0.2 * stage.width, -0.1 * stage.height);
+        await s.settle();
+        valid(await s.placed("fixture", count - 1), `${label} след плъзгане`, 0.9);
+      }
+      await s.search("");
+      if (want.fixture) {
+        // предметите не стъпват един върху друг, нито върху новата врата
+        const all = [await s.placed("fixture", 0), await s.placed("fixture", 1)];
+        if (await page.locator('.vz-layer[data-surface="door"]').count()) all.push(await s.placed("door"));
+        for (let i = 0; i < all.length; i++)
+          for (let j = i + 1; j < all.length; j++) assert.ok(shared(all[i].quad, all[j].quad) <= 0.05, `два предмета са един върху друг (${shared(all[i].quad, all[j].quad).toFixed(2)})`);
+      }
+      await s.clean(true);
+      await s.shot(`13-${name}-fixtures`);
+      await s.clean(false);
+      return out.join("; ");
+    });
+    if (name === "lounge") await step(view, "своя снимка „lounge“: няма свободна стена → съобщение, а не лошо поставяне", async () => {
+      await s.pick("Врата", 2);
+      assert.equal(await page.locator('.vz-layer[data-surface="door"]').count(), 0, "вратата е сложена върху прозорец, завеса или мебел");
+      const door = await page.locator('[data-testid="vz-no-place"]').innerText();
+      assert.ok(door.includes("не намерихме свободна стена за врата"), `съобщението: ${door}`);
+      await s.pageShot("13-lounge-no-place");
+      // тоалетна и умивалник искат стена, която стига до пода; такава на тази снимка не се вижда
+      for (const word of ["тоалетна", "умивалник"]) {
+        await s.tab("Санитария");
+        await s.search(word);
+        await s.press(page.locator(".vz-list .vz-item").first());
+        await s.settle();
+        assert.equal(await page.locator('.vz-layer[data-surface="fixture"]').count(), 0, `„${word}“ е сложена без свободна стена`);
+      }
+      await s.search("");
+      const fixture = await page.locator('[data-testid="vz-no-place"]').innerText();
+      assert.ok(fixture.includes("не намерихме свободна стена за този продукт"), `съобщението: ${fixture}`);
+      // избор на под след това скрива съобщението
+      await s.pick("Под", 4);
+      assert.equal(await page.locator('[data-testid="vz-no-place"]').count(), 0, "съобщението остана след друг избор");
     });
   }
-  await step(view, "своя снимка: врата и санитария (приблизително)", async () => {
-    await s.pick("Врата", 2);
-    assert.ok((await page.locator(".vz-box").count()) === 1, "рамка за местене");
-    const text = await page.locator(".vz-options").innerText();
-    assert.ok(text.includes("приблизителни"), "бележката „приблизително“");
-    await s.drag(page.locator(".vz-box"), -40, 10);
-    await s.pick("Санитария", 1);
-    await s.shot("13-own-door-fixture");
-  });
   await step(view, "четка и връщане назад", async () => {
     await s.press(page.locator(".vz-fix summary"));
     await s.press(page.locator(".vz-fix").getByRole("button", { name: "Под", exact: true }));
@@ -317,6 +520,8 @@ async function ownPhotoFlow(view, photos) {
     const names = await s.layerNames();
     const root = page.locator(".vz-work");
     const cover = Number(await root.getAttribute("data-floor-cover"));
+    const quads = await page.locator(".vz-layer").evaluateAll((list) => list.map((el) => el.getAttribute("data-quad")));
+    assert.ok(quads.filter(Boolean).length >= 2, `преди запазването няма поставени предмети (${quads.filter(Boolean).length})`);
     await s.press(page.getByRole("button", { name: "Запазете стаята" }));
     await page.waitForFunction(() => location.search.includes("proekt="), null, { timeout: 30000 });
     await page.reload({ waitUntil: "networkidle" });
@@ -325,6 +530,10 @@ async function ownPhotoFlow(view, photos) {
     assert.deepEqual(await s.layerNames(), names);
     const again = Number(await page.locator(".vz-work").getAttribute("data-floor-cover"));
     assert.ok(Math.abs(again - cover) < 0.01, `подът след отваряне ${again}, преди ${cover}`);
+    // вратата и санитарията са точно където са били
+    assert.deepEqual(await page.locator(".vz-layer").evaluateAll((list) => list.map((el) => el.getAttribute("data-quad"))), quads);
+    for (const surface of ["door", "fixture"]) valid(await s.placed(surface), surface === "door" ? "вратата след отваряне" : "санитарията след отваряне", surface === "door" ? 0.86 : 0.9);
+    await s.clean(true);
     await s.shot("15-own-restored");
   });
   await step(view, "без грешки в конзолата (своя снимка)", async () => {
@@ -373,7 +582,8 @@ try {
   for (const view of ["desktop", "mobile"]) {
     if (only && only !== view) continue;
     await sampleRoomFlow(view);
-    await ownPhotoFlow(view, view === "desktop" ? ["empty", "kitchen", "phone", "lounge"] : ["phone", "lounge"]);
+    // последната снимка е с врата и санитария: с нея се проверяват четката и запазването
+    await ownPhotoFlow(view, view === "desktop" ? ["lounge", "kitchen", "door", "phone", "empty"] : ["lounge", "door", "phone"]);
     await fallbackFlow(view);
   }
 } finally {

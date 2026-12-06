@@ -22,6 +22,8 @@ export interface StudioProject {
     floorQuad?: SavedQuad;
     wallQuad?: SavedQuad;
     masks: Blob;
+    /** още три маски в една картинка: вратата от снимката, прозорци и завеси, покрити предмети по стената */
+    masks2?: Blob;
   };
   layers: StudioLayer[];
 }

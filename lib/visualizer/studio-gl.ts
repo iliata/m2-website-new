@@ -167,10 +167,12 @@ uniform vec4 uMaskChan;
 uniform int uMaskMode;     // 0 = без, 1 = само вътре в маската, 2 = само извън нея (мебелите отпред)
 uniform sampler2D uLight;
 uniform float uLightAlbedo;
-uniform int uUseLight;
+uniform int uUseLight;     // 0 = само uGain, 1 = картата на светлината, 2 = uGain × яркостта от картата (своя снимка)
 uniform vec3 uGain;
 uniform float uShadow;     // > 0: рисува се само меката сянка
 uniform vec2 uShadowShift;
+uniform float uGround;     // > 0: петно сянка на пода под предмета
+uniform float uTight;      // каква част от сянката е плътно до ръба (вградена врата) вместо разлята
 
 void main() {
   vec2 fc = vec2(gl_FragCoord.x, uSize.y - gl_FragCoord.y);
@@ -190,7 +192,11 @@ void main() {
     float tight = textureLod(uTex, clamp(s, 0.0, 1.0), 2.5).a * inside;
     // по-плътна до пода (долу), по-лека нагоре
     float low = smoothstep(0.35, 1.0, p.y);
-    float alpha = uShadow * (soft * 0.55 + tight * 0.45 * low) * mix(0.4, 1.0, low);
+    float alpha = uShadow * mix((soft * 0.55 + tight * 0.45 * low) * mix(0.4, 1.0, low), tight * 0.8 + soft * 0.2, uTight);
+    if (uGround > 0.0) {
+      vec2 e = vec2((p.x - 0.5) / 0.6, (p.y - 1.0) / 0.085);
+      alpha = max(alpha, uGround * (1.0 - smoothstep(0.15, 1.0, dot(e, e))));
+    }
     outColor = vec4(0.0, 0.0, 0.0, alpha * keep);
     return;
   }
@@ -198,7 +204,10 @@ void main() {
   vec4 c = texture(uTex, t);
   if (c.a < 0.004) { outColor = vec4(0.0); return; }
   vec3 rgb = toLin(c.rgb / c.a);
-  vec3 light = uUseLight == 1 ? toLin(texture(uLight, uv).rgb) / uLightAlbedo : uGain;
+  vec3 light = uGain;
+  if (uUseLight == 1) light = toLin(texture(uLight, uv).rgb) / uLightAlbedo;
+  // своя снимка: предметът взима и местната светлина на стената (сянка, петно от прозореца), в разумни граници
+  if (uUseLight == 2) light = uGain * mix(1.0, clamp(dot(toLin(texture(uLight, uv).rgb), vec3(0.2126, 0.7152, 0.0722)) / uLightAlbedo, 0.5, 1.45), 0.8);
   outColor = vec4(toSrgb(rgb * light), c.a * keep);
 }`;
 
@@ -231,7 +240,13 @@ export type DrawItem =
       /** фугата: цвят (линеен) и ширина в мм */
       grout: [number, number, number]; groutMm: number; seed: number;
     }
-  | { type: "cutout"; pxToUnit: Mat3; image: TexImageSource; pad: number; plane?: string; behindFront?: boolean; gain: [number, number, number]; shadow?: number };
+  | {
+      type: "cutout"; pxToUnit: Mat3; image: TexImageSource; pad: number; plane?: string; behindFront?: boolean; gain: [number, number, number]; shadow?: number;
+      /** своя снимка: повърхността, от чиято карта на светлината предметът взима местната яркост */
+      lightFrom?: string;
+      /** сянката: отместване (части от предмета), петно на пода под него, плътно до ръба (вградена врата) */
+      shadowShift?: [number, number]; ground?: number; tight?: number;
+    };
 
 function compile(gl: WebGL2RenderingContext, type: number, src: string) {
   const s = gl.createShader(type)!;
@@ -424,13 +439,16 @@ export class StudioRenderer {
           gl.uniform1i(u("uMaskMode"), 0);
         }
         gl.uniform4f(u("uMaskChan"), 1, 0, 0, 0);
-        bind("uLight", 2, plane ? this.sceneTex.get(`light:${item.plane}`) : this.blank);
-        gl.uniform1i(u("uUseLight"), plane ? 1 : 0);
-        gl.uniform1f(u("uLightAlbedo"), plane?.lightAlbedo ?? 1);
+        const local = !plane && item.lightFrom ? scene.planes[item.lightFrom] : undefined;
+        bind("uLight", 2, plane ? this.sceneTex.get(`light:${item.plane}`) : local ? this.sceneTex.get(`light:${item.lightFrom}`) : this.blank);
+        gl.uniform1i(u("uUseLight"), plane ? 1 : local ? 2 : 0);
+        gl.uniform1f(u("uLightAlbedo"), plane?.lightAlbedo ?? local?.lightAlbedo ?? 1);
         gl.uniform3f(u("uGain"), ...item.gain);
         if (item.shadow) {
           gl.uniform1f(u("uShadow"), item.shadow);
-          gl.uniform2f(u("uShadowShift"), 0.035, 0.02);
+          gl.uniform2f(u("uShadowShift"), ...(item.shadowShift ?? [0.035, 0.02]));
+          gl.uniform1f(u("uGround"), item.ground ?? 0);
+          gl.uniform1f(u("uTight"), item.tight ?? 0);
           gl.drawArrays(gl.TRIANGLES, 0, 3);
         }
         gl.uniform1f(u("uShadow"), 0);

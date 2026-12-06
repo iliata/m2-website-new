@@ -18,8 +18,9 @@ import {
   applyMaterial, buildItems, defaultQuad, keepInside, layerQuad, layerSources, moveQuad, scaleQuad, sceneSurfaces, type SceneLike,
 } from "@/lib/visualizer/studio-items";
 import { applyStroke, breathe, canvasBlob, detectRoom, floorFromCorners, ownFromProject, ownToProject, strokeMask, type DetectResult } from "@/lib/visualizer/studio-own";
+import { anchorOf, cover, placeLayer, spots, itemShape, kindOf, overlaps, stepSpot } from "@/lib/visualizer/placement";
 import {
-  decodePhoto, doorPlace, horizonOf, loadImage, loadSampleScene, ownScene, seedQuad, withHorizon, type OwnState, type SampleRoomInfo, type StudioScene,
+  decodePhoto, horizonOf, loadImage, loadSampleScene, ownScene, seedQuad, withHorizon, type OwnState, type SampleRoomInfo, type StudioScene,
 } from "@/lib/visualizer/studio-scene";
 import { studioText as t } from "@/lib/visualizer/studio-text";
 import { newId, surfaceLabels, surfaces, type Corners, type Materials, type StudioLayer, type StudioMaterial, type Surface } from "@/lib/visualizer/studio-types";
@@ -40,16 +41,32 @@ const OWN_LABEL = t.work.ownLabel;
 const PAGE = 36;
 const MAX_FREE = 6;
 
-/** Слага продукта в стаята: сменя досегашния на същото място или добавя нов. Връща новия списък и засегнатия слой. */
-function place(scene: StudioScene, layers: StudioLayer[], surface: Surface, material: StudioMaterial, replaceId?: string, rotation?: number) {
+type Placed = { next: StudioLayer[]; touched?: StudioLayer } | { failed: "door" | "fixture" } | null;
+
+/**
+ * Слага продукта в стаята: сменя досегашния на същото място или добавя нов. Връща новия списък и засегнатия слой.
+ * Върху своя снимка врата и санитария застават само на позволено място (lib/visualizer/placement.ts);
+ * ако няма такова, не се слагат (failed) и посетителят получава обяснение.
+ */
+function place(scene: StudioScene, layers: StudioLayer[], surface: Surface, material: StudioMaterial, replaceId?: string, rotation?: number): Placed {
   const cutout = material.cutout;
+  if (scene.placing && cutout && (surface === "door" || surface === "fixture")) {
+    const old = replaceId ? layers.find((l) => l.id === replaceId) : surface === "door" ? layers.find((l) => l.surface === "door") : undefined;
+    if (!old && surface === "fixture" && layers.filter((l) => l.surface === "fixture").length >= MAX_FREE) return null;
+    const taken = takenBy(layers, old);
+    const zoom = old?.zoom ?? 1;
+    const spot = placeLayer(scene.placing, surface, cutout, zoom, old?.quad ? anchorOf(old.quad) : undefined, taken);
+    if (!spot) return { failed: surface };
+    const touched: StudioLayer = { id: old?.id ?? newId(), surface, material, seed: 1, quad: spot.quad, zoom, replace: spot.replace };
+    return { next: old ? layers.map((l) => (l === old ? touched : l)) : [...layers, touched], touched };
+  }
   const free = layers.filter((l) => l.surface === "fixture" && l.quad).length;
   const zoned = !!(cutout?.zone && scene.slots[cutout.zone]);
   if (surface === "fixture" && !replaceId && !zoned && free >= MAX_FREE) return null;
   const make = (): StudioLayer => {
     const layer: StudioLayer = { id: newId(), surface, material, seed: 1, rotation };
     if (!cutout) return layer;
-    if (surface === "door") layer.quad = scene.slots.door ? (scene.own ? scene.slots.door.quad : undefined) : ((scene.own && doorPlace(scene.own, cutout.ratio)) || defaultQuad(scene.size, "door", cutout.ratio));
+    if (surface === "door") layer.quad = scene.slots.door ? undefined : defaultQuad(scene.size, "door", cutout.ratio);
     else if (!zoned) layer.quad = defaultQuad(scene.size, "fixture", cutout.ratio, free);
     return layer;
   };
@@ -61,6 +78,17 @@ function place(scene: StudioScene, layers: StudioLayer[], surface: Surface, mate
     return { ...layer, quad: [[cx - w / 2, tl[1]], [cx + w / 2, tl[1]], [cx + w / 2, bl[1]], [cx - w / 2, bl[1]]] as Corners };
   });
   return { next, touched: next.find((layer) => layer.material === material && layer.surface === surface) };
+}
+
+/** Своя снимка: слоят застава на най-близкото позволено място до сегашното си (след промяна на стаята или размера) */
+/** Местата на другите поставени предмети: върху тях не се стъпва */
+const takenBy = (others: StudioLayer[], self?: StudioLayer) => others.filter((l) => l.id !== self?.id && l.quad && l.material.cutout).map((l) => l.quad!);
+
+function snap(scene: StudioScene, layer: StudioLayer, others: StudioLayer[], zoom = layer.zoom ?? 1, near?: Pt): StudioLayer | null {
+  const cutout = layer.material.cutout;
+  if (!scene.placing || !cutout || (layer.surface !== "door" && layer.surface !== "fixture")) return layer;
+  const spot = placeLayer(scene.placing, layer.surface, cutout, zoom, near ?? (layer.quad ? anchorOf(layer.quad) : undefined), takenBy(others, layer));
+  return spot ? { ...layer, quad: spot.quad, zoom, replace: spot.replace } : null;
 }
 
 function findMaterial(materials: Materials | null, id: string): { surface: Surface; material: StudioMaterial } | null {
@@ -88,6 +116,8 @@ export function RoomStudio({ rooms, initial }: Props) {
   const [busy, setBusy] = useState("");
   const [status, setStatus] = useState("");
   const [note, setNote] = useState("");
+  /** защо продуктът не е сложен (няма свободна стена на снимката) */
+  const [placeNote, setPlaceNote] = useState("");
   const [fix, setFix] = useState<Fix | null>(null);
   const [fixOpen, setFixOpen] = useState(false);
   const [brushSize, setBrushSize] = useState(4);
@@ -106,6 +136,7 @@ export function RoomStudio({ rooms, initial }: Props) {
   const materialsRef = useRef<Materials | null>(null);
   const sceneRef = useRef<StudioScene | null>(null);
   const frame = useRef(0);
+  const dragFrom = useRef<Corners | null>(null);
 
   /* ───────── продуктите ───────── */
 
@@ -126,23 +157,34 @@ export function RoomStudio({ rooms, initial }: Props) {
 
   /* ───────── стаята ───────── */
 
-  /** Избраните продукти се пренасят в новата стая, доколкото има къде да стоят */
-  const adapt = useCallback((list: StudioLayer[], next: StudioScene): StudioLayer[] => {
+  /** Избраните продукти се пренасят в новата стая, доколкото има къде да стоят; dropped: за които няма място */
+  const adapt = useCallback((list: StudioLayer[], next: StudioScene): { kept: StudioLayer[]; dropped: string[] } => {
     const like: SceneLike = { size: next.size, planes: next.planes, slots: next.slots, gain: next.gain, hasFront: !!next.front, before: next.before, keep: next.keep };
     const can = sceneSurfaces(like, !!next.own);
-    return list.flatMap((layer) => {
-      if (!can.includes(layer.surface)) return [];
-      if (!layer.material.cutout) return [layer];
-      const free: StudioLayer = { ...layer, quad: undefined };
-      if (layerQuad(like, free)) return [next.own && layer.surface === "door" ? { ...free, quad: next.slots.door?.quad } : free];
-      return [{ ...free, quad: defaultQuad(next.size, layer.surface === "door" ? "door" : "fixture", layer.material.cutout.ratio) }];
-    });
+    const kept: StudioLayer[] = [], dropped: string[] = [];
+    for (const layer of list) {
+      const cutout = layer.material.cutout;
+      if (!can.includes(layer.surface)) continue;
+      if (!cutout) kept.push(layer);
+      else if (next.placing && (layer.surface === "door" || layer.surface === "fixture")) {
+        // своя снимка: само на свободна стена, без да се застъпва с вече пренесените
+        const spot = placeLayer(next.placing, layer.surface, cutout, 1, undefined, kept.filter((l) => l.quad).map((l) => l.quad!));
+        if (spot) kept.push({ ...layer, quad: spot.quad, zoom: 1, replace: spot.replace });
+        else dropped.push(layer.material.name);
+      } else {
+        const free: StudioLayer = { ...layer, quad: undefined, zoom: undefined, replace: undefined };
+        kept.push(layerQuad(like, free) ? free : { ...free, quad: defaultQuad(next.size, layer.surface === "door" ? "door" : "fixture", cutout.ratio) });
+      }
+    }
+    return { kept, dropped };
   }, []);
 
   const show = useCallback((next: StudioScene, keep: StudioLayer[]) => {
     sceneRef.current = next;
     setScene(next);
-    setLayers(adapt(keep, next));
+    const { kept, dropped } = adapt(keep, next);
+    setLayers(kept);
+    setPlaceNote(dropped.length ? t.work.dropped(dropped.join(", ")) : "");
     setSplit(0);
     setFix(null);
     setDraft(null);
@@ -178,7 +220,12 @@ export function RoomStudio({ rooms, initial }: Props) {
     pendingRef.current = undefined;
     const plane = current.planes.find((p) => p.key === "floor");
     const rotation = found.surface === "floor" && initial.direction !== undefined && plane && found.material.planks ? initial.direction - plane.rotation : undefined;
-    setLayers((list) => place(current, list, found.surface, found.material, undefined, rotation)?.next ?? list);
+    const surface = found.surface;
+    setLayers((list) => {
+      const placed = place(current, list, surface, found.material, undefined, rotation);
+      if (placed && "failed" in placed) setPlaceNote(t.work.noPlace[placed.failed]);
+      return placed && "next" in placed ? placed.next : list;
+    });
   }, [initial, rooms]);
 
   const openRoom = useCallback(async (room: StudioRoomInfo, keep: StudioLayer[] = []) => {
@@ -290,10 +337,15 @@ export function RoomStudio({ rooms, initial }: Props) {
     if (!scene) return;
     const placed = place(scene, layers, surface, material, replaceId ?? undefined);
     if (!placed) return;
+    if ("failed" in placed) {
+      setPlaceNote(t.work.noPlace[placed.failed]);
+      return;
+    }
     setLayers(placed.next);
     setActiveId(placed.touched?.id ?? null);
     setReplaceId(null);
     setNote("");
+    setPlaceNote("");
   };
 
   const patch = (id: string, change: (layer: StudioLayer) => StudioLayer) => setLayers((list) => list.map((layer) => (layer.id === id ? change(layer) : layer)));
@@ -319,6 +371,12 @@ export function RoomStudio({ rooms, initial }: Props) {
     const next = ownScene(current.canvas, current.own, OWN_LABEL, relight);
     sceneRef.current = next;
     setScene(next);
+    // вратата и санитарията остават на свободна стена и след промяна на разпознатото или на перспективата
+    setLayers((list) => {
+      const out: StudioLayer[] = [];
+      for (const layer of list) out.push(layer.quad && layer.material.cutout ? snap(next, layer, out) ?? layer : layer);
+      return out;
+    });
   }, []);
   /** Плъзгачите пресмятат стаята най-много веднъж на кадър */
   const rebuildSoon = useCallback(() => {
@@ -421,6 +479,60 @@ export function RoomStudio({ rooms, initial }: Props) {
   const active = layers.find((layer) => layer.id === activeId);
   const activePlaced = active && sceneLike ? layerQuad(sceneLike, active) : null;
   const movable = !!active?.quad && !!activePlaced;
+  /** своя снимка: предметът се мести само по свободната стена */
+  const onWall = movable && !!scene?.placing;
+  const boxDrag = (phase: "start" | "move", dx: number, dy: number) => {
+    if (!scene || !active?.quad) return;
+    if (phase === "start") {
+      dragFrom.current = active.quad;
+      return;
+    }
+    const from = dragFrom.current;
+    if (!from) return;
+    if (onWall) {
+      const a = anchorOf(from);
+      const moved = snap(scene, active, layers, active.zoom ?? 1, [a[0] + dx, a[1] + dy]);
+      if (moved) patch(active.id, () => moved);
+    } else patch(active.id, (layer) => ({ ...layer, quad: keepInside(moveQuad(from, dx, dy), scene.size) }));
+  };
+  const boxStep = (dx: number, dy: number, big: boolean) => {
+    if (!scene || !active?.quad) return;
+    const cutout = active.material.cutout;
+    if (onWall && scene.placing && cutout && active.surface !== "floor" && active.surface !== "wall") {
+      if (!dx) return;
+      const taken = takenBy(layers, active);
+      const list = spots(scene.placing, itemShape(kindOf(active.surface, cutout), cutout.ratio, cutout.place, active.zoom ?? 1)).filter((spot) => !taken.some((quad) => overlaps(spot.quad, quad)));
+      const spot = stepSpot(list, anchorOf(active.quad), dx > 0 ? 1 : -1, big ? 6 : 1);
+      if (spot) patch(active.id, (layer) => ({ ...layer, quad: spot.quad, replace: spot.replace }));
+      return;
+    }
+    const step = scene.size[0] * (big ? 0.05 : 0.01);
+    patch(active.id, (layer) => (layer.quad ? { ...layer, quad: keepInside(moveQuad(layer.quad, dx * step, dy * step), scene.size) } : layer));
+  };
+  const resize = (k: number) => {
+    if (!scene || !active?.quad) return;
+    if (!onWall) {
+      patch(active.id, (layer) => (layer.quad ? { ...layer, quad: scaleQuad(layer.quad, k) } : layer));
+      return;
+    }
+    const zoom = Math.min(1.6, Math.max(0.6, (active.zoom ?? 1) * k));
+    // от стария размер нататък мястото може вече да не е позволено: тогава остава както е
+    const resized = snap(scene, { ...active, replace: false }, layers, zoom);
+    if (resized) {
+      patch(active.id, () => resized);
+      setPlaceNote("");
+    } else setPlaceNote(t.work.noSize);
+  };
+  /** за проверките: каква част от предмета е върху стена, върху прозорец или завеса и върху друга врата */
+  const placedOn = (layer: StudioLayer) => {
+    const p = scene?.placing;
+    if (!p || !layer.quad || !layer.material.cutout) return null;
+    return {
+      wall: cover(p.masks.wall, p.width, p.height, layer.quad, layer.surface === "fixture" ? p.masks.floor : undefined).on,
+      blocked: cover(p.masks.block, p.width, p.height, layer.quad).on,
+      door: cover(p.masks.door, p.width, p.height, layer.quad).on,
+    };
+  };
   const replacing = layers.find((layer) => layer.id === replaceId);
   const applied = new Set(layers.filter((layer) => layer.surface === tab).map((layer) => layer.material.id));
   const onFile = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -429,6 +541,7 @@ export function RoomStudio({ rooms, initial }: Props) {
     if (file) void openPhoto(file, layers);
   };
   const leave = () => {
+    setPlaceNote("");
     sceneRef.current = null;
     setScene(null);
     ownRef.current = null;
@@ -438,7 +551,7 @@ export function RoomStudio({ rooms, initial }: Props) {
     window.history.replaceState(null, "", "/vizualizator");
   };
   /** каква част от снимката е разпозната като под и като стена (за проверките) */
-  const cover = useMemo(() => (scene?.own ? [coverage(scene.own.masks.floor), coverage(scene.own.masks.wall)] : null), [scene]);
+  const coverPart = useMemo(() => (scene?.own ? [coverage(scene.own.masks.floor), coverage(scene.own.masks.wall)] : null), [scene]);
   const tint = own && fixOpen && fix ? { width: own.pixels.width, height: own.pixels.height, data: own.masks[fix.surface] } : null;
 
   if (noGl) return <p className="vz-message" role="alert">{t.status.noGl} <Link href={actions.showroom.href} className="m2-text-link">{t.actions.showroom}</Link></p>;
@@ -483,7 +596,7 @@ export function RoomStudio({ rooms, initial }: Props) {
   }
 
   return (
-    <section id="snimka" className="vz vz-work" data-scene={scene.id} data-auto={own?.auto} data-seg-ms={segMs} data-floor-cover={cover?.[0].toFixed(3)} data-wall-cover={cover?.[1].toFixed(3)} data-drawn={items.length} data-pending={layerSources(layers).filter((src) => !images.has(src)).length}>
+    <section id="snimka" className="vz vz-work" data-scene={scene.id} data-auto={own?.auto} data-seg-ms={segMs} data-floor-cover={coverPart?.[0].toFixed(3)} data-wall-cover={coverPart?.[1].toFixed(3)} data-wall-objects={own?.objects} data-drawn={items.length} data-pending={layerSources(layers).filter((src) => !images.has(src)).length}>
       <div className="vz-stage-col">
         <StudioStage
           ref={stage}
@@ -491,8 +604,9 @@ export function RoomStudio({ rooms, initial }: Props) {
           items={items}
           split={split}
           label={`${scene.label}: ${layers.map((layer) => layer.material.name).join(", ") || t.list.empty}`}
-          box={movable && active && activePlaced ? { quad: activePlaced.quad, name: active.material.name } : null}
-          onBoxMove={(dx, dy) => active && patch(active.id, (layer) => (layer.quad ? { ...layer, quad: keepInside(moveQuad(layer.quad, dx, dy), scene.size) } : layer))}
+          box={movable && active && activePlaced ? { quad: activePlaced.quad, name: active.material.name, outline: onWall } : null}
+          onBoxDrag={boxDrag}
+          onBoxStep={boxStep}
           corners={draft}
           onCorners={setDraft}
           brush={fix && fix.mode !== "corners" && own ? { erase: fix.mode === "erase", radius: (brushSize / 100) * Math.max(...scene.size) } : null}
@@ -516,12 +630,13 @@ export function RoomStudio({ rooms, initial }: Props) {
         <div ref={picker} className="vz-picker">
           <div className="vz-tabs" role="group" aria-label={t.work.tabs}>
             {surfaces.map((surface) => (
-              <button key={surface} type="button" className="chip" aria-pressed={tab === surface} onClick={() => { setTab(surface); setShown(PAGE); setQuery(""); setReplaceId(null); }}>
+              <button key={surface} type="button" className="chip" aria-pressed={tab === surface} onClick={() => { setTab(surface); setShown(PAGE); setQuery(""); setReplaceId(null); setPlaceNote(""); }}>
                 {surfaceLabels[surface]}
               </button>
             ))}
           </div>
           {replacing && replacing.surface === tab && <p className="vz-note">{t.work.replacing(replacing.material.name)}</p>}
+          {placeNote && <p className="vz-note vz-no-place" role="alert" data-testid="vz-no-place">{placeNote}</p>}
           {!available.includes(tab) ? (
             <p className="vz-note">{t.work.notHere[tab]}</p>
           ) : materialsFailed ? (
@@ -565,12 +680,14 @@ export function RoomStudio({ rooms, initial }: Props) {
             {active.material.tile?.sample && <p className="vz-note">{t.work.sample}</p>}
             {movable && (
               <>
-                <div className="vz-row">
-                  <span className="vz-row-label">{t.options.size}</span>
-                  <button type="button" className="chip vz-step" aria-label={t.options.smaller} onClick={() => patch(active.id, (layer) => (layer.quad ? { ...layer, quad: scaleQuad(layer.quad, 1 / 1.08) } : layer))}>−</button>
-                  <button type="button" className="chip vz-step" aria-label={t.options.bigger} onClick={() => patch(active.id, (layer) => (layer.quad ? { ...layer, quad: scaleQuad(layer.quad, 1.08) } : layer))}>+</button>
-                </div>
-                <p className="vz-note">{t.work.approximate}</p>
+                {!active.replace && (
+                  <div className="vz-row">
+                    <span className="vz-row-label">{t.options.size}</span>
+                    <button type="button" className="chip vz-step" aria-label={t.options.smaller} onClick={() => resize(1 / 1.08)}>−</button>
+                    <button type="button" className="chip vz-step" aria-label={t.options.bigger} onClick={() => resize(1.08)}>+</button>
+                  </div>
+                )}
+                <p className="vz-note">{active.replace ? t.work.onDoor : onWall ? t.work.onWall : t.work.approximate}</p>
               </>
             )}
           </div>
@@ -635,8 +752,14 @@ export function RoomStudio({ rooms, initial }: Props) {
             <p className="vz-note">{t.list.empty}</p>
           ) : (
             <ul className="vz-layers">
-              {layers.map((layer) => (
-                <li key={layer.id} className="vz-layer" data-active={layer.id === activeId ? "" : undefined} data-surface={layer.surface}>
+              {layers.map((layer) => {
+                const on = placedOn(layer);
+                return (
+                <li
+                  key={layer.id} className="vz-layer" data-active={layer.id === activeId ? "" : undefined} data-surface={layer.surface}
+                  data-quad={on && layer.quad ? layer.quad.map((c) => c.map((v) => Math.round(v)).join(",")).join(" ") : undefined}
+                  data-on-wall={on?.wall.toFixed(3)} data-on-blocked={on?.blocked.toFixed(3)} data-on-door={on?.door.toFixed(3)} data-replace={layer.replace ? "" : undefined}
+                >
                   <button type="button" className="vz-layer-main" onClick={() => { setActiveId(layer.id); setTab(layer.surface); setQuery(""); }}>
                     <span className="vz-thumb vz-thumb-small" data-cutout={layer.material.cutout ? "" : undefined}><Image src={layer.material.image} alt="" fill sizes="64px" /></span>
                     <span className="vz-layer-text">
@@ -651,7 +774,8 @@ export function RoomStudio({ rooms, initial }: Props) {
                     <Link href={layer.material.href} className="vz-link" prefetch={false}>{t.list.view}</Link>
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           )}
           <div className="vz-actions">

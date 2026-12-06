@@ -13,7 +13,7 @@ export interface Pixels {
 export interface RawSegmentation {
   w: number;
   h: number;
-  /** по групи, всяка w × h, 0..255: 0 под, 1 стена, 2 врата, 3 прозорец, 4 таван, 5 килим */
+  /** по групи, всяка w × h, 0..255: 0 под, 1 стена, 2 врата, 3 прозорец, 4 таван, 5 килим, 6 завеса или щора */
   groups: Uint8Array;
 }
 
@@ -25,6 +25,10 @@ export interface RoomMasks {
   door: Uint8ClampedArray;
   /** мебели и всичко останало, което стои пред пода и стените */
   front: Uint8ClampedArray;
+  /** прозорци, завеси и щори: там не се слага врата или санитария */
+  block: Uint8ClampedArray;
+  /** покрити дребни предмети по стената: тук светлината се взима от стената наоколо (без следа от предмета) */
+  smooth: Uint8ClampedArray;
 }
 
 const toLin = (c: number) => {
@@ -145,15 +149,20 @@ export function refineMasks(raw: RawSegmentation, photo: Pixels, tune: { r: numb
     return q;
   };
   const floor = group(0), wall = group(1), door = group(2), window = group(3), ceiling = group(4);
-  const front = new Float32Array(w * h);
-  for (let i = 0; i < front.length; i++) front[i] = Math.max(0, 1 - floor[i] - wall[i] - door[i] - window[i] - ceiling[i]);
+  // завесите остават и „отпред“ (закриват продуктите), и в забранените места
+  const curtain = raw.groups.length >= 7 * n ? group(6) : new Float32Array(w * h);
+  const front = new Float32Array(w * h), block = new Float32Array(w * h);
+  for (let i = 0; i < front.length; i++) {
+    front[i] = Math.max(0, 1 - floor[i] - wall[i] - door[i] - window[i] - ceiling[i]);
+    block[i] = Math.min(1, window[i] + curtain[i]);
+  }
   const out = (p: Float32Array, lo = 0.3, hi = 0.7) => {
     const big = resize(refine(p), w, h, width, height);
     const res = new Uint8ClampedArray(width * height);
     for (let i = 0; i < res.length; i++) res[i] = Math.round(255 * Math.min(1, Math.max(0, (big[i] - lo) / (hi - lo))));
     return res;
   };
-  return { width, height, floor: out(floor), wall: out(wall), door: out(door), front: out(front, 0.25, 0.6) };
+  return { width, height, floor: out(floor), wall: out(wall), door: out(door), front: out(front, 0.25, 0.6), block: out(block), smooth: new Uint8ClampedArray(width * height) };
 }
 
 /** Каква част от снимката покрива маската (≥ 50%) */
@@ -212,9 +221,9 @@ export const LIGHT_ALBEDO = 0.5;
  * - сенките под мебелите идват от слабо размазаната яркост и се пазят изцяло близо до мебелите;
  * - шарката на стария под (фуги, фладер) не трябва да прозира: колкото по-шарен е старият под, толкова по-малко
  *   от дребните разлики се пренасят.
- * tint: цветът на светлината (сива снимка → 1, 1, 1).
+ * tint: цветът на светлината (сива снимка → 1, 1, 1). skip: места, чиято яркост не се брои (покрити предмети).
  */
-export function lightMap(photo: Pixels, mask: ArrayLike<number>, tint: [number, number, number] = [1, 1, 1]): LightMap {
+export function lightMap(photo: Pixels, mask: ArrayLike<number>, tint: [number, number, number] = [1, 1, 1], skip?: ArrayLike<number>): LightMap {
   const { width: W, height: H, data } = photo;
   const [w, h] = fit(W, H, 400);
   const n = w * h;
@@ -228,7 +237,7 @@ export function lightMap(photo: Pixels, mask: ArrayLike<number>, tint: [number, 
         for (let xx = x0; xx < x1; xx++) {
           const k = yy * W + xx;
           t++;
-          if (mask[k] < 128) continue;
+          if (mask[k] < 128 || (skip && skip[k] >= 128)) continue;
           const i = k * 4;
           s += 0.2126 * toLin(data[i]) + 0.7152 * toLin(data[i + 1]) + 0.0722 * toLin(data[i + 2]);
           c++;
@@ -431,4 +440,233 @@ export function wallColumns(lines: BaseLine[], W: number): { x: number; y: numbe
     corners.push({ x: Math.min(W, Math.max(0, x)), y: p.a + p.b * x });
   }
   return corners;
+}
+
+/**
+ * Дребните предмети по стената (лампи, ключове, картини, часовници). Моделът ги хваща грубо, затова по краищата им
+ * новата облицовка се смесваше със стария цвят и оставаше петно. Тук около всеки такъв предмет се намира цветът на
+ * чистата стена и пиксел по пиксел, в пълния размер на снимката, се решава кое е предмет и кое е стена: предметът
+ * остава остър отпред, а стената около него се покрива изцяло. Предметът не влиза в „мебелите“ (front): врата или
+ * санитария, сложена на същото място, го закрива.
+ * Хващат се два вида: дупки в стената от модела и дребни петна с друг цвят, които моделът е взел за стена.
+ * Слабо различим предмет, който моделът е взел за стена (бял ключ на светла стена), се покрива изцяло.
+ * Връща правоъгълниците на намерените предмети (px), за проверките.
+ */
+export interface WallObject { x0: number; y0: number; x1: number; y1: number; /** покрит изцяло, без следа */ erased: boolean }
+
+export function wallObjects(masks: RoomMasks, photo: Pixels): WallObject[] {
+  const { width: W, height: H, wall, front, floor, door, block, smooth } = masks;
+  const data = photo.data;
+  const [w, h] = fit(W, H, 400);
+  const n = w * h;
+  const wallS = new Float32Array(n), other = new Float32Array(n), rgb = new Float32Array(n * 3);
+  for (let y = 0; y < h; y++) {
+    const y0 = Math.floor((y * H) / h), y1 = Math.max(y0 + 1, Math.floor(((y + 1) * H) / h));
+    for (let x = 0; x < w; x++) {
+      const x0 = Math.floor((x * W) / w), x1 = Math.max(x0 + 1, Math.floor(((x + 1) * W) / w));
+      let sw = 0, so = 0, r = 0, g = 0, b = 0, c = 0;
+      for (let yy = y0; yy < y1; yy++)
+        for (let xx = x0; xx < x1; xx++) {
+          const k = yy * W + xx;
+          sw += wall[k];
+          so += Math.max(floor[k], door[k], block[k]);
+          r += data[k * 4]; g += data[k * 4 + 1]; b += data[k * 4 + 2];
+          c++;
+        }
+      const i = y * w + x;
+      wallS[i] = sw / c / 255;
+      other[i] = so / c / 255;
+      rgb[i * 3] = r / c; rgb[i * 3 + 1] = g / c; rgb[i * 3 + 2] = b / c;
+    }
+  }
+  // дребни петна с друг цвят вътре в стената (ключ, домофон, малка картина, които моделът е взел за стена):
+  // разликата със силно размазаната стена наоколо; сенките са плавни или големи и не минават
+  const radius = Math.max(4, Math.round(Math.max(w, h) / 16));
+  const solid = new Float32Array(n);
+  for (let i = 0; i < n; i++) solid[i] = wallS[i] >= 0.9 ? 1 : 0;
+  const weight = boxBlur(boxBlur(solid, w, h, radius), w, h, radius);
+  const around = new Float32Array(n * 3);
+  for (let c = 0; c < 3; c++) {
+    const v = new Float32Array(n);
+    for (let i = 0; i < n; i++) v[i] = solid[i] ? rgb[i * 3 + c] : 0;
+    const bv = boxBlur(boxBlur(v, w, h, radius), w, h, radius);
+    for (let i = 0; i < n; i++) around[i * 3 + c] = weight[i] > 0.05 ? bv[i] / weight[i] : -1;
+  }
+  const hole = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    if (wallS[i] < 0.5) hole[i] = 1;
+    else if (around[i * 3] >= 0) {
+      if (apart(rgb[i * 3], rgb[i * 3 + 1], rgb[i * 3 + 2], around[i * 3], around[i * 3 + 1], around[i * 3 + 2]) > ODD_COLOUR) hole[i] = 2;
+    }
+  }
+  const seen = new Uint8Array(n);
+  const stack = new Int32Array(n);
+  const found: WallObject[] = [];
+  const limit = n * 0.06;
+  for (let start = 0; start < n; start++) {
+    if (!hole[start] || seen[start]) continue;
+    let top = 0, area = 0, edge = false, others = 0, odd = 0;
+    let bx0 = w, bx1 = -1, by0 = h, by1 = -1;
+    const cells: number[] = [];
+    stack[top++] = start;
+    seen[start] = 1;
+    while (top) {
+      const i = stack[--top];
+      const x = i % w, y = (i - x) / w;
+      area++;
+      if (cells.length <= limit) cells.push(i);
+      others += other[i];
+      if (hole[i] === 2) odd++;
+      if (x === 0 || y === 0 || x === w - 1 || y === h - 1) edge = true;
+      if (x < bx0) bx0 = x;
+      if (x > bx1) bx1 = x;
+      if (y < by0) by0 = y;
+      if (y > by1) by1 = y;
+      for (const j of [i - 1, i + 1, i - w, i + w]) {
+        if (j < 0 || j >= n || seen[j] || !hole[j]) continue;
+        if ((j === i - 1 && x === 0) || (j === i + 1 && x === w - 1)) continue;
+        seen[j] = 1;
+        stack[top++] = j;
+      }
+    }
+    // само отделни предмети, изцяло заобиколени от стена; прозорци, врати и под не са „предмети“
+    if (edge || area > limit || others > area * 0.35) continue;
+    const byColour = odd === area;
+    // петно само по цвят: трябва да е дребно и сбито (дълга ивица е сянка, не предмет)
+    const long = Math.max(bx1 - bx0, by1 - by0) + 1, short = Math.min(bx1 - bx0, by1 - by0) + 1;
+    if (byColour && (area > n * 0.004 || long > Math.max(w, h) * 0.09 || (long > 10 && long > short * 4))) continue;
+
+    // чистата стена в пръстена около клетките: равнина за всеки цвят (стената може да е по-светла от едната страна)
+    const measure = (list: number[], reach: number) => {
+      let x0 = w, x1 = -1, y0 = h, y1 = -1;
+      for (const i of list) {
+        const x = i % w, y = (i - x) / w;
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+      const rx0 = Math.max(0, x0 - reach - 4), rx1 = Math.min(w - 1, x1 + reach + 4), ry0 = Math.max(0, y0 - reach - 4), ry1 = Math.min(h - 1, y1 + reach + 4);
+      const rw = rx1 - rx0 + 1;
+      const near = new Uint8Array(rw * (ry1 - ry0 + 1));
+      for (const i of list) {
+        const x = i % w, y = (i - x) / w;
+        for (let yy = Math.max(ry0, y - reach); yy <= Math.min(ry1, y + reach); yy++)
+          for (let xx = Math.max(rx0, x - reach); xx <= Math.min(rx1, x + reach); xx++) near[(yy - ry0) * rw + xx - rx0] = 1;
+      }
+      const ring: number[] = [];
+      let around = 0, solidRing = 0;
+      for (let y = ry0; y <= ry1; y++)
+        for (let x = rx0; x <= rx1; x++) {
+          const i = y * w + x;
+          if (near[(y - ry0) * rw + x - rx0]) continue;
+          around++;
+          if (wallS[i] >= 0.9) solidRing++;
+          if (!hole[i] && wallS[i] >= 0.9) ring.push(i);
+        }
+      if (ring.length < 8) return null;
+      const med = [0, 1, 2].map((c) => {
+        const v = ring.map((i) => rgb[i * 3 + c]).sort((p, q) => p - q);
+        return v[v.length >> 1];
+      });
+      const far = (i: number) => Math.max(Math.abs(rgb[i * 3] - med[0]), Math.abs(rgb[i * 3 + 1] - med[1]), Math.abs(rgb[i * 3 + 2] - med[2]));
+      const dist = ring.map(far).sort((p, q) => p - q);
+      const spread = dist[dist.length >> 1];
+      const clean = ring.filter((i) => far(i) <= spread * 3 + 6);
+      const plane = [0, 1, 2].map((c) => {
+        // c(x, y) = mv + px·(x − mx) + py·(y − my), по най-малките квадрати
+        let mx = 0, my = 0, mv = 0;
+        for (const i of clean) { mx += i % w; my += Math.floor(i / w); mv += rgb[i * 3 + c]; }
+        mx /= clean.length; my /= clean.length; mv /= clean.length;
+        let sxx = 0, sxy = 0, syy = 0, sxv = 0, syv = 0;
+        for (const i of clean) {
+          const dx = (i % w) - mx, dy = Math.floor(i / w) - my, dv = rgb[i * 3 + c] - mv;
+          sxx += dx * dx; sxy += dx * dy; syy += dy * dy; sxv += dx * dv; syv += dy * dv;
+        }
+        const det = sxx * syy - sxy * sxy;
+        const flat = clean.length < 16 || det < 1e-3 * (sxx + syy + 1) ** 2;
+        return { mx, my, mv, px: flat ? 0 : (sxv * syy - syv * sxy) / det, py: flat ? 0 : (syv * sxx - sxv * sxy) / det };
+      });
+      const at = (c: number, x: number, y: number) => plane[c].mv + plane[c].px * (x - plane[c].mx) + plane[c].py * (y - plane[c].my);
+      const off = (r: number, g: number, b: number, x: number, y: number) => apart(r, g, b, at(0, x, y), at(1, x, y), at(2, x, y));
+      const cell = (i: number) => off(rgb[i * 3], rgb[i * 3 + 1], rgb[i * 3 + 2], i % w, Math.floor(i / w));
+      const resid = clean.map(cell).sort((p, q) => p - q);
+      const t0 = Math.max(12, resid[Math.floor(resid.length * 0.9)] * 2.5);
+      return { rx0, rx1, ry0, ry1, rw, near, off, cell, t0, pure: solidRing / Math.max(1, around), even: clean.length / ring.length };
+    };
+    const first = measure(cells, Math.min(8, Math.max(2, Math.round(0.5 * Math.sqrt(area)))));
+    // наоколо трябва да е една и съща чиста стена (не ъгъл между две стени, не ръб на завеса)
+    if (!first || first.pure < (byColour ? 0.8 : 0.7) || first.even < 0.85) continue;
+    // предметът може да е по-голям, отколкото го е видял моделът (рамената на лампа, целият ключ): расте по цвят
+    const grown = new Set(cells);
+    let rim = cells, touching = 0;
+    const most = byColour ? area * 2.5 + 12 : area * 4 + 40;
+    for (let round = 0; round < 14 && rim.length && grown.size <= most; round++) {
+      const next: number[] = [];
+      for (const i of rim) {
+        const x = i % w;
+        for (const j of [i - 1, i + 1, i - w, i + w]) {
+          if (j < 0 || j >= n || grown.has(j) || (j === i - 1 && x === 0) || (j === i + 1 && x === w - 1)) continue;
+          if (wallS[j] < 0.5) { touching++; continue; }
+          if (first.cell(j) > first.t0 + 6) { grown.add(j); next.push(j); }
+        }
+      }
+      rim = next;
+    }
+    // расте без край (сянка, преливане) или опира в друго, което не е стена (завеса, мебел) → не е отделен предмет
+    if (byColour && (grown.size > most || touching > 0)) continue;
+    const all = grown.size > most ? cells : [...grown];
+    const fit2 = measure(all, 2) ?? first;
+    const strong = all.filter((i) => fit2.cell(i) > 40).length / all.length;
+    // слабо различим предмет, който моделът е видял: остава както го е очертал моделът
+    if (!byColour && strong < 0.25) continue;
+    // слабо различим предмет, който моделът е взел за стена (бял ключ на светла стена): покрива се изцяло и
+    // светлината на това място се взима от стената наоколо, за да не остане следа
+    const erase = byColour && strong < 0.25;
+    const { rx0, rx1, ry0, ry1, rw, near, off, t0 } = fit2;
+    const t1 = t0 + 14;
+    const X0 = Math.floor((rx0 * W) / w), X1 = Math.min(W, Math.ceil(((rx1 + 1) * W) / w));
+    const Y0 = Math.floor((ry0 * H) / h), Y1 = Math.min(H, Math.ceil(((ry1 + 1) * H) / h));
+    let kept = 0;
+    for (let Y = Y0; Y < Y1; Y++) {
+      const fy = ((Y + 0.5) * h) / H - 0.5, cy = Math.min(ry1, Math.max(ry0, Math.floor(((Y + 0.5) * h) / H)));
+      for (let X = X0; X < X1; X++) {
+        const cx = Math.min(rx1, Math.max(rx0, Math.floor(((X + 0.5) * w) / W)));
+        if (!near[(cy - ry0) * rw + cx - rx0]) continue;
+        const k = Y * W + X;
+        front[k] = 0;
+        // вътрешността на предмет, който моделът е видял уверено, остава цяла (картина с цветове като стената)
+        if (!byColour && wall[k] < 40) { kept++; continue; }
+        if (erase) {
+          wall[k] = 255;
+          smooth[k] = 255;
+          kept++;
+          continue;
+        }
+        const d = off(data[k * 4], data[k * 4 + 1], data[k * 4 + 2], ((X + 0.5) * w) / W - 0.5, fy);
+        const a = Math.min(1, Math.max(0, (d - t0) / (t1 - t0)));
+        const s = a * a * (3 - 2 * a);
+        wall[k] = Math.round(255 * (1 - s));
+        if (s > 0.5) kept++;
+      }
+    }
+    if (kept) found.push({ x0: X0, y0: Y0, x1: X1, y1: Y1, erased: erase });
+  }
+  return found;
+}
+
+/** Колко трябва да се различава цветът (от 255) от стената наоколо, за да е „предмет“, а не сянка */
+const ODD_COLOUR = 30;
+
+/**
+ * Разликата между цвета на пиксела и цвета на стената (0..255). По-светъл пиксел със същия оттенък е светлина върху
+ * стената (петно от лампа или прозорец), не предмет: за него се гледа само оттенъкът.
+ */
+function apart(r: number, g: number, b: number, wr: number, wg: number, wb: number): number {
+  const lum = 0.299 * r + 0.587 * g + 0.114 * b, wall = 0.299 * wr + 0.587 * wg + 0.114 * wb;
+  if (lum > wall && lum > 1) {
+    const k = wall / lum;
+    r *= k; g *= k; b *= k;
+  }
+  return Math.max(Math.abs(r - wr), Math.abs(g - wg), Math.abs(b - wb));
 }
