@@ -258,6 +258,214 @@ export const REJECTED = {
   "item-3986": "Love Tiles Native Dark Beige: снимката е чиста (една дъска отгоре, 5000×1000), но не минава автоматичната проверка (правилото за надписи по края); проверката не се разхлабва",
 };
 
+/* ------------------------------------------------------------------------------------------------------------
+ * САНИТАРИЯ ЗА ВИЗУАЛИЗАТОРА: снимка ОТПРЕД (фронтален изглед) на точно определен артикул от сайта на производителя.
+ *
+ *   node --use-system-ca scripts/visualizer/fetch-maker-images.mjs fixtures [марка]
+ *
+ * Съвпадение = артикулният код от нашето име (T461401, E0298V3…) е кодът, изписан на страницата на производителя,
+ * включително двата знака за цвят/покритие. Няма ли точно този код, продуктът се пропуска.
+ * Изходът —
+ *   D:/dev-cache/maker-images/fixtures-candidates.json   всичко намерено и свалено
+ *   D:/dev-cache/maker-images/fixtures-front.json        само прегледаните с очи (FIXTURES_VERIFIED)
+ *   data/visualizer/fixture-images.json                  същото, за scripts/visualizer/tryable.ts
+ *
+ * Какво се оказа при проучването (2026-12-06):
+ *   Roca (roca.com, roca.es, roca.bg): страниците на продуктите се отварят и кодът се намира (в sitemap.xml адресът
+ *     завършва на кода с точки вместо цвета: …-32724H..0), но ВСИЧКИ снимки се подават от /RocaResourceServlet/,
+ *     а robots.txt на трите сайта го забранява („Disallow: /RocaResourceServlet/*“). Не се тегли нищо; няма адаптер.
+ *   Ideal Standard (idealstandard.bg): /produkti/<първите 5 знака на кода>?c=<последните 2>; снимките са на същия
+ *     сайт под /dfsmedia/…/<номер>-<размер>/<име>; името на изгледа отпред завършва на „front-view“.
+ *     Размер „source“ е оригиналът: TIFF 2048×2048 с прозрачен фон.
+ * ---------------------------------------------------------------------------------------------------------- */
+
+/** Санитарията, която визуализаторът показва днес (data/visualizer/materials.json, type "fixture"), по важност */
+export function fixtures() {
+  const mats = JSON.parse(readFileSync("data/visualizer/materials.json", "utf8"));
+  const { series } = JSON.parse(readFileSync("data/catalog.json", "utf8"));
+  const out = [];
+  for (const s of series) for (const v of s.variants) {
+    if (mats[v.id]?.type !== "fixture") continue;
+    const name = v.name || s.name;
+    const set = s.categoryId === "cat-342" && /умивалник|мивка/i.test(name);
+    const rank = set ? 0 : { "cat-347": 1, "cat-348": 2, "cat-337": 3, "cat-342": 4, "cat-343": 5 }[s.categoryId];
+    if (rank === undefined) continue; // ваните (cat-338) и останалото не се търсят
+    out.push({ id: v.id, category: s.categoryId, brand: s.brand ?? "", name, rank });
+  }
+  return out.sort((a, b) => a.rank - b.rank);
+}
+
+const EXT = { "image/tiff": "tif", "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" };
+/** Като image(), но разширението идва от Content-Type на отговора (оригиналите са ту TIFF, ту PNG) */
+export async function imageAny(brand, url, stem) {
+  for (const ext of Object.values(EXT)) if (existsSync(path.join(CACHE, brand, `${stem}.${ext}`))) return `${brand}/${stem}.${ext}`;
+  const miss = path.join(CACHE, brand, `${stem}.miss`);
+  if (existsSync(miss)) return null;
+  if (!(await allowed(url, brand))) { console.log(`robots.txt забранява: ${url}`); return null; }
+  try {
+    const res = await polite(url);
+    const ext = EXT[(res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase()];
+    if (!res.ok || !ext) { writeFileSync(miss, `${res.status} ${res.headers.get("content-type")} ${url}`); return null; }
+    writeFileSync(path.join(CACHE, brand, `${stem}.${ext}`), Buffer.from(await res.arrayBuffer()));
+    return `${brand}/${stem}.${ext}`;
+  } catch (error) {
+    console.log(`неуспешно: ${url} (${error.message})`);
+    return null;
+  }
+}
+
+const squash = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
+const unescape = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
+
+/** Марка → функция, която връща [{ id, file, source, page, brand, matched, code, view }] */
+export const FIXTURE_ADAPTERS = {};
+
+/**
+ * Ideal Standard (idealstandard.bg, резервно idealstandard.it). Код = буква + 4 цифри (продуктът) + 2 знака (цвят/покритие): T4614 + 01.
+ * Страницата се тегли с цвета (?c=01) и се приема само ако под заглавието стои точно нашият код. Когато марката
+ * липсва в нашите данни, името трябва да съдържа и колекцията от страницата (Tesi, i.life, Connect…).
+ * Снимка = изгледът „front-view“ от галерията на тази страница, чието име или описание носи същия код.
+ * Няма ли такъв изглед (огледала, мебели), се взима основната снимка на кода с view "main": тя влиза само ако
+ * при прегледа се окаже снимана точно отпред.
+ */
+FIXTURE_ADAPTERS.idealstandard = async (list) => {
+  const brand = "idealstandard";
+  // първо българският сайт; артикул, който го няма там, се търси на италианския (същата система, същите снимки)
+  const SITES = [["https://www.idealstandard.bg", "produkti"], ["https://www.idealstandard.it", "prodotti"]];
+  const out = [];
+  for (const o of list) {
+    if (o.brand && !/ideal standard/i.test(o.brand)) continue;
+    const m = o.name.match(/(?:^|[\s/])([B-Z]\d{4})([0-9A-Z]{2})(?=$|[\s/])/);
+    if (!m) continue;
+    const code = m[1] + m[2];
+    let base, url, html = null;
+    for (const [site, dir] of SITES) {
+      base = site;
+      url = `${site}/${dir}/${m[1].toLowerCase()}?c=${m[2]}`;
+      html = await page(brand, url);
+      if (html) break;
+    }
+    if (!html) { console.log(`${o.id} ${code}: няма страница`); continue; }
+    const sub = html.match(/<span class="page-subtitle">([^<|]*)\|([^<|]*)\|\s*([A-Z0-9]+)\s*<\/span>/);
+    if (!sub || sub[3] !== code) { console.log(`${o.id} ${code}: страницата е за ${sub?.[3] ?? "?"}`); continue; }
+    const collection = unescape(sub[2]);
+    const named = /ideal standard/i.test(o.brand) || /ideal standard/i.test(o.name) || squash(o.name).includes(squash(collection.split(/\s+/)[0]));
+    if (!named) { console.log(`${o.id} ${code}: името ни не назовава ${collection}`); continue; }
+    const title = unescape(html.match(/<h1 class="heading3">([^<]*)<\/h1>/)?.[1] ?? "");
+    const from = html.indexOf('class="product-detail-gallery"'), to = html.indexOf("product-detail-info", from);
+    if (from < 0 || to < 0) { console.log(`${o.id} ${code}: няма галерия`); continue; }
+    const shots = new Map();
+    for (const g of html.slice(from, to).matchAll(/src="(\/dfsmedia\/[a-z0-9]+\/)(\d+)-\d+\/([a-z0-9-]+)"\s+alt="([^"]*)"/g)) {
+      if (!shots.has(g[2])) shots.set(g[2], { prefix: g[1], asset: g[2], slug: g[3], alt: g[4] });
+    }
+    const mine = [...shots.values()].filter((s) => !/prlistdrw/.test(s.slug) && (s.slug.includes(code.toLowerCase()) || s.alt.toUpperCase().includes(code)));
+    const front = mine.filter((s) => /front-?view$/.test(s.slug));
+    const pick = front.length === 1 ? front[0] : front.length === 0 && mine.length ? mine[0] : null;
+    if (!pick) { console.log(`${o.id} ${code}: ${front.length ? "няколко изгледа отпред" : "няма снимка с този код"}`); continue; }
+    const view = front.length === 1 ? "front" : "main";
+    const source = `${base}${pick.prefix}${pick.asset}-source/${pick.slug}`;
+    let file = await imageAny(brand, source, `${code}-${view}-${pick.asset}`), used = source;
+    if (!file) {
+      // за някои снимки оригиналът не се подава (връща се страница вместо файл): тогава най-голямата от галерията, 750 px
+      used = `${base}${pick.prefix}${pick.asset}-50067/${pick.slug}`;
+      file = await imageAny(brand, used, `${code}-${view}-${pick.asset}-750`);
+    }
+    if (file) out.push({ id: o.id, file, source: used, page: url, brand: "Ideal Standard", matched: `${collection}: ${title} ${code}`, code, view });
+  }
+  return out;
+};
+
+/**
+ * Санитария, прегледана с очи (вариант → какво се вижда). САМО тя влиза във fixtures-front.json: точно отпред,
+ * продуктът сам, прозрачен или бял фон, без надписи, лога, размерни линии и водни знаци.
+ */
+export const FIXTURES_VERIFIED = {
+  // Ideal Standard, прегледани на 2026-12-06. Всички са рендери „front-view“: точно отпред, леко отгоре, без надписи.
+  // TIFF 2048×2048 с прозрачен фон, освен отбелязаните „750 px“ (JPEG на бял фон: оригиналът не се подава).
+  "item-5842": "T568001 i.life O конзолна чиния, бяла",
+  "item-5843": "T461601 i.life B стояща чиния до стената, бяла (750 px)",
+  "item-5845": "T4932V3 Tesi конзолна чиния, черен мат (750 px)",
+  "item-5846": "T461458 i.life B конзолна чиния, сив гланц",
+  "item-5848": "T461401 i.life B конзолна чиния, бяла",
+  "item-5850": "E228801 Connect Air конзолна чиния, бяла (750 px)",
+  "item-5851": "T374901 Blend Curve конзолна чиния, бяла (750 px)",
+  "item-5855": "T008201 Tesi стояща чиния за казанче, бяла (само чинията, както е артикулът)",
+  "item-11564": "T534701 i.life B конзолна чиния с биде дюза, бяла",
+  "item-11566": "T459201 i.life S конзолна чиния, бяла",
+  "item-11570": "T007801 Tesi конзолна чиния, бяла",
+  "item-11572": "W843301 Eurovit моноблок с казанче и седалка, бял (750 px, от idealstandard.it)",
+  "item-11573": "T537101 i.life B стояща чиния за казанче с биде дюза, бяла (само чинията)",
+  "item-5869": "T509101 i.life B кръгла мивка върху плот 40 см",
+  "item-5870": "T508701 i.life B правоъгълна мивка върху плот 60 см",
+  "item-5871": "T509201 i.life B правоъгълна мивка върху плот 45 см",
+  "item-5873": "T459001 i.life S мивка за мебел 61 см",
+  "item-5874": "T460558 i.life B мивка за мебел 60 см, сив гланц",
+  "item-5876": "T461001 i.life B мивка за ръце 45 см",
+  "item-5877": "T462001 i.life A мивка за мебел 84 см",
+  "item-5879": "T461901 i.life A мивка за мебел 64 см",
+  "item-5880": "T462101 i.life A мивка за мебел 104 см",
+  "item-5883": "E0307V3 Connect Air Cube мивка за ръце 40 см, черен мат",
+  "item-5884": "E0298V3 Connect Air мивка 60 см, черен мат",
+  "item-5902": "T352201 Tesi мивка 60 см",
+  "item-5909": "K078001 Strada мивка за вграждане 59 см (вижда се и частта под плота)",
+  "item-5915": "E505501 Connect мивка за вграждане 42 см (снимката е обща за S081001/E5056/E5055 според сайта; вижда се и частта под плота)",
+  "item-5916": "E506101 Connect мивка под плот 58 см (вижда се неглазираната долна част)",
+  "item-11581": "E505801 Connect мивка под плот 50 см (вижда се неглазираната долна част)",
+  "item-11590": "E505001 Connect овална мивка под плот 62 см (вижда се неглазираната долна част)",
+  "item-5345": "T5588V3 Tesi конзолна чиния с биде дюза, черен мат",
+  "item-5346": "T558801 Tesi конзолна чиния с биде дюза, бяла",
+  "item-5347": "T459301 i.life S конзолно биде",
+  "item-5349": "T461501 i.life B конзолно биде",
+  "item-5351": "T481801 i.life A конзолна чиния с биде дюза, бяла",
+  "item-5352": "T3552V3 Tesi конзолно биде, черен мат",
+  "item-5602": "R0268WG Eurovit+ колона с две врати, бял гланц (750 px)",
+};
+
+/** Отхвърлени при прегледа (вариант → защо) */
+export const FIXTURES_REJECTED = {
+  // Ideal Standard: за тези кодове сайтът няма изглед отпред; основната снимка е под ъгъл (3/4)
+  "item-5853": "E005401 Connect Air: само снимка под ъгъл",
+  "item-5854": "E013701 Connect Air: само снимка под ъгъл",
+  "item-11563": "T008701 Tesi: само снимка под ъгъл",
+  "item-11571": "T007901 Tesi: само снимка под ъгъл",
+  "item-5899": "E074601 Connect Air Cube: само снимка под ъгъл",
+  "item-5900": "E074201 Connect Air Cube: само снимка под ъгъл",
+  "item-5910": "K077901 Strada: само снимка под ъгъл",
+  "item-11578": "E872701 Eurovit ъглова мивка: само снимка под ъгъл",
+  "item-11582": "E504601 Connect: снимка под ъгъл, с плот и смесител",
+  "item-11583": "E028901 Connect Air: само снимка под ъгъл",
+  "item-5350": "T457001 Tesi биде: само снимка под ъгъл",
+  "item-5600": "T3340BH Mirror&Light: огледалото е снимано под ъгъл",
+  "item-5605": "T3278BH Mirror&Light: огледалото е снимано под ъгъл",
+  "item-5609": "T3343BH Mirror&Light: огледалото е снимано под ъгъл",
+  "item-5610": "T3590AL Mirror&Light шкаф с огледало: сниман под ъгъл",
+};
+
+async function fixturesMain(only) {
+  const file = path.join(CACHE, "fixtures-candidates.json");
+  const all = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+  const list = fixtures();
+  for (const [brand, adapter] of Object.entries(FIXTURE_ADAPTERS)) {
+    if (only && only !== brand) continue;
+    for (const id of Object.keys(all)) if (all[id].adapter === brand) delete all[id];
+    const found = await adapter(list);
+    for (const { id, ...c } of found) all[id] = { ...c, adapter: brand };
+    console.log(`${brand}: ${found.length} съвпадения със свалена снимка`);
+    writeFileSync(file, JSON.stringify(all, null, 1));
+  }
+  const verified = {};
+  for (const [id, c] of Object.entries(all)) {
+    if (!(id in FIXTURES_VERIFIED) || id in FIXTURES_REJECTED || !existsSync(path.join(CACHE, c.file))) continue;
+    verified[id] = { file: c.file, source: c.source, page: c.page, brand: c.brand, matched: c.matched, code: c.code };
+  }
+  const lines = Object.entries(verified).map(([id, e]) => `${JSON.stringify(id)}: ${JSON.stringify(e)}`);
+  writeFileSync(path.join(CACHE, "fixtures-front.json"), `{\n${lines.join(",\n")}\n}\n`);
+  // само прегледаните влизат в данните на сайта (scripts/visualizer/tryable.ts ги пробва първи)
+  writeFileSync("data/visualizer/fixture-images.json", `{\n${lines.join(",\n")}\n}\n`);
+  console.log(`fixtures-front.json: ${lines.length} прегледани снимки (от ${Object.keys(all).length} съвпадения)`);
+  console.log("заявки по сайтове:", JSON.stringify(state.count));
+}
+
 async function main() {
   const [cmd, a, b] = process.argv.slice(2);
   if (cmd === "get") {
@@ -265,6 +473,7 @@ async function main() {
     console.log(text === null ? "няма" : `${text.length} знака`);
     return;
   }
+  if (cmd === "fixtures") return fixturesMain(a);
   const file = path.join(CACHE, "candidates.json");
   const all = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
   const list = ours();

@@ -29,7 +29,19 @@ export interface RoomMasks {
   block: Uint8ClampedArray;
   /** покрити дребни предмети по стената: тук светлината се взима от стената наоколо (без следа от предмета) */
   smooth: Uint8ClampedArray;
+  /**
+   * сиянието на светеща лампа върху стената (RGBA, пълен размер; само ако има такава лампа): колко по-светла и с
+   * какъв цвят е стената там спрямо стената без лампата. Новата стена се умножава по това (studio-gl, „glow“).
+   * Не се пази със стаята: след отваряне на мястото на сиянието остава новата стена със светлината наоколо.
+   */
+  glow?: Uint8ClampedArray;
 }
+
+/**
+ * Сиянието: множител на светлината (линейно) до GLOW_MAX. Записва се като (множител за sRGB)^½ − 1 в 0..255:
+ * рисува се на два пъти, всеки път снимката × (1 + стойността).
+ */
+export const GLOW_MAX = 16;
 
 const toLin = (c: number) => {
   const v = c / 255;
@@ -214,6 +226,12 @@ export interface LightMap {
 /** Долната граница на средната светлина, с която делим: в тъмна стая новият под остава тъмен, не свети */
 export const MIN_LIGHT = 0.08;
 export const LIGHT_ALBEDO = 0.5;
+/**
+ * Стените на своя снимка: средната яркост на старата стена под тази граница значи тъмна снимка (вечер, коридор),
+ * а не тъмна стена. Тогава новата стена (и вратата, санитарията пред нея) остава толкова тъмна, колкото е снимката,
+ * вместо да се „изсветлява“ до средното.
+ */
+export const WALL_MIN_LIGHT = 0.3;
 
 /**
  * Светлината и сенките върху повърхността, взети от самата снимка (в линейно пространство):
@@ -223,29 +241,33 @@ export const LIGHT_ALBEDO = 0.5;
  *   от дребните разлики се пренасят.
  * tint: цветът на светлината (сива снимка → 1, 1, 1). skip: места, чиято яркост не се брои (покрити предмети).
  */
-export function lightMap(photo: Pixels, mask: ArrayLike<number>, tint: [number, number, number] = [1, 1, 1], skip?: ArrayLike<number>): LightMap {
+export function lightMap(photo: Pixels, mask: ArrayLike<number>, tint: [number, number, number] = [1, 1, 1], skip?: ArrayLike<number>, opts: { edges?: boolean; colour?: boolean; minLight?: number } = {}): LightMap {
   const { width: W, height: H, data } = photo;
   const [w, h] = fit(W, H, 400);
   const n = w * h;
   const ym = new Float32Array(n), m = new Float32Array(n);
+  const cr = new Float32Array(n), cg = new Float32Array(n), cb = new Float32Array(n);
   for (let y = 0; y < h; y++) {
     const y0 = Math.floor((y * H) / h), y1 = Math.max(y0 + 1, Math.floor(((y + 1) * H) / h));
     for (let x = 0; x < w; x++) {
       const x0 = Math.floor((x * W) / w), x1 = Math.max(x0 + 1, Math.floor(((x + 1) * W) / w));
-      let s = 0, c = 0, t = 0;
+      let s = 0, c = 0, t = 0, r = 0, g = 0, b = 0;
       for (let yy = y0; yy < y1; yy++)
         for (let xx = x0; xx < x1; xx++) {
           const k = yy * W + xx;
           t++;
           if (mask[k] < 128 || (skip && skip[k] >= 128)) continue;
           const i = k * 4;
-          s += 0.2126 * toLin(data[i]) + 0.7152 * toLin(data[i + 1]) + 0.0722 * toLin(data[i + 2]);
+          const lr = toLin(data[i]), lg = toLin(data[i + 1]), lb = toLin(data[i + 2]);
+          s += 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
+          r += lr; g += lg; b += lb;
           c++;
         }
       // клетка, която е само отчасти под, не се брои: ръбът ѝ е смес с мебелта
       const full = c >= t * 0.999;
       ym[y * w + x] = full ? s / c : 0;
       m[y * w + x] = full ? 1 : 0;
+      if (full) { cr[y * w + x] = r / c; cg[y * w + x] = g / c; cb[y * w + x] = b / c; }
     }
   }
   const long = Math.max(w, h);
@@ -268,13 +290,45 @@ export function lightMap(photo: Pixels, mask: ArrayLike<number>, tint: [number, 
     if (mid[i] < 0) mid[i] = big[i];
     if (small[i] < 0) small[i] = mid[i];
   }
+  if (opts.edges) {
+    // стени: плавната светлина се смята с филтър, който пази ясните граници между светло и тъмно (ръбът на ниша,
+    // вътрешността на тъмен коридор), за да не прелива тъмното като петно върху съседната светла стена
+    const eps = (0.1 * Math.max(mean, MIN_LIGHT)) ** 2;
+    const gBig = guidedFilter(small, small, w, h, Math.max(4, Math.round(long / 12)), eps);
+    const gMid = guidedFilter(small, small, w, h, Math.max(2, Math.round(long / 44)), eps);
+    for (let i = 0; i < n; i++) {
+      big[i] = Math.max(1e-4, gBig[i]);
+      mid[i] = Math.max(1e-4, gMid[i]);
+    }
+  }
+  // цветът на местната светлина: само там, където е по-светло от околното (сиянието на лампа, петно от прозореца),
+  // спрямо средния цвят на повърхността; другаде светлината е с общия цвят tint
+  let colour: Float32Array | null = null;
+  if (opts.colour) {
+    colour = new Float32Array(n * 3);
+    const rad = Math.max(1, Math.round(long / 130));
+    const r = blur3(cr, w, h, rad), g = blur3(cg, w, h, rad), b = blur3(cb, w, h, rad);
+    const mm = blur3(m, w, h, rad);
+    let ar = 0, ag = 0, ab = 0, as = 0;
+    for (let i = 0; i < n; i++) if (m[i]) { ar += cr[i]; ag += cg[i]; ab += cb[i]; as += ym[i]; }
+    const avg = as > 0 ? [ar / as, ag / as, ab / as] : [1, 1, 1];
+    for (let i = 0; i < n; i++) {
+      const lum = 0.2126 * r[i] + 0.7152 * g[i] + 0.0722 * b[i];
+      const bright = Math.min(1, Math.max(0, (small[i] / Math.max(big[i], 1e-4) - 1.08) / 0.3));
+      const ok = mm[i] > 0.2 && lum > 1e-4 && bright > 0;
+      for (const [c, v] of [[0, r[i]], [1, g[i]], [2, b[i]]] as const) {
+        const ratio = ok ? Math.min(1.6, Math.max(0.6, v / lum / avg[c])) : 1;
+        colour[i * 3 + c] = 1 + (ratio - 1) * bright;
+      }
+    }
+  }
   // колко шарен е старият под: дребните спрямо средните разлики, далеч от мебелите
   const diffs: number[] = [];
   for (let i = 0; i < n; i += 3) if (m[i] && edge[i] > 0.97 && mid[i] > 1e-4) diffs.push(Math.abs(small[i] / mid[i] - 1));
   diffs.sort((p, q) => p - q);
   const texture = diffs.length ? diffs[Math.floor(diffs.length * 0.7)] : 0;
   const keep = Math.min(1, Math.max(0.15, 1 - (texture - 0.035) / 0.07));
-  const divisor = Math.max(mean, MIN_LIGHT);
+  const divisor = Math.max(mean, opts.minLight ?? MIN_LIGHT);
   const out = new Uint8ClampedArray(n * 4);
   for (let i = 0; i < n; i++) {
     const base = Math.max(big[i], 1e-4);
@@ -286,7 +340,7 @@ export function lightMap(photo: Pixels, mask: ArrayLike<number>, tint: [number, 
     let s = base * (medium < 1 ? medium ** kMid : 1 + (medium - 1) * keep);
     s *= fine < 1 ? fine ** kFine : 1 + (fine - 1) * keep * keep;
     const v = Math.min(1, (s / divisor) * LIGHT_ALBEDO);
-    for (let c = 0; c < 3; c++) out[i * 4 + c] = toSrgb(Math.min(1, v * tint[c]));
+    for (let c = 0; c < 3; c++) out[i * 4 + c] = toSrgb(Math.min(1, v * tint[c] * (colour ? colour[i * 3 + c] : 1)));
     out[i * 4 + 3] = 255;
   }
   return { width: w, height: h, data: out, albedo: LIGHT_ALBEDO, mean };
@@ -503,9 +557,10 @@ export function wallObjects(masks: RoomMasks, photo: Pixels): WallObject[] {
   const stack = new Int32Array(n);
   const found: WallObject[] = [];
   const limit = n * 0.06;
+  let glow: Uint8ClampedArray | undefined;
   for (let start = 0; start < n; start++) {
     if (!hole[start] || seen[start]) continue;
-    let top = 0, area = 0, edge = false, others = 0, odd = 0;
+    let top = 0, area = 0, edge = false, others = 0, odd = 0, hotCell = false;
     let bx0 = w, bx1 = -1, by0 = h, by1 = -1;
     const cells: number[] = [];
     stack[top++] = start;
@@ -517,6 +572,8 @@ export function wallObjects(masks: RoomMasks, photo: Pixels): WallObject[] {
       if (cells.length <= limit) cells.push(i);
       others += other[i];
       if (hole[i] === 2) odd++;
+      // почти бяла топла точка: крушката на светеща лампа
+      if (0.299 * rgb[i * 3] + 0.587 * rgb[i * 3 + 1] + 0.114 * rgb[i * 3 + 2] >= GLOW_CELL && rgb[i * 3] >= rgb[i * 3 + 2] + 10) hotCell = true;
       if (x === 0 || y === 0 || x === w - 1 || y === h - 1) edge = true;
       if (x < bx0) bx0 = x;
       if (x > bx1) bx1 = x;
@@ -529,8 +586,9 @@ export function wallObjects(masks: RoomMasks, photo: Pixels): WallObject[] {
         stack[top++] = j;
       }
     }
-    // само отделни предмети, изцяло заобиколени от стена; прозорци, врати и под не са „предмети“
-    if (edge || area > limit || others > area * 0.35) continue;
+    // само отделни предмети, изцяло заобиколени от стена; прозорци, врати и под не са „предмети“.
+    // Светеща лампа може да опира в ръба на снимката (аплик под тавана): сиянието ѝ иначе остава в стария цвят.
+    if ((edge && !hotCell) || area > limit || others > area * 0.35) continue;
     const byColour = odd === area;
     // петно само по цвят: трябва да е дребно и сбито (дълга ивица е сянка, не предмет)
     const long = Math.max(bx1 - bx0, by1 - by0) + 1, short = Math.min(bx1 - bx0, by1 - by0) + 1;
@@ -592,11 +650,12 @@ export function wallObjects(masks: RoomMasks, photo: Pixels): WallObject[] {
       const cell = (i: number) => off(rgb[i * 3], rgb[i * 3 + 1], rgb[i * 3 + 2], i % w, Math.floor(i / w));
       const resid = clean.map(cell).sort((p, q) => p - q);
       const t0 = Math.max(12, resid[Math.floor(resid.length * 0.9)] * 2.5);
-      return { rx0, rx1, ry0, ry1, rw, near, off, cell, t0, pure: solidRing / Math.max(1, around), even: clean.length / ring.length };
+      const lumAt = (x: number, y: number) => 0.299 * at(0, x, y) + 0.587 * at(1, x, y) + 0.114 * at(2, x, y);
+      return { rx0, rx1, ry0, ry1, rw, near, off, cell, lumAt, at, t0, pure: solidRing / Math.max(1, around), even: clean.length / ring.length };
     };
     const first = measure(cells, Math.min(8, Math.max(2, Math.round(0.5 * Math.sqrt(area)))));
     // наоколо трябва да е една и съща чиста стена (не ъгъл между две стени, не ръб на завеса)
-    if (!first || first.pure < (byColour ? 0.8 : 0.7) || first.even < 0.85) continue;
+    if (!first || first.pure < (byColour ? 0.8 : hotCell ? 0.5 : 0.7) || first.even < (hotCell ? 0.7 : 0.85)) continue;
     // предметът може да е по-голям, отколкото го е видял моделът (рамената на лампа, целият ключ): расте по цвят
     const grown = new Set(cells);
     let rim = cells, touching = 0;
@@ -616,17 +675,29 @@ export function wallObjects(masks: RoomMasks, photo: Pixels): WallObject[] {
     // расте без край (сянка, преливане) или опира в друго, което не е стена (завеса, мебел) → не е отделен предмет
     if (byColour && (grown.size > most || touching > 0)) continue;
     const all = grown.size > most ? cells : [...grown];
-    const fit2 = measure(all, 2) ?? first;
+    // у светеща лампа сиянието е по-широко от самата лампа: пръстенът е по-далеч
+    const fit2 = measure(all, hotCell ? 6 : 2) ?? first;
     const strong = all.filter((i) => fit2.cell(i) > 40).length / all.length;
-    // слабо различим предмет, който моделът е видял: остава както го е очертал моделът
-    if (!byColour && strong < 0.25) continue;
+    // слабо различим предмет, който моделът е видял: остава както го е очертал моделът (освен светеща лампа)
+    if (!byColour && !hotCell && strong < 0.25) continue;
     // слабо различим предмет, който моделът е взел за стена (бял ключ на светла стена): покрива се изцяло и
     // светлината на това място се взима от стената наоколо, за да не остане следа
     const erase = byColour && strong < 0.25;
-    const { rx0, rx1, ry0, ry1, rw, near, off, t0 } = fit2;
+    const { rx0, rx1, ry0, ry1, rw, near, off, lumAt, at, t0 } = fit2;
     const t1 = t0 + 14;
     const X0 = Math.floor((rx0 * W) / w), X1 = Math.min(W, Math.ceil(((rx1 + 1) * W) / w));
     const Y0 = Math.floor((ry0 * H) / h), Y1 = Math.min(H, Math.ceil(((ry1 + 1) * H) / h));
+    // светеща лампа: в нея има почти бели топли точки (крушката). Сиянието около лампата не е предмет, а
+    // светлина върху стената: става стена, а светлината и цветът му минават в картата на светлината (lightMap).
+    // Самата лампа (каквото моделът е видял уверено: абажур, стъкло, рамо) остава.
+    const core = Math.max(GLOW_CORE, lumAt((rx0 + rx1) / 2, (ry0 + ry1) / 2) * 1.8);
+    let hot = 0;
+    for (let Y = Y0; Y < Y1; Y++)
+      for (let X = X0; X < X1; X++) {
+        const i = (Y * W + X) * 4;
+        if (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2] >= core && data[i] >= data[i + 2] + 8) hot++;
+      }
+    const lamp = !byColour && hot >= Math.max(4, (X1 - X0) * (Y1 - Y0) * 0.002);
     let kept = 0;
     for (let Y = Y0; Y < Y1; Y++) {
       const fy = ((Y + 0.5) * h) / H - 0.5, cy = Math.min(ry1, Math.max(ry0, Math.floor(((Y + 0.5) * h) / H)));
@@ -635,6 +706,33 @@ export function wallObjects(masks: RoomMasks, photo: Pixels): WallObject[] {
         if (!near[(cy - ry0) * rw + cx - rx0]) continue;
         const k = Y * W + X;
         front[k] = 0;
+        if (lamp) {
+          // светеща лампа: каквото не е по-тъмно от стената (сиянието и стъклото, през което прозира стената), става нова стена,
+          // умножена по това колко по-светло и с какъв цвят е било; крушката и тъмните части (рамото) остават
+          const i = k * 4, fx = ((X + 0.5) * w) / W - 0.5;
+          const l = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+          if (l < core && l > lumAt(fx, fy) * 0.8) {
+            const g = (glow ??= new Uint8ClampedArray(W * H * 4));
+            // колко по-светло (линейно) и с какъв цвят; цветът се взима само там, където наистина е по-светло,
+            // за да не остане оцветен правоъгълник около лампата от шума на снимката
+            const pix = [toLin(data[i]), toLin(data[i + 1]), toLin(data[i + 2])];
+            const wallC = [0, 1, 2].map((c) => Math.max(toLin(Math.max(1, at(c, fx, fy))), 1e-4));
+            const pl = 0.2126 * pix[0] + 0.7152 * pix[1] + 0.0722 * pix[2], wl = 0.2126 * wallC[0] + 0.7152 * wallC[1] + 0.0722 * wallC[2];
+            const lr = Math.max(1, pl / wl), weight = Math.min(1, (lr - 1) / 0.5);
+            for (let c = 0; c < 3; c++) {
+              const tone = pl > 1e-4 ? pix[c] / pl / (wallC[c] / wl) : 1;
+              const ratio = Math.min(GLOW_MAX, Math.max(1, lr * (1 + (Math.min(1.6, Math.max(0.6, tone)) - 1) * weight)));
+              g[i + c] = Math.round((ratio ** (1 / 4.4) - 1) * 255);
+            }
+            // към крушката сиянието преминава меко в самата крушка (без рязък ръб)
+            g[i + 3] = 255;
+            wall[k] = Math.round(255 * Math.min(1, (core - l) / (core * 0.1)));
+            smooth[k] = 255;
+            if (wall[k] < 128) kept++;
+            continue;
+          }
+          if (l >= core) { kept++; wall[k] = 0; continue; }
+        }
         // вътрешността на предмет, който моделът е видял уверено, остава цяла (картина с цветове като стената)
         if (!byColour && wall[k] < 40) { kept++; continue; }
         if (erase) {
@@ -652,11 +750,16 @@ export function wallObjects(masks: RoomMasks, photo: Pixels): WallObject[] {
     }
     if (kept) found.push({ x0: X0, y0: Y0, x1: X1, y1: Y1, erased: erase });
   }
+  if (glow) masks.glow = glow;
   return found;
 }
 
 /** Колко трябва да се различава цветът (от 255) от стената наоколо, за да е „предмет“, а не сянка */
 const ODD_COLOUR = 30;
+/** Яркост (0..255), над която точката е самата крушка на светеща лампа, а не сиянието около нея (и поне 1,8 пъти стената) */
+const GLOW_CORE = 215;
+/** Същото за средния цвят на клетка от смалената снимка (крушката е по-малка от клетката) */
+const GLOW_CELL = 200;
 
 /**
  * Разликата между цвета на пиксела и цвета на стената (0..255). По-светъл пиксел със същия оттенък е светлина върху

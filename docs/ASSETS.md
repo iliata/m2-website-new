@@ -184,3 +184,67 @@ plank_flooring_04, wood_floor, wool_boucle, velour_velvet, waffle_pique_cotton (
 | `item-1443` | Kronospan Rocko K349 Silk Flow | `panel/item-1443.webp` | https://kronospan.com/public/thumbs/960x0/decors/kronodesign/K/K349_960x0_fit_478b24840a.jpg |
 | `item-1444` | Kronospan Rocko R163 Silver Sage | `panel/item-1444.webp` | https://kronospan.com/public/thumbs/960x0/decors/spc-wall-panels-rocko/R163_960x0_fit_478b24840a.jpg |
 | `item-1445` | Kronospan Rocko R160 Skali | `panel/item-1445.webp` | https://kronospan.com/public/thumbs/960x0/decors/spc-wall-panels-rocko/R160_960x0_fit_478b24840a.jpg |
+
+#### Санитария: снимки отпред от сайта на производителя (`public/visualizer/materials/fixture/`)
+
+Същото основание като при Kronospan: това не са свободни материали, а снимки на производителя на продукт, който М2
+продава. Свалени са със `scripts/visualizer/fetch-maker-images.mjs` (режим за санитария; една заявка на 1,5 s, общ
+User-Agent без лични данни, robots.txt е спазен) от idealstandard.bg и idealstandard.it, **само при точно
+съвпадение на кода на артикула** (напр. T568001), никога „подобен“ модел. Оригиналите са TIFF с прозрачен фон
+(2048 px) или JPEG на бял фон; `scripts/visualizer/tryable.ts` ги изрязва, смалява до 640 px и записва като WebP.
+Всяка е прегледана на око: изгледът е отпред, няма надписи, лога, водни знаци и чужди предмети. Списъкът на
+прегледаните е в `data/visualizer/fixture-images.json` (поле `page` е страницата на продукта). Общо 33 файла, 382 KB.
+
+| Продукт (вариант) | Код | Серия | Файл в сайта | Свалена от |
+|---|---|---|---|---|
+| `item-5345` | T5588V3 | Tesi | `fixture/item-5345.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/455138-source/is-tesi-t5588v3-cuto-nn-whbowlrimlsabl-trfront-view |
+| `item-5346` | T558801 | Tesi | `fixture/item-5346.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/455116-source/is-tesi-t558801-cuto-nn-vct4932whbowlrimlsfront-view |
+| `item-5347` | T459301 | i.life S | `fixture/item-5347.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/296057-source/is-ilifes-t459301-cuto-nn-whbidetcompfront-view |
+| `item-5349` | T461501 | i.life B | `fixture/item-5349.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/278311-source/is-ilifeb-t461501-cuto-nn-mainstreamwhbidetfront-view |
+| `item-5351` | T481801 | i.life A | `fixture/item-5351.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/295994-source/is-ilifea-t481801-cuto-nn-vct4523wh-bowlrlablfront-view |
+| `item-5352` | T3552V3 | Tesi | `fixture/item-5352.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/297005-source/is-tesi-t3552v3-cuto-nn-vct3504whbidetfront-view |
+| `item-5842` | T568001 | i.life O | `fixture/item-5842.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/1054167-source/is-ilifeo-t568001-cuto-nn-wh-bowlvxfront-view |
+| `item-5846` | T461458 | i.life B | `fixture/item-5846.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/347875-source/is-ilifeb-t461458-cuto-nn-wh-bowlrlhffront-view |
+| `item-5848` | T461401 | i.life B | `fixture/item-5848.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/278307-source/is-ilifeb-t461401-cuto-nn-wh-bowlrlhffront-view |
+| `item-5850` | E228801 | Connect Air | `fixture/item-5850.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/277890-50067/is-connectair-e228801-cuto-nn-wh-bowlrlfront-view |
+| `item-5851` | T374901 | Blend Curve | `fixture/item-5851.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/277159-50067/is-blendcurve-t374901-cuto-nn-whbowlaqcurvefront-view |
+| `item-5855` | T008201 | Tesi | `fixture/item-5855.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/284932-source/is-tesi-t008201-cuto-nn-vct3557cc-bowl-btw-hoaqbfront-view |
+| `item-5869` | T509101 | i.life B | `fixture/item-5869.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/349558-source/is-ilifeb-t509101-cuto-nn-vessel40ofrndfront-view |
+| `item-5870` | T508701 | i.life B | `fixture/item-5870.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/349554-source/is-ilifeb-t508701-cuto-nn-vessel60nofrectfront-view |
+| `item-5871` | T509201 | i.life B | `fixture/item-5871.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/349565-source/is-ilifeb-t509201-cuto-nn-vessel45ofrectfront-view |
+| `item-5873` | T459001 | i.life S | `fixture/item-5873.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/296045-source/is-ilifes-t459001-cuto-nn-vanity601thoffront-view |
+| `item-5874` | T460558 | i.life B | `fixture/item-5874.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/347908-source/is-ilifeb-t460558-cuto-nn-vanity641thoffront-view |
+| `item-5876` | T461001 | i.life B | `fixture/item-5876.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/308514-source/is-ilifeb-t461001-cuto-nn-hwb451thofspedfront-view |
+| `item-5877` | T462001 | i.life A | `fixture/item-5877.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/278265-source/is-ilifea-t462001-cuto-nn-vck7328vanity801thoffront-view |
+| `item-5879` | T461901 | i.life A | `fixture/item-5879.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/278261-source/is-ilifea-t461901-cuto-nn-vanity601thoffront-view |
+| `item-5880` | T462101 | i.life A | `fixture/item-5880.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/278269-source/is-ilifea-t462101-cuto-nn-vck7335vanity1001thoffront-view |
+| `item-5883` | E0307V3 | Connect Air | `fixture/item-5883.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/295759-source/is-connectair-e0307v3-cuto-nn-hwbbasin40cube-shape1th1offront-view |
+| `item-5884` | E0298V3 | Connect Air | `fixture/item-5884.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/295756-source/is-connectair-e0298v3-cuto-nn-bsn601thoffront-view |
+| `item-5902` | T352201 | Tesi | `fixture/item-5902.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/284836-source/is-tesi-multiproduct-cuto-nn-t352201t026501vct3522basin601thoffront-view |
+| `item-5909` | K078001 | Strada | `fixture/item-5909.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/421815-source/is-strada-k078001-cuto-nn-vck0779ctp60nthoffront-view |
+| `item-5915` | E505501 | Connect | `fixture/item-5915.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/382522-source/ash-edits-s081001-cuto-nn-vce5056uctop42offront-view |
+| `item-5916` | E506101 | Connect | `fixture/item-5916.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/319729-source/is-connect-mp-cuto-nn-e505901e506101vce5061ctp58nthofrectfront-view |
+| `item-11564` | T534701 | i.life B | `fixture/item-11564.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/307754-source/is-ilifeb-t534701-cuto-nn-vct4614wh-bowlrlhfabltfront-view |
+| `item-11566` | T459201 | i.life S | `fixture/item-11566.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/296053-source/is-ilifes-t459201-cuto-nn-wh-bowlrlcompfront-view |
+| `item-11570` | T007801 | Tesi | `fixture/item-11570.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/284812-source/is-tesi-multiproduct-cuto-nn-t350201t007801whbowlbox-rimhffront-view |
+| `item-11573` | T537101 | i.life B | `fixture/item-11573.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/311401-source/is-ilifeb-t537101-cuto-nn-vct4612cc-bowl-rlhoabl-trfront-view |
+| `item-11581` | E505801 | Connect | `fixture/item-11581.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/443739-source/is-connect-e505801-cuto-nn-uctp50nthofrectfront-view |
+| `item-11590` | E505001 | Connect | `fixture/item-11590.webp` | https://www.idealstandard.bg/dfsmedia/9e07a8a15f014cab9f19c3786cffba89/320519-source/is-connect-e505001-cuto-nn-underctop62nthoffront-view |
+
+Неизползвани и защо (2026-12-06):
+
+- **Roca** (по-голямата част от санитарията): снимките на сайта им се дават през `RocaResourceServlet`, който
+  robots.txt забранява. Не са свалени; остават нашите снимки от m2-bg.com.
+- **15 артикула на Ideal Standard само със снимка под ъгъл** (`FIXTURES_REJECTED` в `fetch-maker-images.mjs`):
+  `item-5853`, `item-5854`, `item-11563`, `item-11571`, `item-5899`, `item-5900`, `item-5910`, `item-11578`,
+  `item-11582` (и с плот и смесител), `item-11583`, `item-5350` (биде), огледалата `item-5600`, `item-5605`,
+  `item-5609`, `item-5610`. Снимка под ъгъл не може да се постави плоско на стена; остава нашата снимка (ако мине
+  проверката) или продуктът не се пробва.
+- **4 снимки отпред, които автоматичната проверка не прие** (продуктът опира в горния ръб на снимката, затова
+  фонът „не е чисто бял“): `item-5602` R0268WG, `item-5843` T461601, `item-5845` T4932V3, `item-11572` W843301.
+  Остава нашата снимка от m2-bg.com.
+- **`item-12058`**: умивалникът е сниман с полуколона отдолу, която не се продава с него
+  (`data/review/visualizer-tryable-reject.json`).
+- **`item-6379`** (комплект шкаф с умивалник): снимката показва само умивалника. Комплект се показва само с целия
+  шкаф, затова не се пробва (вместо да изглежда като самостоятелен умивалник).
+- **Кухненски мивки и принадлежности** (`item-11216`, `item-11220`, `item-11471`): не се окачват на стена в баня.

@@ -18,10 +18,17 @@ export function widthFromName(name: string, min: number, max: number): number | 
   return value >= min && value <= max ? value : undefined;
 }
 
+/** Комплект шкаф с умивалник: горният ръб на снимката (със смесителя) над пода, мм */
+const SET_TOP_MM = 1000;
 const BASIN = "cat-348", TOILET = "cat-347", BIDET = "cat-337", BATH = "cat-338", FURNITURE = "cat-342", URINAL = "cat-343";
 
-export function fixturePlace(categoryId: string, name: string, ratio: number): FixturePlace {
+/**
+ * set: продуктът е комплект шкаф с умивалник (по името в данните) и снимката показва целия комплект. Горният ръб
+ * на снимката е смесителят, затова е по-високо от ръба на умивалника (870 мм).
+ */
+export function fixturePlace(categoryId: string, name: string, ratio: number, set = false): FixturePlace {
   const n = name.toLowerCase();
+  if (set) return { mount: "wall", widthMm: widthFromName(n, 300, 1600) ?? 600, topMm: SET_TOP_MM, outMm: 240 };
   if (categoryId === BASIN) {
     if (ratio < 0.8) return { mount: "floor", heightMm: 870, outMm: 230 };
     return { mount: "wall", widthMm: widthFromName(n, 350, 1400) ?? 600, topMm: 870, outMm: 230 };

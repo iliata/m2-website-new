@@ -8,7 +8,7 @@
  * Плочките: истински размер в мм, фуга, всяка втора плочка е завъртяна, за да не се повтаря шарката.
  * Текстурите са с mipmap и анизотропно филтриране: в далечината шарката не трепти.
  */
-import type { Mat3 } from "./homography";
+import { invert, type Mat3 } from "./homography";
 import type { FloorPlanks } from "./types";
 
 const VERT = `#version 300 es
@@ -173,6 +173,18 @@ uniform float uShadow;     // > 0: рисува се само меката ся�
 uniform vec2 uShadowShift;
 uniform float uGround;     // > 0: петно сянка на пода под предмета
 uniform float uTight;      // каква част от сянката е плътно до ръба (вградена врата) вместо разлята
+uniform mat3 uUnitToPx;    // обратното на uPxToUnit: от точка на предмета към пиксел от снимката
+uniform float uExposure;   // своя снимка: колко от светлината на стената взима предметът (1 = като новата стена)
+uniform float uContact;    // > 0: тъмното там, където предметът опира в стената или пода
+uniform float uStands;     // 1 = стои на пода (опира долу), 0 = окачен на стената
+
+float lum(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+/** Светлината на стената (линейно, с цвета ѝ) до предмета: точка в неговите части (0..1 по ширина и височина) */
+vec3 lightAt(vec2 unit) {
+  vec3 q = uUnitToPx * vec3(unit, 1.0);
+  vec2 uv = clamp(q.xy / max(q.z, 1e-9) / uSize, 0.0, 1.0);
+  return toLin(texture(uLight, uv).rgb) / uLightAlbedo;
+}
 
 void main() {
   vec2 fc = vec2(gl_FragCoord.x, uSize.y - gl_FragCoord.y);
@@ -184,8 +196,21 @@ void main() {
   float keep = 1.0;
   if (uMaskMode == 1) keep = dot(texture(uMask, uv), uMaskChan);
   if (uMaskMode == 2) keep = 1.0 - dot(texture(uMask, uv), uMaskChan);
+  // своя снимка: светлината на стената зад предмета → средна светлина (с цвета ѝ) и посока
+  vec3 around = vec3(1.0);
+  float gx = 0.0, gy = 0.0;
+  if (uUseLight == 2) {
+    // точките са върху стената точно зад предмета: там пада светлината, която би го осветила
+    vec3 L = lightAt(vec2(0.15, 0.5)), R = lightAt(vec2(0.85, 0.5)), T = lightAt(vec2(0.5, 0.15)), B = lightAt(vec2(0.5, 0.85)), C = lightAt(vec2(0.5, 0.5));
+    around = (L + R + T + B + 2.0 * C) / 6.0;
+    float a = max(lum(around), 1e-4);
+    gx = clamp((lum(R) - lum(L)) / a / 0.7, -0.9, 0.9);
+    gy = clamp((lum(B) - lum(T)) / a / 0.7, -0.6, 0.6);
+  }
   if (uShadow > 0.0) {
-    vec2 s = t - uShadowShift * (1.0 - 2.0 * uPad);
+    // сянката пада встрани от по-светлата страна
+    vec2 shift = uShadowShift - vec2(gx * 0.05, 0.0);
+    vec2 s = t - shift * (1.0 - 2.0 * uPad);
     if (any(lessThan(s, vec2(-0.2))) || any(greaterThan(s, vec2(1.2)))) { outColor = vec4(0.0); return; }
     float inside = step(0.0, s.x) * step(s.x, 1.0) * step(0.0, s.y) * step(s.y, 1.0);
     float soft = textureLod(uTex, clamp(s, 0.0, 1.0), 4.5).a * inside;
@@ -197,6 +222,17 @@ void main() {
       vec2 e = vec2((p.x - 0.5) / 0.6, (p.y - 1.0) / 0.085);
       alpha = max(alpha, uGround * (1.0 - smoothstep(0.15, 1.0, dot(e, e))));
     }
+    if (uContact > 0.0) {
+      // там, където предметът опира: точно по контура (окачен) или под долния ръб (стои на пода)
+      float inT = step(0.0, t.x) * step(t.x, 1.0) * step(0.0, t.y) * step(t.y, 1.0);
+      float ao = textureLod(uTex, clamp(t, 0.0, 1.0), 2.0).a * inT;
+      if (uStands > 0.5) {
+        float foot = textureLod(uTex, vec2(clamp(t.x, 0.0, 1.0), 1.0 - uPad - 0.012), 2.5).a;
+        float band = exp(-pow((p.y - 1.0) / 0.028, 2.0));
+        alpha = max(alpha, uContact * foot * band);
+        alpha = max(alpha, uContact * 0.55 * ao * smoothstep(0.72, 1.0, p.y));
+      } else alpha = max(alpha, uContact * ao);
+    }
     outColor = vec4(0.0, 0.0, 0.0, alpha * keep);
     return;
   }
@@ -206,9 +242,18 @@ void main() {
   vec3 rgb = toLin(c.rgb / c.a);
   vec3 light = uGain;
   if (uUseLight == 1) light = toLin(texture(uLight, uv).rgb) / uLightAlbedo;
-  // своя снимка: предметът взима и местната светлина на стената (сянка, петно от прозореца), в разумни граници
-  if (uUseLight == 2) light = uGain * mix(1.0, clamp(dot(toLin(texture(uLight, uv).rgb), vec3(0.2126, 0.7152, 0.0722)) / uLightAlbedo, 0.5, 1.45), 0.8);
+  // своя снимка: предметът взима светлината на стената около себе си (яркост и цвят) и посоката ѝ:
+  // страната към по-светлото е по-светла
+  if (uUseLight == 2) light = around * uExposure * max(0.3, 1.0 + gx * (p.x - 0.5) * 1.3 + gy * (p.y - 0.5) * 0.45);
   outColor = vec4(toSrgb(rgb * light), c.a * keep);
+}`;
+
+/** Сиянието на светеща лампа върху новата стена: снимката отдолу (вече с новата стена) се умножава по (1 + glow)² */
+const GLOW = `${COMMON}
+uniform sampler2D uGlow;
+void main() {
+  vec4 g = texture(uGlow, vec2(gl_FragCoord.x, uSize.y - gl_FragCoord.y) / uSize);
+  outColor = vec4(g.rgb * g.a, 0.0);
 }`;
 
 export type MaskData = { width: number; height: number; data: Uint8Array | Uint8ClampedArray };
@@ -229,9 +274,12 @@ export interface GLScene {
   front?: MaskData;
   /** стаята „преди“, когато се различава от основата, върху която се рисува (банята: с и без санитарията) */
   before?: TexImageSource;
+  /** своя снимка: сиянието на светеща лампа (RGBA, image-ops GLOW_MAX), рисува се върху новата стена */
+  glow?: MaskData;
 }
 
 export type DrawItem =
+  | { type: "glow" }
   | { type: "planks"; plane: string; pxToMm: Mat3; planks: FloorPlanks; atlas: TexImageSource; seed: number }
   | {
       type: "tile"; plane: string; pxToMm: Mat3; image: TexImageSource; widthMm: number; heightMm: number;
@@ -246,6 +294,8 @@ export type DrawItem =
       lightFrom?: string;
       /** сянката: отместване (части от предмета), петно на пода под него, плътно до ръба (вградена врата) */
       shadowShift?: [number, number]; ground?: number; tight?: number;
+      /** своя снимка: колко от светлината на стената (1 = като новата стена); тъмното при допира; стои ли на пода */
+      exposure?: number; contact?: number; stands?: boolean;
     };
 
 function compile(gl: WebGL2RenderingContext, type: number, src: string) {
@@ -256,11 +306,20 @@ function compile(gl: WebGL2RenderingContext, type: number, src: string) {
   return s;
 }
 
+/** Обратното на матрицата „пиксел → предмет“ (изроден четириъгълник: без светлина около предмета) */
+function unitToPx(m: Mat3): Mat3 {
+  try {
+    return invert(m);
+  } catch {
+    return [1, 0, 0, 0, 1, 0, 0, 0, 1];
+  }
+}
+
 const isData = (s: TextureSource): s is MaskData => "data" in s && !(typeof ImageData !== "undefined" && s instanceof ImageData);
 
 export class StudioRenderer {
   private gl: WebGL2RenderingContext;
-  private programs: Record<"photo" | "planks" | "tiles" | "cutout", WebGLProgram>;
+  private programs: Record<"photo" | "planks" | "tiles" | "cutout" | "glow", WebGLProgram>;
   private sceneTex = new Map<string, WebGLTexture>();
   private itemTex = new Map<TexImageSource, { texture: WebGLTexture; extra?: WebGLTexture }>();
   private scene: GLScene | null = null;
@@ -280,7 +339,7 @@ export class StudioRenderer {
       if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) ?? "link");
       return p;
     };
-    this.programs = { photo: make(PHOTO), planks: make(PLANKS), tiles: make(TILES), cutout: make(CUTOUT) };
+    this.programs = { photo: make(PHOTO), planks: make(PLANKS), tiles: make(TILES), cutout: make(CUTOUT), glow: make(GLOW) };
     const buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -341,6 +400,7 @@ export class StudioRenderer {
     }
     if (scene.front) this.sceneTex.set("front", this.upload(scene.front));
     if (scene.before) this.sceneTex.set("before", this.upload(scene.before));
+    if (scene.glow) this.sceneTex.set("glow", this.upload(scene.glow));
   }
 
   /** Смяна само на маската или светлината на една повърхност (четката, намиране наново) */
@@ -355,7 +415,7 @@ export class StudioRenderer {
     this.scene.planes[key] = plane;
   }
 
-  private itemTexture(item: DrawItem) {
+  private itemTexture(item: Exclude<DrawItem, { type: "glow" }>) {
     const gl = this.gl;
     const source = item.type === "planks" ? item.atlas : item.image;
     let entry = this.itemTex.get(source);
@@ -421,10 +481,26 @@ export class StudioRenderer {
     gl.enable(gl.BLEND);
     gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE);
     for (const item of items) {
+      if (item.type === "glow") {
+        const glow = this.sceneTex.get("glow");
+        if (!glow) continue;
+        pick(this.programs.glow);
+        bind("uGlow", 0, glow);
+        // резултат = снимката × (1 + сиянието), два пъти; прозрачността не се пипа
+        gl.blendFuncSeparate(gl.DST_COLOR, gl.ONE, gl.ZERO, gl.ONE);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE);
+        continue;
+      }
       const tex = this.itemTexture(item);
       if (item.type === "cutout") {
         pick(this.programs.cutout);
         mat("uPxToUnit", item.pxToUnit);
+        mat("uUnitToPx", unitToPx(item.pxToUnit));
+        gl.uniform1f(u("uExposure"), item.exposure ?? 1);
+        gl.uniform1f(u("uContact"), item.contact ?? 0);
+        gl.uniform1f(u("uStands"), item.stands ? 1 : 0);
         bind("uTex", 0, tex.texture);
         gl.uniform1f(u("uPad"), item.pad);
         const plane = item.plane ? scene.planes[item.plane] : undefined;

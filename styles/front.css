@@ -91,7 +91,10 @@
 @keyframes hf-open { from { transform: translateX(0) rotate(0deg) translateY(0); } }
 .hf-side { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 1rem; height: 100%; min-height: 0; min-width: 0; }
 .hf-stage { position: relative; width: 100%; min-height: 0; container-type: size; }
-.hf-stage::before { content: ""; position: absolute; left: 50%; bottom: 4%; width: min(92cqw, 150cqh); aspect-ratio: 2 / 1; translate: -50% 0; border-radius: 999px 999px 0 0; background: linear-gradient(180deg, var(--px-sand), transparent 92%); opacity: calc(1 - var(--s)); }
+/* Платното: на компютър е цялата сцена; на телефон е кутия с постоянно съотношение, за да съвпада със снимката. */
+.hf-canvas { position: absolute; inset: 0; container-type: size; }
+.hf-shot { display: none; }
+.hf-canvas::before { content: ""; position: absolute; left: 50%; bottom: 4%; width: min(92cqw, 150cqh); aspect-ratio: 2 / 1; translate: -50% 0; border-radius: 999px 999px 0 0; background: linear-gradient(180deg, var(--px-sand), transparent 92%); opacity: calc(1 - var(--s)); }
 .hf-fan { --w: min(9.4cqw, 13cqh); --h: min(82cqh, 74cqw); position: absolute; left: 50%; bottom: 13%; width: 0; height: 0; }
 .hf-strip { --lift: 0px; position: absolute; left: calc(var(--w) / -2); bottom: calc(var(--w) * -0.5); width: var(--w); height: var(--h); padding: 0; border: 0; border-radius: calc(var(--w) * 0.16); background: var(--m2-panel); outline: 1px solid rgb(42 31 25 / 0.16); outline-offset: -1px; cursor: pointer; transform-origin: 50% calc(100% - var(--w) * 0.5); transform: translateX(calc(var(--d) * var(--s) * (var(--w) + 0.9cqw))) rotate(calc(var(--d) * (1 - var(--s)) * 10.5deg)) translateY(var(--lift)); transition: translate var(--px-mid) var(--px-ease-out), box-shadow var(--px-fast) ease; }
 /* Скорост: във ветрилото няма размити сенки (върху завъртени елементи се рисуват бавно и свалят оценката).
@@ -132,11 +135,40 @@
     
 
 
-  .hf-fan { --w: min(8.6cqw, 14cqh); --h: min(84cqh, 70cqw); bottom: 12%; }
+  .hf-canvas { --ratio: calc(350 / 246); inset: auto auto 0 50%; translate: -50% 0; width: min(100cqw, 100cqh * var(--ratio)); height: min(100cqh, 100cqw / var(--ratio)); }
+  .hf-fan { --w: 8.6cqw; --h: 59cqw; bottom: 12%; }
+  /* Готовата снимка стои, докато живото ветрило не я смени (data-live). Скритото с visibility не се рисува изобщо. */
+  .hf-shot { display: block; position: absolute; inset: 0; animation: hc-fade var(--px-slow) var(--px-ease) 120ms both; }
+  .hf-shot img { display: block; width: 100%; height: 100%; }
+  .hc:not([data-live]) .hf-fan, .hc:not([data-live]) .hf-canvas::before { visibility: hidden; }
+  .hc[data-live] .hf-shot { visibility: hidden; }
+  /* Кантовете са в части от платното (не в пиксели), за да са еднакви със снимката на всяка ширина. */
+  .hf-strip { animation: none; outline-width: 0.3cqw; outline-offset: -0.3cqw; }
+  /* Кантът на избраната мостра е сянка без размиване: браузърът не я закръглява до цял пиксел, както прави с outline. */
+  .hf-strip[aria-pressed="true"]:not(:focus-visible) { outline: 0; }
+  .hf-strip[aria-pressed="true"]::before { content: ""; position: absolute; inset: -1.2cqw; border-radius: calc(var(--w) * 0.16 + 1.2cqw); box-shadow: inset 0 0 0 0.6cqw var(--m2-wine); pointer-events: none; }
   .hf-strip { transform: translateX(calc(var(--d) * var(--s) * (var(--w) + 1.6cqw))) rotate(calc(var(--d) * (1 - var(--s)) * 10.5deg)) translateY(var(--lift)); }
   .hf-chip { padding: 0.45rem 0.55rem 0.45rem 0.45rem; }
   .hf-chip-swatch { width: 42px; height: 42px; }
   .hf-chip svg { width: 36px; height: 36px; padding: 10px; }
+}
+/* Компютър: меките сенки на ветрилото. На телефон ги няма нарочно: размитите сенки върху завъртени мостри
+   се рисуват бавно и свалят оценката за скорост. */
+@media (min-width: 901px) {
+  .hf-strip { outline: 0; box-shadow: 0 14px 26px -14px rgb(42 31 25 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.22), inset 0 -1px 0 1px rgb(42 31 25 / 0.12); }
+  .hf-strip img { box-shadow: none; }
+  .hf-strip[aria-pressed="true"] { outline: 0; box-shadow: 0 22px 34px -14px rgb(42 31 25 / 0.7), 0 0 0 2px #fff, 0 0 0 4px var(--m2-wine); }
+  .hf-strip:focus-visible { outline: 2px solid var(--m2-wine); outline-offset: 5px; }
+  .hf-rivet { box-shadow: 0 2px 5px rgb(42 31 25 / 0.5); }
+  .hf-chip { box-shadow: 0 22px 40px -28px rgb(42 31 25 / 0.55); }
+}
+/* Нисък телефон: първият екран не се закача (иначе ветрилото няма място) и страницата просто се превърта. */
+@media (max-width: 900px) and (max-height: 799px) {
+  .hc { height: auto; }
+  .hc-pin { position: static; height: auto; overflow: visible; padding-bottom: 1.5rem; }
+  .hc-split { grid-template-rows: auto auto; height: auto; }
+  .hf-side { height: auto; }
+  .hf-stage { width: min(100%, 26rem); aspect-ratio: 350 / 246; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -144,7 +176,7 @@
   .hf-strip { animation: none; }
   .hc-a { --P: 1; }
   .hc-c { --s: 0; }
-  .hc-line > span, .hc-label, .hc-lead, .hc-actions, .hc-cat, .hc-pulse::after, .hc-mouse::after, .hf-chip { animation: none; }
+  .hc-line > span, .hc-label, .hc-lead, .hc-actions, .hc-cat, .hc-pulse::after, .hc-mouse::after, .hf-chip, .hf-shot { animation: none; }
   .hc-hint { display: none; }
 }
 

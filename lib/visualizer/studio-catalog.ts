@@ -26,6 +26,10 @@ interface Entry {
   sample?: number;
   ratio?: number;
   zone?: "basin" | "toilet";
+  /** санитарията е снимана точно отпред (снимка от производителя) */
+  front?: boolean;
+  /** комплект шкаф с умивалник; снимката показва целия комплект */
+  set?: boolean;
 }
 
 const ROOT = process.cwd();
@@ -102,7 +106,7 @@ export async function studioMaterials(initialMaterial?: string): Promise<Materia
         material.cutout = { src: entry.src, ratio: entry.ratio, pad: CUTOUT_PAD };
         out.door.push(material);
       } else if (entry.type === "fixture" && entry.ratio) {
-        material.cutout = { src: entry.src, ratio: entry.ratio, zone: entry.zone, place: fixturePlace(series.categoryId, material.name, entry.ratio), pad: CUTOUT_PAD };
+        material.cutout = { src: entry.src, ratio: entry.ratio, zone: entry.zone, place: fixturePlace(series.categoryId, material.name, entry.ratio, entry.set), pad: CUTOUT_PAD, set: entry.set };
         out.fixture.push(material);
       }
     }

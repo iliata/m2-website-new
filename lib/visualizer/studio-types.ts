@@ -52,6 +52,8 @@ export interface Cutout {
   place?: FixturePlace;
   /** полето около предмета в изрязаната снимка, като част от страната */
   pad: number;
+  /** комплект шкаф с умивалник (по данните): показва се целият комплект */
+  set?: boolean;
 }
 
 export interface StudioMaterial {

@@ -12,7 +12,7 @@ import { sections } from "@/config/sections";
 import { brands } from "@/content/brands";
 import { frontBrands, frontFacts, frontHero, frontMaterials, frontOffers, frontProofs, frontRooms, frontStory, frontTry, frontVisit } from "@/content/front";
 import { rooms } from "@/content/rooms";
-import { hoursShort, site } from "@/content/site";
+import { site } from "@/content/site";
 import posts from "@/data/posts.json";
 import { catalog } from "@/lib/catalog";
 import { priceText, variantName } from "@/lib/catalog/query";

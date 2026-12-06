@@ -8,6 +8,8 @@
  * Вход:  снимките на продуктите от кеша (scripts/visualizer/fetch-images.mjs → D:/dev-cache/product-images);
  *        за плочки и пана първо се пробва снимката на лицето от производителя, ако има такава в
  *        data/visualizer/maker-images.json (scripts/visualizer/fetch-maker-images.mjs → D:/dev-cache/maker-images)
+ *        за санитарията първо се пробва снимката ОТПРЕД на точно този артикул от производителя, ако има такава в
+ *        data/visualizer/fixture-images.json (fetch-maker-images.mjs fixtures; прегледани с очи)
  *        data/review/visualizer-tryable-reject.json: продукти, спрени при преглед на око (воден знак, надпис)
  * Изход: public/visualizer/materials/<вид>/<id>.webp, data/visualizer/materials.json и
  *        отчетът data/review/visualizer-tryable-report.json (минава или не и защо, за всеки продукт).
@@ -25,6 +27,8 @@ const CACHES = ["D:/dev-cache/product-images", "D:/dev-cache/door-images"];
 /** Снимки на лицето на точно този продукт от сайта на производителя: вариант → файл в кеша */
 const MAKER_CACHE = "D:/dev-cache/maker-images";
 const MAKER = path.join(ROOT, "data/visualizer/maker-images.json");
+/** Санитария: снимка отпред на точно този артикул от сайта на производителя (вариант → файл в кеша) */
+const FIXTURE_MAKER = path.join(ROOT, "data/visualizer/fixture-images.json");
 const OUT = path.join(ROOT, "public/visualizer/materials");
 const DATA = path.join(ROOT, "data/visualizer/materials.json");
 /** Продукти, отхвърлени при преглед на око (воден знак, надпис): автоматичната проверка не ги хваща, прегледът ги спира */
@@ -48,8 +52,16 @@ interface Entry {
   sample?: number;
   ratio?: number;
   zone?: "basin" | "toilet";
+  /** санитарията е снимана точно отпред (снимката е от производителя) */
+  front?: boolean;
+  /** продуктът е комплект шкаф с умивалник (по името в данните) и снимката показва целия комплект */
+  set?: boolean;
 }
-interface Row { id: string; type: Kind; name: string; ok: boolean; reason?: string; image?: string; metrics?: Record<string, number> }
+interface Row {
+  id: string; type: Kind; name: string; ok: boolean; reason?: string; image?: string; metrics?: Record<string, number>;
+  /** снимката от производителя не мина (и защо); тогава се пробват нашите */
+  maker?: string;
+}
 type Loaded = Rgb & { data: Buffer; fullW: number; fullH: number };
 
 const cached = (url: string) => {
@@ -145,6 +157,50 @@ async function cutout(file: string, kind: "door" | "fixture", out: string) {
   return { ok: true, metrics: check.metrics, ratio: +(box.w / box.h).toFixed(4) };
 }
 
+/**
+ * Санитария от производителя: рендер с прозрачен фон (TIFF, често CMYK) → същата изрязана снимка с поле, без
+ * търсене на белия фон. Снимка без прозрачност (JPEG на бял фон) минава през обичайното изрязване.
+ */
+async function makerCutout(file: string, out: string) {
+  const { data, info } = await sharp(file).toColourspace("srgb").ensureAlpha()
+    .resize(640, 640, { fit: "inside", withoutEnlargement: true }).raw().toBuffer({ resolveWithObject: true });
+  const W = info.width, H = info.height, C = info.channels;
+  let ring = 0, clear = 0, x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++) {
+      const a = data[(y * W + x) * C + 3];
+      if (x < 3 || y < 3 || x >= W - 3 || y >= H - 3) {
+        ring++;
+        if (a < 8) clear++;
+      }
+      if (a >= 16) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+  if (clear < ring * 0.97 || x1 < 0) return cutout(file, "fixture", out);
+  const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+  if (bw < W * 0.25 && bh < H * 0.25) return { ok: false, reason: "предметът е твърде малък в снимката", metrics: {} };
+  const rgba = Buffer.alloc(bw * bh * 4);
+  for (let y = 0; y < bh; y++)
+    for (let x = 0; x < bw; x++) {
+      const s = ((y0 + y) * W + x0 + x) * C, d = (y * bw + x) * 4;
+      for (let c = 0; c < 4; c++) rgba[d + c] = data[s + c];
+    }
+  const padX = Math.round((bw * CUTOUT_PAD) / (1 - 2 * CUTOUT_PAD)), padY = Math.round((bh * CUTOUT_PAD) / (1 - 2 * CUTOUT_PAD));
+  await sharp(rgba, { raw: { width: bw, height: bh, channels: 4 } })
+    .extend({ top: padY, bottom: padY, left: padX, right: padX, background: { r: 255, g: 255, b: 255, alpha: 0 } })
+    .webp({ quality: 86, alphaQuality: 92 }).toFile(out);
+  return { ok: true, metrics: { alpha: 1 }, ratio: +(bw / bh).toFixed(4) };
+}
+
+/** Комплект шкаф с умивалник (по името): на снимката трябва да се вижда целият комплект, не само умивалникът */
+const isSet = (categoryId: string, name: string) => categoryId === "cat-342" && /умивалник|мивка/i.test(name) && /шкаф|мебел|модул/i.test(name);
+/** Отношение на страните над това е само умивалникът (широк и нисък), без шкафа под него */
+const SET_MAX_RATIO = 1.35;
+
 async function sheet(name: string, files: string[]) {
   const cols = 10, tw = 150, th = 170, per = 60;
   for (let page = 0; page * per < files.length && page < 5; page++) {
@@ -178,6 +234,7 @@ async function main() {
   if (sheets) mkdirSync(SHEETS, { recursive: true });
 
   const maker: Record<string, { file: string }> = existsSync(MAKER) ? JSON.parse(readFileSync(MAKER, "utf8")) : {};
+  const fixtureMaker: Record<string, { file: string }> = existsSync(FIXTURE_MAKER) ? JSON.parse(readFileSync(FIXTURE_MAKER, "utf8")) : {};
   const rejected: Record<string, string> = existsSync(REJECT) ? JSON.parse(readFileSync(REJECT, "utf8")).items : {};
   const entries: Record<string, Entry> = {};
   const rows: Row[] = [];
@@ -191,10 +248,15 @@ async function main() {
       const row: Row = { id: v.id, type: kind, name: v.name || s.name, ok: false };
       rows.push(row);
       if (rejected[v.id]) { row.reason = `отхвърлен при преглед: ${rejected[v.id]}`; continue; }
-      const own = (kind === "tile" || kind === "panel") && maker[v.id] ? path.join(MAKER_CACHE, maker[v.id].file) : null;
+      // кухненска мивка или цедка: не е санитария за стена в баня
+      if (kind === "fixture" && /кухн|цедк/i.test(row.name)) { row.reason = "кухненска мивка или принадлежност: не се окачва на стена"; continue; }
+      const set = kind === "fixture" && isSet(s.categoryId, row.name);
+      const makerFile = (kind === "tile" || kind === "panel") && maker[v.id] ? maker[v.id].file : kind === "fixture" && fixtureMaker[v.id] ? fixtureMaker[v.id].file : null;
+      const own = makerFile ? path.join(MAKER_CACHE, makerFile) : null;
       const first = own && existsSync(own) ? [own] : [];
       if (!v.images.length && !first.length) { row.reason = "няма снимка"; continue; }
-      const files = [...first, ...v.images.slice(0, kind === "tile" ? 4 : kind === "panel" ? 3 : kind === "door" ? 6 : 1).map(cached).filter((f): f is string => !!f)];
+      // санитария: първата снимка; при комплект до три, докато една покаже целия комплект
+      const files = [...first, ...v.images.slice(0, kind === "tile" ? 4 : kind === "panel" ? 3 : kind === "door" ? 6 : set ? 3 : 1).map(cached).filter((f): f is string => !!f)];
       if (!files.length) { row.reason = "снимката не е свалена"; continue; }
       const out = path.join(OUT, kind, `${v.id}.webp`);
       const src = `/visualizer/materials/${kind}/${v.id}.webp`;
@@ -207,7 +269,7 @@ async function main() {
           for (const file of files) {
             const res = await flat(file, size[0], size[1], out);
             row.metrics = res.metrics;
-            row.image = file === own ? maker[v.id].file : path.basename(file);
+            row.image = file === own ? makerFile! : path.basename(file);
             if (res.ok && "widthMm" in res) {
               used = file;
               row.ok = true;
@@ -220,16 +282,22 @@ async function main() {
           }
         } else {
           for (const file of files) {
-            const res = await cutout(file, kind, out);
+            const res: { ok: boolean; reason?: string; metrics: Record<string, number>; ratio?: number } = file === own ? await makerCutout(file, out) : await cutout(file, kind, out);
+            if (res.ok && set && (res.ratio ?? 0) > SET_MAX_RATIO) {
+              res.ok = false;
+              res.reason = "комплект шкаф с умивалник, а на снимката е само умивалникът";
+            }
+            if (file === own && !res.ok) row.maker = `${makerFile}: ${res.reason}`;
             if (row.reason === undefined || res.ok) {
               row.metrics = res.metrics;
-              row.image = path.basename(file);
+              row.image = file === own ? makerFile! : path.basename(file);
               row.reason = res.reason;
             }
-            if (res.ok && "ratio" in res) {
+            if (res.ok && res.ratio) {
               row.ok = true;
               row.reason = undefined;
-              entries[v.id] = { type: kind, src, ratio: res.ratio, zone: kind === "fixture" ? ZONES[s.categoryId] : undefined };
+              entries[v.id] = { type: kind, src, ratio: res.ratio, zone: kind === "fixture" ? ZONES[s.categoryId] : undefined, front: file === own || undefined, set: set || undefined };
+              used = file;
               break;
             }
           }

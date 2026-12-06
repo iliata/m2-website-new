@@ -8,7 +8,7 @@
  * Само за браузъра.
  */
 import { homography, type Mat3, type Pt } from "./homography";
-import { LIGHT_ALBEDO, baseLines, coverage, floorWallBoundary, fit, grayscale, lightMap, lightTint, maskTop, straighten, wallColumns, type BaseLine, type LightMap, type RoomMasks } from "./image-ops";
+import { LIGHT_ALBEDO, WALL_MIN_LIGHT, baseLines, coverage, floorWallBoundary, fit, grayscale, lightMap, lightTint, maskTop, straighten, wallColumns, type BaseLine, type LightMap, type RoomMasks } from "./image-ops";
 import { autoFloorMask } from "./own-photo";
 import {
   cameraFromHorizon, estimateCamera, faceIndex, facesFromLines, floorPxToMm, frontalWall, horizonY, makeCamera, quadPxToMm,
@@ -74,6 +74,8 @@ export interface StudioScene {
   front?: MaskData;
   /** светлината за изрязаните снимки, когато няма карта на светлината */
   gain: [number, number, number];
+  /** своя снимка: колко от светлината на стената взимат вратата и санитарията пред старата стена */
+  exposure?: number;
   /** стаята „преди“, когато основата е друга снимка (банята без умивалника и тоалетната) */
   before?: HTMLImageElement;
   /** предметите от „преди“, които остават, докато мястото им не се заеме: мястото и повърхността с очертанието им */
@@ -116,6 +118,7 @@ export const toGLScene = (scene: StudioScene): GLScene => ({
   planes: Object.fromEntries(scene.planes.map((p) => [p.key, { mask: p.mask, light: p.light, lightAlbedo: p.lightAlbedo }])),
   front: scene.front,
   before: scene.before,
+  glow: scene.own?.masks.glow ? { width: scene.size[0], height: scene.size[1], data: scene.own.masks.glow } : undefined,
 });
 
 /* ───────────────────────── примерните стаи ───────────────────────── */
@@ -294,7 +297,7 @@ export function ownPlanes(own: OwnState, relight: { floor?: boolean; wall?: bool
   const { pixels, masks, camera } = own;
   const { width: W, height: H } = pixels;
   if (relight.floor || !own.lights.floor) own.lights.floor = lightMap(pixels, masks.floor, own.tint);
-  if (relight.wall || !own.lights.wall) own.lights.wall = lightMap(pixels, masks.wall, own.tint, masks.smooth);
+  if (relight.wall || !own.lights.wall) own.lights.wall = lightMap(pixels, masks.wall, own.tint, masks.smooth, { edges: true, colour: true, minLight: WALL_MIN_LIGHT });
   const scale = (m: Mat3): Mat3 => (own.scale === 1 ? m : [m[0] / own.scale, m[1] / own.scale, m[2] / own.scale, m[3] / own.scale, m[4] / own.scale, m[5] / own.scale, m[6], m[7], m[8]]);
   const planes: ScenePlane[] = [];
   const floorLight = own.lights.floor;
@@ -358,6 +361,18 @@ function floorDepth(camera: Camera, x: number, y: number): number | undefined {
   return w > 1e-9 ? (m[3] * x + m[4] * y + m[5]) / w : undefined;
 }
 
+/**
+ * Старата стена на снимката се приема за светла боядисана стена (отразява около 55 % от светлината). Новите
+ * повърхности се осветяват спрямо средната светлина на снимката (lightMap); вратата и санитарията пред старата
+ * стена взимат светлината такава, каквато е на снимката: в тъмен коридор остават тъмни.
+ */
+const OLD_WALL_ALBEDO = 0.55;
+function exposureFor(own: OwnState): number {
+  const light = own.lights.wall;
+  if (!light || coverage(own.masks.wall) <= 0.02) return 1;
+  return Math.max(light.mean, WALL_MIN_LIGHT) / Math.max(light.mean, OLD_WALL_ALBEDO);
+}
+
 /** Светлината за вратата и санитарията върху своя снимка: колко светла е стаята спрямо добре осветена бяла стена */
 function gainFor(own: OwnState): [number, number, number] {
   const mean = own.lights.wall && coverage(own.masks.wall) > 0.02 ? own.lights.wall.mean : 0.5;
@@ -373,6 +388,7 @@ export function ownScene(canvas: HTMLCanvasElement, own: OwnState, label: string
     id: "own", label, size: [width, height], photo: canvas, planes, own, slots: {},
     front: { width, height, data: own.masks.front },
     gain: gainFor(own),
+    exposure: exposureFor(own),
     placing: placeScene(own),
   };
 }

@@ -151,7 +151,7 @@ export function RoomStudio({ rooms, initial }: Props) {
     };
   }, [layers, images]);
 
-  const sceneLike = useMemo<SceneLike | null>(() => (scene ? { size: scene.size, planes: scene.planes, slots: scene.slots, gain: scene.gain, hasFront: !!scene.front, before: scene.before, keep: scene.keep } : null), [scene]);
+  const sceneLike = useMemo<SceneLike | null>(() => (scene ? { size: scene.size, planes: scene.planes, slots: scene.slots, gain: scene.gain, exposure: scene.exposure, glow: !!scene.own?.masks.glow, hasFront: !!scene.front, before: scene.before, keep: scene.keep } : null), [scene]);
   const items = useMemo(() => (sceneLike ? buildItems(sceneLike, layers, images) : []), [sceneLike, layers, images]);
   const available = useMemo(() => (sceneLike ? sceneSurfaces(sceneLike, !!scene?.own) : []), [sceneLike, scene]);
 
@@ -596,7 +596,7 @@ export function RoomStudio({ rooms, initial }: Props) {
   }
 
   return (
-    <section id="snimka" className="vz vz-work" data-scene={scene.id} data-auto={own?.auto} data-seg-ms={segMs} data-floor-cover={coverPart?.[0].toFixed(3)} data-wall-cover={coverPart?.[1].toFixed(3)} data-wall-objects={own?.objects} data-drawn={items.length} data-pending={layerSources(layers).filter((src) => !images.has(src)).length}>
+    <section id="snimka" className="vz vz-work" data-scene={scene.id} data-auto={own?.auto} data-seg-ms={segMs} data-floor-cover={coverPart?.[0].toFixed(3)} data-wall-cover={coverPart?.[1].toFixed(3)} data-wall-objects={own?.objects} data-wall-light={own?.lights.wall?.mean.toFixed(3)} data-glow={own?.masks.glow ? "" : undefined} data-drawn={items.length} data-pending={layerSources(layers).filter((src) => !images.has(src)).length}>
       <div className="vz-stage-col">
         <StudioStage
           ref={stage}
@@ -678,6 +678,7 @@ export function RoomStudio({ rooms, initial }: Props) {
               </div>
             )}
             {active.material.tile?.sample && <p className="vz-note">{t.work.sample}</p>}
+            {active.material.cutout?.set && <p className="vz-note" data-testid="vz-set">{t.work.set}</p>}
             {movable && (
               <>
                 {!active.replace && (

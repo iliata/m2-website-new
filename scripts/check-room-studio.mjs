@@ -1,7 +1,9 @@
 /**
  * Проверка на визуализатора на стая (/vizualizator) в истински браузър: Playwright, Chromium без видеокарта.
  *
- *   PLAYWRIGHT_BROWSERS_PATH=D:/dev-cache/ms-playwright node scripts/check-room-studio.mjs [адрес] [desktop|mobile]
+ *   PLAYWRIGHT_BROWSERS_PATH=D:/dev-cache/ms-playwright node scripts/check-room-studio.mjs [адрес] [изглед…]
+ *
+ * Изгледи (по подразбиране всички шест): w320, w375, mobile (390), w768, w1024, desktop (1440). Пример: „desktop mobile“.
  *
  * Сайтът трябва да върви (по подразбиране http://localhost:3000). Снимките за своя снимка са CC0 панорами от
  * Poly Haven, изрязани като кадри от телефон (scripts/visualizer/test-photos.mjs → D:/dev-cache/viz-tests/).
@@ -9,16 +11,18 @@
  * получава всички продукти.
  */
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
 
 const args = process.argv.slice(2);
 const origin = args.find((a) => a.startsWith("http")) ?? "http://localhost:3000";
-const only = args.find((a) => a === "desktop" || a === "mobile");
+const only = args.filter((a) => !a.startsWith("http"));
 const OUT = "screenshots/polish/visualizer";
 const PHOTOS = "D:/dev-cache/viz-tests";
 await mkdir(OUT, { recursive: true });
+/** Комплектите шкаф с умивалник (широки): за двойката умивалник + тоалетна се взима обикновен умивалник */
+const SETS = new Set(Object.entries(JSON.parse(readFileSync("data/visualizer/materials.json", "utf8"))).filter(([, v]) => v.set).map(([k]) => k));
 
 /** Какво очакваме от разпознаването: част от снимката, която е под и стена (с толеранс) */
 const EXPECT = {
@@ -40,13 +44,22 @@ const PLACE = {
 };
 /** Холът „lounge“: апликът на лявата стена (част от кадъра) и чиста стена до него */
 const SCONCE = { box: [0.17, 0.11, 0.235, 0.21], wall: [0.1, 0.3] };
+/** Снимката „door“: светещият аплик под тавана (рамка, стъклото на лявата лампа, чиста стена под него), части от кадъра */
+const LAMP = { box: [0.43, 0, 0.67, 0.2], globe: [0.505, 0.045], wall: [0.56, 0.3] };
 /** Холът от снимката „lounge“: място върху дивана, върху раирания стол и върху свободния под (части от кадъра) */
 const LOUNGE = { sofa: [0.2, 0.55], chair: [0.56, 0.66], floor: [0.3, 0.93] };
 
+/** Шестте ширини; „desktop“ и „mobile“ пазят старите имена на скрийншотите */
 const VIEWS = {
-  desktop: { viewport: { width: 1440, height: 900 } },
+  w320: { viewport: { width: 320, height: 640 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 },
+  w375: { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 },
   mobile: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 },
+  w768: { viewport: { width: 768, height: 1024 }, hasTouch: true, deviceScaleFactor: 1 },
+  w1024: { viewport: { width: 1024, height: 768 } },
+  desktop: { viewport: { width: 1440, height: 900 } },
 };
+/** Снимките за своя снимка по изглед: на 1440 всички пет, на другите трите с врата, санитария и аплик */
+const PHOTO_SETS = { desktop: ["lounge", "kitchen", "door", "phone", "empty"], other: ["lounge", "door", "phone"] };
 
 const results = [];
 const record = (view, name, ok, detail = "") => {
@@ -69,7 +82,7 @@ async function session(view, options = {}) {
   });
   page.on("pageerror", (e) => errors.push(String(e)));
   if (options.blockModel) await page.route("**/visualizer/seg/**", (route) => route.abort());
-  const press = (locator) => (view === "mobile" ? locator.tap() : locator.click());
+  const press = (locator) => (VIEWS[view].hasTouch ? locator.tap() : locator.click());
   const shot = (name) => page.locator(".vz-stage").screenshot({ path: `${OUT}/${view}-${name}.png` });
   const pageShot = (name) => page.screenshot({ path: `${OUT}/${view}-${name}.png` });
   const settle = async () => {
@@ -356,6 +369,18 @@ async function ownPhotoFlow(view, photos) {
       const wallBefore = name === "lounge" ? await s.sample([SCONCE.wall]) : null;
       await s.pick("Стени", name === "phone" ? 2 : 0);
       await s.shot(`12-${name}-wall`);
+      if (name === "door") {
+        // светещият аплик под тавана: сиянието му е върху новата стена (в нейния цвят), не петно от старата
+        assert.equal(await page.locator(".vz-work").getAttribute("data-glow"), "", "сиянието на лампата не е намерено");
+        const [globe, plain] = await s.sample([LAMP.globe, LAMP.wall]);
+        const lum = ([r, g, b]) => 0.299 * r + 0.587 * g + 0.114 * b;
+        assert.ok(lum(globe) > lum(plain) * 1.1, `сиянието не се вижда (${lum(globe).toFixed(0)} срещу ${lum(plain).toFixed(0)})`);
+        await page.locator(".vz-stage").scrollIntoViewIfNeeded();
+        const box = await page.locator(".vz-stage").boundingBox();
+        const [u0, v0, u1, v1] = LAMP.box;
+        await page.screenshot({ path: `${OUT}/${view}-12-door-lamp.png`, clip: { x: box.x + u0 * box.width, y: box.y + v0 * box.height, width: (u1 - u0) * box.width, height: (v1 - v0) * box.height } });
+        return `сиянието: ${lum(globe).toFixed(0)} срещу стената ${lum(plain).toFixed(0)}`;
+      }
       if (sconce) {
         // аплик на стената: остава същият и рязък пред новата стена, а стената около него е сменена
         const objects = Number(await page.locator(".vz-work").getAttribute("data-wall-objects"));
@@ -435,10 +460,11 @@ async function ownPhotoFlow(view, photos) {
     if (name !== "lounge") await step(view, `своя снимка „${name}“: умивалник и тоалетна до стена`, async () => {
       const want = PLACE[name];
       const out = [];
-      for (const [word, label] of [["умивалник", "умивалникът"], ["тоалетна", "тоалетната"]]) {
+      for (const [word, label] of [["умивалник стенен монтаж 55", "умивалникът"], ["тоалетна", "тоалетната"]]) {
         await s.tab("Санитария");
         await s.search(word);
         const before = await page.locator('.vz-layer[data-surface="fixture"]').count();
+        // обикновен стенен умивалник: комплектите шкаф с умивалник са по-широки и се проверяват отделно
         const item = page.locator(".vz-list .vz-item").first();
         await item.scrollIntoViewIfNeeded();
         await s.press(item);
@@ -469,6 +495,26 @@ async function ownPhotoFlow(view, photos) {
       await s.shot(`13-${name}-fixtures`);
       await s.clean(false);
       return out.join("; ");
+    });
+    if (name === "empty") await step(view, "своя снимка „empty“: комплект шкаф с умивалник се вижда цял и е обяснен", async () => {
+      await s.tab("Санитария");
+      await s.search("умивалник");
+      const items = page.locator(".vz-list .vz-item");
+      let at = 0;
+      while (!SETS.has(await items.nth(at).getAttribute("data-material"))) at++;
+      const id = await items.nth(at).getAttribute("data-material");
+      const before = await page.locator('.vz-layer[data-surface="fixture"]').count();
+      await items.nth(at).scrollIntoViewIfNeeded();
+      await s.press(items.nth(at));
+      await s.settle();
+      await s.search("");
+      assert.equal(await page.locator('.vz-layer[data-surface="fixture"]').count(), before + 1, `комплектът ${id} не е сложен`);
+      valid(await s.placed("fixture", before), "комплектът", 0.9);
+      assert.equal(await page.locator('[data-testid="vz-set"]').count(), 1, "няма обяснение, че това е комплект");
+      await s.clean(true);
+      await s.shot(`13-${name}-set`);
+      await s.clean(false);
+      return id;
     });
     if (name === "lounge") await step(view, "своя снимка „lounge“: няма свободна стена → съобщение, а не лошо поставяне", async () => {
       await s.pick("Врата", 2);
@@ -579,16 +625,20 @@ async function fallbackFlow(view) {
 }
 
 try {
-  for (const view of ["desktop", "mobile"]) {
-    if (only && only !== view) continue;
+  for (const view of Object.keys(VIEWS)) {
+    if (only.length && !only.includes(view)) continue;
     await sampleRoomFlow(view);
     // последната снимка е с врата и санитария: с нея се проверяват четката и запазването
-    await ownPhotoFlow(view, view === "desktop" ? ["lounge", "kitchen", "door", "phone", "empty"] : ["lounge", "door", "phone"]);
+    await ownPhotoFlow(view, PHOTO_SETS[view] ?? PHOTO_SETS.other);
     await fallbackFlow(view);
   }
 } finally {
   await browser.close();
 }
 const failed = results.filter((r) => !r.ok);
+for (const view of Object.keys(VIEWS)) {
+  const mine = results.filter((r) => r.view === view);
+  if (mine.length) console.log(`${view} (${VIEWS[view].viewport.width} px): ${mine.filter((r) => r.ok).length} от ${mine.length}`);
+}
 console.log(`\n${results.length - failed.length} от ${results.length} проверки минаха.`);
 process.exit(failed.length ? 1 : 0);

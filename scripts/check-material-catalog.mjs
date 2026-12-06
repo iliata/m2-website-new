@@ -1,11 +1,13 @@
+/** Филтрите на каталога (телефон): комбиниране, брояч, махане, цена, вид на снимките, страници. Сайтът трябва да върви. */
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
-import { chromium } from "playwright";
+process.env.PLAYWRIGHT_BROWSERS_PATH ??= "D:/dev-cache/ms-playwright";
+const { chromium } = await import("playwright");
 
 const origin = process.argv[2] ?? "http://localhost:3000";
 const output = "screenshots/performance/after";
 await mkdir(output, { recursive: true });
-const browser = await chromium.launch({ channel: "chrome" });
+const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await page.goto(origin + "/podove");
@@ -66,28 +68,7 @@ try {
   assert.equal(await entries.count(), 10);
   await page.close();
 
-  const routes = ["/", "/produkti", "/podove", "/banya", "/pomoshtnik", "/vizualizator"];
-  for (const width of [320, 375, 390, 768, 1024, 1440]) {
-    const check = await browser.newPage({ viewport: { width, height: 900 }, isMobile: width <= 390, hasTouch: width <= 390 });
-    for (const path of routes) {
-      const response = await check.goto(origin + path);
-      assert.equal(response.status(), 200, path);
-      const excess = await check.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-      assert.ok(excess <= 1, `${path} at ${width}px has ${excess}px overflow`);
-    }
-    if (width <= 390 || width === 1440) {
-      await check.getByRole("button", { name: "Примерна кухня" }).click();
-      await check.locator(".m2-stage canvas").waitFor();
-      const excess = await check.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-      assert.ok(excess <= 1, `Active studio at ${width}px has ${excess}px overflow`);
-    }
-    if (width === 1440) {
-      await check.goto(origin + "/podove");
-      await check.screenshot({ path: output + "/catalog-desktop.png", animations: "disabled" });
-    }
-    await check.close();
-  }
-  console.log("Catalog passed: combined filters, live count, removal, price range, photo switch, real pagination, and 36 viewport/route checks plus the active workbench.");
+  console.log("Catalog passed: combined filters, live count, removal, price range, photo switch and real pagination. Widths and the visualizer are covered by check-polish.mjs and check-room-studio.mjs.");
 } finally {
   await browser.close();
 }

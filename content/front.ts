@@ -34,6 +34,8 @@ export const frontHero = {
     { kind: "Под", variantId: "item-1661" },
   ],
   start: 3,
+  /** Готова снимка на ветрилото за телефон. След промяна на мострите или на вида: `node scripts/hero-fan-shot.mjs`. */
+  shot: { src: "/img/hero/fan-mobile.webp", width: 1050, height: 738 },
 } as const;
 
 /**

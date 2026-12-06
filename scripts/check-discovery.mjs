@@ -1,4 +1,6 @@
-import { chromium } from 'playwright';
+/** Помощникът за избор: три пътя на посетител (баня, светъл под, точен код), сравнение и връзка към визуализатора. */
+process.env.PLAYWRIGHT_BROWSERS_PATH ??= 'D:/dev-cache/ms-playwright';
+const { chromium } = await import('playwright');
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { performance } from 'node:perf_hooks';
@@ -9,18 +11,18 @@ const exactCode = '6965283119737864212';
 
 async function run() {
   await mkdir(output, { recursive: true });
-  const b = await chromium.launch({channel:'chrome',headless:true});
+  const b = await chromium.launch();
   const metrics = [];
   for (const [persona, width, height, work] of [
     ['bathroom',390,844,async (p,tap) => {
-      await tap(p.getByRole('link',{name:'Намерете по стая'}));
+      await p.goto(base+'/pomoshtnik',{waitUntil:'networkidle'});
       await tap(p.locator('.discovery-rooms').getByRole('link',{name:'Баня',exact:true}));
       await tap(p.getByRole('link',{name:/^Умивалник/}));
       await p.getByRole('heading',{name:'8 предложения за начало'}).waitFor();
       assert.equal(await p.locator('.discovery-result[data-kind=basins]').count(),8);
     }],
     ['light-floor',390,844,async (p,tap) => {
-      await tap(p.getByRole('link',{name:'Намерете по стая'}));
+      await p.goto(base+'/pomoshtnik',{waitUntil:'networkidle'});
       await tap(p.locator('.discovery-rooms').getByRole('link',{name:'Хол',exact:true}));
       await tap(p.locator('.discovery-kind').filter({hasText:'Дървесен вид'}));
       await tap(p.getByRole('link',{name:'Светло дърво'}));
@@ -30,10 +32,9 @@ async function run() {
       assert.equal(await p.locator('.discovery-result[data-kind=floors]').count(),8);
       assert.equal(await p.locator('.discovery-result-copy > p').filter({hasText:'Светло дърво'}).count(),8);
     }],
-    ['exact-code',1440,940,async (p,tap,fill) => {
-      const search = p.getByRole('search').filter({has:p.getByRole('searchbox',{name:'Търсене в каталога'})});
-      await fill(search.getByRole('searchbox'),exactCode);
-      await tap(search.getByRole('button',{name:'Търсете'}));
+    ['exact-code',1440,940,async (p) => {
+      // Търсенето вече е в горната лента; точният код води направо към варианта.
+      await p.goto(base+'/tarsene?q='+exactCode,{waitUntil:'domcontentloaded'});
       await p.waitForURL(/\/podove\/laminat\/balterio.*\?tsvyat=.*oak-urban/iu);
       await p.getByRole('heading',{level:1}).waitFor();
       assert.match(await p.getByRole('heading',{level:1}).innerText(),/Balterio Vitality Jumbo Aqua/);

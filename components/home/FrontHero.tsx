@@ -27,12 +27,19 @@ interface Props {
   fanLabel: string;
   strips: FanStrip[];
   start: number;
+  /** Готовата снимка на ветрилото за телефон (scripts/hero-fan-shot.mjs) */
+  shot: { src: string; width: number; height: number };
 }
+
+/** Прозрачна точка: на компютър снимката на ветрилото не се тегли изобщо. */
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+/** Най-късно тогава живото ветрило сменя снимката (преди първата автоматична смяна на мострата). */
+const LIVE_AFTER_MS = 5000;
 
 const CYCLE_MS = 2600;
 const CYCLE_START_MS = 6000;
 
-export function FrontHero({ label, title, lead, primary, secondary, tryLink, catsLabel, cats, hint, fanLabel, strips, start }: Props) {
+export function FrontHero({ label, title, lead, primary, secondary, tryLink, catsLabel, cats, hint, fanLabel, strips, start, shot }: Props) {
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(Math.min(start, strips.length - 1));
   const [touched, setTouched] = useState(false);
@@ -43,11 +50,18 @@ export function FrontHero({ label, title, lead, primary, secondary, tryLink, cat
     if (!el) return;
     let frame = 0;
     let visible = true;
+    // На телефон първо се вижда готова снимка на ветрилото; живото я сменя при първото докосване или скрол,
+    // иначе няколко секунди след зареждането. Двете са еднакви, затова смяната не се вижда.
+    const goLive = () => el.setAttribute("data-live", "");
+    const pin = el.querySelector<HTMLElement>(".hc-pin");
     const update = () => {
       frame = 0;
+      if (window.scrollY > 2) goLive();
       const r = el.getBoundingClientRect();
       const span = r.height - window.innerHeight;
-      const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+      // Нисък телефон: първият екран не е закачен (styles/front.css) и ветрилото се подрежда в първите 40% от скрола.
+      const pinned = pin ? getComputedStyle(pin).position === "sticky" : true;
+      const p = pinned && span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.4)));
       el.style.setProperty("--p", p.toFixed(4));
       el.toggleAttribute("data-moved", p > 0.04);
     };
@@ -57,7 +71,12 @@ export function FrontHero({ label, title, lead, primary, secondary, tryLink, cat
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     update();
-    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (frame) cancelAnimationFrame(frame); };
+    const wide = matchMedia("(min-width: 901px)").matches;
+    if (wide) goLive();
+    const timer = wide ? undefined : setTimeout(goLive, LIVE_AFTER_MS);
+    el.addEventListener("pointerdown", goLive, { once: true, passive: true });
+    window.addEventListener("keydown", goLive, { once: true });
+    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); window.removeEventListener("keydown", goLive); el.removeEventListener("pointerdown", goLive); if (timer) clearTimeout(timer); if (frame) cancelAnimationFrame(frame); };
   }, []);
 
   // Докато никой не е избрал мостра, ветрилото ги показва една по една: личи, че не са само подове.
@@ -103,6 +122,11 @@ export function FrontHero({ label, title, lead, primary, secondary, tryLink, cat
 
           <div className="hf-side">
             <div className="hf-stage">
+              <div className="hf-canvas">
+              <picture className="hf-shot">
+                <source media="(max-width: 900px)" srcSet={shot.src} />
+                <img src={BLANK} alt="" width={shot.width} height={shot.height} decoding="async" fetchPriority="high" />
+              </picture>
               <div className="hf-fan" role="group" aria-label={fanLabel}>
                 {strips.map((s, i) => (
                   <button
@@ -121,6 +145,7 @@ export function FrontHero({ label, title, lead, primary, secondary, tryLink, cat
                   </button>
                 ))}
                 <span className="hf-rivet" aria-hidden="true" />
+              </div>
               </div>
             </div>
             {current && (

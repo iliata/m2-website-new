@@ -13,6 +13,13 @@ export interface SceneLike {
   planes: { key: string; pxToMm: Mat3; rotation: number; pivot: Pt }[];
   slots: { door?: SlotLike; basin?: SlotLike; toilet?: SlotLike };
   gain: [number, number, number];
+  /**
+   * своя снимка: колко от светлината на стената взимат вратата и санитарията, докато стената е старата
+   * (новата стена се осветява спрямо средната светлина на снимката, старата е такава, каквато е снимана)
+   */
+  exposure?: number;
+  /** своя снимка: има сияние на светеща лампа, което се рисува върху новата стена */
+  glow?: boolean;
   /** своя снимка: мебелите остават пред вратата и санитарията */
   hasFront: boolean;
   /** предметите от стаята „преди“, които остават, докато мястото им е свободно */
@@ -170,6 +177,8 @@ export function buildItems(scene: SceneLike, layers: StudioLayer[], images: Map<
           });
         }
       }
+      // сиянието на светеща лампа се слага върху новата стена (веднъж, след всички части на стената)
+      if (layer.surface === "wall" && scene.glow) items.push({ type: "glow" });
       continue;
     }
     if (!keptDone) keepItems();
@@ -180,13 +189,16 @@ export function buildItems(scene: SceneLike, layers: StudioLayer[], images: Map<
     const lit = placed.slot?.plane;
     if (scene.hasFront && !lit) {
       // своя снимка: вратата е вградена в стената (тънка сянка по ръба), санитарията хвърля сянка на стената и пода
+      // и е по-тъмна там, където опира. Светлината (яркост, цвят, посока) е тази на стената около предмета:
+      // като на новата стена, ако стената е сменена, иначе като на снимката.
       const stands = layer.surface === "fixture" && cutout.place?.mount !== "wall";
-      const look = layer.surface === "door" ? { shadow: 0.42, shadowShift: [0.004, 0.003] as [number, number], tight: 1 }
-        : stands ? { shadow: 0.3, shadowShift: [0.02, 0.012] as [number, number], ground: 0.42 }
-          : { shadow: 0.34, shadowShift: [0.025, 0.045] as [number, number] };
+      const look = layer.surface === "door" ? { shadow: 0.36, shadowShift: [0.004, 0.003] as [number, number], tight: 1 }
+        : stands ? { shadow: 0.36, shadowShift: [0.02, 0.012] as [number, number], ground: 0.5, contact: 0.62, stands: true }
+          : { shadow: 0.42, shadowShift: [0.022, 0.04] as [number, number], contact: 0.34 };
+      const newWall = layers.some((l) => l.surface === "wall");
       items.push({
         type: "cutout", pxToUnit: quadPxToUnit(placed.quad), image, pad: cutout.pad, behindFront: true, gain: scene.gain,
-        lightFrom: scene.planes.find((p) => p.key.startsWith("wall"))?.key, ...look,
+        lightFrom: scene.planes.find((p) => p.key.startsWith("wall"))?.key, exposure: newWall ? 1 : scene.exposure ?? 1, ...look,
       });
       continue;
     }
