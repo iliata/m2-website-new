@@ -130,7 +130,7 @@ export async function ShowroomHome({ version }: { version: Version }) {
   const recent = series.filter((item) => item.categoryId === "cat-430" && doorImages[item.name]).slice(0, 3);
   const story = posts.find((item) => item.slug === "form-at-wood-darveni-3d-paneli-sazdadeni-da-se-dokosvat");
   return <>
-    <div className="wrap"><Header /></div>
+    <Header />
     <main id="main" className={`showroom-home showroom-${version}`}>
       <HomeHero version={version} />
       <HomeSearch />

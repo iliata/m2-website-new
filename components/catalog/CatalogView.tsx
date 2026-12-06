@@ -65,7 +65,7 @@ export function CatalogView({ section, root, tree, scope, sectionSeries, query }
   });
   return <>
     <JsonLd data={breadcrumbLd([{ name: "Начало", href: "/" }, { name: section.label, href: section.href }, ...(root ? [{ name: root.name, href: base }] : [])])} />
-    <div className="wrap"><Header /></div>
+    <Header />
     <main id="main" className="wrap m2-inner-main material-catalog">
       <nav className="material-crumb" aria-label="Път"><Link href="/produkti" prefetch={false}>Каталог</Link><span aria-hidden="true">›</span>{root ? <Link href={section.href} prefetch={false}>{section.label}</Link> : <span aria-current="page">{section.label}</span>}</nav>
       <div className="material-title"><h1 className="m2-content-title">{title}</h1><p>{lead}</p></div>

@@ -1,5 +1,5 @@
 ﻿import type { Metadata } from "next";
-import { ShowroomHome } from "@/components/home/ShowroomHome";
+import { Front } from "@/components/home/Front";
 
 export const metadata: Metadata = {
   title: "М2 Флорингс | Подове, врати, стени и баня в София",
@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  return <ShowroomHome version="v1" />;
+  return <Front />;
 }

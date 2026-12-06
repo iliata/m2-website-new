@@ -26,7 +26,7 @@ export default async function StudioPage({ searchParams }: Props) {
     redirect(`/vizualizator/pretsizen-pod?${legacy}`);
   }
   return <>
-    <div className="wrap"><Header /></div>
+    <Header />
     <main id="main" className="wrap m2-inner-main">
       <h1 className="m2-content-title">Подредете своята стая</h1>
       <PhotoStudio initialMaterial={one(params.material)} projectId={one(params.proekt)} />
