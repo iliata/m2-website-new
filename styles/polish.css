@@ -46,6 +46,8 @@
   --px-chip-on-fg: var(--m2-surface);
   --px-chip-gap: 0.45rem;
   --px-chip-pad: 0.95rem;
+  /* Редовете с разлика в сравнението: топъл пясъчен тон, плътен (под залепената първа колона не прозира) */
+  --px-diff-bg: color-mix(in srgb, var(--px-sand) 42%, var(--m2-surface));
   /* Горната лента */
   --hx-h: 76px;
   --hx-glass: rgb(248 244 238 / 0.86);

@@ -18,7 +18,9 @@ import { categoryChain, categoryHref, seriesHref, type CategoryTree } from "@/li
 import type { Category, Series, Tone } from "@/lib/catalog/types";
 import { breadcrumbLd } from "@/lib/seo";
 import { CatalogFilters, type Facet } from "./CatalogFilters";
+import { SectionStage } from "./SectionStage";
 import "@/styles/material-catalog.css";
+import "@/styles/sections.css";
 
 // 12 се дели на 2, 3 и 4: при 2, 3 и 4 колони пълната страница няма самотна карта на последния ред (преглед r4, №2)
 const resultsPerPage = 12;
@@ -31,7 +33,6 @@ export function CatalogView({ section, root, tree, scope, sectionSeries, query }
   section: SectionConfig; root?: Category; tree: CategoryTree; scope: Series[]; sectionSeries: Series[]; query: CatalogQuery;
 }) {
   const base = root ? categoryHref(root) : section.href;
-  const title = root?.name ?? section.label;
   const lead = (root && categoryLead[root.slug]) || (root?.description && leadSentence(root.description)) || sectionLead[section.id];
   const chainOf = categoryChain(tree);
   const chains = new Map(scope.map((series) => [series.id, chainOf(series)]));
@@ -72,7 +73,7 @@ export function CatalogView({ section, root, tree, scope, sectionSeries, query }
     <Header />
     <main id="main" className="wrap m2-inner-main material-catalog">
       <nav className="material-crumb" aria-label="Път"><Link href="/produkti" prefetch={false}>Каталог</Link><span aria-hidden="true">›</span>{root ? <Link href={section.href} prefetch={false}>{section.label}</Link> : <span aria-current="page">{section.label}</span>}</nav>
-      <div className="material-title"><h1 className="m2-content-title">{title}</h1><p>{lead}</p></div>
+      <SectionStage section={section} root={root} tree={tree} scope={scope} lead={lead} />
       <CatalogFilters base={base} query={query} total={result.total} facets={facets.filter(({ options }) => options.length)}
         tones={TONES.filter((tone) => tones.has(tone) || query.ton === tone)} allowLook={allowLook}
         showUsage={section.id === "floors"}

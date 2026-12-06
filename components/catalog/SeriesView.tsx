@@ -28,6 +28,7 @@ import { studioSurface } from "@/lib/visualizer/studio-catalog";
 import { SeriesCard } from "./SeriesCard";
 import "@/styles/discovery.css";
 import "@/styles/product-presentation.css";
+import "@/styles/sections.css";
 
 const n = (x: number) => String(x).replace(".", ",");
 
@@ -185,7 +186,7 @@ export function SeriesView({
       <div className="wrap pb-hero-top pt-hero-top">
         <Header />
       </div>
-      <main id="main" className="wrap product-edition" data-product-layout={layout}>
+      <main id="main" className="wrap product-edition" data-product-layout={layout} data-sec={section.id}>
         <nav aria-label="Път" className="product-path">
           <Link prefetch={false} href="/">Начало</Link><span aria-hidden="true">/</span>
           <Link prefetch={false} href={section.href}>{section.label}</Link><span aria-hidden="true">/</span>
@@ -206,6 +207,7 @@ export function SeriesView({
             ) : (
               <span className="absolute inset-0 flex items-center justify-center text-fg-secondary">{seriesText.noPhoto}</span>
             )}
+            {main && <span className="pe-live" aria-hidden="true" />}
             {v.isPromo && <span className="m2-offer-mark">{catalogText.tags.promo}</span>}
           </figure>
           {(treatment.image || (layout !== "gallery" && v.formatLabel)) && <div className="product-plate-note">{treatment.image && <span>{treatment.image}</span>}{layout !== "gallery" && v.formatLabel && <span>{v.formatLabel}</span>}</div>}

@@ -36,7 +36,8 @@ export function productLd(s: Series, v: Variant, url: string, description: strin
     name: variantName(s, v),
     sku: v.code,
     url,
-    ...(v.images.length ? { image: v.images.slice(0, 3) } : {}),
+    // изрязаните снимки са локални (/img/crops/…) — в JSON-LD адресът трябва да е пълен
+    ...(v.images.length ? { image: v.images.slice(0, 3).map(absoluteUrl) } : {}),
     ...(description ? { description } : {}),
     ...(s.brand ? { brand: { "@type": "Brand", name: s.brand } } : {}),
     ...(offer ? { offers: offer } : {}),

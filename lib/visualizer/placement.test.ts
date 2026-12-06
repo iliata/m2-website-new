@@ -279,6 +279,46 @@ describe("предметите по стената", () => {
     expect(ring(8)[0]).toBeGreaterThan(40);
     // топла светлина: червеното е повече от синьото
     expect(g[(100 * w + 214) * 4]).toBeGreaterThan(g[(100 * w + 214) * 4 + 2]);
+    // без стъкло (само сияние на петна) няма абажур: стената около крушката е изцяло нова
+    let partial = 0;
+    for (let a = 0; a < 360; a += 15) {
+      const x = Math.round(200 + 24 * Math.cos((a * Math.PI) / 180)), y = Math.round(100 - 24 * Math.sin((a * Math.PI) / 180));
+      if (masks.wall[y * w + x] < 250 && !(y >= 104 && x >= 193 && x < 207)) partial++;
+    }
+    expect(partial).toBeLessThanOrEqual(2);
+  });
+
+  it("стъкленият абажур около крушката остава отпред, полупрозрачен; стената извън него е изцяло нова", () => {
+    const { masks, pixels } = photo([[196, 122, 204, 150, [60, 45, 30]]]);
+    const { data } = pixels, w = 400;
+    for (let i = 0; i < 400 * 220; i++) if (!(data[i * 4] === 60 && data[i * 4 + 1] === 45)) data.set([120, 114, 104], i * 4);
+    for (let y = 40; y < 170; y++)
+      for (let x = 130; x < 270; x++) {
+        const r = Math.hypot(x - 200, y - 100), i = (y * w + x) * 4;
+        if (y >= 122 && y < 150 && x >= 196 && x < 204) continue;
+        if (r < 4) { data.set([255, 244, 214], i); continue; }
+        // гладко сияние върху стената
+        let k = 1 + 0.6 / (1 + (r / 16) ** 2);
+        // кълбо от гравирано стъкло (радиус 22): по-светло и с ситна шарка
+        if (r < 22) k *= 1.12 + 0.15 * Math.sin(x * 1.7) * Math.sin(y * 1.3);
+        data.set([Math.min(255, 120 * k * 1.04), Math.min(255, 114 * k), Math.min(255, 104 * k * 0.9)], i);
+      }
+    for (let y = 75; y < 152; y++) for (let x = 175; x < 225; x++) if (Math.hypot(x - 200, y - 100) < 24 || (y > 118 && x > 193 && x < 207)) masks.wall[y * w + x] = 0;
+    wallObjects(masks, pixels);
+    expect(masks.glow).toBeDefined();
+    const ring = (r: number) => {
+      const v: number[] = [];
+      for (let a = 0; a < 360; a += 10) {
+        const x = Math.round(200 + r * Math.cos((a * Math.PI) / 180)), y = Math.round(100 - r * Math.sin((a * Math.PI) / 180));
+        if (y >= 118 && x >= 190 && x < 210) continue;
+        v.push(masks.wall[y * w + x]);
+      }
+      return v;
+    };
+    // в стъклото: смес (нито стара снимка, нито изцяло нова стена)
+    for (const r of [10, 15]) for (const v of ring(r)) { expect(v).toBeLessThan(220); expect(v).toBeGreaterThan(10); }
+    // извън абажура: изцяло нова стена
+    for (const v of ring(38)) expect(v).toBe(255);
   });
 
   it("тъмен предмет остава остър отпред, а стената около него се покрива изцяло", () => {

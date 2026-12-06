@@ -2,8 +2,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon, PhoneIcon, PinIcon } from "@/components/icons";
-import { frontMaterials, frontProofs, frontVisit } from "@/content/front";
-import { faqLabels, visitBand } from "@/content/pages";
+import { frontProofs } from "@/content/front";
+import { faqLabels, visitBand, visitVariants, type VisitVariant } from "@/content/pages";
 import { site } from "@/content/site";
 
 export const Lines = ({ lines, as: Tag = "h2", id, className = "fx-title" }: { lines: readonly string[]; as?: "h1" | "h2"; id?: string; className?: string }) => (
@@ -34,16 +34,16 @@ export function Proofs() {
   );
 }
 
-/** Бордо блокът с адреса и работното време, както в края на началната страница. */
-export function VisitBand() {
-  const media = frontVisit.media ?? frontMaterials.photos.walls;
+/** Бордо блокът с адреса и работното време, както в края на началната страница; текстът и снимката са според страницата. */
+export function VisitBand({ variant = "default" }: { variant?: VisitVariant }) {
+  const { title, text, photo: media } = visitVariants[variant];
   return (
     <section className="fx-visit pg-visit" aria-labelledby="pg-visit">
       <div className="wrap fx-visit-inner">
         <div className="fx-visit-copy">
           <p className="fx-label" data-rv>{visitBand.label}</p>
-          <Lines id="pg-visit" lines={visitBand.title} />
-          <p className="fx-text" data-rv>{visitBand.text}</p>
+          <Lines id="pg-visit" lines={title} />
+          <p className="fx-text" data-rv>{text}</p>
           <div className="fx-visit-actions" data-rv>
             <Link prefetch={false} href={visitBand.primary.href} className="fx-btn fx-btn-light">{visitBand.primary.label} <ArrowIcon /></Link>
             <a href={site.phone.href} className="fx-btn fx-btn-glass"><PhoneIcon /> {site.phone.display}</a>

@@ -5,6 +5,7 @@
  *   + data/enrichment/collections.json                (AI: серия за продукти без колекция — в Claude Code)
  *   + data/enrichment/tones.json                      (AI тон по снимката — направено в Claude Code)
  *   + data/review/photo-skip.json                    (първата снимка не става за сайта — решение 11, Фаза 3)
+ *   + data/review/photo-crops.json                   (снимка на плочка с изрязан надпис — преглед r5)
  *   + data/review/answers.csv                        (одобрено/поправено от собственика, решение 10)
  *   → data/catalog.json                              (чете се само през lib/catalog, правило 9)
  *   → data/review/review.csv                         (всичко несигурно, за Excel)
@@ -48,6 +49,11 @@ for (const s of series)
     if (photoSkip[v.id]) v.images = v.images.slice(1);
     v.images = v.images.filter((url) => !photoSkip[imageName(url)]);
   }
+
+// снимките на плочките с изрязан надпис и кръгчета (преглед r5): оригиналният адрес → копието в public/img/crops/;
+// без реда във photo-crops.json се връща оригиналът
+const photoCrops = read<{ crops?: Record<string, { file: string }> }>("data/review/photo-crops.json", {}).crops ?? {};
+for (const s of series) for (const v of s.variants) v.images = v.images.map((url) => photoCrops[url]?.file ?? url);
 
 const unknownOk = confirmGrouping(series, read<Record<string, string>>("data/enrichment/grouping-ok.json", {}));
 if (unknownOk.length) console.warn("grouping-ok.json: няма такива серии:", unknownOk.join(", "));

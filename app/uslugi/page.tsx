@@ -120,7 +120,7 @@ export default function ServicesPage() {
         )}
 
         <Faq items={page?.faq ?? []} id="us-faq" />
-        <VisitBand />
+        <VisitBand variant="services" />
       </main>
       <Footer />
     </>

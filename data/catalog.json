@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-06T19:03:32.101Z",
+ "builtAt": "2026-12-06T19:48:39.811Z",
  "series": [
   {
    "id": "series-balterio-vitality-jumbo-aqua",
@@ -83491,7 +83491,6 @@
      },
      "formatLabel": "190 × 537 мм · 15 мм",
      "images": [
-      "https://m2-bg.com/img/20261110-6fcb3a77f6de3faadf1af76b-or.webp",
       "https://m2-bg.com/img/20261110-9dff1fad8189405f38809592-or.webp",
       "https://m2-bg.com/img/20261110-6de4ae905b137e5afd98901f-or.webp",
       "https://m2-bg.com/img/20261110-11cacb07b180b7d442c4a4a0-or.webp",
@@ -279374,7 +279373,7 @@
      },
      "formatLabel": "60 × 120 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-b1d78996b6f0862efc63c850-or.webp"
+      "/img/crops/20261112-b1d78996b6f0862efc63c850-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -279429,7 +279428,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-c5e133b5866257f5efb02186-or.webp"
+      "/img/crops/20261112-c5e133b5866257f5efb02186-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -279484,7 +279483,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-510b8311371a986709fd0649-or.webp"
+      "/img/crops/20261112-510b8311371a986709fd0649-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -279539,7 +279538,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-b18e23e588be9b4904f1c80b-or.webp"
+      "/img/crops/20261112-b18e23e588be9b4904f1c80b-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -279594,7 +279593,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-287c09a9fbaaddc6027dfe83-or.webp"
+      "/img/crops/20261112-287c09a9fbaaddc6027dfe83-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -279649,7 +279648,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-0deeafb3caf5233228d350ab-or.webp"
+      "/img/crops/20261112-0deeafb3caf5233228d350ab-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -279878,7 +279877,7 @@
      },
      "formatLabel": "80 × 80 см · 9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-cca943f43951a8b8dce9acdb-or.webp"
+      "/img/crops/20261112-cca943f43951a8b8dce9acdb-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -279935,7 +279934,7 @@
      },
      "formatLabel": "80 × 80 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-c5f491576aa07501ad29596a-or.webp"
+      "/img/crops/20261112-c5f491576aa07501ad29596a-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -279992,7 +279991,7 @@
      },
      "formatLabel": "80 × 80 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-ab5e64d8cc6794aaf9d1f04b-or.webp"
+      "/img/crops/20261112-ab5e64d8cc6794aaf9d1f04b-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -280049,7 +280048,7 @@
      },
      "formatLabel": "60 × 60 см · 9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-7b009646a07b22e034901630-or.webp"
+      "/img/crops/20261112-7b009646a07b22e034901630-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -280106,7 +280105,7 @@
      },
      "formatLabel": "60 × 60 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-c72989e4d2490b7f4bf47e11-or.webp"
+      "/img/crops/20261112-c72989e4d2490b7f4bf47e11-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -280163,7 +280162,7 @@
      },
      "formatLabel": "60 × 120 см · 9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-2358b1a005d658c434f10257-or.webp"
+      "/img/crops/20261112-2358b1a005d658c434f10257-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -280220,7 +280219,7 @@
      },
      "formatLabel": "30 × 60 см · 9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-d66467b6846079013da07098-or.webp"
+      "/img/crops/20261112-d66467b6846079013da07098-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -280332,7 +280331,7 @@
      },
      "formatLabel": "9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-da29b46a9687ee85b8013539-or.webp"
+      "/img/crops/20261112-da29b46a9687ee85b8013539-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -280389,7 +280388,7 @@
      },
      "formatLabel": "120 × 280 см · 6 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-d1ddf4ebc430ee0cd21b5dfa-or.webp"
+      "/img/crops/20261112-d1ddf4ebc430ee0cd21b5dfa-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -280446,7 +280445,7 @@
      },
      "formatLabel": "120 × 120 см · 6 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-5ab3626e3eccfbf0e7f7522a-or.webp"
+      "/img/crops/20261112-5ab3626e3eccfbf0e7f7522a-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -280503,7 +280502,7 @@
      },
      "formatLabel": "100 × 100 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-835354d4c47228d0e9f28a13-or.webp"
+      "/img/crops/20261112-835354d4c47228d0e9f28a13-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -280560,7 +280559,7 @@
      },
      "formatLabel": "100 × 100 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-d2f82d259aeeff41efb36712-or.webp"
+      "/img/crops/20261112-d2f82d259aeeff41efb36712-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -281186,7 +281185,7 @@
      },
      "formatLabel": "120 × 280 см · 6 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-86d361d829cfb42ce728217b-or.webp"
+      "/img/crops/20261112-86d361d829cfb42ce728217b-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -281243,7 +281242,7 @@
      },
      "formatLabel": "120 × 120 см · 6 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-996c4ac6582c45eafa91efa6-or.webp"
+      "/img/crops/20261112-996c4ac6582c45eafa91efa6-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -281412,7 +281411,7 @@
      },
      "formatLabel": "40 × 120 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-0a39222a3fc047b70de0d81c-or.webp"
+      "/img/crops/20261112-0a39222a3fc047b70de0d81c-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -281469,7 +281468,7 @@
      },
      "formatLabel": "30 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-19ecb4f8d3f20c29486bf9a6-or.webp"
+      "/img/crops/20261112-19ecb4f8d3f20c29486bf9a6-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -281526,7 +281525,7 @@
      },
      "formatLabel": "24 × 150 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-ff8431aa85a8da4d484785c4-or.webp"
+      "/img/crops/20261112-ff8431aa85a8da4d484785c4-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -281583,7 +281582,7 @@
      },
      "formatLabel": "20 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-f410edddf6aa8d61633569d0-or.webp"
+      "/img/crops/20261112-f410edddf6aa8d61633569d0-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -281640,7 +281639,7 @@
      },
      "formatLabel": "15 × 85 см · 9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-c9b45fb474fda2d651252250-or.webp"
+      "/img/crops/20261112-c9b45fb474fda2d651252250-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -282787,7 +282786,7 @@
      },
      "formatLabel": "9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-eac1a66ba921d4c787cc0de8-or.webp"
+      "/img/crops/20261112-eac1a66ba921d4c787cc0de8-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -282842,7 +282841,7 @@
      },
      "formatLabel": "9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-5e5be5ff5ce7b5cde242ecb3-or.webp"
+      "/img/crops/20261112-5e5be5ff5ce7b5cde242ecb3-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -282897,7 +282896,7 @@
      },
      "formatLabel": "9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-8d69c73cfccc7e34c5f0a27e-or.webp"
+      "/img/crops/20261112-8d69c73cfccc7e34c5f0a27e-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -282954,7 +282953,7 @@
      },
      "formatLabel": "60 × 60 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-5ffe6f6fa4129dc88f16e321-or.webp"
+      "/img/crops/20261112-5ffe6f6fa4129dc88f16e321-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -283011,7 +283010,7 @@
      },
      "formatLabel": "60 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-7de0700a03798460d4124e83-or.webp"
+      "/img/crops/20261112-7de0700a03798460d4124e83-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -283068,7 +283067,7 @@
      },
      "formatLabel": "60 × 120 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-29fb15ac10fe6b509f1da2fa-or.webp"
+      "/img/crops/20261112-29fb15ac10fe6b509f1da2fa-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -283125,7 +283124,7 @@
      },
      "formatLabel": "30 × 60 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-1ef07e73a9e1d67fa41b6da9-or.webp"
+      "/img/crops/20261112-1ef07e73a9e1d67fa41b6da9-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -283180,7 +283179,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-ba5dbfcc96fc79cee52365d6-or.webp"
+      "/img/crops/20261112-ba5dbfcc96fc79cee52365d6-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -283235,7 +283234,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-f477f24970f207bdf9ba2eb7-or.webp"
+      "/img/crops/20261112-f477f24970f207bdf9ba2eb7-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -283290,7 +283289,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-ed827130930a5dcec9c46080-or.webp"
+      "/img/crops/20261112-ed827130930a5dcec9c46080-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -283347,7 +283346,7 @@
      },
      "formatLabel": "100 × 100 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-085720a3334d9c6f91a028a8-or.webp"
+      "/img/crops/20261112-085720a3334d9c6f91a028a8-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -283861,7 +283860,7 @@
      },
      "formatLabel": "60 × 120 см · 9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-076b9095a4d58f5ba40045fa-or.webp"
+      "/img/crops/20261112-076b9095a4d58f5ba40045fa-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -283918,7 +283917,7 @@
      },
      "formatLabel": "30 × 60 см · 9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-0cbc7ede6b2c3a8de8dc7302-or.webp"
+      "/img/crops/20261112-0cbc7ede6b2c3a8de8dc7302-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -283973,7 +283972,7 @@
      },
      "formatLabel": "9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-d8a86ef5a09cdf6e697b148d-or.webp"
+      "/img/crops/20261112-d8a86ef5a09cdf6e697b148d-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -284146,7 +284145,7 @@
      },
      "formatLabel": "60 × 60 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-80599053ba1ad375eef7c94e-or.webp"
+      "/img/crops/20261112-80599053ba1ad375eef7c94e-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -284203,7 +284202,7 @@
      },
      "formatLabel": "60 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-b4dad00e16bd4224a370e4b3-or.webp"
+      "/img/crops/20261112-b4dad00e16bd4224a370e4b3-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -284260,7 +284259,7 @@
      },
      "formatLabel": "120 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-f7f547e1cabb555a9daec732-or.webp"
+      "/img/crops/20261112-f7f547e1cabb555a9daec732-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -284317,7 +284316,7 @@
      },
      "formatLabel": "100 × 100 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-9c85a515b5cb3039457e8aa3-or.webp"
+      "/img/crops/20261112-9c85a515b5cb3039457e8aa3-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -284374,7 +284373,7 @@
      },
      "formatLabel": "100 × 100 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-9eda68825c9cbec2217aea57-or.webp"
+      "/img/crops/20261112-9eda68825c9cbec2217aea57-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -284431,7 +284430,7 @@
      },
      "formatLabel": "60 × 60 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-0cbac4aafaf4dee466bfd4bc-or.webp"
+      "/img/crops/20261112-0cbac4aafaf4dee466bfd4bc-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -284488,7 +284487,7 @@
      },
      "formatLabel": "60 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-c12e9c72c7f6ba3df6a4cb8d-or.webp"
+      "/img/crops/20261112-c12e9c72c7f6ba3df6a4cb8d-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -284545,7 +284544,7 @@
      },
      "formatLabel": "60 × 120 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-e2780e5d39845eac03ad441f-or.webp"
+      "/img/crops/20261112-e2780e5d39845eac03ad441f-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -284602,7 +284601,7 @@
      },
      "formatLabel": "120 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-be389c36d1d67e093d5dbcb0-or.webp"
+      "/img/crops/20261112-be389c36d1d67e093d5dbcb0-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -284659,7 +284658,7 @@
      },
      "formatLabel": "100 × 100 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-51dcb027f3ca776d22885c0a-or.webp"
+      "/img/crops/20261112-51dcb027f3ca776d22885c0a-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -284716,7 +284715,7 @@
      },
      "formatLabel": "100 × 100 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-d65af10db9efa93ab496023c-or.webp"
+      "/img/crops/20261112-d65af10db9efa93ab496023c-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -285420,7 +285419,7 @@
      },
      "formatLabel": "120 × 120 см · 6 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-b1ff75e2cad066456e1417e7-or.webp"
+      "/img/crops/20261112-b1ff75e2cad066456e1417e7-or.webp"
      ],
      "price": {
       "amount": 130.9,
@@ -285485,7 +285484,7 @@
      },
      "formatLabel": "100 × 100 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-56e1139b21233972d826bff6-or.webp"
+      "/img/crops/20261112-56e1139b21233972d826bff6-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -285542,7 +285541,7 @@
      },
      "formatLabel": "100 × 100 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-ffd735c73837fae1180dd692-or.webp"
+      "/img/crops/20261112-ffd735c73837fae1180dd692-or.webp"
      ],
      "price": {
       "amount": 125,
@@ -285669,7 +285668,7 @@
      },
      "formatLabel": "9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-b723de60f4f72164b2a73049-or.webp"
+      "/img/crops/20261112-b723de60f4f72164b2a73049-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -285977,7 +285976,7 @@
      },
      "formatLabel": "60 × 60 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-dee8e34ab27c2a9c3dcb30f5-or.webp"
+      "/img/crops/20261112-dee8e34ab27c2a9c3dcb30f5-or.webp"
      ],
      "price": {
       "amount": 62,
@@ -286042,7 +286041,7 @@
      },
      "formatLabel": "60 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-64625197d933feac3d24fca1-or.webp"
+      "/img/crops/20261112-64625197d933feac3d24fca1-or.webp"
      ],
      "price": {
       "amount": 74,
@@ -286107,7 +286106,7 @@
      },
      "formatLabel": "60 × 120 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-1559ce0b124a18174bd0b329-or.webp"
+      "/img/crops/20261112-1559ce0b124a18174bd0b329-or.webp"
      ],
      "price": {
       "amount": 122,
@@ -286172,7 +286171,7 @@
      },
      "formatLabel": "30 × 60 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-4c93b69c4e285693d88719d0-or.webp"
+      "/img/crops/20261112-4c93b69c4e285693d88719d0-or.webp"
      ],
      "price": {
       "amount": 53,
@@ -286237,7 +286236,7 @@
      },
      "formatLabel": "120 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-08905f6c73e571c7bab4b00c-or.webp"
+      "/img/crops/20261112-08905f6c73e571c7bab4b00c-or.webp"
      ],
      "price": {
       "amount": 86,
@@ -287150,7 +287149,7 @@
      },
      "formatLabel": "9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-f2f6424ddbaf8799cd4824e1-or.webp"
+      "/img/crops/20261112-f2f6424ddbaf8799cd4824e1-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -287648,7 +287647,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-382041281446ac5bc852f22e-or.webp"
+      "/img/crops/20261112-382041281446ac5bc852f22e-or.webp"
      ],
      "price": {
       "amount": 45,
@@ -287711,7 +287710,7 @@
      },
      "formatLabel": "9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-1658ed063f9f96774b9e9d2f-or.webp"
+      "/img/crops/20261112-1658ed063f9f96774b9e9d2f-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -288023,7 +288022,7 @@
      },
      "formatLabel": "60 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-bad0e8154d149ca8f77ba983-or.webp"
+      "/img/crops/20261112-bad0e8154d149ca8f77ba983-or.webp"
      ],
      "price": {
       "amount": 74,
@@ -288088,7 +288087,7 @@
      },
      "formatLabel": "30 × 60 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-771f9c32939e7410eefef284-or.webp"
+      "/img/crops/20261112-771f9c32939e7410eefef284-or.webp"
      ],
      "price": {
       "amount": 64,
@@ -288153,7 +288152,7 @@
      },
      "formatLabel": "120 × 280 см · 6 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-e0b3d5b2de3725877eb32b05-or.webp"
+      "/img/crops/20261112-e0b3d5b2de3725877eb32b05-or.webp"
      ],
      "price": {
       "amount": 121,
@@ -288533,7 +288532,7 @@
      },
      "formatLabel": "9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-b6fdf15250d195555a6afae7-or.webp"
+      "/img/crops/20261112-b6fdf15250d195555a6afae7-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -288909,7 +288908,7 @@
      },
      "formatLabel": "60 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-b7243e04cfa9438a1a6274ad-or.webp"
+      "/img/crops/20261112-b7243e04cfa9438a1a6274ad-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -288966,7 +288965,7 @@
      },
      "formatLabel": "30 × 60 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-bbf81703816f478a407338c3-or.webp"
+      "/img/crops/20261112-bbf81703816f478a407338c3-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -289021,7 +289020,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-1c87c96cdf6e4b6af0167fda-or.webp"
+      "/img/crops/20261112-1c87c96cdf6e4b6af0167fda-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -289076,7 +289075,7 @@
      },
      "formatLabel": "9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-890ab5fbe88e21a79c30db2c-or.webp"
+      "/img/crops/20261112-890ab5fbe88e21a79c30db2c-or.webp"
      ],
      "price": {
       "amount": 82,
@@ -289255,7 +289254,7 @@
      },
      "formatLabel": "60 × 60 см · 14 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-c13df0d5fc1fdf43db6a300e-or.webp"
+      "/img/crops/20261112-c13df0d5fc1fdf43db6a300e-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -289420,7 +289419,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-a9a97cbcd356dce1e824ee8e-or.webp"
+      "/img/crops/20261112-a9a97cbcd356dce1e824ee8e-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -289477,7 +289476,7 @@
      },
      "formatLabel": "30 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-c2ba3fd79a3ae2fd9f388a20-or.webp"
+      "/img/crops/20261112-c2ba3fd79a3ae2fd9f388a20-or.webp"
      ],
      "price": {
       "amount": 78,
@@ -289542,7 +289541,7 @@
      },
      "formatLabel": "24 × 150 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-f735194a067c0c682930f3d1-or.webp"
+      "/img/crops/20261112-f735194a067c0c682930f3d1-or.webp"
      ],
      "price": {
       "amount": 68,
@@ -289605,7 +289604,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-946e876d755563b2abc4a6c5-or.webp"
+      "/img/crops/20261112-946e876d755563b2abc4a6c5-or.webp"
      ],
      "price": {
       "amount": 75,
@@ -289670,7 +289669,7 @@
      },
      "formatLabel": "20 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-d20a9cd53d2891ef0fc5c234-or.webp"
+      "/img/crops/20261112-d20a9cd53d2891ef0fc5c234-or.webp"
      ],
      "price": {
       "amount": 78,
@@ -289735,7 +289734,7 @@
      },
      "formatLabel": "15 × 85 см · 9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-6939fd7e7f2d6b5875f222e1-or.webp"
+      "/img/crops/20261112-6939fd7e7f2d6b5875f222e1-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -290413,7 +290412,7 @@
      },
      "formatLabel": "30 × 60 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-7699c8b2cf0587d028fc1699-or.webp"
+      "/img/crops/20261112-7699c8b2cf0587d028fc1699-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -290468,7 +290467,7 @@
      },
      "formatLabel": "9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-c129fc58e33907e24968fd7f-or.webp"
+      "/img/crops/20261112-c129fc58e33907e24968fd7f-or.webp"
      ],
      "price": {
       "amount": 74,
@@ -290598,7 +290597,7 @@
      },
      "formatLabel": "60 × 60 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-546056eb66cd62192090c5ad-or.webp"
+      "/img/crops/20261112-546056eb66cd62192090c5ad-or.webp"
      ],
      "price": {
       "amount": 62,
@@ -290663,7 +290662,7 @@
      },
      "formatLabel": "60 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-283c5a7e09fe4ba9d1aaf55a-or.webp"
+      "/img/crops/20261112-283c5a7e09fe4ba9d1aaf55a-or.webp"
      ],
      "price": {
       "amount": 74,
@@ -290728,7 +290727,7 @@
      },
      "formatLabel": "30 × 60 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-b3db336cd711b33110d6d307-or.webp"
+      "/img/crops/20261112-b3db336cd711b33110d6d307-or.webp"
      ],
      "price": {
       "amount": 53,
@@ -290793,7 +290792,7 @@
      },
      "formatLabel": "100 × 100 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-98e0cf3bb69bf7641dd4bf36-or.webp"
+      "/img/crops/20261112-98e0cf3bb69bf7641dd4bf36-or.webp"
      ],
      "price": {
       "amount": 79,
@@ -290858,7 +290857,7 @@
      },
      "formatLabel": "100 × 100 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-df00eb280838d69b1f6e2120-or.webp"
+      "/img/crops/20261112-df00eb280838d69b1f6e2120-or.webp"
      ],
      "price": {
       "amount": 125,
@@ -291366,7 +291365,7 @@
      },
      "formatLabel": "9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-ea1f9b2f061452d745a28b37-or.webp"
+      "/img/crops/20261112-ea1f9b2f061452d745a28b37-or.webp"
      ],
      "price": {
       "amount": 82,
@@ -291798,7 +291797,7 @@
      },
      "formatLabel": "120 × 120 см · 6 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-ee3904f66a00230f70cd2c4e-or.webp"
+      "/img/crops/20261112-ee3904f66a00230f70cd2c4e-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -292487,7 +292486,7 @@
      },
      "formatLabel": "120 × 280 см · 6 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-fcfe6df2a366bef4e4cb2db5-or.webp"
+      "/img/crops/20261112-fcfe6df2a366bef4e4cb2db5-or.webp"
      ],
      "price": {
       "amount": 121,
@@ -292552,7 +292551,7 @@
      },
      "formatLabel": "100 × 100 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-eea9c51533f94763a5a2d230-or.webp"
+      "/img/crops/20261112-eea9c51533f94763a5a2d230-or.webp"
      ],
      "price": {
       "amount": 79,
@@ -292747,7 +292746,7 @@
      },
      "formatLabel": "9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-d08aa10f828bdc20faca9c3c-or.webp"
+      "/img/crops/20261112-d08aa10f828bdc20faca9c3c-or.webp"
      ],
      "price": {
       "amount": 74,
@@ -293258,7 +293257,7 @@
      },
      "formatLabel": "60 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-1e79c6b2653b7db9d67b3f9c-or.webp"
+      "/img/crops/20261112-1e79c6b2653b7db9d67b3f9c-or.webp"
      ],
      "price": {
       "amount": 78,
@@ -293323,7 +293322,7 @@
      },
      "formatLabel": "30 × 60 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-69e0246d3ecd51742614a4ad-or.webp"
+      "/img/crops/20261112-69e0246d3ecd51742614a4ad-or.webp"
      ],
      "price": {
       "amount": 53,
@@ -293386,7 +293385,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-35ef994b1b25e2f0e757dde8-or.webp"
+      "/img/crops/20261112-35ef994b1b25e2f0e757dde8-or.webp"
      ],
      "price": {
       "amount": 53,
@@ -293449,7 +293448,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-2c2fd5604c90eb3120c038cf-or.webp"
+      "/img/crops/20261112-2c2fd5604c90eb3120c038cf-or.webp"
      ],
      "price": {
       "amount": 45,
@@ -293512,7 +293511,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-169f49b31c59c85cd2537ad1-or.webp"
+      "/img/crops/20261112-169f49b31c59c85cd2537ad1-or.webp"
      ],
      "price": {
       "amount": 45,
@@ -293577,7 +293576,7 @@
      },
      "formatLabel": "100 × 100 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-337c1b755c6cd243e05e1f2d-or.webp"
+      "/img/crops/20261112-337c1b755c6cd243e05e1f2d-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -293634,7 +293633,7 @@
      },
      "formatLabel": "100 × 100 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-755fd7cf3e37eaf5e64590c0-or.webp"
+      "/img/crops/20261112-755fd7cf3e37eaf5e64590c0-or.webp"
      ],
      "price": {
       "amount": 125,
@@ -294258,7 +294257,7 @@
      },
      "formatLabel": "60 × 90 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-4977f94c4714d358fd542b9c-or.webp"
+      "/img/crops/20261113-4977f94c4714d358fd542b9c-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -294315,7 +294314,7 @@
      },
      "formatLabel": "60 × 90 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-4a10da2061a7622d2da2e983-or.webp"
+      "/img/crops/20261113-4a10da2061a7622d2da2e983-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -294372,7 +294371,7 @@
      },
      "formatLabel": "60 × 60 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-057d92fa9d1c4e72ddfcb821-or.webp"
+      "/img/crops/20261113-057d92fa9d1c4e72ddfcb821-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -294429,7 +294428,7 @@
      },
      "formatLabel": "60 × 60 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-941e42acbd26ffc0ded9b715-or.webp"
+      "/img/crops/20261113-941e42acbd26ffc0ded9b715-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -294486,7 +294485,7 @@
      },
      "formatLabel": "60 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-82eed147e01dc18c246e2db7-or.webp"
+      "/img/crops/20261113-82eed147e01dc18c246e2db7-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -294543,7 +294542,7 @@
      },
      "formatLabel": "30 × 60 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-4af5bff7516badb7f5b90439-or.webp"
+      "/img/crops/20261113-4af5bff7516badb7f5b90439-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -294600,7 +294599,7 @@
      },
      "formatLabel": "30 × 60 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-0ef89c4f8ad0ebf3948f3767-or.webp"
+      "/img/crops/20261113-0ef89c4f8ad0ebf3948f3767-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -294657,7 +294656,7 @@
      },
      "formatLabel": "30 × 30 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-f660f7c2effe80fdf7d81dad-or.webp"
+      "/img/crops/20261113-f660f7c2effe80fdf7d81dad-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -294714,7 +294713,7 @@
      },
      "formatLabel": "30 × 30 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-1a1e2aacadd48c032c05db1e-or.webp"
+      "/img/crops/20261113-1a1e2aacadd48c032c05db1e-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -294771,7 +294770,7 @@
      },
      "formatLabel": "120 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-ebc185792f7eaf7dfafb9240-or.webp"
+      "/img/crops/20261113-ebc185792f7eaf7dfafb9240-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -294828,7 +294827,7 @@
      },
      "formatLabel": "100 × 100 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-06119249bd39a4ebb9927066-or.webp"
+      "/img/crops/20261113-06119249bd39a4ebb9927066-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -294885,7 +294884,7 @@
      },
      "formatLabel": "100 × 100 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-2ae0cad78cfa766652b15e75-or.webp"
+      "/img/crops/20261113-2ae0cad78cfa766652b15e75-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -295580,7 +295579,7 @@
      },
      "formatLabel": "60 × 60 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-721a3040cd69b102c3a7e582-or.webp"
+      "/img/crops/20261113-721a3040cd69b102c3a7e582-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -295637,7 +295636,7 @@
      },
      "formatLabel": "60 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-5a8a1c287930902ab05a5bf7-or.webp"
+      "/img/crops/20261113-5a8a1c287930902ab05a5bf7-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -295694,7 +295693,7 @@
      },
      "formatLabel": "60 × 120 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-d9e0a57f0264f537e66b9724-or.webp"
+      "/img/crops/20261113-d9e0a57f0264f537e66b9724-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -295749,7 +295748,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-8e6c5ae7f90801ea0aad4ec0-or.webp"
+      "/img/crops/20261113-8e6c5ae7f90801ea0aad4ec0-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -295804,7 +295803,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-967d5307de6199b74876e375-or.webp"
+      "/img/crops/20261113-967d5307de6199b74876e375-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -295859,7 +295858,7 @@
      },
      "formatLabel": "9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-5c8a888d3ad1ff6c8b9e0445-or.webp"
+      "/img/crops/20261113-5c8a888d3ad1ff6c8b9e0445-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -295916,7 +295915,7 @@
      },
      "formatLabel": "30 × 30 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-02a6ea4f2872ff8139edd883-or.webp"
+      "/img/crops/20261113-02a6ea4f2872ff8139edd883-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -295971,7 +295970,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-51d64305bfda1d460700ce21-or.webp"
+      "/img/crops/20261113-51d64305bfda1d460700ce21-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -296026,7 +296025,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-0a7c256e9064227305dfdf96-or.webp"
+      "/img/crops/20261113-0a7c256e9064227305dfdf96-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -296083,7 +296082,7 @@
      },
      "formatLabel": "120 × 278 см · 6,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-e18159a4ce8bb643b05d0e4a-or.webp"
+      "/img/crops/20261113-e18159a4ce8bb643b05d0e4a-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -296140,7 +296139,7 @@
      },
      "formatLabel": "120 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-b7a5aaa74a6d647bc9acf032-or.webp"
+      "/img/crops/20261113-b7a5aaa74a6d647bc9acf032-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -297105,7 +297104,7 @@
      },
      "formatLabel": "120 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-2788cb12245c832c71e7f820-or.webp"
+      "/img/crops/20261113-2788cb12245c832c71e7f820-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -297675,8 +297674,8 @@
      },
      "formatLabel": "9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-4d56e5beae41931260a6b82c-or.webp",
-      "https://m2-bg.com/img/20261112-64d6ef7ab6ee92e4f397b78d-or.webp"
+      "/img/crops/20261113-4d56e5beae41931260a6b82c-or.webp",
+      "/img/crops/20261112-64d6ef7ab6ee92e4f397b78d-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -297788,7 +297787,7 @@
      },
      "formatLabel": "60 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-0b111ef93e745c8d1f239477-or.webp"
+      "/img/crops/20261113-0b111ef93e745c8d1f239477-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -297845,7 +297844,7 @@
      },
      "formatLabel": "30 × 30 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-eef471cfe6d6fc72f15115d1-or.webp"
+      "/img/crops/20261113-eef471cfe6d6fc72f15115d1-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -298377,7 +298376,7 @@
      },
      "formatLabel": "60 × 120 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-4f0fe50cc56da00579557b2d-or.webp"
+      "/img/crops/20261113-4f0fe50cc56da00579557b2d-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -298434,7 +298433,7 @@
      },
      "formatLabel": "30 × 60 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-dabde8f09bc8a0cd237ea105-or.webp"
+      "/img/crops/20261112-dabde8f09bc8a0cd237ea105-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -298489,7 +298488,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-11b94bd7160a1cf356684b4a-or.webp"
+      "/img/crops/20261112-11b94bd7160a1cf356684b4a-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -298952,7 +298951,7 @@
      },
      "formatLabel": "60 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-b58eafdc161e5d0a1309fc38-or.webp"
+      "/img/crops/20261113-b58eafdc161e5d0a1309fc38-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -299238,7 +299237,7 @@
      },
      "formatLabel": "60 × 120 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-04f4b8d6b6b7eea74231a840-or.webp"
+      "/img/crops/20261113-04f4b8d6b6b7eea74231a840-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -299295,7 +299294,7 @@
      },
      "formatLabel": "30 × 60 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-19eee009489bb1260a0cc75c-or.webp"
+      "/img/crops/20261113-19eee009489bb1260a0cc75c-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -299352,7 +299351,7 @@
      },
      "formatLabel": "30 × 30 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-a0e50efec166a75cfc13f236-or.webp"
+      "/img/crops/20261113-a0e50efec166a75cfc13f236-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -299407,7 +299406,7 @@
      },
      "formatLabel": "8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-4b0dee4a2cf10ac5427c1f44-or.webp"
+      "/img/crops/20261113-4b0dee4a2cf10ac5427c1f44-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -299464,7 +299463,7 @@
      },
      "formatLabel": "100 × 100 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-7909c3647650960a3158c2d7-or.webp"
+      "/img/crops/20261113-7909c3647650960a3158c2d7-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -311583,7 +311582,7 @@
      },
      "formatLabel": "90 × 90 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-1e4c59525f987a13e0272280-or.webp"
+      "/img/crops/20261113-1e4c59525f987a13e0272280-or.webp"
      ],
      "price": {
       "amount": 70,
@@ -311648,7 +311647,7 @@
      },
      "formatLabel": "90 × 90 см · 14 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-e2966c0504fc4f6688209554-or.webp"
+      "/img/crops/20261113-e2966c0504fc4f6688209554-or.webp"
      ],
      "price": {
       "amount": 65,
@@ -311713,7 +311712,7 @@
      },
      "formatLabel": "60 × 60 см · 14 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-7d13a68d16d59eb3a8dea7b3-or.webp"
+      "/img/crops/20261113-7d13a68d16d59eb3a8dea7b3-or.webp"
      ],
      "price": {
       "amount": 54,
@@ -311778,7 +311777,7 @@
      },
      "formatLabel": "60 × 120 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-058e7bd746e85555108c00a3-or.webp"
+      "/img/crops/20261113-058e7bd746e85555108c00a3-or.webp"
      ],
      "price": {
       "amount": 70,
@@ -311843,7 +311842,7 @@
      },
      "formatLabel": "60 × 120 см · 14 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-ec85be0900f235d51bd72a23-or.webp"
+      "/img/crops/20261113-ec85be0900f235d51bd72a23-or.webp"
      ],
      "price": {
       "amount": 62,
@@ -311908,7 +311907,7 @@
      },
      "formatLabel": "30 × 60 см · 14 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-9abe229e84b912754775d514-or.webp"
+      "/img/crops/20261113-9abe229e84b912754775d514-or.webp"
      ],
      "price": {
       "amount": 54,
@@ -311973,7 +311972,7 @@
      },
      "formatLabel": "120 × 120 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-f3a4d2a31baf295db5f82831-or.webp"
+      "/img/crops/20261113-f3a4d2a31baf295db5f82831-or.webp"
      ],
      "price": {
       "amount": 58,
@@ -312632,7 +312631,7 @@
      },
      "formatLabel": "90 × 90 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-f1aef4097ea1f7c0c8c867d1-or.webp"
+      "/img/crops/20261113-f1aef4097ea1f7c0c8c867d1-or.webp"
      ],
      "price": {
       "amount": 70,
@@ -312697,7 +312696,7 @@
      },
      "formatLabel": "60 × 120 см · 6,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-44c863c5e1943282e4270895-or.webp"
+      "/img/crops/20261113-44c863c5e1943282e4270895-or.webp"
      ],
      "price": {
       "amount": 84,
@@ -312827,7 +312826,7 @@
      },
      "formatLabel": "120 × 120 см · 6,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-67d959070d9fbf3d8e81981e-or.webp"
+      "/img/crops/20261113-67d959070d9fbf3d8e81981e-or.webp"
      ],
      "price": {
       "amount": 84,
@@ -312892,7 +312891,7 @@
      },
      "formatLabel": "100 × 300 см · 3,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-de11f5e5afc5e89103eee98f-or.webp"
+      "/img/crops/20261112-de11f5e5afc5e89103eee98f-or.webp"
      ],
      "price": {
       "amount": 67,
@@ -312957,7 +312956,7 @@
      },
      "formatLabel": "100 × 100 см · 3,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-493ada80432f7b2f50054c58-or.webp"
+      "/img/crops/20261113-493ada80432f7b2f50054c58-or.webp"
      ],
      "price": {
       "amount": 67,
@@ -313022,7 +313021,7 @@
      },
      "formatLabel": "100 × 300 см · 5,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-7f17795701426f057b935e95-or.webp"
+      "/img/crops/20261112-7f17795701426f057b935e95-or.webp"
      ],
      "price": {
       "amount": 96,
@@ -313087,7 +313086,7 @@
      },
      "formatLabel": "100 × 100 см · 5,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-709fdb693af1137cf1001627-or.webp"
+      "/img/crops/20261112-709fdb693af1137cf1001627-or.webp"
      ],
      "price": {
       "amount": 96,
@@ -314207,7 +314206,7 @@
      },
      "formatLabel": "90 × 90 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-c558b6e54a7f4a167a3e790a-or.webp"
+      "/img/crops/20261113-c558b6e54a7f4a167a3e790a-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -314264,7 +314263,7 @@
      },
      "formatLabel": "90 × 90 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-087a45acddbb099e4601edc5-or.webp"
+      "/img/crops/20261113-087a45acddbb099e4601edc5-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -314321,7 +314320,7 @@
      },
      "formatLabel": "60 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-53604a84d970be847ec8ea4e-or.webp"
+      "/img/crops/20261113-53604a84d970be847ec8ea4e-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -314378,7 +314377,7 @@
      },
      "formatLabel": "60 × 120 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-99efb57917ed1331a8d5c9c5-or.webp"
+      "/img/crops/20261113-99efb57917ed1331a8d5c9c5-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -314435,7 +314434,7 @@
      },
      "formatLabel": "60 × 120 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-33ea3a843260773ef87d9aa8-or.webp"
+      "/img/crops/20261113-33ea3a843260773ef87d9aa8-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -314492,7 +314491,7 @@
      },
      "formatLabel": "30 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-086a33cee595c1af3643b262-or.webp"
+      "/img/crops/20261113-086a33cee595c1af3643b262-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -314549,7 +314548,7 @@
      },
      "formatLabel": "120 × 278 см · 6,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-89252a932d8eb3f36c8c04e5-or.webp"
+      "/img/crops/20261113-89252a932d8eb3f36c8c04e5-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -314606,7 +314605,7 @@
      },
      "formatLabel": "120 × 120 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-083e1f0655ca5dc7a0decab4-or.webp"
+      "/img/crops/20261113-083e1f0655ca5dc7a0decab4-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -316139,7 +316138,7 @@
      },
      "formatLabel": "50 × 100 см · 3,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-bf858d3dd70c3b2d5cdb177e-or.webp"
+      "/img/crops/20261112-bf858d3dd70c3b2d5cdb177e-or.webp"
      ],
      "price": {
       "amount": 78,
@@ -316204,7 +316203,7 @@
      },
      "formatLabel": "100 × 300 см · 5,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-540be0cc886aa3776f7c3a23-or.webp"
+      "/img/crops/20261112-540be0cc886aa3776f7c3a23-or.webp"
      ],
      "price": {
       "amount": 93,
@@ -316269,7 +316268,7 @@
      },
      "formatLabel": "100 × 300 см · 3,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-6abd8021342ceb19fce8d79e-or.webp"
+      "/img/crops/20261112-6abd8021342ceb19fce8d79e-or.webp"
      ],
      "price": {
       "amount": 78,
@@ -316334,7 +316333,7 @@
      },
      "formatLabel": "100 × 100 см · 5,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-9af39673ab58a6389799ae8b-or.webp"
+      "/img/crops/20261113-9af39673ab58a6389799ae8b-or.webp"
      ],
      "price": {
       "amount": 93,
@@ -316399,7 +316398,7 @@
      },
      "formatLabel": "100 × 100 см · 3,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-c76aae9d957907b09efd5eff-or.webp"
+      "/img/crops/20261113-c76aae9d957907b09efd5eff-or.webp"
      ],
      "price": {
       "amount": 78,
@@ -317882,7 +317881,7 @@
      },
      "formatLabel": "30 × 30 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-f2cbfbb2c3bc54ee1eb15c75-or.webp"
+      "/img/crops/20261112-f2cbfbb2c3bc54ee1eb15c75-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -317939,7 +317938,7 @@
      },
      "formatLabel": "30 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-29a27b0d0a0b776de2873a5c-or.webp"
+      "/img/crops/20261112-29a27b0d0a0b776de2873a5c-or.webp"
      ],
      "price": {
       "amount": 29,
@@ -318004,7 +318003,7 @@
      },
      "formatLabel": "60 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-6b2103432c6b47cb997d8eb1-or.webp"
+      "/img/crops/20261112-6b2103432c6b47cb997d8eb1-or.webp"
      ],
      "price": {
       "amount": 32,
@@ -318135,7 +318134,7 @@
      },
      "formatLabel": "60 × 120 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-014b4e670c91ce53ddd27aec-or.webp"
+      "/img/crops/20261113-014b4e670c91ce53ddd27aec-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -318200,7 +318199,7 @@
      },
      "formatLabel": "90 × 90 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-879597ede08fdcb6b6a21ccd-or.webp"
+      "/img/crops/20261113-879597ede08fdcb6b6a21ccd-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -318331,7 +318330,7 @@
      },
      "formatLabel": "30 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-e48b659ef4c64240048eab76-or.webp"
+      "/img/crops/20261113-e48b659ef4c64240048eab76-or.webp"
      ],
      "price": {
       "amount": 29,
@@ -318462,7 +318461,7 @@
      },
      "formatLabel": "60 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-c0a458e884832a89cd56fddc-or.webp"
+      "/img/crops/20261113-c0a458e884832a89cd56fddc-or.webp"
      ],
      "price": {
       "amount": 32,
@@ -318593,7 +318592,7 @@
      },
      "formatLabel": "60 × 120 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-d5f55dd7427018a273404fa1-or.webp"
+      "/img/crops/20261113-d5f55dd7427018a273404fa1-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -318658,7 +318657,7 @@
      },
      "formatLabel": "90 × 90 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-7c8843055da69fe293297c49-or.webp"
+      "/img/crops/20261113-7c8843055da69fe293297c49-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -318723,7 +318722,7 @@
      },
      "formatLabel": "30 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-ea19fd14be0449f1142055eb-or.webp"
+      "/img/crops/20261112-ea19fd14be0449f1142055eb-or.webp"
      ],
      "price": {
       "amount": 29,
@@ -318854,7 +318853,7 @@
      },
      "formatLabel": "60 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-f7c6253918c21089e45f5d37-or.webp"
+      "/img/crops/20261112-f7c6253918c21089e45f5d37-or.webp"
      ],
      "price": {
       "amount": 32,
@@ -318919,7 +318918,7 @@
      },
      "formatLabel": "60 × 120 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-e85625261f342b1b66bc3048-or.webp"
+      "/img/crops/20261112-e85625261f342b1b66bc3048-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -318984,7 +318983,7 @@
      },
      "formatLabel": "30 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-9a0cc4dd27900893e0f2b9e6-or.webp"
+      "/img/crops/20261112-9a0cc4dd27900893e0f2b9e6-or.webp"
      ],
      "price": {
       "amount": 29,
@@ -319115,7 +319114,7 @@
      },
      "formatLabel": "60 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-097ccf5ae98692eab6ea360a-or.webp"
+      "/img/crops/20261112-097ccf5ae98692eab6ea360a-or.webp"
      ],
      "price": {
       "amount": 32,
@@ -319180,7 +319179,7 @@
      },
      "formatLabel": "60 × 120 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-7fcff528345f878a7906ac2a-or.webp"
+      "/img/crops/20261113-7fcff528345f878a7906ac2a-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -319433,7 +319432,7 @@
      },
      "formatLabel": "60 × 120 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-920555761cbdaccc30b0547c-or.webp"
+      "/img/crops/20261112-920555761cbdaccc30b0547c-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -319556,7 +319555,7 @@
      },
      "formatLabel": "30 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-5c1d268f392624ed8ef60948-or.webp"
+      "/img/crops/20261112-5c1d268f392624ed8ef60948-or.webp"
      ],
      "price": {
       "amount": 29,
@@ -319621,7 +319620,7 @@
      },
      "formatLabel": "60 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-b499dc8296f7aa5165851adf-or.webp"
+      "/img/crops/20261112-b499dc8296f7aa5165851adf-or.webp"
      ],
      "price": {
       "amount": 32,
@@ -319686,7 +319685,7 @@
      },
      "formatLabel": "60 × 120 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-cebb7253e05cd2c65a3317db-or.webp"
+      "/img/crops/20261112-cebb7253e05cd2c65a3317db-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -319751,7 +319750,7 @@
      },
      "formatLabel": "90 × 90 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-139237a39aa51c4826ece2b8-or.webp"
+      "/img/crops/20261113-139237a39aa51c4826ece2b8-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -319816,7 +319815,7 @@
      },
      "formatLabel": "30 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-614a67e7416b09b8e9f396e9-or.webp"
+      "/img/crops/20261113-614a67e7416b09b8e9f396e9-or.webp"
      ],
      "price": {
       "amount": 29,
@@ -319881,7 +319880,7 @@
      },
      "formatLabel": "60 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-eef0275ef719c9b7532bcf19-or.webp"
+      "/img/crops/20261113-eef0275ef719c9b7532bcf19-or.webp"
      ],
      "price": {
       "amount": 32,
@@ -320012,7 +320011,7 @@
      },
      "formatLabel": "60 × 120 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-763963acec5cab6a66e25e5c-or.webp"
+      "/img/crops/20261113-763963acec5cab6a66e25e5c-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -320077,7 +320076,7 @@
      },
      "formatLabel": "90 × 90 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-fbf2053c956e028e0e18f1b0-or.webp"
+      "/img/crops/20261113-fbf2053c956e028e0e18f1b0-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -320142,7 +320141,7 @@
      },
      "formatLabel": "120 × 120 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-9e383e59a4e6189657791a63-or.webp"
+      "/img/crops/20261113-9e383e59a4e6189657791a63-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -320257,7 +320256,7 @@
      },
      "formatLabel": "30 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-738c788b0b2700639a10a542-or.webp"
+      "/img/crops/20261112-738c788b0b2700639a10a542-or.webp"
      ],
      "price": {
       "amount": 29,
@@ -320388,7 +320387,7 @@
      },
      "formatLabel": "60 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-2ca24a110f0bf0af0627c424-or.webp"
+      "/img/crops/20261113-2ca24a110f0bf0af0627c424-or.webp"
      ],
      "price": {
       "amount": 32,
@@ -320519,7 +320518,7 @@
      },
      "formatLabel": "60 × 120 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-d0cb07e3275558d721bfcb2c-or.webp"
+      "/img/crops/20261113-d0cb07e3275558d721bfcb2c-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -320584,7 +320583,7 @@
      },
      "formatLabel": "90 × 90 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-af0f8eac189272faad8d8150-or.webp"
+      "/img/crops/20261112-af0f8eac189272faad8d8150-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -320707,7 +320706,7 @@
      },
      "formatLabel": "30 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-1e168335a74d26101b382294-or.webp"
+      "/img/crops/20261112-1e168335a74d26101b382294-or.webp"
      ],
      "price": {
       "amount": 29,
@@ -320838,7 +320837,7 @@
      },
      "formatLabel": "60 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-c4e5c19db418b2b1ae870d03-or.webp"
+      "/img/crops/20261112-c4e5c19db418b2b1ae870d03-or.webp"
      ],
      "price": {
       "amount": 32,
@@ -320969,7 +320968,7 @@
      },
      "formatLabel": "60 × 120 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-8e611d3c5047208c8dc5c2b6-or.webp"
+      "/img/crops/20261113-8e611d3c5047208c8dc5c2b6-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -321034,7 +321033,7 @@
      },
      "formatLabel": "90 × 90 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-a2585eef91b90132cfa23fe1-or.webp"
+      "/img/crops/20261113-a2585eef91b90132cfa23fe1-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -321099,7 +321098,7 @@
      },
      "formatLabel": "30 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-43bf504673df2af7c7044cf7-or.webp"
+      "/img/crops/20261113-43bf504673df2af7c7044cf7-or.webp"
      ],
      "price": {
       "amount": 29,
@@ -321230,7 +321229,7 @@
      },
      "formatLabel": "60 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-4f0f4fc4e3382b2ece339153-or.webp"
+      "/img/crops/20261113-4f0f4fc4e3382b2ece339153-or.webp"
      ],
      "price": {
       "amount": 32,
@@ -321295,7 +321294,7 @@
      },
      "formatLabel": "60 × 120 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-b7a9556e47675898fd52e499-or.webp"
+      "/img/crops/20261113-b7a9556e47675898fd52e499-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -321360,7 +321359,7 @@
      },
      "formatLabel": "90 × 90 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-b074172168b4b5f9ae51e154-or.webp"
+      "/img/crops/20261113-b074172168b4b5f9ae51e154-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -321425,7 +321424,7 @@
      },
      "formatLabel": "120 × 120 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-761cedd17c5dbd78084fb1a3-or.webp"
+      "/img/crops/20261113-761cedd17c5dbd78084fb1a3-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -321548,7 +321547,7 @@
      },
      "formatLabel": "30 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-52d1b586c2be40d70c1dcd35-or.webp"
+      "/img/crops/20261112-52d1b586c2be40d70c1dcd35-or.webp"
      ],
      "price": {
       "amount": 29,
@@ -321678,7 +321677,7 @@
      },
      "formatLabel": "60 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-d4b1a698d766be631876e891-or.webp"
+      "/img/crops/20261113-d4b1a698d766be631876e891-or.webp"
      ],
      "price": {
       "amount": 32,
@@ -321743,7 +321742,7 @@
      },
      "formatLabel": "60 × 120 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-c51b130c1b9739568b1486e4-or.webp"
+      "/img/crops/20261112-c51b130c1b9739568b1486e4-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -321808,7 +321807,7 @@
      },
      "formatLabel": "90 × 90 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-9cf37c0016700e01180af168-or.webp"
+      "/img/crops/20261113-9cf37c0016700e01180af168-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -321871,7 +321870,7 @@
      },
      "formatLabel": "8 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-377acf4dc2eaf54b322f5127-or.webp"
+      "/img/crops/20261113-377acf4dc2eaf54b322f5127-or.webp"
      ],
      "price": {
       "amount": 61,
@@ -321936,7 +321935,7 @@
      },
      "formatLabel": "10 × 10 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-7a85a8ae90ca713e0453f03e-or.webp"
+      "/img/crops/20261113-7a85a8ae90ca713e0453f03e-or.webp"
      ],
      "price": {
       "amount": 68,
@@ -322001,7 +322000,7 @@
      },
      "formatLabel": "30 × 60 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-c567847f1e00914216d50f06-or.webp"
+      "/img/crops/20261113-c567847f1e00914216d50f06-or.webp"
      ],
      "price": {
       "amount": 38,
@@ -322066,7 +322065,7 @@
      },
      "formatLabel": "20 × 100 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-0efd4b7fea7a03589227df19-or.webp"
+      "/img/crops/20261112-0efd4b7fea7a03589227df19-or.webp"
      ],
      "price": {
       "amount": 31,
@@ -322131,7 +322130,7 @@
      },
      "formatLabel": "25 × 150 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-f41896a6552959da04fd617d-or.webp"
+      "/img/crops/20261112-f41896a6552959da04fd617d-or.webp"
      ],
      "price": {
       "amount": 45,
@@ -322327,7 +322326,7 @@
      },
      "formatLabel": "60 × 90 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-0c24097bf39a6cd17557dae7-or.webp"
+      "/img/crops/20261113-0c24097bf39a6cd17557dae7-or.webp"
      ],
      "price": {
       "amount": 68,
@@ -322392,7 +322391,7 @@
      },
      "formatLabel": "100 × 100 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-5b6fb409800f773dada10d0b-or.webp"
+      "/img/crops/20261113-5b6fb409800f773dada10d0b-or.webp"
      ],
      "price": {
       "amount": 45,
@@ -322457,7 +322456,7 @@
      },
      "formatLabel": "60 × 60 см · 7 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-cd098217a79a6ab285893c5d-or.webp"
+      "/img/crops/20261113-cd098217a79a6ab285893c5d-or.webp"
      ],
      "price": {
       "amount": 29,
@@ -322522,7 +322521,7 @@
      },
      "formatLabel": "60 × 120 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-d8407e5ba7fdae761d06677a-or.webp"
+      "/img/crops/20261113-d8407e5ba7fdae761d06677a-or.webp"
      ],
      "price": {
       "amount": 32,
@@ -322783,7 +322782,7 @@
      },
      "formatLabel": "45 × 120 см · 9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-a86a9a379631cced1533f986-or.webp"
+      "/img/crops/20261112-a86a9a379631cced1533f986-or.webp"
      ],
      "price": {
       "amount": 38,
@@ -322848,7 +322847,7 @@
      },
      "formatLabel": "30 × 60 см · 7 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-10bfd23b18ee2edd82484fcc-or.webp"
+      "/img/crops/20261112-10bfd23b18ee2edd82484fcc-or.webp"
      ],
      "price": {
       "amount": 35,
@@ -322913,7 +322912,7 @@
      },
      "formatLabel": "60 × 60 см · 7 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-d027c16f9f08ffd0c1b00c0d-or.webp"
+      "/img/crops/20261112-d027c16f9f08ffd0c1b00c0d-or.webp"
      ],
      "price": {
       "amount": 35,
@@ -322978,7 +322977,7 @@
      },
      "formatLabel": "80 × 80 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-630cabb0b1d48b381c739264-or.webp"
+      "/img/crops/20261112-630cabb0b1d48b381c739264-or.webp"
      ],
      "price": {
       "amount": 38,
@@ -323043,7 +323042,7 @@
      },
      "formatLabel": "100 × 100 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-2c7cd3c918b31f5836d3f5fa-or.webp"
+      "/img/crops/20261112-2c7cd3c918b31f5836d3f5fa-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -323100,7 +323099,7 @@
      },
      "formatLabel": "35 × 70 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-eec5037c18d13db8be20ee35-or.webp"
+      "/img/crops/20261112-eec5037c18d13db8be20ee35-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -323157,7 +323156,7 @@
      },
      "formatLabel": "35 × 100 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-d651c2e3646a30e540b30623-or.webp"
+      "/img/crops/20261112-d651c2e3646a30e540b30623-or.webp"
      ],
      "price": {
       "amount": 35,
@@ -323222,7 +323221,7 @@
      },
      "formatLabel": "60 × 60 см · 7 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-e316c978b5a9c415b4b56c9f-or.webp"
+      "/img/crops/20261112-e316c978b5a9c415b4b56c9f-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -323279,7 +323278,7 @@
      },
      "formatLabel": "60 × 60 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-7c3fa544589b4ad35e6b7912-or.webp"
+      "/img/crops/20261112-7c3fa544589b4ad35e6b7912-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -323336,7 +323335,7 @@
      },
      "formatLabel": "80 × 80 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-e16003d61dcd7e2510f7c99e-or.webp"
+      "/img/crops/20261112-e16003d61dcd7e2510f7c99e-or.webp"
      ],
      "price": {
       "amount": 39,
@@ -323401,7 +323400,7 @@
      },
      "formatLabel": "79 × 79 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-9d82a94706ead8faff7ab0ce-or.webp"
+      "/img/crops/20261112-9d82a94706ead8faff7ab0ce-or.webp"
      ],
      "price": {
       "amount": 39,
@@ -323466,7 +323465,7 @@
      },
      "formatLabel": "35 × 70 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-e5860e227c40f217acb2cc48-or.webp"
+      "/img/crops/20261112-e5860e227c40f217acb2cc48-or.webp"
      ],
      "price": {
       "amount": 32,
@@ -323531,7 +323530,7 @@
      },
      "formatLabel": "35 × 100 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-cec1819a6fd7810121433bd9-or.webp"
+      "/img/crops/20261112-cec1819a6fd7810121433bd9-or.webp"
      ],
      "price": {
       "amount": 35,
@@ -323596,7 +323595,7 @@
      },
      "formatLabel": "45 × 119 см · 9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-cac0c055226b4a3f098da420-or.webp"
+      "/img/crops/20261113-cac0c055226b4a3f098da420-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -323661,7 +323660,7 @@
      },
      "formatLabel": "60 × 60 см · 7 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-ddb15c1460eabb3645770cc8-or.webp"
+      "/img/crops/20261112-ddb15c1460eabb3645770cc8-or.webp"
      ],
      "price": {
       "amount": 34,
@@ -323791,7 +323790,7 @@
      },
      "formatLabel": "35 × 100 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-8b7740be5f455946559d31aa-or.webp"
+      "/img/crops/20261113-8b7740be5f455946559d31aa-or.webp"
      ],
      "price": {
       "amount": 35,
@@ -324176,7 +324175,7 @@
      },
      "formatLabel": "60 × 60 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-37e18820a1e205669db122a3-or.webp"
+      "/img/crops/20261112-37e18820a1e205669db122a3-or.webp"
      ],
      "price": {
       "amount": 38,
@@ -324241,7 +324240,7 @@
      },
      "formatLabel": "79 × 79 см · 8,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-2409f546690e252d82ec66de-or.webp"
+      "/img/crops/20261112-2409f546690e252d82ec66de-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -324298,7 +324297,7 @@
      },
      "formatLabel": "35 × 70 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-9ccb0866a4e4a669786622f9-or.webp"
+      "/img/crops/20261112-9ccb0866a4e4a669786622f9-or.webp"
      ],
      "price": {
       "amount": 32,
@@ -324363,7 +324362,7 @@
      },
      "formatLabel": "35 × 100 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-77de3108d43e5f9690875a0f-or.webp"
+      "/img/crops/20261112-77de3108d43e5f9690875a0f-or.webp"
      ],
      "price": {
       "amount": 35,
@@ -324428,7 +324427,7 @@
      },
      "formatLabel": "45 × 119 см · 9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-c03408ac0bdb9dbdc013106e-or.webp"
+      "/img/crops/20261113-c03408ac0bdb9dbdc013106e-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -324558,7 +324557,7 @@
      },
      "formatLabel": "80 × 80 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-19d1d1fcf5fc902527b98139-or.webp"
+      "/img/crops/20261112-19d1d1fcf5fc902527b98139-or.webp"
      ],
      "price": {
       "amount": 39,
@@ -324623,7 +324622,7 @@
      },
      "formatLabel": "60 × 60 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-9c3d590983a43c0feb2caf0e-or.webp"
+      "/img/crops/20261112-9c3d590983a43c0feb2caf0e-or.webp"
      ],
      "price": {
       "amount": 48,
@@ -324753,7 +324752,7 @@
      },
      "formatLabel": "35 × 100 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-d54a823f2e57c86d0b6807f3-or.webp"
+      "/img/crops/20261112-d54a823f2e57c86d0b6807f3-or.webp"
      ],
      "price": {
       "amount": 35,
@@ -324818,7 +324817,7 @@
      },
      "formatLabel": "45 × 119 см · 9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-e43b41f26e138f4f372ffabf-or.webp"
+      "/img/crops/20261112-e43b41f26e138f4f372ffabf-or.webp"
      ],
      "price": {
       "amount": 39,
@@ -324883,7 +324882,7 @@
      },
      "formatLabel": "60 × 60 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-c2d34c0aa5d5d45af3b90381-or.webp"
+      "/img/crops/20261112-c2d34c0aa5d5d45af3b90381-or.webp"
      ],
      "price": {
       "amount": 35,
@@ -324948,7 +324947,7 @@
      },
      "formatLabel": "60 × 60 см · 7 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-7f19eccf90c9a7aeaf484980-or.webp"
+      "/img/crops/20261112-7f19eccf90c9a7aeaf484980-or.webp"
      ],
      "price": {
       "amount": 35,
@@ -325013,7 +325012,7 @@
      },
      "formatLabel": "30 × 60 см · 7 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-4d7ede5fc338e362e20a042d-or.webp"
+      "/img/crops/20261112-4d7ede5fc338e362e20a042d-or.webp"
      ],
      "price": {
       "amount": 31,
@@ -325078,7 +325077,7 @@
      },
      "formatLabel": "35 × 100 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-109f19b543c9e6686c079331-or.webp"
+      "/img/crops/20261113-109f19b543c9e6686c079331-or.webp"
      ],
      "price": {
       "amount": 35,
@@ -325143,7 +325142,7 @@
      },
      "formatLabel": "45 × 120 см · 9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-209d3063b436b9871b30b3c1-or.webp"
+      "/img/crops/20261113-209d3063b436b9871b30b3c1-or.webp"
      ],
      "price": {
       "amount": 38,
@@ -325208,7 +325207,7 @@
      },
      "formatLabel": "80 × 80 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-d348dbd47d97d17ef7da6df3-or.webp"
+      "/img/crops/20261113-d348dbd47d97d17ef7da6df3-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -325265,7 +325264,7 @@
      },
      "formatLabel": "30 × 60 см · 7 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-bb7559e19112b7937e3c196f-or.webp"
+      "/img/crops/20261112-bb7559e19112b7937e3c196f-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -325322,7 +325321,7 @@
      },
      "formatLabel": "60 × 60 см · 7 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-43982ffd0d2586849d76dac1-or.webp"
+      "/img/crops/20261112-43982ffd0d2586849d76dac1-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -325379,7 +325378,7 @@
      },
      "formatLabel": "80 × 80 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-bad9181e56476919a279a90b-or.webp"
+      "/img/crops/20261113-bad9181e56476919a279a90b-or.webp"
      ],
      "price": {
       "amount": 32,
@@ -325444,7 +325443,7 @@
      },
      "formatLabel": "100 × 100 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-9ba94dbc720fd883a1fefc08-or.webp"
+      "/img/crops/20261112-9ba94dbc720fd883a1fefc08-or.webp"
      ],
      "price": {
       "amount": 42,
@@ -325509,7 +325508,7 @@
      },
      "formatLabel": "60 × 60 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-4d9117c06b2200945c656b1a-or.webp"
+      "/img/crops/20261113-4d9117c06b2200945c656b1a-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -325566,7 +325565,7 @@
      },
      "formatLabel": "100 × 100 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-e42b29c6c887571b4165c64d-or.webp"
+      "/img/crops/20261113-e42b29c6c887571b4165c64d-or.webp"
      ],
      "price": null,
      "oldPrice": null,
@@ -325623,7 +325622,7 @@
      },
      "formatLabel": "60 × 60 см · 7 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-99e2d7907561a713f8f3ed86-or.webp"
+      "/img/crops/20261113-99e2d7907561a713f8f3ed86-or.webp"
      ],
      "price": {
       "amount": 31,
@@ -325688,7 +325687,7 @@
      },
      "formatLabel": "100 × 100 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-d608484e83caf714b4e37410-or.webp"
+      "/img/crops/20261113-d608484e83caf714b4e37410-or.webp"
      ],
      "price": {
       "amount": 39,
@@ -325753,7 +325752,7 @@
      },
      "formatLabel": "30 × 60 см · 7 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-cc1740d1d33524bd25c31eee-or.webp"
+      "/img/crops/20261113-cc1740d1d33524bd25c31eee-or.webp"
      ],
      "price": {
       "amount": 31,
@@ -325818,7 +325817,7 @@
      },
      "formatLabel": "35 × 100 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-101b0f59485b925aa56c9bcf-or.webp"
+      "/img/crops/20261113-101b0f59485b925aa56c9bcf-or.webp"
      ],
      "price": {
       "amount": 33,
@@ -325940,7 +325939,7 @@
      },
      "formatLabel": "20 × 100 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-ae5b0f5975e566e9e9c8a5aa-or.webp"
+      "/img/crops/20261112-ae5b0f5975e566e9e9c8a5aa-or.webp"
      ],
      "price": {
       "amount": 31,
@@ -326005,7 +326004,7 @@
      },
      "formatLabel": "25 × 150 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-9773ad3b03cbc434565c85e0-or.webp"
+      "/img/crops/20261112-9773ad3b03cbc434565c85e0-or.webp"
      ],
      "price": {
       "amount": 52,
@@ -326070,7 +326069,7 @@
      },
      "formatLabel": "60 × 90 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-d30639d3328db464768fa671-or.webp"
+      "/img/crops/20261113-d30639d3328db464768fa671-or.webp"
      ],
      "price": {
       "amount": 83,
@@ -326135,7 +326134,7 @@
      },
      "formatLabel": "60 × 60 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-a982395b17194f733e08519f-or.webp"
+      "/img/crops/20261113-a982395b17194f733e08519f-or.webp"
      ],
      "price": {
       "amount": 65,
@@ -326330,7 +326329,7 @@
      },
      "formatLabel": "35 × 100 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-95ff08614180e6b7079e888d-or.webp"
+      "/img/crops/20261112-95ff08614180e6b7079e888d-or.webp"
      ],
      "price": {
       "amount": 35,
@@ -326460,7 +326459,7 @@
      },
      "formatLabel": "35 × 100 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-bda435f5c7a66a2198e2f843-or.webp"
+      "/img/crops/20261112-bda435f5c7a66a2198e2f843-or.webp"
      ],
      "price": {
       "amount": 36,
@@ -326525,7 +326524,7 @@
      },
      "formatLabel": "45 × 120 см · 9,5 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-d6d32d311c51bb38bb3d7758-or.webp"
+      "/img/crops/20261112-d6d32d311c51bb38bb3d7758-or.webp"
      ],
      "price": {
       "amount": 39,
@@ -326655,7 +326654,7 @@
      },
      "formatLabel": "60 × 60 см · 7 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-83fa560e8f4e30d7e1dab929-or.webp"
+      "/img/crops/20261112-83fa560e8f4e30d7e1dab929-or.webp"
      ],
      "price": {
       "amount": 32,
@@ -326785,7 +326784,7 @@
      },
      "formatLabel": "30 × 60 см · 7 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-84dd9b8486b9a4f30cd0abb8-or.webp"
+      "/img/crops/20261112-84dd9b8486b9a4f30cd0abb8-or.webp"
      ],
      "price": {
       "amount": 32,
@@ -326850,7 +326849,7 @@
      },
      "formatLabel": "35 × 100 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-8525ae659a76d9e547c874f7-or.webp"
+      "/img/crops/20261112-8525ae659a76d9e547c874f7-or.webp"
      ],
      "price": {
       "amount": 36,
@@ -326980,7 +326979,7 @@
      },
      "formatLabel": "30 × 60 см · 7 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-ed05cecab370c7ee37e44650-or.webp"
+      "/img/crops/20261112-ed05cecab370c7ee37e44650-or.webp"
      ],
      "price": {
       "amount": 34,
@@ -327110,7 +327109,7 @@
      },
      "formatLabel": "80 × 80 см · 8 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-74d8c7af359cac88e4670eeb-or.webp"
+      "/img/crops/20261112-74d8c7af359cac88e4670eeb-or.webp"
      ],
      "price": {
       "amount": 36,
@@ -329081,7 +329080,7 @@
      },
      "formatLabel": "60 × 120 см · 20 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-4954d6c7f5497fb3c760c498-or.webp"
+      "/img/crops/20261113-4954d6c7f5497fb3c760c498-or.webp"
      ],
      "price": {
       "amount": 72,
@@ -329146,7 +329145,7 @@
      },
      "formatLabel": "20 × 20 см · 12 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-db71040dddf95b23828ac4cc-or.webp"
+      "/img/crops/20261112-db71040dddf95b23828ac4cc-or.webp"
      ],
      "price": {
       "amount": 49,
@@ -329209,7 +329208,7 @@
      },
      "formatLabel": "12 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-634d3b93a210525f4af004f5-or.webp"
+      "/img/crops/20261113-634d3b93a210525f4af004f5-or.webp"
      ],
      "price": {
       "amount": 49,
@@ -329272,7 +329271,7 @@
      },
      "formatLabel": "12 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-a9a4ed2e7b50a331bc9a5cdc-or.webp"
+      "/img/crops/20261112-a9a4ed2e7b50a331bc9a5cdc-or.webp"
      ],
      "price": {
       "amount": 49,
@@ -329337,7 +329336,7 @@
      },
      "formatLabel": "30 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-de919968c3ac9f6c2f8ea868-or.webp"
+      "/img/crops/20261112-de919968c3ac9f6c2f8ea868-or.webp"
      ],
      "price": {
       "amount": 42,
@@ -329402,7 +329401,7 @@
      },
      "formatLabel": "60 × 60 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261112-67479caaf4eac00b56adfd9d-or.webp"
+      "/img/crops/20261112-67479caaf4eac00b56adfd9d-or.webp"
      ],
      "price": {
       "amount": 42,
@@ -329467,7 +329466,7 @@
      },
      "formatLabel": "60 × 120 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-25462c2c3724ea166cde2afe-or.webp"
+      "/img/crops/20261113-25462c2c3724ea166cde2afe-or.webp"
      ],
      "price": {
       "amount": 48,
@@ -332385,7 +332384,7 @@
      },
      "formatLabel": "9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-a662ce71a2fc84e1149d52f9-or.webp"
+      "/img/crops/20261113-a662ce71a2fc84e1149d52f9-or.webp"
      ],
      "price": {
       "amount": 41,
@@ -332450,7 +332449,7 @@
      },
      "formatLabel": "20 × 41 см · 9 мм",
      "images": [
-      "https://m2-bg.com/img/20261113-055733275b008c1787f613c8-or.webp"
+      "/img/crops/20261113-055733275b008c1787f613c8-or.webp"
      ],
      "price": {
       "amount": 41,

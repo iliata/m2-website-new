@@ -46,7 +46,12 @@ const PLACE = {
 /** Холът „lounge“: апликът на лявата стена (част от кадъра) и чиста стена до него */
 const SCONCE = { box: [0.17, 0.11, 0.235, 0.21], wall: [0.1, 0.3] };
 /** Снимката „door“: светещият аплик под тавана (рамка, стъклото на лявата лампа, чиста стена под него), части от кадъра */
-const LAMP = { box: [0.43, 0, 0.67, 0.2], globe: [0.505, 0.045], wall: [0.56, 0.3], bulb: [0.507, 0.058] };
+const LAMP = { box: [0.43, 0, 0.67, 0.2], globe: [0.505, 0.045], wall: [0.56, 0.3], bulb: [0.507, 0.058], area: [0.43, 0, 0.58, 0.14] };
+/**
+ * Стъкленото кълбо на лявата лампа (px при ширина 1600): център и радиус. Около крушката не се гледа (тя остава и
+ * без абажура). corr/energy: най-малките съвпадение и сила на шарката в стъклото спрямо снимката (изтрит абажур: съвпадение ~0)
+ */
+const SHADE = { center: [811, 62], r: 40, bulbClear: 32, corr: 0.15, energy: 0.2 };
 /** Холът от снимката „lounge“: място върху дивана, върху раирания стол и върху свободния под (части от кадъра) */
 const LOUNGE = { sofa: [0.2, 0.55], chair: [0.56, 0.66], floor: [0.3, 0.93] };
 
@@ -368,6 +373,7 @@ async function ownPhotoFlow(view, photos) {
       } else assert.ok(dist(before[0], after[0]) > 4, "подът не е сменен");
       const sconce = name === "lounge" ? await s.pixels(SCONCE.box) : null;
       const wallBefore = name === "lounge" ? await s.sample([SCONCE.wall]) : null;
+      const lampBefore = name === "door" ? await s.pixels(LAMP.area) : null;
       await s.pick("Стени", name === "phone" ? 2 : 0);
       await s.shot(`12-${name}-wall`);
       if (name === "door") {
@@ -380,7 +386,7 @@ async function ownPhotoFlow(view, photos) {
         // на шарката на стената. Близо до крушката яркостта по пръстена е почти еднаква (без петна от старата стена),
         // и пада плавно навън (без ръб)
         const W = await page.locator(".vz-canvas").evaluate((c) => c.width), H = await page.locator(".vz-canvas").evaluate((c) => c.height);
-        const area = [0.43, 0, 0.58, 0.14];
+        const area = LAMP.area;
         const px = await s.pixels(area);
         const x0 = Math.round(area[0] * W), bw = Math.round(area[2] * W) - x0, bh = px.length / 4 / bw;
         const at = (x, y) => {
@@ -406,11 +412,35 @@ async function ownPhotoFlow(view, photos) {
         });
         assert.ok(rings[0].cv < 0.08, `сиянието е на петна: по пръстена около крушката яркостта се мени с ${(rings[0].cv * 100).toFixed(1)} %`);
         assert.ok(rings[0].m > rings[1].m && rings[1].m > rings[2].m, `сиянието не намалява плавно навън: ${rings.map((r) => r.m.toFixed(0)).join(", ")}`);
+        // стъкленият абажур не е изтрит: дребната шарка в кълбото (гравюра, ръб, отблясъци) е същата като на снимката
+        // (корелация на разликата от средното 5×5) и остава поне част от силата ѝ. Ако кълбото стане нова стена,
+        // шарката изчезва (корелация около 0)
+        const hp = (data, x, y) => {
+          let m = 0;
+          for (let dy = -2; dy <= 2; dy++)
+            for (let dx = -2; dx <= 2; dx++) {
+              const X = Math.min(bw - 1, Math.max(0, x + dx)), Y = Math.min(bh - 1, Math.max(0, y + dy)), i = (Y * bw + X) * 4;
+              m += lum([data[i], data[i + 1], data[i + 2]]) / 25;
+            }
+          const i = (y * bw + x) * 4;
+          return lum([data[i], data[i + 1], data[i + 2]]) - m;
+        };
+        let sa = 0, sb = 0, sab = 0, saa = 0, sbb = 0, count = 0;
+        for (let y = 0; y < bh; y++)
+          for (let x = 0; x < bw; x++) {
+            const X = (x0 + x + 0.5) / k, Y = (y + 0.5) / k;
+            if (Math.hypot(X - SHADE.center[0], Y - SHADE.center[1]) > SHADE.r || Math.hypot(X - LAMP.bulb[0] * 1600, Y - LAMP.bulb[1] * 1200) < SHADE.bulbClear) continue;
+            const a = hp(lampBefore, x, y), b = hp(px, x, y);
+            sa += a; sb += b; sab += a * b; saa += a * a; sbb += b * b; count++;
+          }
+        const va = saa / count - (sa / count) ** 2, vb = sbb / count - (sb / count) ** 2;
+        const corr = (sab / count - (sa / count) * (sb / count)) / Math.sqrt(va * vb), energy = Math.sqrt(vb / va);
+        assert.ok(count > 40 && corr > SHADE.corr && energy > SHADE.energy, `абажурът на лампата е изтрит: шарката в стъклото съвпада с ${corr.toFixed(2)}, сила ${energy.toFixed(2)} (${count} точки)`);
         await page.locator(".vz-stage").scrollIntoViewIfNeeded();
         const box = await page.locator(".vz-stage").boundingBox();
         const [u0, v0, u1, v1] = LAMP.box;
         await page.screenshot({ path: `${OUT}/${view}-12-door-lamp.png`, clip: { x: box.x + u0 * box.width, y: box.y + v0 * box.height, width: (u1 - u0) * box.width, height: (v1 - v0) * box.height } });
-        return `сиянието: ${lum(globe).toFixed(0)} срещу стената ${lum(plain).toFixed(0)}; пръстени ${rings.map((r) => `${r.m.toFixed(0)} (±${(r.cv * 100).toFixed(1)} %)`).join(", ")}`;
+        return `сиянието: ${lum(globe).toFixed(0)} срещу стената ${lum(plain).toFixed(0)}; пръстени ${rings.map((r) => `${r.m.toFixed(0)} (±${(r.cv * 100).toFixed(1)} %)`).join(", ")}; абажурът: шарка ${corr.toFixed(2)}, сила ${energy.toFixed(2)}`;
       }
       if (sconce) {
         // аплик на стената: остава същият и рязък пред новата стена, а стената около него е сменена

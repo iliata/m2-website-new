@@ -6,7 +6,7 @@
  * „не знаем“ се брои отделно → „Още N продукта без информация за …“ (допълнение на собственика към решение 3).
  */
 import { slugify } from "@/lib/slug";
-import { FINISH_IDS, type FinishId, finishOf, TILE_SHAPES, type TileShape, tileShapeOf } from "./bath";
+import { FINISH_IDS, type FinishId, finishOf, isShowerPart, TILE_SHAPES, type TileShape, tileShapeOf } from "./bath";
 import { roomFit, roomTier } from "./rooms";
 import { appearance } from "./appearance";
 import type { Price, RoomKey, Series, Tone, Variant } from "./types";
@@ -225,10 +225,13 @@ function softMatches(s: Series, q: CatalogQuery): [UnknownKey, Match][] {
 const hasPhoto = (s: Series) => s.variants.some((v) => v.images.length > 0);
 const isInStock = (s: Series) => s.variants.some((v) => v.availability === "in_stock");
 
-/** „Препоръчани“ (решение 5): снимка + цена + сигурен цвят → на склад → повече цветове. Промоцията не се вдига. */
+/**
+ * „Препоръчани“ (решение 5): снимка + цена + сигурен цвят → основен продукт (частите за монтаж на душа след
+ * него, преглед r5) → на склад → повече цветове. Промоцията не се вдига.
+ */
 export function recommendedRank(s: Series): number[] {
   const complete = hasPhoto(s) && !!s.priceFrom && (s.variants.some((v) => toneOf(v)) || !s.variants.some((v) => v.tone));
-  return [complete ? 0 : 1, isInStock(s) ? 0 : 1, -s.variants.length];
+  return [complete ? 0 : 1, isShowerPart(s) ? 1 : 0, isInStock(s) ? 0 : 1, -s.variants.length];
 }
 
 function compareRecommended(a: Series, b: Series): number {

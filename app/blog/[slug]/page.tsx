@@ -73,7 +73,7 @@ export default async function ArticlePage({ params }: Props) {
           </section>
         )}
 
-        <VisitBand />
+        <VisitBand variant="blog" />
       </main>
       <Footer />
     </>

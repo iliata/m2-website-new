@@ -62,7 +62,7 @@ export default async function ProductsPage() {
           })}
         </section>
 
-        <VisitBand />
+        <VisitBand variant="products" />
       </main>
       <Footer />
     </>

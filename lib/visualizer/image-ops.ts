@@ -885,7 +885,188 @@ function lampGlow(photo: Pixels, masks: RoomMasks, area: LampArea, field: Float3
         if (g > 0.03 && masks.wall[k] >= 128) masks.smooth[k] = 255;
       }
   }
+  lampShade(photo, masks, area, bulbs, field);
 }
+
+/**
+ * Стъкленият абажур около крушката е предмет пред стената, но полупрозрачен: през него прозира старата стена.
+ * Не се изтрива (така лампата губи стъклото си), а остава отпред с частична прозрачност α: новата стена се смесва
+ * със снимката в съотношение (1 − α) : α (маската на стената става 255·(1 − α)).
+ *
+ * Къде е абажурът: от всяка крушка навън по 96 лъча. Стъклото има ясна дребна шарка (гравюра, ръб, отблясъци) или е
+ * много по-светло/по-тъмно от стената със сиянието (A ÷ (1 + (r/R)²)), а гладкото сияние върху стената няма шарка.
+ * Лъчът свършва там, където след ивица без шарка започва чиста стена; тъмните части (рамото) го спират.
+ * Очертанието се изглажда по ъгъла (медиана), затова петнистата гравюра не прави дупки.
+ * α: основа ALPHA_SHADE (тонът на стъклото) плюс колко по-светло или по-тъмно е стъклото от стената със сиянието
+ * (отблясъци и ръб остават почти изцяло), меко към ръба. Шарката на старата стена е под прага на шума и не минава.
+ */
+function lampShade(photo: Pixels, masks: RoomMasks, area: LampArea, bulbs: { x: number; y: number; r: number }[], field: Float32Array) {
+  const { width: W, data } = photo;
+  const { X0, X1, Y0, Y1, core, lumAt, toCell } = area;
+  const bw = X1 - X0, bh = Y1 - Y0, n = bw * bh;
+  if (!bulbs.length || n < 64) return;
+  const lum = new Float32Array(n), wallLum = new Float32Array(n), dark = new Uint8Array(n);
+  for (let y = 0; y < bh; y++)
+    for (let x = 0; x < bw; x++) {
+      const X = X0 + x, Y = Y0 + y, k = Y * W + X, i = y * bw + x;
+      lum[i] = 0.299 * data[k * 4] + 0.587 * data[k * 4 + 1] + 0.114 * data[k * 4 + 2];
+      const [cx, cy] = toCell(X, Y);
+      // стената със сиянието (както е била на снимката, без стъклото), 0..255
+      const g = 0.2126 * field[k * 3] + 0.7152 * field[k * 3 + 1] + 0.0722 * field[k * 3 + 2];
+      wallLum[i] = toSrgb(Math.min(1, toLin(Math.max(1, lumAt(cx, cy))) * (1 + g)));
+      // тъмните части (рамо, чашка) и каквото моделът е видял уверено остават както са
+      dark[i] = lum[i] < lumAt(cx, cy) * 0.8 || masks.front[k] >= 128 || (masks.wall[k] < 40 && lum[i] < core) ? 1 : 0;
+    }
+  // дребната шарка: разликата от средното на съседите (без тъмните), после средно в малко прозорче
+  const local = (src: Float32Array, r: number) => {
+    const out = new Float32Array(n);
+    for (let y = 0; y < bh; y++)
+      for (let x = 0; x < bw; x++) {
+        let s = 0, c = 0;
+        for (let yy = Math.max(0, y - r); yy <= Math.min(bh - 1, y + r); yy++)
+          for (let xx = Math.max(0, x - r); xx <= Math.min(bw - 1, x + r); xx++) {
+            const j = yy * bw + xx;
+            if (dark[j]) continue;
+            s += src[j];
+            c++;
+          }
+        out[y * bw + x] = c ? s / c : 0;
+      }
+    return out;
+  };
+  const mean = local(lum, 2);
+  const hp = new Float32Array(n);
+  for (let i = 0; i < n; i++) hp[i] = dark[i] ? 0 : Math.abs(lum[i] - mean[i]);
+  const detail = local(hp, 3);
+  // колко се отклонява от стената със сиянието (−1..1): стъклото е по-светло (или по-тъмно по ръба)
+  const off = (i: number) => (lum[i] >= wallLum[i] ? (lum[i] - wallLum[i]) / Math.max(1, 255 - wallLum[i]) : (lum[i] - wallLum[i]) / Math.max(1, wallLum[i]));
+  // шумът на чистата стена: далеч от крушките, не тъмно
+  const far: number[] = [], farOff: number[] = [];
+  for (let y = 0; y < bh; y += 2)
+    for (let x = 0; x < bw; x += 2) {
+      const i = y * bw + x;
+      if (dark[i]) continue;
+      if (bulbs.some((b) => Math.hypot(X0 + x - b.x, Y0 + y - b.y) < b.r * 9)) continue;
+      far.push(detail[i]);
+      farOff.push(Math.abs(off(i)));
+    }
+  if (far.length < 40) return;
+  far.sort((p, q) => p - q);
+  farOff.sort((p, q) => p - q);
+  const tDetail = Math.max(1, far[Math.floor(far.length * 0.9)] * 2.2);
+  const tOff = Math.max(0.06, farOff[Math.floor(farOff.length * 0.9)] * 2);
+  const glassy = (i: number) => lum[i] >= core || detail[i] > tDetail || Math.abs(off(i)) > tOff * 2.5;
+  const RAYS = 72;
+  const alpha = new Float32Array(n);
+  for (const bulb of bulbs) {
+    // мрежа по ъгъл и разстояние от крушката: колко от точките във всяка клетка са „стъкло“ и колко са тъмни
+    const rMax = Math.min(bulb.r * 10, Math.max(bw, bh)), dr = Math.max(1, bulb.r * 0.2), bins = Math.ceil(rMax / dr);
+    const all = new Float32Array(RAYS * bins), glass = new Float32Array(RAYS * bins), shadow = new Float32Array(RAYS * bins);
+    for (let y = Math.max(0, Math.floor(bulb.y - rMax) - Y0); y < Math.min(bh, Math.ceil(bulb.y + rMax) - Y0); y++)
+      for (let x = Math.max(0, Math.floor(bulb.x - rMax) - X0); x < Math.min(bw, Math.ceil(bulb.x + rMax) - X0); x++) {
+        const dx = X0 + x + 0.5 - bulb.x, dy = Y0 + y + 0.5 - bulb.y, r = Math.hypot(dx, dy);
+        if (r >= rMax) continue;
+        let t = (Math.atan2(dy, dx) / (2 * Math.PI)) * RAYS;
+        if (t < 0) t += RAYS;
+        const c = (Math.floor(t) % RAYS) * bins + Math.floor(r / dr), i = y * bw + x;
+        all[c]++;
+        if (dark[i]) shadow[c]++;
+        else if (glassy(i)) glass[c]++;
+      }
+    // по всеки лъч (със съседите ±2) навън: докъдето клетките са поне 30 % стъкло, с празнини до 1,5 крушки
+    const edge = new Float32Array(RAYS);
+    let open = 0;
+    const gapBins = Math.ceil((bulb.r * 1.5) / dr);
+    for (let a = 0; a < RAYS; a++) {
+      let last = bulb.r, quiet = 0, closed = false;
+      for (let b = Math.floor(bulb.r / dr); b < bins; b++) {
+        let s = 0, g = 0, d = 0;
+        for (let k = -2; k <= 2; k++)
+          for (let m = -1; m <= 1; m++) {
+            const bb = b + m;
+            if (bb < 0 || bb >= bins) continue;
+            const c = ((a + k + RAYS) % RAYS) * bins + bb;
+            s += all[c]; g += glass[c]; d += shadow[c];
+          }
+        if (!s) break;
+        if (d / s > 0.5 && b * dr > bulb.r * 1.5) { closed = true; break; }
+        if (g / Math.max(1, s - d) >= SHADE_FILL) { last = (b + 1) * dr; quiet = 0; }
+        else if (++quiet > gapBins) { closed = true; break; }
+      }
+      edge[a] = last;
+      if (!closed) open++;
+    }
+    // шарката не свършва никъде наоколо: това е шарка на стената или петна от светлината, не отделен абажур
+    if (open > RAYS / 2) continue;
+    // очертанието: медиана по 13 съседни лъча (без дупки от петнистата гравюра и без игли от светли петна по
+    // стената), после изпъкнала обвивка: абажурите (кълбо, конус, цилиндър) са изпъкнали
+    const med: [number, number][] = [];
+    for (let a = 0; a < RAYS; a++) {
+      const v: number[] = [];
+      for (let d = -6; d <= 6; d++) v.push(edge[(a + d + RAYS) % RAYS]);
+      v.sort((p, q) => p - q);
+      const ang = (2 * Math.PI * (a + 0.5)) / RAYS;
+      med.push([v[6] * Math.cos(ang), v[6] * Math.sin(ang)]);
+    }
+    const hull = convexHull(med);
+    const hullR = new Float32Array(RAYS), outline = new Float32Array(RAYS);
+    for (let a = 0; a < RAYS; a++) {
+      const ang = (2 * Math.PI * (a + 0.5)) / RAYS, ux = Math.cos(ang), uy = Math.sin(ang);
+      let best = 0;
+      for (let j = 0; j < hull.length; j++) {
+        const [px, py] = hull[j], [qx, qy] = hull[(j + 1) % hull.length];
+        // лъчът t·u пресича отсечката p + s·(q − p)
+        const ex = qx - px, ey = qy - py, det = ex * uy - ey * ux;
+        if (Math.abs(det) < 1e-9) continue;
+        const t = (ex * py - ey * px) / det, s = (ux * py - uy * px) / det;
+        if (s >= -1e-6 && s <= 1 + 1e-6 && t > best) best = t;
+      }
+      // ръбът на стъклото е по-слаб от гравюрата и прагът го изпуска: очертанието се разширява с половин крушка
+      hullR[a] = best + bulb.r * 0.5;
+    }
+    // ъглите на обвивката се закръглят леко
+    for (let a = 0; a < RAYS; a++) {
+      let sum = 0;
+      for (let d = -2; d <= 2; d++) sum += hullR[(a + d + RAYS) % RAYS];
+      outline[a] = sum / 5;
+    }
+    const sorted = [...outline].sort((p, q) => p - q);
+    // гола крушка без абажур: очертанието е колкото самата крушка
+    if (sorted[RAYS >> 1] < bulb.r * 1.8) continue;
+    const feather = Math.max(1.5, bulb.r * 0.25);
+    const reach = sorted[RAYS - 1] + feather;
+    for (let y = Math.max(0, Math.floor(bulb.y - reach) - Y0); y < Math.min(bh, Math.ceil(bulb.y + reach) - Y0); y++)
+      for (let x = Math.max(0, Math.floor(bulb.x - reach) - X0); x < Math.min(bw, Math.ceil(bulb.x + reach) - X0); x++) {
+        const i = y * bw + x;
+        if (dark[i]) continue;
+        const dx = X0 + x + 0.5 - bulb.x, dy = Y0 + y + 0.5 - bulb.y, r = Math.hypot(dx, dy);
+        let t = (Math.atan2(dy, dx) / (2 * Math.PI)) * RAYS;
+        if (t < 0) t += RAYS;
+        const a0 = Math.floor(t) % RAYS, a1 = (a0 + 1) % RAYS, f = t - Math.floor(t);
+        const rim = outline[a0] * (1 - f) + outline[a1] * f;
+        const inside = Math.min(1, Math.max(0, (rim + feather * 0.5 - r) / feather));
+        if (inside <= 0) continue;
+        const o = off(i);
+        // светлото стъкло (гравюра, отблясъци) остава почти изцяло; по-тъмното само при ясен ръб (сиянието до крушката
+        // е оценено по-силно, отколкото е зад стъклото, затова малко по-тъмно не значи ръб)
+        const a = Math.min(ALPHA_GLASS_MAX, ALPHA_SHADE + Math.max(0, o - tOff * 0.5) * 1.4 + Math.max(0, -o - 0.25) * 1.2);
+        alpha[i] = Math.max(alpha[i], a * inside * inside * (3 - 2 * inside));
+      }
+  }
+  for (let y = 0; y < bh; y++)
+    for (let x = 0; x < bw; x++) {
+      const i = y * bw + x;
+      if (alpha[i] <= 0) continue;
+      const k = (Y0 + y) * W + X0 + x;
+      masks.wall[k] = Math.min(masks.wall[k], Math.round(255 * (1 - alpha[i])));
+    }
+}
+
+/** Абажурът: колко от стъклото остава винаги (тонът му), и най-много */
+const ALPHA_SHADE = 0.3;
+const ALPHA_GLASS_MAX = 0.92;
+/** Клетка от мрежата около крушката е „стъкло“, ако поне такава част от точките ѝ има шарка или е много по-светла */
+const SHADE_FILL = 0.2;
 
 /** Колко трябва да се различава цветът (от 255) от стената наоколо, за да е „предмет“, а не сянка */
 const ODD_COLOUR = 30;
@@ -905,4 +1086,22 @@ function apart(r: number, g: number, b: number, wr: number, wg: number, wb: numb
     r *= k; g *= k; b *= k;
   }
   return Math.max(Math.abs(r - wr), Math.abs(g - wg), Math.abs(b - wb));
+}
+
+/** Изпъкналата обвивка на точки (монотонна верига), по посока на часовника в координатите на снимката */
+function convexHull(points: [number, number][]): [number, number][] {
+  const p = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (p.length < 3) return p;
+  const cross = (o: [number, number], a: [number, number], b: [number, number]) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lower: [number, number][] = [], upper: [number, number][] = [];
+  for (const q of p) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], q) <= 0) lower.pop();
+    lower.push(q);
+  }
+  for (let i = p.length - 1; i >= 0; i--) {
+    const q = p[i];
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], q) <= 0) upper.pop();
+    upper.push(q);
+  }
+  return [...lower.slice(0, -1), ...upper.slice(0, -1)];
 }

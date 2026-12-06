@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FINISH_IDS, finishGroup, finishOf, tileShapeOf } from "./bath";
+import { FINISH_IDS, finishGroup, finishOf, isShowerPart, tileShapeOf } from "./bath";
 import type { Series, Variant } from "./types";
 
 const v = (format: Variant["format"]): Variant => ({
@@ -83,5 +83,25 @@ describe("tileShapeOf: вид на плочката по истинския ра
 
   it("серия с няколко размера има няколко вида", () => {
     expect(tileShapeOf(s({}, [{ widthMm: 600, lengthMm: 600 }, { widthMm: 600, lengthMm: 1200 }]))?.sort()).toEqual(["kvadratni", "pravoagalni"]);
+  });
+});
+
+describe("isShowerPart", () => {
+  const p = (name: string, categoryId = "cat-340") => isShowerPart({ name, categoryId });
+  it("държачи, рамена, колена и шлаухи за душ са части", () => {
+    expect(p("Държач за душ глава 400мм. A5B0950C00")).toBe(true);
+    expect(p("Право рамо за душ глава Brushed Titanium Black A5B0250NM0")).toBe(true);
+    expect(p("Право рамо за душ глава монтаж на тавана Black Matt A5B0550NB0")).toBe(true);
+    expect(p("Hansgrohe Fixfit Q стенно коляно с окачалка 26887000")).toBe(true);
+    expect(p("Roca Flex шлаух 1.5м , Titanium Black A5B2118CN0")).toBe(true);
+  });
+  it("пита, глава, комплект и хигиенен душ не са части", () => {
+    expect(p("Душ глава Titanium Black 300мм A5B3950CN0")).toBe(false);
+    expect(p("Hansgrohe Raindance Select S душ пита 240mm 2jet с рамо 390mm 26466000")).toBe(false);
+    expect(p("Hansgrohe Croma Select S душ комплект - ръчен душ, окачване 90см, шлаух 160см 26572400")).toBe(false);
+    expect(p("Ideal Standard Idealspray хигиенен душ с шлаух B0924AA")).toBe(false);
+  });
+  it("само в „Душове и душ системи“", () => {
+    expect(p("Roca Tempo държач за тоалетна четка A817036001", "cat-336")).toBe(false);
   });
 });

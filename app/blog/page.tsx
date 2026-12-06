@@ -64,7 +64,7 @@ export default function BlogPage() {
           </ul>
         </section>
 
-        <VisitBand />
+        <VisitBand variant="blog" />
       </main>
       <Footer />
     </>
