@@ -11,17 +11,18 @@ export const frontHero = {
   lead: "Изберете ги тук. Елате да ги усетите на живо.",
   primary: { label: "Посетете шоурума", href: "/shourum" },
   secondary: { label: "Пробвайте в своята стая", href: "/vizualizator" },
-  scrollHint: "Превъртете и сменете пода",
-  /** Кадърът, с който започва стаята */
-  base: { image: "/img/hero/tmp-a.webp", alt: "Светъл хол с дървен под, диван и растение" },
+  scrollHint: "Превъртете и стаята се сменя",
+  /** Кадърът, с който започва стаята. Кадрите се правят от слоевете на примерната стая (docs/ROOMS2.md). */
+  base: { image: "/img/hero/hol-1.webp", alt: "Светъл хол с дървен под, диван, кресло и растение" },
   /**
    * Стъпките: всяка сменя една част от стаята. `variantId` е истински вариант от каталога.
    * `kind` е надписът пред името на продукта.
    */
   steps: [
-    { kind: "Под", variantId: "item-205", image: "/img/hero/tmp-a.webp" },
-    { kind: "Под", variantId: "item-1653", image: "/img/hero/tmp-b.webp" },
-    { kind: "Под", variantId: "item-592", image: "/img/hero/tmp-c.webp" },
+    { kind: "Под", variantId: "item-1652", image: "/img/hero/hol-1.webp" },
+    { kind: "Под", variantId: "item-4039", image: "/img/hero/hol-2.webp" },
+    { kind: "Стена", variantId: "item-2849", image: "/img/hero/hol-3.webp" },
+    { kind: "Врата", variantId: "item-10029", image: "/img/hero/hol-4.webp" },
   ],
   end: {
     title: ["Снимката показва цвета.", "Ръката усеща дървото."],
@@ -60,6 +61,13 @@ export const frontTry = {
   action: { label: "Отворете визуализатора", href: "/vizualizator" },
   hint: "Натиснете мостра и подът се сменя",
   steps: ["Снимайте стаята", "Изберете материалите", "Изпратете запитване за всичко"],
+  /** Подовете в малката проба: истински варианти, кадрите са от същата примерна стая. */
+  floors: [
+    { variantId: "item-1652", image: "/img/try/hol-1652.webp" },
+    { variantId: "item-194", image: "/img/try/hol-194.webp" },
+    { variantId: "item-4108", image: "/img/try/hol-4108.webp" },
+    { variantId: "item-4039", image: "/img/try/hol-4039.webp" },
+  ],
 } as const;
 
 export const frontRooms = {

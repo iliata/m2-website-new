@@ -48,7 +48,7 @@ export const menuPanels: Record<SectionId, MenuPanel> = {
       },
     ],
     feature: {
-      image: "/visualizer/rooms/hol/beauty.jpg",
+      image: "/img/try/hol-1652.webp",
       alt: "Хол с дървен под",
       title: "Вижте пода в своята стая",
       text: "Качете снимка или изберете примерна стая.",

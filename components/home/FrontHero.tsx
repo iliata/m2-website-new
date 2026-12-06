@@ -47,7 +47,7 @@ export function FrontHero({ label, title, lead, primary, secondary, scrollHint, 
       const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
       el.style.setProperty("--p", p.toFixed(4));
       el.toggleAttribute("data-mid", p > 0.12);
-      el.toggleAttribute("data-end", p > 0.9);
+      el.toggleAttribute("data-end", p > 0.86);
     };
     const onScroll = () => { if (active && !frame) frame = requestAnimationFrame(update); };
     const io = new IntersectionObserver(([e]) => { active = e.isIntersecting; if (active) update(); });
@@ -65,7 +65,7 @@ export function FrontHero({ label, title, lead, primary, secondary, scrollHint, 
 
   // Скролът се дели на: увод, по един дял за всяка стъпка, край.
   const n = steps.length;
-  const parts = n + 2;
+  const parts = n + 1.7;
   const seg = 1 / parts;
 
   return (
@@ -74,7 +74,7 @@ export function FrontHero({ label, title, lead, primary, secondary, scrollHint, 
         <div className="fh-stage" aria-hidden="true">
           <Image src={base.image} alt="" fill priority sizes="100vw" quality={72} className="fh-frame" />
           {steps.slice(1).map((s, i) => (
-            <div key={s.image} className="fh-layer" style={{ "--a": ((i + 1.15) * seg).toFixed(4), "--k": (1 / (seg * 0.7)).toFixed(3) } as React.CSSProperties}>
+            <div key={s.image} className="fh-layer" style={{ "--a": ((i + 1.6) * seg).toFixed(4), "--k": (1 / (seg * 0.5)).toFixed(3) } as React.CSSProperties}>
               <Image src={s.image} alt="" fill sizes="100vw" quality={72} loading="lazy" className="fh-frame" />
             </div>
           ))}
@@ -95,7 +95,7 @@ export function FrontHero({ label, title, lead, primary, secondary, scrollHint, 
 
         <ol className="fh-steps">
           {steps.map((s, i) => (
-            <li key={s.href + s.image} className="fh-step" style={{ "--a": ((i + 0.9) * seg).toFixed(4), "--b": ((i + 2.05) * seg).toFixed(4), "--k": (1 / (seg * 0.22)).toFixed(3) } as React.CSSProperties}>
+            <li key={s.href + s.image} className="fh-step" style={{ "--a": ((i === 0 ? 0.9 : i + 0.85) * seg).toFixed(4), "--b": ((i + 1.6) * seg).toFixed(4), "--k": (1 / (seg * 0.22)).toFixed(3) } as React.CSSProperties}>
               <Link prefetch={false} href={s.href} className="fh-chip">
                 <span className="fh-chip-kind">{s.kind}</span>
                 <span className="fh-chip-name">{s.name}</span>
@@ -106,7 +106,7 @@ export function FrontHero({ label, title, lead, primary, secondary, scrollHint, 
           ))}
         </ol>
 
-        <div className="fh-end" style={{ "--a": ((n + 1.05) * seg).toFixed(4), "--k": (1 / (seg * 0.4)).toFixed(3) } as React.CSSProperties}>
+        <div className="fh-end" style={{ "--a": ((n + 0.7) * seg).toFixed(4), "--k": (1 / (seg * 0.4)).toFixed(3) } as React.CSSProperties}>
           <p className="fh-end-title">{end.title.map((line) => <span key={line}>{line}</span>)}</p>
           <p className="fh-end-text">{end.text}</p>
           <div className="fh-actions">
@@ -116,7 +116,7 @@ export function FrontHero({ label, title, lead, primary, secondary, scrollHint, 
         </div>
 
         <div className="fh-rail" aria-hidden="true">
-          {Array.from({ length: parts }, (_, i) => <span key={i} style={{ "--a": (i * seg).toFixed(4), "--k": parts } as React.CSSProperties} />)}
+          {Array.from({ length: n + 2 }, (_, i) => <span key={i} style={{ "--a": (i * seg * (parts / (n + 2))).toFixed(4), "--k": n + 2 } as React.CSSProperties} />)}
         </div>
         <p className="fh-hint" aria-hidden="true"><span className="fh-mouse" />{scrollHint}</p>
       </div>

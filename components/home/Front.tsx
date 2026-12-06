@@ -45,7 +45,6 @@ export async function Front() {
   // Стъпките на първия екран: име, цена и адрес идват от каталога.
   const found = await Promise.all(frontHero.steps.map((s) => catalog.getVariant(s.variantId)));
   const steps: HeroStep[] = [];
-  const floors: TryFloor[] = [];
   frontHero.steps.forEach((s, i) => {
     const hit = found[i];
     if (!hit) return;
@@ -53,7 +52,19 @@ export async function Front() {
     const price = hit.variant.price ? priceText(hit.variant.price) : null;
     const href = seriesHref(hit.series, tree, hit.variant);
     steps.push({ kind: s.kind, name, price, href, image: s.image });
-    if (s.kind === "Под") floors.push({ id: hit.variant.id, name, price, href, room: s.image, swatch: hit.variant.images[0] ?? null });
+  });
+  const tried = await Promise.all(frontTry.floors.map((f) => catalog.getVariant(f.variantId)));
+  const floors: TryFloor[] = frontTry.floors.flatMap((f, i) => {
+    const hit = tried[i];
+    if (!hit) return [];
+    return [{
+      id: hit.variant.id,
+      name: variantName(hit.series, hit.variant),
+      price: hit.variant.price ? priceText(hit.variant.price) : null,
+      href: seriesHref(hit.series, tree, hit.variant),
+      room: f.image,
+      swatch: hit.variant.images[0] ?? null,
+    }];
   });
 
   const offers = promoPicks(series, 4);

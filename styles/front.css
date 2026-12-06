@@ -44,6 +44,8 @@
 .fh-layer { --t: clamp(0, calc((var(--p) - var(--a)) * var(--k)), 1); clip-path: polygon(0 0, calc(var(--t) * 130% - 30%) 0, calc(var(--t) * 130%) 100%, 0 100%); will-change: clip-path; }
 .fh-layer::after { content: ""; position: absolute; inset: 0 auto 0 calc(var(--t) * 130% - 16%); width: 16%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.35), transparent); opacity: calc(var(--t) * (1 - var(--t)) * 4); transform: skewX(-11deg); pointer-events: none; }
 .fh-shade { background: linear-gradient(180deg, rgb(24 14 9 / 0.5), transparent 26%), linear-gradient(90deg, rgb(24 14 9 / 0.62), rgb(24 14 9 / 0.2) 48%, transparent 72%), linear-gradient(0deg, rgb(24 14 9 / 0.55), transparent 34%); }
+.fh-shade { transition: opacity var(--px-slow) var(--px-ease); }
+.fh[data-mid]:not([data-end]) .fh-shade { opacity: 0.5; }
 
 .fh-intro, .fh-end { position: absolute; inset: auto var(--m2-gutter) clamp(5.5rem, 13svh, 9rem); max-width: min(100% - 2 * var(--m2-gutter), 1460px); margin-inline: auto; left: max(var(--m2-gutter), (100% - var(--m2-container)) / 2 + var(--m2-gutter)); }
 .fh-intro { --o: clamp(0, calc((var(--b) - var(--p)) * var(--k)), 1); opacity: var(--o); transform: translateY(calc((1 - var(--o)) * -40px)); visibility: var(--v, visible); }
@@ -85,7 +87,7 @@
 
 @media (width < 760px) {
   .fh { height: calc(var(--parts) * 62svh + 100svh); }
-  .fh-frame { object-position: 58% 60%; }
+  .fh-frame { object-position: calc(34% + min(var(--p), 0.78) * 68%) 50%; }
   .fh-shade { background: linear-gradient(180deg, rgb(24 14 9 / 0.5), transparent 24%), linear-gradient(0deg, rgb(24 14 9 / 0.82), rgb(24 14 9 / 0.25) 55%, transparent 75%); }
   .fh-intro, .fh-end, .fh-steps { bottom: 4.6rem; }
   .fh-actions .fx-btn { flex: 1 1 100%; }
