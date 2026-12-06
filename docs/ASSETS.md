@@ -60,3 +60,96 @@ modern_coffee_table_01, wooden_display_shelves_01, GreenChair_01, painted_wooden
 planter_box_01, pachira_aquatica_01; текстури: plank_flooring_02, dark_wooden_planks, white_oak_veneer, marble_01,
 square_tiles, long_white_tiles, velour_velvet, wool_boucle, rough_linen, clay_roof_tiles_02, terrazzo_tiles,
 kitchen_wood, wood_table_001 (всички от Poly Haven, CC0).
+
+## Примерните стаи на визуализатора, второ поколение (`public/visualizer/rooms2/`)
+
+Същото правило: **само CC0**, всичко е от **Poly Haven** (https://polyhaven.com/license). Сваля се с
+`node visualizer/blender/rooms2/fetch-assets.mjs` в `D:/dev-cache/rooms2/assets/polyhaven/` (модели glTF с текстури 2k;
+текстури: цвят, релеф и грапавост 2k). В сайта влизат само готовите снимки на стаите, не самите модели.
+HDRI не е ползвано: небето е процедурното небе на Blender (Nishita) плюс отделно слънце. От ambientCG не е взето нищо.
+
+### Модели
+
+| Модел | Адрес | Лиценз | Къде е | Промени |
+|---|---|---|---|---|
+| Modern Arm Chair 01 | https://polyhaven.com/a/modern_arm_chair_01 | CC0 | хол — креслото | кожата е пребоядисана в светлокафяво |
+| Side Table 01 | https://polyhaven.com/a/side_table_01 | CC0 | хол — масичката до дивана; спалня — двете нощни шкафчета | смалена до 0,8× |
+| Modern Wooden Cabinet | https://polyhaven.com/a/modern_wooden_cabinet | CC0 | хол — ниският шкаф вдясно | смален до 0,85× |
+| Pachira Aquatica 01 | https://polyhaven.com/a/pachira_aquatica_01 | CC0 | хол, спалня, кухня — дръвчетата | по едно растение от комплекта, в наша саксия |
+| Calathea Orbifolia 01 | https://polyhaven.com/a/calathea_orbifolia_01 | CC0 | хол (на шкафа), кухня (на рафта), баня | по едно растение от комплекта, в наша саксия |
+| Potted Plant 01 | https://polyhaven.com/a/potted_plant_01 | CC0 | спалня — дръвчето вдясно | само стъблото и листата, в наша саксия |
+| Potted Plant 04 | https://polyhaven.com/a/potted_plant_04 | CC0 | хол (на масичката), кухня (на плота) | — |
+| Ceramic Vase 01 | https://polyhaven.com/a/ceramic_vase_01 | CC0 | хол (на шкафа), кухня (на рафта) | — |
+| Ceramic Vase 02 | https://polyhaven.com/a/ceramic_vase_02 | CC0 | хол (на масичката), кухня (на рафта) | — |
+| Ceramic Vase 04 | https://polyhaven.com/a/ceramic_vase_04 | CC0 | спалня (на шкафчето), кухня (на масата) | — |
+| Wooden Bowl 01 | https://polyhaven.com/a/wooden_bowl_01 | CC0 | хол, кухня — купите | — |
+| Wicker Basket 02 | https://polyhaven.com/a/wicker_basket_02 | CC0 | хол, спалня, баня — кошниците | без капака |
+| Jug 01 | https://polyhaven.com/a/jug_01 | CC0 | кухня — каната на плота | едноцветна (без рисунката с цветя) |
+| Wooden Stool 01 | https://polyhaven.com/a/wooden_stool_01 | CC0 | баня — табуретката с кърпите | — |
+
+### Текстури
+
+| Текстура | Адрес | Лиценз | Къде е | Промени |
+|---|---|---|---|---|
+| Laminate Floor 02 | https://polyhaven.com/a/laminate_floor_02 | CC0 | подът по подразбиране в хола, спалнята и кухнята (`beauty.jpg`) | по-светла, по-малко наситена |
+| Oak Veneer 01 | https://polyhaven.com/a/oak_veneer_01 | CC0 | дървото на нашите мебели: масички, легло, маса, столове, плот, рамки | по-светла |
+| Rough Linen | https://polyhaven.com/a/rough_linen | CC0 | диванът, таблата на леглото, спалното бельо | само шарката, цветът е наш |
+| Cotton Jersey | https://polyhaven.com/a/cotton_jersey | CC0 | декоративните възглавници, одеялото | само шарката, цветът е наш |
+| Hessian 230 | https://polyhaven.com/a/hessian_230 | CC0 | килимът в хола | само шарката, цветът е наш |
+| Marble 01 | https://polyhaven.com/a/marble_01 | CC0 | подът по подразбиране в банята | по-светла, по-малко жълта |
+| Terry Cloth | https://polyhaven.com/a/terry_cloth | CC0 | кърпите в банята | само шарката, цветът е наш |
+
+### Направено от нас (без чужди права)
+
+Стаите, вратите, прозорците, пердетата, диванът, леглото със завивката и възглавниците (плат-симулация в Blender),
+масичките, кухнята, масата и столовете, лампите, саксиите, книгите (без надписи), картините (само геометрични форми),
+плочките в банята, умивалникът и тоалетната (макети) — всичко е геометрия от `visualizer/blender/rooms2.py`.
+Няма лога, надписи и чужди изображения.
+
+### Свалени за проба, но неизползвани в стаите
+
+Само в `D:/dev-cache/rooms2/assets/`: sofa_02, sofa_03, mid_century_lounge_chair, ArmChair_01, modern_coffee_table_01,
+modern_coffee_table_02, coffee_table_round_01, side_table_tall_01, anthurium_botany_01, potted_plant_02, throw_pillows_01,
+hanging_picture_frame_01/02/03, book_encyclopedia_set_01, ceramic_vase_03, wicker_basket_01, modern_ceiling_lamp_01,
+painted_wooden_nightstand, dining_table, dining_chair_02, tea_set_01, wooden_stool_02, Ottoman_01, drawer_cabinet,
+planter_pot_clay, round_wooden_table_01, bar_chair_round_01, wooden_display_shelves_01, standing_picture_frame_01,
+ClassicNightstand_01, small_wooden_table_01, wooden_candlestick, brass_vase_01; текстури: white_oak_veneer,
+plank_flooring_04, wood_floor, wool_boucle, velour_velvet, waffle_pique_cotton (всички от Poly Haven, CC0).
+
+## Разпознаването на под и стени във визуализатора (`public/visualizer/seg/`)
+
+Тук правилото „само CC0“ не може да се спази (няма такъв модел), затова изискването е: **лиценз, който позволява
+търговска употреба**, проверен и за модела, и за данните, с които е обучен. Всичко е на нашия сървър; нищо не се
+тегли от чужд адрес и снимката на посетителя не излиза от устройството.
+
+| Какво | Файл | Размер | Източник | Лиценз |
+|---|---|---|---|---|
+| Модел EfficientViT-Seg-B1 (ADE20K, 150 класа) | `room-seg.onnx` | 9,77 MB | код: https://github.com/mit-han-lab/efficientvit; тегла: https://huggingface.co/han-cai/efficientvit-seg (`efficientvit_seg_b1_ade20k.pt`) | Apache-2.0 (файлът LICENSE в хранилището; етикетът „apache-2.0“ в Hugging Face) |
+| onnxruntime-web 1.31.1 (изпълнява модела) | `ort.wasm.min.mjs`, `ort-wasm-simd-threaded.mjs`, `ort-wasm-simd-threaded.wasm` | 14,9 MB | npm пакет `onnxruntime-web` (Microsoft) | MIT |
+| Работникът | `seg-worker.mjs` | 4 KB | наш | — |
+
+Промени по модела: изнесен в ONNX (опсет 17) с `scripts/visualizer/export-model.py`; теглата са записани като float16
+(файлът е наполовина), сметките остават във float32. Нищо не е дообучавано.
+
+**Данните за обучение (ADE20K), честно:** условията на https://ade20k.csail.mit.edu/terms/ казват, че
+анотациите и софтуерът са с лиценз BSD-3, но **снимките** са „само за нетърговски изследователски и образователни
+цели“ и MIT не притежава авторските права върху тях. Ние не разпространяваме нито една снимка от ADE20K: в сайта е
+само моделът, чиито автори го дават под Apache-2.0. Картата на модела в Hugging Face е празна и не казва нищо
+за данните. Тоест лицензът на модела позволява търговска употреба, но остава малък, неразрешен докрай правен
+въпрос, общ за почти всички свободни модели за разпознаване на помещения: дали условията на снимките за обучение
+се пренасят върху обучения модел. Ако това е недопустимо за М2, моделът се изключва с една промяна (инструментът
+вече работи и без него: намиране на пода по цвят, ъгли и четка), или се сменя с модел, обучен върху данни с ясен
+търговски лиценз (за стаи такъв свободен модел не намерихме).
+
+Не се ползват: WebGPU вариантът на onnxruntime (още 29,5 MB за сваляне), външни CDN, платени услуги.
+
+### Снимки за проверка (не са в сайта)
+
+`D:/dev-cache/viz-tests/` — снимки на стаи, изрязани от панорами на Poly Haven (CC0), свалени с
+`node scripts/visualizer/test-photos.mjs`. Служат само на `scripts/check-room-studio.mjs`.
+
+### Снимките на продуктите за пробване (`public/visualizer/materials/`)
+
+Изрязани от снимките на самите продукти от m2-bg.com (нашият стар сайт) със `scripts/visualizer/tryable.ts`.
+Автоматичната проверка отхвърля снимки с надписи, стаи и чужди елементи; отчетът е в
+`data/review/visualizer-tryable-report.json`.

@@ -1,23 +1,74 @@
-import type { Pt } from "./homography";
+/**
+ * Типовете на визуализатора на цяла стая (под, стени, врата, санитария). Описание: docs/VISUALIZER.md.
+ */
+import type { Mat3, Pt } from "./homography";
 import type { FloorPlanks } from "./types";
 
 export const surfaceLabels = { floor: "Под", wall: "Стени", door: "Врата", fixture: "Санитария" } as const;
 export type Surface = keyof typeof surfaceLabels;
+export const surfaces = Object.keys(surfaceLabels) as Surface[];
+/** Четири ъгъла в реда: горе вляво, горе вдясно, долу вдясно, долу вляво (в px на снимката) */
 export type Corners = [Pt, Pt, Pt, Pt];
+
+/** Плоска снимка на плочка или пано с истински размер в мм */
+export interface TileTexture {
+  src: string;
+  /** размерът на една плочка или пано от данните */
+  widthMm: number;
+  heightMm: number;
+  /** снимката е мостра от повърхността (не цяла плочка): ширина ÷ височина на мострата */
+  sample?: number;
+  /** цветът на фугата (sRGB 0..255) и ширината ѝ в мм */
+  grout: [number, number, number];
+  groutMm: number;
+}
+
+/** Изрязана снимка на бял фон (врата отпред, санитария) */
+export interface Cutout {
+  src: string;
+  /** ширина ÷ височина на изрязаното */
+  ratio: number;
+  /** истински размер, когато го има в данните */
+  widthMm?: number;
+  heightMm?: number;
+  /** за санитарията: къде стои в примерната баня */
+  zone?: "basin" | "toilet";
+  /** полето около предмета в изрязаната снимка, като част от страната */
+  pad: number;
+}
 
 export interface StudioMaterial {
   id: string;
   name: string;
+  /** малката снимка за списъка */
   image: string;
   href: string;
   code: string;
-  kind: Surface;
   price?: string;
+  /** размерът за хората: „60 × 120 см“ */
+  size?: string;
   planks?: FloorPlanks;
+  tile?: TileTexture;
+  cutout?: Cutout;
 }
 
+export type Materials = Record<Surface, StudioMaterial[]>;
+
+/** Един приложен продукт */
 export interface StudioLayer {
   id: string;
-  points: Corners;
+  surface: Surface;
   material: StudioMaterial;
+  /** под и стени: завъртане на шарката спрямо подразбирането (градуси) и номер на подредбата */
+  rotation?: number;
+  seed?: number;
+  /** врата и санитария: къде е в снимката (px) */
+  quad?: Corners;
 }
+
+/** Равнина в снимката: връзка „пиксел → мм върху равнината“ */
+export interface PlaneGeometry {
+  pxToMm: Mat3;
+}
+
+export const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { PhotoStudio } from "@/components/visualizer/PhotoStudio";
+import { RoomStudio } from "@/components/visualizer/RoomStudio";
+import { studioRooms } from "@/lib/visualizer/studio-catalog";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -13,28 +13,36 @@ export const metadata: Metadata = {
   alternates: { canonical: "/vizualizator" },
 };
 
-const one = (v: string | string[] | undefined) => Array.isArray(v) ? v[0] : v;
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+const itemId = (v: string | undefined) => (v && /^item-\d{1,12}$/u.test(v) ? v : undefined);
 
+/**
+ * Визуализаторът на цяла стая. Адресите от по-старите версии продължават да работят:
+ * ?staya=<стая>, ?pod=<под> (и ?posoka=), ?material=<продукт>, ?proekt=<запазена стая>.
+ */
 export default async function StudioPage({ searchParams }: Props) {
-  const params = await searchParams;
-  if (!one(params.material) && !one(params.proekt) && (one(params.pod) || one(params.staya))) {
-    const legacy = new URLSearchParams();
-    for (const key of ["staya", "pod", "posoka", "podredba"]) {
-      const value = one(params[key]);
-      if (value) legacy.set(key, value);
-    }
-    redirect(`/vizualizator/pretsizen-pod?${legacy}`);
-  }
-  return <>
-    <Header />
-    <main id="main" className="wrap m2-inner-main">
-      <h1 className="m2-content-title">Подредете своята стая</h1>
-      <PhotoStudio initialMaterial={one(params.material)} projectId={one(params.proekt)} />
-      <div className="flex flex-wrap gap-5 mt-6">
-        <Link href="/produkti" className="m2-text-link">Намерете материал в каталога</Link>
-        <Link prefetch={false} href="/vizualizator/pretsizen-pod" className="m2-text-link">Прецизно нареждане на под</Link>
-      </div>
-    </main>
-    <Footer />
-  </>;
+  const [params, rooms] = await Promise.all([searchParams, studioRooms()]);
+  const direction = one(params.posoka);
+  return (
+    <>
+      <Header />
+      <main id="main" className="wrap m2-inner-main vz-page">
+        <h1 className="m2-content-title">Подредете своята стая</h1>
+        <p className="vz-intro">Изберете под, стени, врата и санитария и ги вижте заедно в една стая. Накрая изпратете едно запитване за всичко.</p>
+        <RoomStudio
+          rooms={rooms}
+          initial={{
+            material: itemId(one(params.material)) ?? itemId(one(params.pod)),
+            project: one(params.proekt)?.slice(0, 40),
+            room: one(params.staya)?.slice(0, 20),
+            direction: direction === "0" ? 0 : direction === "90" ? 90 : undefined,
+          }}
+        />
+        <p className="vz-after">
+          <Link href="/produkti" className="m2-text-link">Намерете продукт в каталога</Link>
+        </p>
+      </main>
+      <Footer />
+    </>
+  );
 }

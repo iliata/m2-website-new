@@ -1,71 +1,147 @@
+/**
+ * Продуктите и примерните стаи за визуализатора. Само за сървъра.
+ * Кои продукти могат да се пробват решава автоматичната проверка (scripts/visualizer/tryable.ts →
+ * data/visualizer/materials.json) и проверката за подовете на дъски (data/visualizer/floors.json).
+ * Имената, цените и връзките идват от каталога (lib/catalog), не от тези файлове.
+ */
 import "server-only";
+import { readFileSync, statSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { catalog } from "@/lib/catalog";
 import { CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import { visualizerFloors } from "@/lib/catalog/visualizer";
 import { priceText, variantName } from "@/lib/catalog/query";
 import type { Series, Variant } from "@/lib/catalog/types";
-import type { StudioMaterial, Surface } from "./studio-types";
+import type { Materials, StudioMaterial, Surface } from "./studio-types";
 
-const doors = ["item-9888", "item-9976", "item-10023", "item-10053", "item-10059"];
-const fixtures = ["item-5291", "item-5296", "item-5359", "item-5246", "item-5868", "item-5874", "item-6097"];
-const tileCategory = "cat-106";
-
-export function studioSurface(variant: Variant, rootId: string, floorReady: boolean): Surface | undefined {
-  if (!variant.images.length) return undefined;
-  if (floorReady) return "floor";
-  if (rootId === tileCategory || rootId === "cat-62") return "wall";
-  if (doors.includes(variant.id)) return "door";
-  if (fixtures.includes(variant.id)) return "fixture";
-  return undefined;
+interface Entry {
+  type: "tile" | "panel" | "door" | "fixture";
+  src: string;
+  widthMm?: number;
+  heightMm?: number;
+  grout?: [number, number, number];
+  floor?: boolean;
+  sample?: number;
+  ratio?: number;
+  zone?: "basin" | "toilet";
 }
 
-export async function studioMaterials(initialMaterial?: string) {
-  const [all, cats, floorList, initial] = await Promise.all([
-    catalog.listSeries(), catalog.categories(), visualizerFloors(), initialMaterial ? catalog.getVariant(initialMaterial) : null,
-  ]);
+const ROOT = process.cwd();
+const FILE = path.join(ROOT, "data/visualizer/materials.json");
+/** Полето около изрязаните снимки (scripts/visualizer/tryable.ts, CUTOUT_PAD) */
+const CUTOUT_PAD = 0.08;
+let cache: { mtime: number; data: Record<string, Entry> } | null = null;
+
+/** В разработка файлът се чете наново, щом се смени; в продукция — веднъж */
+function entries(): Record<string, Entry> {
+  let mtime = 0;
+  if (!(process.env.NODE_ENV === "production" && cache)) {
+    try {
+      mtime = statSync(FILE).mtimeMs;
+    } catch {
+      mtime = 0;
+    }
+  } else mtime = cache.mtime;
+  if (!cache || cache.mtime !== mtime) {
+    let data: Record<string, Entry> = {};
+    try {
+      data = JSON.parse(readFileSync(FILE, "utf8"));
+    } catch {
+      data = {};
+    }
+    cache = { mtime, data };
+  }
+  return cache.data;
+}
+
+/** На коя повърхност може да се пробва вариантът (бутонът „Вижте в стая“); undefined = не може */
+export function studioSurface(variant: Variant, _rootId: string, floorReady: boolean): Surface | undefined {
+  if (floorReady) return "floor";
+  const entry = entries()[variant.id];
+  if (!entry) return undefined;
+  if (entry.type === "door") return "door";
+  if (entry.type === "fixture") return "fixture";
+  return "wall";
+}
+
+const cm = (mm: number) => (mm / 10).toLocaleString("bg-BG", { maximumFractionDigits: 1 });
+
+/** Всички продукти, които могат да се пробват, по повърхност (аргументът е останал от по-стария адрес и не се ползва) */
+export async function studioMaterials(initialMaterial?: string): Promise<Materials> {
+  void initialMaterial;
+  const [all, cats, floorList] = await Promise.all([catalog.listSeries(), catalog.categories(), visualizerFloors()]);
   const tree = new CategoryTree(cats);
-  const model = (series: Series, variant: Variant, kind: Surface): StudioMaterial => ({
+  const data = entries();
+  const base = (series: Series, variant: Variant, image: string): StudioMaterial => ({
     id: variant.id,
     name: variantName(series, variant),
-    image: variant.images[0],
+    image,
     href: seriesHref(series, tree, variant),
     code: variant.code,
     price: variant.price ? priceText(variant.price) : undefined,
-    kind,
+    size: variant.formatLabel ?? undefined,
   });
-
-  function select(kind: Surface, catalogGroup: string) {
-    const list: StudioMaterial[] = [];
-    const families = new Set<string>();
-    for (const series of all) {
-      if (tree.root(series.categoryId)?.id !== catalogGroup) continue;
-      const variant = series.variants.find((option) => option.images.length > 0);
-      if (!variant) continue;
-      const family = series.brand ?? series.name.split(" ").slice(0, 3).join(" ");
-      if (families.has(family)) continue;
-      families.add(family);
-      list.push(model(series, variant, kind));
-      if (list.length === 14) break;
+  const out: Materials = { floor: [], wall: [], door: [], fixture: [] };
+  for (const { series, variant, planks } of floorList) out.floor.push({ ...base(series, variant, variant.images[0]), planks });
+  for (const series of all)
+    for (const variant of series.variants) {
+      const entry = data[variant.id];
+      if (!entry) continue;
+      const material = base(series, variant, entry.src);
+      if ((entry.type === "tile" || entry.type === "panel") && entry.widthMm && entry.heightMm) {
+        material.size = `${cm(entry.widthMm)} × ${cm(entry.heightMm)} см`;
+        material.tile = {
+          src: entry.src, widthMm: entry.widthMm, heightMm: entry.heightMm, sample: entry.sample,
+          grout: entry.grout ?? [150, 150, 150], groutMm: entry.type === "tile" ? 2.5 : 0.8,
+        };
+        out.wall.push(material);
+        if (entry.floor) out.floor.push(material);
+      } else if (entry.type === "door" && entry.ratio) {
+        material.cutout = { src: entry.src, ratio: entry.ratio, pad: CUTOUT_PAD };
+        out.door.push(material);
+      } else if (entry.type === "fixture" && entry.ratio) {
+        material.cutout = { src: entry.src, ratio: entry.ratio, zone: entry.zone, pad: CUTOUT_PAD };
+        out.fixture.push(material);
+      }
     }
-    return list;
-  }
+  return out;
+}
 
-  async function byId(ids: string[], kind: Surface) {
-    const found = await Promise.all(ids.map((id) => catalog.getVariant(id)));
-    return found.flatMap((item) => item?.variant.images.length ? [model(item.series, item.variant, kind)] : []);
-  }
+/* ───────────────────────── примерните стаи ───────────────────────── */
 
-  const options = {
-    floor: [...floorList.map(({ series, variant, planks }) => ({ ...model(series, variant, "floor"), planks })), ...select("floor", tileCategory)],
-    wall: [...select("wall", tileCategory), ...select("wall", "cat-62")],
-    door: await byId(doors, "door"),
-    fixture: await byId(fixtures, "fixture"),
-  };
-  if (initial) {
-    const { series, variant } = initial;
-    const floorReady = floorList.some(({ variant: option }) => option.id === variant.id);
-    const kind = studioSurface(variant, tree.root(series.categoryId)?.id ?? "", floorReady);
-    if (kind && !options[kind].some((option) => option.id === variant.id)) options[kind].unshift(model(series, variant, kind));
+export interface StudioRoom {
+  id: string;
+  label: string;
+  /** папката с файловете, завършва с „/“ */
+  base: string;
+  version: 1 | 2;
+  json: unknown;
+  /** какво може да се пробва в стаята */
+  surfaces: Surface[];
+}
+
+const ROOMS: [string, string][] = [["hol", "Хол"], ["spalnya", "Спалня"], ["kuhnya", "Кухня"], ["banya", "Баня"]];
+
+/** Новите стаи (public/visualizer/rooms2, договорът е в docs/ROOMS2.md), а докато ги няма — старите (само под) */
+export async function studioRooms(): Promise<StudioRoom[]> {
+  const rooms: StudioRoom[] = [];
+  for (const [id, label] of ROOMS) {
+    for (const [dir, version] of [["rooms2", 2], ["rooms", 1]] as const) {
+      try {
+        const json = JSON.parse(await readFile(path.join(ROOT, "public/visualizer", dir, id, "room.json"), "utf8"));
+        const surfaces: Surface[] = ["floor"];
+        if (version === 2) {
+          if (json.wall || json.wall2) surfaces.push("wall");
+          if (json.door) surfaces.push("door");
+          if (json.zones?.basin || json.zones?.toilet) surfaces.push("fixture");
+        }
+        rooms.push({ id, label, base: `/visualizer/${dir}/${id}/`, version, json, surfaces });
+        break;
+      } catch {
+        // стаята още я няма в тази папка
+      }
+    }
   }
-  return options;
+  return rooms;
 }

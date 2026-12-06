@@ -29,6 +29,8 @@ const MIN_PX_PER_MM = 0.35;
 const MAX_PX_PER_MM = 1.5; // повече не се вижда в стаята, а атласът натежава
 const MIN_PIECES = 6;
 const MIN_STRIPS = 3;
+/** обичайното парче трябва да е поне толкова пъти по-дълго, отколкото е широка дъската (иначе подът прилича на тъкан) */
+const MIN_PIECE_RATIO = 1.5;
 const MAX_DELTA_E = 3;
 const PAD = 8;
 const ATLAS_MAX_W = 4096;
@@ -104,6 +106,8 @@ async function build(s: Series, v: Variant): Promise<{ result: Result; planks?: 
   const base = { pxPerMm: +pxPerMm.toFixed(2), pieces: ps.length, strips };
   if (pxPerMm < MIN_PX_PER_MM) return fail("ниска резолюция за реалния размер", base);
   if (ps.length < MIN_PIECES || strips < MIN_STRIPS) return fail("твърде малко различни дъски (би се видяло повторение)", base);
+  const ratios = ps.map((p) => (p.y1 - p.y0) / Math.max(1, p.x1 - p.x0)).sort((a, b) => a - b);
+  if (ratios[ratios.length >> 1] < MIN_PIECE_RATIO) return fail("парчетата са по-къси от дъска (мострата е твърде малка)", base);
 
   // ---------- парчетата от оригинала, дължината по x ----------
   const outPxPerMm = Math.min(pxPerMm, MAX_PX_PER_MM);

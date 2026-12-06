@@ -414,11 +414,11 @@
  {
   "id": "item-157",
   "name": "Skema Prestige L Hydro Grey Oak",
-  "ok": true,
+  "ok": false,
+  "reason": "парчетата са по-къси от дъска (мострата е твърде малка)",
   "pxPerMm": 0.7,
   "pieces": 9,
-  "strips": 4,
-  "deltaE": 0.47
+  "strips": 4
  },
  {
   "id": "item-158",

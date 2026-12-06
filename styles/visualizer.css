@@ -1,0 +1,126 @@
+/*
+ * Визуализаторът на стая (/vizualizator). Всички стойности идват от токените (tokens.css, polish.css);
+ * тук са само подредбата и размерите на частите. Зарежда се от components/visualizer/RoomStudio.tsx.
+ */
+.vz-page { padding-bottom: clamp(48px, 7vw, 96px); }
+.vz-intro { max-width: 56ch; color: var(--m2-fg-secondary); font-size: var(--m2-text-lead); margin-block: -0.75rem clamp(24px, 3vw, 40px); }
+.vz-after { margin-top: clamp(28px, 4vw, 48px); }
+.vz { --vz-gap: clamp(16px, 2.4vw, 36px); --vz-stage-max: 76svh; scroll-margin-top: calc(var(--hx-h, 72px) + 16px); }
+.vz-h { font-family: var(--m2-display); font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500; }
+.vz-h-small { font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
+.vz-lead { color: var(--m2-fg-secondary); margin-top: 0.6rem; max-width: 46ch; }
+.vz-note, .vz-hint, .vz-count, .vz-privacy { color: var(--m2-fg-secondary); font-size: var(--m2-text-small); }
+.vz-note:empty, .vz-status:empty { display: none; }
+.vz-status { font-size: var(--m2-text-body); font-weight: 500; margin-top: 0.75rem; }
+.vz-message { max-width: 60ch; display: grid; gap: 1rem; justify-items: start; }
+
+/* ───── началото: своя снимка или примерна стая ───── */
+.vz-start { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--vz-gap); align-items: start; }
+.vz-start > .vz-status { grid-column: 1 / -1; }
+.vz-own { background: var(--px-sand); border-radius: var(--px-radius-lg); padding: clamp(22px, 3.4vw, 44px); }
+.vz-own-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.vz-file { position: relative; overflow: hidden; }
+.vz-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
+.vz-file:focus-within { outline: 2px solid var(--m2-fg); outline-offset: 2px; }
+/* снимането с камерата е за телефон и таблет */
+@media (hover: hover) and (pointer: fine) { .vz-camera { display: none; } }
+.vz-privacy { margin-top: 1rem; font-weight: 500; color: var(--m2-fg); }
+.vz-tips { margin-top: 1.25rem; display: grid; gap: 0.4rem; color: var(--m2-fg-secondary); font-size: var(--m2-text-small); padding-left: 1.1rem; list-style: disc; }
+.vz-samples { padding-top: clamp(4px, 1vw, 12px); }
+.vz-rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: 1.25rem; }
+.vz-room { display: grid; width: 100%; text-align: left; cursor: pointer; border-radius: var(--m2-radius-card); overflow: hidden; background: var(--m2-surface); border: 1px solid var(--m2-line); transition: transform var(--px-mid) var(--px-ease), border-color var(--px-fast) ease; }
+.vz-room:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--m2-border); }
+.vz-room:focus-visible { outline: 2px solid var(--m2-fg); outline-offset: 2px; }
+.vz-room:disabled { cursor: progress; opacity: 0.7; }
+.vz-room-img { position: relative; aspect-ratio: 16 / 10; background: var(--m2-house-bg); }
+.vz-room-img img { object-fit: cover; }
+.vz-room-name { font-weight: 500; font-size: var(--m2-text-card); padding: 0.8rem 1rem 0; }
+.vz-room-what { color: var(--m2-fg-secondary); font-size: var(--m2-text-small); padding: 0.15rem 1rem 0.9rem; }
+
+/* ───── работата: стаята вляво, изборът вдясно ───── */
+.vz-work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); gap: var(--vz-gap); align-items: start; }
+.vz-stage-col { position: sticky; top: calc(var(--hx-h, 72px) + 12px); min-width: 0; }
+.vz-stage { position: relative; width: min(100%, calc(var(--vz-stage-max) * var(--vz-ratio, 1.6))); margin-inline: auto; border-radius: var(--m2-radius-card); overflow: hidden; background: var(--m2-house-bg); }
+.vz-canvas, .vz-overlay { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.vz-overlay { pointer-events: none; }
+.vz-overlay[data-brush] { pointer-events: auto; touch-action: none; cursor: crosshair; }
+.vz-split { position: absolute; top: 0; bottom: 0; width: var(--m2-viz-split-line); margin-left: calc(var(--m2-viz-split-line) / -2); background: var(--m2-on-dark); box-shadow: var(--m2-shadow-pin); pointer-events: none; }
+.vz-busy { position: absolute; inset: auto 0 0 0; margin: 0; padding: 0.9rem 1.1rem; background: var(--m2-glass); color: var(--m2-fg); font-weight: 500; }
+.vz-stage[data-busy] .vz-canvas { opacity: 0.55; }
+.vz-outline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.vz-outline polygon { fill: var(--m2-viz-mask); stroke: var(--m2-on-dark); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.vz-handle { position: absolute; width: var(--m2-control); height: var(--m2-control); margin: calc(var(--m2-control) / -2) 0 0 calc(var(--m2-control) / -2); border-radius: var(--m2-radius-pill); cursor: grab; touch-action: none; display: grid; place-items: center; }
+.vz-handle::after { content: ""; width: var(--m2-viz-handle); height: var(--m2-viz-handle); border-radius: var(--m2-radius-pill); border: 2px solid var(--m2-on-dark); background: var(--m2-wine); box-shadow: var(--m2-shadow-pin); }
+.vz-handle:focus-visible::after, .vz-box:focus-visible { outline: 2px solid var(--m2-fg); outline-offset: 2px; }
+.vz-box { position: absolute; min-width: var(--m2-control); min-height: var(--m2-control); border: 2px dashed var(--m2-on-dark); border-radius: var(--m2-radius-thumb); box-shadow: var(--m2-shadow-pin); cursor: move; touch-action: none; background: transparent; }
+.vz-under { display: flex; align-items: center; gap: 1rem; margin-top: 0.9rem; }
+.vz-compare { display: flex; align-items: center; gap: 0.75rem; flex: 1; min-width: 0; font-size: var(--m2-text-small); font-weight: 500; white-space: nowrap; }
+.vz-compare input, .vz-slider input { flex: 1; min-width: 0; height: var(--m2-control); accent-color: var(--m2-wine); }
+.vz-hint { margin-top: 0.1rem; }
+
+.vz-panel { display: grid; gap: clamp(18px, 2vw, 26px); min-width: 0; }
+.vz-picker, .vz-options, .vz-fix, .vz-chosen { background: var(--m2-surface); border: 1px solid var(--m2-line); border-radius: var(--m2-radius-card); padding: clamp(14px, 1.6vw, 20px); min-width: 0; }
+.vz-picker { scroll-margin-top: calc(var(--hx-h, 72px) + 16px); }
+.vz-tabs, .vz-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.vz-row { margin-top: 0.75rem; }
+.vz-row-label { font-size: var(--m2-text-small); font-weight: 500; margin-right: 0.25rem; }
+.vz-picker > .vz-note { margin-top: 0.9rem; }
+.vz-search { display: grid; gap: 0.3rem; margin-top: 0.9rem; font-size: var(--m2-text-small); }
+.vz-count { margin-top: 0.6rem; }
+.vz-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 0.6rem; margin-top: 0.6rem; max-height: min(46svh, 440px); overflow-y: auto; overscroll-behavior: contain; padding: 2px; }
+.vz-item { display: grid; gap: 0.3rem; width: 100%; text-align: left; cursor: pointer; border-radius: var(--m2-radius-thumb); padding: 4px; border: 2px solid transparent; align-content: start; }
+.vz-item:hover { border-color: var(--m2-line); }
+.vz-item[aria-pressed="true"] { border-color: var(--m2-wine); background: var(--m2-wine-soft); }
+.vz-item:focus-visible, .vz-layer-main:focus-visible, .vz-link:focus-visible { outline: 2px solid var(--m2-fg); outline-offset: 2px; }
+.vz-thumb { position: relative; display: block; aspect-ratio: 1; border-radius: calc(var(--m2-radius-thumb) - 4px); overflow: hidden; background: var(--m2-house-bg); }
+.vz-thumb img { object-fit: cover; }
+.vz-thumb[data-cutout] { background: var(--m2-surface); border: 1px solid var(--m2-line); }
+.vz-thumb[data-cutout] img { object-fit: contain; padding: 4px; }
+.vz-thumb-small { width: 56px; flex: none; }
+.vz-item-name { font-size: var(--m2-text-tag); line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.vz-item-size { font-size: var(--m2-text-tag); color: var(--m2-fg-secondary); }
+.vz-more { margin-top: 0.75rem; }
+.vz-options-name { font-weight: 500; }
+.vz-step { min-width: var(--m2-control); justify-content: center; padding: 0; font-size: var(--m2-text-lead); }
+.vz-options .vz-note, .vz-fix .vz-note { margin-top: 0.6rem; }
+.vz-fix summary { cursor: pointer; font-weight: 500; min-height: var(--m2-control); display: flex; align-items: center; }
+.vz-slider { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.6rem; font-size: var(--m2-text-small); }
+.vz-slider span { flex: 0 0 9.5rem; }
+.vz-dim { display: grid; gap: 0.25rem; font-size: var(--m2-text-small); flex: 1 1 6rem; }
+.vz-btn { min-height: var(--m2-control); padding-inline: 1.25rem; }
+.vz-layers { display: grid; gap: 0.25rem; margin-top: 0.75rem; }
+.vz-layer { border-top: 1px solid var(--m2-line); padding-block: 0.6rem; }
+.vz-layer:first-child { border-top: 0; }
+.vz-layer-main { display: flex; gap: 0.75rem; align-items: center; width: 100%; text-align: left; cursor: pointer; border-radius: var(--m2-radius-thumb); min-height: var(--m2-control); }
+.vz-layer[data-active] .vz-layer-name { color: var(--m2-wine); }
+.vz-layer-text { display: grid; gap: 0.1rem; min-width: 0; }
+.vz-layer-kind { font-size: var(--m2-text-tag); color: var(--m2-fg-secondary); }
+.vz-layer-name { font-weight: 500; font-size: var(--m2-text-small); line-height: 1.3; overflow-wrap: anywhere; }
+.vz-layer-price { font-size: var(--m2-text-small); color: var(--m2-fg-secondary); }
+.vz-layer-actions { display: flex; flex-wrap: wrap; gap: 0 1.1rem; padding-left: calc(56px + 0.75rem); }
+.vz-link { min-height: var(--m2-control); display: inline-flex; align-items: center; font-size: var(--m2-text-small); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.vz-link:hover { color: var(--m2-wine); }
+.vz-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.vz-actions .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.vz-chosen > .vz-note { margin-top: 0.75rem; }
+
+@media (max-width: 900px) {
+  .vz { --vz-stage-max: 46svh; }
+  .vz-start, .vz-work { grid-template-columns: minmax(0, 1fr); }
+  /* стаята остава пред очите, докато се избира от списъка под нея */
+  .vz-stage-col { display: contents; }
+  .vz-stage { position: sticky; top: var(--hx-h, 64px); z-index: 5; box-shadow: 0 0 0 100vmax var(--m2-bg); clip-path: inset(calc(-1 * var(--hx-h, 64px)) -100vmax -8px); transition: top var(--px-mid) var(--px-ease); }
+  /* когато менюто се скрие при превъртане надолу, стаята се качва на негово място */
+  :root:has(.hx[data-hidden]) .vz-stage { top: 8px; }
+  .vz-list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 104px; overflow-x: auto; overflow-y: hidden; max-height: none; scroll-snap-type: x proximity; padding-bottom: 0.5rem; }
+  .vz-list > li { scroll-snap-align: start; }
+  .vz-slider span { flex-basis: 7.5rem; }
+  .vz-actions .btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vz-room, .vz-stage { transition: none; }
+}
+
+/* заглавието на страницата е по-малко от обичайното: това е инструмент и стаята трябва да се вижда веднага */
+.vz-page > .m2-content-title { font-size: clamp(2rem, 3.6vw, 3.25rem); margin-bottom: 1rem; }
+.vz-page > .vz-intro { margin-top: 0; font-size: var(--m2-text-body); }

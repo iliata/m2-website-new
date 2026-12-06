@@ -1,9 +1,28 @@
-import type { StudioLayer } from "./studio-types";
+/**
+ * Запазените стаи от визуализатора: в IndexedDB на браузъра, нищо не излиза от устройството.
+ * При своя снимка се пазят и разпознатите повърхности (една PNG: под в червеното, стени в зеленото,
+ * мебели в синьото) и настройките, за да се отвори стаята точно както е била.
+ */
+import type { Camera } from "./room-geometry";
+import type { Corners, StudioLayer } from "./studio-types";
+
+export interface SavedQuad { quad: Corners; a: number; b: number }
 
 export interface StudioProject {
   id: string;
-  source: Blob;
-  template?: string;
+  version: 2;
+  /** примерна стая */
+  room?: string;
+  /** своя снимка (JPEG, вече смалена) */
+  source?: Blob;
+  own?: {
+    auto: "model" | "color";
+    camera: Camera;
+    scale: number;
+    floorQuad?: SavedQuad;
+    wallQuad?: SavedQuad;
+    masks: Blob;
+  };
   layers: StudioLayer[];
 }
 
@@ -32,6 +51,32 @@ async function change<T>(mode: IDBTransactionMode, operation: (objects: IDBObjec
   }
 }
 
-export const readProject = (id: string) => change<StudioProject | undefined>("readonly", (objects) => objects.get(id));
+/** Стая, запазена с по-стара версия на визуализатора, не се отваря (връща undefined) */
+export const readProject = async (id: string) => {
+  const project = await change<StudioProject | undefined>("readonly", (objects) => objects.get(id));
+  return project?.version === 2 ? project : undefined;
+};
 export const writeProject = (project: StudioProject) => change("readwrite", (objects) => objects.put(project));
 export const deleteProject = (id: string) => change("readwrite", (objects) => objects.delete(id));
+
+/** Трите маски в една картинка (червено, зелено, синьо) и обратно */
+export function packMasks(width: number, height: number, floor: ArrayLike<number>, wall: ArrayLike<number>, front: ArrayLike<number>): Uint8ClampedArray<ArrayBuffer> {
+  const out = new Uint8ClampedArray(width * height * 4);
+  for (let i = 0, j = 0; i < width * height; i++, j += 4) {
+    out[j] = floor[i];
+    out[j + 1] = wall[i];
+    out[j + 2] = front[i];
+    out[j + 3] = 255;
+  }
+  return out;
+}
+
+export function unpackMasks(rgba: ArrayLike<number>, n: number) {
+  const floor = new Uint8ClampedArray(n), wall = new Uint8ClampedArray(n), front = new Uint8ClampedArray(n);
+  for (let i = 0, j = 0; i < n; i++, j += 4) {
+    floor[i] = rgba[j];
+    wall[i] = rgba[j + 1];
+    front[i] = rgba[j + 2];
+  }
+  return { floor, wall, front };
+}
