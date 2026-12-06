@@ -30,6 +30,7 @@ interface Props {
 }
 
 const CYCLE_MS = 2600;
+const CYCLE_START_MS = 6000;
 
 export function FrontHero({ label, title, lead, primary, secondary, tryLink, catsLabel, cats, hint, fanLabel, strips, start }: Props) {
   const root = useRef<HTMLElement>(null);
@@ -63,11 +64,15 @@ export function FrontHero({ label, title, lead, primary, secondary, tryLink, cat
   useEffect(() => {
     if (touched || strips.length < 2) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(() => {
-      if (document.hidden || root.current?.hasAttribute("data-moved")) return;
-      setActive((i) => (i + 1) % strips.length);
-    }, CYCLE_MS);
-    return () => clearInterval(timer);
+    // Първата смяна е чак след като страницата се е успокоила: не пречи на зареждането.
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const wait = setTimeout(() => {
+      timer = setInterval(() => {
+        if (document.hidden || root.current?.hasAttribute("data-moved")) return;
+        setActive((i) => (i + 1) % strips.length);
+      }, CYCLE_MS);
+    }, CYCLE_START_MS);
+    return () => { clearTimeout(wait); if (timer) clearInterval(timer); };
   }, [touched, strips.length]);
 
   const pick = (i: number) => { setTouched(true); setActive(i); };
@@ -106,18 +111,24 @@ export function FrontHero({ label, title, lead, primary, secondary, tryLink, cat
                     className="hf-strip"
                     aria-pressed={i === active}
                     aria-label={`${s.kind}: ${s.name}`}
-                    style={{ "--d": i - mid, "--i": i, "--img": `url(${s.image})` } as React.CSSProperties}
+                    style={{ "--d": i - mid, "--i": i } as React.CSSProperties}
                     onPointerEnter={(e) => { if (e.pointerType === "mouse") pick(i); }}
                     onFocus={() => pick(i)}
                     onClick={() => pick(i)}
-                  />
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element -- малки готови изрезки (150×780), без нужда от оптимизатора */}
+                    <img src={s.image} alt="" width={150} height={780} decoding="async" />
+                  </button>
                 ))}
                 <span className="hf-rivet" aria-hidden="true" />
               </div>
             </div>
             {current && (
               <Link prefetch={false} href={current.href} className="hf-chip" key={current.id}>
-                <span className="hf-chip-swatch" style={{ "--img": `url(${current.image})` } as React.CSSProperties} aria-hidden="true" />
+                <span className="hf-chip-swatch" aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={current.image} alt="" width={150} height={780} decoding="async" />
+                </span>
                 <span className="hf-chip-kind">{current.kind}</span>
                 <span className="hf-chip-name">{current.name}</span>
                 {current.price && <span className="hf-chip-price">{current.price}</span>}

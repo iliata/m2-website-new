@@ -186,8 +186,8 @@
     "semantic_hash": ""
   },
   "tsconfig.json": {
-    "mtime": 1796566678.756091,
-    "seen": 1796568476.0316877,
+    "mtime": 1796570623.827782,
+    "seen": 1796571046.4012463,
     "ast_hash": "004e3fb06a906112511a729b9612738d",
     "semantic_hash": ""
   },
@@ -2544,9 +2544,9 @@
     "semantic_hash": ""
   },
   "components/home/FrontHero.tsx": {
-    "mtime": 1796560526.526635,
-    "seen": 1796568476.0316877,
-    "ast_hash": "4c6973c5f69e4dfc4d902749483f8d5c",
+    "mtime": 1796569734.2496314,
+    "seen": 1796571046.4012463,
+    "ast_hash": "03c26bc8cdf88ab517f240c07f2ddc2d",
     "semantic_hash": ""
   },
   "components/home/FrontMotion.tsx": {
@@ -2844,9 +2844,9 @@
     "semantic_hash": ""
   },
   "styles/front.css": {
-    "mtime": 1796566673.9022276,
-    "seen": 1796568476.0316877,
-    "ast_hash": "952461d1636e77c7d59afae3460bfc23",
+    "mtime": 1796570488.0833094,
+    "seen": 1796571046.4012463,
+    "ast_hash": "cf7c7ac054da1539005ca93d52523a44",
     "semantic_hash": ""
   },
   "styles/material-catalog.css": {
@@ -5580,9 +5580,9 @@
     "semantic_hash": ""
   },
   "CLAUDE_POLISH_NOTES.md": {
-    "mtime": 1796567500.2557552,
-    "seen": 1796568476.0316877,
-    "ast_hash": "4a428c886d191eb62fc8fdd90f587b90",
+    "mtime": 1796571039.9407156,
+    "seen": 1796571046.4022508,
+    "ast_hash": "8a4e654f8470e8ff3c707331a0a386fe",
     "semantic_hash": ""
   },
   "public/img/hero/fan/item-10023.webp": {
