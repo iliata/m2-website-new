@@ -91,7 +91,7 @@ export function SeriesCard({
             </span>
           )}
           {tag && (
-            <span className={`tag ${tag.wine ? "bg-wine" : ""}`}>
+            <span className={`tag ${tag.wine ? "tag-offer" : ""}`}>
               {tag.label}
             </span>
           )}

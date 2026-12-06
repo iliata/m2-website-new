@@ -14,6 +14,8 @@ const routes = process.argv[3] ? process.argv[3].split(",") : [
   "/", "/produkti", "/podove", "/podove/laminat", "/podove/parket", "/steni", "/vrati/interiorni-vrati",
   "/banya", "/banya/plochki-granitogres-i-fayans", "/navan", "/pomeshtenia", "/pomoshtnik", "/shourum", "/vizualizator",
   "/za-nas", "/blog", "/blog/form-at-wood-darveni-3d-paneli-sazdadeni-da-se-dokosvat",
+  "/uslugi", "/kontakti", "/stranitsi/raboti-s-nas", "/obshti-uslovia", "/politika-za-poveritelnost",
+  "/zapitvane", "/sravnenie", "/moyata-staya", "/tarsene",
   "/podove/laminat/balterio-vitality-superb-aqua",
   "/banya/plochki-granitogres-i-fayans/blustyle-elite-calacatta-glossy-60-120",
   "/vrati/interiorni-vrati/vrata-deco-dre",

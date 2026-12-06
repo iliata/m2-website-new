@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { InteriorPage } from "@/components/retail/InteriorPage";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { ArrowIcon } from "@/components/icons";
+import { Lines } from "@/components/pages/PageBits";
+import { compareEmpty } from "@/content/pages";
 import { RemoveCompareItem } from "@/components/catalog/CompareControls";
 import { catalog } from "@/lib/catalog";
 import { comparisonDetails, discoveryHref, discoveryKind, discoveryKinds, discoveryName, parseDiscovery } from "@/lib/catalog/discovery";
@@ -10,6 +15,8 @@ import { CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import { visualizerFloors } from "@/lib/catalog/visualizer";
 import { studioSurface } from "@/lib/visualizer/studio-catalog";
 import "@/styles/discovery.css";
+import "@/styles/front.css";
+import "@/styles/pages.css";
 
 export const metadata: Metadata = {
   title: "Сравнение на продукти | М2 Флорингс",
@@ -30,12 +37,26 @@ export default async function ComparePage({ searchParams }: Props) {
   const kind = items[0] && discoveryKind(items[0].series, tree);
   const comparable = kind && items.every(({ series }) => discoveryKind(series, tree) === kind);
 
-  if (!comparable || !kind) return <InteriorPage title="Сравнете продуктите" eyebrow="Каталог">
-    <div className="discovery-empty">
-      <p>Изберете два или три продукта от един вид, например два пода или два умивалника.</p>
-      <Link href={back} className="btn btn-p">Намерете продукти</Link>
-    </div>
-  </InteriorPage>;
+  if (!comparable || !kind) return (
+    <>
+      <Header />
+      <main id="main" className="fx pg">
+        <section className="wrap nf" aria-labelledby="cmp-title">
+          <p className="fx-label pg-enter">{compareEmpty.label}</p>
+          <Lines as="h1" id="cmp-title" lines={compareEmpty.title} className="fx-title pg-title" />
+          <p className="fx-text pg-enter" style={{ "--i": 2 } as React.CSSProperties}>{compareEmpty.text}</p>
+          <div className="pg-actions pg-enter" style={{ "--i": 3 } as React.CSSProperties}>
+            <Link prefetch={false} href={back} className="fx-btn fx-btn-wine">{compareEmpty.helper.label} <ArrowIcon /></Link>
+            <Link prefetch={false} href={compareEmpty.catalog.href} className="fx-btn hc-btn-line">{compareEmpty.catalog.label}</Link>
+          </div>
+          <div className="cmp-ghost pg-enter" style={{ "--i": 4 } as React.CSSProperties} aria-hidden="true">
+            {[0, 1, 2].map((i) => <span key={i}><i /><b /><b /><b /></span>)}
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
 
   const supported = new Set(kind === "floors" ? (await visualizerFloors()).map(({ variant }) => variant.id) : []);
   const details: Record<string, string | undefined | null>[] = items.map(({ series, variant }) => comparisonDetails(series, variant, kind));

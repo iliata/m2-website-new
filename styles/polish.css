@@ -37,6 +37,15 @@
   --px-fast: 220ms;
   --px-mid: 480ms;
   --px-slow: 900ms;
+  /* Етикетът „Промоция“: тих, бордо текст на светла бордо подложка, за да остане бордото рядък акцент (r4, №9) */
+  --px-offer-bg: var(--m2-wine-soft);
+  --px-offer-fg: var(--m2-wine);
+  --px-offer-line: var(--m2-wine-soft-hover);
+  /* Избраният чип/стъпка в помощника и сравнението: тъмен, не бордо */
+  --px-chip-on-bg: var(--m2-fg);
+  --px-chip-on-fg: var(--m2-surface);
+  --px-chip-gap: 0.45rem;
+  --px-chip-pad: 0.95rem;
   /* Горната лента */
   --hx-h: 76px;
   --hx-glass: rgb(248 244 238 / 0.86);
@@ -375,4 +384,94 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .material-title h1, .material-title > p, .product-main-image, .product-summary > * { animation: none; }
+}
+
+/* ── Каталог, продукт, помощник: кръгли контроли, тиха промоция, пълни редове (преглед r4, DECISIONS 2026-12-06) ── */
+/* „Промоция“: светла бордо подложка и бордо текст навсякъде (каталог, продукт, промоции, карти) */
+.material-offer, .m2-offer-mark, .tag.tag-offer {
+  background: var(--px-offer-bg);
+  color: var(--px-offer-fg);
+  box-shadow: inset 0 0 0 1px var(--px-offer-line);
+  border-radius: var(--m2-radius-pill);
+  font-weight: 550;
+}
+.m2-offer-mark { z-index: 1; top: .7rem; left: .7rem; padding: .34rem .7rem; font-size: .72rem; letter-spacing: .01em; }
+
+/* „+ Сравни“: кръгъл като останалите бутони; на продукта — на цяла ширина като „Запазете продукта“ */
+.discovery-compare-button {
+  border-radius: var(--m2-radius-pill);
+  border-color: var(--m2-border);
+  background: var(--m2-surface);
+  padding-inline: var(--px-chip-pad);
+  transition: background-color var(--px-fast) ease, border-color var(--px-fast) ease, color var(--px-fast) ease;
+}
+.discovery-compare-button:hover { background: var(--m2-surface); border-color: var(--m2-wine); color: var(--m2-wine); }
+.discovery-compare-button[aria-pressed="true"], .discovery-compare-button[aria-pressed="true"]:hover {
+  background: var(--px-chip-on-bg); border-color: var(--px-chip-on-bg); color: var(--px-chip-on-fg);
+}
+.product-summary .discovery-compare-control { justify-items: stretch; }
+.product-summary .discovery-compare-button, .product-summary .discovery-compare-button:hover { background: transparent; }
+.product-summary .discovery-compare-button { width: 100%; min-height: var(--m2-button); border-color: var(--m2-fg); font-size: var(--m2-text-body); font-weight: 500; }
+.product-summary .discovery-compare-button[aria-pressed="true"] { background: var(--px-chip-on-bg); border-color: var(--px-chip-on-bg); color: var(--px-chip-on-fg); }
+
+/* Чиповете на промоциите и страниците: като чиповете на каталога */
+.m2-filter-list { gap: var(--px-chip-gap); }
+.m2-filter-list a, .material-pagination a {
+  border: 1px solid var(--m2-line);
+  border-radius: var(--m2-radius-pill);
+  padding: .42rem var(--px-chip-pad);
+  background: var(--m2-surface);
+  transition: background-color var(--px-fast) ease, color var(--px-fast) ease, border-color var(--px-fast) ease;
+}
+.m2-filter-list a:hover, .material-pagination a:hover { border-color: var(--m2-wine); color: var(--m2-wine); }
+.m2-filter-list a[aria-current], .m2-filter-list a[aria-current]:hover { background: var(--m2-wine); border-color: var(--m2-wine); color: var(--m2-on-dark); }
+.m2-filter-list span { padding-inline: .4rem; color: var(--m2-fg-secondary); }
+
+/* Помощникът: стъпките, чиповете, панелът и картите — заоблени, както в каталога */
+.discovery-steps { gap: 4px; padding: 4px; border: 1px solid var(--m2-line); border-radius: var(--m2-radius-pill); background: var(--m2-surface); }
+.discovery-steps > * { border-right: 0; border-radius: var(--m2-radius-pill); padding-inline: var(--px-chip-pad); }
+.discovery-steps [aria-current], .discovery-steps a[aria-current]:hover { background: var(--px-chip-on-bg); color: var(--px-chip-on-fg); }
+.discovery-filters, .discovery-kind, .discovery-empty { border-radius: var(--m2-radius-card); }
+.discovery-filters nav { gap: var(--px-chip-gap); }
+.discovery-filters a { border: 1px solid var(--m2-line); border-radius: var(--m2-radius-pill); padding-inline: var(--px-chip-pad); transition: border-color var(--px-fast) ease, color var(--px-fast) ease; }
+.discovery-filters a:hover { background: var(--m2-surface); border-color: var(--m2-wine); color: var(--m2-wine); }
+.discovery-filters a[aria-current], .discovery-filters a[aria-current]:hover { background: var(--px-chip-on-bg); border-color: var(--px-chip-on-bg); color: var(--px-chip-on-fg); }
+.discovery-filters a span { border-color: var(--m2-border); }
+.discovery-choice-image, .discovery-result { border-radius: var(--m2-radius-card); overflow: hidden; }
+.discovery-result-copy .discovery-try { margin-top: 0; }
+@media (max-width: 700px) {
+  .discovery-steps { border-radius: var(--m2-radius-card); }
+  .discovery-steps > * { border-radius: calc(var(--m2-radius-card) - 4px); padding-inline: .6rem; }
+}
+
+/* Последният ред: самотна карта заема реда — снимката в своята колона, текстът до нея (r4, №2) */
+@media (min-width: 701px) {
+  .material-grid:not([data-layout="doors"], [data-layout="boards"], [data-layout="panels"]) > .material-entry:last-child:nth-child(3n+1):not(:first-child),
+  .material-grid[data-layout="doors"] > .material-entry:last-child:nth-child(4n+1):not(:first-child),
+  .material-grid:is([data-layout="boards"], [data-layout="panels"]) > .material-entry:last-child:nth-child(2n+1):not(:first-child) {
+    grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start;
+  }
+  .material-grid:not([data-layout="doors"], [data-layout="boards"], [data-layout="panels"]) > .material-entry:last-child:nth-child(3n+1):not(:first-child) > .material-entry-copy,
+  .material-grid[data-layout="doors"] > .material-entry:last-child:nth-child(4n+1):not(:first-child) > .material-entry-copy,
+  .material-grid:is([data-layout="boards"], [data-layout="panels"]) > .material-entry:last-child:nth-child(2n+1):not(:first-child) > .material-entry-copy {
+    grid-column: 2 / -1; padding-top: 0;
+  }
+}
+@media (max-width: 700px) {
+  .material-grid:not([data-layout="boards"], [data-layout="panels"]) > .material-entry:last-child:nth-child(2n+1):not(:first-child) {
+    grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start;
+  }
+  .material-grid:not([data-layout="boards"], [data-layout="panels"]) > .material-entry:last-child:nth-child(2n+1):not(:first-child) > .material-entry-copy {
+    grid-column: 2; padding-top: 0;
+  }
+}
+
+/* Продукт на телефон: името и цената веднага след голямата снимка; допълнителните снимки — след тях и по-малки */
+@media (max-width: 700px) {
+  .product-edition .product-images { display: contents; }
+  .product-edition > .product-path { order: 0; }
+  .product-edition .product-main-image, .product-edition .product-plate-note { order: 1; }
+  .product-edition > .product-summary { order: 2; }
+  .product-edition .product-images > :not(.product-main-image, .product-plate-note) { order: 3; }
+  .product-edition .product-extra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

@@ -6,6 +6,7 @@
 import { useState, type FormEvent } from "react";
 import { inquiryText as t, MAX_INQUIRY_PICTURES } from "@/content/my-room";
 import { site } from "@/content/site";
+import { shownCode } from "@/lib/catalog/presentation";
 
 export interface FormProduct {
   name: string;
@@ -21,6 +22,7 @@ export function InquiryFields({
   pictures = [],
   attachByDefault = false,
   pro = false,
+  askArea = true,
 }: {
   products: FormProduct[];
   live: boolean;
@@ -28,6 +30,8 @@ export function InquiryFields({
   pictures?: string[];
   attachByDefault?: boolean;
   pro?: boolean;
+  /** „Квадратура, м²“ само за продукти на квадратен метър (soldByArea в lib/catalog/presentation.ts) */
+  askArea?: boolean;
 }) {
   const [state, setState] = useState<State>({ kind: "idle" });
   const email = pro ? site.inquiryEmail.pro : site.inquiryEmail.default;
@@ -99,7 +103,8 @@ export function InquiryFields({
             {products.map((p) => (
               <li key={`${p.name}-${p.code}`}>
                 {p.name}
-                {p.code && <span className="text-fg-secondary"> ({p.code})</span>}
+                {/* вътрешният номер стига до нас в писмото, но не се показва на посетителя */}
+                {shownCode(p.code) && <span className="text-fg-secondary"> ({shownCode(p.code)})</span>}
               </li>
             ))}
           </ul>
@@ -113,14 +118,16 @@ export function InquiryFields({
         {t.phone}
         <input className="field" name="phone" type="tel" autoComplete="tel" />
       </label>
-      <label className="flex flex-col gap-1.5 text-chip">
+      <label className={`flex flex-col gap-1.5 text-chip${askArea ? "" : " col-span-full"}`}>
         {t.email}
         <input className="field" name="email" type="email" autoComplete="email" />
       </label>
-      <label className="flex flex-col gap-1.5 text-chip">
-        {t.area}
-        <input className="field" name="area" inputMode="decimal" />
-      </label>
+      {askArea && (
+        <label className="flex flex-col gap-1.5 text-chip">
+          {t.area}
+          <input className="field" name="area" inputMode="decimal" />
+        </label>
+      )}
       <label className="col-span-full flex flex-col gap-1.5 text-chip">
         {t.message}
         <textarea className="field min-h-28" name="message" rows={3} />

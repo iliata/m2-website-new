@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -6,9 +7,11 @@ import { HouseBlock } from "@/components/house3d/HouseBlock";
 import { ArrowIcon } from "@/components/icons";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { catalogText } from "@/content/catalog";
+import { frontRooms } from "@/content/front";
 import { roomPages, roomPageText } from "@/content/room-pages";
 import { type RoomId, roomProductsHref, rooms } from "@/content/rooms";
 import { breadcrumbLd } from "@/lib/seo";
+import "@/styles/pages.css";
 
 export const metadata: Metadata = {
   title: `${roomPageText.listTitle}: подове, стени и врати за всяка стая — ${roomPageText.metaSuffix}`,
@@ -59,20 +62,22 @@ export default async function RoomsPage({ searchParams }: Props) {
           <h2 id="all-rooms" className="h2 mb-10">
             {roomPageText.roomsHeading}
           </h2>
-          <ul className="grid-catalog gap-4">
-            {rooms.map((r) => (
-              <li key={r.id}>
-                <Link href={roomProductsHref(r.id)} className="group flex h-full flex-col gap-3 rounded-card bg-surface px-7 py-6 transition-colors duration-(--m2-fast) hover:bg-wine-soft max-sm:px-5">
-                  <span className="flex items-center justify-between gap-4">
-                    <span className="text-panel">{r.label}</span>
-                    <span className="text-fg-secondary transition-colors duration-(--m2-fast) group-hover:text-wine">
-                      <ArrowIcon />
+          <ul className="rm-grid">
+            {rooms.map((r) => {
+              const photo = frontRooms.photos[r.id];
+              return (
+                <li key={r.id}>
+                  <Link prefetch={false} href={roomProductsHref(r.id)} className="rm-card">
+                    <span className="rm-photo">{photo && <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 25vw" quality={65} />}</span>
+                    <span className="rm-copy">
+                      <span className="rm-name">{r.label}</span>
+                      <span className="rm-lead">{roomPages[r.id].lead}</span>
                     </span>
-                  </span>
-                  <span className="text-fg-secondary">{roomPages[r.id].lead}</span>
-                </Link>
-              </li>
-            ))}
+                    <span className="rm-go" aria-hidden="true"><ArrowIcon /></span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
       </main>

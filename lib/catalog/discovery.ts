@@ -1,3 +1,4 @@
+import { durabilityLabels, moistureLabels } from "@/content/characteristics";
 import { rooms, type RoomId } from "@/content/rooms";
 import { priceText, toneOf, variantName } from "./query";
 import { roomTier } from "./rooms";
@@ -171,6 +172,21 @@ export interface DiscoveryPick {
   why: string[];
 }
 
+/**
+ * Един ред „защо“ от данните вместо общото „Под за избраното помещение“ (r4, №10): издръжливостта и влагата
+ * с човешки думи, само ако са сигурни. За настилка навън скалата за влага (до „За баня“) не се показва.
+ * Без сигурни данни — нищо (картата не казва празни думи).
+ */
+function plainFacts(series: Series, kind: DiscoveryKind): string[] {
+  const { durability, moisture } = series.characteristics;
+  const out: string[] = [];
+  if (durability?.confident) out.push(durabilityLabels[durability.value]);
+  if (moisture?.confident && moisture.value !== "none" && kind !== "outdoor") out.push(moistureLabels[moisture.value]);
+  const leaf = kind === "doors" ? series.attributes["Вид на крилото"] : undefined;
+  if (leaf) out.push(`Крило: ${leaf.toLowerCase()}`);
+  return out;
+}
+
 function displayFamily(series: Series) {
   return `${series.brand ?? ""}|${series.name.toLowerCase()
     .replace(/\b\d+(?:[.,]\d+)?\s*[xх×/]\s*\d+(?:[.,]\d+)?(?:\s*(?:mm|cm|мм|см))?/giu, " ")
@@ -194,7 +210,8 @@ export function shortlist(all: Series[], tree: CategoryTree, choice: DiscoveryCh
         rank: Number(!!variant.images[0]) * 3
           + Number(!!variant.price) * 2
           + Number(!!variant.tone?.confident)
-          + Number(previews.has(variant.id)) * 2
+          // мостра, която може да се пробва на снимка: всички карти в подбора да имат „Пробвайте на снимка“ (r4, №10)
+          + Number(previews.has(variant.id)) * 4
           + Number(look === "light-wood" && toneOf(variant) === "light") * 2,
       }))
       .sort((a, b) => b.rank - a.rank)[0];
@@ -205,7 +222,7 @@ export function shortlist(all: Series[], tree: CategoryTree, choice: DiscoveryCh
     if (choice.needs.some((need) => need === "kids" || need === "pets")) why.push("Подходящ за по-натоварен дом");
     const installation = installationOf(series, kind);
     if (installation && ["basins", "showers", "toilets", "tubs", "furniture"].includes(kind)) why.push(`Монтаж: ${installation}`);
-    if (!why.length) why.push(kind === "tiles" ? "Уточнете дали моделът е за под или за стена." : `${discoveryKinds[kind].label} за избраното помещение`);
+    if (!why.length) why.push(...(kind === "tiles" ? ["Уточнете дали моделът е за под или за стена."] : plainFacts(series, kind)));
     ranked.push({ pick: { series, variant: candidate.variant, why }, score: candidate.rank + (fit === "marked" ? 5 : 0) });
   }
   ranked.sort((a, b) => b.score - a.score || a.pick.series.name.localeCompare(b.pick.series.name, "bg"));
@@ -213,9 +230,12 @@ export function shortlist(all: Series[], tree: CategoryTree, choice: DiscoveryCh
   const families = new Set<string>();
   const collectionCount = new Map<string, number>();
   const brandCount = new Map<string, number>();
+  // първо моделите, които могат да се пробват на снимка (r4, №10), после всички; разнообразието по марка остава
+  for (const tryableOnly of previews.size ? [true, false] : [false])
   for (const limit of [1, 2, Infinity]) {
     for (const { pick } of ranked) {
       if (items.length >= discoveryLimit) break;
+      if (tryableOnly && !previews.has(pick.variant.id)) continue;
       const { series } = pick;
       const family = displayFamily(series);
       if (families.has(family)) continue;

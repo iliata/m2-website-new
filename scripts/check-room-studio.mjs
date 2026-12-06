@@ -35,17 +35,18 @@ const EXPECT = {
 /**
  * Какво очакваме от поставянето върху своя снимка. door: "free" = на свободна стена, "replace" = на мястото на
  * вратата от снимката, null = няма свободна стена (показва се съобщение). depth = стената е коса и размерът следва дълбочината.
+ * pair: false = свободната стена е тясна: до умивалника тоалетна не се побира (показва се съобщение, не се застъпват).
  */
 const PLACE = {
   empty: { door: "free", fixture: true },
   phone: { door: "free", fixture: true, depth: true },
   door: { door: "replace", fixture: true },
-  kitchen: { door: null, fixture: true },
+  kitchen: { door: null, fixture: true, pair: false },
 };
 /** Холът „lounge“: апликът на лявата стена (част от кадъра) и чиста стена до него */
 const SCONCE = { box: [0.17, 0.11, 0.235, 0.21], wall: [0.1, 0.3] };
 /** Снимката „door“: светещият аплик под тавана (рамка, стъклото на лявата лампа, чиста стена под него), части от кадъра */
-const LAMP = { box: [0.43, 0, 0.67, 0.2], globe: [0.505, 0.045], wall: [0.56, 0.3] };
+const LAMP = { box: [0.43, 0, 0.67, 0.2], globe: [0.505, 0.045], wall: [0.56, 0.3], bulb: [0.507, 0.058] };
 /** Холът от снимката „lounge“: място върху дивана, върху раирания стол и върху свободния под (части от кадъра) */
 const LOUNGE = { sofa: [0.2, 0.55], chair: [0.56, 0.66], floor: [0.3, 0.93] };
 
@@ -375,11 +376,41 @@ async function ownPhotoFlow(view, photos) {
         const [globe, plain] = await s.sample([LAMP.globe, LAMP.wall]);
         const lum = ([r, g, b]) => 0.299 * r + 0.587 * g + 0.114 * b;
         assert.ok(lum(globe) > lum(plain) * 1.1, `сиянието не се вижда (${lum(globe).toFixed(0)} срещу ${lum(plain).toFixed(0)})`);
+        // сиянието е гладко: пръстени около лявата крушка (вляво и нагоре, без рамото отдолу), след леко размазване
+        // на шарката на стената. Близо до крушката яркостта по пръстена е почти еднаква (без петна от старата стена),
+        // и пада плавно навън (без ръб)
+        const W = await page.locator(".vz-canvas").evaluate((c) => c.width), H = await page.locator(".vz-canvas").evaluate((c) => c.height);
+        const area = [0.43, 0, 0.58, 0.14];
+        const px = await s.pixels(area);
+        const x0 = Math.round(area[0] * W), bw = Math.round(area[2] * W) - x0, bh = px.length / 4 / bw;
+        const at = (x, y) => {
+          let sum = 0, c = 0;
+          for (let dy = -3; dy <= 3; dy++)
+            for (let dx = -3; dx <= 3; dx++) {
+              const X = Math.min(bw - 1, Math.max(0, Math.round(x) - x0 + dx)), Y = Math.min(bh - 1, Math.max(0, Math.round(y) + dy));
+              const i = (Y * bw + X) * 4;
+              sum += lum([px[i], px[i + 1], px[i + 2]]);
+              c++;
+            }
+          return sum / c;
+        };
+        const cx = LAMP.bulb[0] * W, cy = LAMP.bulb[1] * H, k = W / 1600;
+        const rings = [22, 34, 46].map((r) => {
+          const v = [];
+          for (let a = 150; a <= 300; a += 10) {
+            const y = cy + r * k * Math.sin((a * Math.PI) / 180);
+            if (y >= 0) v.push(at(cx + r * k * Math.cos((a * Math.PI) / 180), y));
+          }
+          const m = v.reduce((p, q) => p + q, 0) / v.length;
+          return { m, cv: Math.sqrt(v.reduce((p, q) => p + (q - m) ** 2, 0) / v.length) / m };
+        });
+        assert.ok(rings[0].cv < 0.08, `сиянието е на петна: по пръстена около крушката яркостта се мени с ${(rings[0].cv * 100).toFixed(1)} %`);
+        assert.ok(rings[0].m > rings[1].m && rings[1].m > rings[2].m, `сиянието не намалява плавно навън: ${rings.map((r) => r.m.toFixed(0)).join(", ")}`);
         await page.locator(".vz-stage").scrollIntoViewIfNeeded();
         const box = await page.locator(".vz-stage").boundingBox();
         const [u0, v0, u1, v1] = LAMP.box;
         await page.screenshot({ path: `${OUT}/${view}-12-door-lamp.png`, clip: { x: box.x + u0 * box.width, y: box.y + v0 * box.height, width: (u1 - u0) * box.width, height: (v1 - v0) * box.height } });
-        return `сиянието: ${lum(globe).toFixed(0)} срещу стената ${lum(plain).toFixed(0)}`;
+        return `сиянието: ${lum(globe).toFixed(0)} срещу стената ${lum(plain).toFixed(0)}; пръстени ${rings.map((r) => `${r.m.toFixed(0)} (±${(r.cv * 100).toFixed(1)} %)`).join(", ")}`;
       }
       if (sconce) {
         // аплик на стената: остава същият и рязък пред новата стена, а стената около него е сменена
@@ -474,6 +505,14 @@ async function ownPhotoFlow(view, photos) {
           assert.equal(count, before, `${label} е сложен, макар че няма свободна стена`);
           continue;
         }
+        if (want.pair === false && out.length) {
+          // тясна стена: вторият не се побира до първия → не се слага и се казва защо (не застава върху него)
+          assert.equal(count, before, `${label} е сложен, макар че няма място до другия`);
+          const note = (await page.locator('[data-testid="vz-no-place"]').allInnerTexts()).join(" ");
+          assert.ok(note.includes("заета от продуктите, които сложихте"), `съобщението: „${note}“`);
+          out.push(`${label}: няма място до другия, показано е съобщение`);
+          continue;
+        }
         assert.equal(count, before + 1, `${label} не е сложен: ${await page.locator('[data-testid="vz-no-place"]').allInnerTexts()}`);
         const now = await s.placed("fixture", count - 1);
         valid(now, label, 0.9);
@@ -486,7 +525,8 @@ async function ownPhotoFlow(view, photos) {
       await s.search("");
       if (want.fixture) {
         // предметите не стъпват един върху друг, нито върху новата врата
-        const all = [await s.placed("fixture", 0), await s.placed("fixture", 1)];
+        const all = [];
+        for (let i = 0; i < (await page.locator('.vz-layer[data-surface="fixture"]').count()); i++) all.push(await s.placed("fixture", i));
         if (await page.locator('.vz-layer[data-surface="door"]').count()) all.push(await s.placed("door"));
         for (let i = 0; i < all.length; i++)
           for (let j = i + 1; j < all.length; j++) assert.ok(shared(all[i].quad, all[j].quad) <= 0.05, `два предмета са един върху друг (${shared(all[i].quad, all[j].quad).toFixed(2)})`);
@@ -498,7 +538,12 @@ async function ownPhotoFlow(view, photos) {
     });
     if (name === "empty") await step(view, "своя снимка „empty“: комплект шкаф с умивалник се вижда цял и е обяснен", async () => {
       await s.tab("Санитария");
-      await s.search("умивалник");
+      // стената е заета от умивалника, тоалетната и вратата: тоалетната се маха, за да има място за комплекта
+      // (най-тесния, 45 см)
+      await s.press(page.locator('.vz-layer[data-surface="fixture"]').nth(1).getByRole("button", { name: "Премахнете" }));
+      await s.settle();
+      await s.tab("Санитария");
+      await s.search("модул 45");
       const items = page.locator(".vz-list .vz-item");
       let at = 0;
       while (!SETS.has(await items.nth(at).getAttribute("data-material"))) at++;
@@ -515,6 +560,60 @@ async function ownPhotoFlow(view, photos) {
       await s.shot(`13-${name}-set`);
       await s.clean(false);
       return id;
+    });
+    if (PLACE[name]?.fixture) await step(view, `своя снимка „${name}“: санитарията никога не се застъпва`, async () => {
+      // всички пробвани тук предмети стоят „долу“ (умивалник, комплект, тоалетна, врата): два от тях не могат да са един
+      // над друг, значи участъците им по ширина не се застъпват
+      const apart = async (when) => {
+        const all = [];
+        const n = await page.locator('.vz-layer[data-surface="fixture"]').count();
+        for (let i = 0; i < n; i++) all.push(await s.placed("fixture", i));
+        if (await page.locator('.vz-layer[data-surface="door"]').count()) all.push(await s.placed("door"));
+        const span = (q) => [Math.min(...q.map((p) => p[0])), Math.max(...q.map((p) => p[0]))];
+        for (let i = 0; i < all.length; i++)
+          for (let j = i + 1; j < all.length; j++) {
+            const [a0, a1] = span(all[i].quad), [b0, b1] = span(all[j].quad);
+            assert.ok(Math.min(a1, b1) - Math.max(a0, b0) <= 1, `${when}: два предмета са един върху друг или един над друг (${Math.round(Math.min(a1, b1) - Math.max(a0, b0))} px)`);
+          }
+        return all.length;
+      };
+      await apart("в началото");
+      // добавяме тоалетни, докато стената се напълни: всяка застава на свободно място или се показва ясно съобщение
+      await s.tab("Санитария");
+      await s.search("тоалетна");
+      let added = 0, full = false;
+      for (let i = 1; i < 8 && !full; i++) {
+        const before = await page.locator('.vz-layer[data-surface="fixture"]').count();
+        if (before >= 6) break;
+        const item = page.locator(".vz-list .vz-item").nth(i);
+        await item.scrollIntoViewIfNeeded();
+        await s.press(item);
+        await s.settle();
+        const count = await page.locator('.vz-layer[data-surface="fixture"]').count();
+        if (count > before) added++;
+        else {
+          const note = (await page.locator('[data-testid="vz-no-place"]').allInnerTexts()).join(" ");
+          assert.ok(note.includes("заета от продуктите, които сложихте"), `продуктът не е сложен, а съобщението не обяснява защо: „${note}“`);
+          full = true;
+        }
+        await apart(`след ${i}-та тоалетна`);
+      }
+      await s.search("");
+      // посетителят дърпа последния предмет право върху първия: той застава до него, не върху него
+      const count = await page.locator('.vz-layer[data-surface="fixture"]').count();
+      const first = await s.placed("fixture", 0), last = await s.placed("fixture", count - 1);
+      await s.press(page.locator('.vz-layer[data-surface="fixture"]').nth(count - 1).locator(".vz-layer-main"));
+      const ratio = (await page.locator(".vz-stage").boundingBox()).width / (await page.locator(".vz-canvas").evaluate((c) => c.width));
+      const ax = (q) => (q[2][0] + q[3][0]) / 2, ay = (q) => (q[2][1] + q[3][1]) / 2;
+      await s.drag(page.locator(".vz-box"), (ax(first.quad) - ax(last.quad)) * ratio, (ay(first.quad) - ay(last.quad)) * ratio);
+      await s.settle();
+      const total = await apart("след плъзгане върху друг предмет");
+      // списъкът с продуктите е превъртян: снимката отново цяла под горната лента
+      await page.locator(".vz-stage").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - (document.querySelector("header")?.getBoundingClientRect().height ?? 0)));
+      await s.clean(true);
+      await s.shot(`13-${name}-full`);
+      await s.clean(false);
+      return `предмети: ${total}; добавени тоалетни: ${added}; ${full ? "стената се напълни и се показа съобщение" : "стигнат е най-големият брой"}`;
     });
     if (name === "lounge") await step(view, "своя снимка „lounge“: няма свободна стена → съобщение, а не лошо поставяне", async () => {
       await s.pick("Врата", 2);

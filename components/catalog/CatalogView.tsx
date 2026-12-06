@@ -4,7 +4,7 @@ import { Header } from "@/components/Header";
 import { EditorialImage } from "@/components/retail/EditorialImage";
 import { ArrowIcon } from "@/components/icons";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { finishLabels, sectionLead, tileShapeLabels, unknownLabels } from "@/content/catalog";
+import { categoryLead, catalogText, finishLabels, sectionLead, tileShapeLabels } from "@/content/catalog";
 import { roomLabels, toneLabels } from "@/content/characteristics";
 import type { SectionConfig } from "@/config/sections";
 import { appearance } from "@/lib/catalog/appearance";
@@ -20,15 +20,19 @@ import { breadcrumbLd } from "@/lib/seo";
 import { CatalogFilters, type Facet } from "./CatalogFilters";
 import "@/styles/material-catalog.css";
 
-const resultsPerPage = 10;
+// 12 се дели на 2, 3 и 4: при 2, 3 и 4 колони пълната страница няма самотна карта на последния ред (преглед r4, №2)
+const resultsPerPage = 12;
 const distinct = <T,>(values: T[]) => [...new Set(values)];
+/** „ −20%“ към етикета „Промоция“, само когато в данните има и старата цена */
+const promoOff = ({ price, oldPrice }: Series["variants"][number]) =>
+  price && oldPrice && oldPrice.amount > price.amount ? ` −${Math.round((1 - price.amount / oldPrice.amount) * 100)}%` : "";
 
 export function CatalogView({ section, root, tree, scope, sectionSeries, query }: {
   section: SectionConfig; root?: Category; tree: CategoryTree; scope: Series[]; sectionSeries: Series[]; query: CatalogQuery;
 }) {
   const base = root ? categoryHref(root) : section.href;
   const title = root?.name ?? section.label;
-  const lead = (root?.description && leadSentence(root.description)) || sectionLead[section.id];
+  const lead = (root && categoryLead[root.slug]) || (root?.description && leadSentence(root.description)) || sectionLead[section.id];
   const chainOf = categoryChain(tree);
   const chains = new Map(scope.map((series) => [series.id, chainOf(series)]));
   const result = runQuery(scope, query, (item) => chains.get(item.id) ?? [], resultsPerPage);
@@ -102,7 +106,7 @@ export function CatalogView({ section, root, tree, scope, sectionSeries, query }
           return <article className="material-entry" data-layout={layout} key={series.id}>
             <Link href={href} prefetch={false} className={`material-photo${position ? " material-photo-focused" : ""}`} aria-label={variantName(series, variant)} data-alt={hover ? "" : undefined} style={hover ? { "--alt": hover } as React.CSSProperties : undefined}>
               {image ? <EditorialImage src={image} alt="" sizes={sizes} quality={layout === "boards" || layout === "panels" ? 60 : 75} style={position ? { objectPosition: `${position} center` } : undefined} loading={index === 0 ? "eager" : "lazy"} /> : <span>Снимка при запитване</span>}
-              {variant.isPromo && <span className="material-offer">Промоция</span>}
+              {variant.isPromo && <span className="material-offer">{catalogText.tags.promo}{promoOff(variant)}</span>}
             </Link>
             <div className="material-entry-copy">
               <p className="m2-kicker">{series.brand ?? category?.name}</p>
@@ -131,11 +135,6 @@ export function CatalogView({ section, root, tree, scope, sectionSeries, query }
         <span>Страница {result.page} от {totalPages}</span>
         {result.hasMore && <Link prefetch={false} href={pageHref(result.page + 1)}>Следваща →</Link>}
       </nav>}
-      {(result.unknown.length > 0 || result.partialCount > 0) && <details className="material-unknown">
-        <summary>Серии с липсващи характеристики</summary>
-        {result.unknown.map(({ key, count }) => <Link prefetch={false} key={key} href={queryHref(base, query, { bezInfo: key })}>{count} без данни за {unknownLabels[key]}</Link>)}
-        {result.partialCount > 0 && <Link prefetch={false} href={queryHref(base, query, { bezInfo: "vse" })}>{result.partialCount} с непълни данни</Link>}
-      </details>}
       <div className="material-help">
         <Link prefetch={false} href="/pomoshtnik" className="m2-text-link">Помощ при избора по стая <ArrowIcon /></Link>
         <Link prefetch={false} href="/vizualizator#snimka" className="m2-text-link">Пробвайте материал в своята стая <ArrowIcon /></Link>

@@ -1,7 +1,9 @@
-import { EditorialPage, editorialMetadata } from "@/components/retail/EditorialPage";
+import { DocPage, docMetadata } from "@/components/pages/DocPage";
+import "@/styles/front.css";
+import "@/styles/pages.css";
 
-export const metadata = editorialMetadata("politika-za-poveritelnost", "/politika-za-poveritelnost");
+export const metadata = docMetadata("politika-za-poveritelnost", "/politika-za-poveritelnost");
 
 export default function Page() {
-  return <EditorialPage slug="politika-za-poveritelnost" />;
+  return <DocPage slug="politika-za-poveritelnost" />;
 }

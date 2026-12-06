@@ -5,16 +5,16 @@
 import { InquiryFields } from "@/components/InquiryFields";
 import { inquiryText } from "@/content/my-room";
 
-export function InquiryForm({ productName, code, href, live, pro }: { productName: string; code: string; href: string; live: boolean; pro?: boolean }) {
+export function InquiryForm({ productName, code, href, live, pro, askArea = true }: { productName: string; code: string; href: string; live: boolean; pro?: boolean; askArea?: boolean }) {
   return (
     <section id="zapitvane" className="wrap mt-26 scroll-mt-6">
       <div className="flex flex-wrap gap-x-16 gap-y-8 rounded-hero bg-wine-soft p-panel">
         <div className="flex flex-[1_1_var(--m2-basis-260)] flex-col gap-3">
           <h2 className="h2">{inquiryText.title}</h2>
-          <p className="text-fg-secondary">{inquiryText.lead}</p>
+          <p className="text-fg-secondary">{askArea ? inquiryText.lead : inquiryText.leadNoArea}</p>
         </div>
         <div className="flex-[2_1_var(--m2-basis-480)]">
-          <InquiryFields products={[{ name: productName, code, href }]} live={live} pro={pro} />
+          <InquiryFields products={[{ name: productName, code, href }]} live={live} pro={pro} askArea={askArea} />
         </div>
       </div>
     </section>

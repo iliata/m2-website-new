@@ -5,6 +5,7 @@ import { MyRoomView } from "@/components/MyRoomView";
 import { myRoomText } from "@/content/my-room";
 import { site } from "@/content/site";
 import { inquiryLive } from "@/lib/inquiry";
+import "@/styles/pages.css";
 
 export const metadata: Metadata = {
   title: `${myRoomText.title} — ${site.name}`,

@@ -9,6 +9,7 @@
  * Текстурите са с mipmap и анизотропно филтриране: в далечината шарката не трепти.
  */
 import { invert, type Mat3 } from "./homography";
+import { GLOW_SCALE } from "./image-ops";
 import type { FloorPlanks } from "./types";
 
 const VERT = `#version 300 es
@@ -38,6 +39,21 @@ uniform vec4 uMaskChan;
 uniform sampler2D uLight;
 uniform float uLightAlbedo;
 uniform mat3 uPxToMm;
+uniform sampler2D uGlow;
+uniform int uUseGlow;
+// повърхността под светлината на мястото; върху нова стена и сиянието на светеща лампа от снимката (image-ops,
+// GLOW_SCALE): допълнителна светлина, отразена от новата стена (затова е в нейния цвят). Добавката се свива меко
+// към бялото, без рязък ръб при светла стена; при много тъмна стена се брои поне малко отражение в нейния оттенък.
+vec3 lit(vec3 albedo, vec3 light, vec2 uv) {
+  vec3 base = albedo * light;
+  if (uUseGlow == 0) return base;
+  vec3 g = texture(uGlow, uv).rgb;
+  g = g * g * ${GLOW_SCALE.toFixed(1)};
+  float al = dot(albedo, vec3(0.2126, 0.7152, 0.0722));
+  vec3 add = albedo * max(1.0, 0.08 / max(al, 1e-3)) * light * g;
+  vec3 room = max(vec3(1.0) - base, vec3(1e-3));
+  return base + room * (vec3(1.0) - exp(-add / room));
+}
 uniform float uSeed;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7)) + uSeed * 17.13) * 43758.5453); }
 `;
@@ -115,7 +131,7 @@ void main() {
   albedo *= 1.0 - clamp(seam, 0.0, 0.55);
 
   vec3 light = toLin(texture(uLight, uv).rgb) / uLightAlbedo;
-  outColor = vec4(toSrgb(albedo * light), mask);
+  outColor = vec4(toSrgb(lit(albedo, light, uv)), mask);
 }`;
 
 const TILES = `${COMMON}${SURFACE}
@@ -155,7 +171,7 @@ void main() {
   float thin = clamp(uGrout / max(fw * 2.0, uGrout), 0.0, 1.0);
   albedo = mix(albedo, uGroutColor, g * thin);
   vec3 light = toLin(texture(uLight, uv).rgb) / uLightAlbedo;
-  outColor = vec4(toSrgb(albedo * light), mask);
+  outColor = vec4(toSrgb(lit(albedo, light, uv)), mask);
 }`;
 
 const CUTOUT = `${COMMON}
@@ -248,14 +264,6 @@ void main() {
   outColor = vec4(toSrgb(rgb * light), c.a * keep);
 }`;
 
-/** Сиянието на светеща лампа върху новата стена: снимката отдолу (вече с новата стена) се умножава по (1 + glow)² */
-const GLOW = `${COMMON}
-uniform sampler2D uGlow;
-void main() {
-  vec4 g = texture(uGlow, vec2(gl_FragCoord.x, uSize.y - gl_FragCoord.y) / uSize);
-  outColor = vec4(g.rgb * g.a, 0.0);
-}`;
-
 export type MaskData = { width: number; height: number; data: Uint8Array | Uint8ClampedArray };
 export type TextureSource = TexImageSource | MaskData;
 
@@ -274,12 +282,11 @@ export interface GLScene {
   front?: MaskData;
   /** стаята „преди“, когато се различава от основата, върху която се рисува (банята: с и без санитарията) */
   before?: TexImageSource;
-  /** своя снимка: сиянието на светеща лампа (RGBA, image-ops GLOW_MAX), рисува се върху новата стена */
+  /** своя снимка: сиянието на светеща лампа (RGBA, image-ops GLOW_SCALE), добавя се към светлината на новите стени */
   glow?: MaskData;
 }
 
 export type DrawItem =
-  | { type: "glow" }
   | { type: "planks"; plane: string; pxToMm: Mat3; planks: FloorPlanks; atlas: TexImageSource; seed: number }
   | {
       type: "tile"; plane: string; pxToMm: Mat3; image: TexImageSource; widthMm: number; heightMm: number;
@@ -319,7 +326,7 @@ const isData = (s: TextureSource): s is MaskData => "data" in s && !(typeof Imag
 
 export class StudioRenderer {
   private gl: WebGL2RenderingContext;
-  private programs: Record<"photo" | "planks" | "tiles" | "cutout" | "glow", WebGLProgram>;
+  private programs: Record<"photo" | "planks" | "tiles" | "cutout", WebGLProgram>;
   private sceneTex = new Map<string, WebGLTexture>();
   private itemTex = new Map<TexImageSource, { texture: WebGLTexture; extra?: WebGLTexture }>();
   private scene: GLScene | null = null;
@@ -339,7 +346,7 @@ export class StudioRenderer {
       if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) ?? "link");
       return p;
     };
-    this.programs = { photo: make(PHOTO), planks: make(PLANKS), tiles: make(TILES), cutout: make(CUTOUT), glow: make(GLOW) };
+    this.programs = { photo: make(PHOTO), planks: make(PLANKS), tiles: make(TILES), cutout: make(CUTOUT) };
     const buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -415,7 +422,7 @@ export class StudioRenderer {
     this.scene.planes[key] = plane;
   }
 
-  private itemTexture(item: Exclude<DrawItem, { type: "glow" }>) {
+  private itemTexture(item: DrawItem) {
     const gl = this.gl;
     const source = item.type === "planks" ? item.atlas : item.image;
     let entry = this.itemTex.get(source);
@@ -481,18 +488,6 @@ export class StudioRenderer {
     gl.enable(gl.BLEND);
     gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE);
     for (const item of items) {
-      if (item.type === "glow") {
-        const glow = this.sceneTex.get("glow");
-        if (!glow) continue;
-        pick(this.programs.glow);
-        bind("uGlow", 0, glow);
-        // резултат = снимката × (1 + сиянието), два пъти; прозрачността не се пипа
-        gl.blendFuncSeparate(gl.DST_COLOR, gl.ONE, gl.ZERO, gl.ONE);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-        gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE);
-        continue;
-      }
       const tex = this.itemTexture(item);
       if (item.type === "cutout") {
         pick(this.programs.cutout);
@@ -538,6 +533,9 @@ export class StudioRenderer {
       gl.uniform4f(u("uMaskChan"), 1, 0, 0, 0);
       bind("uLight", 1, this.sceneTex.get(`light:${item.plane}`));
       gl.uniform1f(u("uLightAlbedo"), plane.lightAlbedo);
+      const glow = item.plane.startsWith("wall") ? this.sceneTex.get("glow") : undefined;
+      bind("uGlow", 4, glow);
+      gl.uniform1i(u("uUseGlow"), glow ? 1 : 0);
       mat("uPxToMm", item.pxToMm);
       gl.uniform1f(u("uSeed"), item.seed);
       if (item.type === "planks") {

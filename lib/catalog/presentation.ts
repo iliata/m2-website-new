@@ -1,11 +1,13 @@
 import type { CategoryTree } from "./routes";
 import type { Series, Variant } from "./types";
 
+// image: надписът под голямата снимка. Празен там, където първата снимка може да е и мостра, и стая/тераса
+// (настилки, плочки, панели): надписът трябва да отговаря на снимката, затова там стои само размерът.
 export const productLayouts = {
   doors: { title: "Врати", image: "Изглед на вратата", options: "Покритие и цвят", facts: "Крило, каса и монтаж", priority: /размер|височ|широч|каса|покрит|пълнеж|отвар/iu },
-  boards: { title: "Настилки", image: "Рисунък на настилката", options: "Декори и тонове", facts: "Размер и употреба", priority: /размер|дебел|материал|влага|подово|издръж/iu },
-  tiles: { title: "Плочки", image: "Повърхност и шарка", options: "Повърхности и цветове", facts: "Формат, повърхност и полагане", priority: /размер|формат|покрит|повърх|дебел|материал|ректиф/iu },
-  panels: { title: "Стенни панели", image: "Релеф на панела", options: "Покрития на панелите", facts: "Размер, релеф и монтаж", priority: /размер|дебел|релеф|материал|монтаж|дълж/iu },
+  boards: { title: "Настилки", image: "", options: "Декори и тонове", facts: "Размер и употреба", priority: /размер|дебел|материал|влага|подово|издръж/iu },
+  tiles: { title: "Плочки", image: "", options: "Повърхности и цветове", facts: "Формат, повърхност и полагане", priority: /размер|формат|покрит|повърх|дебел|материал|ректиф/iu },
+  panels: { title: "Стенни панели", image: "", options: "Покрития на панелите", facts: "Размер, релеф и монтаж", priority: /размер|дебел|релеф|материал|монтаж|дълж/iu },
   gallery: { title: "Санитария и мебели", image: "Изглед на продукта", options: "Цвят и финиш", facts: "Размери и монтаж", priority: /размер|широч|височ|дълбоч|дълж|диамет|монтаж|материал|покрит/iu },
   details: { title: "Довършителни детайли", image: "Изглед на детайла", options: "Размери и покрития", facts: "Профил, размер и приложение", priority: /размер|широч|височ|дълж|профил|материал|монтаж|прилож/iu },
 } as const;
@@ -44,7 +46,8 @@ export function productLayout(series: Series, tree: CategoryTree): ProductLayout
 export function presentationFacts(layout: ProductLayout, series: Series, variant: Variant) {
   const format = presentationFormat(layout, variant) ?? (layout === "gallery" ? sizeInName(series.name) : undefined);
   const measurements = Object.entries(series.attributes)
-    .filter(([name, value]) => productLayouts[layout].priority.test(name) && value.trim() && value.length <= 95);
+    .filter(([name, value]) => productLayouts[layout].priority.test(name) && value.trim() && value.length <= 95)
+    .map(([name, value]) => [name, humanMeasure(value)] as [string, string]);
   if (format && !measurements.some(([name, value]) => name === "Размер" || value === format)) measurements.unshift(["Размер", format]);
   return measurements.slice(0, 3);
 }
@@ -53,4 +56,31 @@ const sizeInName = (name: string) => /\d+(?:[.,]\d+)?(?:\s*[xх×]\s*\d+(?:[.,]\
 
 export function presentationFormat(layout: ProductLayout, variant: Variant) {
   return layout === "gallery" ? sizeInName(variant.name) : variant.formatLabel;
+}
+
+/**
+ * Кодът, който посетителят вижда. Всички кодове в данните днес са вътрешни номера (номерът на стария сайт
+ * или 19-цифрен номер от склада): те не помагат на човек и се показват само на нас (в писмото за запитване).
+ * Кратък код с букви (истински модел, напр. „A5B1350CN0“) остава.
+ */
+export function shownCode(code?: string) {
+  const clean = code?.trim();
+  return clean && !/^\d+$/.test(clean) ? clean : undefined;
+}
+
+/**
+ * Продава ли се на квадратен метър (тогава формата пита за квадратурата). Решава цената от данните;
+ * без цена — видът на продукта: настилки, плочки и стенни облицовки се смятат на м², вратите, санитарията
+ * и детайлите (первази, лайсни) — не.
+ */
+export function soldByArea(series: Series, layout: ProductLayout) {
+  const units = series.variants.map((variant) => variant.price?.unit).filter(Boolean);
+  if (units.length) return units.includes("м²");
+  return layout === "boards" || layout === "tiles" || layout === "panels";
+}
+
+/** „2043mm, 1983mm“ → „2043 мм, 1983 мм“; „9.4 mm“ → „9,4 мм“ (само мерната единица, числата не се пипат) */
+export function humanMeasure(value: string) {
+  return value.replace(/(\d+)(?:[.,](\d+))?\s*(mm|cm|мм|см)(?![\p{L}])/giu, (_, whole: string, part: string | undefined, unit: string) =>
+    `${whole}${part ? `,${part}` : ""} ${/^(mm|мм)$/i.test(unit) ? "мм" : "см"}`);
 }

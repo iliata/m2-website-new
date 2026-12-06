@@ -726,3 +726,6 @@
     transform: none !important;
   }
 }
+
+/* Браузърното „×“ в полетата за търсене: сайтът има свое изчистване, двете заедно изглеждат като грешка. */
+input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webkit-search-decoration { appearance: none; }

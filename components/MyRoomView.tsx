@@ -8,6 +8,7 @@ import Link from "next/link";
 import { HeartIcon } from "@/components/icons";
 import { InquiryFields } from "@/components/InquiryFields";
 import { inquiryText, myRoomText as t } from "@/content/my-room";
+import { myRoomSteps } from "@/content/pages";
 import { myRoom, useMyRoom } from "@/lib/my-room";
 
 export function MyRoomView({ live, projectId, attachPreview = false }: { live: boolean; projectId?: string; attachPreview?: boolean }) {
@@ -16,11 +17,22 @@ export function MyRoomView({ live, projectId, attachPreview = false }: { live: b
 
   if (empty)
     return (
-      <div className="mt-10 flex flex-col items-start gap-4 rounded-hero bg-surface p-panel">
-        <HeartIcon className="size-icon text-wine" />
-        <p className="text-card font-medium">{t.empty.title}</p>
-        <p className="max-w-measure-md text-fg-secondary">{t.empty.text}</p>
-        <div className="mt-2 flex flex-wrap gap-2.5">
+      <div className="mr-empty">
+        <div className="mr-empty-head">
+          <HeartIcon className="size-icon text-wine" />
+          <p className="mr-empty-title">{t.empty.title}</p>
+          <p>{t.empty.text}</p>
+        </div>
+        <ol className="mr-empty-steps">
+          {myRoomSteps.map((s, i) => (
+            <li key={s.title}>
+              <span className="mr-empty-no" aria-hidden="true">{i + 1}</span>
+              <strong>{s.title}</strong>
+              <span>{s.text}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="mr-empty-actions">
           <Link href={t.empty.visualizer.href} className="btn btn-p">
             {t.empty.visualizer.label}
           </Link>

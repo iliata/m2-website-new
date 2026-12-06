@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fixturePlace, widthFromName } from "./fixture-place";
 import { wallObjects, type RoomMasks } from "./image-ops";
-import { MAX_BLOCKED, MIN_WALL, anchorOf, bestSpot, cover, itemShape, nearestSpot, overlaps, placeLayer, placeScene, spots, stepSpot, type OwnLike } from "./placement";
+import { MAX_BLOCKED, MIN_WALL, anchorOf, bestSpot, clash, cover, itemShape, nearestSpot, overlaps, placeLayer, placeScene, spots, stepSpot, takenOf, type OwnLike } from "./placement";
 import { makeCamera, project } from "./room-geometry";
 import type { Cutout } from "./studio-types";
 
@@ -165,8 +165,44 @@ describe("място за санитария върху своя снимка", 
     const scene = placeScene(room());
     const cutout: Cutout = { src: "", ratio: 1.6, zone: "basin", pad: 0.08 };
     const first = placeLayer(scene, "fixture", cutout)!;
-    const second = placeLayer(scene, "fixture", cutout, 1, undefined, [first.quad])!;
+    const second = placeLayer(scene, "fixture", cutout, 1, undefined, [takenOf("fixture", cutout, first.quad)])!;
     expect(overlaps(first.quad, second.quad)).toBe(false);
+    expect(clash(takenOf("fixture", cutout, first.quad), takenOf("fixture", cutout, second.quad))).toBe(false);
+  });
+
+  it("тоалетна не застава под умивалника, огледало може над него; при местене също", () => {
+    const scene = placeScene(room());
+    const basin: Cutout = { src: "", ratio: 1.6, zone: "basin", pad: 0.08 };
+    const toilet: Cutout = { src: "", ratio: 1.2, zone: "toilet", pad: 0.08, place: { mount: "wall", heightMm: 400, topMm: 430, outMm: 270 } };
+    const mirror: Cutout = { src: "", ratio: 1, pad: 0.08, place: { mount: "wall", widthMm: 600, topMm: 1900, outMm: 20 } };
+    const b = placeLayer(scene, "fixture", basin)!;
+    const taken = [takenOf("fixture", basin, b.quad)];
+    // посетителят дърпа тоалетната точно под умивалника: тя застава до него, не под него
+    const t = placeLayer(scene, "fixture", toilet, 1, anchorOf(b.quad), taken)!;
+    const [bx0, , bx1] = [Math.min(b.quad[0][0], b.quad[3][0]), 0, Math.max(b.quad[1][0], b.quad[2][0])];
+    const [tx0, tx1] = [Math.min(t.quad[0][0], t.quad[3][0]), Math.max(t.quad[1][0], t.quad[2][0])];
+    expect(tx1 <= bx0 || tx0 >= bx1).toBe(true);
+    // огледалото може да е точно над умивалника
+    const m = placeLayer(scene, "fixture", mirror, 1, anchorOf(b.quad), taken)!;
+    expect(Math.abs(anchorOf(m.quad)[0] - anchorOf(b.quad)[0])).toBeLessThan(40);
+    expect(clash(takenOf("fixture", mirror, m.quad), taken[0])).toBe(false);
+  });
+
+  it("когато стената се напълни, следващият предмет не се слага", () => {
+    const scene = placeScene(room());
+    const wide: Cutout = { src: "", ratio: 1.6, zone: "basin", pad: 0.08, place: { mount: "wall", widthMm: 1200, topMm: 870, outMm: 230 } };
+    const taken: ReturnType<typeof takenOf>[] = [];
+    let placed = 0;
+    for (let i = 0; i < 30; i++) {
+      const spot = placeLayer(scene, "fixture", wide, 1, undefined, taken);
+      if (!spot) break;
+      for (const other of taken) expect(clash(takenOf("fixture", wide, spot.quad), other)).toBe(false);
+      taken.push(takenOf("fixture", wide, spot.quad));
+      placed++;
+    }
+    expect(placed).toBeGreaterThan(0);
+    expect(placed).toBeLessThan(30);
+    expect(placeLayer(scene, "fixture", wide, 1, undefined, taken)).toBeNull();
   });
 
   it("стоежът и ширината идват от вида и от името на продукта", () => {
@@ -196,6 +232,54 @@ describe("предметите по стената", () => {
       for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) data.set(colour, (y * w + x) * 4);
     return { masks, pixels: { width: w, height: h, data } };
   };
+
+  it("сиянието на светеща лампа е гладко кръгово петно, макар старото да е на петна", () => {
+    // крушка, тъмно рамо под нея и сияние, което върху снимката е на петна (шарка на стената, стъкло)
+    const { masks, pixels } = photo([[196, 108, 204, 140, [60, 45, 30]]]);
+    const { data } = pixels, w = 400;
+    // стената под лампата е по-тъмна (вечер): крушката е много по-светла от нея
+    for (let i = 0; i < 400 * 220; i++) if (!(data[i * 4] === 60 && data[i * 4 + 1] === 45)) data.set([120, 114, 104], i * 4);
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const blotch = new Float32Array(70 * 50).map(() => 0.75 + 0.5 * rnd());
+    for (let y = 40; y < 160; y++)
+      for (let x = 140; x < 260; x++) {
+        const r = Math.hypot(x - 200, y - 100), i = (y * w + x) * 4;
+        if (r < 4) { data.set([255, 244, 214], i); continue; }
+        if (y >= 108 && y < 140 && x >= 196 && x < 204) continue;
+        const k = 1 + (1.3 / (1 + (r / 14) ** 2)) * blotch[Math.floor(y / 6) * 70 + Math.floor(x / 6)];
+        data.set([Math.min(255, 120 * k * 1.04), Math.min(255, 114 * k), Math.min(255, 104 * k * 0.9)], i);
+      }
+    // моделът е видял лампата като предмет (дупка в стената)
+    for (let y = 85; y < 142; y++) for (let x = 185; x < 215; x++) if (Math.hypot(x - 200, y - 100) < 14 || (y > 104 && x > 193 && x < 207)) masks.wall[y * w + x] = 0;
+    wallObjects(masks, pixels);
+    expect(masks.glow).toBeDefined();
+    const g = masks.glow!;
+    const at = (x: number, y: number) => g[(Math.round(y) * w + Math.round(x)) * 4 + 1];
+    // без петна: всяка точка е почти като средното на съседите си
+    let rough = 0;
+    for (let y = 51; y < 150; y++)
+      for (let x = 151; x < 250; x++) {
+        let sum = 0;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) sum += at(x + dx, y + dy);
+        rough = Math.max(rough, Math.abs(at(x, y) - sum / 9));
+      }
+    expect(rough).toBeLessThanOrEqual(4);
+    // навън по всяка посока само отслабва (без пръстени), докато стигне нула
+    for (const a of [0, 45, 90, 135, 180, 225, 315]) {
+      let last = Infinity;
+      for (let r = 10; r <= 60; r += 2) {
+        const v = at(200 + r * Math.cos((a * Math.PI) / 180), 100 - r * Math.sin((a * Math.PI) / 180));
+        expect(v).toBeLessThanOrEqual(last + 1);
+        last = v;
+      }
+      expect(last).toBeLessThan(8);
+    }
+    const ring = (r: number) => [0, 90, 180].map((a) => at(200 + r * Math.cos((a * Math.PI) / 180), 100 - r * Math.sin((a * Math.PI) / 180)));
+    expect(ring(8)[0]).toBeGreaterThan(40);
+    // топла светлина: червеното е повече от синьото
+    expect(g[(100 * w + 214) * 4]).toBeGreaterThan(g[(100 * w + 214) * 4 + 2]);
+  });
 
   it("тъмен предмет остава остър отпред, а стената около него се покрива изцяло", () => {
     const { masks, pixels } = photo([[150, 80, 166, 100, [60, 40, 30]]]);

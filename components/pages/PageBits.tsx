@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon, PhoneIcon, PinIcon } from "@/components/icons";
 import { frontMaterials, frontProofs, frontVisit } from "@/content/front";
-import { visitBand } from "@/content/pages";
+import { faqLabels, visitBand } from "@/content/pages";
 import { site } from "@/content/site";
 
 export const Lines = ({ lines, as: Tag = "h2", id, className = "fx-title" }: { lines: readonly string[]; as?: "h1" | "h2"; id?: string; className?: string }) => (
@@ -65,3 +65,51 @@ export function VisitBand() {
     </section>
   );
 }
+
+/** Въпроси и отговори като отварящи се редове (без скрипт: <details>). */
+export function Faq({ items, id }: { items: readonly { q: string; a: string }[]; id: string }) {
+  if (!items.length) return null;
+  return (
+    <section className="wrap pg-faq" aria-labelledby={id}>
+      <div className="pg-faq-head">
+        <p className="fx-label" data-rv>{faqLabels.label}</p>
+        <Lines id={id} lines={faqLabels.title} />
+      </div>
+      <div className="pg-faq-list">
+        {items.map((f, i) => (
+          <details key={f.q} data-rv style={{ "--i": i } as React.CSSProperties}>
+            <summary><span>{f.q}</span><span className="pg-faq-icon" aria-hidden="true" /></summary>
+            <div className="pg-faq-a" dangerouslySetInnerHTML={{ __html: f.a }} />
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+type AwayLink = { href: string; label: string; icon: "phone" | "mail" | "dot"; external?: boolean };
+
+/** Бордо блокът „Ако не можете да дойдете“ с големи връзки; ползва се и в „Контакти“ и „Работи с нас“. */
+export function AwayBand({ id, label, title, text, links }: { id: string; label: string; title: readonly string[]; text: string; links: AwayLink[] }) {
+  const icon = (l: AwayLink) => (l.icon === "phone" ? <PhoneIcon /> : l.icon === "mail" ? <MailIcon /> : <span className="sr-big-dot" aria-hidden="true" />);
+  return (
+    <section className="sr-away" aria-labelledby={id}>
+      <div className="wrap sr-away-inner">
+        <div>
+          <p className="fx-label" data-rv>{label}</p>
+          <Lines id={id} lines={title} />
+          <p className="fx-text" data-rv>{text}</p>
+        </div>
+        <div className="sr-away-actions" data-rv>
+          {links.map((l) => l.href.startsWith("/")
+            ? <Link key={l.href} prefetch={false} href={l.href} className="sr-big-link">{icon(l)}<span>{l.label}</span><ArrowIcon /></Link>
+            : <a key={l.href} href={l.href} className="sr-big-link" {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{icon(l)}<span>{l.label}</span><ArrowIcon /></a>)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const MailIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 6.5l8.5 6.5 8.5-6.5" /></svg>
+);

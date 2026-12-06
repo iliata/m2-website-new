@@ -18,7 +18,7 @@ import {
   applyMaterial, buildItems, defaultQuad, keepInside, layerQuad, layerSources, moveQuad, scaleQuad, sceneSurfaces, type SceneLike,
 } from "@/lib/visualizer/studio-items";
 import { applyStroke, breathe, canvasBlob, detectRoom, floorFromCorners, ownFromProject, ownToProject, strokeMask, type DetectResult } from "@/lib/visualizer/studio-own";
-import { anchorOf, cover, placeLayer, spots, itemShape, kindOf, overlaps, stepSpot } from "@/lib/visualizer/placement";
+import { anchorOf, cover, freeSpots, placeLayer, spots, itemShape, kindOf, stepSpot, takenOf, type Taken } from "@/lib/visualizer/placement";
 import {
   decodePhoto, horizonOf, loadImage, loadSampleScene, ownScene, seedQuad, withHorizon, type OwnState, type SampleRoomInfo, type StudioScene,
 } from "@/lib/visualizer/studio-scene";
@@ -41,7 +41,7 @@ const OWN_LABEL = t.work.ownLabel;
 const PAGE = 36;
 const MAX_FREE = 6;
 
-type Placed = { next: StudioLayer[]; touched?: StudioLayer } | { failed: "door" | "fixture" } | null;
+type Placed = { next: StudioLayer[]; touched?: StudioLayer } | { failed: "door" | "fixture" | "full" } | null;
 
 /**
  * Слага продукта в стаята: сменя досегашния на същото място или добавя нов. Връща новия списък и засегнатия слой.
@@ -56,7 +56,8 @@ function place(scene: StudioScene, layers: StudioLayer[], surface: Surface, mate
     const taken = takenBy(layers, old);
     const zoom = old?.zoom ?? 1;
     const spot = placeLayer(scene.placing, surface, cutout, zoom, old?.quad ? anchorOf(old.quad) : undefined, taken);
-    if (!spot) return { failed: surface };
+    // има свободна стена, но всичко е заето от вече поставените продукти: друго обяснение
+    if (!spot) return { failed: taken.length && spots(scene.placing, itemShape(kindOf(surface, cutout), cutout.ratio, cutout.place, zoom)).length ? "full" : surface };
     const touched: StudioLayer = { id: old?.id ?? newId(), surface, material, seed: 1, quad: spot.quad, zoom, replace: spot.replace };
     return { next: old ? layers.map((l) => (l === old ? touched : l)) : [...layers, touched], touched };
   }
@@ -82,7 +83,8 @@ function place(scene: StudioScene, layers: StudioLayer[], surface: Surface, mate
 
 /** Своя снимка: слоят застава на най-близкото позволено място до сегашното си (след промяна на стаята или размера) */
 /** Местата на другите поставени предмети: върху тях не се стъпва */
-const takenBy = (others: StudioLayer[], self?: StudioLayer) => others.filter((l) => l.id !== self?.id && l.quad && l.material.cutout).map((l) => l.quad!);
+const takenBy = (others: StudioLayer[], self?: StudioLayer): Taken[] =>
+  others.flatMap((l) => (l.id !== self?.id && l.quad && l.material.cutout && (l.surface === "door" || l.surface === "fixture") ? [takenOf(l.surface, l.material.cutout, l.quad, l.zoom ?? 1)] : []));
 
 function snap(scene: StudioScene, layer: StudioLayer, others: StudioLayer[], zoom = layer.zoom ?? 1, near?: Pt): StudioLayer | null {
   const cutout = layer.material.cutout;
@@ -151,7 +153,7 @@ export function RoomStudio({ rooms, initial }: Props) {
     };
   }, [layers, images]);
 
-  const sceneLike = useMemo<SceneLike | null>(() => (scene ? { size: scene.size, planes: scene.planes, slots: scene.slots, gain: scene.gain, exposure: scene.exposure, glow: !!scene.own?.masks.glow, hasFront: !!scene.front, before: scene.before, keep: scene.keep } : null), [scene]);
+  const sceneLike = useMemo<SceneLike | null>(() => (scene ? { size: scene.size, planes: scene.planes, slots: scene.slots, gain: scene.gain, exposure: scene.exposure, hasFront: !!scene.front, before: scene.before, keep: scene.keep } : null), [scene]);
   const items = useMemo(() => (sceneLike ? buildItems(sceneLike, layers, images) : []), [sceneLike, layers, images]);
   const available = useMemo(() => (sceneLike ? sceneSurfaces(sceneLike, !!scene?.own) : []), [sceneLike, scene]);
 
@@ -168,7 +170,7 @@ export function RoomStudio({ rooms, initial }: Props) {
       if (!cutout) kept.push(layer);
       else if (next.placing && (layer.surface === "door" || layer.surface === "fixture")) {
         // своя снимка: само на свободна стена, без да се застъпва с вече пренесените
-        const spot = placeLayer(next.placing, layer.surface, cutout, 1, undefined, kept.filter((l) => l.quad).map((l) => l.quad!));
+        const spot = placeLayer(next.placing, layer.surface, cutout, 1, undefined, takenBy(kept));
         if (spot) kept.push({ ...layer, quad: spot.quad, zoom: 1, replace: spot.replace });
         else dropped.push(layer.material.name);
       } else {
@@ -501,7 +503,7 @@ export function RoomStudio({ rooms, initial }: Props) {
     if (onWall && scene.placing && cutout && active.surface !== "floor" && active.surface !== "wall") {
       if (!dx) return;
       const taken = takenBy(layers, active);
-      const list = spots(scene.placing, itemShape(kindOf(active.surface, cutout), cutout.ratio, cutout.place, active.zoom ?? 1)).filter((spot) => !taken.some((quad) => overlaps(spot.quad, quad)));
+      const list = freeSpots(scene.placing, active.surface, cutout, active.zoom ?? 1, taken);
       const spot = stepSpot(list, anchorOf(active.quad), dx > 0 ? 1 : -1, big ? 6 : 1);
       if (spot) patch(active.id, (layer) => ({ ...layer, quad: spot.quad, replace: spot.replace }));
       return;

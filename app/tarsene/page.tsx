@@ -5,9 +5,11 @@ import { SeriesCard } from "@/components/catalog/SeriesCard";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ArrowIcon, PhoneIcon, PinIcon, SearchIcon } from "@/components/icons";
-import { getSection, type SectionId } from "@/config/sections";
+import { getSection, sections, type SectionId } from "@/config/sections";
 import { catalogText } from "@/content/catalog";
 import { mainNav } from "@/content/navigation";
+import { searchStart } from "@/content/pages";
+import { roomProductsHref, rooms } from "@/content/rooms";
 import { searchText as t } from "@/content/search";
 import { actions, site } from "@/content/site";
 import { catalog } from "@/lib/catalog";
@@ -17,6 +19,7 @@ import { groupBySection, searchSeries } from "@/lib/catalog/search";
 import { exactProduct } from "@/lib/catalog/exact-search";
 import { discoveryHref, spokenDiscovery } from "@/lib/catalog/discovery";
 import type { Series } from "@/lib/catalog/types";
+import "@/styles/pages.css";
 
 type Params = Record<string, string | string[] | undefined>;
 type Props = { searchParams: Promise<Params> };
@@ -108,7 +111,17 @@ export default async function SearchPage({ searchParams }: Props) {
 
         <section className="wrap mt-12" aria-live="polite">
           {!q ? (
-            <p className="max-w-measure-xl text-fg-secondary">{t.start}</p>
+            <div className="ts-start">
+              <p className="max-w-measure-xl text-fg-secondary">{t.start}</p>
+              <p className="ts-start-label">{searchStart.sections}</p>
+              <ul className="ts-chips">
+                {sections.map((s) => <li key={s.id}><Link prefetch={false} href={s.href}>{s.label}</Link></li>)}
+              </ul>
+              <p className="ts-start-label">{searchStart.rooms}</p>
+              <ul className="ts-chips">
+                {rooms.map((r) => <li key={r.id}><Link prefetch={false} href={roomProductsHref(r.id)}>{r.label}</Link></li>)}
+              </ul>
+            </div>
           ) : !hits.length ? (
             <div className="flex flex-col items-center gap-4 rounded-hero bg-wine-soft px-6 py-18 text-center">
               <p className="text-panel">{t.none.title(q)}</p>

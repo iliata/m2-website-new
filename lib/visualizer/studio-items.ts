@@ -18,8 +18,6 @@ export interface SceneLike {
    * (новата стена се осветява спрямо средната светлина на снимката, старата е такава, каквато е снимана)
    */
   exposure?: number;
-  /** своя снимка: има сияние на светеща лампа, което се рисува върху новата стена */
-  glow?: boolean;
   /** своя снимка: мебелите остават пред вратата и санитарията */
   hasFront: boolean;
   /** предметите от стаята „преди“, които остават, докато мястото им е свободно */
@@ -178,7 +176,6 @@ export function buildItems(scene: SceneLike, layers: StudioLayer[], images: Map<
         }
       }
       // сиянието на светеща лампа се слага върху новата стена (веднъж, след всички части на стената)
-      if (layer.surface === "wall" && scene.glow) items.push({ type: "glow" });
       continue;
     }
     if (!keptDone) keepItems();

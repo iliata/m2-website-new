@@ -323,20 +323,56 @@ export function overlaps(a: Corners, b: Corners): boolean {
 
 export const kindOf = (surface: "door" | "fixture", cutout: Cutout): PlaceKind => (surface === "door" ? "door" : cutout.zone ?? "other");
 
+/** Вече поставен предмет: мястото му в снимката и размерът му в мм */
+export interface Taken {
+  quad: Corners;
+  shape: ItemShape;
+}
+
+/** Предмет, чийто долен ръб е под това (мм), стои „долу“: умивалник, тоалетна, шкаф, врата. Над него: огледало, горен шкаф */
+const LOW_MM = 1000;
+/** Най-малкото разстояние между два предмета по стената, мм */
+export const GAP_MM = 80;
+
+/**
+ * Пречат ли си два предмета. Двата „долни“ (умивалник, тоалетна, шкаф, врата) не могат да са един над друг, а между
+ * тях трябва да има поне GAP_MM: тоалетна под умивалника не става. Огледало или горен шкаф може да е над умивалника,
+ * стига да не се застъпват и по височина (с GAP_MM между тях). Сравнява се в пикселите на снимката: мм се преобразуват
+ * с мащаба на всеки предмет (височината му в пиксели ÷ височината му в мм).
+ */
+export function clash(a: Taken, b: Taken): boolean {
+  const p = box(a.quad), q = box(b.quad);
+  const pa = (p[3] - p[1]) / Math.max(1, a.shape.heightMm), pb = (q[3] - q[1]) / Math.max(1, b.shape.heightMm);
+  const gap = (GAP_MM * (pa + pb)) / 2;
+  if (Math.min(p[2], q[2]) - Math.max(p[0], q[0]) <= -gap) return false;
+  if (a.shape.bottomMm < LOW_MM && b.shape.bottomMm < LOW_MM) return true;
+  const a0 = a.shape.bottomMm, a1 = a0 + a.shape.heightMm, b0 = b.shape.bottomMm, b1 = b0 + b.shape.heightMm;
+  return a0 < b1 + GAP_MM && b0 < a1 + GAP_MM;
+}
+
+/** Предметът като Taken (за clash) */
+export const takenOf = (surface: "door" | "fixture", cutout: Cutout, quad: Corners, zoom = 1): Taken => ({ quad, shape: itemShape(kindOf(surface, cutout), cutout.ratio, cutout.place, zoom) });
+
+/** Позволените места за продукта, които не пречат на вече поставените (taken) */
+export function freeSpots(scene: PlaceScene, surface: "door" | "fixture", cutout: Cutout, zoom = 1, taken: Taken[] = []): Spot[] {
+  const shape = itemShape(kindOf(surface, cutout), cutout.ratio, cutout.place, zoom);
+  return spots(scene, shape).filter((spot) => !taken.some((other) => clash({ quad: spot.quad, shape }, other)));
+}
+
 /**
  * Мястото за продукта върху своя снимка: най-близкото позволено до точката near (при местене и смяна на размера),
- * иначе най-доброто, което не застъпва вече сложените (taken). null = няма позволено място.
+ * иначе най-доброто. И в двата случая само място, което не пречи на вече сложените (taken): ако продуктът не се
+ * побира до тях, той сам отива на най-близкото свободно място (на същата или на друга стена). null = няма такова място.
  */
-export function placeLayer(scene: PlaceScene, surface: "door" | "fixture", cutout: Cutout, zoom = 1, near?: Pt, taken: Corners[] = []): Spot | null {
-  const list = spots(scene, itemShape(kindOf(surface, cutout), cutout.ratio, cutout.place, zoom));
+export function placeLayer(scene: PlaceScene, surface: "door" | "fixture", cutout: Cutout, zoom = 1, near?: Pt, taken: Taken[] = []): Spot | null {
   // върху друг вече поставен предмет (врата, умивалник) не се стъпва: ако друго място няма, по-добре „няма място“
-  const free = list.filter((spot) => !taken.some((quad) => overlaps(spot.quad, quad)));
+  const free = freeSpots(scene, surface, cutout, zoom, taken);
   if (near) return nearestSpot(free, near);
   // за начало: по-добре до другите предмети, отколкото точно над или под тях (тоалетна под умивалник)
   const above = (spot: Spot) => {
     const p = box(spot.quad);
-    return taken.some((quad) => {
-      const q = box(quad);
+    return taken.some((other) => {
+      const q = box(other.quad);
       return Math.min(p[2], q[2]) - Math.max(p[0], q[0]) > 0.2 * Math.min(p[2] - p[0], q[2] - q[0]);
     });
   };

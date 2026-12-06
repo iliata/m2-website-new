@@ -32,7 +32,9 @@ export default async function DiscoveryPage({ searchParams }: Props) {
     : undefined;
   const tree = ready ? new CategoryTree(ready[1]) : undefined;
   const floorIds = new Set(ready?.[2].map(({ variant }) => variant.id));
-  const result = ready && tree ? shortlist(ready[0], tree, choice, floorIds) : undefined;
+  // какво може да се пробва на снимка: подовете над прага на визуализатора, иначе стените, вратите и санитарията от студиото
+  const tryable = new Set(kind === "floors" ? floorIds : ready?.[0].flatMap(({ variants }) => variants).filter((variant) => studioSurface(variant, "", false)).map(({ id }) => id));
+  const result = ready && tree ? shortlist(ready[0], tree, choice, tryable) : undefined;
 
   return <InteriorPage title={kind ? "Вашият подбор" : room ? "Какво искате да смените?" : "За коя стая избирате?"} eyebrow="Помощник за избор">
     <div className="discovery">
@@ -112,9 +114,12 @@ export default async function DiscoveryPage({ searchParams }: Props) {
                   <h3><Link href={href}>{discoveryName(series, variant, kind)}</Link></h3>
                   <strong>{variant.price ? priceText(variant.price) : "Цена при запитване"}</strong>
                   {context && <p>{context}</p>}
-                  <p>{why.join(" · ")}</p>
+                  {why.length > 0 && <p>{why.join(" · ")}</p>}
                   <CompareButton kind={kind} id={variant.id} name={name} />
-                  {surface && <Link className="discovery-try" href={`/vizualizator?material=${variant.id}#snimka`}>Пробвайте на снимка <ArrowIcon /></Link>}
+                  {/* последният ред е еднакъв във всички карти: проба на снимка, ако моделът е във визуализатора, иначе продуктът */}
+                  {surface
+                    ? <Link className="discovery-try" href={`/vizualizator?material=${variant.id}#snimka`}>Пробвайте на снимка <ArrowIcon /></Link>
+                    : <Link className="discovery-try" href={href}>Вижте продукта <ArrowIcon /></Link>}
                 </div>
               </article>;
             })}

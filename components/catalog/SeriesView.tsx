@@ -17,7 +17,7 @@ import { durabilityLabels, materialLabels, moistureLabels, plankKindLabels, room
 import { site } from "@/content/site";
 import { cleanDescription, leadSentence } from "@/lib/catalog/description";
 import { discoveryHref, discoveryKind, kindsForRoom } from "@/lib/catalog/discovery";
-import { doorPortrait, presentationFacts, presentationFormat, productLayout, productLayouts } from "@/lib/catalog/presentation";
+import { doorPortrait, humanMeasure, presentationFacts, presentationFormat, productLayout, productLayouts, shownCode, soldByArea } from "@/lib/catalog/presentation";
 import { roomsOf } from "@/lib/catalog/rooms";
 import { cardVariant, collectionSlug, money, priceText, toneOf, variantName } from "@/lib/catalog/query";
 import { categoryHref, type CategoryTree, seriesHref } from "@/lib/catalog/routes";
@@ -49,7 +49,8 @@ function factRows(s: Series, v: Variant): [string, string][] {
     if (thick?.length) rows.push(["Дебелина", `${thick.map(n).join(" / ")} мм`]);
     const dur = ok(c.durability);
     if (dur) rows.push(["Издръжливост", `${durabilityLabels[dur]}${c.durability?.note ? ` (${c.durability.note})` : ""}`]);
-    const moist = ok(c.moisture);
+    // Скалата за влага е за помещения (до „За баня“): за настилка навън не значи нищо (преглед r4, №3)
+    const moist = s.sectionId === "outdoor" ? undefined : ok(c.moisture);
     if (moist) rows.push(["Влага", moistureLabels[moist]]);
     const heat = ok(c.underfloorHeating);
     if (heat !== undefined) rows.push(["Подово отопление", heat ? yesNo.yes : yesNo.no]);
@@ -58,15 +59,26 @@ function factRows(s: Series, v: Variant): [string, string][] {
     const tone = toneOf(v);
     if (tone) rows.push(["Цвят", toneLabels[tone]]);
   } else {
-    // Врати, Баня, За професионалисти: старата таблица (решение 5), „Цвят DRE CELL“ → „Цветове Cell“
+    // Врати, Баня, За професионалисти: старата таблица (решение 5). Мерките на български („2043 мм“).
+    // Цветовете на вратите в данните са английски имена по групи на производителя („Цвят DRE CELL“: „white matt,
+    // walnut…“). Не ги превеждаме наизуст (правило 3): показваме само колко са, мострите са в шоурума.
+    const doorColors = new Set<string>();
     for (const [k, val] of Object.entries(s.attributes)) {
       if (k === "Производител" || k === "Колекция") continue;
-      rows.push([k.replace(/^Цвят DRE\s+/i, "Цветове ").replace(/^Цвят$/, "Цветове"), val]);
+      if (s.sectionId === "doors" && /^Цвят/u.test(k) && !/\p{Script=Cyrillic}/u.test(val)) {
+        for (const name of val.split(",")) if (name.trim()) doorColors.add(name.trim().toLowerCase());
+        continue;
+      }
+      // непознато име на поле на латиница — не знаем какво значи за човек, затова не го показваме
+      if (/\p{Script=Latin}{2,}/u.test(k)) continue;
+      rows.push([k.replace(/^Цвят$/, "Цветове"), humanMeasure(val)]);
     }
+    if (doorColors.size > 1) rows.push(["Цветове", seriesText.doorColors(doorColors.size)]);
   }
   if (s.brand) rows.push(["Марка", s.brand]);
   if (s.collection) rows.push(["Колекция", s.collection]);
-  if (v.code) rows.push(["Код", v.code]);
+  const code = shownCode(v.code);
+  if (code) rows.push(["Код", code]);
   return rows;
 }
 
@@ -75,7 +87,7 @@ function checks(s: Series): string[] {
   const c = s.characteristics;
   const out: string[] = [];
   if (c.durability?.confident) out.push(durabilityLabels[c.durability.value]);
-  if (c.moisture?.confident && c.moisture.value !== "none") out.push(moistureLabels[c.moisture.value]);
+  if (c.moisture?.confident && c.moisture.value !== "none" && s.sectionId !== "outdoor") out.push(moistureLabels[c.moisture.value]);
   if (c.underfloorHeating?.confident && c.underfloorHeating.value) out.push("С подово отопление");
   if (c.rooms?.confident && c.rooms.value.length) out.push(c.rooms.value.slice(0, 4).map((r) => roomLabels[r]).join(", "));
   return out;
@@ -194,9 +206,9 @@ export function SeriesView({
             ) : (
               <span className="absolute inset-0 flex items-center justify-center text-fg-secondary">{seriesText.noPhoto}</span>
             )}
-            {v.isPromo && <span className="m2-offer-mark">Промоция</span>}
+            {v.isPromo && <span className="m2-offer-mark">{catalogText.tags.promo}</span>}
           </figure>
-          <div className="product-plate-note"><span>{treatment.image}</span>{layout !== "gallery" && v.formatLabel && <span>{v.formatLabel}</span>}</div>
+          {(treatment.image || (layout !== "gallery" && v.formatLabel)) && <div className="product-plate-note">{treatment.image && <span>{treatment.image}</span>}{layout !== "gallery" && v.formatLabel && <span>{v.formatLabel}</span>}</div>}
           {portrait && main && <a className="m2-text-link" href={main}>Вижте целия интериор</a>}
           {layout === "boards" && visualizerReady && <Link prefetch={false} href={`/vizualizator/pretsizen-pod?staya=hol&pod=${encodeURIComponent(v.id)}`} className="m2-text-link"><CubeIcon /> Вижте настилката в примерна стая</Link>}
           {layout === "boards" && !visualizerReady && <Link prefetch={false} href="/vizualizator#snimka" className="m2-text-link"><CubeIcon /> Разгледайте примерните стаи</Link>}
@@ -375,7 +387,7 @@ export function SeriesView({
         </section>
       )}
 
-      <InquiryForm productName={productName} code={v.code} href={seriesHref(s, tree, v)} live={inquiryLive} pro={s.sectionId === "pro"} />
+      <InquiryForm productName={productName} code={v.code} href={seriesHref(s, tree, v)} live={inquiryLive} pro={s.sectionId === "pro"} askArea={soldByArea(s, layout)} />
 
       {fromCollection.length > 0 && (
         <section className="wrap mt-26">

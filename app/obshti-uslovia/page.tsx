@@ -1,7 +1,9 @@
-import { EditorialPage, editorialMetadata } from "@/components/retail/EditorialPage";
+import { DocPage, docMetadata } from "@/components/pages/DocPage";
+import "@/styles/front.css";
+import "@/styles/pages.css";
 
-export const metadata = editorialMetadata("obshti-uslovia", "/obshti-uslovia");
+export const metadata = docMetadata("obshti-uslovia", "/obshti-uslovia");
 
 export default function Page() {
-  return <EditorialPage slug="obshti-uslovia" />;
+  return <DocPage slug="obshti-uslovia" />;
 }
