@@ -75,7 +75,7 @@ export async function Front() {
       price: hit.variant.price ? priceText(hit.variant.price) : null,
       href: seriesHref(hit.series, tree, hit.variant),
       room: f.image,
-      swatch: hit.variant.images[0] ?? null,
+      swatch: ("swatch" in f ? f.swatch : undefined) ?? hit.variant.images[0] ?? null,
     }];
   });
 
@@ -105,7 +105,7 @@ export async function Front() {
           <div className="fx-cat-row">
             {cats.map((c, i) => (
               <Link key={c.id} prefetch={false} href={c.href} className="fx-cat" data-rv="deal" style={{ "--i": i, "--d": i - 2 } as React.CSSProperties}>
-                <span className="fx-cat-photo">{c.photo && <Image src={c.photo.src} alt={c.photo.alt} fill sizes="(max-width: 760px) 62vw, 19vw" quality={72} />}</span>
+                <span className="fx-cat-photo">{c.photo && <Image src={c.photo.src} alt={c.photo.alt} fill sizes="(max-width: 760px) 62vw, 19vw" quality={75} />}</span>
                 <span className="fx-cat-copy">
                   <span className="fx-cat-name">{c.label}</span>
                   <span className="fx-cat-note">{c.tagline}</span>
@@ -158,7 +158,7 @@ export async function Front() {
           <div className="fx-rail" data-rv="rise">
             {rooms.map((r) => (
               <Link key={r.id} prefetch={false} href={`/pomeshtenia/${r.id}`} className="fx-room">
-                <span className="fx-room-photo"><Image src={frontRooms.photos[r.id].src} alt={frontRooms.photos[r.id].alt} fill sizes="(max-width: 760px) 74vw, 30vw" quality={70} /></span>
+                <span className="fx-room-photo"><Image src={frontRooms.photos[r.id].src} alt={frontRooms.photos[r.id].alt} fill sizes="(max-width: 760px) 74vw, 30vw" quality={65} /></span>
                 <span className="fx-room-name">{r.label} <ArrowIcon /></span>
                 <span className="fx-room-suits">{r.suits.join(" · ")}</span>
               </Link>
@@ -193,7 +193,7 @@ export async function Front() {
         {story && (
           <section className="fx-story wrap" aria-labelledby="fx-story">
             <Link prefetch={false} href={`/blog/${story.slug}`} className="fx-story-photo" data-rv="rise" aria-label={frontStory.action}>
-              <Image src={frontStory.image.src} alt={frontStory.image.alt} fill sizes="(max-width: 760px) 92vw, 56vw" quality={72} />
+              <Image src={frontStory.image.src} alt={frontStory.image.alt} fill sizes="(max-width: 760px) 92vw, 56vw" quality={75} />
             </Link>
             <div className="fx-story-copy">
               <p className="fx-label" data-rv>{frontStory.label}</p>
@@ -217,7 +217,7 @@ export async function Front() {
             </div>
             <div className="fx-visit-card" data-rv="rise">
               {/* Място за истинска снимка или видео от шоурума: content/front.ts → frontVisit.media */}
-              <span className="fx-visit-photo"><Image src={media.src} alt={media.alt} fill sizes="(max-width: 760px) 92vw, 40vw" quality={70} /></span>
+              <span className="fx-visit-photo"><Image src={media.src} alt={media.alt} fill sizes="(max-width: 760px) 92vw, 40vw" quality={65} /></span>
               <div className="fx-visit-info">
                 <a href={site.showroom.mapUrl} target="_blank" rel="noopener noreferrer" className="fx-visit-address">
                   <PinIcon /> <span>{site.showroom.city}, {site.showroom.address}<small>{frontVisit.directions}</small></span>

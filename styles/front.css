@@ -45,9 +45,8 @@
 }
 
 /* ───────────── Първият екран: текст, раздели и ветрило от мостри ─────────────
- * Закачен екран под горната лента. JS пише само --p (0…1); --open се движи сам при зареждане.
+ * Закачен екран под горната лента. JS пише само --p (0…1); ветрилото се отваря само при зареждане
  */
-@property --open { syntax: "<number>"; inherits: true; initial-value: 0; }
 
 .hc { --p: 0; --len: 85svh; position: relative; height: calc(100svh - var(--hx-h) + var(--len)); background: var(--m2-bg); }
 .hc-pin { position: sticky; top: var(--hx-h); height: calc(100svh - var(--hx-h)); overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -77,20 +76,24 @@
 .hc-mouse::after { content: ""; position: absolute; left: 50%; top: 5px; width: 2px; height: 5px; margin-left: -1px; border-radius: 2px; background: currentColor; animation: hc-wheel 1.7s ease-in-out infinite; }
 
 
-@keyframes hc-rise { from { transform: translateY(108%); } }
-@keyframes hc-fade { from { opacity: 0; transform: translateY(14px); } }
+/* Започват от почти прозрачно, не от нула: така браузърът отчита текста още при първото рисуване (скорост, LCP). */
+@keyframes hc-rise { from { opacity: 0.01; transform: translateY(70%); } }
+@keyframes hc-fade { from { opacity: 0.01; transform: translateY(14px); } }
 @keyframes hc-pop { from { opacity: 0; transform: translateY(10px) scale(0.94); } }
 @keyframes hc-pulse { to { transform: scale(3.4); opacity: 0; } }
 @keyframes hc-wheel { 50% { transform: translateY(6px); opacity: 0.3; } }
-@keyframes hc-open { to { --open: 1; } }
 
 /* ───────────── В: ветрило от мостри ───────────── */
-.hc { --s: clamp(0, calc((var(--p) - 0.06) * 1.45), 1); animation: hc-open 1.7s var(--px-ease-out) 450ms both; }
+.hc { --s: clamp(0, calc((var(--p) - 0.06) * 1.45), 1); }
+/* Отварянето е само върху ветрилото: анимирана променлива върху целия екран кара браузъра да преизчислява всичко. */
+/* Отварянето: всяка мостра се завърта от изправено до мястото си. Само transform, без преизчисляване на стиловете. */
+.hf-strip { animation: hf-open 1.7s var(--px-ease-out) 450ms backwards; }
+@keyframes hf-open { from { transform: translateX(0) rotate(0deg) translateY(0); } }
 .hf-side { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 1rem; height: 100%; min-height: 0; min-width: 0; }
 .hf-stage { position: relative; width: 100%; min-height: 0; container-type: size; }
 .hf-stage::before { content: ""; position: absolute; left: 50%; bottom: 4%; width: min(92cqw, 150cqh); aspect-ratio: 2 / 1; translate: -50% 0; border-radius: 999px 999px 0 0; background: linear-gradient(180deg, var(--px-sand), transparent 92%); opacity: calc(1 - var(--s)); }
 .hf-fan { --w: min(9.4cqw, 13cqh); --h: min(82cqh, 74cqw); position: absolute; left: 50%; bottom: 13%; width: 0; height: 0; }
-.hf-strip { --lift: 0px; position: absolute; left: calc(var(--w) / -2); bottom: calc(var(--w) * -0.5); width: var(--w); height: var(--h); padding: 0; border: 0; border-radius: calc(var(--w) * 0.16); background: var(--img) center / cover; box-shadow: 0 14px 26px -14px rgb(42 31 25 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.22), inset 0 -1px 0 1px rgb(42 31 25 / 0.12); cursor: pointer; transform-origin: 50% calc(100% - var(--w) * 0.5); transform: translateX(calc(var(--d) * var(--s) * (var(--w) + 0.9cqw))) rotate(calc(var(--d) * var(--open) * (1 - var(--s)) * 10.5deg)) translateY(var(--lift)); transition: translate var(--px-mid) var(--px-ease-out), box-shadow var(--px-fast) ease; }
+.hf-strip { --lift: 0px; position: absolute; left: calc(var(--w) / -2); bottom: calc(var(--w) * -0.5); width: var(--w); height: var(--h); padding: 0; border: 0; border-radius: calc(var(--w) * 0.16); background: var(--img) center / cover; box-shadow: 0 14px 26px -14px rgb(42 31 25 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.22), inset 0 -1px 0 1px rgb(42 31 25 / 0.12); cursor: pointer; transform-origin: 50% calc(100% - var(--w) * 0.5); transform: translateX(calc(var(--d) * var(--s) * (var(--w) + 0.9cqw))) rotate(calc(var(--d) * (1 - var(--s)) * 10.5deg)) translateY(var(--lift)); transition: translate var(--px-mid) var(--px-ease-out), box-shadow var(--px-fast) ease; }
 .hf-strip::after { content: ""; position: absolute; left: 50%; bottom: calc(var(--w) * 0.5); width: calc(var(--w) * 0.2); height: calc(var(--w) * 0.2); margin: 0 0 calc(var(--w) * -0.1) calc(var(--w) * -0.1); border-radius: 50%; background: rgb(42 31 25 / 0.55); opacity: var(--s); }
 .hf-strip[aria-pressed="true"] { translate: 0 0; --lift: calc(var(--w) * -0.42); box-shadow: 0 22px 34px -14px rgb(42 31 25 / 0.7), inset 0 0 0 2px #fff, 0 0 0 2px var(--m2-wine); }
 .hf-strip:focus-visible { outline: 2px solid var(--m2-wine); outline-offset: 3px; }
@@ -124,14 +127,15 @@
 
 
   .hf-fan { --w: min(8.6cqw, 14cqh); --h: min(84cqh, 70cqw); bottom: 12%; }
-  .hf-strip { transform: translateX(calc(var(--d) * var(--s) * (var(--w) + 1.6cqw))) rotate(calc(var(--d) * var(--open) * (1 - var(--s)) * 10.5deg)) translateY(var(--lift)); }
+  .hf-strip { transform: translateX(calc(var(--d) * var(--s) * (var(--w) + 1.6cqw))) rotate(calc(var(--d) * (1 - var(--s)) * 10.5deg)) translateY(var(--lift)); }
   .hf-chip { padding: 0.45rem 0.55rem 0.45rem 0.45rem; }
   .hf-chip-swatch { width: 42px; height: 42px; }
   .hf-chip svg { width: 36px; height: 36px; padding: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hc { --len: 0svh; --intro: 1; --open: 1; animation: none; }
+  .hc { --len: 0svh; --intro: 1; }
+  .hf-strip { animation: none; }
   .hc-a { --P: 1; }
   .hc-c { --s: 0; }
   .hc-line > span, .hc-label, .hc-lead, .hc-actions, .hc-cat, .hc-pulse::after, .hc-mouse::after, .hf-chip { animation: none; }
@@ -272,3 +276,6 @@
   .fx-marquee ul[aria-hidden="true"] { display: none; }
   .fx-marquee ul { flex-wrap: wrap; padding-inline: var(--m2-gutter); }
 }
+
+/* Скорост: секциите под първия екран се подреждат и рисуват едва когато наближат екрана. */
+.fx > :nth-child(n+3), .fx ~ footer { content-visibility: auto; contain-intrinsic-size: auto 760px; }

@@ -153,7 +153,7 @@ export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
               </div>
               <Link prefetch={false} href={panel.feature.href} className="hx-feature">
                 <span className="hx-feature-photo">
-                  <Image src={panel.feature.image} alt={panel.feature.alt} fill sizes="360px" quality={70} />
+                  <Image src={panel.feature.image} alt={panel.feature.alt} fill sizes="360px" quality={65} />
                 </span>
                 <span className="hx-feature-copy">
                   <strong>{panel.feature.title}</strong>

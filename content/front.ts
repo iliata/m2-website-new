@@ -79,7 +79,7 @@ export const frontTry = {
   /** Подовете в малката проба: истински варианти, кадрите са от същата примерна стая. */
   floors: [
     { variantId: "item-1652", image: "/img/try/hol-1652.webp" },
-    { variantId: "item-194", image: "/img/try/hol-194.webp" },
+    { variantId: "item-194", image: "/img/try/hol-194.webp", swatch: "/img/hero/fan/item-194.webp" },
     { variantId: "item-4108", image: "/img/try/hol-4108.webp" },
     { variantId: "item-4039", image: "/img/try/hol-4039.webp" },
   ],

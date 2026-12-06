@@ -50,8 +50,8 @@ export function TryFloors({ floors, alt, hint }: { floors: TryFloor[]; alt: stri
   return (
     <div className="ft-demo">
       <div className="ft-room">
-        <Image src={floors[previous].room} alt="" fill sizes="(max-width: 900px) 100vw, 58vw" quality={70} />
-        <Image key={floor.id} src={floor.room} alt={alt} fill sizes="(max-width: 900px) 100vw, 58vw" quality={70} className="ft-lay" />
+        <Image src={floors[previous].room} alt="" fill sizes="(max-width: 900px) 100vw, 58vw" quality={65} />
+        <Image key={floor.id} src={floor.room} alt={alt} fill sizes="(max-width: 900px) 100vw, 58vw" quality={65} className="ft-lay" />
         <Link prefetch={false} href={floor.href} className="ft-tag">
           <span>{floor.name}</span>
           {floor.price && <strong>{floor.price}</strong>}

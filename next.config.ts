@@ -7,6 +7,10 @@ import type { NextConfig } from "next";
  */
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Втора папка за продукционна версия до работещия `next dev` (проверки на скоростта): NEXT_DIST_DIR=.next-prod
+  distDir: process.env.NEXT_DIST_DIR || ".next",
+  // Само за измерване на скоростта, докато друга работа е по средата; истинският build винаги проверява типовете.
+  typescript: { ignoreBuildErrors: process.env.NEXT_SKIP_TYPES === "1" },
   // Без значката на Next.js в ъгъла при разработка: закрива текст на скрийншотите.
   devIndicators: false,
   // Разработка от телефон в същата мрежа (npm run dev -- -H 0.0.0.0): без това Next.js спира скриптовете

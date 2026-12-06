@@ -10,3 +10,4 @@ screenshots/
 .tmp/
 graphify-out/cache/
 _backup/
+.next-prod/

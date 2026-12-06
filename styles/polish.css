@@ -351,8 +351,8 @@
 .material-catalog .material-categories a[aria-current], .material-catalog .material-categories a[aria-current]:hover { background: var(--m2-wine); border-color: var(--m2-wine); color: #fff; }
 .material-title h1 { animation: px-title-in 900ms var(--px-ease-out) both; }
 .material-title > p { animation: px-fade-up 900ms 160ms var(--px-ease-out) both; }
-@keyframes px-title-in { from { opacity: 0; transform: translateY(0.35em); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(-0.2em 0 -0.3em 0); } }
-@keyframes px-fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes px-title-in { from { opacity: 0.01; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }
+@keyframes px-fade-up { from { opacity: 0.01; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes px-entry-in { from { opacity: 0; transform: translateY(46px) scale(0.975); } to { opacity: 1; transform: none; } }
 @keyframes px-photo-in { from { clip-path: inset(0 0 100% 0 round var(--px-radius-lg)); transform: scale(1.04); } to { clip-path: inset(0 0 0 0 round var(--px-radius-lg)); transform: none; } }
 @supports (animation-timeline: view()) {
