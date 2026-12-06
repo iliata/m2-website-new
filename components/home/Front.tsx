@@ -10,6 +10,7 @@ import { ArrowIcon, PhoneIcon, PinIcon } from "@/components/icons";
 import { ProductEdit } from "@/components/retail/ProductEdit";
 import { sections } from "@/config/sections";
 import { brands } from "@/content/brands";
+import { conceptA, conceptB, conceptC, conceptPhotos, conceptText } from "@/content/concepts";
 import { frontBrands, frontFacts, frontHero, frontMaterials, frontOffers, frontProofs, frontRooms, frontStory, frontTry, frontVisit } from "@/content/front";
 import { rooms } from "@/content/rooms";
 import { hoursShort, site } from "@/content/site";
@@ -18,9 +19,19 @@ import { catalog } from "@/lib/catalog";
 import { priceText, variantName } from "@/lib/catalog/query";
 import { CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import { promoPicks } from "@/lib/catalog/showcase";
+import { HeroA, type PartTag } from "./concepts/HeroA";
+import { HeroB } from "./concepts/HeroB";
+import { HeroC, type FanStrip } from "./concepts/HeroC";
+import type { ConceptCopy } from "./concepts/shared";
 import { FrontHero, type HeroStep } from "./FrontHero";
 import { RevealRoot, TryFloors, type TryFloor } from "./FrontMotion";
 import "@/styles/front.css";
+import "@/styles/concepts.css";
+
+export type Concept = "a" | "b" | "c";
+/** 7319 → „7 000“ */
+const thousands = (n: number) => `${Math.floor(n / 1000)} 000`;
+const spaced = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, " ");
 
 const departments = ["floors", "walls", "doors", "bath", "outdoor"].map((id) => sections.find((s) => s.id === id)!);
 
@@ -38,7 +49,7 @@ const proofIcons: Record<string, React.ReactNode> = {
   stock: <><path d="M3 9l9-5 9 5v10H3z" /><path d="M8 19v-6h8v6M8 13h8" /></>,
 };
 
-export async function Front() {
+export async function Front({ concept }: { concept?: Concept } = {}) {
   const [categories, series] = await Promise.all([catalog.categories(), catalog.listSeries()]);
   const tree = new CategoryTree(categories);
 
@@ -67,6 +78,40 @@ export async function Front() {
     }];
   });
 
+  // Концепциите за първия екран: броят продукти и имената идват от каталога.
+  let conceptHero: React.ReactNode = null;
+  if (concept) {
+    const counts = new Map<string, number>();
+    let total = 0;
+    for (const s of series) { counts.set(s.sectionId, (counts.get(s.sectionId) ?? 0) + s.variants.length); total += s.variants.length; }
+    const copy = (title: readonly string[]): ConceptCopy => ({
+      label: conceptText.label,
+      title,
+      lead: conceptText.lead.replace("{total}", thousands(total)),
+      primary: conceptText.primary,
+      secondary: conceptText.secondary,
+      tryLink: conceptText.tryLink,
+      catsLabel: conceptText.catsLabel,
+      cats: departments.map((d) => ({ id: d.id, label: d.label, href: d.href, count: spaced(counts.get(d.id) ?? 0), photo: conceptPhotos[d.id] })),
+    });
+    const resolve = async (id: string) => {
+      const hit = await catalog.getVariant(id);
+      if (!hit) return null;
+      return { id, name: variantName(hit.series, hit.variant), price: hit.variant.price ? priceText(hit.variant.price) : null, href: seriesHref(hit.series, tree, hit.variant) };
+    };
+    if (concept === "a") {
+      const hits = await Promise.all(conceptA.parts.map((p) => resolve(p.variantId)));
+      const parts: PartTag[] = conceptA.parts.flatMap((p, i) => (hits[i] ? [{ kind: p.kind, ...hits[i]! }] : []));
+      conceptHero = <HeroA copy={copy(conceptA.title)} hint={conceptA.hint} parts={parts} />;
+    } else if (concept === "b") {
+      conceptHero = <HeroB copy={copy(conceptB.title)} hint={conceptB.hint} products={conceptText.products} />;
+    } else {
+      const hits = await Promise.all(conceptC.strips.map(resolve));
+      const strips: FanStrip[] = hits.flatMap((h) => (h ? [{ ...h, image: `/img/concepts/strip-${h.id}.webp` }] : []));
+      conceptHero = <HeroC copy={copy(conceptC.title)} hint={conceptC.hint} fanLabel={conceptC.fanLabel} strips={strips} start={conceptC.start} />;
+    }
+  }
+
   const offers = promoPicks(series, 4);
   const story = posts.find((p) => p.slug === frontStory.slug);
   const facts = frontFacts.filter((f) => f.value);
@@ -75,9 +120,14 @@ export async function Front() {
   return (
     <>
       <RevealRoot />
-      <Header variant="over" />
+      <Header variant={concept ? "solid" : "over"} />
       <main id="main" className="fx">
-        <FrontHero {...frontHero} steps={steps} address={site.showroom.address} hours={hoursShort} />
+        {conceptHero ?? <FrontHero {...frontHero} steps={steps} address={site.showroom.address} hours={hoursShort} />}
+        {concept && (
+          <nav className="hc-switch" aria-label={conceptText.switcher.label}>
+            {conceptText.switcher.items.map((c) => <Link key={c.id} prefetch={false} href={`/hero-${c.id}`} aria-current={c.id === concept ? "page" : undefined}>{c.name}</Link>)}
+          </nav>
+        )}
 
         <section className="fx-proofs wrap" aria-label="Защо М2 Флорингс">
           <ul>
