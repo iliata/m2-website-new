@@ -15,7 +15,10 @@ export interface MenuPanel {
   feature: { image: string; alt: string; title: string; text: string; href: string; action: string };
 }
 
-export const menuPanels: Record<SectionId, MenuPanel> = {
+/** Разделите с панел в лентата. „За професионалисти“ няма (решение на собственика, 2026-12-07): страницата му се стига от долната част. */
+export type MenuSectionId = Exclude<SectionId, "pro">;
+
+export const menuPanels: Record<MenuSectionId, MenuPanel> = {
   floors: {
     lead: "Дърво, ламинат, винил и мокет за всяка стая у дома и в офиса.",
     all: "Всички подове",
@@ -168,35 +171,6 @@ export const menuPanels: Record<SectionId, MenuPanel> = {
       action: "Към шоурума",
     },
   },
-  pro: {
-    lead: "За архитекти, дизайнери и строители: условия за обекти и инструменти.",
-    all: "За професионалисти",
-    groups: [
-      {
-        title: "За обекти",
-        links: [
-          { label: "Условия и запитване за обект", href: "/za-profesionalisti" },
-          { label: "Инструменти Romus", href: "/za-profesionalisti/profesionalni-instrumenti-i-aksesoari-romus" },
-        ],
-      },
-      {
-        title: "Услуги",
-        links: [
-          { label: "Оглед и измерване", href: "/uslugi#ogled" },
-          { label: "Монтаж", href: "/uslugi#montazh" },
-          { label: "Доставка", href: "/uslugi#dostavka" },
-        ],
-      },
-    ],
-    feature: {
-      image: "/img/staya/koridor-shiroka.webp",
-      alt: "Коридор със стълба и паркет на рибена кост",
-      title: "Запитване за обект",
-      text: "Изпратете количествата, ще върнем оферта.",
-      href: "/zapitvane",
-      action: "Изпратете запитване",
-    },
-  },
 };
 
 export const menuText = {
@@ -210,6 +184,4 @@ export const menuText = {
   open: "Отворете менюто",
   close: "Затворете менюто",
   nav: "Основно меню",
-  /** Кратко име на последния раздел в лентата: пълното е в панела */
-  proShort: "Професионалисти",
 } as const;

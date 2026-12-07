@@ -12,8 +12,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { sections, type SectionId } from "@/config/sections";
-import { menuPanels, menuText } from "@/content/menu";
+import { sections, type SectionConfig } from "@/config/sections";
+import { menuPanels, menuText, type MenuSectionId } from "@/content/menu";
 import { site } from "@/content/site";
 import { MyRoomCount } from "./HeartButton";
 import { ArrowIcon, CloseIcon, HeartIcon, MenuIcon, PhoneIcon, SearchIcon } from "./icons";
@@ -22,16 +22,16 @@ import { SearchDialog } from "./SearchDialog";
 
 const CLOSE_DELAY = 160;
 
-/** „За професионалисти“ не е в лентата (решение на собственика, 2026-12-07); страницата остава и се стига от долната част. */
-const barSections = sections.filter((s) => s.id !== "pro");
+/** Само разделите с панел в content/menu.ts. „За професионалисти“ не е в лентата (решение на собственика, 2026-12-07). */
+const barSections = sections.filter((s): s is SectionConfig & { id: MenuSectionId } => s.id in menuPanels);
 
 export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
   const pathname = usePathname();
   const [searchOpen, setSearchOpen] = useState(false);
-  const [open, setOpen] = useState<SectionId | null>(null);
+  const [open, setOpen] = useState<MenuSectionId | null>(null);
   const [atTop, setAtTop] = useState(true);
   const [hidden, setHidden] = useState(false);
-  const [mobileSection, setMobileSection] = useState<SectionId | null>(null);
+  const [mobileSection, setMobileSection] = useState<MenuSectionId | null>(null);
   const menu = useRef<HTMLDialogElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const openRef = useRef(open);
@@ -67,7 +67,7 @@ export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     closeTimer.current = null;
   }, []);
-  const show = useCallback((id: SectionId) => { cancelClose(); setOpen(id); }, [cancelClose]);
+  const show = useCallback((id: MenuSectionId) => { cancelClose(); setOpen(id); }, [cancelClose]);
   const scheduleClose = useCallback(() => {
     cancelClose();
     closeTimer.current = setTimeout(() => setOpen(null), CLOSE_DELAY);
