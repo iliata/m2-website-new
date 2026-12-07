@@ -154,6 +154,7 @@ export async function Front() {
             <div className="fx-head-side" data-rv>
               <p>{frontRooms.text}</p>
               <Link prefetch={false} href={frontRooms.house.href} className="fx-link">{frontRooms.house.label} <ArrowIcon /></Link>
+              <Link prefetch={false} href={frontRooms.helper.href} className="fx-link">{frontRooms.helper.label} <ArrowIcon /></Link>
             </div>
           </div>
           <div className="fx-rail" data-rv="rise">
