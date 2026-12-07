@@ -62,7 +62,8 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4. Само лока
 6. Останалите страници, 301 пренасочвания, SEO.
 7. MCP сървър (mcp-builder).
 
-**Не правим сега:** админ панел, връзка с Gensoft, пускане на живо, финално доизпипване на дизайна.
+**Не правим сега:** връзка с Gensoft, пускане на живо, финално доизпипване на дизайна. Админ панелът е само в
+локален режим (`docs/ADMIN.md`, `ADMIN_PLAN.md` §0а): без база, без истински вход, в продукционна сборка дава 404.
 
 ## Структура
 
@@ -97,6 +98,8 @@ scripts/             scrape.ts, slice-images.ts, screenshots.ts
   до работещия `npm run dev` (за Lighthouse; Lighthouse е в `D:\dev-cache	ools\lh`, не е глобален)
 - `npm run screenshots -- <фаза>` — скрийншоти 1440 и 390 (сайтът трябва да върви на :3000) → `screenshots/<фаза>/`
 - `npm run visualizer:floors [вариант…]` — изрязва дъските за визуализатора (праг, отчет, `data/review/visualizer-floors.json`)
+- `npm run admin:seed` — примерни данни за панела (`/admin`, само при `npm run dev`); `npm run check:admin` и
+  `npm run check:admin-prod` — проверките на панела (`docs/ADMIN.md`)
 - `npm run inquiries:setup [-- --test]` — хранилището за запитвания в Supabase (след ключовете в `.env.local`)
 
 ## Език и стил на текста
