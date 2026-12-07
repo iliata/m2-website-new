@@ -40,6 +40,8 @@ type Fix = { surface: "floor" | "wall"; mode: "add" | "erase" } | { surface: "fl
 const OWN_LABEL = t.work.ownLabel;
 const PAGE = 36;
 const MAX_FREE = 6;
+/** колко стъпки назад помни четката (всяка е три маски в пълния размер на снимката) */
+const MAX_UNDO = 8;
 
 type Placed = { next: StudioLayer[]; touched?: StudioLayer } | { failed: "door" | "fixture" | "full" } | null;
 
@@ -122,6 +124,8 @@ export function RoomStudio({ rooms, initial }: Props) {
   const [placeNote, setPlaceNote] = useState("");
   const [fix, setFix] = useState<Fix | null>(null);
   const [fixOpen, setFixOpen] = useState(false);
+  /** разпознаването не е сигурно: бутонът за четката е подчертан */
+  const [doubt, setDoubt] = useState(false);
   const [brushSize, setBrushSize] = useState(4);
   const [draft, setDraft] = useState<Corners | null>(null);
   const [dims, setDims] = useState({ a: "3", b: "2" });
@@ -191,6 +195,7 @@ export function RoomStudio({ rooms, initial }: Props) {
     setFix(null);
     setDraft(null);
     setFixOpen(false);
+    setDoubt(false);
     setActiveId(null);
     setReplaceId(null);
     undo.current = [];
@@ -261,7 +266,7 @@ export function RoomStudio({ rooms, initial }: Props) {
     fetchMaterials();
   };
 
-  const resultText: Record<DetectResult, string> = { model: t.status.model, modelNoWall: t.status.modelNoWall, color: t.status.color, noFloor: t.status.noFloor };
+  const resultText: Record<DetectResult, string> = { model: t.status.model, modelNoWall: t.status.modelNoWall, modelColorFloor: t.status.modelColorFloor, color: t.status.color, noFloor: t.status.noFloor };
 
   const detect = useCallback(async (canvas: HTMLCanvasElement, pixels: ImageData, keep: StudioLayer[]) => {
     setBusy(t.status.detect);
@@ -269,10 +274,14 @@ export function RoomStudio({ rooms, initial }: Props) {
     setBusy(t.status.light);
     await breathe();
     ownRef.current = { canvas, own };
+    // за scripts/visualizer/eval-detect.mjs: проверката чете маските направо (само ако тя е поискала)
+    const probe = (window as Window & { __vzEval?: { own?: OwnState } }).__vzEval;
+    if (probe) probe.own = own;
     setSegMs(ms);
     show(ownScene(canvas, own, OWN_LABEL), keep);
     settle();
     setStatus(resultText[result]);
+    setDoubt(result !== "model" && result !== "modelNoWall");
     if (result === "color" || result === "noFloor") setFixOpen(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [show, settle]);
@@ -392,7 +401,7 @@ export function RoomStudio({ rooms, initial }: Props) {
     const current = ownRef.current;
     if (!current || !fix || fix.mode === "corners") return;
     const { masks, pixels } = current.own;
-    undo.current = [...undo.current.slice(-5), { floor: masks.floor.slice(), wall: masks.wall.slice(), front: masks.front.slice() }];
+    undo.current = [...undo.current.slice(-(MAX_UNDO - 1)), { floor: masks.floor.slice(), wall: masks.wall.slice(), front: masks.front.slice() }];
     setUndoCount(undo.current.length);
     const radius = (brushSize / 100) * Math.max(pixels.width, pixels.height);
     applyStroke(masks, fix.surface, strokeMask(points, radius, pixels.width, pixels.height), fix.mode === "erase");
@@ -554,13 +563,19 @@ export function RoomStudio({ rooms, initial }: Props) {
   };
   /** каква част от снимката е разпозната като под и като стена (за проверките) */
   const coverPart = useMemo(() => (scene?.own ? [coverage(scene.own.masks.floor), coverage(scene.own.masks.wall)] : null), [scene]);
-  const tint = own && fixOpen && fix ? { width: own.pixels.width, height: own.pixels.height, data: own.masks[fix.surface] } : null;
+  const brushing = !!own && !!fix && fix.mode !== "corners";
+  const tint = own && fix && (brushing || fixOpen) ? { width: own.pixels.width, height: own.pixels.height, data: own.masks[fix.surface] } : null;
+  const startBrush = () => {
+    setDraft(null);
+    setActiveId(null);
+    setFix({ surface: tab === "wall" && own && coverage(own.masks.wall) > 0 ? "wall" : "floor", mode: "add" });
+  };
 
   if (noGl) return <p className="vz-message" role="alert">{t.status.noGl} <Link href={actions.showroom.href} className="m2-text-link">{t.actions.showroom}</Link></p>;
 
   if (!scene) {
     return (
-      <section id="snimka" className="vz vz-start" aria-busy={!!busy}>
+      <section key="start" id="snimka" className="vz vz-start" aria-busy={!!busy}>
         <div className="vz-own">
           <h2 className="vz-h">{t.start.ownTitle}</h2>
           <p className="vz-lead">{t.start.ownLead}</p>
@@ -598,7 +613,7 @@ export function RoomStudio({ rooms, initial }: Props) {
   }
 
   return (
-    <section id="snimka" className="vz vz-work" data-scene={scene.id} data-auto={own?.auto} data-seg-ms={segMs} data-floor-cover={coverPart?.[0].toFixed(3)} data-wall-cover={coverPart?.[1].toFixed(3)} data-wall-objects={own?.objects} data-wall-light={own?.lights.wall?.mean.toFixed(3)} data-glow={own?.masks.glow ? "" : undefined} data-drawn={items.length} data-pending={layerSources(layers).filter((src) => !images.has(src)).length}>
+    <section key="work" id="snimka" className="vz vz-work" data-scene={scene.id} data-auto={own?.auto} data-seg-ms={segMs} data-floor-cover={coverPart?.[0].toFixed(3)} data-wall-cover={coverPart?.[1].toFixed(3)} data-wall-objects={own?.objects} data-wall-light={own?.lights.wall?.mean.toFixed(3)} data-glow={own?.masks.glow ? "" : undefined} data-drawn={items.length} data-pending={layerSources(layers).filter((src) => !images.has(src)).length}>
       <div className="vz-stage-col">
         <StudioStage
           ref={stage}
@@ -617,6 +632,30 @@ export function RoomStudio({ rooms, initial }: Props) {
           busy={busy}
           onError={() => setNoGl(true)}
         />
+        {own && (brushing && fix ? (
+          <div className="vz-brushbar" data-active="" role="group" aria-label={t.fix.bar}>
+            <div className="vz-seg" role="group" aria-label={t.fix.surface}>
+              {(["floor", "wall"] as const).map((surface) => (
+                <button key={surface} type="button" className="chip" aria-pressed={fix.surface === surface} onClick={() => setFix({ surface, mode: fix.mode })}>{t.fix.which[surface]}</button>
+              ))}
+            </div>
+            <div className="vz-seg" role="group" aria-label={t.fix.mode}>
+              <button type="button" className="chip" aria-pressed={fix.mode === "add"} onClick={() => setFix({ surface: fix.surface, mode: "add" })}>{t.fix.add}</button>
+              <button type="button" className="chip" aria-pressed={fix.mode === "erase"} onClick={() => setFix({ surface: fix.surface, mode: "erase" })}>{t.fix.erase}</button>
+            </div>
+            <button type="button" className="chip" onClick={stepBack} disabled={!undoCount}>{t.fix.undo}</button>
+            <button type="button" className="btn btn-p vz-btn" onClick={() => setFix(null)}>{t.fix.done}</button>
+            <label className="vz-slider vz-brush-size">
+              <span>{t.fix.brush}</span>
+              <input type="range" min={1} max={10} step={0.5} value={brushSize} onChange={(event) => setBrushSize(Number(event.target.value))} />
+            </label>
+            <p className="vz-note" data-testid="vz-brush-hint">{t.fix.hint[fix.surface][fix.mode]}</p>
+          </div>
+        ) : (
+          <div className="vz-brushbar">
+            <button type="button" className={doubt ? "btn btn-p vz-btn" : "btn btn-o vz-btn"} onClick={startBrush} data-testid="vz-brush-open">{t.fix.open}</button>
+          </div>
+        ))}
         <div className="vz-under">
           <label className="vz-compare">
             <span>{t.work.compare}</span>
@@ -675,10 +714,19 @@ export function RoomStudio({ rooms, initial }: Props) {
             <p className="vz-options-name">{active.material.name}</p>
             {(active.surface === "floor" || active.surface === "wall") && (
               <div className="vz-row">
-                <button type="button" className="chip" onClick={() => patch(active.id, (layer) => ({ ...layer, rotation: ((layer.rotation ?? 0) + 90) % 180 }))}>{t.options.rotate}</button>
+                <button type="button" className="chip" onClick={() => patch(active.id, (layer) => ({ ...layer, rotation: ((layer.rotation ?? 0) + 45) % 180 }))} data-testid="vz-rotate">{t.options.rotate}</button>
                 <button type="button" className="chip" onClick={() => patch(active.id, (layer) => ({ ...layer, seed: (layer.seed ?? 1) + 1 }))}>{t.options.shuffle}</button>
               </div>
             )}
+            {active.surface === "floor" && (active.material.laying?.patterns.length ?? 0) > 1 && (
+              <div className="vz-row" role="group" aria-label={t.options.pattern}>
+                <span className="vz-row-label">{t.options.pattern}</span>
+                {active.material.laying?.patterns.map((pattern) => (
+                  <button key={pattern} type="button" className="chip" aria-pressed={(active.pattern ?? active.material.laying?.patterns[0]) === pattern} onClick={() => patch(active.id, (layer) => ({ ...layer, pattern }))}>{t.options.patterns[pattern]}</button>
+                ))}
+              </div>
+            )}
+            {active.surface === "floor" && active.material.laying?.assumedSize === "default" && <p className="vz-note" data-testid="vz-assumed-size">{t.options.assumedSize}</p>}
             {active.material.tile?.sample && <p className="vz-note">{t.work.sample}</p>}
             {active.material.cutout?.set && <p className="vz-note" data-testid="vz-set">{t.work.set}</p>}
             {movable && (
@@ -697,27 +745,9 @@ export function RoomStudio({ rooms, initial }: Props) {
         )}
 
         {own && (
-          <details className="vz-fix" open={fixOpen} onToggle={(event) => { const open = event.currentTarget.open; setFixOpen(open); if (!open) { setFix(null); setDraft(null); } }}>
+          <details className="vz-fix" open={fixOpen} onToggle={(event) => { const open = event.currentTarget.open; setFixOpen(open); if (!open && fix?.mode === "corners") { setFix(null); setDraft(null); } }}>
             <summary>{t.fix.title}</summary>
             <p className="vz-note">{t.fix.lead}</p>
-            <div className="vz-row" role="group" aria-label={t.fix.title}>
-              {(["floor", "wall"] as const).map((surface) => (
-                <button key={surface} type="button" className="chip" aria-pressed={fix?.surface === surface && fix.mode !== "corners"} onClick={() => { setDraft(null); setFix({ surface, mode: fix && fix.mode !== "corners" ? fix.mode : "add" }); }}>
-                  {t.fix.which[surface]}
-                </button>
-              ))}
-            </div>
-            {fix && fix.mode !== "corners" && (
-              <>
-                <div className="vz-row">
-                  <button type="button" className="chip" aria-pressed={fix.mode === "add"} onClick={() => setFix({ surface: fix.surface, mode: "add" })}>{t.fix.add}</button>
-                  <button type="button" className="chip" aria-pressed={fix.mode === "erase"} onClick={() => setFix({ surface: fix.surface, mode: "erase" })}>{t.fix.erase}</button>
-                  <button type="button" className="chip" onClick={stepBack} disabled={!undoCount}>{t.fix.undo}</button>
-                  <button type="button" className="chip" onClick={() => setFix(null)}>{t.fix.done}</button>
-                </div>
-                <label className="vz-slider"><span>{t.fix.brush}</span><input type="range" min={1} max={10} step={0.5} value={brushSize} onChange={(event) => setBrushSize(Number(event.target.value))} /></label>
-              </>
-            )}
             {draft ? (
               <div className="vz-corners">
                 <p className="vz-note">{t.fix.cornersLead}</p>

@@ -7,7 +7,7 @@
 и записва теглата като float16 с Cast към float32 пред всяко. Сметките остават в float32 (работи и на WASM, и на WebGPU),
 а файлът е наполовина.
 
-  python scripts/visualizer/export-model.py <папка с efficientvit-master> <efficientvit_seg_b1_ade20k.pt> <изход.onnx>
+  python scripts/visualizer/export-model.py <папка с efficientvit-master> <efficientvit_seg_b1_ade20k.pt> <изход.onnx> [b1|b2|b3]
 """
 import sys
 import numpy as np
@@ -16,6 +16,7 @@ import onnx
 from onnx import helper, numpy_helper, TensorProto
 
 src, weights, out = sys.argv[1:4]
+variant = sys.argv[4] if len(sys.argv) > 4 else "b1"
 sys.path.insert(0, src)
 # хранилището внася onnxsim само за свой помощен скрипт; тук не трябва
 import types
@@ -27,10 +28,10 @@ for _name in ("sam", "dc_ae", "dc_ae_with_temporal"):
     _m = types.ModuleType("efficientvit.models.efficientvit." + _name)
     _m.__all__ = []
     sys.modules[_m.__name__] = _m
-from efficientvit.models.efficientvit.seg import efficientvit_seg_b1  # noqa: E402
+from efficientvit.models.efficientvit import seg as seg_models  # noqa: E402
 from efficientvit.models.nn.norm import set_norm_eps  # noqa: E402
 
-model = efficientvit_seg_b1(dataset="ade20k")
+model = getattr(seg_models, "efficientvit_seg_" + variant)(dataset="ade20k")
 set_norm_eps(model, 1e-5)
 state = torch.load(weights, map_location="cpu", weights_only=True)
 model.load_state_dict(state.get("state_dict", state))

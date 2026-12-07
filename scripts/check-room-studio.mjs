@@ -330,7 +330,7 @@ async function sampleRoomFlow(view) {
     await page.waitForSelector('.vz-layer[data-surface="floor"]', { timeout: 60000 });
   });
   await step(view, "без грешки в конзолата (примерни стаи)", async () => {
-    assert.deepEqual(s.errors, []);
+    assert.deepEqual(s.errors, [], `грешки в конзолата: ${s.errors.join(" | ")}`);
   });
   await s.context.close();
 }
@@ -652,44 +652,76 @@ async function ownPhotoFlow(view, photos) {
       assert.ok(door.includes("не намерихме свободна стена за врата"), `съобщението: ${door}`);
       await s.pageShot("13-lounge-no-place");
       // тоалетна и умивалник искат стена, която стига до пода; такава на тази снимка не се вижда
+      // тоалетна и умивалник искат стена, която стига до пода. На тази снимка такава има само в тясната ивица вляво
+      // от дивана (от 2026-12-07 стената се разпознава по-точно и ивицата се вижда): или съобщение, или там.
+      const canvasW = await page.locator(".vz-canvas").evaluate((c) => c.width);
+      let placed = 0;
       for (const word of ["тоалетна", "умивалник"]) {
         await s.tab("Санитария");
         await s.search(word);
         await s.press(page.locator(".vz-list .vz-item").first());
         await s.settle();
-        assert.equal(await page.locator('.vz-layer[data-surface="fixture"]').count(), 0, `„${word}“ е сложена без свободна стена`);
+        const quads = await page.locator('.vz-layer[data-surface="fixture"]').evaluateAll((list) => list.map((el) => el.getAttribute("data-quad")));
+        placed = quads.length;
+        for (const quad of quads) {
+          const xs = (quad ?? "").split(" ").map((c) => Number(c.split(",")[0]));
+          assert.ok(quad && Math.max(...xs) < canvasW * 0.16, `„${word}“ е сложена извън свободната ивица стена (x до ${Math.max(...xs)} от ${canvasW})`);
+        }
       }
       await s.search("");
-      const fixture = await page.locator('[data-testid="vz-no-place"]').innerText();
-      assert.ok(fixture.includes("не намерихме свободна стена за този продукт"), `съобщението: ${fixture}`);
+      if (placed < 2) {
+        const fixture = await page.locator('[data-testid="vz-no-place"]').innerText();
+        assert.ok(/не намерихме свободна стена за този продукт|не се побира/.test(fixture), `съобщението: ${fixture}`);
+      }
       // избор на под след това скрива съобщението
       await s.pick("Под", 4);
       assert.equal(await page.locator('[data-testid="vz-no-place"]').count(), 0, "съобщението остана след друг избор");
     });
   }
   await step(view, "четка и връщане назад", async () => {
-    await s.press(page.locator(".vz-fix summary"));
-    await s.press(page.locator(".vz-fix").getByRole("button", { name: "Под", exact: true }));
+    // бутонът за четката е точно под снимката, без да се отваря нищо друго
+    const open = page.locator('[data-testid="vz-brush-open"]');
+    assert.equal(await open.count(), 1, "няма бутон „Поправете с четка“ след разпознаването");
+    await open.scrollIntoViewIfNeeded();
+    const stageBox = await page.locator(".vz-stage").boundingBox();
+    const openBox = await open.boundingBox();
+    assert.ok(openBox.y - (stageBox.y + stageBox.height) < 160, `бутонът за четката е далеч под снимката (${Math.round(openBox.y - stageBox.y - stageBox.height)} px)`);
+    assert.ok(openBox.height >= 40, `бутонът за четката е нисък за пръст (${openBox.height} px)`);
+    await s.press(open);
+    const bar = page.locator(".vz-brushbar[data-active]");
+    assert.equal(await bar.count(), 1, "лентата на четката не се отвори");
+    await s.press(bar.getByRole("button", { name: "Под", exact: true }));
     const root = page.locator(".vz-work");
     const before = Number(await root.getAttribute("data-floor-cover"));
-    await s.press(page.locator(".vz-fix").getByRole("button", { name: "Изтрийте", exact: true }));
-    const stage = await page.locator(".vz-stage").boundingBox();
+    await s.press(bar.getByRole("button", { name: "Изтрийте", exact: true }));
+    assert.ok((await page.locator('[data-testid="vz-brush-hint"]').innerText()).includes("не е под"), "няма упътване за изтриването");
     await page.locator(".vz-stage").scrollIntoViewIfNeeded();
     const box = await page.locator(".vz-stage").boundingBox();
-    await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.9);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.9, { steps: 8 });
-    await page.mouse.up();
-    await s.settle();
+    const stroke = async () => {
+      await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.9);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.9, { steps: 8 });
+      await page.mouse.up();
+      await s.settle();
+    };
+    await stroke();
+    assert.equal(await page.locator(".vz-ring:not([hidden])").count(), 1, "кръгчето на четката не се вижда");
     const erased = Number(await root.getAttribute("data-floor-cover"));
     assert.ok(erased < before - 0.005, `изтриването не намали пода (${before} → ${erased})`);
     await s.shot("14-own-brush");
-    await s.press(page.locator(".vz-fix").getByRole("button", { name: "Върнете назад" }));
+    // дорисуването връща изтритото
+    await s.press(bar.getByRole("button", { name: "Дорисувайте", exact: true }));
+    await stroke();
+    const added = Number(await root.getAttribute("data-floor-cover"));
+    assert.ok(added > erased + 0.005, `дорисуването не увеличи пода (${erased} → ${added})`);
+    await s.press(bar.getByRole("button", { name: "Върнете назад" }));
+    await s.press(bar.getByRole("button", { name: "Върнете назад" }));
     await s.settle();
     const back = Number(await root.getAttribute("data-floor-cover"));
     assert.ok(Math.abs(back - before) < 0.002, `връщането назад (${before} → ${back})`);
-    await s.press(page.locator(".vz-fix").getByRole("button", { name: "Готово" }));
-    return `под ${before} → ${erased} → ${back}; ${stage ? "" : ""}`.trim();
+    await s.press(bar.getByRole("button", { name: "Готово" }));
+    assert.equal(await page.locator(".vz-brushbar[data-active]").count(), 0, "лентата на четката остана отворена след „Готово“");
+    return `под ${before} → ${erased} → ${added} → ${back}`;
   });
   await step(view, "своя снимка: запазване и отваряне след презареждане", async () => {
     const names = await s.layerNames();
@@ -712,7 +744,7 @@ async function ownPhotoFlow(view, photos) {
     await s.shot("15-own-restored");
   });
   await step(view, "без грешки в конзолата (своя снимка)", async () => {
-    assert.deepEqual(s.errors, []);
+    assert.deepEqual(s.errors, [], `грешки в конзолата: ${s.errors.join(" | ")}`);
   });
   await s.context.close();
 }
@@ -748,7 +780,7 @@ async function fallbackFlow(view) {
     return `под ${cover}`;
   });
   await step(view, "без грешки в конзолата (без модела)", async () => {
-    assert.deepEqual(s.errors, []);
+    assert.deepEqual(s.errors, [], `грешки в конзолата: ${s.errors.join(" | ")}`);
   });
   await s.context.close();
 }

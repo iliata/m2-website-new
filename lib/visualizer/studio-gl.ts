@@ -4,12 +4,15 @@
  * Всеки слой се умножава по светлината, взета от самата снимка, и се ограничава с маската на повърхността,
  * така че мебелите остават отпред. Сметките за цвета са в линейно пространство.
  *
- * Дъските: ред по ред, отместени челни фуги, случайно парче от атласа за всяка дъска (решение 4 от Фаза 4).
+ * Дъските: истински размер от данните на продукта; на редове с разминати челни фуги, „рибена кост“ или „шеврон“
+ * според продукта; фаска, ако продуктът има; случайно парче от атласа за всяка дъска, обърнато по четири начина.
+ * Отраженията от снимката (прозорец върху гладък под) се добавят върху новия под според гланца на продукта.
  * Плочките: истински размер в мм, фуга, всяка втора плочка е завъртяна, за да не се повтаря шарката.
  * Текстурите са с mipmap и анизотропно филтриране: в далечината шарката не трепти.
  */
 import { invert, type Mat3 } from "./homography";
 import { GLOW_SCALE } from "./image-ops";
+import { straightParams, type FloorLaying, type FloorPattern } from "./plank-layout";
 import type { FloorPlanks } from "./types";
 
 const VERT = `#version 300 es
@@ -62,10 +65,14 @@ const PLANKS = `${COMMON}${SURFACE}
 uniform sampler2D uAtlas;
 uniform sampler2D uPieces;
 uniform vec2 uAtlasSize;
-uniform float uW, uL;
+uniform float uW, uL;       // дъската: ширина и (средна) дължина, мм
+uniform float uJitter;      // колко „играят“ челните фуги при дъски с различна дължина, мм (0 = еднакви дъски)
 uniform float uMmPerPx;
 uniform int uCount;
 uniform float uPieceLen[${MAX_PIECES}];
+uniform int uPattern;       // 0 = редове, 1 = рибена кост, 2 = шеврон
+uniform vec2 uBevel;        // фаската: по дългите страни и по челата, мм от ръба (0 = без фаска)
+uniform float uGloss;       // колко от отраженията на снимката остават върху новия под
 
 vec4 piece(int i) { return texelFetch(uPieces, ivec2(i, 0), 0); }
 
@@ -75,63 +82,127 @@ vec3 samplePiece(int i, float x, float t, vec2 gx, vec2 gy) {
   return toLin(textureGrad(uAtlas, px / uAtlasSize, gx, gy).rgb);
 }
 
+// Каква част от пиксела (широк fw мм) попада в ивицата ±w около фугата, на разстояние d от нея
+float band(float d, float w, float fw) { return max(0.0, min(w, d + 0.5 * fw) - max(-w, d - 0.5 * fw)) / max(fw, 1e-4); }
+
 void main() {
   vec2 fc = vec2(gl_FragCoord.x, uSize.y - gl_FragCoord.y);
   vec2 uv = fc / uSize;
   vec3 q = uPxToMm * vec3(fc, 1.0);
   vec2 mm = q.xy / q.z;
   vec2 dux = dFdx(mm), duy = dFdy(mm);
-  float fwu = fwidth(mm.x), fwt = fwidth(mm.y);
   float mask = dot(texture(uMask, uv), uMaskChan);
   if (mask < 0.004 || q.z <= 1e-9) { outColor = vec4(0.0); return; }
-  float u = mm.x, t = mm.y;
 
-  float row = floor(t / uW);
-  float tr = t - row * uW;
-  float off = fract(row * 0.618034 + hash(vec2(row, 3.1)) * 0.3) * uL;
-  float k = floor((u + off) / uL);
-  float ul = u + off - k * uL;
+  // коя дъска: id (ред, номер, вид), място по дължината и напречно, дължина, разстояние до челната фуга;
+  // A обръща мм върху пода в (по дължината, напречно) на дъската — за филтрирането на текстурата
+  // (същите сметки: lib/visualizer/plank-layout.ts)
+  vec3 id; float along, across, len, dEnd; mat2 A = mat2(1.0);
+  if (uPattern == 1) {
+    const float S = 0.70710678;
+    vec2 p = vec2((mm.x - mm.y) * S, (mm.x + mm.y) * S);
+    mat2 R = mat2(S, S, -S, S);
+    float j0 = floor((p.x - p.y) / (2.0 * uL));
+    id = vec3(0.0); along = 0.0; across = 0.0;
+    for (int dj = -1; dj <= 1; dj++) {
+      float j = j0 + float(dj);
+      float i = floor((p.y + j * uL) / uW);
+      vec2 c = vec2(p.x - i * uW - j * uL, p.y - i * uW + j * uL);
+      if (c.x >= 0.0 && c.x < uL && c.y >= 0.0 && c.y < uW) { id = vec3(i, j, 0.0); along = c.x; across = c.y; A = R; break; }
+      float k = floor((p.x - j * uL - uL) / uW);
+      c = vec2(p.x - k * uW - j * uL, p.y - k * uW + j * uL);
+      if (c.x >= uL && c.x < uL + uW && c.y >= uW - uL && c.y < uW) { id = vec3(k, j, 1.0); along = c.y - (uW - uL); across = c.x - uL; A = mat2(0.0, 1.0, 1.0, 0.0) * R; break; }
+    }
+    len = uL;
+    dEnd = min(along, uL - along);
+  } else if (uPattern == 2) {
+    const float CA = 0.70710678, SA = 0.70710678;
+    float column = uL * CA, pitch = uW / CA;
+    float col = floor(mm.x / column);
+    float xl = mm.x - col * column;
+    bool odd = mod(col, 2.0) > 0.5;
+    float xm = odd ? column - xl : xl;
+    float t = mm.y - xm * (SA / CA);
+    float row = floor(t / pitch);
+    id = vec3(row, col, 0.0);
+    along = xm / CA + (t - row * pitch) * SA;
+    across = (t - row * pitch) * CA;
+    len = uL + uW;
+    dEnd = min(xl, column - xl);
+    float sx = odd ? -1.0 : 1.0;
+    A = mat2(sx * CA, -sx * SA, SA, CA);
+  } else {
+    float row = floor(mm.y / uW);
+    float u = mm.x + fract(row * 0.618034 + hash(vec2(row, 3.1)) * 0.2) * uL;
+    float k = floor(u / uL);
+    float e0 = k * uL + (hash(vec2(row, k + 0.5)) - 0.5) * 2.0 * uJitter;
+    float e1 = (k + 1.0) * uL + (hash(vec2(row, k + 1.5)) - 0.5) * 2.0 * uJitter;
+    if (u < e0) { k -= 1.0; e1 = e0; e0 = k * uL + (hash(vec2(row, k + 0.5)) - 0.5) * 2.0 * uJitter; }
+    else if (u >= e1) { k += 1.0; e0 = e1; e1 = (k + 1.0) * uL + (hash(vec2(row, k + 1.5)) - 0.5) * 2.0 * uJitter; }
+    id = vec3(row, k, 0.0);
+    along = u - e0;
+    across = mm.y - row * uW;
+    len = e1 - e0;
+    dEnd = min(along, len - along);
+  }
+  vec2 la = A * dux, lb = A * duy;
+  float rowScale = piece(0).w / uW;
+  vec2 gx = vec2(la.x / uMmPerPx, la.y * rowScale) / uAtlasSize;
+  vec2 gy = vec2(lb.x / uMmPerPx, lb.y * rowScale) / uAtlasSize;
+  // колко мм от пода покрива пикселът: по дължината на дъската и напречно
+  float fwAlong = abs(la.x) + abs(lb.x), fwAcross = abs(la.y) + abs(lb.y);
 
-  vec2 gx = vec2(dux.x / uMmPerPx, dux.y / uW * piece(0).w) / uAtlasSize;
-  vec2 gy = vec2(duy.x / uMmPerPx, duy.y / uW * piece(0).w) / uAtlasSize;
-
-  float h0 = hash(vec2(row, k));
-  bool flip = hash(vec2(k, row) + 7.7) > 0.5;
-  float x = flip ? uL - ul : ul;
-  float tt = flip ? uW - tr : tr;
-  int idx = int(floor(h0 * float(uCount))) % uCount;
-  float len = uPieceLen[idx];
-  float start = hash(vec2(row, k) + 1.3) * max(0.0, len - uL);
+  // всяка дъска взима случайно парче от мострата, от случайно място, обърнато по дължина и/или напречно:
+  // от едно парче излизат четири различни дъски и две еднакви една до друга почти не се срещат
+  vec2 key = id.xy + id.z * 37.0;
+  bool flipL = hash(key + 7.7) > 0.5, flipW = hash(key + 13.9) > 0.5;
+  float x = flipL ? len - along : along;
+  float tt = flipW ? uW - across : across;
+  int idx = int(floor(hash(key) * float(uCount))) % uCount;
+  float plen = uPieceLen[idx];
+  float start = hash(key + 1.3) * max(0.0, plen - len);
   float pos = start + x;
-  float remain = uL - x;
+  float remain = len - x;
   const float BLEND = 60.0;
   vec3 albedo = vec3(0.0);
   for (int s = 0; s < 24; s++) {
-    if (pos < len) {
+    if (pos < plen) {
       albedo = samplePiece(idx, pos, tt, gx, gy);
-      float left = len - pos;
+      float left = plen - pos;
       if (left < BLEND && remain > left) {
-        int nxt = int(floor(hash(vec2(row, k) + float(s) + 9.1) * float(uCount))) % uCount;
+        int nxt = int(floor(hash(key + float(s) + 9.1) * float(uCount))) % uCount;
         vec3 b = samplePiece(nxt, BLEND - left, tt, gx, gy);
         albedo = mix(b, albedo, smoothstep(0.0, BLEND, left));
       }
       break;
     }
-    pos -= len - BLEND;
-    idx = int(floor(hash(vec2(row, k) + float(s) + 9.1) * float(uCount))) % uCount;
-    len = uPieceLen[idx];
+    pos -= plen - BLEND;
+    idx = int(floor(hash(key + float(s) + 9.1) * float(uCount))) % uCount;
+    plen = uPieceLen[idx];
   }
+  // истинските дъски се различават леко по тон една от друга
+  albedo *= 0.97 + 0.06 * hash(key + 21.3);
 
-  // фугите: тънка тъмна линия; в далечината, където е по-тънка от пиксел, избледнява вместо да трепти
-  float fw = max(fwu, fwt) * 0.75 + 0.35;
-  float dSide = min(tr, uW - tr);
-  float dEnd = min(ul, uL - ul);
-  float fade = clamp(1.6 / max(fw, 1.6), 0.0, 1.0);
-  float seam = ((1.0 - smoothstep(0.0, fw, dSide)) * 0.42 + (1.0 - smoothstep(0.0, fw, dEnd)) * 0.42) * fade;
-  albedo *= 1.0 - clamp(seam, 0.0, 0.55);
+  // фугите. Самата фуга е тънка тъмна линия; при фаска (V) от двете ѝ страни има скосена ивица: едната страна е
+  // в сянка, другата хваща светлина. В далечината, където фугата е по-тънка от пиксел, се смята каква част от
+  // пиксела заема, затова избледнява плавно вместо да трепти.
+  float dSide = min(across, uW - across);
+  float lower = step(across, uW * 0.5);
+  float fwS = max(fwAcross, 0.05), fwE = max(fwAlong, 0.05);
+  float coreS = band(dSide, 0.35, fwS), coreE = band(dEnd, 0.35, fwE);
+  float core = max(coreS, coreE);
+  float bevS = uBevel.x > 0.0 ? band(dSide, uBevel.x, fwS) : 0.0;
+  float bevE = uBevel.y > 0.0 ? band(dEnd, uBevel.y, fwE) : 0.0;
+  float bevelled = step(0.001, uBevel.x + uBevel.y);
+  float shade = max(bevS * mix(0.10, 0.30, lower), bevE * 0.2);
+  float catchLight = bevS * (1.0 - lower) * 0.06;
+  albedo *= (1.0 - core * mix(0.30, 0.55, bevelled)) * (1.0 - shade) * (1.0 + catchLight);
 
-  vec3 light = toLin(texture(uLight, uv).rgb) / uLightAlbedo;
-  outColor = vec4(toSrgb(lit(albedo, light, uv)), mask);
+  vec4 lightTex = texture(uLight, uv);
+  vec3 light = toLin(lightTex.rgb) / uLightAlbedo;
+  // отраженията от старата снимка (прозорец върху гладък под): добавят се отгоре, без да се оцветяват от пода
+  float spec = (1.0 - lightTex.a) * (1.0 - lightTex.a) * uGloss;
+  outColor = vec4(toSrgb(lit(albedo, light, uv) + vec3(spec)), mask);
 }`;
 
 const TILES = `${COMMON}${SURFACE}
@@ -142,6 +213,7 @@ uniform vec3 uGroutColor;
 uniform float uOffset;
 uniform vec2 uTexMm;
 uniform float uSample;
+uniform float uGloss;
 
 void main() {
   vec2 fc = vec2(gl_FragCoord.x, uSize.y - gl_FragCoord.y);
@@ -170,8 +242,10 @@ void main() {
   float g = 1.0 - smoothstep(-fw, fw, min(d.x, d.y));
   float thin = clamp(uGrout / max(fw * 2.0, uGrout), 0.0, 1.0);
   albedo = mix(albedo, uGroutColor, g * thin);
-  vec3 light = toLin(texture(uLight, uv).rgb) / uLightAlbedo;
-  outColor = vec4(toSrgb(lit(albedo, light, uv)), mask);
+  vec4 lightTex = texture(uLight, uv);
+  vec3 light = toLin(lightTex.rgb) / uLightAlbedo;
+  float spec = (1.0 - lightTex.a) * (1.0 - lightTex.a) * uGloss;
+  outColor = vec4(toSrgb(lit(albedo, light, uv) + vec3(spec)), mask);
 }`;
 
 const CUTOUT = `${COMMON}
@@ -287,13 +361,19 @@ export interface GLScene {
 }
 
 export type DrawItem =
-  | { type: "planks"; plane: string; pxToMm: Mat3; planks: FloorPlanks; atlas: TexImageSource; seed: number }
+  | {
+      type: "planks"; plane: string; pxToMm: Mat3; planks: FloorPlanks; atlas: TexImageSource; seed: number;
+      /** размерите, фаската и гланцът от данните на продукта и избраната подредба (lib/visualizer/plank-layout.ts) */
+      laying?: FloorLaying; pattern?: FloorPattern;
+    }
   | {
       type: "tile"; plane: string; pxToMm: Mat3; image: TexImageSource; widthMm: number; heightMm: number;
       /** колко мм покрива снимката; различно от размера на плочката, когато снимката е мостра */
       texMm: [number, number]; sample: boolean;
       /** фугата: цвят (линеен) и ширина в мм */
       grout: [number, number, number]; groutMm: number; seed: number;
+      /** колко от отраженията на снимката остават (само върху пода) */
+      gloss?: number;
     }
   | {
       type: "cutout"; pxToUnit: Mat3; image: TexImageSource; pad: number; plane?: string; behindFront?: boolean; gain: [number, number, number]; shadow?: number;
@@ -543,8 +623,17 @@ export class StudioRenderer {
         bind("uAtlas", 2, tex.texture);
         bind("uPieces", 3, tex.extra);
         gl.uniform2f(u("uAtlasSize"), f.atlasSize[0], f.atlasSize[1]);
-        gl.uniform1f(u("uW"), f.widthMm);
-        gl.uniform1f(u("uL"), f.lengthMm);
+        // размерите са тези от данните на продукта; ако ги няма, остават измерените от мострата
+        const laying = item.laying;
+        const pattern = item.pattern ?? laying?.patterns[0] ?? "straight";
+        const { cell, jitter } = straightParams(laying ?? f);
+        gl.uniform1f(u("uW"), laying?.widthMm ?? f.widthMm);
+        gl.uniform1f(u("uL"), pattern === "straight" ? cell : laying?.lengthMm ?? f.lengthMm);
+        gl.uniform1f(u("uJitter"), pattern === "straight" ? jitter : 0);
+        gl.uniform1i(u("uPattern"), pattern === "herringbone" ? 1 : pattern === "chevron" ? 2 : 0);
+        const bevel = laying?.bevel ?? { sides: 0, mm: 0 };
+        gl.uniform2f(u("uBevel"), bevel.sides ? bevel.mm : 0, bevel.sides === 4 ? bevel.mm : 0);
+        gl.uniform1f(u("uGloss"), item.plane === "floor" ? laying?.gloss ?? 0 : 0);
         gl.uniform1f(u("uMmPerPx"), f.mmPerPx);
         const n = Math.min(MAX_PIECES, f.pieces.length);
         gl.uniform1i(u("uCount"), n);
@@ -556,6 +645,7 @@ export class StudioRenderer {
         gl.uniform2f(u("uTileMm"), item.widthMm, item.heightMm);
         gl.uniform2f(u("uTexMm"), item.texMm[0], item.texMm[1]);
         gl.uniform1f(u("uSample"), item.sample ? 1 : 0);
+        gl.uniform1f(u("uGloss"), item.plane === "floor" ? item.gloss ?? 0 : 0);
         gl.uniform1f(u("uGrout"), item.groutMm);
         gl.uniform3f(u("uGroutColor"), ...item.grout);
         // дълги плочки (като дъски) се редят с разместване на една трета, другите — в права мрежа

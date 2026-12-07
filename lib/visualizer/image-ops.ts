@@ -140,13 +140,13 @@ export function guidedFilter(guide: Float32Array, p: Float32Array, w: number, h:
   return out;
 }
 
-const WORK = 448;
+const WORK = 640;
 
 /**
  * Маските от модела са груби (1/8 от размера). Тук се увеличават и ръбовете им се нагласят по ръбовете в снимката,
  * за да не „прелива“ новият под върху краката на мебелите.
  */
-export function refineMasks(raw: RawSegmentation, photo: Pixels, tune: { r: number; eps: number; passes: number; work: number } = { r: 8, eps: 0.0003, passes: 1, work: WORK }): RoomMasks {
+export function refineMasks(raw: RawSegmentation, photo: Pixels, tune: { r: number; eps: number; passes: number; work: number } = { r: 4, eps: 0.0004, passes: 1, work: WORK }, grow = false): RoomMasks {
   const { width, height } = photo;
   const [w, h] = fit(width, height, tune.work);
   const guide = grayscale(photo, w, h);
@@ -169,13 +169,109 @@ export function refineMasks(raw: RawSegmentation, photo: Pixels, tune: { r: numb
     front[i] = Math.max(0, 1 - floor[i] - wall[i] - door[i] - window[i] - ceiling[i]);
     block[i] = Math.min(1, window[i] + curtain[i]);
   }
-  const out = (p: Float32Array, lo = 0.3, hi = 0.7) => {
-    const big = resize(refine(p), w, h, width, height);
+  const refined = { floor: refine(floor), wall: refine(wall), door: refine(door), front: refine(front), block: refine(block) };
+  if (grow) {
+    const rug = raw.groups.length >= 6 * n ? refine(group(5)) : new Float32Array(w * h);
+    const more = growFloor(photo, w, h, refined.floor, [refined.wall, refined.door, refine(window), refine(ceiling), rug]);
+    if (more) {
+      // новото парче под: ръбът му се нагласява по снимката, а „мебелите“ там отстъпват
+      refined.floor = guidedFilter(guide, more, w, h, Math.max(2, tune.r >> 1), tune.eps);
+      for (let i = 0; i < more.length; i++) if (more[i] > 0.5) refined.front[i] = Math.min(refined.front[i], 1 - refined.floor[i]);
+    }
+  }
+  const out = (q: Float32Array, lo = 0.3, hi = 0.7) => {
+    const big = resize(q, w, h, width, height);
     const res = new Uint8ClampedArray(width * height);
     for (let i = 0; i < res.length; i++) res[i] = Math.round(255 * Math.min(1, Math.max(0, (big[i] - lo) / (hi - lo))));
     return res;
   };
-  return { width, height, floor: out(floor), wall: out(wall), door: out(door), front: out(front, 0.25, 0.6), block: out(block), smooth: new Uint8ClampedArray(width * height) };
+  return { width, height, floor: out(refined.floor), wall: out(refined.wall), door: out(refined.door), front: out(refined.front, 0.25, 0.6), block: out(refined.block), smooth: new Uint8ClampedArray(width * height) };
+}
+
+/** Най-слабата вероятност за под от модела, при която пиксел със същия цвят като сигурния под още се брои за под */
+export const FLOOR_HINT = 0.12;
+
+/**
+ * Моделът често е сигурен само за част от пода (тъмен под до тъмен диван, сянка под мебел), а за останалото дава
+ * малка вероятност. Тук сигурният под (≥ 50 %) се „разлива“ в съседните места, за които моделът допуска под
+ * (≥ FLOOR_HINT), цветът е като на сигурния под и не са стена, врата, прозорец или таван. Килим или мебел с друг
+ * цвят спират разливането. Връща новата вероятност за под (w × h, 0..1) или null, ако няма какво да се добави.
+ */
+export function growFloor(photo: Pixels, w: number, h: number, floor: Float32Array, others: Float32Array[]): Float32Array | null {
+  const n = w * h;
+  const { width: W, height: H, data } = photo;
+  const Y = new Float32Array(n), Cb = new Float32Array(n), Cr = new Float32Array(n);
+  for (let y = 0; y < h; y++) {
+    const y0 = Math.floor((y * H) / h), y1 = Math.max(y0 + 1, Math.floor(((y + 1) * H) / h));
+    for (let x = 0; x < w; x++) {
+      const x0 = Math.floor((x * W) / w), x1 = Math.max(x0 + 1, Math.floor(((x + 1) * W) / w));
+      let r = 0, g = 0, b = 0, c = 0;
+      for (let yy = y0; yy < y1; yy++)
+        for (let xx = x0; xx < x1; xx++) {
+          const i = (yy * W + xx) * 4;
+          r += data[i]; g += data[i + 1]; b += data[i + 2]; c++;
+        }
+      const k = y * w + x, lum = (0.299 * r + 0.587 * g + 0.114 * b) / c;
+      Y[k] = lum;
+      Cb[k] = (b / c - lum) * 0.564;
+      Cr[k] = (r / c - lum) * 0.713;
+    }
+  }
+  // дребната шарка (фладер, фуги) не бива да спира разливането: цветът се гледа леко размазан
+  const sy = boxBlur(Y, w, h, 1), sb = boxBlur(Cb, w, h, 1), sr = boxBlur(Cr, w, h, 1);
+  const seeds: number[] = [];
+  for (let i = 0; i < n; i++) if (floor[i] >= 0.5) seeds.push(i);
+  if (seeds.length < n * 0.002) return null;
+  const pick = (values: Float32Array, part: number) => {
+    const step = Math.max(1, Math.floor(seeds.length / 4000));
+    const sample: number[] = [];
+    for (let i = 0; i < seeds.length; i += step) sample.push(values[seeds[i]]);
+    sample.sort((p, q) => p - q);
+    return sample[Math.min(sample.length - 1, Math.floor(sample.length * part))];
+  };
+  // границите на цвета на сигурния под: от 3-тия до 97-ия процент, с малко въздух
+  const range = (values: Float32Array, air: number): [number, number] => {
+    const lo = pick(values, 0.03), hi = pick(values, 0.97), pad = Math.max(air, (hi - lo) * 0.25);
+    return [lo - pad, hi + pad];
+  };
+  const [y0, y1] = range(sy, 10), [b0, b1] = range(sb, 4), [r0, r1] = range(sr, 4);
+  const can = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    if (floor[i] >= 0.5) { can[i] = 2; continue; }
+    if (floor[i] < FLOOR_HINT) continue;
+    let other = 0;
+    for (const o of others) if (o[i] > other) other = o[i];
+    if (other >= 0.25) continue;
+    if (sy[i] < y0 || sy[i] > y1 || sb[i] < b0 || sb[i] > b1 || sr[i] < r0 || sr[i] > r1) continue;
+    can[i] = 1;
+  }
+  const queue = Int32Array.from(seeds);
+  const next = new Int32Array(n);
+  let head = 0, tail = 0, added = 0;
+  const visit = (i: number) => {
+    if (can[i] !== 1) return;
+    can[i] = 2;
+    next[tail++] = i;
+    added++;
+  };
+  for (const i of queue) {
+    const x = i % w;
+    if (x > 0) visit(i - 1);
+    if (x < w - 1) visit(i + 1);
+    if (i >= w) visit(i - w);
+    if (i < n - w) visit(i + w);
+  }
+  while (head < tail) {
+    const i = next[head++], x = i % w;
+    if (x > 0) visit(i - 1);
+    if (x < w - 1) visit(i + 1);
+    if (i >= w) visit(i - w);
+    if (i < n - w) visit(i + w);
+  }
+  if (added < n * 0.001) return null;
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i++) out[i] = can[i] === 2 ? Math.max(floor[i], 0.9) : floor[i];
+  return out;
 }
 
 /** Каква част от снимката покрива маската (≥ 50%) */
@@ -227,6 +323,8 @@ export interface LightMap {
 /** Долната граница на средната светлина, с която делим: в тъмна стая новият под остава тъмен, не свети */
 export const MIN_LIGHT = 0.08;
 export const LIGHT_ALBEDO = 0.5;
+/** От колко пъти средната яркост на пода нагоре светлото се брои за отражение (lightMap, spec) */
+export const SPEC_FROM = 1.5;
 /**
  * Стените на своя снимка: средната яркост на старата стена под тази граница значи тъмна снимка (вечер, коридор),
  * а не тъмна стена. Тогава новата стена (и вратата, санитарията пред нея) остава толкова тъмна, колкото е снимката,
@@ -242,7 +340,7 @@ export const WALL_MIN_LIGHT = 0.3;
  *   от дребните разлики се пренасят.
  * tint: цветът на светлината (сива снимка → 1, 1, 1). skip: места, чиято яркост не се брои (покрити предмети).
  */
-export function lightMap(photo: Pixels, mask: ArrayLike<number>, tint: [number, number, number] = [1, 1, 1], skip?: ArrayLike<number>, opts: { edges?: boolean; colour?: boolean; minLight?: number; glow?: ArrayLike<number> } = {}): LightMap {
+export function lightMap(photo: Pixels, mask: ArrayLike<number>, tint: [number, number, number] = [1, 1, 1], skip?: ArrayLike<number>, opts: { edges?: boolean; colour?: boolean; minLight?: number; glow?: ArrayLike<number>; spec?: boolean } = {}): LightMap {
   const { width: W, height: H, data } = photo;
   const [w, h] = fit(W, H, 400);
   const n = w * h;
@@ -350,6 +448,25 @@ export function lightMap(photo: Pixels, mask: ArrayLike<number>, tint: [number, 
   const keep = Math.min(1, Math.max(0.15, 1 - (texture - 0.035) / 0.07));
   const divisor = Math.max(mean, opts.minLight ?? MIN_LIGHT);
   const out = new Uint8ClampedArray(n * 4);
+  // отраженията (прозорец или лампа върху гладък под): много по-светло от средното И по-безцветно от самия под.
+  // Слънчево петно върху матов под пази цвета на пода и не се брои за отражение: то идва от картата на светлината.
+  let shine: Float32Array | null = null;
+  if (opts.spec) {
+    let ar = 0, ag = 0, ab = 0;
+    for (let i = 0; i < n; i++) if (m[i]) { ar += cr[i]; ag += cg[i]; ab += cb[i]; }
+    const sat = (r: number, g: number, b: number) => { const hi = Math.max(r, g, b); return hi > 1e-4 ? (hi - Math.min(r, g, b)) / hi : 0; };
+    const floorSat = sat(ar, ag, ab);
+    const raw = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      if (!m[i]) continue;
+      const excess = ym[i] - SPEC_FROM * Math.max(mean, MIN_LIGHT);
+      if (excess <= 0) continue;
+      // сив или бял под: по цвета не личи, брои се наполовина
+      const pale = floorSat > 0.12 ? Math.min(1, Math.max(0, 1 - sat(cr[i], cg[i], cb[i]) / floorSat) * 1.6) : 0.5;
+      raw[i] = Math.min(1, excess) * pale;
+    }
+    shine = blur3(raw, w, h, 1);
+  }
   for (let i = 0; i < n; i++) {
     const base = Math.max(big[i], 1e-4);
     const near = Math.min(1, Math.max(0, (1 - edge[i]) * 2.4));
@@ -361,7 +478,8 @@ export function lightMap(photo: Pixels, mask: ArrayLike<number>, tint: [number, 
     s *= fine < 1 ? fine ** kFine : 1 + (fine - 1) * keep * keep;
     const v = Math.min(1, (s / divisor) * LIGHT_ALBEDO);
     for (let c = 0; c < 3; c++) out[i * 4 + c] = toSrgb(Math.min(1, v * tint[c] * (colour ? colour[i * 3 + c] : 1)));
-    out[i * 4 + 3] = 255;
+    // в прозрачността: 255 = няма отражение; шейдърът го връща с (1 − a)²
+    out[i * 4 + 3] = shine ? Math.round(255 - 255 * Math.sqrt(Math.min(1, shine[i]))) : 255;
   }
   return { width: w, height: h, data: out, albedo: LIGHT_ALBEDO, mean };
 }

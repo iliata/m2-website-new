@@ -4,12 +4,12 @@
  * Моделът и изпълнителят му (около 24 МБ общо) се свалят едва когато посетителят качи своя снимка.
  * Лицензи: docs/ASSETS.md.
  */
-import { fit, type RawSegmentation } from "./image-ops";
+import { SEG_GROUPS, SEG_GROUP_OF, SEG_SIDE } from "./detect";
+import type { RawSegmentation } from "./image-ops";
 
 export const SEG_BASE = "/visualizer/seg/";
 /** размерът на модела + изпълнителя, за показване на напредъка */
 export const SEG_BYTES = 9_769_665 + 14_848_852;
-const MODEL_SIDE = 512;
 const TIMEOUT_MS = 90_000;
 
 export type SegmentStatus = { stage: "download"; percent: number } | { stage: "run" };
@@ -29,9 +29,10 @@ export function canSegment(): boolean {
 let worker: Worker | null = null;
 let nextId = 1;
 
-/** Размерът, в който моделът вижда снимката: дългата страна 512, двете кратни на 32 */
+/** Размерът, в който моделът вижда снимката: дългата страна SEG_SIDE (по-малка снимка не се уголемява над нея), двете кратни на 32 */
 export function modelSize(width: number, height: number): [number, number] {
-  const [w, h] = fit(width, height, MODEL_SIDE);
+  const k = SEG_SIDE / Math.max(width, height);
+  const [w, h] = [width * k, height * k];
   const round = (v: number) => Math.max(64, Math.round(v / 32) * 32);
   return [round(w), round(h)];
 }
@@ -78,6 +79,6 @@ export function segment(photo: HTMLCanvasElement, onStatus?: (status: SegmentSta
     };
     current.addEventListener("message", onMessage);
     current.addEventListener("error", onError);
-    current.postMessage({ type: "run", id, width: w, height: h, pixels, base: new URL(SEG_BASE, window.location.href).href, total: SEG_BYTES }, [pixels.buffer]);
+    current.postMessage({ type: "run", id, width: w, height: h, pixels, base: new URL(SEG_BASE, window.location.href).href, total: SEG_BYTES, groupOf: SEG_GROUP_OF, groups: SEG_GROUPS }, [pixels.buffer]);
   });
 }

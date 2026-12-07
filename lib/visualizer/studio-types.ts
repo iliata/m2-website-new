@@ -1,6 +1,7 @@
 /**
  * Типовете на визуализатора на цяла стая (под, стени, врата, санитария). Описание: docs/VISUALIZER.md.
  */
+import type { FloorLaying, FloorPattern } from "./plank-layout";
 import type { Mat3, Pt } from "./homography";
 import type { FloorPlanks } from "./types";
 
@@ -67,6 +68,8 @@ export interface StudioMaterial {
   /** размерът за хората: „60 × 120 см“ */
   size?: string;
   planks?: FloorPlanks;
+  /** под на дъски: размерите, фаската, подредбите и гланцът от данните на продукта */
+  laying?: FloorLaying;
   tile?: TileTexture;
   cutout?: Cutout;
 }
@@ -81,6 +84,8 @@ export interface StudioLayer {
   /** под и стени: завъртане на шарката спрямо подразбирането (градуси) и номер на подредбата */
   rotation?: number;
   seed?: number;
+  /** под на дъски: избраната подредба, когато продуктът позволява повече от една */
+  pattern?: FloorPattern;
   /** врата и санитария: къде е в снимката (px) */
   quad?: Corners;
   /** своя снимка: размерът, избран от посетителя (1 = според преценката) */

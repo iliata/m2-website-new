@@ -3,13 +3,14 @@
  * Всичко става в браузъра; снимката не излиза от устройството. Само за браузъра.
  */
 import type { Pt } from "./homography";
-import { coverage, refineMasks, wallObjects, type RoomMasks } from "./image-ops";
+import { roomFromSegmentation, type DetectResult } from "./detect";
+import { coverage, type RawSegmentation, type RoomMasks } from "./image-ops";
 import { packMasks, unpackMasks, type StudioProject } from "./projects";
-import { cameraFor, colorMasks, decodePhoto, loadImage, makeCanvas, ownState, quadMask, seedQuad, type OwnState } from "./studio-scene";
+import { colorMasks, decodePhoto, loadImage, makeCanvas, ownState, quadMask, type OwnState } from "./studio-scene";
 import { canSegment, segment, type SegmentStatus } from "./segment";
 import type { Corners } from "./studio-types";
 
-export type DetectResult = "model" | "modelNoWall" | "color" | "noFloor";
+export type { DetectResult };
 
 /** Оставя браузъра да нарисува съобщението, преди да започне тежка сметка */
 export const breathe = () => new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
@@ -21,26 +22,16 @@ export const breathe = () => new Promise<void>((resolve) => requestAnimationFram
 export async function detectRoom(
   canvas: HTMLCanvasElement, pixels: ImageData, onStatus: (status: SegmentStatus) => void,
 ): Promise<{ own: OwnState; result: DetectResult; ms?: number }> {
+  let raw: (RawSegmentation & { ms: number }) | null = null;
   if (canSegment()) {
     try {
-      const raw = await segment(canvas, onStatus);
-      await breathe();
-      const masks = refineMasks(raw, pixels);
-      if (coverage(masks.floor) >= 0.02) {
-        // лампи, ключове и картини по стената: остават остри отпред или се покриват изцяло, без петна
-        const objects = wallObjects(masks, pixels);
-        const own = ownState(pixels, masks, "model", cameraFor(pixels, masks.floor));
-        own.objects = objects.length;
-        return { own, result: coverage(own.masks.wall) > 0.01 ? "model" : "modelNoWall", ms: raw.ms };
-      }
+      raw = await segment(canvas, onStatus);
     } catch {
       // моделът не тръгна: продължаваме по цвят
     }
   }
   await breathe();
-  const camera = cameraFor(pixels);
-  const masks = colorMasks(pixels, seedQuad(pixels.width, pixels.height), camera);
-  return { own: ownState(pixels, masks, "color", camera), result: coverage(masks.floor) >= 0.02 ? "color" : "noFloor" };
+  return { ...roomFromSegmentation(raw, pixels), ms: raw?.ms };
 }
 
 /** Следата на четката като маска (0..255) с меки краища */

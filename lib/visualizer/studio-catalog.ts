@@ -14,6 +14,7 @@ import { visualizerFloors } from "@/lib/catalog/visualizer";
 import { priceText, variantName } from "@/lib/catalog/query";
 import type { Series, Variant } from "@/lib/catalog/types";
 import { fixturePlace } from "./fixture-place";
+import { floorLaying, plainText } from "./plank-layout";
 import type { Materials, StudioMaterial, Surface } from "./studio-types";
 
 interface Entry {
@@ -88,7 +89,16 @@ export async function studioMaterials(initialMaterial?: string): Promise<Materia
     size: variant.formatLabel ?? undefined,
   });
   const out: Materials = { floor: [], wall: [], door: [], fixture: [] };
-  for (const { series, variant, planks } of floorList) out.floor.push({ ...base(series, variant, variant.images[0]), planks });
+  for (const { series, variant, planks } of floorList) {
+    const laying = floorLaying({
+      format: variant.format, formatLabel: variant.formatLabel, name: variant.name,
+      plankKind: variant.plankKind?.value ?? series.characteristics?.plankKind?.value,
+      layingPattern: variant.visualizer?.layingPattern, gloss: variant.visualizer?.gloss,
+      texts: [series.name, plainText(series.description), ...Object.entries(series.attributes ?? {}).map(([k, v]) => `${k}: ${v}`)],
+      atlas: planks,
+    });
+    out.floor.push({ ...base(series, variant, variant.images[0]), planks, laying });
+  }
   for (const series of all)
     for (const variant of series.variants) {
       const entry = data[variant.id];

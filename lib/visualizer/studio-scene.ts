@@ -296,7 +296,7 @@ const asData = (map: LightMap): MaskData => ({ width: map.width, height: map.hei
 export function ownPlanes(own: OwnState, relight: { floor?: boolean; wall?: boolean } = {}): { planes: ScenePlane[]; faces: WallFace[] } {
   const { pixels, masks, camera } = own;
   const { width: W, height: H } = pixels;
-  if (relight.floor || !own.lights.floor) own.lights.floor = lightMap(pixels, masks.floor, own.tint);
+  if (relight.floor || !own.lights.floor) own.lights.floor = lightMap(pixels, masks.floor, own.tint, undefined, { spec: true });
   if (relight.wall || !own.lights.wall) own.lights.wall = lightMap(pixels, masks.wall, own.tint, masks.smooth, { edges: true, colour: true, minLight: WALL_MIN_LIGHT, glow: masks.glow });
   const scale = (m: Mat3): Mat3 => (own.scale === 1 ? m : [m[0] / own.scale, m[1] / own.scale, m[2] / own.scale, m[3] / own.scale, m[4] / own.scale, m[5] / own.scale, m[6], m[7], m[8]]);
   const planes: ScenePlane[] = [];

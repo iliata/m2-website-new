@@ -135,6 +135,12 @@ plank_flooring_04, wood_floor, wool_boucle, velour_velvet, waffle_pique_cotton (
 | onnxruntime-web 1.31.1 (изпълнява модела) | `ort.wasm.min.mjs`, `ort-wasm-simd-threaded.mjs`, `ort-wasm-simd-threaded.wasm` | 14,9 MB | npm пакет `onnxruntime-web` (Microsoft) | MIT |
 | Работникът | `seg-worker.mjs` | 4 KB | наш (от 2026-12-06 връща и прозорци, завеси и щори: класове 8, 18, 63 и 58 на същия модел; моделът не е сменян) | — |
 
+**2026-12-07, без нов файл:** моделът е същият; снимката вече влиза в него с дълга страна 640 px вместо 512
+(по-точни стени). Пробвани и НЕ добавени в сайта (стоят само в `D:\dev-cache\viz-model\`): EfficientViT-Seg-B2 и
+B3 (същият източник и лиценз, 30,8 и 79,5 MB) и DETR-ResNet-50 panoptic (Xenova, Apache-2.0, COCO, 44,5 MB).
+Сравнението е в `docs/VISUALIZER.md` → „Измерване на разпознаването“. Шестте пробни снимки на стаи
+(`test-photos/`) са само за измерване, не влизат в git и не се показват в сайта.
+
 Промени по модела: изнесен в ONNX (опсет 17) с `scripts/visualizer/export-model.py`; теглата са записани като float16
 (файлът е наполовина), сметките остават във float32. Нищо не е дообучавано.
 

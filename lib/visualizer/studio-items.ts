@@ -2,6 +2,7 @@
  * От избраните продукти към това, което се рисува: за всеки слой — повърхността, матрицата и снимката.
  * Тук са и сметките за мястото на вратата и санитарията (чисти функции, покрити с тестове).
  */
+import { DEFAULT_GLOSS } from "./plank-layout";
 import type { Mat3, Pt } from "./homography";
 import { quadPxToUnit, rotatePlane } from "./room-geometry";
 import type { DrawItem } from "./studio-gl";
@@ -162,7 +163,7 @@ export function buildItems(scene: SceneLike, layers: StudioLayer[], images: Map<
       for (const plane of planes) {
         if (material.planks) {
           const atlas = images.get(material.planks.atlas);
-          if (atlas) items.push({ type: "planks", plane: plane.key, pxToMm: rotatePlane(plane.pxToMm, plane.rotation + (layer.rotation ?? 0), plane.pivot), planks: material.planks, atlas, seed });
+          if (atlas) items.push({ type: "planks", plane: plane.key, pxToMm: rotatePlane(plane.pxToMm, plane.rotation + (layer.rotation ?? 0), plane.pivot), planks: material.planks, atlas, seed, laying: material.laying, pattern: layer.pattern });
         } else if (material.tile) {
           const image = images.get(material.tile.src);
           const t = material.tile;
@@ -171,7 +172,7 @@ export function buildItems(scene: SceneLike, layers: StudioLayer[], images: Map<
           items.push({
             type: "tile", plane: plane.key, pxToMm: rotatePlane(plane.pxToMm, layer.rotation ?? 0, plane.pivot), image,
             widthMm: t.widthMm, heightMm: t.heightMm, texMm, sample: !!t.sample,
-            grout: [toLinear(t.grout[0]), toLinear(t.grout[1]), toLinear(t.grout[2])], groutMm: t.groutMm, seed,
+            grout: [toLinear(t.grout[0]), toLinear(t.grout[1]), toLinear(t.grout[2])], groutMm: t.groutMm, seed, gloss: DEFAULT_GLOSS,
           });
         }
       }

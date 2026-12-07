@@ -106,6 +106,17 @@
 .vz-actions .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .vz-chosen > .vz-note { margin-top: 0.75rem; }
 
+/* ───── четката за поправка: точно под стаята, за да е под ръка и на телефон ───── */
+.vz-brushbar { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; align-items: center; margin-top: 0.9rem; }
+.vz-brushbar[data-active] { background: var(--m2-surface); border: 1px solid var(--m2-line); border-radius: var(--m2-radius-card); padding: 0.7rem 0.8rem; }
+.vz-seg { display: inline-flex; gap: 0.25rem; padding: 0.2rem; border-radius: var(--m2-radius-pill); background: var(--px-sand); }
+.vz-seg .chip[aria-pressed="true"] { background: var(--m2-wine); color: var(--m2-on-dark); border-color: var(--m2-wine); }
+.vz-brushbar .chip:disabled { opacity: 0.45; cursor: not-allowed; }
+.vz-brush-size { flex: 1 1 15rem; margin-top: 0; }
+.vz-brushbar .vz-note { flex-basis: 100%; }
+.vz-ring { position: absolute; aspect-ratio: 1; border-radius: var(--m2-radius-pill); border: 2px solid var(--m2-on-dark); box-shadow: var(--m2-shadow-pin); transform: translate(-50%, -50%); pointer-events: none; }
+.vz-ring[data-erase] { border-style: dashed; }
+
 @media (max-width: 900px) {
   .vz { --vz-stage-max: 46svh; }
   .vz-start, .vz-work { grid-template-columns: minmax(0, 1fr); }

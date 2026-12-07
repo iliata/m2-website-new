@@ -171,18 +171,34 @@ export function StudioStage({ ref, scene, items, split, label, box, onBoxDrag, o
     event.currentTarget.setPointerCapture(event.pointerId);
     const p = toScene(event);
     stroke.current = [p];
+    moveRing(p);
     paint(p, p);
+  };
+  // кръгчето показва колко е голяма четката (при мишка следва показалеца, при пръст се вижда докато се рисува)
+  const ring = useRef<HTMLSpanElement>(null);
+  const moveRing = (p: Pt | null) => {
+    const el = ring.current;
+    if (!el) return;
+    if (!p || !brush) {
+      el.hidden = true;
+      return;
+    }
+    el.hidden = false;
+    el.style.left = `${(p[0] / W) * 100}%`;
+    el.style.top = `${(p[1] / H) * 100}%`;
   };
   const brushMove = (event: ReactPointerEvent<HTMLCanvasElement>) => {
     const points = stroke.current;
+    if (brush) moveRing(toScene(event));
     if (!points) return;
     const p = toScene(event);
     paint(points[points.length - 1], p);
     points.push(p);
   };
-  const brushUp = () => {
+  const brushUp = (event: ReactPointerEvent<HTMLCanvasElement>) => {
     const points = stroke.current;
     stroke.current = null;
+    if (event.pointerType !== "mouse") moveRing(null);
     if (points?.length) onStroke?.(points);
   };
 
@@ -230,7 +246,9 @@ export function StudioStage({ ref, scene, items, split, label, box, onBoxDrag, o
         onPointerMove={brushMove}
         onPointerUp={brushUp}
         onPointerCancel={brushUp}
+        onPointerLeave={() => !stroke.current && moveRing(null)}
       />
+      {brush && <span ref={ring} className="vz-ring" data-erase={brush.erase ? "" : undefined} style={{ width: percent((brush.radius * 2) / W) }} hidden aria-hidden="true" />}
       {split > 0 && <div className="vz-split" style={{ left: percent(split) }} aria-hidden="true" />}
       {corners && (
         <>
