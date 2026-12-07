@@ -315,5 +315,6 @@
   .fx-marquee ul { flex-wrap: wrap; padding-inline: var(--m2-gutter); }
 }
 
-/* Скорост: секциите под първия екран се подреждат и рисуват едва когато наближат екрана. */
-.fx > :nth-child(n+3), .fx ~ footer { content-visibility: auto; contain-intrinsic-size: auto 760px; }
+/* Скорост: секциите под първия екран се подреждат и рисуват едва когато наближат екрана.
+   Долната част не е тук: тя е последна и на телефон е много по-висока от запазеното място, затова краят ѝ излизаше извън страницата. */
+.fx > :nth-child(n+3) { content-visibility: auto; contain-intrinsic-size: auto 760px; }
