@@ -16,7 +16,7 @@ import { site } from "@/content/site";
 import { PhoneIcon, PinIcon } from "./icons";
 
 const FIELD = "input, textarea, select";
-const NO_BAR = ["/vizualizator"];
+const NO_BAR = ["/vizualizator", "/admin"];
 
 export function MobileBar() {
   const pathname = usePathname();

@@ -1,0 +1,152 @@
+/**
+ * Правата като данни (спецификацията §7, ADMIN_PLAN.md §6.3). Менюто и всички проверки на сървъра четат само този
+ * файл. Когато дойде истинският вход, таблицата остава същата; базата я повтаря с RLS (`app.has_role`).
+ */
+import type { Role } from "./types";
+
+export type Permission =
+  | "dashboard.view"
+  | "inquiries.read"
+  | "inquiries.work"
+  | "inquiries.prices"
+  | "inquiries.export"
+  | "audit.read";
+
+const matrix: Record<Permission, readonly Role[]> = {
+  "dashboard.view": ["owner", "sales", "editor"],
+  // запитванията: собственикът всичко, продажбите виждат и обработват, редакторът нищо (§7)
+  "inquiries.read": ["owner", "sales"],
+  "inquiries.work": ["owner", "sales"],
+  // цените, които клиентът е видял: само собственик и продажби (решение 3)
+  "inquiries.prices": ["owner", "sales"],
+  // износ, изтриване, лични данни: само собственикът (§7)
+  "inquiries.export": ["owner"],
+  "audit.read": ["owner"],
+};
+
+export function can(role: Role | null | undefined, permission: Permission): boolean {
+  return !!role && matrix[permission].includes(role);
+}
+
+/** Само за тестовете: цялата таблица */
+export const permissionMatrix = matrix;
+
+/* ───────────────────────── Менюто (спецификацията §4) ───────────────────────── */
+
+export interface NavLeaf {
+  id: string;
+  label: string;
+  href: string;
+  roles: readonly Role[];
+  /** готов ли е екранът; иначе „Предстои“ */
+  built: boolean;
+  /** в кой етап на ADMIN_PLAN.md идва */
+  stage?: string;
+  /** какво ще прави (от таблицата в §4 на спецификацията) */
+  about?: string;
+}
+
+export interface NavSection {
+  id: string;
+  label: string;
+  /** раздел без подраздели води направо */
+  href?: string;
+  roles?: readonly Role[];
+  built?: boolean;
+  children?: NavLeaf[];
+}
+
+const all: readonly Role[] = ["owner", "sales", "editor"];
+const team: readonly Role[] = ["owner", "sales"];
+const owner: readonly Role[] = ["owner"];
+const ownerEditor: readonly Role[] = ["owner", "editor"];
+
+export const nav: NavSection[] = [
+  { id: "nachalo", label: "Начало", href: "/admin", roles: all, built: true },
+  { id: "zapitvania", label: "Запитвания", href: "/admin/zapitvania", roles: team, built: true },
+  {
+    id: "katalog",
+    label: "Каталог",
+    children: [
+      { id: "serii", label: "Серии и варианти", href: "/admin/katalog/serii", roles: all, built: false, stage: "етап 3",
+        about: "Списък по серия: марка, категория, брой варианти, видимост и пропуски. Точен код отваря варианта." },
+      { id: "kategorii", label: "Категории и филтри", href: "/admin/katalog/kategorii", roles: all, built: false, stage: "етап 3",
+        about: "Дървото по Подове, Стени, Врати, Баня, Навън: име, адрес, характеристики за филтрите, подредба." },
+      { id: "tseni", label: "Цени и промоции", href: "/admin/katalog/tseni", roles: all, built: false, stage: "етап 3",
+        about: "Базовата цена идва от Gensoft и е само за четене. Промоционална цена с начало и край." },
+      { id: "kachestvo", label: "Качество", href: "/admin/katalog/kachestvo", roles: all, built: false, stage: "етап 3",
+        about: "Продуктите без цена, снимка, етикет или характеристики. „Поправи следващия“ отваря нужното поле." },
+      { id: "sinhron", label: "Синхрон с Gensoft", href: "/admin/katalog/sinhron", roles: all, built: false, stage: "етап 3 и 5",
+        about: "Последен синхрон, нови, променени и спрени продукти, грешки. Преглед на разликите преди зареждане." },
+    ],
+  },
+  {
+    id: "vizualizator",
+    label: "Визуализатор",
+    children: [
+      { id: "probvane", label: "Продукти за пробване", href: "/admin/vizualizator/produkti", roles: all, built: false, stage: "етап 3",
+        about: "Кои продукти могат да се пробват и защо. „Спри пробването“ действа веднага." },
+      { id: "stai", label: "Примерни стаи", href: "/admin/vizualizator/stai", roles: all, built: false, stage: "етап 5",
+        about: "Проверените снимки на стаи, в които клиентите пробват продуктите." },
+    ],
+  },
+  {
+    id: "sadarzhanie",
+    label: "Съдържание",
+    children: [
+      { id: "nachalna", label: "Начална страница", href: "/admin/sadarzhanie/nachalna", roles: all, built: false, stage: "етап 4",
+        about: "Фиксираните блокове с избор на серии, банер, снимка и текст на бутона. Преглед за телефон и компютър." },
+      { id: "stranitsi", label: "Страници и въпроси", href: "/admin/sadarzhanie/stranitsi", roles: all, built: false, stage: "етап 4",
+        about: "Чернова, преглед, публикуване и връщане на предишна версия." },
+      { id: "blog", label: "Блог", href: "/admin/sadarzhanie/blog", roles: all, built: false, stage: "етап 4",
+        about: "Статии: заглавие, адрес, увод, текст, снимка и полета за Google." },
+      { id: "obekti", label: "Обекти и работно време", href: "/admin/sadarzhanie/obekti", roles: all, built: false, stage: "етап 4",
+        about: "Шоурум, склад и офис: адрес, телефон, седмичен график и изключения за конкретни дати." },
+    ],
+  },
+  {
+    id: "seo",
+    label: "SEO",
+    children: [
+      { id: "adresi", label: "Адреси и пренасочвания", href: "/admin/seo/adresi", roles: ownerEditor, built: false, stage: "етап 4",
+        about: "Таблица „Стар адрес → нова страница“ със статус. Редакторът предлага, собственикът публикува." },
+      { id: "karta", label: "Карта на сайта", href: "/admin/seo/karta", roles: ownerEditor, built: false, stage: "етап 4",
+        about: "Състоянието на картата на сайта: само публичните адреси." },
+    ],
+  },
+  {
+    id: "nastroyki",
+    label: "Настройки",
+    children: [
+      { id: "firma", label: "Фирма и правни текстове", href: "/admin/nastroyki/firma", roles: ownerEditor, built: false, stage: "етап 4",
+        about: "Фирмените факти и правните текстове. Празен факт остава скрит на сайта." },
+      { id: "izvestia", label: "Известия", href: "/admin/nastroyki/izvestia", roles: owner, built: false, stage: "етап 2",
+        about: "Получателите на имейла за ново запитване, по вид запитване (по подразбиране office@m2-bg.com)." },
+      { id: "ekip", label: "Екип", href: "/admin/nastroyki/ekip", roles: owner, built: false, stage: "етап 1 (отложен)",
+        about: "Покана по имейл, роля, спиране на достъп. Идва с истинския вход." },
+      { id: "zhurnal", label: "Журнал", href: "/admin/nastroyki/zhurnal", roles: owner, built: true },
+      { id: "agenti", label: "Агенти и одобрения", href: "/admin/nastroyki/agenti", roles: owner, built: false, stage: "етап 6",
+        about: "Ключ за всеки агент, опашка с предложенията: кой, какво, защо, преди и след. „Одобри“ или „Отхвърли“." },
+    ],
+  },
+];
+
+const leafAllows = (leaf: NavLeaf, role: Role) => leaf.roles.includes(role);
+
+/** Менюто за роля: само разделите и подразделите, до които има достъп */
+export function navFor(role: Role): NavSection[] {
+  const out: NavSection[] = [];
+  for (const s of nav) {
+    if (s.children) {
+      const children = s.children.filter((c) => leafAllows(c, role));
+      if (children.length) out.push({ ...s, children });
+    } else if (s.roles?.includes(role)) out.push(s);
+  }
+  return out;
+}
+
+/** Подраздел по адрес (за страниците „Предстои“) */
+export function leafByHref(href: string): { section: NavSection; leaf: NavLeaf } | null {
+  for (const s of nav) for (const leaf of s.children ?? []) if (leaf.href === href) return { section: s, leaf };
+  return null;
+}

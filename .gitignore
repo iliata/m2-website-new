@@ -12,3 +12,4 @@ graphify-out/cache/
 _backup/
 .next-prod/
 test-photos/
+.admin-local/
