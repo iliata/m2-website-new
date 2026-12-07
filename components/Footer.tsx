@@ -1,43 +1,65 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { ArrowIcon } from "./icons";
-import { sections } from "@/config/sections";
-import { site } from "@/content/site";
+import { ArrowIcon, PhoneIcon, PinIcon } from "./icons";
+import { brands } from "@/content/brands";
+import { footerText as t } from "@/content/footer";
 import { legalLinks } from "@/content/navigation";
+import { site } from "@/content/site";
+import "@/styles/footer.css";
 
-const columns = [
-  { title: "Каталог", links: sections.filter((section) => section.id !== "pro").map((section) => ({ label: section.label, href: section.href })) },
-  { title: "За ремонта", links: [
-    { label: "Помещения", href: "/pomeshtenia" },
-    { label: "Визуализатор", href: "/vizualizator" },
-    { label: "Промоции", href: "/kategorii/promotsii" },
-    { label: "Услуги", href: "/uslugi" },
-    { label: "Блог", href: "/blog" },
-  ] },
-];
-
+/**
+ * Долната част (шести кръг): три входа (визуализатор, помощник, запитване), карта на шоурума с адрес, карта,
+ * работно време и телефон, връзките по колони, марките и правните връзки. Без скрипт и без снимки: бърза е.
+ */
 export function Footer() {
   return (
-    <footer className="m2-footer m-bar-space">
+    <footer className="m2-footer ft m-bar-space">
       <div className="wrap">
-        <div className="m2-footer-grid">
-          <div><Logo /><p>{site.tagline}</p></div>
-          {columns.map(({ title, links }) => (
-            <nav key={title} aria-label={title}><h2>{title}</h2>{links.map(({ label, href }) => <Link prefetch={false} href={href} key={href}>{label}</Link>)}</nav>
+        <nav className="ft-doors" aria-label={t.doorsLabel}>
+          {t.doors.map((d) => (
+            <Link prefetch={false} key={d.id} href={d.href} className="ft-door" data-door={d.id}>
+              <span className="ft-door-copy"><strong>{d.title}</strong><span>{d.text}</span></span>
+              <span className="ft-arrow" aria-hidden="true"><ArrowIcon /></span>
+            </Link>
           ))}
-          <div>
-            <h2>Шоурум София</h2>
-            <address>
-              <Link prefetch={false} href="/shourum">{site.showroom.address} <ArrowIcon /></Link>
-              <a href={site.phone.href}>{site.phone.display}</a>
-              <Link prefetch={false} href="/kontakti">Всички контакти</Link>
-            </address>
+        </nav>
+
+        <div className="ft-main">
+          <section className="ft-card" aria-labelledby="ft-showroom">
+            <p className="ft-label" id="ft-showroom">{t.showroom.label} · {site.showroom.city}</p>
+            <a className="ft-address" href={site.showroom.mapUrl} target="_blank" rel="noopener noreferrer">
+              <PinIcon /> <span>{site.showroom.address}<small>{t.showroom.map}</small></span>
+            </a>
+            <dl className="ft-hours" aria-label={t.showroom.hours}>
+              {site.showroom.hours.map((h) => <div key={h.days}><dt>{h.days}</dt><dd>{h.time}</dd></div>)}
+            </dl>
+            <a className="ft-phone" href={site.phone.href} aria-label={`${t.showroom.phone}: ${site.phone.display}`}><PhoneIcon /> {site.phone.display}</a>
+            <a className="ft-mail" href={`mailto:${site.inquiryEmail.default}`} aria-label={`${t.showroom.mail}: ${site.inquiryEmail.default}`}>{site.inquiryEmail.default}</a>
+            <Link prefetch={false} href={t.showroom.visitHref} className="ft-visit">{t.showroom.visit} <ArrowIcon /></Link>
+          </section>
+
+          <div className="ft-cols">
+            {t.columns.map(({ title, links }) => (
+              <nav key={title} aria-label={title}>
+                <h2 className="ft-label">{title}</h2>
+                <ul>{links.map(({ label, href }) => <li key={href}><Link prefetch={false} href={href}>{label}</Link></li>)}</ul>
+              </nav>
+            ))}
           </div>
         </div>
-        <div className="m2-footer-bottom">
-          <span>© {site.copyrightYear} М2 Флорингс</span>
-          <Link prefetch={false} href="/za-nas">За нас</Link>
-          {legalLinks.map((link) => <Link prefetch={false} key={link.href} href={link.href}>{link.label}</Link>)}
+
+        <div className="ft-brands">
+          <p className="ft-label">{t.brands}</p>
+          <ul>{brands.map((b) => <li key={b}>{b}</li>)}</ul>
+        </div>
+
+        <div className="ft-bottom">
+          <Logo className="ft-logo" />
+          <p className="ft-tagline">{site.tagline}</p>
+          <div className="ft-legal">
+            <span>© {site.copyrightYear} {site.name}</span>
+            {legalLinks.map((link) => <Link prefetch={false} key={link.href} href={link.href}>{link.label}</Link>)}
+          </div>
         </div>
       </div>
     </footer>

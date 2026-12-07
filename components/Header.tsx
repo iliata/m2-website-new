@@ -22,6 +22,9 @@ import { SearchDialog } from "./SearchDialog";
 
 const CLOSE_DELAY = 160;
 
+/** „За професионалисти“ не е в лентата (решение на собственика, 2026-12-07); страницата остава и се стига от долната част. */
+const barSections = sections.filter((s) => s.id !== "pro");
+
 export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
   const pathname = usePathname();
   const [searchOpen, setSearchOpen] = useState(false);
@@ -98,7 +101,7 @@ export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
         <div className="hx-bar">
           <Logo className="hx-logo" />
           <nav className="hx-nav" aria-label={menuText.nav}>
-            {sections.map((s) => (
+            {barSections.map((s) => (
               <button
                 key={s.id}
                 type="button"
@@ -110,7 +113,7 @@ export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
                 onFocus={() => show(s.id)}
                 onClick={() => setOpen((v) => (v === s.id ? null : s.id))}
               >
-                {s.id === "pro" ? menuText.proShort : s.label}
+                {s.label}
               </button>
             ))}
             <span className="hx-sep" aria-hidden="true" />
@@ -173,7 +176,7 @@ export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
           <button type="button" className="hx-ic" aria-label={menuText.close} onClick={() => menu.current?.close()}><CloseIcon /></button>
         </div>
         <nav className="hx-mobile-nav" aria-label={menuText.nav}>
-          {sections.map((s, i) => {
+          {barSections.map((s, i) => {
             const p = menuPanels[s.id];
             const on = mobileSection === s.id;
             return (

@@ -1,0 +1,69 @@
+/* Шести кръг: долната част на сайта (components/Footer.tsx). Само токени. */
+.m2-footer.ft { --ft-line: color-mix(in srgb, var(--m2-on-dark) 14%, transparent); --ft-soft: color-mix(in srgb, var(--m2-on-dark) 7%, transparent); --ft-muted: color-mix(in srgb, var(--m2-on-dark) 68%, transparent); background: var(--px-night); color: var(--m2-on-dark); padding-block: clamp(2.2rem, 5vw, 4.5rem) 1.25rem; }
+.ft a, .ft a:hover { text-decoration: none; }
+.ft a:focus-visible { outline: 2px solid var(--m2-on-dark); outline-offset: 3px; }
+.ft-label { color: var(--px-clay); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; text-transform: none; }
+
+/* Три входа */
+.ft-doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.6rem, 1.2vw, 1rem); }
+.ft-door { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; min-height: clamp(7.5rem, 11vw, 10.5rem); padding: clamp(1.1rem, 2vw, 1.7rem); border-radius: var(--px-radius-lg); background: var(--ft-soft); border: 1px solid var(--ft-line); transition: background-color var(--px-mid) var(--px-ease), transform var(--px-mid) var(--px-ease-out); }
+.ft-door[data-door="try"] { background: var(--m2-wine); border-color: var(--m2-wine); }
+.ft-door:hover { background: color-mix(in srgb, var(--m2-on-dark) 13%, transparent); transform: translateY(-3px); }
+.ft-door[data-door="try"]:hover { background: var(--m2-wine-hover); }
+.ft-door-copy { display: grid; gap: 0.4rem; }
+.ft-door strong { font-family: var(--m2-display); font-size: clamp(1.3rem, 2vw, 1.85rem); font-weight: 500; letter-spacing: var(--px-track); line-height: 1.05; }
+.ft-door-copy > span { max-width: 30ch; color: var(--ft-muted); font-size: 0.92rem; line-height: 1.45; }
+.ft-door[data-door="try"] .ft-door-copy > span { color: color-mix(in srgb, var(--m2-on-dark) 86%, transparent); }
+.ft-arrow { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--m2-on-dark); color: var(--px-night); transition: transform var(--px-mid) var(--px-ease-out); }
+.ft-arrow svg { width: 17px; height: 17px; }
+.ft-door:hover .ft-arrow { transform: rotate(-45deg); }
+
+/* Шоурумът и колоните */
+.ft-main { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.6fr); gap: clamp(1.5rem, 5vw, 5rem); margin-top: clamp(1.8rem, 4vw, 3.5rem); align-items: start; }
+.ft-card { display: grid; justify-items: start; gap: 1rem; padding: clamp(1.3rem, 2.4vw, 2rem); border-radius: var(--px-radius-lg); background: var(--m2-ivory); color: var(--m2-fg); }
+.ft-card .ft-label { color: var(--m2-wine); }
+.ft-card a:focus-visible { outline-color: var(--m2-wine); }
+.ft-address { display: flex; gap: 0.6rem; align-items: flex-start; font-family: var(--m2-display); font-size: clamp(1.25rem, 1.8vw, 1.6rem); font-weight: 500; letter-spacing: var(--px-track); line-height: 1.15; }
+.ft-address svg { flex: none; width: 20px; height: 20px; margin-top: 0.2em; color: var(--m2-wine); }
+.ft-address small { display: block; margin-top: 0.35rem; font-family: var(--m2-font-sans); font-size: 0.86rem; font-weight: 500; letter-spacing: 0; color: var(--m2-wine); text-decoration: underline; text-underline-offset: 3px; }
+.ft-hours { width: 100%; display: grid; border-top: 1px solid var(--m2-border); }
+.ft-hours > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.6rem; border-bottom: 1px solid var(--m2-border); font-size: 0.94rem; }
+.ft-hours dt { font-weight: 600; }
+.ft-hours dd { color: var(--m2-fg-secondary); font-variant-numeric: tabular-nums; }
+.ft-phone { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; font-family: var(--m2-display); font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 500; letter-spacing: var(--px-track); font-variant-numeric: tabular-nums; }
+.ft-phone svg { width: 20px; height: 20px; color: var(--m2-wine); }
+.ft-phone:hover, .ft-mail:hover { color: var(--m2-wine); }
+.ft-mail { display: inline-flex; align-items: center; min-height: 44px; margin-top: -0.9rem; color: var(--m2-fg-secondary); font-size: 0.94rem; }
+.ft-visit { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 46px; padding-inline: 1.2rem; border-radius: 999px; background: var(--m2-wine); color: var(--m2-on-dark); font-size: 0.94rem; font-weight: 500; transition: background-color var(--px-fast) ease; }
+.ft-visit:hover { background: var(--m2-wine-hover); }
+.ft-visit svg { width: 17px; height: 17px; transition: transform var(--px-mid) var(--px-ease-out); }
+.ft-visit:hover svg { transform: translateX(3px); }
+
+.ft-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; padding-top: clamp(0.4rem, 2vw, 2rem); }
+.ft-cols h2 { margin-bottom: 0.7rem; }
+.ft-cols ul { display: grid; justify-items: start; }
+.ft-cols a { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(1rem, 1.25vw, 1.15rem); color: var(--m2-on-dark); background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.55rem) / 0 1px no-repeat; transition: background-size var(--px-mid) var(--px-ease-out); }
+.ft-cols a:hover { background-size: 100% 1px; }
+
+/* Марките */
+.ft-brands { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.6fr); gap: 0.8rem clamp(1.5rem, 5vw, 5rem); align-items: baseline; margin-top: clamp(1.8rem, 4vw, 3.2rem); padding-block: clamp(1.2rem, 2.4vw, 2rem); border-block: 1px solid var(--ft-line); }
+.ft-brands ul { display: flex; flex-wrap: wrap; gap: 0.35rem clamp(0.9rem, 1.8vw, 1.7rem); }
+.ft-brands li { font-family: var(--m2-display); font-size: clamp(1.05rem, 1.7vw, 1.5rem); font-weight: 500; letter-spacing: var(--px-track); color: var(--ft-muted); }
+
+/* Най-долу */
+.ft-bottom { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.8rem clamp(1.2rem, 3vw, 2.5rem); align-items: center; padding-top: 1.1rem; }
+.ft-tagline { max-width: 56ch; color: var(--ft-muted); font-size: 0.86rem; line-height: 1.45; }
+.ft-legal { display: flex; flex-wrap: wrap; gap: 0 1.25rem; align-items: center; font-size: 0.82rem; color: var(--ft-muted); }
+.ft-legal a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ft-muted); }
+.ft-legal a:hover { color: var(--m2-on-dark); }
+
+@media (width < 900px) {
+  .ft-doors, .ft-main, .ft-brands { grid-template-columns: minmax(0, 1fr); }
+  .ft-door { min-height: 0; align-items: center; }
+  .ft-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1rem; }
+  .ft-bottom { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ft-door, .ft-arrow, .ft-visit svg, .ft-cols a { transition: none; }
+  .ft-door:hover { transform: none; }
+}
