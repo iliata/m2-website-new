@@ -18,6 +18,9 @@ import type {
   StaffUser,
 } from "../types";
 
+import type { PublishedSiteData, SiteSeriesFields } from "@/lib/catalog/site-fields";
+import type { BrandRestriction, PromotionRecord, SeriesSiteRecord, TryStop } from "../catalog/types";
+
 /** Кой прави промяната (за журнала) */
 export interface Actor {
   kind: "staff" | "agent" | "system";
@@ -133,6 +136,60 @@ export interface AuditRepository {
   list(query: AuditQuery): Promise<{ rows: AuditEntry[]; total: number }>;
 }
 
+/* ───────────────────────── Каталог: полетата на сайта ───────────────────────── */
+
+export type SiteChangeResult =
+  | { ok: true; record: SeriesSiteRecord }
+  /** записът е сменен от друг служител: връща се сегашното състояние (null = още няма запис) */
+  | { ok: false; reason: "conflict"; current: SeriesSiteRecord | null }
+  | { ok: false; reason: "no_draft" };
+
+/** Една серия в редакция на едро: проверените полета, които се сменят (lib/admin/catalog/bulk.ts) */
+export interface BulkChange {
+  key: string;
+  codes: string[];
+  patch: Partial<SiteSeriesFields>;
+}
+
+export type PromotionResult =
+  | { ok: true; promotion: PromotionRecord }
+  /** периодът се застъпва със съществуваща промоция на същия вариант */
+  | { ok: false; reason: "overlap"; with: PromotionRecord }
+  | { ok: false; reason: "not_found" };
+
+/**
+ * Полетата на сайта стоят отделно от данните на продуктите. Хранилището не може да пише код, име, размер, базова
+ * цена, единица или снимки: такива методи няма. В базата същото пази разделението на таблиците (`*_site` срещу
+ * `upstream_*`, ADMIN_PLAN §4.2).
+ */
+export interface CatalogSiteRepository {
+  records(): Promise<SeriesSiteRecord[]>;
+  /** записът на серията: по id или по кода на някой неин вариант */
+  recordFor(seriesId: string, codes: string[]): Promise<SeriesSiteRecord | null>;
+  /** записва чернова; успява само при очакваната версия (0 = още няма запис) */
+  saveDraft(seriesId: string, codes: string[], expectedVersion: number, fields: SiteSeriesFields, actor: Actor): Promise<SiteChangeResult>;
+  /** черновата става публикувана и излиза в публикувания образ */
+  publish(seriesId: string, codes: string[], expectedVersion: number, actor: Actor): Promise<SiteChangeResult>;
+  discardDraft(seriesId: string, codes: string[], expectedVersion: number, actor: Actor): Promise<SiteChangeResult>;
+  /** редакция на едро: прилага се и се публикува наведнъж; връща броя на сменените серии */
+  bulkPublish(changes: BulkChange[], actor: Actor, batchId: string): Promise<number>;
+
+  promotions(): Promise<PromotionRecord[]>;
+  /** атомарно: отказва, ако периодът се застъпва с друга неспряна промоция на същия код */
+  addPromotion(p: Omit<PromotionRecord, "id" | "createdAt" | "createdBy" | "stoppedAt" | "stoppedBy">, actor: Actor): Promise<PromotionResult>;
+  stopPromotion(id: string, actor: Actor): Promise<PromotionResult>;
+
+  tryStops(): Promise<TryStop[]>;
+  stopTry(code: string, reason: string, actor: Actor): Promise<void>;
+  resumeTry(code: string, actor: Actor): Promise<void>;
+  brandRestrictions(): Promise<BrandRestriction[]>;
+  restrictBrand(brand: string, reason: string, actor: Actor): Promise<void>;
+  liftBrand(brand: string, actor: Actor): Promise<void>;
+
+  /** публикуваното, както го чете публичният сайт (без чернови) */
+  published(): Promise<PublishedSiteData>;
+}
+
 export interface AdminStore {
   /** "local" (файл на диска) или "supabase" */
   kind: string;
@@ -140,4 +197,5 @@ export interface AdminStore {
   inquiries: InquiryRepository;
   tasks: TaskRepository;
   audit: AuditRepository;
+  catalog: CatalogSiteRepository;
 }

@@ -10,7 +10,12 @@ export type Permission =
   | "inquiries.work"
   | "inquiries.prices"
   | "inquiries.export"
-  | "audit.read";
+  | "audit.read"
+  | "catalog.read"
+  | "catalog.edit"
+  | "promotions.manage"
+  | "visualizer.stop"
+  | "visualizer.brand";
 
 const matrix: Record<Permission, readonly Role[]> = {
   "dashboard.view": ["owner", "sales", "editor"],
@@ -22,6 +27,14 @@ const matrix: Record<Permission, readonly Role[]> = {
   // износ, изтриване, лични данни: само собственикът (§7)
   "inquiries.export": ["owner"],
   "audit.read": ["owner"],
+  // каталогът: всички четат; продукти, снимки, текстове и филтри се редактират и публикуват от собственика и редактора (§7)
+  "catalog.read": ["owner", "sales", "editor"],
+  "catalog.edit": ["owner", "editor"],
+  // промоциите: само собственикът; редакторът и продажбите четат (§7)
+  "promotions.manage": ["owner"],
+  // визуализаторът: редакторът спира и връща пробването; ограничението на марка се маха само от собственика (§5)
+  "visualizer.stop": ["owner", "editor"],
+  "visualizer.brand": ["owner"],
 };
 
 export function can(role: Role | null | undefined, permission: Permission): boolean {
@@ -68,13 +81,13 @@ export const nav: NavSection[] = [
     id: "katalog",
     label: "Каталог",
     children: [
-      { id: "serii", label: "Серии и варианти", href: "/admin/katalog/serii", roles: all, built: false, stage: "етап 3",
+      { id: "serii", label: "Серии и варианти", href: "/admin/katalog/serii", roles: all, built: true, stage: "етап 3",
         about: "Списък по серия: марка, категория, брой варианти, видимост и пропуски. Точен код отваря варианта." },
       { id: "kategorii", label: "Категории и филтри", href: "/admin/katalog/kategorii", roles: all, built: false, stage: "етап 3",
         about: "Дървото по Подове, Стени, Врати, Баня, Навън: име, адрес, характеристики за филтрите, подредба." },
-      { id: "tseni", label: "Цени и промоции", href: "/admin/katalog/tseni", roles: all, built: false, stage: "етап 3",
+      { id: "tseni", label: "Цени и промоции", href: "/admin/katalog/tseni", roles: all, built: true, stage: "етап 3",
         about: "Базовата цена идва от Gensoft и е само за четене. Промоционална цена с начало и край." },
-      { id: "kachestvo", label: "Качество", href: "/admin/katalog/kachestvo", roles: all, built: false, stage: "етап 3",
+      { id: "kachestvo", label: "Качество", href: "/admin/katalog/kachestvo", roles: all, built: true, stage: "етап 3",
         about: "Продуктите без цена, снимка, етикет или характеристики. „Поправи следващия“ отваря нужното поле." },
       { id: "sinhron", label: "Синхрон с Gensoft", href: "/admin/katalog/sinhron", roles: all, built: false, stage: "етап 3 и 5",
         about: "Последен синхрон, нови, променени и спрени продукти, грешки. Преглед на разликите преди зареждане." },
@@ -84,7 +97,7 @@ export const nav: NavSection[] = [
     id: "vizualizator",
     label: "Визуализатор",
     children: [
-      { id: "probvane", label: "Продукти за пробване", href: "/admin/vizualizator/produkti", roles: all, built: false, stage: "етап 3",
+      { id: "probvane", label: "Продукти за пробване", href: "/admin/vizualizator/produkti", roles: all, built: true, stage: "етап 3",
         about: "Кои продукти могат да се пробват и защо. „Спри пробването“ действа веднага." },
       { id: "stai", label: "Примерни стаи", href: "/admin/vizualizator/stai", roles: all, built: false, stage: "етап 5",
         about: "Проверените снимки на стаи, в които клиентите пробват продуктите." },

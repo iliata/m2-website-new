@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { RetryButton } from "@/components/admin/RetryButton";
 import { adminText } from "@/content/admin";
+import { catalogAdminText, problemLabel } from "@/content/admin-catalog";
+import { PROBLEM_KINDS, listHref as catalogHref, problemCounts } from "@/lib/admin/catalog/rows";
+import { loadCatalog } from "@/lib/admin/catalog/view";
 import { isLateUnclaimed, showDay, sofiaDay } from "@/lib/admin/dates";
 import { requirePage } from "@/lib/admin/guard";
 import { listHref } from "@/lib/admin/inquiries/params";
@@ -50,6 +53,53 @@ function Later({ title, text }: { title: string; text: string }) {
   );
 }
 
+/** Броячите за качество: същите редове и същото смятане като на екрана „Качество“ и в списъка, който отварят */
+async function Quality({ store }: { store: AdminStore }) {
+  const q = catalogAdminText.dashboard;
+  let counts: ReturnType<typeof problemCounts> | null = null;
+  let drafts = 0;
+  try {
+    const { rows } = await loadCatalog(store);
+    counts = problemCounts(rows);
+    drafts = rows.filter((r) => r.hasDraft).length;
+  } catch {
+    counts = null;
+  }
+  return (
+    <section className="ad-card" aria-labelledby="quality-title" data-quality>
+      <h2 id="quality-title" className="ad-h2">
+        <Link href="/admin/katalog/kachestvo">{q.quality}</Link>
+      </h2>
+      {counts ? (
+        <>
+          <p className="ad-muted">{q.qualityLead}</p>
+          <ul className="ad-quality-row">
+            {PROBLEM_KINDS.map((k) => (
+              <li key={k}>
+                <Link href={catalogHref({ problem: k })} className="ad-stat" data-kind={k} data-count={counts[k]}>
+                  <span className="ad-stat-label">{problemLabel[k]}</span>
+                  <span className="ad-stat-num">{counts[k]}</span>
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href={catalogHref({ chernova: true })} className="ad-stat" data-kind="drafts" data-count={drafts}>
+                <span className="ad-stat-label">{q.drafts}</span>
+                <span className="ad-stat-num">{drafts}</span>
+              </Link>
+            </li>
+          </ul>
+        </>
+      ) : (
+        <>
+          <p className="ad-stat-fail">{t.failed}</p>
+          <RetryButton label={t.retry} />
+        </>
+      )}
+    </section>
+  );
+}
+
 async function unclaimed(store: AdminStore, now: Date): Promise<Count> {
   return safe(async () => {
     const { rows, total } = await store.inquiries.list({ status: "new", assignee: "none", today: sofiaDay(now), now: now.toISOString(), limit: 1000 });
@@ -92,8 +142,8 @@ export default async function Dashboard() {
       <>
         {header}
         <p className="ad-lead">{t.editorLead}</p>
+        <Quality store={store} />
         <div className="ad-later-grid">
-          <Later title={t.quality} text={t.qualityText} />
           <Later title={t.publications} text={t.publicationsText} />
         </div>
       </>
@@ -152,9 +202,9 @@ export default async function Dashboard() {
         </section>
       )}
 
+      {isOwner && <Quality store={store} />}
       {isOwner && (
         <div className="ad-later-grid">
-          <Later title={t.quality} text={t.qualityText} />
           <Later title={t.proposals} text={t.proposalsText} />
         </div>
       )}

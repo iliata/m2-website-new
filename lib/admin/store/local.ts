@@ -25,7 +25,10 @@ import type {
   InquiryTask,
   StaffUser,
 } from "../types";
-import type { Actor, AdminStore, AuditQuery, ChangeResult, ClaimResult, InquiryChange, TaskQuery } from "./types";
+import { emptySiteData, promoState, sofiaToday, type PublishedSiteData, type SiteSeriesFields } from "@/lib/catalog/site-fields";
+import { mergeFields } from "../catalog/fields";
+import type { BrandRestriction, PromotionRecord, SeriesSiteRecord, TryStop } from "../catalog/types";
+import type { Actor, AdminStore, AuditQuery, BulkChange, ChangeResult, ClaimResult, InquiryChange, PromotionResult, SiteChangeResult, TaskQuery } from "./types";
 
 export interface LocalData {
   format: 1;
@@ -39,6 +42,11 @@ export interface LocalData {
   audit: AuditEntry[];
   /** последният номер на запитване (Z-2026-000123) */
   lastNumber: number;
+  /** полетата на сайта по серия (`series_site`, `variant_site`) */
+  seriesSite: SeriesSiteRecord[];
+  promotions: PromotionRecord[];
+  tryStops: TryStop[];
+  brandRestrictions: BrandRestriction[];
 }
 
 export const emptyData = (): LocalData => ({
@@ -52,9 +60,15 @@ export const emptyData = (): LocalData => ({
   tasks: [],
   audit: [],
   lastNumber: 0,
+  seriesSite: [],
+  promotions: [],
+  tryStops: [],
+  brandRestrictions: [],
 });
 
 export const defaultStoreFile = () => process.env.ADMIN_LOCAL_STORE || path.join(process.cwd(), ".admin-local", "store.json");
+/** публикуваният образ за публичния сайт: до хранилището (lib/catalog/site-source.ts го чете) */
+export const publishedFileFor = (storeFile: string) => path.join(path.dirname(storeFile), "site-published.json");
 
 /* ───────────────────────── Заключване и запис ───────────────────────── */
 
@@ -166,6 +180,47 @@ function applyTask(data: LocalData, inquiryId: string, op: InquiryChange["task"]
   audit(data, actor, { action: "insert", entity: "inquiry_task", entityId: task.id, before: null, after: pick(task, ["inquiryId", "assigneeId", "dueOn"]), meta: null }, at);
 }
 
+/* ───────────────────────── Каталог: полетата на сайта ───────────────────────── */
+
+const clean = (f: SiteSeriesFields): SiteSeriesFields => JSON.parse(JSON.stringify(f)) as SiteSeriesFields;
+const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+
+/** само сменените полета, за журнала: преди и след */
+function changedFields(before: SiteSeriesFields, after: SiteSeriesFields) {
+  const keys = [...new Set([...Object.keys(before), ...Object.keys(after)])].filter(
+    (k) => !same((before as Record<string, unknown>)[k], (after as Record<string, unknown>)[k]),
+  );
+  return { before: pick(before, keys), after: pick(after, keys), keys };
+}
+
+function findRecord(data: LocalData, seriesId: string, codes: string[]): SeriesSiteRecord | undefined {
+  return data.seriesSite.find((r) => r.key === seriesId) ?? data.seriesSite.find((r) => r.codes.some((c) => codes.includes(c)));
+}
+
+export function publishedOf(data: LocalData): PublishedSiteData {
+  const out = emptySiteData();
+  for (const r of data.seriesSite) if (Object.keys(r.published).length) out.series[r.key] = { codes: r.codes, fields: r.published };
+  out.promotions = data.promotions.map(({ id, code, price, startsOn, endsOn, stoppedAt }) => ({ id, code, price, startsOn, endsOn, stoppedAt }));
+  for (const s of data.tryStops) out.tryStops[s.code] = s.reason;
+  for (const b of data.brandRestrictions) out.restrictedBrands[b.brand] = b.reason;
+  return out;
+}
+
+async function writePublished(storeFile: string, data: LocalData): Promise<void> {
+  const file = publishedFileFor(storeFile);
+  const tmp = `${file}.${process.pid}.${randomUUID()}.tmp`;
+  await writeFile(tmp, JSON.stringify(publishedOf(data)), "utf8");
+  for (let i = 0; ; i++) {
+    try {
+      await rename(tmp, file);
+      return;
+    } catch (err) {
+      if (i > 20) throw err;
+      await sleep(15);
+    }
+  }
+}
+
 /* ───────────────────────── Хранилището ───────────────────────── */
 
 export interface LocalStore extends AdminStore {
@@ -186,12 +241,49 @@ export function createLocalStore(file: string = defaultStoreFile(), clock: () =>
       await writeData(file, data);
       return out;
     });
+  /** промяна, която засяга публичния сайт: след записа се обновява и публикуваният образ */
+  const mutatePublic = <T>(fn: (data: LocalData, at: string) => T | Promise<T>): Promise<T> =>
+    serialized(file, async () => {
+      const data = await readData(file);
+      const at = clock().toISOString();
+      const out = await fn(data, at);
+      await writeData(file, data);
+      await writePublished(file, data);
+      return out;
+    });
+  const siteChange = (
+    seriesId: string,
+    codes: string[],
+    expectedVersion: number,
+    actor: Actor,
+    change: (rec: SeriesSiteRecord, data: LocalData, at: string) => SiteChangeResult | void,
+    publishes: boolean,
+  ) =>
+    (publishes ? mutatePublic : mutate)<SiteChangeResult>((data, at) => {
+      const found = findRecord(data, seriesId, codes);
+      if ((found?.version ?? 0) !== expectedVersion) return { ok: false, reason: "conflict", current: found ? { ...found } : null };
+      const rec: SeriesSiteRecord =
+        found ?? { key: seriesId, codes, published: {}, draft: null, version: 0, updatedAt: at, updatedBy: actor.id, publishedAt: null, publishedBy: null };
+      const refused = change(rec, data, at);
+      if (refused) return refused;
+      if (!found) data.seriesSite.push(rec);
+      // кодовете се опресняват: след прегрупиране записът следва вариантите си
+      rec.codes = [...new Set(codes)];
+      rec.version += 1;
+      rec.updatedAt = at;
+      rec.updatedBy = actor.id;
+      return { ok: true, record: { ...rec } };
+    });
 
   return {
     kind: "local",
     file,
     read,
-    replace: (data) => serialized(file, () => writeData(file, data)),
+    replace: (data) =>
+      serialized(file, async () => {
+        await writeData(file, data);
+        await writePublished(file, { ...emptyData(), ...data });
+      }),
 
     staff: {
       async list() {
@@ -279,6 +371,128 @@ export function createLocalStore(file: string = defaultStoreFile(), clock: () =>
       async list(q: TaskQuery) {
         maybeFail("tasks");
         return selectTasks((await read()).tasks, q);
+      },
+    },
+
+    catalog: {
+      async records() {
+        maybeFail("catalog");
+        return (await read()).seriesSite;
+      },
+      async recordFor(seriesId, codes) {
+        return findRecord(await read(), seriesId, codes) ?? null;
+      },
+      saveDraft: (seriesId, codes, expectedVersion, fields, actor) =>
+        siteChange(seriesId, codes, expectedVersion, actor, (rec, data, at) => {
+          const next = clean(fields);
+          const diff = changedFields(rec.draft ?? rec.published, next);
+          // чернова, която е същата като публикуваното, не е чернова
+          rec.draft = same(next, rec.published) ? null : next;
+          audit(data, actor, { action: "update", entity: "series_site", entityId: rec.key, before: diff.before, after: diff.after, meta: { op: "draft" } }, at);
+        }, false),
+      publish: (seriesId, codes, expectedVersion, actor) =>
+        siteChange(seriesId, codes, expectedVersion, actor, (rec, data, at) => {
+          if (!rec.draft) return { ok: false, reason: "no_draft" };
+          const diff = changedFields(rec.published, rec.draft);
+          rec.published = rec.draft;
+          rec.draft = null;
+          rec.publishedAt = at;
+          rec.publishedBy = actor.id;
+          audit(data, actor, { action: "update", entity: "series_site", entityId: rec.key, before: diff.before, after: diff.after, meta: { op: "publish" } }, at);
+        }, true),
+      discardDraft: (seriesId, codes, expectedVersion, actor) =>
+        siteChange(seriesId, codes, expectedVersion, actor, (rec, data, at) => {
+          if (!rec.draft) return { ok: false, reason: "no_draft" };
+          const diff = changedFields(rec.draft, rec.published);
+          rec.draft = null;
+          audit(data, actor, { action: "update", entity: "series_site", entityId: rec.key, before: diff.before, after: diff.after, meta: { op: "discard_draft" } }, at);
+        }, false),
+      bulkPublish: (changes, actor, batchId) =>
+        mutatePublic((data, at) => {
+          let changed = 0;
+          for (const c of changes as BulkChange[]) {
+            const found = findRecord(data, c.key, c.codes);
+            const before = found?.published ?? {};
+            const next = mergeFields(before, c.patch);
+            const diff = changedFields(before, next);
+            if (!diff.keys.length) continue;
+            const rec: SeriesSiteRecord =
+              found ?? { key: c.key, codes: c.codes, published: {}, draft: null, version: 0, updatedAt: at, updatedBy: actor.id, publishedAt: null, publishedBy: null };
+            if (!found) data.seriesSite.push(rec);
+            rec.published = next;
+            // чернова в ход получава същата промяна, за да не я върне при публикуване
+            if (rec.draft) rec.draft = mergeFields(rec.draft, c.patch);
+            rec.codes = c.codes;
+            rec.version += 1;
+            rec.updatedAt = rec.publishedAt = at;
+            rec.updatedBy = rec.publishedBy = actor.id;
+            audit(data, actor, { action: "update", entity: "series_site", entityId: rec.key, before: diff.before, after: diff.after, meta: { op: "bulk", batch: batchId } }, at);
+            changed++;
+          }
+          return changed;
+        }),
+
+      async promotions() {
+        maybeFail("catalog");
+        return (await read()).promotions;
+      },
+      addPromotion: (p, actor) =>
+        mutatePublic<PromotionResult>((data, at) => {
+          const today = sofiaToday(new Date(at));
+          const clash = data.promotions.find(
+            (x) => x.code === p.code && promoState(x, today) !== "finished" && x.startsOn <= p.endsOn && p.startsOn <= x.endsOn,
+          );
+          if (clash) return { ok: false, reason: "overlap", with: { ...clash } };
+          const promotion: PromotionRecord = { ...p, id: randomUUID(), createdAt: at, createdBy: actor.id, stoppedAt: null, stoppedBy: null };
+          data.promotions.push(promotion);
+          audit(data, actor, { action: "insert", entity: "promotion", entityId: promotion.id, before: null, after: pick(promotion, ["code", "price", "startsOn", "endsOn", "baseAmount"]), meta: null }, at);
+          return { ok: true, promotion };
+        }),
+      stopPromotion: (id, actor) =>
+        mutatePublic<PromotionResult>((data, at) => {
+          const promotion = data.promotions.find((x) => x.id === id);
+          if (!promotion || promotion.stoppedAt) return { ok: false, reason: "not_found" };
+          promotion.stoppedAt = at;
+          promotion.stoppedBy = actor.id;
+          audit(data, actor, { action: "update", entity: "promotion", entityId: id, before: { code: promotion.code, stoppedAt: null }, after: { code: promotion.code, stoppedAt: at }, meta: { op: "stop_early" } }, at);
+          return { ok: true, promotion: { ...promotion } };
+        }),
+
+      async tryStops() {
+        return (await read()).tryStops;
+      },
+      stopTry: (code, reason, actor) =>
+        mutatePublic((data, at) => {
+          if (data.tryStops.some((s) => s.code === code)) return;
+          data.tryStops.push({ code, reason, at, by: actor.id });
+          audit(data, actor, { action: "insert", entity: "try_stop", entityId: code, before: { stopped: false }, after: { stopped: true, reason }, meta: null }, at);
+        }),
+      resumeTry: (code, actor) =>
+        mutatePublic((data, at) => {
+          const stop = data.tryStops.find((s) => s.code === code);
+          if (!stop) return;
+          data.tryStops = data.tryStops.filter((s) => s.code !== code);
+          audit(data, actor, { action: "delete", entity: "try_stop", entityId: code, before: { stopped: true, reason: stop.reason }, after: { stopped: false }, meta: null }, at);
+        }),
+      async brandRestrictions() {
+        return (await read()).brandRestrictions;
+      },
+      restrictBrand: (brand, reason, actor) =>
+        mutatePublic((data, at) => {
+          if (data.brandRestrictions.some((b) => b.brand === brand)) return;
+          data.brandRestrictions.push({ brand, reason, at, by: actor.id });
+          audit(data, actor, { action: "insert", entity: "brand_restriction", entityId: brand, before: { restricted: false }, after: { restricted: true, reason }, meta: null }, at);
+        }),
+      liftBrand: (brand, actor) =>
+        mutatePublic((data, at) => {
+          const found = data.brandRestrictions.find((b) => b.brand === brand);
+          if (!found) return;
+          data.brandRestrictions = data.brandRestrictions.filter((b) => b.brand !== brand);
+          audit(data, actor, { action: "delete", entity: "brand_restriction", entityId: brand, before: { restricted: true, reason: found.reason }, after: { restricted: false }, meta: null }, at);
+        }),
+
+      async published() {
+        return publishedOf(await read());
       },
     },
 

@@ -17,6 +17,7 @@ const DIST = process.env.NEXT_DIST_DIR || ".next-prod";
 const PORT = 3100;
 const base = `http://localhost:${PORT}`;
 const store = path.join(".admin-local", "store.json");
+const published = path.join(".admin-local", "site-published.json");
 const results: [string, boolean, string?][] = [];
 const check = (name: string, ok: boolean, info?: string) => {
   results.push([name, ok, info]);
@@ -30,10 +31,17 @@ const ADMIN_URLS = [
   "/admin/zapitvania/Z-2026-000101",
   "/admin/nastroyki/zhurnal",
   "/admin/katalog/serii",
+  "/admin/katalog/serii/naedro",
+  "/admin/katalog/serii/skema-k-uno-hydro-plus",
+  "/admin/katalog/serii/skema-k-uno-hydro-plus/pregled",
+  "/admin/pregled/skema-k-uno-hydro-plus",
+  "/admin/katalog/kachestvo",
+  "/admin/katalog/tseni",
+  "/admin/vizualizator/produkti",
   "/api/admin/zapitvania/csv",
 ];
 // следи за кода на панела в публичните пакети: имена на класове и текстове само от панела
-const MARKERS = ["ad-shell", "Поеми запитването", "m2_admin_dev", "Локален режим"];
+const MARKERS = ["ad-shell", "Поеми запитването", "m2_admin_dev", "Локален режим", "ad-catalog-list", "Спри пробването", "Редакция на едро"];
 
 const hash = (f: string) => (existsSync(f) ? createHash("sha256").update(readFileSync(f)).digest("hex") : "няма");
 
@@ -57,7 +65,7 @@ function actionIds(): string[] {
   const f = path.join(DIST, "server", "server-reference-manifest.json");
   const m = JSON.parse(readFileSync(f, "utf8")) as { node?: Record<string, { filename?: string; exportedName?: string }> };
   return Object.entries(m.node ?? {})
-    .filter(([, v]) => (v.filename ?? "").replace(/\\/g, "/").includes("lib/admin/actions"))
+    .filter(([, v]) => (v.filename ?? "").replace(/\\/g, "/").match(/lib\/admin\/(catalog\/)?actions/))
     .map(([id]) => id);
 }
 
@@ -70,8 +78,8 @@ async function round(label: string) {
   }
 
   const ids = actionIds();
-  check(`${label}: действията на панела са намерени в сборката`, ids.length >= 5, `${ids.length}`);
-  const before = hash(store);
+  check(`${label}: действията на панела (запитвания и каталог) са намерени в сборката`, ids.length >= 15, `${ids.length}`);
+  const before = hash(store) + hash(published);
   for (const id of ids) {
     const body = new FormData();
     body.set("1_number", "Z-2026-000101");
@@ -83,7 +91,7 @@ async function round(label: string) {
     const refused = text.includes("NEXT_HTTP_ERROR_FALLBACK;404") && !text.includes('"status":"ok"');
     check(`${label}: пряко действие ${id.slice(0, 10)}… отказано с 404`, refused, `${res.status}`);
   }
-  check(`${label}: локалните данни не са пипнати`, hash(store) === before);
+  check(`${label}: локалните данни и публикуваният образ не са пипнати`, hash(store) + hash(published) === before);
 }
 
 async function publicBundles() {
