@@ -1,7 +1,7 @@
 # Graph Report - m2-website-new  (2026-12-07)
 
 ## Corpus Check
-- 402 files · ~3,884,172 words
+- 402 files · ~3,884,524 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 9 file(s) not represented in the graph (top: (none) 3, .csv 2, .example 1)
 
@@ -197,16 +197,16 @@
 10. `CategoryTree` - 43 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Пети кръг: разделите със свой характер, помощникът, сравнението и визуализаторът` --references--> `lampShade()`  [INFERRED]
-  CLAUDE_POLISH_NOTES.md → lib/visualizer/image-ops.ts
 - `Пети кръг: снимките на плочките и душ частите` --references--> `isShowerPart()`  [INFERRED]
   CLAUDE_POLISH_NOTES.md → lib/catalog/bath.ts
+- `Пети кръг: разделите със свой характер, помощникът, сравнението и визуализаторът` --references--> `lampShade()`  [INFERRED]
+  CLAUDE_POLISH_NOTES.md → lib/visualizer/image-ops.ts
 - `Изпълнение на Фаза 3 — уточнения и отклонения (2026-12-03)` --references--> `assignHomeCategory()`  [INFERRED]
   DECISIONS.md → lib/catalog/group.ts
-- `2026-12-06 — Полиране, пети кръг: всеки раздел със свой характер` --references--> `doorPortrait()`  [INFERRED]
-  DESIGN.md → lib/catalog/presentation.ts
 - `К1. Глобалното търсене в горната лента води към страница „404“` --references--> `CatalogSource`  [INFERRED]
   REVIEW-ANTIGRAVITY.md → lib/catalog/types.ts
+- `Капани` --references--> `CatalogSource`  [INFERRED]
+  .scratch/phase-0/handoff.md → lib/catalog/types.ts
 
 ## Import Cycles
 - None detected.
@@ -683,7 +683,7 @@ Nodes (14): AiFact, applyEnrichment(), Key, merge(), SeriesFacts, SeriesFactsFil
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `next` connect `next` to `HouseBlock.tsx`, `devDependencies`, `proxy.ts`, `[staya]/page.tsx`, `kontakti/page.tsx`, `SeriesView`, `tarsene/page.tsx`, `Reveal.tsx`, `query.ts`, `SeriesView.tsx`, `Footer.tsx`, `MyRoomView.tsx`, `sravnenie/page.tsx`, `uslugi/page.tsx`, `dependencies`, `catalog/discovery.ts`, `Header.tsx`, `RoomStudio.tsx`, `CategoryTree`, `Header`, `raboti-s-nas/page.tsx`, `Front.tsx`?**
-  _High betweenness centrality (0.041) - this node is a cross-community bridge._
+  _High betweenness centrality (0.081) - this node is a cross-community bridge._
 - **Are the 24 inferred relationships involving `ortWasmThreaded()` (e.g. with `ab()` and `bb()`) actually correct?**
   _`ortWasmThreaded()` has 24 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Bulgarian UI, normal case, tabular digits`, `graphify knowledge graph usage rules`, `Feature spec (.scratch/<feature-slug>/spec.md)` to the rest of the system?**
@@ -691,7 +691,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `M2 Florings new website (Next.js App Router, TypeScript, Tailwind 3)` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
 - **Why does `vitest` connect `catalog/types.ts` to `product-type.ts`, `tones.ts`, `devDependencies`, `placement.ts`, `leadSentence`, `query.ts`, `SeriesView.tsx`, `group.ts`, `parse.ts`, `MyRoomView.tsx`, `catalog/search.ts`, `decide-review.ts`, `studio-types.ts`, `image-role.ts`, `Finder.tsx`, `studio-catalog.ts`, `RoomStudio.tsx`, `own-photo.ts`, `review.ts`, `ref_node_path`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
+  _High betweenness centrality (0.034) - this node is a cross-community bridge._
 - **Are the 62 inferred relationships involving `Oa()` (e.g. with `a()` and `ab()`) actually correct?**
   _`Oa()` has 62 INFERRED edges - model-reasoned connections that need verification._
 - **Should `HouseBlock.tsx` be split into smaller, more focused modules?**

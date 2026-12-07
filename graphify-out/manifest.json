@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "config/sections.ts": {
-    "mtime": 1796310616.6673145,
-    "seen": 1796311253.5482924,
-    "ast_hash": "d4fdc76d867df9a06957a1f43ae4d0d3",
+    "mtime": 1796663578.3935006,
+    "seen": 1796663699.1689754,
+    "ast_hash": "1bd412c2d704f58e1676010648501dd9",
     "semantic_hash": ""
   },
   "content/placeholder-images.ts": {
@@ -186,8 +186,8 @@
     "semantic_hash": ""
   },
   "tsconfig.json": {
-    "mtime": 1796652515.993744,
-    "seen": 1796652864.745828,
+    "mtime": 1796663083.02609,
+    "seen": 1796663699.1689754,
     "ast_hash": "004e3fb06a906112511a729b9612738d",
     "semantic_hash": ""
   },
@@ -258,9 +258,9 @@
     "semantic_hash": ""
   },
   "DECISIONS.md": {
-    "mtime": 1796655861.198094,
-    "seen": 1796656092.8479786,
-    "ast_hash": "98d0c2e38a6fc88f306af070c10a9bbd",
+    "mtime": 1796663689.7405791,
+    "seen": 1796663699.1699672,
+    "ast_hash": "e655be18277dd3980365c51454e99e32",
     "semantic_hash": ""
   },
   "DESIGN.md": {
@@ -2592,9 +2592,9 @@
     "semantic_hash": ""
   },
   "content/menu.ts": {
-    "mtime": 1796555340.5127766,
-    "seen": 1796558455.9857285,
-    "ast_hash": "fd2d8b80e38883e4b34e199e3093a165",
+    "mtime": 1796663578.3935006,
+    "seen": 1796663699.1689754,
+    "ast_hash": "b5796397634894bd411b34036c59f64e",
     "semantic_hash": ""
   },
   "data/review/visualizer-tryable-report.json": {
@@ -4308,9 +4308,9 @@
     "semantic_hash": ""
   },
   "CLAUDE_POLISH_NOTES.md": {
-    "mtime": 1796655861.201106,
-    "seen": 1796656092.8479786,
-    "ast_hash": "e4bb9b5b2e289765ce039a1f5380a104",
+    "mtime": 1796663689.744583,
+    "seen": 1796663699.1699672,
+    "ast_hash": "7220827e101c940c3cf66500736664d0",
     "semantic_hash": ""
   },
   "public/img/hero/fan/item-10023.webp": {
@@ -6525,6 +6525,18 @@
     "mtime": 1796653439.8733294,
     "seen": 1796655802.0313568,
     "ast_hash": "4dfb4bf72622e04993e2d5dd6e1c9664",
+    "semantic_hash": ""
+  },
+  "ADMIN_PLAN.md": {
+    "mtime": 1796662340.0357199,
+    "seen": 1796663699.1699672,
+    "ast_hash": "9a356e4b250da05226e20fc06d6407de",
+    "semantic_hash": ""
+  },
+  "ADMIN_QUESTIONS.md": {
+    "mtime": 1796662353.0134542,
+    "seen": 1796663699.1699672,
+    "ast_hash": "f6a705c839ae1603d06f84f486133bd9",
     "semantic_hash": ""
   },
   "package-lock.json": {
