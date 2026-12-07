@@ -37,11 +37,13 @@ export interface TryFloor {
   price: string | null;
   href: string;
   room: string;
+  /** какво се вижда на снимката на стаята */
+  alt: string;
   swatch: string | null;
 }
 
-/** Стаята със сменяем под: натискате мостра, новият под се „полага“ отляво надясно. */
-export function TryFloors({ floors, alt, hint }: { floors: TryFloor[]; alt: string; hint: string }) {
+/** Истински подове в снимки на производителите: натискате мостра, снимката със същия под се открива отляво надясно. */
+export function TryFloors({ floors, hint }: { floors: TryFloor[]; hint: string }) {
   const [current, setCurrent] = useState(0);
   const [previous, setPrevious] = useState(0);
   const pick = (i: number) => { if (i !== current) { setPrevious(current); setCurrent(i); } };
@@ -51,7 +53,7 @@ export function TryFloors({ floors, alt, hint }: { floors: TryFloor[]; alt: stri
     <div className="ft-demo">
       <div className="ft-room">
         <Image src={floors[previous].room} alt="" fill sizes="(max-width: 900px) 100vw, 58vw" quality={65} />
-        <Image key={floor.id} src={floor.room} alt={alt} fill sizes="(max-width: 900px) 100vw, 58vw" quality={65} className="ft-lay" />
+        <Image key={floor.id} src={floor.room} alt={floor.alt} fill sizes="(max-width: 900px) 100vw, 58vw" quality={65} className="ft-lay" />
         <Link prefetch={false} href={floor.href} className="ft-tag">
           <span>{floor.name}</span>
           {floor.price && <strong>{floor.price}</strong>}

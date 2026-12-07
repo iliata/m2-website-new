@@ -75,7 +75,8 @@ export async function Front() {
       price: hit.variant.price ? priceText(hit.variant.price) : null,
       href: seriesHref(hit.series, tree, hit.variant),
       room: f.image,
-      swatch: ("swatch" in f ? f.swatch : undefined) ?? hit.variant.images[0] ?? null,
+      alt: f.alt,
+      swatch: hit.variant.images[0] ?? null,
     }];
   });
 
@@ -140,7 +141,7 @@ export async function Front() {
               </ol>
               <Link prefetch={false} href={frontTry.action.href} className="fx-btn fx-btn-wine" data-rv>{frontTry.action.label} <ArrowIcon /></Link>
             </div>
-            <div data-rv="rise"><TryFloors floors={floors} alt={frontTry.alt} hint={frontTry.hint} /></div>
+            <div data-rv="rise"><TryFloors floors={floors} hint={frontTry.hint} /></div>
           </div>
         </section>
 

@@ -350,3 +350,57 @@ Strada K077901 (почти отпред), колоната Eurovit+ R0268WG (е�
 които 2 на Grohe). Тоалетните (11) и бидетата (6) са само Ideal Standard (с изключение на казанчето Roca Access).
 Grohe остава само с писоарите, Geberit изчезва изцяло. Снимки отпред на ваните (Ideal Standard и Roca) са
 най-важните за поискване.
+
+## Шести кръг (2026-12-07): истински снимки вместо рисуваните стаи
+
+Прегледани са на око всички собствени изображения на сайта (`public/img/**`, `public/house/**`, примерните стаи в
+`public/visualizer/rooms*/`). Правило: никъде не се показва видимо генерирано или рисувано изображение. Новите
+снимки са **снимки на производителите от продукти в каталога** (взети през `lib/catalog`, адресът е от стария сайт
+m2-bg.com), изрязани и записани като WebP. Всяка е гледана на пълен размер: без надписи, лога и водни знаци.
+От Roca не е сваляно нищо. Не е ползвана нито една снимка от външен сайт, затова няма нови лицензи на трети страни.
+
+Лиценз за всички долу: рекламни снимки на производителя за неговия продукт, който М2 Флорингс продава като
+вносител (същото основание като снимките в каталога). Не са CC0.
+
+### Нови файлове
+
+| Файл | Къде се вижда | Продукт в каталога (откъде е снимката) | Оригинал |
+|---|---|---|---|
+| `public/img/staya/hol.webp`, `hol-shiroka.webp` | „Помещения“, страницата на хола, началната, помощникът | ESCO Kolonial, `item-4773`, втора снимка | `20261110-98b1e19327408ef7641a0cc8-or.webp` |
+| `public/img/staya/spalnya.webp`, `spalnya-shiroka.webp` | същите места, спалня | Skema Lumbertech Oil, `item-175`, втора снимка | `20261109-48912ee2bcd556416f7ab5c5-or.webp` |
+| `public/img/staya/kuhnya.webp`, `kuhnya-shiroka.webp` | кухня | Tarkett DEAL SPC 30, `item-10748`, трета снимка | `20261116-b93bfff61ad23ca1146e2ba5-or.webp` |
+| `public/img/staya/banya.webp`, `banya-shiroka.webp` | баня | Tarkett ICONIK, `item-10719`, втора снимка | `20261116-941d2978d2068e742877ebc0-or.webp` |
+| `public/img/staya/kabinet.webp`, `kabinet-shiroka.webp` | кабинет | Skema Syncro Parquet Hydro Plus, `item-3972`, трета снимка | `20261109-6228d0066d9019a93be20114-or.webp` |
+| `public/img/staya/koridor.webp`, `koridor-shiroka.webp` | коридор | Kährs Master Herringbone, `item-3152`, трета снимка | `20261108-2945180cc0e89626dc8cbb52-or.webp` |
+| `public/img/staya/terasa.webp`, `terasa-shiroka.webp` | тераса | Skema Marina Real, `item-1481`, четвърта снимка | `20261109-c2aa219d5bc6f6dc4362ceb9-or.webp` |
+| `public/img/try/staya-759.webp` | началната, „Вижте го у дома“ | Skema Star.KS, `item-759`, втора снимка | `20261109-f71d2dd426b3eec9f8b57895-or.webp` |
+| `public/img/try/staya-156.webp` | същото | Skema Prestige L Hydro, `item-156`, втора снимка | `20261109-48f1d1b0f27ff0dcd3f42f8c-or.webp` |
+| `public/img/try/staya-185.webp` | същото | Skema Lumbertech Varnish, `item-185`, втора снимка | `20261109-bd380c8ef134a9faec85a0a5-or.webp` |
+| `public/img/try/staya-193.webp` | същото | Skema Lumbertech Varnish S700, `item-193`, втора снимка | `20261109-0cfbf9339c21722254e118f2-or.webp` |
+| `public/img/sections/photo-visit.webp` | началната, картата в блока за шоурума | Tarkett iDEAL SPC 50, `item-10747`, втора снимка | `20261116-93677814db035a51cff7e037-or.webp` |
+| `public/img/og-home.jpg` (1200 × 630) | снимката при споделяне на началната | ESCO Kolonial, `item-4773`, втора снимка | `20261110-98b1e19327408ef7641a0cc8-or.webp` |
+
+Оригиналите са на `https://m2-bg.com/img/<име>`. Размери: широките са до 1600 × 1000 (38–143 KB), високите
+900 × 1035 или по-малки (20–67 KB). Ако продуктът изчезне от каталога, снимката остава в сайта; тогава се сменя
+в `content/room-pages.ts` (`roomPhotos`) или `content/front.ts` (`frontTry.floors`).
+
+### Какво замениха
+
+| Старо (рисувано или генерирано) | Ново |
+|---|---|
+| `public/house/rooms/<стая>.jpg` (кадри от 3D къщата на страниците на стаите) | `public/img/staya/<стая>.webp` |
+| `public/img/dollhouse.webp` и 3D къщата на „Помещения“ | изборът на стая със `public/img/staya/*-shiroka.webp` |
+| `public/img/try/hol-1652.webp`, `hol-194.webp`, `hol-4108.webp`, `hol-4039.webp` (зеленият хол на началната) | `public/img/try/staya-759/156/185/193.webp` |
+| `public/img/rooms/*.webp` на началната, в помощника и на „Помещения“ (истински снимки, но слаби за „стая“: врата, пано на стена; `hol.webp` и `kabinet.webp` остават на „Услуги“, „Контакти“ и „Работи с нас“) | `public/img/staya/*.webp` |
+| `public/img/sections/floors.webp` в блока за шоурума на началната (изрязано от макета) | `public/img/sections/photo-visit.webp` |
+| `public/img/m2-interior.webp` (снимката при споделяне, изглеждаше генерирана) | `public/img/og-home.jpg`; старият файл е изтрит |
+
+Старите файлове (без `m2-interior.webp`) са оставени на диска, но страниците вече не ги показват, с изключенията долу.
+
+### Рисувани изображения, които остават, и защо
+
+| Файл | Къде | Защо не е сменено |
+|---|---|---|
+| `public/img/sections/floors.webp`, `walls.webp`, `bath.webp`, `outdoor.webp`, `public/img/try/hol-1652.webp` | картите в голямото меню (`content/menu.ts`) | Менюто е одобрено от собственика и не се променя без негово решение. Четирите са изрязани от макета и изглеждат генерирани, петото е рисуваната стая. Готови заместители: `public/img/sections/photo-*.webp` и `public/img/staya/*.webp`. |
+| `public/visualizer/rooms2/<стая>/beauty.jpg` (хол, спалня, кухня, баня) | примерните стаи във визуализатора | Това са 3D стаи, направени от нас (CC0 модели от Poly Haven). Всяка върви с маски за пода, стените и вратата и с точни размери; без тях продуктът не може да се сложи в стаята. Истинска снимка иска същите слоеве, направени на ръка, и е отделна задача. |
+| `public/visualizer/rooms/*`, `public/house/**`, `public/img/dollhouse.webp`, `public/img/hero.webp`, `public/img/room-floors/*`, `public/img/planks/*` | никъде в сайта | Остатъци от по-стари версии и от 3D къщата. Могат да се изтрият, когато се реши съдбата на 3D къщата. |
