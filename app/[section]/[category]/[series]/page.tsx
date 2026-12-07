@@ -34,8 +34,9 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const { series: s, variant: v, root, tree } = found;
   const name = variantName(s, v);
   return {
-    title: `${name} — ${root.name} | ${site.name}`,
-    description: v.lead ?? leadSentence(s.description) ?? `${name}: ${root.name.toLowerCase()} в шоурума на ${site.name} в София.`,
+    // заглавието и описанието от панела (полета на сайта) имат предимство пред автоматичните
+    title: s.seo?.title ?? `${name} — ${root.name} | ${site.name}`,
+    description: s.seo?.description ?? v.lead ?? leadSentence(s.description) ?? `${name}: ${root.name.toLowerCase()} в шоурума на ${site.name} в София.`,
     // каноничният адрес е серията (решение 1)
     alternates: { canonical: seriesHref(s, tree) },
     openGraph: v.images[0] ? { images: [{ url: v.images[0] }] } : undefined,

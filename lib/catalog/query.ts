@@ -329,8 +329,8 @@ export function cardVariant(s: Series, tone?: Tone): Variant {
   const withPhoto = s.variants.filter((v) => v.images.length);
   const inTone = tone ? withPhoto.filter((v) => toneOf(v) === tone) : [];
   const pool = inTone.length ? inTone : withPhoto;
-  // първо вариант със снимка на самия продукт (мостра), за да е ясно какво се продава (lib/catalog/images.ts)
-  return pool.find((v) => v.imageRoles?.includes("product")) ?? pool[0] ?? s.variants[0];
+  // избраната в панела главна снимка води; после вариант със снимка на самия продукт (мостра), за да е ясно какво се продава
+  return pool.find((v) => v.primaryImage) ?? pool.find((v) => v.imageRoles?.includes("product")) ?? pool[0] ?? s.variants[0];
 }
 
 /** „24,90“ */

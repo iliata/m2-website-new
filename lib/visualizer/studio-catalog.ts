@@ -63,6 +63,7 @@ function entries(): Record<string, Entry> {
 
 /** На коя повърхност може да се пробва вариантът (бутонът „Вижте в стая“); undefined = не може */
 export function studioSurface(variant: Variant, _rootId: string, floorReady: boolean): Surface | undefined {
+  if (variant.tryStopped) return undefined;
   if (floorReady) return "floor";
   const entry = entries()[variant.id];
   if (!entry) return undefined;
@@ -102,7 +103,7 @@ export async function studioMaterials(initialMaterial?: string): Promise<Materia
   for (const series of all)
     for (const variant of series.variants) {
       const entry = data[variant.id];
-      if (!entry) continue;
+      if (!entry || variant.tryStopped) continue;
       const material = base(series, variant, entry.src);
       if ((entry.type === "tile" || entry.type === "panel") && entry.widthMm && entry.heightMm) {
         material.size = `${cm(entry.widthMm)} × ${cm(entry.heightMm)} см`;

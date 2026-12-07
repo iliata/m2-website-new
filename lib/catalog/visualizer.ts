@@ -37,13 +37,15 @@ export async function visualizerFloors(): Promise<VisualizerFloor[]> {
   const planks = await floorsFile();
   const out: VisualizerFloor[] = [];
   for (const s of await catalog.listSeries({ sectionId: "floors" }))
-    for (const v of s.variants) if (planks[v.id]) out.push({ series: s, variant: v, planks: planks[v.id] });
+    for (const v of s.variants) if (planks[v.id] && !v.tryStopped) out.push({ series: s, variant: v, planks: planks[v.id] });
   return out;
 }
 
 /** Има ли вариантът под във визуализатора (бутонът „Виж в моята стая“) */
 export async function isVisualizerReady(variantId: string): Promise<boolean> {
-  return !!(await floorsFile())[variantId];
+  if (!(await floorsFile())[variantId]) return false;
+  // спрян от панела или от ограничение на марката (lib/catalog/site-fields.ts): действа на следващата заявка
+  return !(await catalog.getVariant(variantId))?.variant.tryStopped;
 }
 
 const ROOM_NAMES: Record<string, string> = { hol: "Хол", spalnya: "Спалня", kuhnya: "Кухня" };

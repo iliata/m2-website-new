@@ -3,13 +3,15 @@
  *  1. първата снимка с роля „продукт“ води; сцената е втора (при посочване на компютър, втора снимка на страницата);
  *  2. няма снимка на продукта → води първата снимка, а картата показва вида на продукта върху нея (`lead` ≠ "product");
  *  3. няма снимки → `lead: "none"`, картата показва вида на продукта на празно поле.
+ *  0. избрана в панела главна снимка (Variant.primaryImage) води пред всичко; ролята ѝ пак решава дали картата
+ *     показва вида на продукта върху нея.
  * Чисти функции; ролите идват от Variant.imageRoles (източникът или scripts/image-roles.ts).
  */
 import type { ImageRole } from "./image-role";
 import type { ProductLayout } from "./presentation";
 import type { Variant } from "./types";
 
-type Pictures = Pick<Variant, "images" | "imageRoles">;
+type Pictures = Pick<Variant, "images" | "imageRoles" | "primaryImage">;
 
 /**
  * Ролята на снимка №index. Без измерена роля при санитария и детайли (первази, дръжки) първата снимка се приема
@@ -46,7 +48,11 @@ export function cardImages(variant: Pictures, layout?: ProductLayout, prefer: "p
   const other = (taken: number) => images.findIndex((_, index) => index !== taken);
   let first: number;
   let second: number;
-  if (prefer === "scene") {
+  const chosen = variant.primaryImage ? images.indexOf(variant.primaryImage) : -1;
+  if (chosen >= 0 && prefer === "product") {
+    first = chosen;
+    second = scene >= 0 && scene !== first ? scene : other(first);
+  } else if (prefer === "scene") {
     first = scene >= 0 ? scene : product === 0 && images.length > 1 ? 1 : 0;
     second = product >= 0 && product !== first ? product : other(first);
   } else {
@@ -72,6 +78,7 @@ export function orderedImages(variant: Pictures, layout?: ProductLayout): { src:
 /** Вариантът за картата: първият със снимка на продукта, иначе първият със снимка, иначе първият */
 export function leadVariant<T extends Pictures>(variants: T[], layout?: ProductLayout): T | undefined {
   return (
+    variants.find((variant) => variant.primaryImage && variant.images.includes(variant.primaryImage)) ??
     variants.find((variant) => cardImages(variant, layout).lead === "product") ??
     variants.find((variant) => variant.images.length) ??
     variants[0]

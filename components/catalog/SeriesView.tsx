@@ -204,7 +204,7 @@ export function SeriesView({
             {main ? (
               <Image
                 src={main}
-                alt={catalogText.photoAlt(type, productName, mainRole)}
+                alt={v.imageAlts?.[main] ?? catalogText.photoAlt(type, productName, mainRole)}
                 fill
                 preload
                 sizes={layout === "doors" ? "(min-width: 900px) 38vw, 92vw" : "(min-width: 900px) 58vw, 92vw"}

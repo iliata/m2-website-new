@@ -99,7 +99,7 @@ export function SeriesCard({
           {image ? (
             <Image
               src={image}
-              alt={catalogText.photoAlt(type, variantName(series, variant, ", "), pictures.lead === "none" ? "unknown" : pictures.lead)}
+              alt={variant.imageAlts?.[image] ?? catalogText.photoAlt(type, variantName(series, variant, ", "), pictures.lead === "none" ? "unknown" : pictures.lead)}
               fill
               sizes="(min-width: 1352px) 320px, (min-width: 700px) 33vw, 50vw"
               className={`im ${pictures.lead === "product" && (layout === "gallery" || layout === "details" || layout === "doors") ? "object-contain" : "object-cover"}`}

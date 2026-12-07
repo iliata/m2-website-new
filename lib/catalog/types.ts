@@ -171,6 +171,12 @@ export interface Variant {
    * сглобяването (scripts/image-roles.ts). Липсва или е по-къса → „unknown“. Чете се през lib/catalog/images.ts.
    */
   imageRoles?: ImageRole[];
+  /** Избраната в панела главна снимка (поле на сайта, lib/catalog/site-fields.ts): води пред правилото за ролите */
+  primaryImage?: string;
+  /** Написан в панела alt текст по адрес на снимката; без него сайтът слага автоматичен */
+  imageAlts?: Record<string, string>;
+  /** Спрян за пробване във визуализатора от панела или от ограничение на марката */
+  tryStopped?: boolean;
   /** null → „Цена при запитване“ */
   price: Price | null;
   oldPrice: Price | null;
@@ -216,6 +222,8 @@ export interface Series {
   roomsByType?: RoomKey[];
   /** Защо групирането е под въпрос (за списъка за преглед) */
   groupingNote?: string;
+  /** Заглавие и описание за Google, написани в панела (поле на сайта); празно → автоматичните */
+  seo?: { title?: string; description?: string };
 }
 
 export interface SeriesFilter {
