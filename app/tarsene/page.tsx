@@ -13,6 +13,7 @@ import { roomProductsHref, rooms } from "@/content/rooms";
 import { searchText as t } from "@/content/search";
 import { actions, site } from "@/content/site";
 import { catalog } from "@/lib/catalog";
+import { productLayout } from "@/lib/catalog/presentation";
 import { cardVariant, countText, PAGE_SIZE } from "@/lib/catalog/query";
 import { CategoryTree, sectionBySlug, seriesHref } from "@/lib/catalog/routes";
 import { groupBySection, searchSeries } from "@/lib/catalog/search";
@@ -67,7 +68,7 @@ export default async function SearchPage({ searchParams }: Props) {
   };
   const card = (s: Series, i: number) => {
     const v = cardVariant(s);
-    return <SeriesCard key={s.id} series={s} variant={v} href={seriesHref(s, tree, v)} priority={i < 4} />;
+    return <SeriesCard key={s.id} series={s} variant={v} href={seriesHref(s, tree, v)} priority={i < 4} layout={productLayout(s, tree)} />;
   };
   const inSection = section ? hits.filter((h) => h.series.sectionId === section.id) : [];
   const shown = inSection.slice(0, page * PAGE_SIZE);

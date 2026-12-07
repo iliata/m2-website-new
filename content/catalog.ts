@@ -32,6 +32,68 @@ export const categoryLead: Record<string, string> = {
     "Тоалетни и бидета, умивалници, вани, смесители, душове, мебели и аксесоари за баня. Филтрирайте по вид, марка и покритие.",
 };
 
+/**
+ * Вид на продукта за човек, в единствено число: стои на всяка карта и на продуктовата страница, за да е ясно
+ * какво се продава, дори когато снимката е на стая или двор. Ключ: адресът (slug) на категорията от данните.
+ * Източник с готов вид на продукта (Gensoft) го подава направо в Series.productType и тази таблица не се ползва.
+ *  - `null`: категорията не казва какъв е продуктът („Други“) → гледа се по-горната;
+ *  - `inName`: по-точен вид, само когато думата я има в името на продукта („… 60/60 гранитогрес“).
+ * Категория, която я няма тук, излиза с името си от данните; колекциите с латински имена (вратите) се
+ * прескачат до по-горната категория (lib/catalog/product-type.ts).
+ */
+export const productTypes: Record<string, string | null | { label: string; inName: string[] }> = {
+  laminat: "Ламинат",
+  parket: "Паркет",
+  "trisloen-parket": "Трислоен паркет",
+  "dvusloen-parket": "Двуслоен паркет",
+  "mnogosloen-parket": "Многослоен паркет",
+  "hibriden-parket": "Хибриден паркет",
+  "lvt-spc-nastilki": "Винилова настилка",
+  "pvc-nastilki": "PVC настилка",
+  linoleum: "Линолеум",
+  moket: "Мокет",
+  "moket-na-rolka": "Мокет на ролка",
+  "moket-na-plochi": "Мокет на плочи",
+  "printiran-moket": "Принтиран мокет",
+  "sportni-nastilki": "Спортна настилка",
+  "kauchukova-nastilka": "Каучукова настилка",
+  "pvc-sportna-nastilka": "PVC спортна настилка",
+  "izkustvena-treva": "Изкуствена трева",
+  deking: "Декинг",
+  "deking-deking": "Декинг",
+  podlozhki: "Подложка за под",
+  pervazi: "Перваз",
+  laysni: "Лайсна",
+  "profesionalni-instrumenti-i-aksesoari-romus": "Инструменти и аксесоари",
+  "stenni-oblitsovki": "Стенна облицовка",
+  paneli: "Стенен панел",
+  "darveni-3d-paneli": "Дървен 3D панел",
+  "pvc-rolki": "PVC облицовка за стена",
+  "plochki-granitogres-i-fayans": { label: "Плочка", inName: ["Гранитогрес", "Фаянс"] },
+  "sanitaren-fayans": "Санитария",
+  "toaletni-chinii": "Тоалетна чиния",
+  "kazancheta-i-strukturi": { label: "Казанче и структура", inName: ["Казанче", "Структура"] },
+  "chasti-za-vgrazhdane": "Част за вграждане",
+  "sedalki-i-kapatsi": "Седалка за тоалетна",
+  bideta: "Биде",
+  pisoari: "Писоар",
+  umivalnitsi: "Умивалник",
+  sifoni: "Сифон",
+  smesiteli: "Смесител",
+  "dushove-i-dush-sistemi": "Душ",
+  vani: "Вана",
+  "paravani-i-dush-kabini": { label: "Параван и душ кабина", inName: ["Параван", "Душ кабина"] },
+  mebeli: "Мебел за баня",
+  aksesoari: "Аксесоар за баня",
+  "rezervni-chasti": "Резервна част",
+  "promo-komplekti": "Промо комплект",
+  drugi: null,
+  "interiorni-vrati": "Интериорна врата",
+  "kasi-za-interiorni-vrati": "Каса за врата",
+  "drazhki-za-interiorni-vrati": "Дръжка за врата",
+  "drazhki-za-stakleni-vrati": "Дръжка за стъклена врата",
+};
+
 /** Аксесоарите не се смесват с подовете в „Всички“; имат свои чипове след подовете */
 export const accessoryCategories = ["podlozhki", "pervazi", "laysni"];
 
@@ -131,6 +193,11 @@ export const catalogText = {
   priceOnRequest: "Цена при запитване",
   tags: { promo: "Промоция", inStock: "На склад", onOrder: "По поръчка" },
   noPhoto: "Снимката идва скоро",
+  /** Описание на снимката (alt): „Декинг Labor Legno Hyperdeck, Soft Brushed Bronzo“; сцената си казва, че е сцена */
+  photoAlt: (type: string, name: string, role: "product" | "scene" | "unknown") =>
+    `${type}: ${name}${role === "scene" ? " (снимка в обстановка)" : ""}`,
+  /** Над името на картата и на продуктовата страница: „Декинг · Labor Legno“ */
+  typeLine: (type: string, brand?: string | null) => (brand ? `${type} · ${brand}` : type),
   colors: (n: number, kind: "colors" | "finishes" | "variants") =>
     kind === "colors" ? `${n} цвята` : kind === "finishes" ? `${n} покрития` : `${n} варианта`,
   empty: {

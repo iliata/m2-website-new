@@ -1,0 +1,44 @@
+/*
+ * Картата на продукт: видът на продукта е винаги на видно място (r6, DECISIONS 2026-12-07).
+ *  - .card-type        ред над името: „Декинг · Labor Legno“ (видът е плътен, марката е по-тиха);
+ *  - .card-type-pill   върху снимка, която не е на самия продукт (сцена или неясна): казва какво се продава;
+ *  - .card-empty       няма снимка: видът на продукта на спокойно поле;
+ *  - .card-photo[data-alt]  втората снимка при посочване, само на устройства с мишка, тегли се едва тогава.
+ * Всички стойности са променливи от styles/tokens.css и началото на styles/polish.css (--px-type-*).
+ */
+.m2-kicker.card-type { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .45em; max-width: 100%; }
+.m2-kicker.card-type > span:first-child { color: var(--m2-wine); }
+.m2-kicker.card-type > span + span { color: var(--m2-fg-secondary); font-weight: 500; overflow-wrap: anywhere; }
+/* точката стои след вида: при пренасяне на телефон марката не започва реда с точка */
+.m2-kicker.card-type > span:first-child:not(:last-child)::after { content: "·"; margin-left: .45em; color: var(--m2-fg-secondary); font-weight: 500; }
+
+/* дълги имена без интервали („38528001+3855800M+…“) се пренасят, вместо да излязат от картата */
+.card-name { overflow-wrap: anywhere; }
+
+.card-type-pill {
+  position: absolute; z-index: 1; left: var(--px-type-inset); bottom: var(--px-type-inset);
+  max-width: calc(100% - 2 * var(--px-type-inset));
+  padding: var(--px-type-pad); border-radius: var(--m2-radius-pill);
+  background: var(--px-type-bg); color: var(--px-type-fg); box-shadow: inset 0 0 0 1px var(--px-type-line);
+  font-size: var(--px-type-size); font-weight: 600; line-height: 1.2; letter-spacing: 0; text-transform: none; text-align: left;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.card-empty {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .35rem;
+  padding: 1rem; text-align: center; background: var(--m2-gallery); color: var(--m2-fg-secondary); font-size: var(--px-type-size);
+}
+.card-empty strong {
+  color: var(--m2-fg); font: 500 var(--px-type-empty)/1.1 var(--m2-display); letter-spacing: var(--px-track); overflow-wrap: anywhere;
+}
+
+.card-photo[data-alt]::after {
+  content: ""; position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0;
+  transition: opacity var(--px-mid) ease;
+}
+@media (hover: hover) {
+  .zoom:hover .card-photo[data-alt]::after { background-image: var(--alt); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .card-photo[data-alt]::after { transition: none; } }
+
+/* продуктовата страница: видът на продукта над името */
+.product-summary .m2-kicker.card-type { font-size: var(--px-type-size); }

@@ -15,6 +15,7 @@
     "screenshots": "tsx scripts/screenshots.ts",
     "browsers": "tsx scripts/install-browsers.ts",
     "catalog": "tsx scripts/build-catalog.ts",
+    "image-roles": "tsx scripts/image-roles.ts",
     "review:decide": "tsx scripts/decide-review.ts",
     "ai": "tsx scripts/ai-batches.ts",
     "tones": "tsx scripts/tones.ts",

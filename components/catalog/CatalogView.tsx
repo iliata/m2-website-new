@@ -11,6 +11,8 @@ import { appearance } from "@/lib/catalog/appearance";
 import { FINISH_IDS, finishOf, TILE_SHAPES } from "@/lib/catalog/bath";
 import { leadSentence } from "@/lib/catalog/description";
 import { discoveryKind, discoverySize } from "@/lib/catalog/discovery";
+import { cardImages, hoverImage, leadVariant } from "@/lib/catalog/images";
+import { productTypeOf } from "@/lib/catalog/product-type";
 import { doorPortrait, presentationFacts, productLayout, productLayouts, type ProductLayout } from "@/lib/catalog/presentation";
 import { brandSlug, catalogVariants, collectionSlug, queryHref, runQuery, TONES, toneOf, variantName, priceText, type CatalogQuery } from "@/lib/catalog/query";
 import { roomsOf } from "@/lib/catalog/rooms";
@@ -20,6 +22,7 @@ import { breadcrumbLd } from "@/lib/seo";
 import { CatalogFilters, type Facet } from "./CatalogFilters";
 import { SectionStage } from "./SectionStage";
 import "@/styles/material-catalog.css";
+import "@/styles/cards.css";
 import "@/styles/sections.css";
 
 // 12 се дели на 2, 3 и 4: при 2, 3 и 4 колони пълната страница няма самотна карта на последния ред (преглед r4, №2)
@@ -88,29 +91,32 @@ export function CatalogView({ section, root, tree, scope, sectionSeries, query }
           <div className="material-grid" data-layout={layout}>
           {items.map(({ series, index }) => {
           const variants = catalogVariants(series, query);
-          const variant = variants.find((item) => item.images.length) ?? variants[0] ?? series.variants[0];
-          const image = (query.snimki ? variant.images[1] : undefined) ?? variant.images[0];
+          // Води снимката на самия продукт (мострата); сцената е при посочване. „Фотографии“ обръща реда.
+          const variant = leadVariant(variants, layout) ?? series.variants[0];
+          const pictures = cardImages(variant, layout, query.snimki ? "scene" : "product");
+          const image = pictures.primary;
           const position = doorPortrait(layout, query.snimki ? undefined : image);
-          // При посочване: другата снимка (мострата ↔ продукта в стая). Зарежда се едва при посочване (CSS фон).
-          const other = variant.images[1] ? (image === variant.images[1] ? variant.images[0] : variant.images[1]) : undefined;
-          const hover = other && layout !== "doors" ? `url("/_next/image?url=${encodeURIComponent(other)}&w=828&q=60")` : undefined;
+          // Втората снимка се зарежда едва при посочване (CSS фон). При вратите само ако е сцена (не чертеж).
+          const hover = layout !== "doors" || pictures.secondaryRole === "scene" ? hoverImage(pictures.secondary) : undefined;
+          const type = productTypeOf(series);
+          const unclear = !!image && pictures.lead !== "product";
           const href = seriesHref(series, tree, variant);
           const kind = discoveryKind(series, tree);
           const size = (kind ? discoverySize(series, variant, kind) : undefined)
             ?? presentationFacts(layout, series, variant).find(([name]) => /размер|широч|дълж/iu.test(name))?.[1];
           const tone = toneOf(variant) ?? appearance(series, variant).tone;
           const swatches = variants.filter((item) => item.images[0]).slice(0, 2);
-          const category = tree.root(series.categoryId);
           const sizes = layout === "boards" || layout === "panels"
             ? "(max-width: 700px) 92vw, 46vw"
             : "(max-width: 700px) 44vw, (max-width: 1024px) 30vw, 23vw";
           return <article className="material-entry" data-layout={layout} key={series.id}>
-            <Link href={href} prefetch={false} className={`material-photo${position ? " material-photo-focused" : ""}`} aria-label={variantName(series, variant)} data-alt={hover ? "" : undefined} style={hover ? { "--alt": hover } as React.CSSProperties : undefined}>
-              {image ? <EditorialImage src={image} alt="" sizes={sizes} quality={layout === "boards" || layout === "panels" ? 60 : 75} style={position ? { objectPosition: `${position} center` } : undefined} loading={index === 0 ? "eager" : "lazy"} /> : <span>Снимка при запитване</span>}
+            <Link href={href} prefetch={false} className={`material-photo${position ? " material-photo-focused" : ""}`} aria-label={catalogText.photoAlt(type, variantName(series, variant), pictures.lead === "none" ? "unknown" : pictures.lead)} data-alt={hover ? "" : undefined} data-lead={pictures.lead} style={hover ? { "--alt": hover } as React.CSSProperties : undefined}>
+              {image ? <EditorialImage src={image} alt="" sizes={sizes} quality={layout === "boards" || layout === "panels" ? 60 : 75} style={position ? { objectPosition: `${position} center` } : undefined} loading={index === 0 ? "eager" : "lazy"} /> : <span className="card-empty"><strong>{type}</strong>{catalogText.noPhoto}</span>}
+              {unclear && <span className="card-type-pill">{type}</span>}
               {variant.isPromo && <span className="material-offer">{catalogText.tags.promo}{promoOff(variant)}</span>}
             </Link>
             <div className="material-entry-copy">
-              <p className="m2-kicker">{series.brand ?? category?.name}</p>
+              <p className="m2-kicker card-type"><span>{type}</span>{series.brand && <span>{series.brand}</span>}</p>
               <h2><Link prefetch={false} href={href}>{series.name}</Link></h2>
               {(variant.colorName || tone || size) && <p>{distinct([variant.colorName, tone ? toneLabels[tone] : undefined, size].filter(Boolean)).join(" · ")}</p>}
               <strong>{variant.price ? priceText(variant.price) : "Цена при запитване"}</strong>

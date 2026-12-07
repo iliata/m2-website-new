@@ -41,6 +41,14 @@
   --px-offer-bg: var(--m2-wine-soft);
   --px-offer-fg: var(--m2-wine);
   --px-offer-line: var(--m2-wine-soft-hover);
+  /* Видът на продукта върху снимка, която не е на самия продукт (styles/cards.css): светла плочка, тъмен текст */
+  --px-type-bg: color-mix(in srgb, var(--m2-surface) 94%, transparent);
+  --px-type-fg: var(--m2-fg);
+  --px-type-line: color-mix(in srgb, var(--m2-fg) 10%, transparent);
+  --px-type-size: 0.78rem;
+  --px-type-pad: 0.4rem 0.75rem;
+  --px-type-inset: 0.7rem;
+  --px-type-empty: clamp(1.05rem, 2.2vw, 1.6rem);
   /* Избраният чип/стъпка в помощника и сравнението: тъмен, не бордо */
   --px-chip-on-bg: var(--m2-fg);
   --px-chip-on-fg: var(--m2-surface);

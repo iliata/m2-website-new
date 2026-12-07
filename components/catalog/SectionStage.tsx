@@ -73,7 +73,7 @@ export function SectionStage({ section, root, tree, scope, lead }: { section: Se
             : kind === "deck"
               ? images.map((p, i) => (
                 <span key={p.id} className="ss-photo" style={{ "--i": i } as React.CSSProperties}>
-                  <EditorialImage src={p.image} alt="" sizes="(max-width: 900px) 40vw, 20vw" quality={60} loading={i === 0 ? "eager" : "lazy"} />
+                  <EditorialImage src={p.image} alt="" sizes="(max-width: 900px) 34vw, 20vw" quality={55} loading="eager" fetchPriority={i === 1 ? "high" : "auto"} />
                 </span>
               ))
               : images.map((p, i) => (

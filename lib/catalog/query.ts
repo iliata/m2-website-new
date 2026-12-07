@@ -326,11 +326,11 @@ export function runQuery(all: Series[], q: CatalogQuery, categoryOf: CategoryOf,
 
 /** Снимката на картата: при филтър по цвят — на подходящия вариант; иначе първият вариант със снимка */
 export function cardVariant(s: Series, tone?: Tone): Variant {
-  return (
-    (tone && s.variants.find((v) => toneOf(v) === tone && v.images.length)) ||
-    s.variants.find((v) => v.images.length) ||
-    s.variants[0]
-  );
+  const withPhoto = s.variants.filter((v) => v.images.length);
+  const inTone = tone ? withPhoto.filter((v) => toneOf(v) === tone) : [];
+  const pool = inTone.length ? inTone : withPhoto;
+  // първо вариант със снимка на самия продукт (мостра), за да е ясно какво се продава (lib/catalog/images.ts)
+  return pool.find((v) => v.imageRoles?.includes("product")) ?? pool[0] ?? s.variants[0];
 }
 
 /** „24,90“ */

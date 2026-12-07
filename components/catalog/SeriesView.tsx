@@ -17,6 +17,8 @@ import { durabilityLabels, materialLabels, moistureLabels, plankKindLabels, room
 import { site } from "@/content/site";
 import { cleanDescription, leadSentence } from "@/lib/catalog/description";
 import { discoveryHref, discoveryKind, kindsForRoom } from "@/lib/catalog/discovery";
+import { orderedImages } from "@/lib/catalog/images";
+import { productTypeOf } from "@/lib/catalog/product-type";
 import { doorPortrait, humanMeasure, presentationFacts, presentationFormat, productLayout, productLayouts, shownCode, soldByArea } from "@/lib/catalog/presentation";
 import { roomsOf } from "@/lib/catalog/rooms";
 import { cardVariant, collectionSlug, money, priceText, toneOf, variantName } from "@/lib/catalog/query";
@@ -26,6 +28,7 @@ import { absoluteUrl, breadcrumbLd, productLd } from "@/lib/seo";
 import { InquiryForm } from "./InquiryForm";
 import { studioSurface } from "@/lib/visualizer/studio-catalog";
 import { SeriesCard } from "./SeriesCard";
+import "@/styles/cards.css";
 import "@/styles/discovery.css";
 import "@/styles/product-presentation.css";
 import "@/styles/sections.css";
@@ -137,10 +140,14 @@ export function SeriesView({
   const url = absoluteUrl(seriesHref(s, tree, v));
   const lead = v.lead ?? leadSentence(s.description);
   const description = cleanDescription(s.description);
-  const images = v.images.length ? v.images : (cardVariant(s).images ?? []);
-  const main = images[0];
-  const extra = images.slice(1, 3);
   const layout = productLayout(s, tree);
+  // Води снимката на самия продукт (мостра, изделие); сцените са след нея (lib/catalog/images.ts)
+  const pictures = orderedImages(v.images.length ? v : cardVariant(s), layout);
+  const images = pictures.map((picture) => picture.src);
+  const main = images[0];
+  const mainRole = pictures[0]?.role ?? "unknown";
+  const extra = images.slice(1, 3);
+  const type = productTypeOf(s);
   const portrait = doorPortrait(layout, main);
   const treatment = productLayouts[layout];
   const quickFacts = presentationFacts(layout, s, v);
@@ -197,7 +204,7 @@ export function SeriesView({
             {main ? (
               <Image
                 src={main}
-                alt={productName}
+                alt={catalogText.photoAlt(type, productName, mainRole)}
                 fill
                 preload
                 sizes={layout === "doors" ? "(min-width: 900px) 38vw, 92vw" : "(min-width: 900px) 58vw, 92vw"}
@@ -205,8 +212,9 @@ export function SeriesView({
                 className={contain ? "object-contain" : "object-cover"}
               />
             ) : (
-              <span className="absolute inset-0 flex items-center justify-center text-fg-secondary">{seriesText.noPhoto}</span>
+              <span className="card-empty"><strong>{type}</strong>{seriesText.noPhoto}</span>
             )}
+            {main && mainRole !== "product" && <span className="card-type-pill">{type}</span>}
             {main && <span className="pe-live" aria-hidden="true" />}
             {v.isPromo && <span className="m2-offer-mark">{catalogText.tags.promo}</span>}
           </figure>
@@ -239,7 +247,7 @@ export function SeriesView({
 
         <div className="product-summary">
           <div className="flex flex-col gap-3">
-            {s.brand && <p className="m2-kicker">{s.brand}</p>}
+            <p className="m2-kicker card-type"><span>{type}</span>{s.brand && <span>{s.brand}</span>}</p>
             <h1 className="text-product-title">{s.name}</h1>
             {lead && <p className="max-w-measure-md text-fg-secondary">{lead}</p>}
             {!!quickFacts.length && <dl className="product-quick-facts">
@@ -396,7 +404,7 @@ export function SeriesView({
           <SectionHead title={seriesText.collection(s.collection!)} link={{ label: catalogText.all, href: `${categoryHref(root)}?kolektsiya=${collectionSlug(s.collection!)}` }} />
           <div className="grid-products gap-x-6 gap-y-10 max-sm:grid-cols-2 max-sm:gap-x-4">
             {fromCollection.map((x) => (
-              <SeriesCard key={x.id} series={x} variant={cardVariant(x)} href={seriesHref(x, tree)} />
+              <SeriesCard key={x.id} series={x} variant={cardVariant(x)} href={seriesHref(x, tree)} layout={productLayout(x, tree)} />
             ))}
           </div>
         </section>
@@ -407,7 +415,7 @@ export function SeriesView({
           <SectionHead title={seriesText.similar[s.sectionId]} link={{ label: `${catalogText.all}: ${root.name}`, href: categoryHref(root) }} />
           <div className="grid-products gap-x-6 gap-y-10 max-sm:grid-cols-2 max-sm:gap-x-4">
             {like.map((x) => (
-              <SeriesCard key={x.id} series={x} variant={cardVariant(x, toneOf(v))} href={seriesHref(x, tree)} />
+              <SeriesCard key={x.id} series={x} variant={cardVariant(x, toneOf(v))} href={seriesHref(x, tree)} layout={productLayout(x, tree)} />
             ))}
           </div>
         </section>

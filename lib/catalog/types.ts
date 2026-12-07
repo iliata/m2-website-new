@@ -8,6 +8,7 @@
  */
 
 import type { SectionId } from "@/config/sections";
+import type { ImageRole } from "./image-role";
 
 export interface Category {
   id: string;
@@ -164,6 +165,12 @@ export interface Variant {
   /** Кратък етикет на размера за бутона („270 × 2200 мм, 11 мм“) */
   formatLabel: string | null;
   images: string[];
+  /**
+   * Роля на всяка снимка, по реда на `images`: „product“ (мостра, изделие на чист фон), „scene“ (в стая, на двор)
+   * или „unknown“. Източникът може да я подаде направо (Gensoft); за снимките от стария сайт се смята при
+   * сглобяването (scripts/image-roles.ts). Липсва или е по-къса → „unknown“. Чете се през lib/catalog/images.ts.
+   */
+  imageRoles?: ImageRole[];
   /** null → „Цена при запитване“ */
   price: Price | null;
   oldPrice: Price | null;
@@ -188,6 +195,11 @@ export interface Series {
   collection: string | null;
   sectionId: SectionId;
   categoryId: string;
+  /**
+   * Вид на продукта за човек, в единствено число („Декинг“, „Интериорна врата“). Източникът може да го подаде
+   * направо; иначе се извежда от категорията (lib/catalog/product-type.ts). Показва се през productTypeOf().
+   */
+  productType?: string;
   /** Описание от стария сайт (HTML), взето от първия вариант */
   description: string;
   characteristics: Characteristics;

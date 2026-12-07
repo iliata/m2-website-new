@@ -6,6 +6,7 @@
  *   + data/enrichment/tones.json                      (AI тон по снимката — направено в Claude Code)
  *   + data/review/photo-skip.json                    (първата снимка не става за сайта — решение 11, Фаза 3)
  *   + data/review/photo-crops.json                   (снимка на плочка с изрязан надпис — преглед r5)
+ *   + data/enrichment/image-roles.json               (снимка на продукта или сцена — scripts/image-roles.ts)
  *   + data/review/answers.csv                        (одобрено/поправено от собственика, решение 10)
  *   → data/catalog.json                              (чете се само през lib/catalog, правило 9)
  *   → data/review/review.csv                         (всичко несигурно, за Excel)
@@ -15,6 +16,10 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { applyEnrichment, type SeriesFactsFile, type TonesFile } from "../lib/catalog/enrich";
+import type { ImageRole } from "../lib/catalog/image-role";
+import { cardImages, leadVariant } from "../lib/catalog/images";
+import { productLayout } from "../lib/catalog/presentation";
+import { deriveProductType } from "../lib/catalog/product-type";
 import { roomsByType } from "../lib/catalog/rooms";
 import { CategoryTree, categoryChain } from "../lib/catalog/routes";
 import { assignHomeCategory, buildSeries, confirmGrouping, refreshRooms, type CollectionHint } from "../lib/catalog/group";
@@ -55,6 +60,14 @@ for (const s of series)
 const photoCrops = read<{ crops?: Record<string, { file: string }> }>("data/review/photo-crops.json", {}).crops ?? {};
 for (const s of series) for (const v of s.variants) v.images = v.images.map((url) => photoCrops[url]?.file ?? url);
 
+// ролята на всяка снимка (продукт / сцена), по реда на снимките; неизмерените остават „unknown“
+const imageRoles = read<Record<string, ImageRole>>("data/enrichment/image-roles.json", {});
+for (const s of series)
+  for (const v of s.variants) {
+    if (v.images.length) v.imageRoles = v.images.map((url) => imageRoles[imageName(url).replace(/\.\w+$/u, "")] ?? "unknown");
+    else delete v.imageRoles;
+  }
+
 const unknownOk = confirmGrouping(series, read<Record<string, string>>("data/enrichment/grouping-ok.json", {}));
 if (unknownOk.length) console.warn("grouping-ok.json: няма такива серии:", unknownOk.join(", "));
 applyEnrichment(series, facts, tones);
@@ -75,6 +88,14 @@ refreshRooms(series);
   }
 }
 
+// видът на продукта за човек („Декинг“, „Интериорна врата“): от категорията, content/catalog.ts → productTypes
+const tree = new CategoryTree(categories);
+for (const s of series) {
+  const chain: Category[] = [];
+  for (let c = tree.get(s.categoryId); c; c = c.parentId ? tree.get(c.parentId) : undefined) chain.push(c);
+  s.productType = deriveProductType(s, chain, (id) => tree.children(id));
+}
+
 const rows = reviewRows(series);
 mkdirSync(path.join(ROOT, "data/review"), { recursive: true });
 writeFileSync(path.join(ROOT, "data/review/review.csv"), toCsv(rows));
@@ -92,6 +113,16 @@ for (const s of series) {
   e.variants += s.variants.length;
 }
 const variants = series.reduce((a, s) => a + s.variants.length, 0);
+// с какво води картата на серията: снимка на продукта, сцена/неясна снимка с вида върху нея, или без снимка
+const cardLead: Record<string, Record<string, number>> = {};
+for (const s of series) {
+  const layout = productLayout(s, tree);
+  const variant = leadVariant(s.variants, layout);
+  const lead = variant ? cardImages(variant, layout).lead : "none";
+  ((cardLead[s.sectionId] ??= {})[lead] = (cardLead[s.sectionId][lead] ?? 0) + 1);
+}
+const productTypes: Record<string, number> = {};
+for (const s of series) productTypes[s.productType ?? "?"] = (productTypes[s.productType ?? "?"] ?? 0) + 1;
 const stats = {
   products: products.length,
   series: series.length,
@@ -105,6 +136,8 @@ const stats = {
   seriesWithFacts: Object.keys(facts).length,
   priceOnRequest: series.flatMap((s) => s.variants).filter((v) => !v.price).length,
   promo: series.flatMap((s) => s.variants).filter((v) => v.isPromo).length,
+  cardLead,
+  productTypes,
 };
 writeFileSync(path.join(ROOT, "data/catalog-report.json"), JSON.stringify(stats, null, 2) + "\n");
 console.log(JSON.stringify(stats, null, 2));

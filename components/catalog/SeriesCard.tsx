@@ -4,11 +4,15 @@ import { HeartButton } from "@/components/HeartButton";
 import { CheckIcon } from "@/components/icons";
 import { catalogText } from "@/content/catalog";
 import { materialLabels } from "@/content/characteristics";
+import { cardImages, hoverImage } from "@/lib/catalog/images";
+import type { ProductLayout } from "@/lib/catalog/presentation";
+import { productTypeOf } from "@/lib/catalog/product-type";
 import { cardPrice, variantName } from "@/lib/catalog/query";
 import type { Series, Variant } from "@/lib/catalog/types";
+import "@/styles/cards.css";
 
-/** „5 цвята · Ламинат · 8 мм“ (решение 2). За вратите и банята — марката. */
-export function seriesMeta(s: Series): string {
+/** „5 цвята · Ламинат · 8 мм“ (решение 2). За вратите и банята — марката. shownType: видът, който картата вече показва. */
+export function seriesMeta(s: Series, shownType?: string): string {
   const parts: string[] = [];
   const n = s.variants.length;
   if (n > 1)
@@ -31,7 +35,8 @@ export function seriesMeta(s: Series): string {
     parts.push(
       `${thick.value.map((t) => String(t).replace(".", ",")).join(" / ")} мм`,
     );
-  return parts.join(" · ");
+  // видът на продукта вече стои над името: не го повтаряме
+  return parts.filter((part) => part !== shownType).join(" · ");
 }
 
 /** Етикет върху снимката: промоция (бордо) или наличност. „На склад“ само ако старият сайт го казва (решение 8). */
@@ -41,7 +46,11 @@ function tagOf(s: Series): { label: string; wine: boolean } | null {
   return null;
 }
 
-/** Картата от catalog.html: квадратна снимка (радиус 18), име, кратко описание, цена вдясно. */
+/**
+ * Картата от catalog.html: квадратна снимка (радиус 18), име, кратко описание, цена вдясно.
+ * Видът на продукта („Декинг“, „Смесител“) е винаги над името. Води снимката на самия продукт; ако вариантът
+ * няма такава, върху снимката стои видът на продукта; без снимка — видът на празно поле (lib/catalog/images.ts).
+ */
 export function SeriesCard({
   series,
   variant,
@@ -49,6 +58,7 @@ export function SeriesCard({
   unknownNote,
   reason,
   priority = false,
+  layout,
 }: {
   series: Series;
   variant: Variant;
@@ -58,8 +68,13 @@ export function SeriesCard({
   /** Помощникът: „защо е подходящ“ / какво не знаем */
   reason?: { text: string; sure: boolean };
   priority?: boolean;
+  /** Подредбата на продукта (productLayout), ако извикващият я знае: помага, когато снимките нямат измерена роля */
+  layout?: ProductLayout;
 }) {
-  const image = variant.images[0];
+  const pictures = cardImages(variant, layout);
+  const image = pictures.primary;
+  const hover = hoverImage(pictures.secondary, 640);
+  const type = productTypeOf(series);
   const tag = unknownNote
     ? { label: unknownNote, wine: false }
     : tagOf(series);
@@ -75,21 +90,28 @@ export function SeriesCard({
   return (
     <div className="relative">
       <Link href={href} className="zoom flex flex-col gap-3.5">
-        <div className="relative aspect-square overflow-hidden rounded-card bg-surface">
+        <div
+          className="card-photo relative aspect-square overflow-hidden rounded-card bg-surface"
+          data-alt={hover ? "" : undefined}
+          data-lead={pictures.lead}
+          style={hover ? ({ "--alt": hover } as React.CSSProperties) : undefined}
+        >
           {image ? (
             <Image
               src={image}
-              alt={variantName(series, variant, ", ")}
+              alt={catalogText.photoAlt(type, variantName(series, variant, ", "), pictures.lead === "none" ? "unknown" : pictures.lead)}
               fill
               sizes="(min-width: 1352px) 320px, (min-width: 700px) 33vw, 50vw"
-              className="im object-cover"
+              className={`im ${pictures.lead === "product" && (layout === "gallery" || layout === "details" || layout === "doors") ? "object-contain" : "object-cover"}`}
               loading={priority ? "eager" : "lazy"}
             />
           ) : (
-            <span className="absolute inset-0 flex items-center justify-center p-6 text-center text-small text-fg-secondary">
+            <span className="card-empty">
+              <strong>{type}</strong>
               {catalogText.noPhoto}
             </span>
           )}
+          {image && pictures.lead !== "product" && <span className="card-type-pill">{type}</span>}
           {tag && (
             <span className={`tag ${tag.wine ? "tag-offer" : ""}`}>
               {tag.label}
@@ -98,8 +120,11 @@ export function SeriesCard({
         </div>
         <div className="flex items-baseline justify-between gap-3 max-sm:flex-col max-sm:gap-1">
           <div className="min-w-0">
-            <p className="text-card font-medium">{series.name}</p>
-            <p className="text-small text-fg-secondary">{seriesMeta(series)}</p>
+            <p className="m2-kicker card-type mb-1">
+              <span>{type}</span>
+            </p>
+            <p className="card-name text-card font-medium">{series.name}</p>
+            <p className="text-small text-fg-secondary">{seriesMeta(series, type)}</p>
             {reason && (
               <p
                 className={`mt-1.5 flex gap-1.5 text-small ${reason.sure ? "text-fg" : "text-fg-secondary"}`}

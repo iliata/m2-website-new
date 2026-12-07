@@ -1,3 +1,4 @@
+import { productLayout } from "@/lib/catalog/presentation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -132,7 +133,7 @@ export default async function RoomPage({ params }: Props) {
                   {g.items.map(({ series, tier }, i) => {
                     const v = cardVariant(series);
                     const reason = withReason(g.id) ? { text: tier === "marked" ? t.marked(roomLabels[room.id]) : roomTypeReason(room.id), sure: true } : undefined;
-                    return <SeriesCard key={series.id} series={series} variant={v} href={seriesHref(series, tree, v)} reason={reason} priority={gi === 0 && i < 4} />;
+                    return <SeriesCard key={series.id} series={series} variant={v} href={seriesHref(series, tree, v)} reason={reason} priority={gi === 0 && i < 4} layout={productLayout(series, tree)} />;
                   })}
                 </div>
               </section>
