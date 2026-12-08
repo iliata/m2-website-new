@@ -27,10 +27,10 @@ export default class SmokeReporter {
     const folder = resolve("reports/e2e-smoke");
     const domains = new Map();
     const pages = new Map();
-    const emptyProductAlt = new Map();
-    for (const test of this.results) for (const [page, count] of Object.entries(test.emptyProductAlt ?? {})) {
+    const productAltIssues = new Map();
+    for (const test of this.results) for (const [page, count] of Object.entries(test.productAltIssues ?? {})) {
       const key = JSON.stringify([test.viewport, page]);
-      emptyProductAlt.set(key, Math.max(count, emptyProductAlt.get(key) ?? 0));
+      productAltIssues.set(key, Math.max(count, productAltIssues.get(key) ?? 0));
     }
     for (const test of this.results) for (const { page, domain, kind, count } of test.pages) {
       domains.set(domain, (domains.get(domain) ?? 0) + count);
@@ -43,11 +43,11 @@ export default class SmokeReporter {
     }).sort((a, b) => a.page.localeCompare(b.page) || a.viewport.localeCompare(b.viewport));
     const durationMs = Math.round(performance.now() - this.started);
     const status = this.results.some((test) => test.status === "FAIL") ? "failed" : result.status;
-    const emptyAltByPage = [...emptyProductAlt].map(([key, count]) => {
+    const productAltIssuesByPage = [...productAltIssues].map(([key, count]) => {
       const [viewport, page] = JSON.parse(key);
       return { viewport, page, count };
     }).sort((a, b) => a.page.localeCompare(b.page) || a.viewport.localeCompare(b.viewport));
-    const report = { status, durationMs, domains: Object.fromEntries([...domains].sort()), byPage, emptyAltByPage, tests: this.results };
+    const report = { status, durationMs, domains: Object.fromEntries([...domains].sort()), byPage, productAltIssuesByPage, tests: this.results };
     const escape = (value) => String(value).replace(/[|\r\n]/g, " ");
     const lines = [
       "# E2E smoke · blocked requests", "",
@@ -56,9 +56,11 @@ export default class SmokeReporter {
       ...Object.entries(report.domains).map(([domain, count]) => `| ${domain} | ${count} |`),
       "", "| Viewport | Page | Domain | Kind | Count |", "| --- | --- | --- | --- | ---: |",
       ...byPage.map((row) => `| ${row.viewport} | ${escape(row.page)} | ${row.domain} | ${row.kind} | ${row.count} |`),
-      "", "## Empty alt on product photos inside labeled controls", "",
-      "| Viewport | Page | Largest observed count |", "| --- | --- | ---: |",
-      ...emptyAltByPage.map((row) => `| ${row.viewport} | ${escape(row.page)} | ${row.count} |`),
+      "", "## Product image accessibility issues", "",
+      ...(productAltIssuesByPage.length ? [
+        "| Viewport | Page | Largest observed count |", "| --- | --- | ---: |",
+        ...productAltIssuesByPage.map((row) => `| ${row.viewport} | ${escape(row.page)} | ${row.count} |`),
+      ] : ["None observed."]),
       "", "## Journeys", "", "| Viewport | Journey | Status | Time (ms) | Reason |", "| --- | --- | --- | ---: | --- |",
       ...this.results.map((row) => `| ${row.viewport} | ${escape(row.journey)} | ${row.status} | ${row.durationMs} | ${escape(row.reasons.join("; "))} |`),
     ];

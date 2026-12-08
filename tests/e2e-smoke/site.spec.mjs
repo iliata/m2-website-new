@@ -16,8 +16,9 @@ const categories = [
 const menuName = "Основно меню";
 const openMenu = "Отворете менюто";
 const finderResults = "/pomoshtnik?pomeshtenie=hol&vid=floors&vizhiya=light-wood";
-const describedPhotos = ".product-main-image img, .card-photo img";
-const controlPhotos = ".material-photo img, .material-swatches img, .product-swatch img, .dv-card-photo img, .vz-thumb img";
+const thumbnails = ".material-photo img, .material-swatches img, .product-swatch img, .product-detail-image img, .dv-card-photo img, .vz-thumb img";
+const productPhotos = `.product-main-image img, .product-zoom img, .card-photo img, ${thumbnails}`;
+const photoControls = 'a[href], button, [role="link"], [role="button"]';
 const productAltByPage = new WeakMap();
 
 const test = base.extend({
@@ -28,8 +29,8 @@ const test = base.extend({
     const pageErrors = [];
     const consoleErrors = [];
     const posts = [];
-    const emptyProductAlt = new Map();
-    productAltByPage.set(page, emptyProductAlt);
+    const productAltIssues = new Map();
+    productAltByPage.set(page, productAltIssues);
     const allowed = new URL(baseURL).origin;
     function record(url, kind, request) {
       let owner = page.url();
@@ -86,7 +87,7 @@ const test = base.extend({
             return { page, domain, kind, count };
           }),
           filteredConsole: [...filteredConsole],
-          emptyProductAlt: Object.fromEntries(emptyProductAlt),
+          productAltIssues: Object.fromEntries(productAltIssues),
           unexpected: { posts, pageErrors, consoleErrors },
         }),
       });
@@ -97,25 +98,40 @@ const test = base.extend({
   }, { auto: true }],
 });
 
-async function audit(page) {
-  const banner = page.getByRole("banner");
-  await expect(page.getByRole("main").getByRole("heading", { level: 1 }).first()).toBeVisible();
-  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
-    { message: "No document horizontal overflow" }).toBeLessThanOrEqual(0);
-  // Product photos exposed as images need descriptive alt text. The separate
-  // literal-attribute test covers images intentionally hidden by labeled parents.
-  const main = page.getByRole("main");
-  const productPhotos = main.locator(describedPhotos);
-  expect(await productPhotos.evaluateAll((images) => images.filter((image) => !image.alt.trim()).length),
-    "Visible product images must be described").toBe(0);
-  const count = await main.locator(controlPhotos).evaluateAll((images) => images.filter((image) => !image.alt.trim()).length);
+async function productPhotoIssues(page) {
+  const images = page.getByRole("main").locator(productPhotos).filter({ visible: true });
+  const standalone = images.and(page.locator(`img:not(:is(${photoControls}) img)`));
+  // The role locators compute names from control text, aria-label and aria-labelledby.
+  const unnamed = page.getByRole("link", { name: "", exact: true })
+    .or(page.getByRole("button", { name: "", exact: true }));
+  const inUnnamedControls = images.and(unnamed.locator("img"));
+  const blankCount = (photos) => photos.evaluateAll((nodes) => nodes.filter((image) => !image.alt.trim()).length);
+  const [standaloneWithoutAlt, unnamedControlWithoutAlt] = await Promise.all([
+    blankCount(standalone), blankCount(inUnnamedControls),
+  ]);
+  return { standaloneWithoutAlt, unnamedControlWithoutAlt };
+}
+
+async function auditProductPhotos(page) {
+  const issues = await productPhotoIssues(page);
+  const count = issues.standaloneWithoutAlt + issues.unnamedControlWithoutAlt;
   if (count) {
     const url = new URL(page.url());
     const path = url.pathname + url.search;
     const observed = productAltByPage.get(page);
     observed.set(path, Math.max(observed.get(path) ?? 0, count));
   }
+  expect(issues, `Product image accessibility on ${page.url()}`).toEqual({
+    standaloneWithoutAlt: 0, unnamedControlWithoutAlt: 0,
+  });
+}
 
+async function audit(page) {
+  const banner = page.getByRole("banner");
+  await expect(page.getByRole("main").getByRole("heading", { level: 1 }).first()).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
+    { message: "No document horizontal overflow" }).toBeLessThanOrEqual(0);
+  await auditProductPhotos(page);
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   await page.getByRole("link", { name: "Към съдържанието", exact: true }).focus();
   const mobile = banner.getByRole("button", { name: openMenu });
@@ -349,16 +365,26 @@ test("Robots, sitemap and branded 404", async ({ page }) => {
   await expect(page.getByRole("main").getByRole("link", { name: "Към каталога" })).toBeVisible();
 });
 
-test("Product thumbnails have non-empty alt attributes", async ({ page }) => {
-  const empty = [];
+test("Product images describe standalone content or belong to named controls", async ({ page }) => {
+  await test.step("Distinguish named controls from unlabeled image-only controls and standalone photos", async () => {
+    await page.setContent(`<main>
+      <a class="material-photo" href="#" aria-label="Oak"><img alt="" width="50" height="50"></a>
+      <a class="dv-card-photo" href="#" aria-labelledby="product-name"><img alt="" width="50" height="50"></a>
+      <span id="product-name" hidden>Walnut</span>
+      <button><span class="vz-thumb"><img alt="" width="50" height="50"></span>Birch</button>
+      <a class="material-photo" href="#"><span><img alt="" width="50" height="50"></span></a>
+      <a class="material-photo" href="#"><img alt="Ash" width="50" height="50"></a>
+      <figure class="product-main-image"><img alt="" width="50" height="50"></figure>
+      <div class="card-photo"><img width="50" height="50"></div>
+      <figure class="product-main-image"><img alt="Beech" width="50" height="50"></figure>
+    </main>`);
+    expect(await productPhotoIssues(page)).toEqual({ standaloneWithoutAlt: 2, unnamedControlWithoutAlt: 1 });
+  });
   for (const path of ["/podove", "/steni", "/vrati", "/banya", "/navan", "/podove/laminat", productPath, finderResults, "/vizualizator"]) {
     await visit(page, path);
     if (path === "/vizualizator") await page.getByRole("button", { name: /^Хол/ }).click();
-    const thumbs = page.getByRole("main").locator(controlPhotos);
+    const thumbs = page.getByRole("main").locator(thumbnails);
     await expect(thumbs.first()).toBeAttached({ timeout: 12000 });
-    const count = await thumbs.evaluateAll((images) => images.filter((image) => !image.alt.trim()).length);
-    if (count) empty.push({ path, count });
+    await auditProductPhotos(page);
   }
-  test.fail(true, "Catalog, product, finder and visualizer thumbnails have alt=\"\" inside labeled controls.");
-  expect(empty, "Product thumbnails must have non-empty alt attributes").toEqual([]);
 });

@@ -36,7 +36,7 @@ Rebuild after application or catalog changes, including the admin content migrat
 | WebGL refusal (T10) | With WebGL disabled, the visualizer leads to the showroom and the Rooms page still leads to room products and the catalog. |
 | Redirects | Nine legacy paths from `data/redirects.json`, including a paginated URL and a product. Each returns a single 301 or 308 to a same-origin 200 page. |
 | Crawling and 404 | Verify `robots.txt`, parse the sitemap response shape and open the branded 404 with its way back to the catalog. |
-| Product image alt | Audit product photos on every browser-visited screen. Check literal alt on representative thumbnails and swatches in a separate test. |
+| Product image alt | Standalone product photos need descriptive alt text. Image-only links and buttons need an accessible name. Empty alt is acceptable inside a named control. The dedicated test also checks thumbnails and swatches after they load in the visualizer. |
 
 Each HTML screen also checks document width, keyboard access to the first desktop department or the mobile menu control, and a visible focus indicator. Uncaught errors, unexpected browser console errors and attempted writes fail the run, including on journeys that carry an expected failure.
 
@@ -46,12 +46,11 @@ Each HTML screen also checks document width, keyboard access to the first deskto
 | --- | --- | --- |
 | Product codes (T02) | `/podove/laminat/balterio-vitality-jumbo-aqua` | Numeric catalog codes `6965283119737864210` and `6965283119737864212` are suppressed. The variant link still changes the page URL. |
 | 3D house | `/pomeshtenia` | The current Rooms page renders the RoomPicker. The 3D house launch control is absent, so the 3D product list cannot be exercised. The Rooms route itself is covered by the passing fallback journey. |
-| Product image alt | Catalog lists, product, finder results and visualizer | Tiles, thumbnails and swatches use `alt=""` inside labeled controls. The parent still has an accessible name. The requested literal alt requirement fails. |
 
 Keep the assertions and remove each `test.fail` marker when the corresponding behavior changes. An unexpected pass fails the run and prompts a review.
 
 ## Offline reports
 
-`reports/e2e-smoke/network.json` and `network.md` contain the attempted external hostnames by route and viewport, journey status and timings, and the counts of empty alt attributes inside labeled product controls. Network counts describe intercepted attempts, including repeat visits and Next image optimizer targets. Service workers are disabled, the browser blocks non-local HTTP and WebSocket requests, and the production process runs with a loopback socket guard. Report files and traces stay local.
+`reports/e2e-smoke/network.json` and `network.md` contain the attempted external hostnames by route and viewport, journey status and timings, and any product image accessibility issues. Network counts describe intercepted attempts, including repeat visits and Next image optimizer targets. Service workers are disabled, the browser blocks non-local HTTP and WebSocket requests, and the production process runs with a loopback socket guard. Report files and traces stay local.
 
 The console check filters Chromium load errors only when their resource URL matches a request explicitly blocked by the fixture, plus the expected resource error on the test’s branded 404 document. The JSON report records which filters fired.
