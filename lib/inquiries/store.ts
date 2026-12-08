@@ -4,6 +4,7 @@
  * четири метода (в базата: уникален индекс по `idempotency_key`, брояч `rev` от последователност, смяната на
  * статуса и редът в историята в една транзакция).
  */
+import type { AdminInquiryList, AdminInquiryQuery } from "./admin-list";
 import type { Inquiry, InquiryStatus, InquiryStatusEntry } from "./types";
 
 /** Новият запис, преди хранилището да му даде `rev` */
@@ -53,6 +54,8 @@ export interface InquiryStore {
   list(query?: ListQuery): Promise<ListPage>;
   /** сменя статуса и добавя ред в историята заедно */
   updateStatus(id: string, to: InquiryStatus, update: StatusUpdate): Promise<StatusResult>;
+  /** списъкът за панела: филтри, търсене, най-новите първи, по страници (admin-list.ts) */
+  adminList(query: AdminInquiryQuery): Promise<AdminInquiryList>;
 }
 
 export class InvalidCursorError extends Error {

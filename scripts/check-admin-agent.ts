@@ -1,0 +1,392 @@
+/**
+ * Сценарий в браузър за M4: запитванията от сайта и състоянието на агента „Сийка“ в панела, заедно с подписаните
+ * адреси на агента. Пуска се на 1440 и на 390 px.
+ *
+ * Сайтът трябва да върви при разработка със същите файлове и същите тестови ключове (стойностите са измислени и се
+ * подават само в командата, не се пишат във файл):
+ *
+ *   INQUIRY_LOCAL_STORE=<файл> AGENT_STATUS_LOCAL_STORE=<файл> M2_AGENT_PULL_KEY_ID=… M2_AGENT_PULL_SECRET=… \
+ *   M2_AGENT_PUSH_KEY_ID=… M2_AGENT_PUSH_SECRET=… npx next dev -p 3250
+ *   (същите променливи) BASE_URL=http://localhost:3250 npm run check:admin-agent
+ *
+ * Какво прави на всяка ширина:
+ * 1. Зарежда измислени запитвания; панелът за агента показва „още не се е свързвал“.
+ * 2. Агентът тегли запитванията с подпис и отбелязва едно като „видяно“; панелът го показва, с агента в историята.
+ * 3. Служител сменя статуса ръчно; историята, журналът и следващото теглене на агента го показват.
+ * 4. Филтри, търсене, страници и оцветяване на чакащите над прага.
+ * 5. Текстът на клиента с HTML и скрипт се вижда като обикновен текст.
+ * 6. Агентът изпраща състояние: „не се обажда“ (стара снимка), „на линия“, неуспяла задача. Ключът за теглене се отказва.
+ * 7. Правата: редакторът няма достъп; продажбите не виждат състоянието на агента.
+ * Скрийншотите са в screenshots/admin-agent/. Накрая файловете и примерните данни на панела се връщат в начален вид.
+ */
+import "./env-d";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, rmSync } from "node:fs";
+import path from "node:path";
+import type { Browser, BrowserContext, Page } from "playwright";
+import { signAgentRequest, type AgentKey } from "../lib/agent-auth/signing";
+import { createLocalAgentStatusStore } from "../lib/agent-status/local-store";
+import { createLocalInquiryStore } from "../lib/inquiries/local-store";
+import type { NewInquiry } from "../lib/inquiries/store";
+import type { InquirySource } from "../lib/inquiries/types";
+
+const base = process.env.BASE_URL ?? "http://localhost:3250";
+const inquiryFile = process.env.INQUIRY_LOCAL_STORE;
+const statusFile = process.env.AGENT_STATUS_LOCAL_STORE;
+const key = (prefix: string): AgentKey => ({ id: process.env[`${prefix}_KEY_ID`] ?? "", secret: process.env[`${prefix}_SECRET`] ?? "" });
+const pull = key("M2_AGENT_PULL");
+const push = key("M2_AGENT_PUSH");
+const shots = path.join("screenshots", "admin-agent");
+const users = { owner: "u-owner", sales: "u-sales", editor: "u-editor" } as const;
+type Role = keyof typeof users;
+const enc = new TextEncoder();
+const LIST = "/api/agent/v1/inquiries";
+const STATUS = "/api/agent/v1/status";
+const ADMIN_LIST = "/admin/agent/zapitvania";
+const ADMIN_STATUS = "/admin/agent/sastoyanie";
+/** истински код от каталога, за да има връзка към публичната страница */
+const realCode = "6965283119737864212";
+const hostile = '<script>window.__m2x = 1</script><img src=x onerror="window.__m2x = 2"> <b>удебелено</b> https://primer.test/x\nвтори ред & "кавички"';
+
+const results: [string, boolean, string?][] = [];
+const check = (name: string, ok: boolean, info?: string) => {
+  results.push([name, ok, info]);
+  console.log(`${ok ? "OK  " : "FAIL"}  ${name}${info ? `  (${info})` : ""}`);
+};
+
+function seedAdmin() {
+  const r = spawnSync(process.execPath, ["--import", "tsx", "--conditions=react-server", "scripts/admin-seed.ts"], { stdio: "pipe", encoding: "utf8" });
+  if (r.status !== 0) throw new Error(`admin:seed: ${r.stderr}`);
+}
+
+const uid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+const ago = (hours: number) => new Date(Date.now() - hours * 3_600_000).toISOString();
+
+function sample(n: number, hoursAgo: number, extra: Partial<NewInquiry> = {}): NewInquiry {
+  const at = ago(hoursAgo);
+  return {
+    id: uid(n),
+    createdAt: at,
+    updatedAt: at,
+    source: "general",
+    locale: "bg",
+    sourcePage: "/zapitvane",
+    pro: false,
+    customer: { name: `Тест Пълнеж ${n}`, phone: `+3598850001${String(n).padStart(2, "0")}`, email: `test${n}@primer.test`, preferredContact: "any" },
+    consent: { given: true, policyVersion: "test-v0", timestamp: at },
+    items: [{ productCode: `TEST-${String(n).padStart(3, "0")}`, name: "Тестов продукт", verified: false }],
+    message: "",
+    status: "new",
+    statusHistory: [{ status: "new", at, actor: "site" }],
+    agentRefs: {},
+    idempotencyKey: `admin-agent-${String(n).padStart(8, "0")}`,
+    ...extra,
+  };
+}
+
+const OVERDUE = 1;
+const FRESH = 2;
+const ROOM = 3;
+
+async function seedInquiries() {
+  rmSync(inquiryFile!, { force: true });
+  rmSync(statusFile!, { force: true });
+  const store = createLocalInquiryStore(inquiryFile!);
+  // пълнежът е по-стар и вече приключен, за да не се брои за чакащ
+  for (let n = 10; n < 38; n++) {
+    const source: InquirySource = n % 2 ? "general" : "my_room";
+    await store.create(sample(n, 72 + n, { source, status: "closed", statusHistory: [{ status: "new", at: ago(72 + n), actor: "site" }, { status: "closed", at: ago(60), actor: "agent" }] }));
+  }
+  await store.create(
+    sample(OVERDUE, 30, {
+      source: "product",
+      sourcePage: "/podove/laminat/balterio-vitality-jumbo-aqua?tsvyat=oak-urban",
+      customer: { name: "Тест Просрочен", phone: "+359885000777", email: "prosrochen@primer.test", preferredContact: "phone" },
+      items: [{ productCode: realCode, name: "Oak Urban", verified: true, quantity: 24, unit: "m2" }],
+      areaM2: 24,
+      message: hostile,
+    }),
+  );
+  await store.create(sample(FRESH, 2, { customer: { name: "Мария Тестова", phone: "+359887123456", email: "", preferredContact: "phone" }, message: "Моля, обадете се следобед." }));
+  await store.create(
+    sample(ROOM, 5, {
+      source: "visualizer_room",
+      sourcePage: "/moyata-staya?staya=demo",
+      customer: { name: "Тест Стая", phone: "", email: "staya@primer.test", preferredContact: "email" },
+      items: [{ productCode: realCode, name: "Oak Urban", verified: true, surface: "floor" }],
+      visualizer: { savedRoomId: "room-demo-01", shareUrl: null, roomType: { id: "hol", label: "Хол" }, productCodesBySurface: { floor: [realCode] }, picturesAttached: 1 },
+    }),
+  );
+}
+
+let offset = 0;
+async function agent(method: string, target: string, opts: { body?: string; key?: AgentKey } = {}) {
+  const body = opts.body ?? "";
+  // всяка заявка с друго време, за да не се брои за повторение
+  const timestamp = Math.floor(Date.now() / 1000) - (offset = (offset + 1) % 200);
+  const headers: Record<string, string> = { ...signAgentRequest({ method, path: target, body: enc.encode(body) }, opts.key ?? pull, timestamp) };
+  if (body) headers["Content-Type"] = "application/json";
+  const response = await fetch(base + target, { method, headers, ...(body ? { body } : {}), redirect: "manual" });
+  let json: Record<string, unknown> = {};
+  try {
+    json = (await response.json()) as Record<string, unknown>;
+  } catch {
+    json = { error: "non_json_response" };
+  }
+  return { status: response.status, json };
+}
+
+const report = (extra: Record<string, unknown> = {}) =>
+  JSON.stringify({
+    agentVersion: "1.4.2-test",
+    alive: true,
+    lastBackupAt: ago(7),
+    dailyModelSpend: { amount: 1.25, currency: "USD" },
+    errorsSinceLastSnapshot: 0,
+    jobs: [
+      { name: "inquiry_poll", lastRunAt: ago(0.05), result: "ok" },
+      { name: "backup", lastRunAt: ago(7), result: "ok" },
+    ],
+    ...extra,
+  });
+
+async function ctxFor(browser: Browser, role: Role, width: number): Promise<BrowserContext> {
+  const phone = width < 700;
+  const ctx = await browser.newContext({ viewport: { width, height: phone ? 844 : 900 }, isMobile: phone, hasTouch: phone, locale: "en-US" });
+  await ctx.addCookies([{ name: "m2_admin_dev", value: users[role], url: base }]);
+  return ctx;
+}
+
+function watch(page: Page, label: string) {
+  const errs: string[] = [];
+  page.on("pageerror", (e) => errs.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error" && !/Download the React DevTools|favicon/i.test(m.text())) errs.push(m.text());
+  });
+  return () => check(`${label}: без грешки в страницата`, errs.length === 0, errs.slice(0, 2).join(" | "));
+}
+
+const open = (page: Page, url: string) => page.goto(`${base}${url}`, { waitUntil: "networkidle" });
+const shot = async (page: Page, name: string) => {
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: path.join(shots, `${name}.png`), fullPage: true });
+};
+const overflow = async (page: Page, label: string) => {
+  const px = (await page.evaluate("document.documentElement.scrollWidth - innerWidth")) as number;
+  check(`${label}: без хоризонтален скрол`, px <= 0, `${px}px`);
+};
+const rowNames = (page: Page) => page.locator("table.ad-list tbody tr th[scope=row] a").allInnerTexts();
+const health = (page: Page) => page.locator("[data-agent-health]").getAttribute("data-agent-health");
+
+async function scenario(browser: Browser, width: number) {
+  const w = `${width}`;
+  await seedInquiries();
+  seedAdmin();
+
+  const owner = await ctxFor(browser, "owner", width);
+  const sales = await ctxFor(browser, "sales", width);
+  const op = await owner.newPage();
+  const sp = await sales.newPage();
+  const ownerDone = watch(op, `${w} собственик`);
+  const salesDone = watch(sp, `${w} продажби`);
+
+  /* 1. още няма снимка от агента */
+  await open(op, ADMIN_STATUS);
+  check(`${w} състояние: „още не се е свързвал“, когато няма данни`, (await health(op)) === "never" && (await op.locator("[data-agent-health]").innerText()).includes("Още не се е свързвал"));
+  await shot(op, `owner-sastoyanie-nikoga-${w}`);
+
+  /* 2. агентът тегли и отбелязва „видяно“ */
+  const pulled = await agent("GET", `${LIST}?limit=200`);
+  const items = (pulled.json.items ?? []) as { id: string; status: string }[];
+  check(`${w} агент: подписаното теглене връща всички запитвания`, pulled.status === 200 && items.length === 31, `${pulled.status}, ${items.length}`);
+  const cursor = String(pulled.json.cursor);
+  const seen = await agent("POST", `${LIST}/${uid(FRESH)}/status`, { body: JSON.stringify({ status: "seen" }) });
+  check(`${w} агент: смяна на статус на „видяно“`, seen.status === 200 && (seen.json.inquiry as { status: string } | undefined)?.status === "seen", String(seen.status));
+
+  await open(sp, ADMIN_LIST);
+  const freshRow = sp.locator("table.ad-list tbody tr", { hasText: "Мария Тестова" });
+  check(`${w} списък: продажбите виждат промяната от агента („Видяно“)`, (await freshRow.getAttribute("data-status")) === "seen" && (await freshRow.innerText()).includes("Видяно"));
+  const names = await rowNames(sp);
+  check(`${w} списък: най-новите първи, 25 на страница`, names.length === 25 && names[0] === "Мария Тестова" && names[1] === "Тест Стая" && names[2] === "Тест Просрочен", names.slice(0, 3).join(", "));
+  const lateRow = sp.locator("table.ad-list tbody tr", { hasText: "Тест Просрочен" });
+  const lateText = await lateRow.innerText();
+  check(`${w} списък: „ново“ над 24 часа е оцветено, по-новото не е`, (await lateRow.getAttribute("data-late")) === "true" && lateText.includes("Над 24 ч без реакция") && (await sp.locator("tr[data-late]").count()) === 1);
+  check(`${w} списък: редът показва източник, брой продукти и възраст`, lateText.includes("Продукт") && lateText.includes("1 продукт") && /30 ч/.test(lateText), lateText.replace(/\s+/g, " ").slice(0, 120));
+  check(`${w} списък: общият брой и страниците`, (await sp.locator(".ad-count").innerText()).includes("1–25 от 31"));
+  await overflow(sp, `${w} списък (продажби)`);
+  await shot(sp, `sales-zapitvania-${w}`);
+
+  /* 4. филтри, търсене, страници */
+  await sp.getByRole("link", { name: "По-старите" }).click();
+  await sp.waitForURL(/p=2/);
+  check(`${w} списък: втората страница носи останалите шест`, (await rowNames(sp)).length === 6);
+  const count = async (query: string) => {
+    await open(sp, `${ADMIN_LIST}?${query}`);
+    return rowNames(sp);
+  };
+  const byStatus = await count("status=new");
+  check(`${w} филтър по статус „Ново“`, byStatus.length === 2 && byStatus.includes("Тест Просрочен") && byStatus.includes("Тест Стая"), byStatus.join(", "));
+  const bySource = await count("source=visualizer_room");
+  check(`${w} филтър по източник „Стая от визуализатора“`, bySource.length === 1 && bySource[0] === "Тест Стая");
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Sofia" });
+  const byDate = await count(`from=${today}&to=${today}`);
+  check(`${w} филтър по дата (днес)`, byDate.includes("Мария Тестова") && !byDate.includes("Тест Просрочен") && byDate.every((n) => !n.startsWith("Тест Пълнеж")), byDate.join(", "));
+  // търсенето през самата форма
+  await open(sp, ADMIN_LIST);
+  await sp.getByLabel("Търсене").fill("0887 123 456");
+  await sp.getByRole("button", { name: "Покажи" }).click();
+  await sp.waitForURL(/q=/);
+  const byPhone = await rowNames(sp);
+  check(`${w} търсене по телефон (с интервали и 0)`, byPhone.length === 1 && byPhone[0] === "Мария Тестова", byPhone.join(", "));
+  const byName = await count(`q=${encodeURIComponent("просрочен")}`);
+  check(`${w} търсене по име`, byName.length === 1 && byName[0] === "Тест Просрочен");
+  const byCode = await count(`q=${realCode}`);
+  check(`${w} търсене по код на продукт`, byCode.length === 2 && byCode.includes("Тест Просрочен") && byCode.includes("Тест Стая"), byCode.join(", "));
+  const none = await count(`q=${encodeURIComponent("няма такова")}`);
+  check(`${w} търсене без съвпадения: празно състояние`, none.length === 0 && (await sp.locator(".ad-empty").innerText()).includes("Няма съвпадения"));
+
+  /* 3. ръчна смяна на статус от продажбите */
+  await open(sp, `${ADMIN_LIST}/${uid(FRESH)}`);
+  const history = sp.locator("[data-status-history]");
+  check(`${w} запитване: историята показва агента`, (await history.innerText()).includes("Видяно · Агентът „Сийка“"));
+  const options = await sp.getByLabel("Нов статус").locator("option").allInnerTexts();
+  check(`${w} запитване: предлагат се само позволените следващи статуси`, options.join("|") === "Изберете|Поето|Приключено", options.join("|"));
+  await sp.getByLabel("Нов статус").selectOption("claimed");
+  await sp.getByRole("button", { name: "Запиши статуса" }).click();
+  await sp.getByRole("status").filter({ hasText: "Записано" }).waitFor();
+  await sp.waitForFunction(() => document.querySelector("[data-status-history]")?.textContent?.includes("Поето"));
+  const after = await history.innerText();
+  check(`${w} запитване: ръчната смяна е в историята със служителя`, after.includes("Поето · Мария Пробна (от панела)"), after.replace(/\s+/g, " ").slice(0, 140));
+  check(`${w} запитване: значката вече е „Поето“`, (await sp.locator(".ad-meta [data-site-status]").getAttribute("data-site-status")) === "claimed");
+  await overflow(sp, `${w} запитване (продажби)`);
+  await shot(sp, `sales-zapitvane-${w}`);
+
+  const next = await agent("GET", `${LIST}?cursor=${cursor}`);
+  const changed = ((next.json.items ?? []) as { id: string; status: string; statusHistory: { actor: string }[] }[]).find((i) => i.id === uid(FRESH));
+  check(`${w} агент: следващото теглене носи промяната от панела`, next.status === 200 && changed?.status === "claimed" && changed.statusHistory.at(-1)?.actor === "admin:u-sales", `${next.status} ${changed?.status}`);
+  const skip = await agent("POST", `${LIST}/${uid(FRESH)}/status`, { body: JSON.stringify({ status: "converted" }) });
+  check(`${w} агент: същите правила за двамата (прескачане → 409)`, skip.status === 409 && skip.json.error === "illegal_transition");
+
+  // собственикът довежда до оферта с номер
+  await open(op, `${ADMIN_LIST}/${uid(FRESH)}`);
+  await op.getByLabel("Нов статус").selectOption("offer_created");
+  await op.getByLabel(/Номер на оферта/).fill("OF-2026/15");
+  await op.getByRole("button", { name: "Запиши статуса" }).click();
+  await op.getByRole("status").filter({ hasText: "Записано" }).waitFor();
+  await op.waitForFunction(() => document.querySelector("[data-offer-number]")?.textContent?.includes("OF-2026/15"));
+  check(`${w} запитване: номерът на офертата е записан`, (await op.locator("[data-offer-number]").innerText()).includes("OF-2026/15"));
+  await open(op, ADMIN_LIST);
+  check(`${w} списък: редът показва номера на офертата`, (await op.locator("table.ad-list tbody tr", { hasText: "Мария Тестова" }).innerText()).includes("OF-2026/15"));
+  await overflow(op, `${w} списък (собственик)`);
+  await shot(op, `owner-zapitvania-${w}`);
+
+  /* 5. текстът на клиента е обикновен текст */
+  await open(op, `${ADMIN_LIST}/${uid(OVERDUE)}`);
+  const text = op.locator("[data-customer-text]");
+  check(`${w} текст от клиента: показан точно както е въведен`, (await text.evaluate((el) => el.textContent)) === hostile);
+  check(`${w} текст от клиента: без елементи и без връзки вътре`, (await text.locator("*").count()) === 0);
+  check(`${w} текст от клиента: скриптът не се е изпълнил`, (await op.evaluate("window.__m2x")) === undefined);
+  check(`${w} текст от клиента: означен като текст от клиента`, (await op.locator("#sh-message").innerText()) === "Текст от клиента");
+  const body = await op.locator(".ad-inquiry").innerText();
+  check(`${w} запитване: контакт, код, съгласие и предупреждение за чакане`, body.includes("+359885000777") && body.includes("prosrochen@primer.test") && body.includes(realCode) && body.includes("test-v0") && body.includes("Стои „Ново“ повече от 24 часа"));
+  const link = op.getByRole("link", { name: "Виж на сайта" });
+  const href = (await link.count()) ? await link.first().getAttribute("href") : null;
+  check(`${w} запитване: кодът води към публичната страница на варианта`, !!href && href.startsWith("/podove/") && /tsvyat=.*oak-urban/.test(href), String(href));
+  check(`${w} запитване: няма цени`, !/цена|€|лв\b/i.test(body));
+  await overflow(op, `${w} запитване (собственик)`);
+  await shot(op, `owner-zapitvane-${w}`);
+
+  await open(op, `${ADMIN_LIST}/${uid(ROOM)}`);
+  const room = await op.locator(".ad-inquiry").innerText();
+  check(`${w} запитване от стая: стаята, номерът ѝ и липсващият адрес за споделяне`, room.includes("Хол") && room.includes("room-demo-01") && room.includes("Стаята е запазена само в браузъра на клиента"));
+  await shot(op, `owner-zapitvane-staya-${w}`);
+
+  /* журналът */
+  await open(op, "/admin/nastroyki/zhurnal");
+  const log = await op.locator(".ad-audit").innerText();
+  check(`${w} журнал: ръчните смени са записани със служителя`, log.includes("Запитване от сайта") && log.includes("Мария Пробна") && log.includes("claimed") && log.includes("OF-2026/15"));
+
+  /* 6. състоянието на агента */
+  const denied = await agent("POST", STATUS, { body: report(), key: pull });
+  check(`${w} състояние: ключът за теглене се отказва`, denied.status === 401 && denied.json.error === "invalid_signature", `${denied.status} ${String(denied.json.error)}`);
+  const unknown = await agent("POST", STATUS, { body: report({ customerPhone: "+359885000777" }), key: push });
+  check(`${w} състояние: непознато поле се отказва`, unknown.status === 400 && unknown.json.error === "bad_request", `${unknown.status}`);
+  await open(op, ADMIN_STATUS);
+  check(`${w} състояние: отказаните снимки не са записани`, (await health(op)) === "never");
+
+  // стара снимка направо във файла: така се вижда „не се обажда“ без чакане
+  await createLocalAgentStatusStore(statusFile!).record({ ...JSON.parse(report()), receivedAt: ago(0.75), keyId: push.id });
+  await open(op, ADMIN_STATUS);
+  const offlineText = await op.locator("[data-agent-health]").innerText();
+  check(`${w} състояние: „не се обажда“ след 30 минути без снимка`, (await health(op)) === "offline" && offlineText.includes("Не се обажда") && offlineText.includes("45 мин"), offlineText.replace(/\s+/g, " ").slice(0, 120));
+  await shot(op, `owner-sastoyanie-ne-se-obazhda-${w}`);
+
+  const pushed = await agent("POST", STATUS, { body: report(), key: push });
+  check(`${w} състояние: подписаната снимка е приета`, pushed.status === 200 && pushed.json.ok === true, String(pushed.status));
+  await open(op, ADMIN_STATUS);
+  const online = await op.locator("main").innerText();
+  check(`${w} състояние: „на линия“ с версия, архив и разход`, (await health(op)) === "online" && online.includes("На линия") && online.includes("1.4.2-test") && online.includes("1,25 USD") && online.includes("inquiry_poll"));
+  check(`${w} състояние: няма оцветени задачи, когато всички са минали`, (await op.locator("tr[data-job-result=failed]").count()) === 0);
+  await shot(op, `owner-sastoyanie-na-linia-${w}`);
+
+  const failed = await agent("POST", STATUS, {
+    key: push,
+    body: report({ alive: false, errorsSinceLastSnapshot: 3, errorCodes: ["bizzio_timeout"], jobs: [{ name: "inquiry_poll", lastRunAt: ago(0.05), result: "ok" }, { name: "backup", lastRunAt: ago(0.2), result: "failed", errorCode: "disk_full" }] }),
+  });
+  check(`${w} състояние: снимка с неуспяла задача е приета`, failed.status === 200);
+  await open(op, ADMIN_STATUS);
+  const bad = await op.locator("main").innerText();
+  const badRow = op.locator("tr[data-job-result=failed]");
+  check(`${w} състояние: неуспялата задача е оцветена, с кода на грешката`, (await health(op)) === "unwell" && (await badRow.getAttribute("data-late")) === "true" && (await badRow.innerText()).includes("disk_full") && bad.includes("Неуспели задачи: backup") && bad.includes("bizzio_timeout"));
+  check(`${w} състояние: кратката история показва трите снимки`, (await op.locator("section[aria-labelledby=ag-history] tbody tr").count()) === 3);
+  await overflow(op, `${w} състояние`);
+  await shot(op, `owner-sastoyanie-neuspyala-zadacha-${w}`);
+
+  /* 7. права */
+  await open(sp, ADMIN_STATUS);
+  check(`${w} права: продажбите нямат достъп до състоянието на агента`, (await sp.locator(".ad-denied").count()) === 1 && (await sp.locator("[data-agent-health]").count()) === 0);
+  const editor = await ctxFor(browser, "editor", width);
+  const ep = await editor.newPage();
+  for (const [name, url] of [["списъка", ADMIN_LIST], ["запитването", `${ADMIN_LIST}/${uid(OVERDUE)}`], ["състоянието", ADMIN_STATUS]]) {
+    await open(ep, url);
+    const page = await ep.locator("main").innerText();
+    check(`${w} права: редакторът няма достъп до ${name}`, (await ep.locator(".ad-denied").count()) === 1 && !page.includes("Тест Просрочен") && !page.includes("+359885000777"));
+  }
+  const menu = async (page: Page) => page.locator("#ad-side").evaluate((el) => el.textContent ?? "");
+  check(`${w} меню: собственикът вижда двата екрана`, (await menu(op)).includes("Запитвания от сайта") && (await menu(op)).includes("Състояние на агента"));
+  check(`${w} меню: продажбите виждат само запитванията`, (await menu(sp)).includes("Запитвания от сайта") && !(await menu(sp)).includes("Състояние на агента"));
+  check(`${w} меню: редакторът не вижда раздела`, !(await menu(ep)).includes("Запитвания от сайта") && !(await menu(ep)).includes("Състояние на агента"));
+  await open(op, "/admin/nastroyki/zhurnal");
+  check(`${w} журнал: отказите на редактора са записани`, (await op.locator(".ad-audit").innerText()).includes("Отказан достъп"));
+
+  ownerDone();
+  salesDone();
+  await owner.close();
+  await sales.close();
+  await editor.close();
+}
+
+async function main() {
+  if (!inquiryFile || !statusFile) throw new Error("Задайте INQUIRY_LOCAL_STORE и AGENT_STATUS_LOCAL_STORE (същите файлове като на сървъра).");
+  if (!pull.id || !pull.secret || !push.id || !push.secret) throw new Error("Задайте тестовите ключове M2_AGENT_PULL_* и M2_AGENT_PUSH_* (същите като на сървъра).");
+  if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(base)) throw new Error("Проверката работи само срещу локален сайт.");
+  const { chromium } = await import("playwright");
+  mkdirSync(shots, { recursive: true });
+  const browser = await chromium.launch();
+  try {
+    for (const width of [1440, 390]) await scenario(browser, width);
+  } finally {
+    await browser.close();
+    rmSync(inquiryFile, { force: true });
+    rmSync(statusFile, { force: true });
+    seedAdmin();
+  }
+  const bad = results.filter((r) => !r[1]);
+  console.log(`\n${results.length - bad.length} от ${results.length} проверки минаха. Скрийншоти: ${shots}`);
+  if (bad.length) process.exit(1);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

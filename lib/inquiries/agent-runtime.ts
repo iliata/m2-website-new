@@ -23,10 +23,15 @@ export const agentReplay = replay;
 export const agentLimiter = limiter;
 let local: InquiryStore | undefined;
 
+/** Хранилището на запитванията без каталога: за proxy.ts и за панела. null → продукционна сборка без база */
+export function inquiryStoreOrNull(): InquiryStore | null {
+  return process.env.NODE_ENV === "production" ? null : (local ??= createLocalInquiryStore());
+}
+
 export function agentHttpDeps(): AgentHttpDeps {
   return {
     secrets: () => loadAgentSecrets(),
-    store: process.env.NODE_ENV === "production" ? null : (local ??= createLocalInquiryStore()),
+    store: inquiryStoreOrNull(),
     replay,
     limiter,
     now: () => new Date(),

@@ -236,6 +236,7 @@ export const adminText = {
       inquiry: "Запитване",
       inquiry_note: "Бележка",
       inquiry_task: "Задача",
+      site_inquiry: "Запитване от сайта",
       session: "Вход",
     } as Record<string, string>,
   },

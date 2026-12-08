@@ -94,11 +94,18 @@ export interface InquiryVisualizer {
   // Приблизителни площи няма: сайтът не ги смята.
 }
 
+/** Кой е сменил статуса */
+export type InquiryActor = "site" | "agent" | "staff" | `admin:${string}`;
+
 export interface InquiryStatusEntry {
   status: InquiryStatus;
   /** ISO, UTC */
   at: string;
-  actor: "site" | "agent" | "staff";
+  /**
+   * `site`: приемането; `agent`: агентът през подписания адрес; `admin:<id>`: служител от панела, с неговото id
+   * (не име); `staff` е запазено от M1 и не се пише.
+   */
+  actor: InquiryActor;
   /** кратка бележка от системата (не от клиента) */
   note?: string;
 }

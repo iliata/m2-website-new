@@ -10,6 +10,7 @@ export type Permission =
   | "inquiries.work"
   | "inquiries.prices"
   | "inquiries.export"
+  | "agent.status"
   | "audit.read"
   | "catalog.read"
   | "catalog.edit"
@@ -33,6 +34,8 @@ const matrix: Record<Permission, readonly Role[]> = {
   "inquiries.prices": ["owner", "sales"],
   // износ, изтриване, лични данни: само собственикът (§7)
   "inquiries.export": ["owner"],
+  // състоянието на агента „Сийка“ (версия, архив, разход, грешки): само собственикът (DECISIONS.md, M4)
+  "agent.status": ["owner"],
   "audit.read": ["owner"],
   // каталогът: всички четат; продукти, снимки, текстове и филтри се редактират и публикуват от собственика и редактора (§7)
   "catalog.read": ["owner", "sales", "editor"],
@@ -94,6 +97,15 @@ const ownerEditor: readonly Role[] = ["owner", "editor"];
 export const nav: NavSection[] = [
   { id: "nachalo", label: "Начало", href: "/admin", roles: all, built: true },
   { id: "zapitvania", label: "Запитвания", href: "/admin/zapitvania", roles: team, built: true },
+  {
+    id: "agent",
+    label: "Агент „Сийка“",
+    children: [
+      // запитванията от формите на сайта, със статусите на агента; същите права като „Запитвания“ (§7)
+      { id: "agent-zapitvania", label: "Запитвания от сайта", href: "/admin/agent/zapitvania", roles: team, built: true, stage: "M4" },
+      { id: "agent-sastoyanie", label: "Състояние на агента", href: "/admin/agent/sastoyanie", roles: owner, built: true, stage: "M4" },
+    ],
+  },
   {
     id: "katalog",
     label: "Каталог",

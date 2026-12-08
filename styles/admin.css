@@ -1896,3 +1896,40 @@ a.ad-stat:hover {
     flex-wrap: wrap;
   }
 }
+
+/* ── Агент „Сийка“: запитванията от сайта и състоянието (M4) ────────────── */
+.ad-customer-text {
+  padding: 12px 14px;
+  border: 1px solid var(--m2-line);
+  border-radius: var(--m2-ad-radius);
+  background: var(--m2-bg);
+}
+
+.ad-agent-state .ad-h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ad-agent-dot {
+  flex: none;
+  width: var(--m2-ad-dot);
+  height: var(--m2-ad-dot);
+  border-radius: 50%;
+  background: var(--m2-fg-secondary);
+}
+
+.ad-agent-state[data-agent-health="online"] .ad-agent-dot {
+  background: var(--m2-ad-ok);
+}
+
+.ad-agent-state[data-agent-health="offline"],
+.ad-agent-state[data-agent-health="unwell"] {
+  border-color: var(--m2-ad-alert);
+  background: var(--m2-ad-alert-soft);
+}
+
+.ad-agent-state[data-agent-health="offline"] .ad-agent-dot,
+.ad-agent-state[data-agent-health="unwell"] .ad-agent-dot {
+  background: var(--m2-ad-alert);
+}

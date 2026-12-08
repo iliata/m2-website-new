@@ -10,6 +10,7 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { filterAdminInquiries } from "./admin-list";
 import { applyStatus, clampLimit, decodeCursor, encodeCursor, type CreateResult, type InquiryStore, type StatusResult } from "./store";
 import type { Inquiry } from "./types";
 
@@ -117,6 +118,13 @@ export function createLocalInquiryStore(file: string = defaultInquiryFile(), clo
       const rows = (await readData(file)).inquiries.filter((i) => i.rev > after).sort((a, b) => a.rev - b.rev);
       const items = rows.slice(0, limit);
       return { items, cursor: encodeCursor(items.length ? items[items.length - 1].rev : after), hasMore: rows.length > items.length };
+    },
+
+    async adminList(query) {
+      const rows = filterAdminInquiries((await readData(file)).inquiries, query);
+      const offset = Math.max(0, Math.floor(query.offset ?? 0));
+      const limit = Math.min(200, Math.max(1, Math.floor(query.limit ?? 25)));
+      return { rows: rows.slice(offset, offset + limit), total: rows.length };
     },
 
     updateStatus: (id, to, update) =>

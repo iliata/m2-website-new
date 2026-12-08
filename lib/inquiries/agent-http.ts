@@ -76,8 +76,9 @@ const authCode: Record<AgentAuthError, AgentErrorCode> = {
 export { fail as agentFail, ok as agentOk, authCode as agentAuthCode };
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-const offerNumber = /^[A-Za-z0-9][A-Za-z0-9 ./_#-]{0,63}$/;
-const offerStatuses: readonly InquiryStatus[] = ["offer_created", "converted", "closed"];
+/** Номерът на офертата в Bizzio и статусите, с които може да дойде: същите правила важат и за панела */
+export const offerNumberPattern = /^[A-Za-z0-9][A-Za-z0-9 ./_#-]{0,63}$/;
+export const offerStatuses: readonly InquiryStatus[] = ["offer_created", "converted", "closed"];
 
 type Route = { kind: "list" } | { kind: "status"; id: string } | { kind: "unknown" };
 
@@ -120,7 +121,7 @@ function parseStatusBody(bytes: Uint8Array): StatusBody | { fields: Record<strin
   const fields: Record<string, string> = {};
   if (typeof status !== "string" || !(inquiryStatuses as readonly string[]).includes(status)) fields.status = "invalid";
   if (bizzioOfferNumber !== undefined) {
-    if (typeof bizzioOfferNumber !== "string" || !offerNumber.test(bizzioOfferNumber)) fields.bizzioOfferNumber = "invalid";
+    if (typeof bizzioOfferNumber !== "string" || !offerNumberPattern.test(bizzioOfferNumber)) fields.bizzioOfferNumber = "invalid";
     else if (!fields.status && !offerStatuses.includes(status as InquiryStatus)) fields.bizzioOfferNumber = "notAllowed";
   }
   if (note !== undefined && (typeof note !== "string" || note.length > 200)) fields.note = "invalid";
