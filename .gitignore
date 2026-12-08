@@ -13,3 +13,5 @@ _backup/
 .next-prod/
 test-photos/
 .admin-local/
+reports/catalog-quality/
+reports/e2e-smoke/
