@@ -16,3 +16,5 @@ test-photos/
 
 # Python (scripts/agent-reference)
 __pycache__/
+reports/catalog-quality/
+reports/e2e-smoke/

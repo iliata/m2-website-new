@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e:smoke": "playwright test --config tests/e2e-smoke/playwright.config.mjs",
     "scrape": "tsx scripts/scrape.ts",
     "images": "tsx scripts/slice-images.ts",
     "screenshots": "tsx scripts/screenshots.ts",
