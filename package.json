@@ -32,6 +32,7 @@
     "check:admin": "tsx scripts/check-admin.ts",
     "check:admin-catalog": "tsx --conditions=react-server scripts/check-admin-catalog.ts",
     "check:admin-content": "tsx --conditions=react-server scripts/check-admin-content.ts",
+    "blog:links": "tsx --conditions=react-server scripts/fix-blog-links.ts",
     "check:admin-agent": "tsx --conditions=react-server scripts/check-admin-agent.ts",
     "check:admin-prod": "tsx scripts/check-admin-prod.ts"
   },
