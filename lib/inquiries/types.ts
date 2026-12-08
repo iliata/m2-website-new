@@ -110,6 +110,16 @@ export interface InquiryStatusEntry {
   note?: string;
 }
 
+/** Смяна на отговорника от панела: кой, кога и на кого (null = без отговорник) */
+export interface InquiryAssignmentEntry {
+  /** ISO, UTC */
+  at: string;
+  /** id на служител; null → отговорникът е махнат */
+  assigneeId: string | null;
+  /** `admin:<id>` на служителя, който е направил промяната */
+  actor: InquiryActor;
+}
+
 export interface InquiryAgentRefs {
   /** номерът на офертата в Bizzio, щом агентът я създаде */
   bizzioOfferNumber?: string;
@@ -141,5 +151,12 @@ export interface Inquiry {
   status: InquiryStatus;
   statusHistory: InquiryStatusEntry[];
   agentRefs: InquiryAgentRefs;
+  /**
+   * Отговорникът от панела: id на служител. Липсва или null → няма отговорник. Вътрешно поле на панела: не се
+   * подава на агента (agent-view.ts изрежда полетата едно по едно) и смяната му не мести `rev` и `updatedAt`.
+   */
+  assigneeId?: string | null;
+  /** историята на отговорника: само се добавя */
+  assignmentHistory?: InquiryAssignmentEntry[];
   idempotencyKey: string;
 }

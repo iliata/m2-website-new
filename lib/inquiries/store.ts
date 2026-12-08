@@ -5,7 +5,7 @@
  * статуса и редът в историята в една транзакция).
  */
 import type { AdminInquiryList, AdminInquiryQuery } from "./admin-list";
-import type { Inquiry, InquiryStatus, InquiryStatusEntry } from "./types";
+import type { Inquiry, InquiryActor, InquiryStatus, InquiryStatusEntry } from "./types";
 
 /** Новият запис, преди хранилището да му даде `rev` */
 export type NewInquiry = Omit<Inquiry, "rev">;
@@ -44,6 +44,20 @@ export type StatusResult =
   | { ok: false; reason: "not_found" }
   | { ok: false; reason: "illegal"; from: InquiryStatus; to: InquiryStatus };
 
+export interface AssignUpdate {
+  /** `admin:<id>` на служителя, който прави промяната */
+  actor: InquiryActor;
+  /** „Поеми“: успява само ако запитването няма отговорник */
+  onlyIfFree?: boolean;
+}
+
+export type AssignResult =
+  /** `changed: false` → отговорникът вече е този: нищо не се пише */
+  | { ok: true; changed: boolean; inquiry: Inquiry }
+  | { ok: false; reason: "not_found" }
+  /** „Поеми“, но друг вече го е взел */
+  | { ok: false; reason: "taken"; assigneeId: string; inquiry: Inquiry };
+
 export interface InquiryStore {
   /** "local" (файл на диска) или името на базата */
   kind: string;
@@ -54,6 +68,11 @@ export interface InquiryStore {
   list(query?: ListQuery): Promise<ListPage>;
   /** сменя статуса и добавя ред в историята заедно */
   updateStatus(id: string, to: InquiryStatus, update: StatusUpdate): Promise<StatusResult>;
+  /**
+   * Сменя отговорника и добавя ред в историята му заедно. Атомарно: при две едновременни „Поеми“ успява едното.
+   * Не мести `rev` и `updatedAt`: агентът не вижда отговорника и не трябва да тегли записа наново заради него.
+   */
+  assign(id: string, assigneeId: string | null, update: AssignUpdate): Promise<AssignResult>;
   /** списъкът за панела: филтри, търсене, най-новите първи, по страници (admin-list.ts) */
   adminList(query: AdminInquiryQuery): Promise<AdminInquiryList>;
 }
@@ -88,6 +107,22 @@ const next: Record<InquiryStatus, readonly InquiryStatus[]> = {
   converted: [],
   closed: [],
 };
+
+/**
+ * Правилото за смяна на отговорника, без хранилище. Връща новия запис, `null` (няма промяна) или „зает“.
+ */
+export function applyAssign(inquiry: Inquiry, assigneeId: string | null, update: AssignUpdate, at: string): { next: Inquiry | null } | { taken: string } {
+  const current = inquiry.assigneeId ?? null;
+  if (update.onlyIfFree && current && current !== assigneeId) return { taken: current };
+  if (current === assigneeId) return { next: null };
+  return {
+    next: {
+      ...inquiry,
+      assigneeId,
+      assignmentHistory: [...(inquiry.assignmentHistory ?? []), { at, assigneeId, actor: update.actor }],
+    },
+  };
+}
 
 export const canTransition = (from: InquiryStatus, to: InquiryStatus) => next[from].includes(to);
 export const allowedTransitions = next;

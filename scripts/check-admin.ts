@@ -2,14 +2,18 @@
  * Проверка на панела в локален режим (сайтът трябва да върви: `npm run dev`).
  * Употреба: npm run check:admin   (BASE_URL по подразбиране http://localhost:3000)
  *
- * 1. Зарежда наново примерните данни (`npm run admin:seed`).
- * 2. Скрийншоти по роля: табло, списък, запитване за стая; 1440 и 390 → screenshots/admin/.
- * 3. Менюто по роля; отказ за редактора (страница, износ); износът само за собственика и без формули.
- * 4. Брояч, който не се зарежда: „Не успяхме да заредим“ и „Опитай отново“, не нула.
- * 5. Две едновременни „Поеми“ от двама служители: едното успява, другото казва кой е поел.
- * 6. Целият път на запитване за стая: поемане, бележка, дата за следващ контакт, приключване.
- *    На 1440 само с клавиатурата, на 390 с докосване и менюто на телефон.
- * Накрая данните се зареждат наново, за да остане чисто.
+ * 1. Зарежда наново примерните данни на панела (`npm run admin:seed`). Запитванията не се пипат: те са истинските
+ *    записи от формите на сайта и тази проверка само ги чете.
+ * 2. Скрийншоти по роля: табло и списък „Запитвания“; 1440 и 390 → screenshots/admin/.
+ * 3. Менюто по роля: един-единствен раздел „Запитвания“, който води към списъка от формите на сайта.
+ * 4. Старият адрес /admin/zapitvania (и адресите под него) пренасочва към новия списък; износът вече го няма.
+ * 5. Отказ за редактора при пряк адрес; без вход панелът води към входа.
+ * 6. Брояч, който не се зарежда: „Не успяхме да заредим“ и „Опитай отново“, не нула.
+ * 7. Менюто на телефон и клавиатурата стигат до списъка.
+ *
+ * Работата по запитване (поемане, отговорник, срок, статус, журнал) се проверява с измислени запитвания в
+ * `npm run check:admin-agent`, за да не се пишат тестови промени в истинските запитвания от разработката.
+ * Накрая данните на панела се зареждат наново, за да остане чисто.
  */
 import "./env-d";
 import { spawnSync } from "node:child_process";
@@ -19,9 +23,10 @@ import type { Browser, BrowserContext, Page } from "playwright";
 
 const base = process.env.BASE_URL ?? "http://localhost:3000";
 const shots = path.join("screenshots", "admin");
-const storeDir = path.dirname(process.env.ADMIN_LOCAL_STORE || path.join(".admin-local", "store.json"));
+const inquiryDir = path.dirname(process.env.INQUIRY_LOCAL_STORE || path.join(".admin-local", "inquiries.json"));
 const users = { owner: "u-owner", sales: "u-sales", editor: "u-editor" } as const;
 type Role = keyof typeof users;
+const LIST = "/admin/agent/zapitvania";
 
 const results: [string, boolean, string?][] = [];
 const check = (name: string, ok: boolean, info?: string) => {
@@ -33,11 +38,6 @@ function seed() {
   const r = spawnSync(process.execPath, ["--import", "tsx", "--conditions=react-server", "scripts/admin-seed.ts"], { stdio: "pipe", encoding: "utf8" });
   if (r.status !== 0) throw new Error(`admin:seed: ${r.stderr}`);
 }
-
-const dayPlus = (n: number) => {
-  const d = new Date(Date.now() + n * 86_400_000);
-  return d.toLocaleDateString("en-CA", { timeZone: "Europe/Sofia" });
-};
 
 async function ctxFor(browser: Browser, role: Role, width: number): Promise<BrowserContext> {
   const phone = width < 700;
@@ -79,15 +79,14 @@ async function screenshots(browser: Browser) {
       const done = watchErrors(page, `${role} ${width}`);
       for (const [name, url] of [
         ["nachalo", "/admin"],
-        ["zapitvania", "/admin/zapitvania"],
-        ["staya", "/admin/zapitvania/Z-2026-000110"],
+        ["zapitvania", LIST],
       ]) {
         await page.goto(`${base}${url}`, { waitUntil: "networkidle" });
         await page.waitForTimeout(300);
         await page.screenshot({ path: path.join(shots, `${role}-${name}-${width}.png`), fullPage: true });
+        const overflow = (await page.evaluate("document.documentElement.scrollWidth - innerWidth")) as number;
+        check(`${role} ${width} ${name}: без хоризонтален скрол`, overflow <= 0, `${overflow}px`);
       }
-      const overflow = (await page.evaluate("document.documentElement.scrollWidth - innerWidth")) as number;
-      check(`${role} ${width}: без хоризонтален скрол`, overflow <= 0, `${overflow}px`);
       done();
       await ctx.close();
     }
@@ -96,9 +95,9 @@ async function screenshots(browser: Browser) {
 
 async function menusAndDenials(browser: Browser) {
   const expect: Record<Role, { has: string[]; not: string[] }> = {
-    owner: { has: ["Начало", "Запитвания", "Серии и варианти", "Журнал", "Екип"], not: [] },
-    sales: { has: ["Начало", "Запитвания"], not: ["Журнал", "Екип", "Адреси и пренасочвания"] },
-    editor: { has: ["Начало", "Серии и варианти", "Адреси и пренасочвания"], not: ["Запитвания", "Журнал"] },
+    owner: { has: ["Начало", "Запитвания", "Състояние на агента", "Серии и варианти", "Журнал", "Екип"], not: ["Запитвания от сайта"] },
+    sales: { has: ["Начало", "Запитвания"], not: ["Запитвания от сайта", "Състояние на агента", "Журнал", "Екип", "Адреси и пренасочвания"] },
+    editor: { has: ["Начало", "Серии и варианти", "Адреси и пренасочвания"], not: ["Запитвания", "Запитвания от сайта", "Състояние на агента", "Журнал"] },
   };
   for (const role of ["owner", "sales", "editor"] as Role[]) {
     const ctx = await ctxFor(browser, role, 1440);
@@ -108,28 +107,42 @@ async function menusAndDenials(browser: Browser) {
     const ok = expect[role].has.every((x) => links.includes(x)) && expect[role].not.every((x) => !links.includes(x));
     check(`меню на ${role}: ${links.length} връзки, точно позволените`, ok, ok ? undefined : links.join(", "));
 
-    const csv = await page.request.get(`${base}/api/admin/zapitvania/csv`);
-    if (role === "owner") {
-      const body = await csv.text();
-      check("износ CSV: собственикът получава таблицата", csv.status() === 200 && body.includes("Z-2026-"), `${csv.status()}`);
-      check("износ CSV: телефонът „+359…“ не става формула", body.includes(`"'+359 000 000`));
-    } else check(`износ CSV: ${role} е отказан (403)`, csv.status() === 403, `${csv.status()}`);
-
-    if (role === "editor") {
-      for (const url of ["/admin/zapitvania", "/admin/zapitvania/Z-2026-000110", "/admin/nastroyki/zhurnal"]) {
+    if (role !== "editor") {
+      const inquiryLinks = page.locator(".ad-nav a", { hasText: "Запитвания" });
+      check(`меню на ${role}: един раздел „Запитвания“, към списъка от сайта`, (await inquiryLinks.count()) === 1 && (await inquiryLinks.first().getAttribute("href")) === LIST);
+      // старите адреси пренасочват към единствения списък
+      for (const old of ["/admin/zapitvania", "/admin/zapitvania/Z-2026-000110", "/admin/zapitvania?status=new"]) {
+        await page.goto(`${base}${old}`, { waitUntil: "networkidle" });
+        const at = new URL(page.url());
+        check(`${role}: старият адрес ${old} пренасочва към „Запитвания“`, at.pathname === LIST && (await page.locator("h1").innerText()) === "Запитвания", at.pathname);
+      }
+      const csv = await page.request.get(`${base}/api/admin/zapitvania/csv`);
+      check(`${role}: старият износ вече го няма (404)`, csv.status() === 404, `${csv.status()}`);
+      await page.goto(`${base}/admin`, { waitUntil: "networkidle" });
+      const counters = await page.locator("[data-inquiry-counters] .ad-stat-label").allInnerTexts();
+      const want = role === "owner" ? ["Нови без отговорник", "Просрочени"] : ["Нови без отговорник", "Просрочени", "Моите в работа"];
+      check(`табло на ${role}: броячите на запитванията`, counters.join("|") === want.join("|"), counters.join("|"));
+      const hrefs = await page.locator("[data-inquiry-counters] a.ad-stat").evaluateAll((els) => els.map((el) => el.getAttribute("href") ?? ""));
+      check(`табло на ${role}: броячите водят към списъка с филтър`, hrefs.length === want.length && hrefs.every((h) => h.startsWith(`${LIST}?`)) && hrefs.some((h) => h.includes("prosrocheni=1")), hrefs.join(" "));
+      if (role === "owner") check("табло на собственика: таблицата „Екипът“ с двамата, които работят по запитвания", (await page.locator("[data-team] tbody tr").count()) === 2);
+    } else {
+      for (const url of ["/admin/zapitvania", LIST, `${LIST}/00000000-0000-4000-8000-000000000001`, "/admin/nastroyki/zhurnal"]) {
         const res = await page.goto(`${base}${url}`, { waitUntil: "networkidle" });
         const html = await page.content();
-        check(`редактор, пряк адрес ${url}: отказ, без данни`, !!res && html.includes("Нямате достъп") && !html.includes("+359 000 000") && !html.includes("Z-2026-000110</h1>"));
+        check(`редактор, пряк адрес ${url}: отказ, без данни`, !!res && html.includes("Нямате достъп") && (await page.locator("table.ad-list").count()) === 0);
       }
+      await page.goto(`${base}/admin`, { waitUntil: "networkidle" });
+      check("табло на редактора: без броячи на запитванията", (await page.locator("[data-inquiry-counters]").count()) === 0);
     }
     await ctx.close();
   }
-  // без вход: към входа; API: 401
+  // без вход: към входа
   const anon = await browser.newContext();
   const p = await anon.newPage();
-  await p.goto(`${base}/admin/zapitvania`, { waitUntil: "networkidle" });
-  check("без вход: панелът води към входа", p.url().endsWith("/admin/vhod"));
-  check("без вход: износът дава 401", (await p.request.get(`${base}/api/admin/zapitvania/csv`)).status() === 401);
+  for (const url of [LIST, "/admin/zapitvania"]) {
+    await p.goto(`${base}${url}`, { waitUntil: "networkidle" });
+    check(`без вход: ${url} води към входа`, p.url().endsWith("/admin/vhod"));
+  }
   // входът през екрана
   await p.getByRole("button", { name: /Мария Пробна/ }).click();
   await p.waitForURL(`${base}/admin`);
@@ -138,7 +151,8 @@ async function menusAndDenials(browser: Browser) {
 }
 
 async function failedCounter(browser: Browser) {
-  const flag = path.join(storeDir, "fail-tasks");
+  const flag = path.join(inquiryDir, "fail-admin-list");
+  mkdirSync(inquiryDir, { recursive: true });
   writeFileSync(flag, "");
   const ctx = await ctxFor(browser, "owner", 1440);
   const page = await ctx.newPage();
@@ -150,143 +164,62 @@ async function failedCounter(browser: Browser) {
     rmSync(flag, { force: true });
     await failed.first().getByRole("button", { name: "Опитай отново" }).click();
     await page.waitForFunction(() => document.querySelectorAll(".ad-stat-failed").length === 0, null, { timeout: 10_000 });
-    check("„Опитай отново“ зарежда числото", (await page.locator(".ad-stat").count()) >= 3);
+    check("„Опитай отново“ зарежда числото", (await page.locator("[data-inquiry-counters] a.ad-stat").count()) >= 2);
   } finally {
     rmSync(flag, { force: true });
     await ctx.close();
   }
 }
 
-async function claimRace(browser: Browser) {
-  const url = `${base}/admin/zapitvania/Z-2026-000106`;
-  const a = await ctxFor(browser, "owner", 1440);
-  const b = await ctxFor(browser, "sales", 1440);
-  const pa = await a.newPage();
-  const pb = await b.newPage();
-  await Promise.all([pa.goto(url, { waitUntil: "networkidle" }), pb.goto(url, { waitUntil: "networkidle" })]);
-  const btn = (p: Page) => p.getByRole("button", { name: "Поеми запитването" });
-  await Promise.all([btn(pa).click(), btn(pb).click()]);
-  await Promise.all([pa.waitForTimeout(2500), pb.waitForTimeout(0)]);
-  const texts = await Promise.all([pa, pb].map((p) => p.locator(".ad-col-work").innerText()));
-  const taken = texts.filter((t) => /Вече е поето от (Елена Примерна|Мария Пробна)/.test(t));
-  check("две едновременни „Поеми“: едното успява, другото вижда кой е поел", taken.length === 1, texts.map((t) => t.split("\n").find((l) => l.startsWith("Вече")) ?? "поето").join(" / "));
-  await a.close();
-  await b.close();
-}
-
-async function keyboardFlow(browser: Browser) {
-  const n = "Z-2026-000101";
-  const ctx = await ctxFor(browser, "sales", 1440);
-  const page = await ctx.newPage();
-  const done = watchErrors(page, "път на стая, 1440, клавиатура");
-  await page.goto(`${base}/admin/zapitvania`, { waitUntil: "networkidle" });
-
-  // от списъка до запитването с Tab и Enter
-  check("1440 клавиатура: стига до запитването в списъка", await tabTo(page, `el.textContent?.trim() === "${n}"`));
-  await page.keyboard.press("Enter");
-  await page.waitForURL(`**/admin/zapitvania/${n}`);
-
-  check("1440 клавиатура: стига до „Поеми запитването“", await tabTo(page, `el.textContent?.trim() === "Поеми запитването"`));
-  await page.keyboard.press("Enter");
-  await page.waitForFunction(() => document.querySelector(".ad-col-work .ad-dl")?.textContent?.includes("Мария Пробна") && document.querySelector(".ad-inquiry-head")?.textContent?.includes("В работа"));
-  check("1440 клавиатура: поето от Мария Пробна, статус „В работа“", (await page.locator(".ad-col-work").innerText()).includes("В работа"));
-
-  check("1440 клавиатура: стига до полето за бележка", await tabTo(page, `el.tagName === "TEXTAREA"`));
-  await page.keyboard.type("Обадих се, иска мостри на пода.");
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Enter");
-  await page.waitForFunction(() => document.querySelector(".ad-notes")?.textContent?.includes("иска мостри"));
-  check("1440 клавиатура: бележката е записана", true);
-
-  await page.goto(page.url(), { waitUntil: "networkidle" });
-  const day = dayPlus(2);
-  check("1440 клавиатура: стига до датата за следващ контакт", await tabTo(page, `el.getAttribute("type") === "date" && el.closest("form")?.textContent?.includes("Запиши датата")`));
-  const [y, m, d] = day.split("-");
-  await page.keyboard.type(`${m}${d}${y}`);
-  check("1440 клавиатура: стига до „Запиши датата“", await tabTo(page, `el.textContent?.trim() === "Запиши датата"`, 5));
-  await page.keyboard.press("Enter");
-  await page.waitForFunction(() => !document.querySelector(".ad-col-work dl")?.textContent?.includes("Няма дата"));
-  check("1440 клавиатура: датата е записана", !(await page.locator(".ad-col-work dl").innerText()).includes("Няма дата"));
-
-  await page.goto(page.url(), { waitUntil: "networkidle" });
-  check("1440 клавиатура: стига до „Нов статус“", await tabTo(page, `el.tagName === "SELECT" && el.name === "to"`));
-  // „В работа“ → възможни: Изберете, Чака обратна връзка, Приключено, Отпаднало: две стрелки надолу
-  await page.keyboard.press("ArrowDown");
-  await page.keyboard.press("ArrowDown");
-  const picked = (await page.evaluate(`document.querySelector('select[name="to"]').value`)) as string;
-  check("1440 клавиатура: статусът се избира със стрелките", picked === "closed", picked);
-  if (picked !== "closed") await page.locator('select[name="to"]').selectOption("closed");
-  check("1440 клавиатура: стига до резултата", await tabTo(page, `el.getAttribute("type") === "radio"`, 5));
-  await page.keyboard.press("Space");
-  // правилото на сървъра: „Приключено“ без резултат се отказва — тук резултатът е избран
-  check("1440 клавиатура: стига до „Запиши статуса“", await tabTo(page, `el.textContent?.trim() === "Запиши статуса"`, 8));
-  await page.keyboard.press("Enter");
-  await page.waitForFunction(() => document.querySelector(".ad-inquiry-head")?.textContent?.includes("Приключено"));
-  const history = await page.locator(".ad-history").innerText();
-  check("1440 клавиатура: приключено; историята има поемане, бележка, дата и статус", /пое запитването/.test(history) && /добави бележка/.test(history) && /насрочи следващ контакт/.test(history) && /Приключено/.test(history));
-  done();
-  await ctx.close();
-}
-
-async function phoneFlow(browser: Browser) {
-  const n = "Z-2026-000136";
-  const ctx = await ctxFor(browser, "sales", 390);
-  const page = await ctx.newPage();
-  const done = watchErrors(page, "път на стая, 390");
+async function keyboardAndPhone(browser: Browser) {
+  // 1440, само с клавиатурата: от таблото до списъка и до филтрите
+  const desk = await ctxFor(browser, "sales", 1440);
+  const page = await desk.newPage();
+  const done = watchErrors(page, "клавиатура 1440");
   await page.goto(`${base}/admin`, { waitUntil: "networkidle" });
-
-  const menu = page.getByRole("button", { name: "Меню" });
-  await menu.tap();
-  await page.waitForTimeout(400);
-  check("390: менюто се отваря с бутона", await page.locator(".ad-side").isVisible());
-  await page.keyboard.press("Escape");
-  await page.waitForTimeout(400);
-  check("390: Escape затваря менюто", !(await page.locator("#ad-side .ad-nav").isVisible()));
-  await menu.tap();
-  await page.locator(".ad-nav").getByRole("link", { name: "Запитвания", exact: true }).tap();
-  await page.waitForURL("**/admin/zapitvania");
-  check("390: от менюто до списъка", (await page.locator("h1").innerText()).includes("Запитвания"));
-
-  await page.goto(`${base}/admin/zapitvania/${n}`, { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: "Поеми запитването" }).tap();
-  await page.waitForFunction(() => document.querySelector(".ad-col-work .ad-dl")?.textContent?.includes("Мария Пробна") && document.querySelector(".ad-inquiry-head")?.textContent?.includes("В работа"));
-  check("390: поето", true);
-
-  await page.getByLabel("Нова бележка").fill("Пратих каталога по имейл.");
-  await page.getByRole("button", { name: "Запиши бележката" }).tap();
-  await page.waitForFunction(() => document.querySelector(".ad-notes")?.textContent?.includes("Пратих каталога"));
-  check("390: бележката е записана", true);
-
-  // статус „Чака обратна връзка“ без дата → грешката до полето, от сървъра
-  await page.locator('select[name="to"]').selectOption({ label: "Чака обратна връзка" });
-  await page.getByRole("button", { name: "Запиши статуса" }).tap();
-  await page.waitForSelector(".ad-col-work .ad-field-error");
-  check("390: „Чака“ без дата → грешка до полето", (await page.locator(".ad-col-work .ad-field-error").first().innerText()).includes("дата"));
-  await page.getByLabel("Дата за обратна връзка").fill(dayPlus(1));
-  await page.getByRole("button", { name: "Запиши статуса" }).tap();
-  await page.waitForFunction(() => document.querySelector(".ad-inquiry-head")?.textContent?.includes("Чака обратна връзка"));
-  check("390: „Чака обратна връзка“ с дата: записано, със задача", true);
-
-  await page.locator('select[name="to"]').selectOption({ label: "Приключено" });
-  await page.getByRole("button", { name: "Запиши статуса" }).tap();
-  await page.waitForSelector(".ad-col-work .ad-field-error");
-  check("390: „Приключено“ без резултат → грешка до полето", (await page.locator(".ad-col-work .ad-field-error").first().innerText()).includes("резултат"));
-  await page.getByLabel("Продажба").check();
-  await page.getByRole("button", { name: "Запиши статуса" }).tap();
-  await page.waitForFunction(() => document.querySelector(".ad-inquiry-head")?.textContent?.includes("Приключено"));
-  check("390: приключено", true);
-  const overflow = (await page.evaluate("document.documentElement.scrollWidth - innerWidth")) as number;
-  check("390: без хоризонтален скрол в запитването", overflow <= 0, `${overflow}px`);
+  check("1440 клавиатура: стига до „Запитвания“ в менюто", await tabTo(page, `el.tagName === "A" && el.closest(".ad-nav") && el.textContent?.trim() === "Запитвания"`));
+  await page.keyboard.press("Enter");
+  await page.waitForURL(`**${LIST}`);
+  check("1440 клавиатура: списъкът се отваря", (await page.locator("h1").innerText()) === "Запитвания");
+  check("1440 клавиатура: стига до филтъра „Отговорник“", await tabTo(page, `el.tagName === "SELECT" && el.name === "otgovornik"`));
+  check("1440 клавиатура: стига до „Само просрочените“", await tabTo(page, `el.getAttribute("type") === "checkbox" && el.name === "prosrocheni"`, 10));
+  await page.keyboard.press("Space");
+  check("1440 клавиатура: стига до „Покажи“", await tabTo(page, `el.textContent?.trim() === "Покажи"`, 10));
+  await page.keyboard.press("Enter");
+  await page.waitForURL(/prosrocheni=1/);
+  check("1440 клавиатура: филтърът „Само просрочените“ е в адреса", true);
   done();
-  await ctx.close();
+  await desk.close();
 
-  // журналът при собственика: промените с „преди“ и „след“
+  // 390: менюто на телефон
+  const phone = await ctxFor(browser, "sales", 390);
+  const p = await phone.newPage();
+  const phoneDone = watchErrors(p, "телефон 390");
+  await p.goto(`${base}/admin`, { waitUntil: "networkidle" });
+  const menu = p.getByRole("button", { name: "Меню" });
+  await menu.tap();
+  await p.waitForTimeout(400);
+  check("390: менюто се отваря с бутона", await p.locator(".ad-side").isVisible());
+  await p.keyboard.press("Escape");
+  await p.waitForTimeout(400);
+  check("390: Escape затваря менюто", !(await p.locator("#ad-side .ad-nav").isVisible()));
+  await menu.tap();
+  await p.locator(".ad-nav").getByRole("link", { name: "Запитвания", exact: true }).tap();
+  await p.waitForURL(`**${LIST}`);
+  check("390: от менюто до списъка", (await p.locator("h1").innerText()) === "Запитвания");
+  const overflow = (await p.evaluate("document.documentElement.scrollWidth - innerWidth")) as number;
+  check("390: без хоризонтален скрол в списъка", overflow <= 0, `${overflow}px`);
+  phoneDone();
+  await phone.close();
+
+  // журналът при собственика: отказите на редактора и входът през екрана са записани
   const own = await ctxFor(browser, "owner", 1440);
-  const p = await own.newPage();
-  await p.goto(`${base}/admin/nastroyki/zhurnal`, { waitUntil: "networkidle" });
-  const log = await p.locator(".ad-audit").innerText();
-  check("журнал: промените на Мария с „преди → след“", log.includes("Мария Пробна") && log.includes("Чака обратна връзка") && log.includes("→"));
-  check("журнал: отказите и износът са записани", log.includes("Отказан достъп") && log.includes("Износ"));
+  const j = await own.newPage();
+  await j.goto(`${base}/admin/nastroyki/zhurnal`, { waitUntil: "networkidle" });
+  const log = await j.locator(".ad-audit").innerText();
+  check("журнал: отказите и входът са записани", log.includes("Отказан достъп") && log.includes("Вход"));
+  const entities = await j.locator("#a-entity option").allInnerTexts();
+  check("журнал: във филтъра няма старите „Бележка“ и „Задача“", entities.includes("Запитване") && !entities.includes("Бележка") && !entities.includes("Задача"), entities.join(", "));
   await own.close();
 }
 
@@ -298,9 +231,7 @@ async function main() {
     await screenshots(browser);
     await menusAndDenials(browser);
     await failedCounter(browser);
-    await claimRace(browser);
-    await keyboardFlow(browser);
-    await phoneFlow(browser);
+    await keyboardAndPhone(browser);
   } finally {
     await browser.close();
     seed();

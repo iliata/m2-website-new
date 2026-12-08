@@ -31,6 +31,7 @@ const ADMIN_URLS = [
   "/admin/vhod",
   "/admin/zapitvania",
   "/admin/zapitvania/Z-2026-000101",
+  "/admin/zapitvania?status=new",
   "/admin/nastroyki/zhurnal",
   "/admin/katalog/serii",
   "/admin/katalog/serii/naedro",
@@ -60,7 +61,7 @@ const ADMIN_URLS = [
   "/admin/agent/sastoyanie",
 ];
 // следи за кода на панела в публичните пакети: имена на класове и текстове само от панела
-const MARKERS = ["ad-shell", "Поеми запитването", "m2_admin_dev", "Локален режим", "ad-catalog-list", "Спри пробването", "Редакция на едро", "ad-doc-form", "Провери връзките", "Запази черновата", "pregled-sadarzhanie", "Запитвания от сайта", "Състояние на агента", "data-agent-health"];
+const MARKERS = ["ad-shell", "Запиши отговорника", "m2_admin_dev", "Локален режим", "ad-catalog-list", "Спри пробването", "Редакция на едро", "ad-doc-form", "Провери връзките", "Запази черновата", "pregled-sadarzhanie", "Срок за първа реакция", "Състояние на агента", "data-agent-health"];
 
 const hash = (f: string) => (existsSync(f) ? createHash("sha256").update(readFileSync(f)).digest("hex") : "няма");
 
@@ -97,12 +98,12 @@ async function round(label: string) {
   }
 
   const ids = actionIds();
-  check(`${label}: действията на панела (запитвания, каталог и съдържание) са намерени в сборката`, ids.length >= 22, `${ids.length}`);
+  check(`${label}: действията на панела (запитвания, каталог и съдържание) са намерени в сборката`, ids.length >= 21, `${ids.length}`);
   const files = () => [store, published, ...contentFiles].map(hash).join("");
   const before = files();
   for (const id of ids) {
     const body = new FormData();
-    body.set("1_number", "Z-2026-000101");
+    body.set("1_id", "00000000-0000-4000-8000-000000000001");
     body.set("1_userId", "u-owner");
     body.set("0", '["$K1"]');
     const res = await fetch(`${base}/`, { method: "POST", headers: { "Next-Action": id, cookie, Accept: "text/x-component" }, body });

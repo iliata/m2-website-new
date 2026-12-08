@@ -1,5 +1,5 @@
 /**
- * Сценарий в браузър за M4: запитванията от сайта и състоянието на агента „Сийка“ в панела, заедно с подписаните
+ * Сценарий в браузър за M4: екранът „Запитвания“ (всичко от формите на сайта) и състоянието на агента „Сийка“ в панела, заедно с подписаните
  * адреси на агента. Пуска се на 1440 и на 390 px.
  *
  * Сайтът трябва да върви при разработка със същите файлове и същите тестови ключове (стойностите са измислени и се
@@ -17,6 +17,9 @@
  * 5. Текстът на клиента с HTML и скрипт се вижда като обикновен текст.
  * 6. Агентът изпраща състояние: „не се обажда“ (стара снимка), „на линия“, неуспяла задача. Ключът за теглене се отказва.
  * 7. Правата: редакторът няма достъп; продажбите не виждат състоянието на агента.
+ * 8. Отговорник и срок: броячите на таблото, напомнянето за просрочените, две едновременни „Поеми“, „Поеми“ от
+ *    списъка, прехвърляне от собственика, историята и журналът; агентът не научава за отговорника; старият адрес
+ *    /admin/zapitvania пренасочва към този списък.
  * Скрийншотите са в screenshots/admin-agent/. Накрая файловете и примерните данни на панела се връщат в начален вид.
  */
 import "./env-d";
@@ -301,10 +304,134 @@ async function scenario(browser: Browser, width: number) {
   check(`${w} запитване от стая: стаята, номерът ѝ и липсващият адрес за споделяне`, room.includes("Хол") && room.includes("room-demo-01") && room.includes("Стаята е запазена само в браузъра на клиента"));
   await shot(op, `owner-zapitvane-staya-${w}`);
 
+  /* 8. отговорник, срок за първа реакция и напомняне */
+  const store = createLocalInquiryStore(inquiryFile!);
+  const dash = async (page: Page) => {
+    await open(page, "/admin");
+    const labels = await page.locator("[data-inquiry-counters] .ad-stat-label").allInnerTexts();
+    const nums = await page.locator("[data-inquiry-counters] .ad-stat-num").allInnerTexts();
+    return Object.fromEntries(labels.map((l, i) => [l, Number(nums[i])])) as Record<string, number>;
+  };
+  const d0 = await dash(op);
+  check(`${w} табло: „Нови без отговорник“ и „Просрочени“ броят истинските запитвания`, d0["Нови без отговорник"] === 2 && d0["Просрочени"] === 1, JSON.stringify(d0));
+  check(`${w} табло: просроченото е оцветено, с прага`, (await op.locator("[data-inquiry-counters] a.ad-stat[data-alert]").innerText()).includes("Над 24 ч без реакция"));
+  await shot(op, `owner-nachalo-${w}`);
+  await op.locator("[data-inquiry-counters] a.ad-stat", { hasText: "Просрочени" }).click();
+  await op.waitForURL(/prosrocheni=1/);
+  const overdueRows = await rowNames(op);
+  check(`${w} напомняне: броячът отваря списъка само с просрочените`, overdueRows.length === 1 && overdueRows[0] === "Тест Просрочен", overdueRows.join(", "));
+
+  // сроковете в картата на запитването
+  const targetOf = async (page: Page, n: number) => {
+    await open(page, `${ADMIN_LIST}/${uid(n)}`);
+    return [await page.locator("dd[data-target]").getAttribute("data-target"), await page.locator("dd[data-target]").innerText()] as const;
+  };
+  const [tLate, tLateText] = await targetOf(op, OVERDUE);
+  const [tMet, tMetText] = await targetOf(op, FRESH);
+  const [tWait] = await targetOf(op, ROOM);
+  check(`${w} срок за първа реакция: просрочено, реагирано в срок и чакащо`, tLate === "overdue" && tLateText.includes("Срокът мина") && tMet === "met" && tMetText.includes("Реагирано в срок") && tWait === "pending", `${tLate} ${tMet} ${tWait}`);
+
+  // две едновременни „Поеми“ от двама служители
+  const beforeAssign = String((await agent("GET", `${LIST}?cursor=${cursor}&limit=200`)).json.cursor);
+  const roomUrl = `${ADMIN_LIST}/${uid(ROOM)}`;
+  await Promise.all([open(op, roomUrl), open(sp, roomUrl)]);
+  const claimBtn = (page: Page) => page.locator(".ad-col-work form.ad-claim button");
+  check(`${w} отговорник: свободното запитване има „Поеми“ и за двамата`, (await claimBtn(op).count()) === 1 && (await claimBtn(sp).count()) === 1);
+  await Promise.all([claimBtn(op).click(), claimBtn(sp).click()]);
+  const assigned = (page: Page) => page.waitForFunction(() => !!document.querySelector("dd[data-assignee]")?.getAttribute("data-assignee"), null, { timeout: 15_000 });
+  await Promise.all([assigned(op), assigned(sp)]);
+  const shown = await Promise.all([op, sp].map((page) => page.locator("dd[data-assignee]").getAttribute("data-assignee")));
+  const room1 = (await store.getById(uid(ROOM)))!;
+  check(
+    `${w} отговорник: от две едновременни „Поеми“ успява едното; двамата виждат един и същ отговорник`,
+    (room1.assignmentHistory ?? []).length === 1 && !!room1.assigneeId && shown[0] === room1.assigneeId && shown[1] === room1.assigneeId,
+    `${shown.join(" / ")}, записи: ${(room1.assignmentHistory ?? []).length}`,
+  );
+  check(`${w} отговорник: поетото вече няма бутон „Поеми“`, (await claimBtn(op).count()) === 0 && (await claimBtn(sp).count()) === 0);
+  check(`${w} отговорник: поемането не сменя статуса`, room1.status === "new");
+
+  // „Поеми“ от реда в списъка
+  await open(sp, `${ADMIN_LIST}?status=new`);
+  const overdueRow = sp.locator("table.ad-list tbody tr", { hasText: "Тест Просрочен" });
+  await overdueRow.locator("form.ad-claim button").click();
+  await sp.waitForFunction(() => [...document.querySelectorAll("table.ad-list tbody tr")].some((tr) => tr.textContent?.includes("Тест Просрочен") && tr.getAttribute("data-assignee") === "u-sales"), null, { timeout: 15_000 });
+  const claimedRow = await overdueRow.innerText();
+  check(`${w} списък: „Поеми“ в реда записва отговорника; срокът остава просрочен`, claimedRow.includes("Мария Пробна") && (await overdueRow.getAttribute("data-target")) === "overdue" && claimedRow.includes("срокът мина"), claimedRow.replace(/\s+/g, " ").slice(0, 140));
+  await overflow(sp, `${w} списък с отговорник`);
+  await shot(sp, `sales-zapitvania-otgovornik-${w}`);
+  const mine = await count("otgovornik=me");
+  check(`${w} филтър „Моите“`, mine.includes("Тест Просрочен") && mine.every((n) => !n.startsWith("Тест Пълнеж")), mine.join(", "));
+  const free = await count("status=active&otgovornik=none");
+  check(`${w} филтър „В работа“ без отговорник`, free.length === 1 && free[0] === "Мария Тестова", free.join(", "));
+
+  // собственикът поема с клавиатурата (1440) или с докосване (390), после прехвърля чуждо запитване
+  await open(op, `${ADMIN_LIST}/${uid(FRESH)}`);
+  if (width >= 700) {
+    let reached = false;
+    for (let i = 0; i < 80 && !reached; i++) {
+      await op.keyboard.press("Tab");
+      reached = (await op.evaluate(`(() => { const el = document.activeElement; return !!el && el.tagName === "BUTTON" && !!el.closest("form.ad-claim"); })()`)) as boolean;
+    }
+    check(`${w} клавиатура: стига до „Поеми“`, reached);
+    await op.keyboard.press("Enter");
+  } else await claimBtn(op).tap();
+  await op.waitForFunction(() => document.querySelector("dd[data-assignee]")?.getAttribute("data-assignee") === "u-owner", null, { timeout: 15_000 });
+  check(`${w} отговорник: собственикът пое запитването`, (await op.locator("dd[data-assignee]").innerText()).includes("Елена Примерна"));
+
+  const giveTo = async (value: string) => {
+    await op.getByLabel("Дай на").selectOption(value);
+    await op.getByRole("button", { name: "Запиши отговорника" }).click();
+    await op.waitForFunction((want) => document.querySelector("dd[data-assignee]")?.getAttribute("data-assignee") === want, value, { timeout: 15_000 });
+  };
+  await open(op, `${ADMIN_LIST}/${uid(OVERDUE)}`);
+  const people = await op.getByLabel("Дай на").locator("option").allInnerTexts();
+  check(`${w} отговорник: избират се само служителите, които работят по запитвания`, people.join("|") === "Без отговорник|Елена Примерна|Мария Пробна", people.join("|"));
+  await giveTo("");
+  await giveTo("u-owner");
+  await giveTo("u-sales");
+  const ownerHistory = await op.locator("[data-status-history]").innerText();
+  check(
+    `${w} отговорник: всяка смяна е в историята, с този, който я е направил`,
+    ownerHistory.includes("Мария Пробна пое запитването") && ownerHistory.includes("Елена Примерна махна отговорника") && ownerHistory.includes("Елена Примерна пое запитването") && ownerHistory.includes("Елена Примерна го даде на Мария Пробна"),
+    ownerHistory.replace(/\s+/g, " ").slice(0, 200),
+  );
+  const late1 = (await store.getById(uid(OVERDUE)))!;
+  check(`${w} отговорник: в записа стои admin:<id> за всяка смяна`, (late1.assignmentHistory ?? []).map((a) => a.actor).join(",") === "admin:u-sales,admin:u-owner,admin:u-owner,admin:u-owner" && late1.assigneeId === "u-sales");
+  await overflow(op, `${w} запитване с отговорник`);
+  await shot(op, `owner-zapitvane-otgovornik-${w}`);
+
+  // агентът не научава за отговорника
+  const afterAssign = await agent("GET", `${LIST}?cursor=${beforeAssign}&limit=200`);
+  check(`${w} агент: смяната на отговорник не връща запитването при следващото теглене`, afterAssign.status === 200 && ((afterAssign.json.items ?? []) as unknown[]).length === 0, `${afterAssign.status}`);
+  const full = await agent("GET", `${LIST}?limit=200`);
+  check(`${w} агент: в отговора няма отговорник`, full.status === 200 && !/assignee|assignment|u-sales|u-owner"/.test(JSON.stringify(full.json).replace(/admin:u-(sales|owner)/g, "")));
+
+  // таблото след поемането
+  const all = (await store.adminList({ status: "active", limit: 200 })).rows;
+  const activeOf = (id: string) => all.filter((r) => r.assigneeId === id).length;
+  const d1 = await dash(op);
+  check(`${w} табло: няма нови без отговорник; просроченото остава`, d1["Нови без отговорник"] === 0 && d1["Просрочени"] === 1, JSON.stringify(d1));
+  const teamCells = await op.locator("[data-team] tbody tr").evaluateAll((rows) => rows.map((tr) => [tr.getAttribute("data-staff"), ...[...tr.querySelectorAll("td")].map((td) => td.textContent?.trim())].join(":")));
+  check(`${w} табло: „Екипът“ показва в работа и просрочени за всеки`, teamCells.join(" ") === `u-owner:${activeOf("u-owner")}:0 u-sales:${activeOf("u-sales")}:1` && activeOf("u-owner") + activeOf("u-sales") === 3, teamCells.join(" "));
+  const d2 = await dash(sp);
+  check(`${w} табло на продажбите: „Моите в работа“`, d2["Моите в работа"] === activeOf("u-sales"), JSON.stringify(d2));
+  await sp.locator("[data-inquiry-counters] a.ad-stat", { hasText: "Моите в работа" }).click();
+  await sp.waitForURL(/otgovornik=me/);
+  check(`${w} табло на продажбите: броячът отваря моите запитвания`, (await rowNames(sp)).length === activeOf("u-sales"));
+  await shot(sp, `sales-nachalo-${w}`);
+
+  // старият екран: адресът му пренасочва към единствения списък
+  for (const old of ["/admin/zapitvania", "/admin/zapitvania/Z-2026-000101"]) {
+    await open(sp, old);
+    check(`${w} старият адрес ${old} пренасочва към „Запитвания“`, new URL(sp.url()).pathname === ADMIN_LIST && (await sp.locator("h1").innerText()) === "Запитвания");
+  }
+
   /* журналът */
   await open(op, "/admin/nastroyki/zhurnal");
   const log = await op.locator(".ad-audit").innerText();
-  check(`${w} журнал: ръчните смени са записани със служителя`, log.includes("Запитване от сайта") && log.includes("Мария Пробна") && log.includes("claimed") && log.includes("OF-2026/15"));
+  check(`${w} журнал: ръчните смени са записани със служителя`, log.includes("Запитване") && log.includes("Мария Пробна") && log.includes("Поето") && log.includes("OF-2026/15"));
+  check(`${w} журнал: смените на отговорника са записани с „преди → след“`, /Отговорник:\s*—\s*→\s*Мария Пробна/.test(log) && /Отговорник:\s*Мария Пробна\s*→\s*—/.test(log), log.replace(/\s+/g, " ").slice(0, 160));
+  check(`${w} журнал: записът води към запитването`, (await op.locator(`.ad-audit a[href="${ADMIN_LIST}/${uid(OVERDUE)}"]`).count()) > 0);
 
   /* 6. състоянието на агента */
   const denied = await agent("POST", STATUS, { body: report(), key: pull });
@@ -353,9 +480,9 @@ async function scenario(browser: Browser, width: number) {
     check(`${w} права: редакторът няма достъп до ${name}`, (await ep.locator(".ad-denied").count()) === 1 && !page.includes("Тест Просрочен") && !page.includes("+359885000777"));
   }
   const menu = async (page: Page) => page.locator("#ad-side").evaluate((el) => el.textContent ?? "");
-  check(`${w} меню: собственикът вижда двата екрана`, (await menu(op)).includes("Запитвания от сайта") && (await menu(op)).includes("Състояние на агента"));
-  check(`${w} меню: продажбите виждат само запитванията`, (await menu(sp)).includes("Запитвания от сайта") && !(await menu(sp)).includes("Състояние на агента"));
-  check(`${w} меню: редакторът не вижда раздела`, !(await menu(ep)).includes("Запитвания от сайта") && !(await menu(ep)).includes("Състояние на агента"));
+  check(`${w} меню: собственикът вижда „Запитвания“ и състоянието на агента`, (await menu(op)).includes("Запитвания") && !(await menu(op)).includes("Запитвания от сайта") && (await menu(op)).includes("Състояние на агента"));
+  check(`${w} меню: продажбите виждат само „Запитвания“`, (await menu(sp)).includes("Запитвания") && !(await menu(sp)).includes("Състояние на агента") && !(await menu(sp)).includes("Агент"));
+  check(`${w} меню: редакторът не вижда раздела`, !(await menu(ep)).includes("Запитвания") && !(await menu(ep)).includes("Състояние на агента"));
   await open(op, "/admin/nastroyki/zhurnal");
   check(`${w} журнал: отказите на редактора са записани`, (await op.locator(".ad-audit").innerText()).includes("Отказан достъп"));
 

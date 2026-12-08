@@ -38,9 +38,9 @@ process.env.INQUIRY_LOCAL_STORE = inquiryFile;
 
 const { createLocalStore } = await import("../store/local");
 const { createLocalInquiryStore } = await import("@/lib/inquiries/local-store");
-const { changeSiteInquiryStatus } = await import("./actions");
+const { changeSiteInquiryStatus, claimSiteInquiry, changeSiteInquiryAssignee } = await import("./actions");
 const { siteIdle } = await import("./action-state");
-const { changeSiteStatus, adminActor } = await import("./change");
+const { changeSiteStatus, assignSiteInquiry, adminActor } = await import("./change");
 const { DEV_COOKIE } = await import("../auth/dev");
 const { toAgentInquiry } = await import("@/lib/inquiries/agent-view");
 const { CustomerText } = await import("@/components/admin/CustomerText");
@@ -184,8 +184,100 @@ describe("ръчна смяна на статуса от панела", () => {
     expect(toAgentInquiry(page.items[0]).statusHistory.at(-1)).toMatchObject({ status: "seen", actor: adminActor(owner) });
   });
 
-  it("действие за изтриване няма: модулът изнася само смяната на статуса", async () => {
-    expect(Object.keys(await import("./actions"))).toEqual(["changeSiteInquiryStatus"]);
+  it("действие за изтриване няма: модулът изнася само статуса, „Поеми“ и отговорника", async () => {
+    expect(Object.keys(await import("./actions")).sort()).toEqual(["changeSiteInquiryAssignee", "changeSiteInquiryStatus", "claimSiteInquiry"]);
+  });
+});
+
+describe("отговорник: „Поеми“ и даване на друг", () => {
+  const claim = () => claimSiteInquiry(siteIdle, form({ id: ID }));
+  const give = (assigneeId: string) => changeSiteInquiryAssignee(siteIdle, form({ id: ID, assigneeId }));
+
+  it("„Поеми“ записва отговорника, историята с admin:<id> и журнала; статусът и версията за агента не се пипат", async () => {
+    const before = await get();
+    as("u-sales");
+    expect((await claim()).status).toBe("ok");
+    const saved = await get();
+    expect(saved.assigneeId).toBe("u-sales");
+    expect(saved.assignmentHistory).toHaveLength(1);
+    expect(saved.assignmentHistory![0]).toMatchObject({ assigneeId: "u-sales", actor: "admin:u-sales" });
+    expect([saved.status, saved.rev, saved.updatedAt]).toEqual([before.status, before.rev, before.updatedAt]);
+    const log = await audits();
+    expect(log).toHaveLength(1);
+    expect(log[0]).toMatchObject({ actorKind: "staff", actorId: "u-sales", action: "update", entity: "site_inquiry", entityId: ID, before: { assigneeId: null }, after: { assigneeId: "u-sales" }, meta: { actor: "admin:u-sales", op: "claim" } });
+    expect(JSON.stringify(log[0])).not.toMatch(/Клиент|885000001|primer\.test/);
+  });
+
+  it("второто „Поеми“ се отказва и казва кой е поел; нищо не се пише", async () => {
+    as("u-sales");
+    await claim();
+    as("u-owner");
+    expect(await claim()).toMatchObject({ status: "error", message: "Запитването вече е поето от Мария Пробна." });
+    expect((await get()).assigneeId).toBe("u-sales");
+    expect(await audits()).toHaveLength(1);
+  });
+
+  it("две едновременни „Поеми“: точно едното успява", async () => {
+    const [owner, sales] = ["u-owner", "u-sales"].map((id) => fixtureData().staff.find((s) => s.id === id)!);
+    const deps = (user: typeof owner) => ({ user, inquiries, audit: admin.audit, staff: admin.staff });
+    const input = { id: ID, assigneeId: "", claim: true };
+    const results = await Promise.all([assignSiteInquiry(deps(owner), input), assignSiteInquiry(deps(sales), input), assignSiteInquiry(deps(owner), input), assignSiteInquiry(deps(sales), input)]);
+    const winner = (await get()).assigneeId;
+    expect(["u-owner", "u-sales"]).toContain(winner);
+    // победителят може да „поеме“ пак без промяна; другият винаги получава отказ
+    expect(results.filter((r) => r.ok && r.changed)).toHaveLength(1);
+    expect(results.filter((r) => !r.ok)).toHaveLength(2);
+    expect((await get()).assignmentHistory).toHaveLength(1);
+    expect(await audits()).toHaveLength(1);
+  });
+
+  it("собственикът дава на друг служител и маха отговорника; всяка смяна е в историята и в журнала", async () => {
+    as("u-owner");
+    expect((await give("u-sales")).status).toBe("ok");
+    expect((await get()).assigneeId).toBe("u-sales");
+    expect((await give("")).status).toBe("ok");
+    const saved = await get();
+    expect(saved.assigneeId ?? null).toBeNull();
+    expect(saved.assignmentHistory!.map((a) => [a.assigneeId, a.actor])).toEqual([["u-sales", "admin:u-owner"], [null, "admin:u-owner"]]);
+    const log = await audits();
+    expect(log).toHaveLength(2);
+    expect(log.every((entry) => entry.meta?.op === "assign" && entry.actorId === "u-owner")).toBe(true);
+  });
+
+  it("същият отговорник втори път: нищо не се пише", async () => {
+    as("u-owner");
+    await give("u-sales");
+    expect((await give("u-sales")).status).toBe("ok");
+    expect((await get()).assignmentHistory).toHaveLength(1);
+    expect(await audits()).toHaveLength(1);
+  });
+
+  it("отговорник може да е само активен служител, който работи по запитвания", async () => {
+    as("u-owner");
+    for (const bad of ["u-editor", "u-gone", "nobody"]) {
+      expect((await give(bad)).errors?.assignee).toBeTruthy();
+    }
+    expect((await get()).assigneeId ?? null).toBeNull();
+    expect(await audits()).toHaveLength(0);
+  });
+
+  it("редакторът е отказан от сървъра и за двете действия; без вход не се стига до хранилището", async () => {
+    as("u-editor");
+    expect(await claim()).toMatchObject({ status: "error", message: "Нямате право на това действие." });
+    expect(await give("u-sales")).toMatchObject({ status: "error", message: "Нямате право на това действие." });
+    as(null);
+    await expect(claim()).rejects.toThrow("NEXT_REDIRECT /admin/vhod");
+    expect((await get()).assigneeId ?? null).toBeNull();
+    expect(await audits()).toHaveLength(0);
+  });
+
+  it("агентът не вижда отговорника и не получава запитването отново заради него", async () => {
+    const cursor = (await inquiries.list()).cursor;
+    as("u-sales");
+    await claim();
+    expect((await inquiries.list({ cursor })).items).toHaveLength(0);
+    const view = JSON.stringify(toAgentInquiry(await get()));
+    expect(view).not.toMatch(/assignee|assignment|u-sales/);
   });
 });
 

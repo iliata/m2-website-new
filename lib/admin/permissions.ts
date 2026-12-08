@@ -8,8 +8,6 @@ export type Permission =
   | "dashboard.view"
   | "inquiries.read"
   | "inquiries.work"
-  | "inquiries.prices"
-  | "inquiries.export"
   | "agent.status"
   | "audit.read"
   | "catalog.read"
@@ -30,10 +28,6 @@ const matrix: Record<Permission, readonly Role[]> = {
   // запитванията: собственикът всичко, продажбите виждат и обработват, редакторът нищо (§7)
   "inquiries.read": ["owner", "sales"],
   "inquiries.work": ["owner", "sales"],
-  // цените, които клиентът е видял: само собственик и продажби (решение 3)
-  "inquiries.prices": ["owner", "sales"],
-  // износ, изтриване, лични данни: само собственикът (§7)
-  "inquiries.export": ["owner"],
   // състоянието на агента „Сийка“ (версия, архив, разход, грешки): само собственикът (DECISIONS.md, M4)
   "agent.status": ["owner"],
   "audit.read": ["owner"],
@@ -96,13 +90,12 @@ const ownerEditor: readonly Role[] = ["owner", "editor"];
 
 export const nav: NavSection[] = [
   { id: "nachalo", label: "Начало", href: "/admin", roles: all, built: true },
-  { id: "zapitvania", label: "Запитвания", href: "/admin/zapitvania", roles: team, built: true },
+  // единственият списък със запитвания: тези от формите на сайта (lib/inquiries); старият адрес /admin/zapitvania пренасочва тук
+  { id: "zapitvania", label: "Запитвания", href: "/admin/agent/zapitvania", roles: team, built: true },
   {
     id: "agent",
     label: "Агент „Сийка“",
     children: [
-      // запитванията от формите на сайта, със статусите на агента; същите права като „Запитвания“ (§7)
-      { id: "agent-zapitvania", label: "Запитвания от сайта", href: "/admin/agent/zapitvania", roles: team, built: true, stage: "M4" },
       { id: "agent-sastoyanie", label: "Състояние на агента", href: "/admin/agent/sastoyanie", roles: owner, built: true, stage: "M4" },
     ],
   },

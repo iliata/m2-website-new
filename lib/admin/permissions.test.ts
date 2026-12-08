@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { can, navFor, permissionMatrix } from "./permissions";
+import { can, nav, navFor, permissionMatrix } from "./permissions";
 
 const ids = (role: Parameters<typeof navFor>[0]) => navFor(role).map((s) => s.id);
 const leaves = (role: Parameters<typeof navFor>[0]) => navFor(role).flatMap((s) => (s.children ?? []).map((c) => c.id));
@@ -23,10 +23,12 @@ describe("правата (§7)", () => {
     expect(leaves("editor")).toContain("firma");
   });
 
-  it("агентът: запитванията от сайта за собственика и продажбите, състоянието само за собственика (M4)", () => {
-    expect(leaves("owner")).toEqual(expect.arrayContaining(["agent-zapitvania", "agent-sastoyanie"]));
-    expect(leaves("sales")).toContain("agent-zapitvania");
-    expect(leaves("sales")).not.toContain("agent-sastoyanie");
+  it("запитванията са един раздел, към списъка от формите на сайта; състоянието на агента е само за собственика (M4)", () => {
+    expect(nav.find((s) => s.id === "zapitvania")?.href).toBe("/admin/agent/zapitvania");
+    expect(nav.flatMap((s) => [s, ...(s.children ?? [])]).filter((x) => x.label.includes("Запитвания"))).toHaveLength(1);
+    expect(leaves("owner")).toContain("agent-sastoyanie");
+    expect(leaves("owner")).not.toContain("agent-zapitvania");
+    expect(ids("sales")).not.toContain("agent");
     expect(ids("editor")).not.toContain("agent");
     expect(can("sales", "inquiries.work")).toBe(true);
     expect(can("editor", "inquiries.work")).toBe(false);
@@ -35,13 +37,11 @@ describe("правата (§7)", () => {
     expect(can("editor", "agent.status")).toBe(false);
   });
 
-  it("действията: цени само собственик и продажби, износ и журнал само собственик", () => {
+  it("действията: журналът е само за собственика; права за цени и износ на запитвания вече няма", () => {
     expect(can("editor", "inquiries.read")).toBe(false);
-    expect(can("editor", "inquiries.prices")).toBe(false);
-    expect(can("sales", "inquiries.prices")).toBe(true);
-    expect(can("sales", "inquiries.export")).toBe(false);
     expect(can("sales", "audit.read")).toBe(false);
-    expect(can("owner", "inquiries.export")).toBe(true);
+    expect(can("owner", "audit.read")).toBe(true);
+    expect(Object.keys(permissionMatrix).filter((k) => k.startsWith("inquiries."))).toEqual(["inquiries.read", "inquiries.work"]);
     expect(can(null, "dashboard.view")).toBe(false);
     for (const roles of Object.values(permissionMatrix)) expect(roles).toContain("owner");
   });

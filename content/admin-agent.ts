@@ -1,6 +1,6 @@
 /**
- * Текстовете на екраните за запитванията от сайта и за състоянието на агента „Сийка“ в панела (M4; правило 10).
- * Статусите тук са тези на агента (lib/inquiries/types.ts), не статусите на служителите в „Запитвания“.
+ * Текстовете на екраните „Запитвания“ и „Състояние на агента“ в панела (M4; правило 10). Запитванията са
+ * тези от формите на сайта, със статусите от lib/inquiries/types.ts (едни и същи за агента и за служителите).
  */
 import type { AgentHealth } from "@/lib/agent-status/store";
 import type { AgentJobResult } from "@/lib/agent-status/types";
@@ -51,30 +51,47 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 export const agentAdminText = {
   nav: {
     section: "Агент „Сийка“",
-    inquiries: "Запитвания от сайта",
+    inquiries: "Запитвания",
     status: "Състояние на агента",
   },
 
   list: {
-    title: "Запитвания от сайта",
+    title: "Запитвания",
     lead: "Всичко, изпратено през формите на сайта, със статуса, който агентът „Сийка“ или служител е отбелязал. Данните са тестови, докато сайтът не е пуснат.",
     search: "Търсене",
     searchPlaceholder: "Име, телефон или код на продукт",
     status: "Статус",
     statusAll: "Всички",
+    statusActive: "В работа (без приключените)",
+    assignee: "Отговорник",
+    assigneeAll: "Всички",
+    assigneeMine: "Моите",
+    assigneeNone: "Без отговорник",
+    overdueOnly: "Само просрочените",
+    filtersLabel: "Филтри на запитванията",
     source: "Откъде",
     sourceAll: "Отвсякъде",
     from: "От дата",
     to: "До дата",
     apply: "Покажи",
     clear: "Изчисти филтрите",
-    cols: { received: "Получено", client: "Клиент", source: "Откъде", items: "Продукти", status: "Статус", offer: "Оферта в Bizzio", age: "Чака от" },
+    cols: { received: "Получено", client: "Клиент", source: "Откъде", items: "Продукти", status: "Статус", assignee: "Отговорник", offer: "Оферта в Bizzio", age: "Чака от", target: "Първа реакция" },
+    nobody: "Няма",
+    claim: "Поеми",
+    claimFor: (name: string) => `Поеми запитването на ${name}`,
+    target: {
+      pending: (when: string) => `до ${when}`,
+      overdue: (when: string) => `срокът мина в ${when}`,
+      met: "в срок",
+      late: "след срока",
+    },
     open: (name: string) => `Отвори запитването на ${name}`,
     noName: "Без име",
     noOffer: "—",
     overdue: (hours: number) => `Над ${hours} ч без реакция`,
+    targetNote: (hours: number) => `Срокът за първа реакция е ${hours} часа от получаването. Първа реакция е първата смяна на статуса след „Ново“, от агента или от служител.`,
     overdueNote: (hours: number) => `Запитване, което стои „Ново“ повече от ${hours} часа, се оцветява. Прагът е временен и чака потвърждение от М2.`,
-    emptyNone: "Още няма запитвания от сайта.",
+    emptyNone: "Още няма запитвания.",
     emptyFilter: "Няма съвпадения.",
     count: (from: number, to: number, total: number) => (total === 0 ? "0 запитвания" : total <= to - from + 1 ? plural(total, "запитване", "запитвания") : `${from}–${to} от ${total}`),
     prev: "По-новите",
@@ -85,8 +102,8 @@ export const agentAdminText = {
   },
 
   detail: {
-    back: "Запитвания от сайта",
-    title: "Запитване от сайта",
+    back: "Запитвания",
+    title: "Запитване",
     id: "Номер в системата",
     contact: "Контакт на клиента",
     name: "Име",
@@ -125,9 +142,29 @@ export const agentAdminText = {
     agentRefs: "Данни от агента",
     offer: "Номер на оферта в Bizzio",
     noOffer: "Още няма оферта",
-    history: "История на статуса",
     actor: { site: "Сайтът", agent: "Агентът „Сийка“", staff: "Служител" } as Record<string, string>,
     actorAdmin: (name: string) => `${name} (от панела)`,
+    owner: "Отговорник и срок",
+    assignee: "Отговорник",
+    nobody: "Няма отговорник",
+    claim: "Поеми",
+    giveTo: "Дай на",
+    noOne: "Без отговорник",
+    saveAssignee: "Запиши отговорника",
+    target: "Срок за първа реакция",
+    targetState: {
+      pending: (when: string) => `Чака реакция до ${when}`,
+      overdue: (when: string) => `Срокът мина в ${when}. Още няма реакция.`,
+      met: (when: string) => `Реагирано в срок, в ${when}`,
+      late: (when: string, due: string) => `Реагирано след срока, в ${when} (срокът беше ${due})`,
+    },
+    targetNote: (hours: number) => `Срокът е ${hours} часа от получаването. Временен е и чака потвърждение от М2.`,
+    history: "История",
+    historyAssign: {
+      claimed: (who: string) => `${who} пое запитването`,
+      given: (who: string, to: string) => `${who} го даде на ${to}`,
+      released: (who: string) => `${who} махна отговорника`,
+    },
     work: "Смяна на статуса",
     workLead: "Важат същите правила като за агента: стъпка по стъпка напред или „Приключено“. Запитвания не се трият.",
     newStatus: "Нов статус",
@@ -151,6 +188,10 @@ export const agentAdminText = {
     generic: "Не успяхме да запишем. Опитайте отново.",
     saved: "Записано",
     unchanged: "Запитването вече е с този статус.",
+    badAssignee: "Изберете активен служител, който работи по запитвания.",
+    taken: (who: string) => `Запитването вече е поето от ${who}.`,
+    someoneElse: "друг служител",
+    sameAssignee: "Отговорникът вече е този.",
   },
 
   status: {
@@ -184,7 +225,20 @@ export const agentAdminText = {
     duration,
   },
 
-  audit: { entity: "Запитване от сайта" },
+  audit: { entity: "Запитване" },
+
+  dashboard: {
+    unclaimed: "Нови без отговорник",
+    overdue: "Просрочени",
+    overdueNote: (hours: number) => `Над ${hours} ч без реакция`,
+    mine: "Моите в работа",
+    active: "В работа",
+    allCalm: "Няма чакащи без отговорник",
+    noneOverdue: "Всички са в срок",
+    team: "Екипът",
+    teamCols: { person: "Служител", active: "В работа", overdue: "Просрочени" },
+    countersLabel: "Запитвания",
+  },
 };
 
 function duration(minutes: number): string {

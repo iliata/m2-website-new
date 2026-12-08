@@ -8,10 +8,11 @@
  * (lib/inquiries/runtime.ts го пази затворено).
  */
 import { randomUUID } from "node:crypto";
+import { existsSync } from "node:fs";
 import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { filterAdminInquiries } from "./admin-list";
-import { applyStatus, clampLimit, decodeCursor, encodeCursor, type CreateResult, type InquiryStore, type StatusResult } from "./store";
+import { applyAssign, applyStatus, clampLimit, decodeCursor, encodeCursor, type AssignResult, type CreateResult, type InquiryStore, type StatusResult } from "./store";
 import type { Inquiry } from "./types";
 
 interface LocalInquiryData {
@@ -121,11 +122,26 @@ export function createLocalInquiryStore(file: string = defaultInquiryFile(), clo
     },
 
     async adminList(query) {
+      // симулирана грешка за проверката на таблото (scripts/check-admin.ts): файл `fail-admin-list` до хранилището
+      if (existsSync(path.join(path.dirname(file), "fail-admin-list"))) throw new Error("inquiries-local: симулирана грешка");
       const rows = filterAdminInquiries((await readData(file)).inquiries, query);
       const offset = Math.max(0, Math.floor(query.offset ?? 0));
       const limit = Math.min(200, Math.max(1, Math.floor(query.limit ?? 25)));
       return { rows: rows.slice(offset, offset + limit), total: rows.length };
     },
+
+    assign: (id, assigneeId, update) =>
+      mutate<AssignResult>((data) => {
+        const index = data.inquiries.findIndex((i) => i.id === id);
+        if (index < 0) return { out: { ok: false, reason: "not_found" }, write: false };
+        const current = data.inquiries[index];
+        const result = applyAssign(current, assigneeId, update, clock().toISOString());
+        if ("taken" in result) return { out: { ok: false, reason: "taken", assigneeId: result.taken, inquiry: current }, write: false };
+        if (!result.next) return { out: { ok: true, changed: false, inquiry: current }, write: false };
+        // без нов `rev`: отговорникът е вътрешен за панела
+        data.inquiries[index] = result.next;
+        return { out: { ok: true, changed: true, inquiry: result.next }, write: true };
+      }),
 
     updateStatus: (id, to, update) =>
       mutate<StatusResult>((data) => {

@@ -6,13 +6,18 @@
 import { inquirySources, inquiryStatuses, type Inquiry, type InquirySource, type InquiryStatus } from "./types";
 
 export interface AdminInquiryQuery {
-  status?: InquiryStatus | "all";
+  /** "active" = още се работи по него (не е „Продадено“ и не е „Приключено“) */
+  status?: InquiryStatus | "active" | "all";
   source?: InquirySource;
   /** ГГГГ-ММ-ДД по софийско време, включително */
   from?: string;
   to?: string;
   /** име на клиента, телефон или код на продукт */
   search?: string;
+  /** id на служител или "none" (без отговорник) */
+  assignee?: string;
+  /** само просрочените: още „Ново“ след срока за първа реакция; „сега“ и прагът се подават отвън */
+  overdue?: { now: string; hours: number };
   offset?: number;
   limit?: number;
 }
@@ -55,9 +60,12 @@ export function matchesAdminSearch(inquiry: Inquiry, raw: string): boolean {
 /** Филтрите и подредбата: най-новите първи; при еднакъв час по-късно промененият първи */
 export function filterAdminInquiries(all: readonly Inquiry[], query: AdminInquiryQuery): Inquiry[] {
   const status = query.status ?? "all";
+  const overdueAt = query.overdue ? new Date(query.overdue.now) : null;
   return all
     .filter((inquiry) => {
-      if (status !== "all" && inquiry.status !== status) return false;
+      if (status === "active" ? !isActiveStatus(inquiry.status) : status !== "all" && inquiry.status !== status) return false;
+      if (query.assignee === "none" ? !!inquiry.assigneeId : query.assignee ? inquiry.assigneeId !== query.assignee : false) return false;
+      if (overdueAt && !isOverdueNew(inquiry, overdueAt, query.overdue!.hours)) return false;
       if (query.source && inquiry.source !== query.source) return false;
       if (query.from || query.to) {
         const day = sofiaDay(inquiry.createdAt);
@@ -82,6 +90,31 @@ export function overdueNewHours(env: Readonly<Record<string, string | undefined>
 /** Още „ново“ и получено преди повече от прага */
 export function isOverdueNew(inquiry: Pick<Inquiry, "status" | "createdAt">, now: Date, hours = overdueNewHoursDefault): boolean {
   return inquiry.status === "new" && now.getTime() - Date.parse(inquiry.createdAt) > hours * 3_600_000;
+}
+
+const ACTIVE: readonly InquiryStatus[] = ["new", "seen", "claimed", "offer_created"];
+export const isActiveStatus = (s: InquiryStatus) => ACTIVE.includes(s);
+
+/* ───────────────────────── Срок за първа реакция ───────────────────────── */
+
+/**
+ * Срокът за първа реакция: получаването плюс прага (същият ВРЕМЕНЕН праг като за „чака твърде дълго“). Първата
+ * реакция е първата смяна на статуса след „Ново“, от агента или от служител.
+ */
+export interface ResponseTarget {
+  /** ISO: докога трябва да има реакция */
+  dueAt: string;
+  /** ISO: кога е реагирано; null → още не е */
+  respondedAt: string | null;
+  /** met = реагирано в срок; late = реагирано след срока; pending = чака, в срок; overdue = чака, срокът е минал */
+  state: "met" | "late" | "pending" | "overdue";
+}
+
+export function responseTarget(inquiry: Pick<Inquiry, "createdAt" | "statusHistory">, now: Date, hours = overdueNewHoursDefault): ResponseTarget {
+  const due = Date.parse(inquiry.createdAt) + hours * 3_600_000;
+  const respondedAt = inquiry.statusHistory.find((h) => h.status !== "new")?.at ?? null;
+  const state = respondedAt ? (Date.parse(respondedAt) <= due ? "met" : "late") : now.getTime() > due ? "overdue" : "pending";
+  return { dueAt: new Date(due).toISOString(), respondedAt, state };
 }
 
 /** Възрастта на запитването за показване: минути под един час, часове под два дни, после дни */

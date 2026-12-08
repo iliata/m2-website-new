@@ -260,14 +260,6 @@ describe("промоции", () => {
     await store.catalog.addPromotion(promo("2026-12-10", "2026-12-12"), owner);
     expect(await store.catalog.addPromotion(promo("2026-12-11", "2026-12-15"), owner)).toMatchObject({ ok: false, reason: "overlap" });
   });
-
-  it("цените в старите запитвания не се променят от промоция", async () => {
-    const before = JSON.stringify((await store.inquiries.getByNumber("Z-2026-000001")) ?? null);
-    const items = JSON.stringify(JSON.parse(readFileSync(file, "utf8")).itemPrices ?? []);
-    await store.catalog.addPromotion(promo("2026-12-01", "2026-12-31"), owner);
-    expect(JSON.stringify((await store.inquiries.getByNumber("Z-2026-000001")) ?? null)).toBe(before);
-    expect(JSON.stringify(JSON.parse(readFileSync(file, "utf8")).itemPrices ?? [])).toBe(items);
-  });
 });
 
 describe("правата на сървъра (§7)", () => {

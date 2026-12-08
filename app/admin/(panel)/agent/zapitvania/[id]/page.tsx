@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import { CustomerText } from "@/components/admin/CustomerText";
 import { Denied } from "@/components/admin/Denied";
+import { SiteAssigneeForm, SiteClaimButton } from "@/components/admin/SiteOwnerForms";
 import { SiteStatusBadge } from "@/components/admin/SiteStatusBadge";
 import { SiteStatusForm } from "@/components/admin/SiteStatusForm";
 import { surfaceLabelAdmin } from "@/content/admin";
@@ -13,12 +14,12 @@ import { requirePage } from "@/lib/admin/guard";
 import { can } from "@/lib/admin/permissions";
 import { publicProductLinks } from "@/lib/admin/site-inquiries/links";
 import { siteInquiriesBase } from "@/lib/admin/site-inquiries/params";
-import { isOverdueNew, overdueNewHours } from "@/lib/inquiries/admin-list";
+import { isActiveStatus, isOverdueNew, overdueNewHours, responseTarget } from "@/lib/inquiries/admin-list";
 import { inquiryStoreOrNull } from "@/lib/inquiries/agent-runtime";
 import { allowedTransitions } from "@/lib/inquiries/store";
 import type { InquiryActor } from "@/lib/inquiries/types";
 
-export const metadata: Metadata = { title: "Запитване от сайта" };
+export const metadata: Metadata = { title: "Запитване" };
 
 const d = agentAdminText.detail;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -38,7 +39,22 @@ export default async function SiteInquiryPage({ params }: { params: Promise<{ id
   const canWork = can(user.role, "inquiries.work");
   const options = allowedTransitions[inq.status];
   const hours = overdueNewHours();
-  const overdue = isOverdueNew(inq, new Date(), hours);
+  const now = new Date();
+  const overdue = isOverdueNew(inq, now, hours);
+  const target = responseTarget(inq, now, hours);
+  const workers = staff.filter((s) => s.active && can(s.role, "inquiries.work")).map((s) => ({ id: s.id, name: s.name }));
+  const staffName = (id: string) => staff.find((s) => s.id === id)?.name ?? id;
+  const assigneeId = inq.assigneeId ?? null;
+  // историята: статусите и смените на отговорника заедно, най-новите първи
+  const history = [
+    ...inq.statusHistory.map((h) => ({ at: h.at, kind: "status" as const, h })),
+    ...(inq.assignmentHistory ?? []).map((a) => ({ at: a.at, kind: "assign" as const, a })),
+  ].sort((x, y) => y.at.localeCompare(x.at));
+  const assignText = (a: { assigneeId: string | null; actor: InquiryActor }) => {
+    const who = a.actor.startsWith("admin:") ? staffName(a.actor.slice("admin:".length)) : d.actor[a.actor] ?? a.actor;
+    if (a.assigneeId === null) return d.historyAssign.released(who);
+    return a.actor === `admin:${a.assigneeId}` ? d.historyAssign.claimed(who) : d.historyAssign.given(who, staffName(a.assigneeId));
+  };
   const actorName = (actor: InquiryActor) => {
     if (actor.startsWith("admin:")) {
       const staffId = actor.slice("admin:".length);
@@ -182,7 +198,23 @@ export default async function SiteInquiryPage({ params }: { params: Promise<{ id
           )}
         </section>
 
-        <section className="ad-card ad-col-work" aria-labelledby="sh-work">
+        <section className="ad-card ad-col-work" aria-labelledby="sh-owner">
+          <h2 id="sh-owner" className="ad-h2">{d.owner}</h2>
+          <dl className="ad-dl ad-dl-tight">
+            <dt>{d.assignee}</dt>
+            <dd data-assignee={assigneeId ?? ""}>{assigneeId ? staffName(assigneeId) : <span className="ad-muted">{d.nobody}</span>}</dd>
+            <dt>{d.target}</dt>
+            <dd data-target={target.state} className={target.state === "overdue" ? "ad-alert-text" : undefined}>
+              {target.state === "pending" && d.targetState.pending(showTime(target.dueAt))}
+              {target.state === "overdue" && d.targetState.overdue(showTime(target.dueAt))}
+              {target.state === "met" && d.targetState.met(showTime(target.respondedAt!))}
+              {target.state === "late" && d.targetState.late(showTime(target.respondedAt!), showTime(target.dueAt))}
+            </dd>
+          </dl>
+          <p className="ad-hint">{d.targetNote(hours)}</p>
+          {canWork && !assigneeId && isActiveStatus(inq.status) && <SiteClaimButton inquiryId={inq.id} />}
+          {canWork && <SiteAssigneeForm inquiryId={inq.id} current={assigneeId} workers={workers} />}
+
           <h2 id="sh-work" className="ad-h2">{d.work}</h2>
           {!canWork ? (
             <p className="ad-muted">{d.readOnly}</p>
@@ -205,15 +237,22 @@ export default async function SiteInquiryPage({ params }: { params: Promise<{ id
 
           <h2 className="ad-h2">{d.history}</h2>
           <ol className="ad-history" data-status-history>
-            {[...inq.statusHistory].reverse().map((h, i) => (
-              <li key={`${h.at}-${i}`}>
-                <span>
-                  {siteStatusLabel[h.status]} · {actorName(h.actor)}
-                </span>
-                {h.note && <span className="ad-small">{h.note}</span>}
-                <span className="ad-note-meta">{showTime(h.at)}</span>
-              </li>
-            ))}
+            {history.map((row, i) =>
+              row.kind === "status" ? (
+                <li key={`s-${row.at}-${i}`} data-kind="status">
+                  <span>
+                    {siteStatusLabel[row.h.status]} · {actorName(row.h.actor)}
+                  </span>
+                  {row.h.note && <span className="ad-small">{row.h.note}</span>}
+                  <span className="ad-note-meta">{showTime(row.at)}</span>
+                </li>
+              ) : (
+                <li key={`a-${row.at}-${i}`} data-kind="assign">
+                  <span>{assignText(row.a)}</span>
+                  <span className="ad-note-meta">{showTime(row.at)}</span>
+                </li>
+              ),
+            )}
           </ol>
         </section>
       </div>

@@ -1,7 +1,6 @@
 /**
- * Сървърните действия и проверките на правата, през истинския разработчески вход и локалното хранилище
- * (бисквитките, кешът и пренасочванията на Next са подменени). Показва, че правилата и правата се пазят на сървъра,
- * не само във формата.
+ * Проверките на правата и входът, през истинския разработчески вход и локалното хранилище (бисквитките, кешът и
+ * пренасочванията на Next са подменени). Действията за запитванията се проверяват в site-inquiries/site-inquiries.test.ts.
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { fixtureData, tempStoreFile } from "./test-fixtures";
@@ -32,16 +31,14 @@ const { createLocalStore } = await import("./store/local");
 const actions = await import("./actions");
 const { checkStaff } = await import("./guard");
 const { DEV_COOKIE } = await import("./auth/dev");
-const { idle } = await import("./action-state");
 
 const store = createLocalStore(file);
 const as = (id: string | null) => (id ? jar.set(DEV_COOKIE, id) : jar.delete(DEV_COOKIE));
-const form = (o: Record<string, string | number>) => {
+const form = (o: Record<string, string>) => {
   const f = new FormData();
-  for (const [k, v] of Object.entries(o)) f.set(k, String(v));
+  for (const [k, v] of Object.entries(o)) f.set(k, v);
   return f;
 };
-const get = async (n: string) => (await store.inquiries.getByNumber(n))!;
 
 beforeEach(async () => {
   await store.replace(fixtureData());
@@ -57,69 +54,41 @@ describe("проверките на правата на сървъра", () => {
     expect(rows[0]).toMatchObject({ action: "deny", actorId: "u-editor", entityId: "inquiries.read" });
   });
 
-  it("редакторът не може да поеме или смени статус, дори с пряко извикване на действието", async () => {
-    as("u-editor");
-    const claim = await actions.claimInquiry(idle, form({ number: "Z-2026-000001" }));
-    expect(claim).toMatchObject({ status: "error" });
-    const status = await actions.changeStatus(idle, form({ number: "Z-2026-000002", version: 1, to: "dropped", reason: "x" }));
-    expect(status).toMatchObject({ status: "error" });
-    expect((await get("Z-2026-000001")).assigneeId).toBeNull();
-    expect((await get("Z-2026-000002")).status).toBe("in_progress");
-  });
-
-  it("без вход: към входа; спрян служител губи достъп при следващата заявка", async () => {
+  it("без вход и спрян служител нямат достъп", async () => {
     as(null);
-    await expect(actions.claimInquiry(idle, form({ number: "Z-2026-000001" }))).rejects.toThrow("NEXT_REDIRECT /admin/vhod");
+    expect(await checkStaff("inquiries.read", "test")).toMatchObject({ ok: false, reason: "anonymous" });
     as("u-gone");
     expect(await checkStaff("inquiries.read", "test")).toMatchObject({ ok: false, reason: "anonymous" });
   });
 
-  it("продажбите и собственикът минават; продажбите нямат износ и журнал", async () => {
+  it("продажбите и собственикът работят по запитванията; продажбите нямат журнал и състояние на агента", async () => {
     as("u-sales");
     expect((await checkStaff("inquiries.work", "test")).ok).toBe(true);
-    expect((await checkStaff("inquiries.export", "test")).ok).toBe(false);
     expect((await checkStaff("audit.read", "test")).ok).toBe(false);
+    expect((await checkStaff("agent.status", "test")).ok).toBe(false);
     as("u-owner");
-    expect((await checkStaff("inquiries.export", "test")).ok).toBe(true);
+    expect((await checkStaff("inquiries.work", "test")).ok).toBe(true);
+    expect((await checkStaff("audit.read", "test")).ok).toBe(true);
   });
 });
 
-describe("правилата за статусите се пазят от действията", () => {
-  it("„Чака обратна връзка“ без дата, „Приключено“ без резултат, „Отпаднало“ без причина: отказ, нищо не се записва", async () => {
-    as("u-sales");
-    const n = "Z-2026-000002";
-    expect(await actions.changeStatus(idle, form({ number: n, version: 1, to: "waiting" }))).toMatchObject({ status: "error", errors: { nextContactOn: expect.any(String) } });
-    expect(await actions.changeStatus(idle, form({ number: n, version: 1, to: "closed" }))).toMatchObject({ status: "error", errors: { result: expect.any(String) } });
-    expect(await actions.changeStatus(idle, form({ number: n, version: 1, to: "dropped" }))).toMatchObject({ status: "error", errors: { reason: expect.any(String) } });
-    expect(await get(n)).toMatchObject({ status: "in_progress", version: 1 });
+describe("разработческият вход", () => {
+  it("входът и изходът влизат в журнала", async () => {
+    await expect(actions.signInAs(form({ userId: "u-sales" }))).rejects.toThrow("NEXT_REDIRECT /admin");
+    expect(jar.get(DEV_COOKIE)).toBe("u-sales");
+    await expect(actions.signOut()).rejects.toThrow("NEXT_REDIRECT /admin/vhod");
+    const { rows } = await store.audit.list({ entity: "session" });
+    expect(rows.map((r) => [r.action, r.actorId]).sort()).toEqual([["login", "u-sales"], ["logout", "u-sales"]]);
   });
 
-  it("с нужните полета минава и записва задачата; повторно със старата версия дава конфликт с двете стойности", async () => {
-    as("u-sales");
-    const n = "Z-2026-000002";
-    const day = new Date(Date.now() + 3 * 86_400_000).toISOString().slice(0, 10);
-    expect(await actions.changeStatus(idle, form({ number: n, version: 1, to: "waiting", nextContactOn: day }))).toMatchObject({ status: "ok" });
-    expect(await get(n)).toMatchObject({ status: "waiting", nextContactOn: day, version: 2 });
-    as("u-owner");
-    const late = await actions.changeStatus(idle, form({ number: n, version: 1, to: "dropped", reason: "x" }));
-    expect(late.status).toBe("error");
-    expect(late.conflict?.now).toContain("Чака обратна връзка");
-    expect(late.conflict?.mine).toContain("Отпаднало");
+  it("непознат или спрян служител не влиза", async () => {
+    await expect(actions.signInAs(form({ userId: "u-gone" }))).rejects.toThrow("NEXT_REDIRECT /admin/vhod");
+    await expect(actions.signInAs(form({ userId: "nobody" }))).rejects.toThrow("NEXT_REDIRECT /admin/vhod");
+    expect((await store.audit.list({ entity: "session" })).rows).toHaveLength(0);
   });
 
-  it("отваряне отново пази историята", async () => {
-    as("u-owner");
-    const n = "Z-2026-000003";
-    expect(await actions.changeStatus(idle, form({ number: n, version: 1, to: "in_progress" }))).toMatchObject({ status: "ok" });
-    const events = await store.inquiries.events("inq-3");
-    expect(events.at(-1)).toMatchObject({ kind: "reopened", from: "closed", detail: "sale" });
-  });
-
-  it("второто поемане казва кой е поел", async () => {
-    as("u-sales");
-    expect(await actions.claimInquiry(idle, form({ number: "Z-2026-000001" }))).toMatchObject({ status: "ok" });
-    as("u-owner");
-    expect(await actions.claimInquiry(idle, form({ number: "Z-2026-000001" }))).toMatchObject({ status: "error", message: "Вече е поето от Мария Пробна." });
+  it("модулът изнася само входа и изхода", () => {
+    expect(Object.keys(actions).sort()).toEqual(["signInAs", "signOut"]);
   });
 });
 
@@ -142,8 +111,8 @@ describe("затворено по подразбиране", () => {
     expect(devAuthAllowed()).toBe(false);
     expect(() => createDevAuth(store.staff)).toThrow();
     expect(() => getStore()).toThrow();
+    await expect(actions.signInAs(form({ userId: "u-owner" }))).rejects.toThrow("NEXT_NOT_FOUND");
     as("u-owner");
-    await expect(actions.claimInquiry(idle, form({ number: "Z-2026-000001" }))).rejects.toThrow("NEXT_NOT_FOUND");
-    expect((await get("Z-2026-000001")).assigneeId).toBeNull();
+    expect(await checkStaff("inquiries.read", "test")).toMatchObject({ ok: false, reason: "disabled" });
   });
 });

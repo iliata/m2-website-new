@@ -1,4 +1,4 @@
-/** Филтрите на списъка „Запитвания от сайта“ от адреса (?status=…&source=…&from=…&to=…&q=…&p=…). */
+/** Филтрите на списъка „Запитвания“ от адреса (?status=…&source=…&otgovornik=…&prosrocheni=1&from=…&to=…&q=…&p=…). */
 import { isInquirySource, isInquiryStatus, type AdminInquiryQuery } from "@/lib/inquiries/admin-list";
 import type { InquirySource, InquiryStatus } from "@/lib/inquiries/types";
 import { isDay } from "../dates";
@@ -11,8 +11,12 @@ export type RawParams = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
 export interface SiteListParams {
-  status: InquiryStatus | "all";
+  status: InquiryStatus | "active" | "all";
   source: InquirySource | "";
+  /** id на служител, "me" (моите), "none" (без отговорник) или празно */
+  assignee: string;
+  /** само просрочените */
+  overdue: boolean;
   /** ГГГГ-ММ-ДД по софийско време или празно */
   from: string;
   to: string;
@@ -26,7 +30,9 @@ export function readSiteParams(raw: RawParams): SiteListParams {
   const from = one(raw.from);
   const to = one(raw.to);
   return {
-    status: isInquiryStatus(status) ? status : "all",
+    status: isInquiryStatus(status) || status === "active" ? status : "all",
+    assignee: /^[a-z0-9-]{1,40}$/i.test(one(raw.otgovornik)) ? one(raw.otgovornik) : "",
+    overdue: one(raw.prosrocheni) === "1",
     source: isInquirySource(source) ? source : "",
     from: isDay(from) ? from : "",
     to: isDay(to) ? to : "",
@@ -35,8 +41,11 @@ export function readSiteParams(raw: RawParams): SiteListParams {
   };
 }
 
-export function toSiteQuery(p: SiteListParams): AdminInquiryQuery {
+/** `me` става id на влезлия служител; „сега“ и прагът се подават отвън, за да не зависи списъкът от часовника на хранилището */
+export function toSiteQuery(p: SiteListParams, ctx: { userId: string; now: Date; hours: number }): AdminInquiryQuery {
   return {
+    assignee: p.assignee === "me" ? ctx.userId : p.assignee || undefined,
+    overdue: p.overdue ? { now: ctx.now.toISOString(), hours: ctx.hours } : undefined,
     status: p.status,
     source: p.source || undefined,
     from: p.from || undefined,
@@ -52,6 +61,8 @@ export function siteListHref(p: Partial<SiteListParams>): string {
   const sp = new URLSearchParams();
   if (p.status && p.status !== "all") sp.set("status", p.status);
   if (p.source) sp.set("source", p.source);
+  if (p.assignee) sp.set("otgovornik", p.assignee);
+  if (p.overdue) sp.set("prosrocheni", "1");
   if (p.from) sp.set("from", p.from);
   if (p.to) sp.set("to", p.to);
   if (p.q) sp.set("q", p.q);
@@ -60,4 +71,4 @@ export function siteListHref(p: Partial<SiteListParams>): string {
   return s ? `${siteInquiriesBase}?${s}` : siteInquiriesBase;
 }
 
-export const hasSiteFilters = (p: SiteListParams) => p.status !== "all" || !!p.source || !!p.from || !!p.to || !!p.q;
+export const hasSiteFilters = (p: SiteListParams) => p.status !== "all" || !!p.source || !!p.assignee || p.overdue || !!p.from || !!p.to || !!p.q;

@@ -10,7 +10,8 @@ import { offerNumberPattern, offerStatuses } from "@/lib/inquiries/agent-http";
 import { isInquiryStatus } from "@/lib/inquiries/admin-list";
 import type { InquiryStore } from "@/lib/inquiries/store";
 import type { Inquiry, InquiryActor, InquiryStatus } from "@/lib/inquiries/types";
-import type { AuditRepository } from "../store/types";
+import { can } from "../permissions";
+import type { AuditRepository, StaffRepository } from "../store/types";
 import type { StaffUser } from "../types";
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -57,6 +58,54 @@ export async function changeSiteStatus(deps: { user: StaffUser; inquiries: Inqui
     before: { status: before },
     after: { status: to, ...(result.inquiry.agentRefs.bizzioOfferNumber ? { bizzioOfferNumber: result.inquiry.agentRefs.bizzioOfferNumber } : {}) },
     meta: { actor: adminActor(deps.user), role: deps.user.role },
+  });
+  return { ok: true, changed: true, inquiry: result.inquiry };
+}
+
+/* ───────────────────────── Отговорник ───────────────────────── */
+
+export interface SiteAssignInput {
+  id: string;
+  /** id на служител; празно = без отговорник */
+  assigneeId: string;
+  /** „Поеми“: служителят взима запитването за себе си и успява само ако е свободно */
+  claim: boolean;
+}
+
+export type SiteAssignOutcome =
+  | { ok: true; changed: boolean; inquiry: Inquiry }
+  | { ok: false; reason: "not_found" | "bad_assignee" }
+  | { ok: false; reason: "taken"; assigneeId: string };
+
+/**
+ * Смяна на отговорника: „Поеми“ (за себе си, само ако е свободно), даване на друг служител или махане. Отговорник
+ * може да е само активен служител с право да работи по запитвания. В историята на запитването влиза
+ * `admin:<id>` на този, който прави промяната; промяната се записва и в журнала (без лични данни на клиента).
+ */
+export async function assignSiteInquiry(
+  deps: { user: StaffUser; inquiries: InquiryStore; audit: AuditRepository; staff: StaffRepository },
+  input: SiteAssignInput,
+): Promise<SiteAssignOutcome> {
+  if (!uuid.test(input.id)) return { ok: false, reason: "not_found" };
+  const wanted = input.claim ? deps.user.id : input.assigneeId.trim() || null;
+  if (wanted !== null) {
+    const target = wanted === deps.user.id ? deps.user : await deps.staff.get(wanted);
+    if (!target || !target.active || !can(target.role, "inquiries.work")) return { ok: false, reason: "bad_assignee" };
+  }
+  const before = (await deps.inquiries.getById(input.id))?.assigneeId ?? null;
+  const result = await deps.inquiries.assign(input.id, wanted, { actor: adminActor(deps.user), onlyIfFree: input.claim });
+  if (!result.ok) return result.reason === "not_found" ? { ok: false, reason: "not_found" } : { ok: false, reason: "taken", assigneeId: result.assigneeId };
+  if (!result.changed) return { ok: true, changed: false, inquiry: result.inquiry };
+  // В журнала: само id на служителите, без лични данни на клиента. В базата това ще е една транзакция с промяната.
+  await deps.audit.record({
+    actorKind: "staff",
+    actorId: deps.user.id,
+    action: "update",
+    entity: "site_inquiry",
+    entityId: result.inquiry.id,
+    before: { assigneeId: before },
+    after: { assigneeId: wanted },
+    meta: { actor: adminActor(deps.user), role: deps.user.role, op: input.claim ? "claim" : "assign" },
   });
   return { ok: true, changed: true, inquiry: result.inquiry };
 }

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Denied } from "@/components/admin/Denied";
-import { adminText, resultLabel, roleLabel, statusLabel } from "@/content/admin";
-import { isDay, showDay, showTime } from "@/lib/admin/dates";
+import { adminText, roleLabel } from "@/content/admin";
+import { agentAdminText, siteStatusLabel } from "@/content/admin-agent";
+import { isDay, showTime } from "@/lib/admin/dates";
+import { siteInquiriesBase } from "@/lib/admin/site-inquiries/params";
 import { requirePage } from "@/lib/admin/guard";
 import type { AuditEntry, StaffUser } from "@/lib/admin/types";
 
@@ -14,33 +16,17 @@ const LIMIT = 100;
 const fieldLabel: Record<string, string> = {
   status: "Статус",
   assigneeId: "Отговорник",
-  nextContactOn: "Следващ контакт",
-  result: "Резултат",
-  dropReason: "Причина",
+  bizzioOfferNumber: "Оферта в Bizzio",
   version: "Версия",
-  dueOn: "Срок",
-  doneAt: "Изпълнена",
-  inquiryId: "Запитване",
-  inquiry: "Запитване",
-  chars: "Знаци",
   role: "Роля",
-  inquiries: "Запитвания",
   staff: "Служители",
-  rows: "Редове",
-  filters: "Филтри",
 };
 
 function show(key: string, v: unknown, staff: StaffUser[]): string {
   if (v === null || v === undefined || v === "") return "—";
-  if (key === "status" && typeof v === "string") return statusLabel[v as keyof typeof statusLabel] ?? v;
+  if (key === "status" && typeof v === "string") return siteStatusLabel[v as keyof typeof siteStatusLabel] ?? v;
   if (key === "assigneeId" && typeof v === "string") return staff.find((s) => s.id === v)?.name ?? v;
-  if ((key === "nextContactOn" || key === "dueOn") && typeof v === "string" && isDay(v)) return showDay(v);
-  if (key === "doneAt" && typeof v === "string") return showTime(v);
   if (key === "role" && typeof v === "string") return roleLabel[v as keyof typeof roleLabel] ?? v;
-  if (key === "result" && typeof v === "object") {
-    const r = v as { kind: keyof typeof resultLabel; note: string | null };
-    return `${resultLabel[r.kind] ?? r.kind}${r.note ? `: ${r.note}` : ""}`;
-  }
   if (typeof v === "object") return JSON.stringify(v);
   return String(v);
 }
@@ -127,7 +113,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
         </div>
         <div className="ad-filter-actions">
           <button type="submit" className="ad-btn ad-btn-primary">{t.apply}</button>
-          {filtered && <Link href="/admin/nastroyki/zhurnal" className="ad-link">{adminText.list.clear}</Link>}
+          {filtered && <Link href="/admin/nastroyki/zhurnal" className="ad-link">{agentAdminText.list.clear}</Link>}
         </div>
       </form>
       <p className="ad-count">{total > LIMIT ? `Последните ${LIMIT} от ${total}` : `${total} записа`}</p>
@@ -155,7 +141,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
                   {t.actions[a.action] ?? a.action} · {t.entities[a.entity] ?? (a.entity === "permission" ? "право" : a.entity)}
                 </td>
                 <td data-label={t.record} className="ad-code">
-                  {a.entity === "inquiry" && a.entityId ? <Link href={`/admin/zapitvania/${a.entityId}`} className="ad-link">{a.entityId}</Link> : a.entityId ?? "—"}
+                  {a.entity === "site_inquiry" && a.entityId ? <Link href={`${siteInquiriesBase}/${a.entityId}`} className="ad-link">{a.entityId}</Link> : a.entityId ?? "—"}
                 </td>
                 <td data-label={t.change}>
                   <Change a={a} staff={staff} />

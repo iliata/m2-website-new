@@ -2,7 +2,7 @@
 export interface SiteActionState {
   status: "idle" | "ok" | "error";
   message?: string;
-  errors?: { status?: string; offer?: string };
+  errors?: { status?: string; offer?: string; assignee?: string };
   /** за да се покаже отново едно и също съобщение */
   at?: number;
 }

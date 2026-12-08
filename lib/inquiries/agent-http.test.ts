@@ -390,6 +390,7 @@ describe("ограничението и грешките", () => {
       getById: () => Promise.reject(new Error("x")),
       list: () => Promise.reject(new Error("EACCES: D:\\secret\\path\\inquiries.json")),
       updateStatus: () => Promise.reject(new Error("x")),
+      assign: () => Promise.reject(new Error("x")),
       adminList: () => Promise.reject(new Error("x")),
     };
     const { deps } = setup({ store: broken });

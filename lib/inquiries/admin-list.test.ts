@@ -6,7 +6,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { filterAdminInquiries, inquiryAge, isOverdueNew, matchesAdminSearch, overdueNewHours } from "./admin-list";
+import { filterAdminInquiries, inquiryAge, isOverdueNew, matchesAdminSearch, overdueNewHours, responseTarget } from "./admin-list";
 import { createLocalInquiryStore } from "./local-store";
 import type { NewInquiry } from "./store";
 import type { Inquiry } from "./types";
@@ -113,6 +113,53 @@ describe("чака твърде дълго (с подаден часовник)"
     expect(inquiryAge(inquiry.createdAt, new Date("2026-12-02T14:00:00.000Z"))).toEqual({ value: 29, unit: "hour" });
     expect(inquiryAge(inquiry.createdAt, new Date("2026-12-04T10:00:00.000Z"))).toEqual({ value: 3, unit: "day" });
     expect(inquiryAge(inquiry.createdAt, new Date("2026-12-01T08:00:00.000Z"))).toEqual({ value: 0, unit: "minute" });
+  });
+});
+
+describe("отговорник, „в работа“ и просрочени", () => {
+  const rows: Inquiry[] = [
+    base(1, { assigneeId: "u-sales" }),
+    base(2, { status: "seen", assigneeId: "u-owner" }),
+    base(3, { status: "converted", assigneeId: "u-sales" }),
+    base(4, { status: "closed" }),
+    base(5),
+  ];
+  it("по отговорник и без отговорник", () => {
+    expect(ids(filterAdminInquiries(rows, { assignee: "u-sales" }))).toEqual([3, 1]);
+    expect(ids(filterAdminInquiries(rows, { assignee: "none" }))).toEqual([5, 4]);
+  });
+
+  it("„в работа“ изключва продадените и приключените", () => {
+    expect(ids(filterAdminInquiries(rows, { status: "active" }))).toEqual([5, 2, 1]);
+    expect(ids(filterAdminInquiries(rows, { status: "active", assignee: "u-sales" }))).toEqual([1]);
+  });
+
+  it("просрочени: още „Ново“ след срока, по подаден часовник", () => {
+    const overdue = { now: "2026-12-05T10:00:00.000Z", hours: 24 };
+    expect(ids(filterAdminInquiries(rows, { overdue }))).toEqual([1]);
+    expect(ids(filterAdminInquiries(rows, { overdue: { now: "2026-12-06T09:00:01.000Z", hours: 24 } }))).toEqual([5, 1]);
+    expect(ids(filterAdminInquiries(rows, { overdue, assignee: "none" }))).toEqual([]);
+  });
+});
+
+describe("срок за първа реакция (с подаден часовник)", () => {
+  const inquiry = base(1);
+  const reacted = (at: string) => ({ ...inquiry, statusHistory: [...inquiry.statusHistory, { status: "seen" as const, at, actor: "agent" as const }] });
+
+  it("чака: срокът е получаването плюс часовете", () => {
+    expect(responseTarget(inquiry, new Date("2026-12-01T12:00:00.000Z"), 24)).toMatchObject({ state: "pending", dueAt: "2026-12-02T09:00:00.000Z" });
+    expect(responseTarget(inquiry, new Date("2026-12-01T12:00:00.000Z"), 2)).toMatchObject({ state: "overdue", dueAt: "2026-12-01T11:00:00.000Z" });
+  });
+
+  it("точно на срока още не е просрочено; след него е", () => {
+    expect(responseTarget(inquiry, new Date("2026-12-02T09:00:00.000Z"), 24).state).toBe("pending");
+    expect(responseTarget(inquiry, new Date("2026-12-02T09:00:01.000Z"), 24).state).toBe("overdue");
+  });
+
+  it("първата смяна след „Ново“ е реакцията: в срок или след срока, без значение колко е часът сега", () => {
+    const late = new Date("2026-12-20T09:00:00.000Z");
+    expect(responseTarget(reacted("2026-12-01T10:00:00.000Z"), late, 24)).toMatchObject({ state: "met", respondedAt: "2026-12-01T10:00:00.000Z" });
+    expect(responseTarget(reacted("2026-12-03T10:00:00.000Z"), late, 24)).toMatchObject({ state: "late", respondedAt: "2026-12-03T10:00:00.000Z" });
   });
 });
 

@@ -2,17 +2,22 @@ import Link from "next/link";
 import { RetryButton } from "@/components/admin/RetryButton";
 import { ContentCard } from "@/components/admin/content/ContentCard";
 import { adminText } from "@/content/admin";
+import { agentAdminText } from "@/content/admin-agent";
 import { catalogAdminText, problemLabel } from "@/content/admin-catalog";
 import { PROBLEM_KINDS, listHref as catalogHref, problemCounts } from "@/lib/admin/catalog/rows";
 import { loadCatalog } from "@/lib/admin/catalog/view";
-import { isLateUnclaimed, showDay, sofiaDay } from "@/lib/admin/dates";
+import { showDay, sofiaDay } from "@/lib/admin/dates";
 import { requirePage } from "@/lib/admin/guard";
-import { listHref } from "@/lib/admin/inquiries/params";
 import { can } from "@/lib/admin/permissions";
+import { siteListHref } from "@/lib/admin/site-inquiries/params";
 import type { AdminStore } from "@/lib/admin/store/types";
 import type { StaffUser } from "@/lib/admin/types";
+import { overdueNewHours, type AdminInquiryQuery } from "@/lib/inquiries/admin-list";
+import { inquiryStoreOrNull } from "@/lib/inquiries/agent-runtime";
+import type { InquiryStore } from "@/lib/inquiries/store";
 
 const t = adminText.dashboard;
+const i = agentAdminText.dashboard;
 
 type Count = { ok: true; value: number; note?: string; alert?: boolean } | { ok: false };
 
@@ -101,23 +106,22 @@ async function Quality({ store }: { store: AdminStore }) {
   );
 }
 
-async function unclaimed(store: AdminStore, now: Date): Promise<Count> {
-  return safe(async () => {
-    const { rows, total } = await store.inquiries.list({ status: "new", assignee: "none", today: sofiaDay(now), now: now.toISOString(), limit: 1000 });
-    const late = rows.filter((r) => isLateUnclaimed(r.createdAt, now.toISOString())).length;
-    return { value: total, note: late ? t.lateCount(late) : total ? undefined : t.allCalm, alert: late > 0 };
-  });
+/** Броячите на запитванията четат истинските запитвания от формите на сайта (lib/inquiries), не примерни данни */
+function inquiries(): InquiryStore {
+  const store = inquiryStoreOrNull();
+  if (!store) throw new Error("няма хранилище за запитвания");
+  return store;
 }
+const total = async (q: AdminInquiryQuery) => (await inquiries().adminList({ ...q, limit: 1 })).total;
 
-async function teamRows(store: AdminStore, staff: StaffUser[], today: string, now: Date) {
+async function teamRows(staff: StaffUser[], overdue: NonNullable<AdminInquiryQuery["overdue"]>) {
   return Promise.all(
     staff
       .filter((s) => s.active && can(s.role, "inquiries.work"))
       .map(async (s) => ({
         s,
-        today: await safe(async () => ({ value: await store.tasks.count({ due: "today", assigneeId: s.id, today }) })),
-        overdue: await safe(async () => ({ value: await store.tasks.count({ due: "overdue", assigneeId: s.id, today }) })),
-        active: await safe(async () => ({ value: (await store.inquiries.list({ status: "active", assignee: s.id, today, now: now.toISOString(), limit: 1 })).total })),
+        active: await safe(async () => ({ value: await total({ status: "active", assignee: s.id }) })),
+        overdue: await safe(async () => ({ value: await total({ assignee: s.id, overdue }) })),
       })),
   );
 }
@@ -149,51 +153,49 @@ export default async function Dashboard() {
     );
   }
 
-  const mine = isOwner ? undefined : user.id;
-  const [newCount, todayCount, overdueCount, mineActive] = await Promise.all([
-    unclaimed(store, now),
-    safe(async () => ({ value: await store.tasks.count({ due: "today", assigneeId: mine, today }) })),
+  const hours = overdueNewHours();
+  const overdue = { now: now.toISOString(), hours };
+  const [newCount, overdueCount, mineActive] = await Promise.all([
     safe(async () => {
-      const value = await store.tasks.count({ due: "overdue", assigneeId: mine, today });
-      return { value, alert: value > 0 };
+      const value = await total({ status: "new", assignee: "none" });
+      return { value, note: value ? undefined : i.allCalm };
     }),
-    isOwner ? Promise.resolve(null) : safe(async () => ({ value: (await store.inquiries.list({ status: "active", assignee: user.id, today, now: now.toISOString(), limit: 1 })).total })),
+    // напомнянето: запитванията, които още са „Ново“ след срока за първа реакция
+    safe(async () => {
+      const value = await total({ overdue });
+      return { value, note: value ? i.overdueNote(hours) : i.noneOverdue, alert: value > 0 };
+    }),
+    isOwner ? Promise.resolve(null) : safe(async () => ({ value: await total({ status: "active", assignee: user.id }) })),
   ]);
-  const team = isOwner ? await teamRows(store, await store.staff.list(), today, now) : [];
-  const me = isOwner ? "" : "me";
+  const team = isOwner ? await teamRows(await store.staff.list(), overdue) : [];
   const cell = (c: Count, href: string) => (c.ok ? <Link href={href}>{c.value}</Link> : <span className="ad-alert-text">{t.failed}</span>);
 
   return (
     <>
       {header}
-      <section aria-label="Броячи" className="ad-stats">
-        <Counter id="c-new" label={t.unclaimed} count={newCount} href={listHref({ status: "new", assignee: "none" })} />
-        <Counter id="c-today" label={isOwner ? t.today : t.todayMine} count={todayCount} href={listHref({ task: "today", assignee: me })} />
-        <Counter id="c-overdue" label={isOwner ? t.overdue : t.overdueMine} count={overdueCount} href={listHref({ task: "overdue", assignee: me })} />
-        {mineActive && <Counter id="c-mine" label={t.mineInProgress} count={mineActive} href={listHref({ assignee: "me" })} />}
+      <section aria-label={i.countersLabel} className="ad-stats" data-inquiry-counters>
+        <Counter id="c-new" label={i.unclaimed} count={newCount} href={siteListHref({ status: "new", assignee: "none" })} />
+        <Counter id="c-overdue" label={i.overdue} count={overdueCount} href={siteListHref({ overdue: true })} />
+        {mineActive && <Counter id="c-mine" label={i.mine} count={mineActive} href={siteListHref({ status: "active", assignee: "me" })} />}
       </section>
 
-      {todayCount.ok && todayCount.value === 0 && !isOwner && <p className="ad-empty-line">{t.noTasksToday}</p>}
-
       {isOwner && (
-        <section className="ad-card" aria-labelledby="team-title">
-          <h2 id="team-title" className="ad-h2">{t.team}</h2>
+        <section className="ad-card" aria-labelledby="team-title" data-team>
+          <h2 id="team-title" className="ad-h2">{i.team}</h2>
           <table className="ad-table ad-table-compact">
             <thead>
               <tr>
-                <th scope="col">{t.teamCols.person}</th>
-                <th scope="col" className="ad-num">{t.teamCols.today}</th>
-                <th scope="col" className="ad-num">{t.teamCols.overdue}</th>
-                <th scope="col" className="ad-num">{t.teamCols.inProgress}</th>
+                <th scope="col">{i.teamCols.person}</th>
+                <th scope="col" className="ad-num">{i.teamCols.active}</th>
+                <th scope="col" className="ad-num">{i.teamCols.overdue}</th>
               </tr>
             </thead>
             <tbody>
               {team.map((r) => (
-                <tr key={r.s.id}>
+                <tr key={r.s.id} data-staff={r.s.id}>
                   <th scope="row">{r.s.name}</th>
-                  <td className="ad-num">{cell(r.today, listHref({ task: "today", assignee: r.s.id }))}</td>
-                  <td className="ad-num">{cell(r.overdue, listHref({ task: "overdue", assignee: r.s.id }))}</td>
-                  <td className="ad-num">{cell(r.active, listHref({ assignee: r.s.id }))}</td>
+                  <td className="ad-num">{cell(r.active, siteListHref({ status: "active", assignee: r.s.id }))}</td>
+                  <td className="ad-num">{cell(r.overdue, siteListHref({ assignee: r.s.id, overdue: true }))}</td>
                 </tr>
               ))}
             </tbody>
