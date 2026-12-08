@@ -19,7 +19,7 @@ async function main() {
     ]) {
       const page = await browser.newPage({ viewport: vp });
       // Секциите са [data-rv]; наблюдателят им слага data-in. „Скрита“ е секция, която наистина не се вижда
-      // (прозрачност под 1), независимо от атрибута; „изместена“ е секция, която още е с transform.
+      // (прозрачност под 0,95; преход извън екрана може да застине малко преди края), независимо от атрибута; „изместена“ е секция, която още е с transform.
       const count = () =>
         page.evaluate(() => {
           const all = [...document.querySelectorAll("[data-rv]")];
@@ -33,7 +33,7 @@ async function main() {
             // същата граница като на наблюдателя (FrontMotion.tsx): долните 8% на екрана не се броят, праг 8% от височината;
             // тук с запас (15%), за да не се брои секция точно на ръба
             const seen = Math.min(r.bottom, innerHeight * 0.92) - Math.max(r.top, 0);
-            return { off: Number(s.opacity) < 0.99, moved, onScreen: r.height > 0 && seen / r.height >= 0.15 };
+            return { off: Number(s.opacity) < 0.95, moved, onScreen: r.height > 0 && seen / r.height >= 0.15 };
           });
           return {
             total: all.length,
