@@ -29,7 +29,7 @@ export default function InquiryPage() {
             <Lines as="h1" id="iq-title" lines={t.title} className="fx-title pg-title" />
             <p className="fx-text pg-enter" style={{ "--i": 2 } as React.CSSProperties}>{t.lead}</p>
             <div className="iq-form pg-enter" style={{ "--i": 3 } as React.CSSProperties}>
-              <InquiryFields products={[]} live={inquiryLive()} />
+              <InquiryFields source="general" products={[]} live={inquiryLive()} />
             </div>
           </div>
           <aside className="iq-side pg-enter" style={{ "--i": 2 } as React.CSSProperties} aria-label={t.next.title}>

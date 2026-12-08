@@ -21,9 +21,11 @@ export interface SavedPicture {
   src: string;
   floor: string;
   floorHref?: string;
-  materials?: { name: string; code?: string; href?: string; image?: string; price?: string }[];
+  materials?: { name: string; code?: string; href?: string; image?: string; price?: string; surface?: string }[];
   editable?: boolean;
   room: string;
+  /** id на примерната стая; липсва при собствена снимка */
+  roomId?: string;
   savedAt: number;
 }
 

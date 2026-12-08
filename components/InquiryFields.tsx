@@ -3,7 +3,8 @@
  * Полетата на запитването и изпращането към /api/zapitvane (Фаза 4, решение 9).
  * Ползва се от страницата на продукта и от „Моята стая“. Без ключовете (docs/ACCOUNTS.md) е „Демо“.
  */
-import { useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
+import { inquiryConsent, inquiryFieldErrors, inquiryStates } from "@/content/inquiry";
 import { inquiryText as t, MAX_INQUIRY_PICTURES } from "@/content/my-room";
 import { site } from "@/content/site";
 import { shownCode } from "@/lib/catalog/presentation";
@@ -12,13 +13,38 @@ export interface FormProduct {
   name: string;
   code?: string;
   href?: string;
+  /** id на варианта (item-187): запазените със сърце продукти нямат код, сървърът го намира по id */
+  variantId?: string;
+  /** за продукт от визуализатора: върху какво е сложен */
+  surface?: string;
 }
 
-type State = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "demo" } | { kind: "error"; message: string };
+/** Откъде е запитването: стойностите от lib/inquiries/types.ts (`InquirySource`) */
+export type FormSource = "product" | "visualizer_room" | "my_room" | "general";
+
+/** Препратката към стаята от визуализатора (стаята стои в браузъра на посетителя) */
+export interface FormRoom {
+  savedRoomId: string;
+  roomId?: string;
+  roomLabel: string;
+}
+
+/** Грешките по полета: поле → текст за човек */
+type FieldMessages = Partial<Record<string, string>>;
+type State = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "demo" } | { kind: "error"; message: string; fields?: FieldMessages };
+
+/** Ключът срещу повторно изпращане: един за формата, същият при втори опит */
+const newKey = () =>
+  typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `k-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}${Math.random().toString(36).slice(2, 12)}`;
+
+const fieldMessages = (fields: Record<string, string>): FieldMessages =>
+  Object.fromEntries(Object.entries(fields).flatMap(([field, code]) => (inquiryFieldErrors[`${field}.${code}`] ? [[field, inquiryFieldErrors[`${field}.${code}`]]] : [])));
 
 export function InquiryFields({
   products,
   live,
+  source,
+  room,
   pictures = [],
   attachByDefault = false,
   pro = false,
@@ -26,6 +52,9 @@ export function InquiryFields({
 }: {
   products: FormProduct[];
   live: boolean;
+  source: FormSource;
+  /** само за запитване от стая във визуализатора */
+  room?: FormRoom;
   /** картинки от „Моята стая“; прикачат се само с отметка (решение 10) */
   pictures?: string[];
   attachByDefault?: boolean;
@@ -36,12 +65,27 @@ export function InquiryFields({
   const [state, setState] = useState<State>({ kind: "idle" });
   const email = pro ? site.inquiryEmail.pro : site.inquiryEmail.default;
   const attachments = pictures.slice(0, MAX_INQUIRY_PICTURES);
+  const uid = useId();
+  const key = useRef<string | null>(null);
+  const errors = state.kind === "error" ? (state.fields ?? {}) : {};
+  /** текстът на грешката под полето; полето сочи към него с aria-describedby */
+  const fieldError = (field: string) =>
+    errors[field] && (
+      <span id={`${uid}-${field}`} className="text-small font-medium text-wine">
+        {errors[field]}
+      </span>
+    );
+  const invalid = (field: string) => (errors[field] ? { "aria-invalid": true, "aria-describedby": `${uid}-${field}` } : {});
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const get = (k: string) => String(fd.get(k) ?? "").trim();
-    if (!get("phone") && !get("email")) return setState({ kind: "error", message: t.errors.contact });
+    const missing: Record<string, string> = {};
+    if (!get("phone") && !get("email")) missing.contact = "required";
+    if (fd.get("consent") !== "on") missing.consent = "required";
+    if (Object.keys(missing).length) return setState({ kind: "error", message: missing.contact ? t.errors.contact : inquiryStates.fix, fields: fieldMessages(missing) });
+    key.current ??= newKey();
     setState({ kind: "sending" });
     try {
       const r = await fetch("/api/zapitvane", {
@@ -55,15 +99,21 @@ export function InquiryFields({
           message: get("message"),
           products,
           pictures: fd.get("attach") === "on" ? attachments : [],
+          source,
+          ...(room ? { visualizer: room } : {}),
+          consent: fd.get("consent") === "on",
+          idempotencyKey: key.current,
           pro,
           page: window.location.pathname + window.location.search,
           website: get("website"),
         }),
       });
-      const j = (await r.json().catch(() => ({}))) as { ok?: boolean; demo?: boolean; error?: keyof typeof t.errors };
+      const j = (await r.json().catch(() => ({}))) as { ok?: boolean; demo?: boolean; error?: string; fields?: Record<string, string> };
       if (j.ok) return setState({ kind: j.demo ? "demo" : "sent" });
-      const known = j.error && j.error in t.errors ? t.errors[j.error] : null;
-      setState({ kind: "error", message: known ?? `${t.error} ${site.phone.display}.` });
+      if (j.error === "rate") return setState({ kind: "error", message: `${inquiryStates.rate} ${site.phone.display}.` });
+      const fields = j.fields ? fieldMessages(j.fields) : {};
+      const known = j.error && j.error in t.errors ? t.errors[j.error as keyof typeof t.errors] : null;
+      setState({ kind: "error", message: known ?? (Object.keys(fields).length ? inquiryStates.fix : `${t.error} ${site.phone.display}.`), fields });
     } catch {
       setState({ kind: "error", message: `${t.error} ${site.phone.display}.` });
     }
@@ -112,25 +162,30 @@ export function InquiryFields({
       )}
       <label className="flex flex-col gap-1.5 text-chip">
         {t.name}
-        <input className="field" name="name" autoComplete="name" />
+        <input className="field" name="name" autoComplete="name" {...invalid("name")} />
+        {fieldError("name")}
       </label>
       <label className="flex flex-col gap-1.5 text-chip">
         {t.phone}
-        <input className="field" name="phone" type="tel" autoComplete="tel" />
+        <input className="field" name="phone" type="tel" autoComplete="tel" {...invalid("phone")} />
+        {fieldError("phone")}
       </label>
       <label className={`flex flex-col gap-1.5 text-chip${askArea ? "" : " col-span-full"}`}>
         {t.email}
-        <input className="field" name="email" type="email" autoComplete="email" />
+        <input className="field" name="email" type="email" autoComplete="email" {...invalid("email")} />
+        {fieldError("email")}
       </label>
       {askArea && (
         <label className="flex flex-col gap-1.5 text-chip">
           {t.area}
-          <input className="field" name="area" inputMode="decimal" />
+          <input className="field" name="area" inputMode="decimal" {...invalid("area")} />
+          {fieldError("area")}
         </label>
       )}
       <label className="col-span-full flex flex-col gap-1.5 text-chip">
         {t.message}
-        <textarea className="field min-h-28" name="message" rows={3} />
+        <textarea className="field min-h-28" name="message" rows={3} {...invalid("message")} />
+        {fieldError("message")}
       </label>
       {pictures.length > 0 && (
         <label className="col-span-full flex items-start gap-3 text-chip">
@@ -141,9 +196,23 @@ export function InquiryFields({
           </span>
         </label>
       )}
-      <p className="col-span-full text-small text-fg-secondary">
-        {t.contactHint} {t.consent}
-      </p>
+      {/* съгласието: текстът е ВРЕМЕНЕН и чака потвърждение от собственика и юрист (content/inquiry.ts) */}
+      <div className="col-span-full flex flex-col gap-1.5 text-chip">
+        <label className="flex items-start gap-3">
+          <input type="checkbox" name="consent" required className="mt-1 size-icon-xs flex-none accent-wine" {...invalid("consent")} />
+          <span>
+            {inquiryConsent.label}
+            <span className="block text-small text-fg-secondary">
+              {t.consent}{" "}
+              <a className="underline hover:text-wine" href={inquiryConsent.policy.href}>
+                {inquiryConsent.policy.label}
+              </a>
+            </span>
+          </span>
+        </label>
+        {fieldError("consent")}
+      </div>
+      <p className="col-span-full text-small text-fg-secondary">{t.contactHint}</p>
       {(state.kind === "error" || state.kind === "demo") && (
         <p role="alert" className="col-span-full text-chip font-medium text-wine">
           {state.kind === "demo" ? (

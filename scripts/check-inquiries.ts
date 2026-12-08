@@ -1,0 +1,294 @@
+/**
+ * Проверка на формите за запитване в браузър (.scratch/agent-integration/spec.md, M1): всеки вход прави точно един
+ * запис с верния източник, на 1440 и на 390 px. Гледа и състоянията (празно, грешка по поле, изпращане, прието),
+ * работата само с клавиатура и че страницата не става по-широка от екрана. Скрийншотите са в
+ * `screenshots/inquiries/`.
+ *
+ * Сайтът трябва да върви при разработка, със същия файл за запитванията:
+ *   INQUIRY_LOCAL_STORE=<файл> NEXT_DIST_DIR=.next-agent npx next dev -p 3210
+ *   INQUIRY_LOCAL_STORE=<файл> BASE_URL=http://localhost:3210 npx tsx --conditions=react-server scripts/check-inquiries.ts
+ *
+ * Данните са измислени (име „Тест…“, телефон 0885 000 00x, имейл …@primer.test); продуктите се четат от каталога.
+ * Нищо не излиза навън: без ключовете формата е „Демо“.
+ */
+import "./env-d";
+import fs from "node:fs";
+import path from "node:path";
+import { sourceCatalog as catalog } from "../lib/catalog";
+import { CategoryTree, seriesHref } from "../lib/catalog/routes";
+import type { Inquiry } from "../lib/inquiries/types";
+
+const base = process.env.BASE_URL ?? "http://localhost:3210";
+const storeFile = process.env.INQUIRY_LOCAL_STORE;
+const shots = path.join("screenshots", "inquiries");
+/** измислен „адрес“ за това пускане, за да не се натрупва ограничението от предишното */
+const run = `10.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
+/** най-малкият истински JPEG: само за да има картинка в „Моята стая“ */
+const JPEG =
+  "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=";
+
+const results: [string, boolean][] = [];
+const check = (label: string, ok: boolean) => {
+  results.push([label, ok]);
+  console.log(`${ok ? "✓" : "✗"} ${label}`);
+};
+
+function records(): Inquiry[] {
+  try {
+    return (JSON.parse(fs.readFileSync(storeFile!, "utf8")) as { inquiries: Inquiry[] }).inquiries;
+  } catch {
+    return [];
+  }
+}
+
+async function main() {
+  if (!storeFile) throw new Error("Задайте INQUIRY_LOCAL_STORE (същия файл като на сървъра).");
+  fs.mkdirSync(shots, { recursive: true });
+
+  const tree = new CategoryTree(await catalog.categories());
+  const floors = await catalog.listSeries({ sectionId: "floors" });
+  const walls = await catalog.listSeries({ sectionId: "walls" });
+  const floorSeries = floors.find((s) => s.variants[0]?.price?.unit === "м²") ?? floors[0];
+  const floor = floorSeries.variants[0];
+  const wall = walls[0].variants[0];
+  const productPath = seriesHref(floorSeries, tree, floor);
+
+  const { chromium } = await import("playwright");
+  const browser = await chromium.launch();
+  try {
+    for (const [index, width] of [1440, 390].entries()) {
+      const tag = `${width}`;
+      // отделен „адрес“ за всяка ширина, за да не пречи ограничението по адрес
+      const context = await browser.newContext({
+        viewport: { width, height: width === 390 ? 844 : 900 },
+        isMobile: width === 390,
+        hasTouch: width === 390,
+        extraHTTPHeaders: { "x-forwarded-for": `${run}.${10 + index}` },
+      });
+      const page = await context.newPage();
+      const form = page.locator("form[data-bar-hide]").filter({ has: page.locator('input[name="consent"]') });
+      const alert = form.locator('[role="alert"]');
+      const noOverflow = async () => ((await page.evaluate("document.documentElement.scrollWidth")) as number) <= width;
+      const shot = (name: string) => form.screenshot({ path: path.join(shots, `${tag}-${name}.png`) });
+      const open = async (url: string) => {
+        await page.goto(`${base}${url}`, { waitUntil: "networkidle" });
+        await form.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(400);
+      };
+
+      /* ── общата форма: всички състояния ── */
+      await open("/zapitvane");
+      check(`${tag} обща: страницата не е по-широка от екрана`, await noOverflow());
+      check(`${tag} обща: има отметка за съгласие, не е отметната`, !(await form.locator('input[name="consent"]').isChecked()));
+      await shot("general-1-empty");
+
+      let before = records().length;
+      await form.locator('button[type="submit"]').click();
+      await alert.waitFor();
+      check(`${tag} обща: празна форма → съобщение, без запис`, (await alert.innerText()).includes("телефон или имейл") && records().length === before);
+      check(`${tag} обща: грешката за съгласието е под отметката и полето сочи към нея`, (await form.locator('input[name="consent"]').getAttribute("aria-invalid")) === "true" && (await form.getByText("Отметнете съгласието").count()) === 1);
+      await shot("general-2-client-error");
+
+      // грешка от сървъра по поле: телефон с букви
+      await form.locator('input[name="phone"]').fill("обадете ми се");
+      await form.locator('input[name="consent"]').check();
+      await form.locator('button[type="submit"]').click();
+      await form.getByText("Телефонът не изглежда верен").waitFor();
+      check(`${tag} обща: невалиден телефон → грешка под полето от сървъра, без запис`, (await form.locator('input[name="phone"]').getAttribute("aria-invalid")) === "true" && records().length === before);
+      await shot("general-3-field-error");
+      check(`${tag} обща: с грешките страницата не е по-широка от екрана`, await noOverflow());
+
+      // само с клавиатура: от името до бутона с Tab, отметката с интервал, изпращане с Enter
+      await page.reload({ waitUntil: "networkidle" });
+      await form.scrollIntoViewIfNeeded();
+      await page.route("**/api/zapitvane", async (route) => {
+        await new Promise((r) => setTimeout(r, 700));
+        await route.continue();
+      });
+      await form.locator('input[name="name"]').focus();
+      await page.keyboard.type("Тест Клавиатура");
+      await page.keyboard.press("Tab");
+      await page.keyboard.type("0885 000 001");
+      await page.keyboard.press("Tab");
+      await page.keyboard.type("klaviatura@primer.test");
+      await page.keyboard.press("Tab");
+      // общата форма пита и за квадратурата
+      if ((await page.evaluate("document.activeElement?.getAttribute('name')")) === "area") {
+        await page.keyboard.type("24,5");
+        await page.keyboard.press("Tab");
+      }
+      await page.keyboard.type("Проба само с клавиатура.");
+      await page.keyboard.press("Tab");
+      const onConsent = (await page.evaluate("document.activeElement?.getAttribute('name')")) === "consent";
+      await page.keyboard.press("Space");
+      // връзката към политиката е след отметката; бутонът е последен
+      for (let i = 0; i < 4 && (await page.evaluate("document.activeElement?.getAttribute('type')")) !== "submit"; i++) await page.keyboard.press("Tab");
+      const onSubmit = (await page.evaluate("document.activeElement?.getAttribute('type')")) === "submit";
+      before = records().length;
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(150);
+      const button = form.locator('button[type="submit"]');
+      check(`${tag} обща: докато се изпраща, бутонът е спрян и пише „Изпращане…“`, (await button.isDisabled()) && (await button.innerText()).includes("Изпращане"));
+      await shot("general-4-sending");
+      await alert.waitFor();
+      await page.unroute("**/api/zapitvane");
+      const general = records().at(-1);
+      check(`${tag} обща: само с клавиатура (Tab стига до отметката и до бутона)`, onConsent && onSubmit);
+      check(`${tag} обща: точно един запис, източник general, телефонът е нормализиран`, records().length === before + 1 && general?.source === "general" && general.customer.phone === "+359885000001" && general.consent.given === true && general.areaM2 === 24.5);
+      check(`${tag} обща: прието („Демо“, защото няма ключове)`, (await alert.innerText()).includes("Демо"));
+      await shot("general-5-done");
+
+      // втори път със същата форма: същият ключ, няма втори запис
+      before = records().length;
+      await form.locator('button[type="submit"]').click();
+      await page.waitForTimeout(800);
+      check(`${tag} обща: второ натискане на същата форма не прави втори запис`, records().length === before);
+
+      /* ── продукт ── */
+      await open(productPath);
+      check(`${tag} продукт: страницата не е по-широка от екрана`, await noOverflow());
+      await form.locator('input[name="name"]').fill("Тест Продукт");
+      await form.locator('input[name="email"]').fill("produkt@primer.test");
+      await form.locator('input[name="consent"]').check();
+      await shot("product-1-filled");
+      before = records().length;
+      await form.locator('button[type="submit"]').click();
+      await alert.waitFor();
+      const product = records().at(-1);
+      check(
+        `${tag} продукт: един запис, източник product, кодът е от каталога (${floor.code})`,
+        records().length === before + 1 && product?.source === "product" && product.items.length === 1 && product.items[0].productCode === floor.code && product.items[0].verified && product.customer.preferredContact === "email",
+      );
+      await shot("product-2-done");
+
+      /* ── „Моята стая“: запазен продукт и картинка от визуализатора (в браузъра) ── */
+      const roomId = `mcheck${tag}abc`;
+      const myRoom = {
+        products: [{ variantId: wall.id, name: wall.name, href: seriesHref(walls[0], tree, wall), price: "не се праща" }],
+        pictures: [
+          {
+            id: roomId,
+            src: JPEG,
+            room: "Хол",
+            roomId: "hol",
+            floor: floor.name,
+            floorHref: productPath,
+            editable: false,
+            savedAt: 1,
+            materials: [
+              { name: floor.name, code: floor.code, href: productPath, price: "не се праща", surface: "floor" },
+              { name: wall.name, code: wall.code, href: seriesHref(walls[0], tree, wall), surface: "wall" },
+            ],
+          },
+        ],
+      };
+      await page.goto(`${base}/moyata-staya`, { waitUntil: "domcontentloaded" });
+      await page.evaluate((value) => window.localStorage.setItem("m2-moyata-staya", value), JSON.stringify(myRoom));
+
+      await open("/moyata-staya");
+      check(`${tag} моята стая: страницата не е по-широка от екрана`, await noOverflow());
+      await form.locator('input[name="phone"]').fill("+44 20 7946 0958");
+      await form.locator('input[name="consent"]').check();
+      before = records().length;
+      await form.locator('button[type="submit"]').click();
+      await alert.waitFor();
+      const all = records().at(-1);
+      check(
+        `${tag} моята стая: един запис, източник my_room, запазеният продукт е намерен по id, чуждият телефон е приет`,
+        records().length === before + 1 && all?.source === "my_room" && all.visualizer === undefined && all.items.some((i) => i.productCode === wall.code && i.verified) && all.customer.phone === "+442079460958",
+      );
+      await shot("my-room-done");
+
+      /* ── стая от визуализатора: адресът, към който води бутонът „Запитване“ в него ── */
+      await open(`/moyata-staya?staya=${roomId}&snimka=1`);
+      await form.locator('input[name="phone"]').fill("0885 000 002");
+      await form.locator('input[name="consent"]').check();
+      await shot("room-1-filled");
+      before = records().length;
+      await form.locator('button[type="submit"]').click();
+      await alert.waitFor();
+      const room = records().at(-1);
+      check(
+        `${tag} стая: един запис, източник visualizer_room, с препратката към стаята и кодовете по повърхност`,
+        records().length === before + 1 &&
+          room?.source === "visualizer_room" &&
+          room.visualizer?.savedRoomId === roomId &&
+          room.visualizer.roomType.id === "hol" &&
+          room.visualizer.productCodesBySurface.floor?.[0] === floor.code &&
+          room.visualizer.productCodesBySurface.wall?.[0] === wall.code &&
+          room.visualizer.picturesAttached === 1,
+      );
+      await shot("room-2-done");
+      await context.close();
+    }
+
+    /* ── истинският път: визуализаторът → под и стена в примерна стая → бутонът за запитване ── */
+    {
+      const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, extraHTTPHeaders: { "x-forwarded-for": `${run}.20` } });
+      const page = await context.newPage();
+      const settle = async () => {
+        await page.waitForFunction(`!document.querySelector(".vz-busy") && (document.querySelector(".vz-work")?.getAttribute("data-pending") ?? "0") === "0"`, null, { timeout: 180_000 });
+        await page.waitForTimeout(700);
+      };
+      await page.goto(`${base}/vizualizator`, { waitUntil: "networkidle" });
+      await page.locator('[data-room="hol"]').click();
+      await page.waitForSelector(".vz-work", { timeout: 60_000 });
+      await settle();
+      for (const surface of ["Под", "Стени"]) {
+        await page.locator(".vz-tabs").getByRole("button", { name: surface, exact: true }).click();
+        const item = page.locator(".vz-list .vz-item").first();
+        await item.scrollIntoViewIfNeeded();
+        await item.click();
+        await settle();
+      }
+      await page.getByRole("button", { name: "Изпратете запитване за всичко" }).click();
+      await page.waitForURL(/\/moyata-staya\?staya=/, { timeout: 30_000 });
+      await page.waitForLoadState("networkidle");
+      const savedId = new URL(page.url()).searchParams.get("staya");
+      const form = page.locator("form[data-bar-hide]").filter({ has: page.locator('input[name="consent"]') });
+      await form.scrollIntoViewIfNeeded();
+      await form.locator('input[name="phone"]').fill("0885 000 004");
+      await form.locator('input[name="consent"]').check();
+      const before = records().length;
+      await form.locator('button[type="submit"]').click();
+      await form.locator('[role="alert"]').waitFor();
+      const real = records().at(-1);
+      const codes = real?.visualizer?.productCodesBySurface ?? {};
+      check(
+        `визуализатор → запитване: един запис, стаята ${savedId}, примерна стая „hol“, код за пода и за стената (${codes.floor?.[0]}, ${codes.wall?.[0]})`,
+        records().length === before + 1 && real?.source === "visualizer_room" && real.visualizer?.savedRoomId === savedId && real.visualizer.roomType.id === "hol" && !!codes.floor?.[0] && !!codes.wall?.[0] && real.items.every((i) => i.verified),
+      );
+      await form.screenshot({ path: path.join(shots, "1440-visualizer-real-done.png") });
+      await context.close();
+    }
+
+    /* ── ограничението по адрес: след 10 заявки формата казва да се опита пак ── */
+    const limited = await browser.newContext({ viewport: { width: 390, height: 844 }, extraHTTPHeaders: { "x-forwarded-for": `${run}.99` } });
+    const page = await limited.newPage();
+    for (let i = 0; i < 10; i++) await limited.request.post(`${base}/api/zapitvane`, { data: { source: "general", website: "x" } });
+    await page.goto(`${base}/zapitvane`, { waitUntil: "networkidle" });
+    const form = page.locator("form[data-bar-hide]").filter({ has: page.locator('input[name="consent"]') });
+    await form.locator('input[name="phone"]').fill("0885 000 003");
+    await form.locator('input[name="consent"]').check();
+    const before = records().length;
+    await form.locator('button[type="submit"]').click();
+    await form.getByText("за кратко време").waitFor();
+    check("ограничение: единадесетата заявка от един адрес се отказва със съобщение, без запис", records().length === before);
+    await form.screenshot({ path: path.join(shots, "390-rate-limited.png") });
+    await limited.close();
+
+    const raw = JSON.stringify(records());
+    check("в записите няма цени и картинки", !/price|не се праща|data:image/i.test(raw));
+  } finally {
+    await browser.close();
+  }
+
+  const failed = results.filter(([, ok]) => !ok);
+  console.log(`\n${results.length - failed.length} от ${results.length} проверки минаха.`);
+  if (failed.length) process.exit(1);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

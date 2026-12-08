@@ -14,7 +14,7 @@ export function InquiryForm({ productName, code, href, live, pro, askArea = true
           <p className="text-fg-secondary">{askArea ? inquiryText.lead : inquiryText.leadNoArea}</p>
         </div>
         <div className="flex-[2_1_var(--m2-basis-480)]">
-          <InquiryFields products={[{ name: productName, code, href }]} live={live} pro={pro} askArea={askArea} />
+          <InquiryFields source="product" products={[{ name: productName, code, href }]} live={live} pro={pro} askArea={askArea} />
         </div>
       </div>
     </section>

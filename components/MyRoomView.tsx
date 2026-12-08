@@ -47,7 +47,7 @@ export function MyRoomView({ live, projectId, attachPreview = false }: { live: b
   const inquiryPictures = project ? [project] : pictures;
   const projectProducts = inquiryPictures.flatMap((pic) => pic.materials ?? [{ name: pic.floor, href: pic.floorHref }]);
   const allProducts = [
-    ...(!project ? products.map((p) => ({ name: [p.name, p.colorName].filter(Boolean).join(", "), href: p.href })) : []),
+    ...(!project ? products.map((p) => ({ name: [p.name, p.colorName].filter(Boolean).join(", "), href: p.href, variantId: p.variantId })) : []),
     ...projectProducts,
   ];
   const formProducts = [...new Map(allProducts.map((p) => [p.href ?? p.name, p])).values()];
@@ -130,7 +130,7 @@ export function MyRoomView({ live, projectId, attachPreview = false }: { live: b
             <p className="text-fg-secondary">{inquiryText.lead}</p>
           </div>
           <div className="flex-[2_1_var(--m2-basis-480)]">
-            <InquiryFields key={project?.id ?? "all"} products={formProducts} live={live} pictures={inquiryPictures.map((p) => p.src)} attachByDefault={!!project && attachPreview} />
+            <InquiryFields key={project?.id ?? "all"} source={project ? "visualizer_room" : "my_room"} room={project ? { savedRoomId: project.id, roomId: project.roomId, roomLabel: project.room } : undefined} products={formProducts} live={live} pictures={inquiryPictures.map((p) => p.src)} attachByDefault={!!project && attachPreview} />
           </div>
         </div>
       </section>

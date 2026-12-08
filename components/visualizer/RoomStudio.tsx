@@ -454,8 +454,8 @@ export function RoomStudio({ rooms, initial }: Props) {
     }
     const first = layers.find((layer) => layer.surface === "floor") ?? layers[0];
     const stored = myRoom.putProjectPreview(id, {
-      src: picture.toDataURL("image/jpeg", 0.8), room: scene.label, floor: first.material.name, floorHref: first.material.href, editable: true,
-      materials: layers.map(({ material }) => ({ name: material.name, code: material.code, href: material.href, image: material.image, price: material.price })),
+      src: picture.toDataURL("image/jpeg", 0.8), room: scene.label, roomId: scene.own ? undefined : scene.id, floor: first.material.name, floorHref: first.material.href, editable: true,
+      materials: layers.map(({ material, surface }) => ({ name: material.name, code: material.code, href: material.href, image: material.image, price: material.price, surface })),
     });
     if (!stored) {
       setNote(t.actions.full);
