@@ -1,4 +1,4 @@
-"""Fetch, cache and inspect an M2 catalog snapshot with the site's pull key."""
+"""Fetch, cache and inspect an M2 catalog snapshot with the site's pull key (docs/AGENT_CONTRACT.md, section 5.7)."""
 
 import argparse
 from collections import Counter
@@ -92,18 +92,28 @@ def main():
         snapshot, status = fetch_index(args.origin, os.environ.get("M2_AGENT_PULL_KEY_ID", ""),
                                        os.environ.get("M2_AGENT_PULL_SECRET", ""), args.cache)
     except HTTPError as exc:
-        parser.exit(1, f"Catalog request failed with HTTP {exc.code}.\n")
+        # the body is {"error": "<contract code>"}; print only a short code-shaped value
+        try:
+            raw = exc.read()
+            if exc.headers.get("Content-Encoding") == "gzip":
+                raw = gzip.decompress(raw)
+            code = json.loads(raw).get("error")
+        except (OSError, ValueError, AttributeError):
+            code = None
+        code = code if isinstance(code, str) and code.replace("_", "").isalnum() and len(code) <= 40 else "unknown"
+        parser.exit(1, f"Catalog request failed with HTTP {exc.code} ({code}).\n")
     except (URLError, OSError, ValueError) as exc:
         parser.exit(1, f"Catalog request failed: {exc.reason if isinstance(exc, URLError) else type(exc).__name__}.\n")
 
     counts = dict.fromkeys(("public", "hidden", "archived"), 0)
     counts.update(Counter(row["visibility"] for row in snapshot["items"]))
-    legacy = [row for row in snapshot["items"] if "legacyItemId" in row]
+    # legacyElem is always present: the old site's id as a string, or null when unknown
+    legacy = [row for row in snapshot["items"] if isinstance(row.get("legacyElem"), str)]
     print(status)
-    print(f'Total: {snapshot["total"]} · by visibility: {counts} · with legacyItemId: {len(legacy)}')
+    print(f'Total: {snapshot["total"]} · by visibility: {counts} · with legacyElem: {len(legacy)}')
     if legacy:
         item = legacy[0]
-        print(f'Sample: {item["legacyItemId"]} -> site code {item["code"]} -> {item["canonicalUrl"]}')
+        print(f'Sample: {item["legacyElem"]} -> site code {item["code"]} -> {item["canonicalUrl"]}')
 
 
 if __name__ == "__main__":

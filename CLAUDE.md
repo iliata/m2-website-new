@@ -100,6 +100,8 @@ scripts/             scrape.ts, slice-images.ts, screenshots.ts
 - `npm run visualizer:floors [вариант…]` — изрязва дъските за визуализатора (праг, отчет, `data/review/visualizer-floors.json`)
 - `npm run admin:seed` — примерни данни за панела (`/admin`, само при `npm run dev`); `npm run check:admin` и
   `npm run check:admin-prod` — проверките на панела (`docs/ADMIN.md`)
+- `npm run check:agent-catalog` — каталожният индекс за агента на живо (подпис, повторение, 304, страници, нов ETag
+  след „Публикувай“); сайтът върви с тестовите ключове и `M2_AGENT_CATALOG_ORIGIN`, виж началото на файла
 - `npx tsx --conditions=react-server scripts/check-project.ts` — „Моят проект“ на 390 и 1440: добавяне в стаи, споделяне,
   печат, едно запитване и панелът (сайтът при разработка с `INQUIRY_LOCAL_STORE`, виж началото на файла)
 - `npm run inquiries:setup [-- --test]` — хранилището за запитвания в Supabase (след ключовете в `.env.local`)

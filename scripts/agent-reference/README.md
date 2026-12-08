@@ -64,10 +64,10 @@ The snapshot holds numbers, times, booleans and short machine names only. Never 
 
 ## Catalog index example
 
-`catalog_index.py` fetches the full signed snapshot, saves it with its ETag and reuses it on a 304. With the pull key ID and secret set in the process environment, run:
+`catalog_index.py` fetches the full signed snapshot (contract section 5.7, `v1.4`), saves it with its ETag and reuses it on a 304. The site needs `M2_AGENT_CATALOG_ORIGIN` next to the agent keys. With the pull key ID and secret set in the process environment, run:
 
 ```powershell
-python -B scripts/agent-reference/catalog_index.py --origin http://127.0.0.1:3080 --cache .tmp/agent-catalog-cache.json
+python -B scripts/agent-reference/catalog_index.py --origin http://localhost:3250 --cache .tmp/agent-catalog-cache.json
 ```
 
-Run the same command again to exercise the cached response. Use an HTTPS site origin on the agent PC. The script prints counts and one legacy ID mapping to a site code and product URL. See [the catalog index contract](../../docs/integration/agent-catalog-index.md) for the Bizzio migration.
+Run the same command again to exercise the cached response (`HTTP 304`). Each run signs a fresh request: the site accepts a signature once, so two runs inside the same second get `401 replayed`. Use an HTTPS site origin on the agent PC. The script prints counts and one `legacyElem` mapping to a site code and product URL; on a refusal it prints the HTTP status and the contract error code. See [section 5.7 of the contract](../../docs/AGENT_CONTRACT.md) for the Bizzio migration.

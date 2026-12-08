@@ -2,15 +2,15 @@
 
 **Накратко на български.** Това е договорът между сайта и агента „Сийка“. Готови са: приемането и пазенето на
 запитванията (раздели 2–4), двата подписани адреса за теглене и за смяна на статус (раздел 5) и подписването
-(раздел 6). Индексът на каталога **още го няма** тук; изпращането на състояние от агента е готово (раздел 5.5, M4). В продукция адресите
+(раздел 6). Индексът на каталога е готов (раздел 5.7, добавен във v1.4); изпращането на състояние от агента е готово (раздел 5.5, M4). В продукция адресите
 проверяват подписа, но нямат хранилище, докато не се реши къде е базата. Текстът надолу е на английски, защото го чете
 и страната на агента. Пълната спецификация е в `.scratch/agent-integration/spec.md`.
 
 | | |
 |---|---|
-| Contract version | `v1.0` (2026-12-08) for sections 2–6, with the status push added in `v1.1` (2026-12-08, additive) and the customer-facing inquiry `number` plus the `callback` source value added in `v1.2` (2026-12-08, additive), and the call-back `preferredTime`, the `project` source value and `items[].room` added in `v1.3` (2026-12-08, additive); the catalog index is not part of it yet |
+| Contract version | `v1.0` (2026-12-08) for sections 2–6, with the status push added in `v1.1` (2026-12-08, additive) and the customer-facing inquiry `number` plus the `callback` source value added in `v1.2` (2026-12-08, additive), and the call-back `preferredTime`, the `project` source value and `items[].room` added in `v1.3` (2026-12-08, additive), and the signed catalog index added in `v1.4` (2026-12-08, additive; section 5.7) |
 | Status | Sections 2–6 match the code. Production storage is pending (section 5.6) |
-| Source of truth for types | `lib/inquiries/types.ts`, `lib/inquiries/store.ts`, `lib/inquiries/agent-view.ts`, `lib/inquiries/agent-http.ts` |
+| Source of truth for types | `lib/inquiries/types.ts`, `lib/inquiries/store.ts`, `lib/inquiries/agent-view.ts`, `lib/inquiries/agent-http.ts`; for the catalog index `lib/catalog/agent-index.ts` |
 | Owner approval | contact fields for the agent: approved 2026-12-08 (section 5.3). Privacy wording: pending legal review (section 8) |
 
 ## 1. Principles
@@ -149,13 +149,13 @@ storage work.
 ## 5. Endpoints
 
 Namespace `/api/agent/v1/*`. The agent always initiates. Every request must carry a valid signature (section 6):
-the inquiry endpoints take a **pull** key, the status push takes a **push** key. Responses are JSON with `Cache-Control: no-store`.
+the inquiry endpoints and the catalog index take a **pull** key, the status push takes a **push** key. Responses are JSON with `Cache-Control: no-store`; the one exception is a successful catalog index response, which carries an `ETag` (section 5.7).
 
 | Method and path | Status | Purpose |
 |---|---|---|
 | `GET /api/agent/v1/inquiries?cursor=&limit=` | **implemented (v1)** | new or changed inquiries after the cursor |
 | `POST /api/agent/v1/inquiries/{id}/status` | **implemented (v1)** | move an inquiry to the next status |
-| `GET /api/agent/v1/catalog/index` | not on this branch (M3) | read-only product identity index |
+| `GET /api/agent/v1/catalog/index?limit=&cursor=` | **implemented (v1.4, M3)** | read-only product identity index (section 5.7) |
 | `POST /api/agent/v1/status` | **implemented (v1, M4)** | non-PII health snapshot, signed with a **push** key (section 5.5) |
 
 Code: `lib/inquiries/agent-http.ts` (request handling), `lib/inquiries/agent-view.ts` (what the agent sees),
@@ -249,14 +249,14 @@ stack traces, storage errors) are never returned.
 | 401 | `future_timestamp` | more than 300 s ahead of the site's clock |
 | 401 | `invalid_signature` | the signature does not match the method, target, timestamp and body; an unknown key ID; a **push** key; a `GET` with a body |
 | 401 | `replayed` | this key already used this exact signature inside the window |
-| 400 | `bad_request` | invalid query, cursor or body. Extra: `fields`, e.g. `{ "status": "invalid" }`, `{ "bizzioOfferNumber": "notAllowed" }`, `{ "cursor": "invalid" }`, `{ "body": "invalid" }` |
+| 400 | `bad_request` | invalid query, cursor or body. Extra: `fields`, e.g. `{ "status": "invalid" }`, `{ "bizzioOfferNumber": "notAllowed" }`, `{ "cursor": "invalid" }`, `{ "body": "invalid" }`; on the catalog index also `{ "cursor": "expired" }` (section 5.7, `v1.4`) |
 | 404 | `not_found` | no inquiry with this id, or an unknown path under the namespace. **Signed callers only** |
 | 405 | `method_not_allowed` | wrong method; `Allow` header names the right one |
 | 409 | `illegal_transition` | extra: `from`, `to` |
 | 413 | `too_large` | body over 4096 bytes |
 | 429 | `rate_limited` | more than 120 requests per minute from one address; `Retry-After` in seconds |
 | 503 | `not_configured` | the site has no valid agent keys: everything is rejected (fail closed) |
-| 503 | `storage_unavailable` | signed request, but the site has no inquiry storage (today: every production build) |
+| 503 | `storage_unavailable` | signed request, but the site has no inquiry storage (today: every production build); on the catalog index: the catalog cannot be read |
 | 500 | `internal` | unexpected failure |
 
 An unsigned caller cannot learn whether an inquiry exists: authentication is checked before any lookup, so a real id
@@ -328,6 +328,86 @@ Code: `lib/agent-status/` (`http.ts`, `validate.ts`, `store.ts`, `local-store.ts
 - Per-key operation scopes (`ADMIN_PLAN.md` §3.7) are not modeled beyond the direction: a pull key may call both
   inquiry endpoints, a push key only the status push.
 - The status storage is a development file. Production has none yet: a signed push gets `503 storage_unavailable`.
+- The catalog index cache is in the memory of one process too; several servers need a shared publish signal.
+
+### 5.7 Catalog index (implemented, M3; added in `v1.4`)
+
+`GET /api/agent/v1/catalog/index` — a read-only identity index of the whole catalog: one row per catalog variant or
+standalone article. Empty body, signed with a **pull** key (section 6). It follows the same rules as the inquiry
+endpoints: the signature covers the request target exactly as sent (query order and percent escapes included), the same
+replay protection, the same rate limit (shared with the other agent endpoints) and the error codes of section 5.4.
+It is served from `proxy.ts`, like the inquiry endpoints.
+
+| Query | Meaning |
+|---|---|
+| no parameters | the full snapshot, in ascending, case-sensitive `code` order |
+| `limit` | optional integer, 1–1000. Without `cursor` it returns the first page |
+| `cursor` | opaque token from `nextCursor`. Requires `limit`. Pass it back unchanged. A cursor belongs to one catalog revision |
+
+Any other parameter, a repeated parameter or a `cursor` without `limit` is `400 bad_request`.
+
+**Response:** `{ "items": [...], "total": <number>, "nextCursor": "<token>" | null }`. `total` is the row count of the
+whole revision. `nextCursor` is a string when a page has a successor and `null` on the last page and on the full
+snapshot.
+
+| Item field | Type | Meaning |
+|---|---|---|
+| `code` | string | the site's product code: the primary identity. Preserve case and leading zeros. Unique in the index |
+| `legacyElem` | string \| null | the old site's product id (`elem`), digits as a string, as in section 2.2. `null` when unknown. Always present here. It comes from the source's explicit id, or from the trusted old product URL (`m2-bg.com/bg/item/<elem>/…`) in the temporary catalog |
+| `name` | string | the display name used by the product page |
+| `canonicalUrl` | string | absolute address of that variant, built with the site's own product link logic on the origin in `M2_AGENT_CATALOG_ORIGIN`. A public default variant has the bare series address; other public variants have `?tsvyat=…`. The site's SEO canonical stays series-level |
+| `categoryPath` | string[] | website category slugs from root to leaf, without the department slug |
+| `series` | string | the website series display name |
+| `visibility` | `"public"` \| `"hidden"` \| `"archived"` | `hidden` by the source or by the published site settings; `archived` as supplied by the source |
+
+There are no prices, stock or customer data in the index, and no other fields. All three visibility states stay in the
+index. Hidden and archived variants keep their variant-qualified address for reference; such a URL may resolve to the
+series' active default or be unavailable. Only turn `public` URLs into customer-facing links.
+
+**Caching.** A successful response carries a weak, content-derived `ETag` and `Cache-Control: private, no-cache`
+(errors keep `no-store`). Store the ETag with the exact full snapshot or the exact page. A signed `GET` with a matching
+`If-None-Match` returns `304` with no body and the current ETag. A conditional request needs a fresh signature like any
+other: reusing the signature of the first request is `401 replayed`, and two identical requests signed in the same
+second are the same signature (section 6). The ETag changes when the exported data changes, for example after a
+catalog publish in the admin panel.
+
+On the site the computed index and its ETag are kept in memory and rebuilt when the catalog is published from the
+admin panel (`lib/catalog/agent-index-cache.ts`; the hook is `refreshSite` in `lib/admin/catalog/actions.ts`).
+
+**Errors** are the codes of section 5.4. Specific to this endpoint:
+
+| HTTP | `error` | When |
+|---|---|---|
+| 400 | `bad_request` + `fields: { "query": "invalid" }` | unexpected or repeated parameters, `limit` outside 1–1000, `cursor` without `limit` |
+| 400 | `bad_request` + `fields: { "cursor": "invalid" }` | a cursor the site did not issue |
+| 400 | `bad_request` + `fields: { "cursor": "expired" }` | the catalog changed since the cursor was issued. Discard the pages collected so far and restart from the first page |
+| 405 | `method_not_allowed` | anything but `GET` (`HEAD` included); `Allow: GET` |
+| 503 | `not_configured` | no valid agent keys, or `M2_AGENT_CATALOG_ORIGIN` is missing or is not a bare HTTP(S) origin |
+| 503 | `storage_unavailable` | the catalog cannot be read, or it holds an empty or duplicate code. Retry later |
+
+`not_found`, `illegal_transition` and `too_large` (a `GET` has no body) do not apply in practice.
+
+Unlike the inquiry endpoints, the index does not need the inquiry storage: a signed request is answered in a
+production build too.
+
+**Replacing the legacy mapping (agent side):**
+
+1. Cache a validated snapshot and build `legacyElem → { code, canonicalUrl, visibility }` plus a lookup by exact site
+   code. Skip rows whose `legacyElem` is `null`. Keep the existing verified Bizzio mapping during migration. There is
+   no separate lookup endpoint.
+2. Compare the Bizzio code against the site code when both systems have a record for the same legacy id. **Equality
+   between site, Gensoft and Bizzio codes is unverified.** Store verified matches or an explicit cross-reference. Never
+   send a derived or unverified site code to Bizzio as though it were a Bizzio code.
+3. Report missing legacy ids, conflicting legacy ids, missing Bizzio records and unequal codes to the owner, with the
+   legacy id, the exact site code, the exact Bizzio code if known and the match status. Preserve leading zeros. Leave
+   unresolved mappings untouched until reviewed.
+4. For an old offer-PDF product link, parse the numeric id from `/bg/item/<elem>/…` and use the indexed canonical URL
+   for a confirmed `public` item. If the id is unknown, conflicting or not public, keep the original reference for
+   review and add no new customer link. The site's own redirects are unchanged.
+
+Code: `lib/catalog/agent-index.ts` (rows, paging, ETag), `lib/catalog/agent-index-http.ts` (request handling),
+`lib/catalog/agent-index-cache.ts`, `lib/catalog/agent-index-runtime.ts`. Contract tests:
+`lib/catalog/agent-index-http.test.ts`. Reference client: `scripts/agent-reference/catalog_index.py`.
 
 ## 6. Request signing (implemented for the endpoints in section 5)
 
@@ -370,8 +450,8 @@ Rules on the site:
 - **Replay protection:** inside the window each key may use a given signature once. The second identical request is
   `401 replayed`. Because the timestamp has one-second resolution, two byte-identical requests signed in the same
   second are the same signature: wait for the next second and sign again.
-- **Separate keys per direction:** the endpoints in section 5 accept **pull** keys only. A push key is rejected with
-  `invalid_signature`. The server picks the direction from the route; the client cannot choose it.
+- **Separate keys per direction:** the inquiry endpoints and the catalog index accept **pull** keys only; the status
+  push accepts **push** keys only. A key of the other direction is rejected with `invalid_signature`. The server picks the direction from the route; the client cannot choose it.
 - **Rotation:** each direction has a current key pair (ID + secret) and an optional previous pair; the site accepts
   either. Move the current pair to the previous slot and set a new current pair → switch the agent → clear the
   previous pair.
@@ -383,7 +463,7 @@ Rules on the site:
 
 Reference client (Python, standard library only): `scripts/agent-reference/signer.py` signs and self-checks against
 the shared vectors; `scripts/agent-reference/inquiries_example.py` lists inquiries and updates one status against a
-local site.
+local site; `scripts/agent-reference/catalog_index.py` fetches the catalog index and reuses it on a `304`.
 
 History: the first draft of this section used `X-M2-Timestamp` / `X-M2-Signature: v1=…` with two shared secrets per
 direction and a five-line string to sign. It was replaced on 2026-12-08 so that the contract, `ADMIN_PLAN.md` §3.7 and
