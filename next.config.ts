@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
   // без това Next пренарежда заявката (query), преди proxy.ts да я види.
   skipProxyUrlNormalize: true,
   images: {
+    // Пробният сайт в Cloudflare (npm run cf:build): браузърът тегли снимките направо от m2-bg.com, без преоразмеряване
+    // през Worker-а. Така снимките не харчат заявки и процесорно време; платена услуга за снимки не се ползва.
+    unoptimized: process.env.M2_IMAGES_UNOPTIMIZED === "1",
     formats: ["image/webp"],
     qualities: [60, 65, 75],
     remotePatterns: [{ protocol: "https", hostname: "m2-bg.com", pathname: "/img/**" }],

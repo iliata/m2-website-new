@@ -5,6 +5,6 @@ export default defineConfig({
   resolve: { alias: { "@": path.resolve(import.meta.dirname) } },
   test: {
     include: ["**/*.test.ts"],
-    exclude: ["node_modules", ".next", "_start", ".scrape-cache"],
+    exclude: ["node_modules", ".next", "_start", ".scrape-cache", ".open-next", ".wrangler"],
   },
 });

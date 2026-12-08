@@ -1,0 +1,40 @@
+// Пробният сайт (staging) в Cloudflare Workers: само адрес *.workers.dev, без домейн и без DNS (DECISIONS.md,
+// „Пробен сайт в Cloudflare Workers“). Тайни тук няма: ключовете на агента се задават с `wrangler secret put`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "m2-staging",
+  "main": "cloudflare/worker.ts",
+  // по-малък файл се зарежда по-бързо: Worker-ът трябва да тръгне за 1 s (лимитът за размер е 64 MiB некомпресиран)
+  "minify": true,
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    // точни файлове: готовите страници са под /_html/ и ги подава входният файл, не правилата за .html
+    "html_handling": "none",
+    "not_found_handling": "none",
+    // всичко минава през Worker-а (за да не се виждат /_data/ и /_html/ отвън), освен файловете на Next и снимките
+    "run_worker_first": ["/*", "!/_next/static/*", "!/img/*", "!/house/*", "!/visualizer/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "m2-staging",
+      // попълва се след `wrangler d1 create m2-staging` (не е тайна)
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // каталогът се чете на парчета от статичните файлове (lib/catalog/shards.ts)
+    "M2_CATALOG": "shards",
+    // всеки отговор носи X-Robots-Tag: noindex (cloudflare/worker.ts)
+    "M2_NOINDEX": "1",
+    // адресът на пробния сайт: влиза в каталожния индекс за агента и в сборката (scripts/cf-build.mjs)
+    "M2_AGENT_CATALOG_ORIGIN": "https://m2-staging.example.workers.dev"
+  },
+  "observability": { "enabled": true }
+}

@@ -22,3 +22,9 @@ reports/
 test-results/
 playwright-report/
 .claude/worktrees/
+
+# Cloudflare (npm run cf:build): сборката, парчетата на каталога, местното състояние на wrangler и местните ключове
+.open-next/
+.shards/
+.wrangler/
+.dev.vars*
