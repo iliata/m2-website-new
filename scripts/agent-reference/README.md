@@ -12,3 +12,34 @@ python scripts/agent-reference/signer.py
 - **Push** — serialize the snapshot once, encode it as UTF-8 bytes, then pass those exact bytes to the signer and the HTTP client. For JSON, set `Content-Type: application/json` separately.
 
 If using `urllib.parse.urlencode`, call it before signing. Keep the final query unchanged when constructing the request. The client must send the returned headers with that same method, target and body. For rotation, switch the client to the new key pair after the server accepts it. The self-check only reads local fixtures and makes no HTTP requests.
+
+## Example: list inquiries and update one status
+
+`inquiries_example.py` is a runnable client for the two inquiry endpoints (`docs/AGENT_CONTRACT.md` §5). It uses only the standard library and refuses any base address that is not loopback.
+
+Start the site in development mode with test keys and a test store file. The values below are placeholders for local testing, not secrets:
+
+```powershell
+$env:INQUIRY_LOCAL_STORE='D:\dev-cache\tmp\agent-api-check.json'; $env:M2_AGENT_PULL_KEY_ID='pull-local-test'; $env:M2_AGENT_PULL_SECRET='TEST-ONLY-NOT-A-SECRET-pull-local'; $env:M2_AGENT_PUSH_KEY_ID='push-local-test'; $env:M2_AGENT_PUSH_SECRET='TEST-ONLY-NOT-A-SECRET-push-local'; npx next dev -p 3250
+```
+
+In a second terminal with the same variables set, seed three synthetic inquiries and check the API:
+
+```powershell
+$env:BASE_URL='http://localhost:3250'; npx tsx scripts/check-agent-api.ts
+```
+
+Then run the example:
+
+```powershell
+python scripts/agent-reference/inquiries_example.py --base http://localhost:3250
+```
+
+The example pages through the list with a small limit, marks the first `new` inquiry as `seen`, repeats the update (no change), shows that skipping a step is refused with `409 illegal_transition`, and pulls the changed inquiry after the stored cursor. It prints ids, statuses and counts only. The customer's text is never printed or interpreted.
+
+Things the example shows on purpose:
+
+- Build the final query string first, then sign exactly that target.
+- Serialize the JSON body once and send the same bytes that were signed.
+- A retry is signed again. Two byte-identical requests signed in the same second have the same signature, so the site answers `401 replayed`; wait one second and sign again.
+- Redirects and proxies are disabled so the signed target reaches the site unchanged.

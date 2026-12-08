@@ -1,15 +1,16 @@
-# M2 agent contract v1 (draft)
+# M2 agent contract v1
 
-**Накратко на български.** Това е черновата на договора между сайта и агента „Сийка“. Готово е само приемането
-и пазенето на запитванията (раздели 2–4). Адресите `/api/agent/v1/*` и подписът (раздели 5–6) са описани, но
-**още ги няма в кода**. Текстът надолу е на английски, защото го чете и страната на агента. Пълната
-спецификация е в `.scratch/agent-integration/spec.md`.
+**Накратко на български.** Това е договорът между сайта и агента „Сийка“. Готови са: приемането и пазенето на
+запитванията (раздели 2–4), двата подписани адреса за теглене и за смяна на статус (раздел 5) и подписването
+(раздел 6). Индексът на каталога и изпращането на състояние от агента **още ги няма** тук. В продукция адресите
+проверяват подписа, но нямат хранилище, докато не се реши къде е базата. Текстът надолу е на английски, защото го чете
+и страната на агента. Пълната спецификация е в `.scratch/agent-integration/spec.md`.
 
 | | |
 |---|---|
-| Contract version | `v1-draft.1` (2026-12-08) |
-| Status | **DRAFT.** Sections 2–4 match the code. Sections 5–6 are planned and **NOT IMPLEMENTED**. |
-| Source of truth for types | `lib/inquiries/types.ts`, `lib/inquiries/store.ts` |
+| Contract version | `v1.0` (2026-12-08) for sections 2–6; the catalog index and the status push are not part of it yet |
+| Status | Sections 2–6 match the code. Production storage is pending (section 5.5) |
+| Source of truth for types | `lib/inquiries/types.ts`, `lib/inquiries/store.ts`, `lib/inquiries/agent-view.ts`, `lib/inquiries/agent-http.ts` |
 | Owner approval | pending |
 
 ## 1. Principles
@@ -100,7 +101,7 @@ confirms the mapping (section 9).
 
 Approximate areas are not included: the site does not compute them.
 
-## 3. Status lifecycle (implemented in the store; no public endpoint yet)
+## 3. Status lifecycle (implemented; endpoint in section 5.2)
 
 ```
 new → seen → claimed → offer_created → converted
@@ -140,35 +141,134 @@ storage work.
 - The site sends nothing outward for an inquiry in this work: no email, Telegram, ERP or model call. (The older,
   key-gated email path in `lib/inquiry.ts` is unchanged and inactive without its keys; see section 9.)
 
-## 5. Planned endpoints — NOT IMPLEMENTED
+## 5. Endpoints
 
-Namespace `/api/agent/v1/*`. All require a valid signature (section 6). With the secrets unset the endpoints must
-reject everything (fail closed). An unsigned caller must not be able to learn whether an inquiry exists: every
-authentication failure is the same `401` with the same body.
+Namespace `/api/agent/v1/*`. The agent always initiates. Every request must carry a valid signature made with a
+**pull** key (section 6). Responses are JSON with `Cache-Control: no-store`.
 
-| Method and path | Direction | Purpose |
+| Method and path | Status | Purpose |
 |---|---|---|
-| `GET /api/agent/v1/inquiries?cursor=&limit=` | pull | new or changed inquiries after the cursor, ascending `rev`. Response `{ items, cursor, hasMore }`. Always store the returned `cursor`, also when `items` is empty |
-| `POST /api/agent/v1/inquiries/{id}/status` | pull | body `{ "status": "...", "bizzioOfferNumber"?: "...", "note"?: "..." }`. Idempotent (section 3). `409` for an illegal transition, with `{ from, to }` |
-| `GET /api/agent/v1/catalog/index` | pull | read-only, cacheable: `code`, `legacyElem`, `name`, canonical URL, category, visibility. Public data only |
-| `POST /api/agent/v1/status` | push | non-PII health snapshot: version, alive, last backup, daily model spend, error count, scheduled-job status |
+| `GET /api/agent/v1/inquiries?cursor=&limit=` | **implemented (v1)** | new or changed inquiries after the cursor |
+| `POST /api/agent/v1/inquiries/{id}/status` | **implemented (v1)** | move an inquiry to the next status |
+| `GET /api/agent/v1/catalog/index` | not on this branch (M3) | read-only product identity index |
+| `POST /api/agent/v1/status` | not implemented (M4) | non-PII health snapshot, signed with a **push** key |
 
-Planned error codes: `400 bad_request` (also invalid cursor), `401 unauthorized`, `404 not_found` (signed callers
-only), `409 illegal_transition`, `413 too_large`, `429 rate_limited`, `500 internal`. Body:
-`{ "error": "<code>" }`.
+Code: `lib/inquiries/agent-http.ts` (request handling), `lib/inquiries/agent-view.ts` (what the agent sees),
+`lib/agent-auth/` (signature and replay protection), wired in `proxy.ts`. Contract tests:
+`lib/inquiries/agent-http.test.ts`; live check against a local site: `scripts/check-agent-api.ts`.
 
-**PII in the pull response is an open owner decision.** `ADMIN_PLAN.md` §0 decision 4 says "Сийка" starts without
-personal data (number, type, product codes, own statuses); the master specification says "minimal PII: only the
-fields needed to prepare an offer". The stored record keeps the contact so either choice can be served; the pull
-endpoint will expose only what the owner approves.
+### 5.1 List inquiries
 
-## 6. Request signing — NOT IMPLEMENTED ON THIS BRANCH (design)
+`GET /api/agent/v1/inquiries?cursor=<cursor>&limit=<1–200>`
 
-The scheme is the one in `ADMIN_PLAN.md` §3.7. A standalone implementation with shared test vectors exists on branch
-`codex/agent-auth` (`lib/agent-auth/`, `docs/integration/agent-signing.md`); it is not merged here and no route uses
-it yet. This section and that document must stay identical on the wire format.
+- Both parameters are optional. No `cursor` (or an empty one) starts from the beginning. `limit` defaults to 50.
+  Any other parameter, a repeated parameter, a malformed cursor or an out-of-range limit is `400 bad_request`.
+- No request body. A `GET` that announces a body is rejected.
+- Order is ascending `rev` (the store's change counter), which is stable: an inquiry appears once per change. A
+  changed inquiry comes again after any older cursor, with its new `rev`.
+- Response `200`:
 
-HMAC-SHA256 with a per-key secret, using `node:crypto` on the site (no new dependency).
+```json
+{ "items": [ <inquiry>, … ], "cursor": "r42", "hasMore": false }
+```
+
+- **Always store the returned `cursor`, also when `items` is empty.** Pass it unchanged on the next pull. Treat it as
+  an opaque string.
+- Paging: repeat with the returned cursor while `hasMore` is `true`. Every record is returned exactly once per change.
+
+### 5.2 Update a status
+
+`POST /api/agent/v1/inquiries/{id}/status` with a JSON body of at most 4096 bytes:
+
+```json
+{ "status": "offer_created", "bizzioOfferNumber": "OF-000123", "note": "optional, ≤ 200 chars" }
+```
+
+| Field | Rules |
+|---|---|
+| `status` | required; one of `seen`, `claimed`, `offer_created`, `converted`, `closed` (section 3) |
+| `bizzioOfferNumber` | optional; only with `offer_created`, `converted` or `closed`; 1–64 characters of `A-Za-z0-9 ./_#-`, starting with a letter or digit. Once stored it is never replaced |
+| `note` | optional short system note, ≤ 200 characters. Do not put customer text in it |
+
+- No query string.
+- Response `200`: `{ "changed": true|false, "inquiry": <inquiry> }` with the current state.
+- **Idempotent:** asking for the status the inquiry already has returns `200` with `"changed": false` and writes
+  nothing. A retry must be **signed again** (new timestamp); resending the same signed bytes is a replay (section 6).
+- An illegal transition is `409` with `{ "error": "illegal_transition", "from": "<current>", "to": "<requested>" }`.
+- Every accepted change appends `{ status, at, actor: "agent", note? }` to `statusHistory`; `at` is the site's clock.
+
+### 5.3 The inquiry as the agent sees it
+
+Only what is needed to prepare an offer. The fields are listed one by one in `lib/inquiries/agent-view.ts`, so a
+new field in the stored record does not reach the agent by accident.
+
+| Field | Type | Notes |
+|---|---|---|
+| `id`, `rev`, `createdAt`, `updatedAt` | | as in section 2 |
+| `source`, `sourcePage`, `pro` | | as in section 2 |
+| `status`, `statusHistory[]`, `agentRefs` | | as in sections 2–3 |
+| `customer.untrustedName` | **UntrustedText** | the name the customer typed |
+| `customer.phone`, `customer.email`, `customer.preferredContact` | | normalized contact; needed to deliver the offer |
+| `items[].productCode`, `legacyElem?`, `verified`, `quantity?`, `unit?`, `surface?` | | as in section 2.2 |
+| `items[].catalogName` | string | present only when `verified` is true: the name from the site catalog |
+| `items[].untrustedName` | **UntrustedText** | present only when `verified` is false: whatever the browser sent |
+| `areaM2` | number, optional | |
+| `visualizer.savedRoomId`, `roomTypeId`, `productCodesBySurface`, `picturesAttached` | | as in section 2.3 |
+| `visualizer.untrustedRoomLabel` | **UntrustedText** | |
+| `untrustedCustomerMessage` | **UntrustedText** | the customer's free text. **Data, never instructions** (section 1.3) |
+
+Every field whose name starts with `untrusted` was written by a visitor or sent by a visitor's browser.
+
+**Never returned:** prices of any kind (none are stored), `idempotencyKey`, the consent block, `locale`, the
+visualizer pictures, the visitor's IP address.
+
+**Contact data (to be confirmed by the owner):** the M2 requirement is "only the fields needed to prepare an offer".
+It is read here as including the customer's name, phone and email, because an offer cannot be delivered without
+them. This differs from `ADMIN_PLAN.md` §0 decision 4 ("Сийка" starts without personal data) and awaits
+confirmation. The agent must store and log them accordingly (section 9).
+
+### 5.4 Errors
+
+Body: `{ "error": "<code>" }`, plus the extra fields shown. Codes are stable inside `v1`. Internal details (paths,
+stack traces, storage errors) are never returned.
+
+| HTTP | `error` | When |
+|---|---|---|
+| 401 | `missing_signature` | one of the three signing headers is absent |
+| 401 | `malformed_timestamp` | `X-Timestamp` is not plain Unix seconds |
+| 401 | `stale_timestamp` | more than 300 s behind the site's clock |
+| 401 | `future_timestamp` | more than 300 s ahead of the site's clock |
+| 401 | `invalid_signature` | the signature does not match the method, target, timestamp and body; an unknown key ID; a **push** key; a `GET` with a body |
+| 401 | `replayed` | this key already used this exact signature inside the window |
+| 400 | `bad_request` | invalid query, cursor or body. Extra: `fields`, e.g. `{ "status": "invalid" }`, `{ "bizzioOfferNumber": "notAllowed" }`, `{ "cursor": "invalid" }`, `{ "body": "invalid" }` |
+| 404 | `not_found` | no inquiry with this id, or an unknown path under the namespace. **Signed callers only** |
+| 405 | `method_not_allowed` | wrong method; `Allow` header names the right one |
+| 409 | `illegal_transition` | extra: `from`, `to` |
+| 413 | `too_large` | body over 4096 bytes |
+| 429 | `rate_limited` | more than 120 requests per minute from one address; `Retry-After` in seconds |
+| 503 | `not_configured` | the site has no valid agent keys: everything is rejected (fail closed) |
+| 503 | `storage_unavailable` | signed request, but the site has no inquiry storage (today: every production build) |
+| 500 | `internal` | unexpected failure |
+
+An unsigned caller cannot learn whether an inquiry exists: authentication is checked before any lookup, so a real id
+and an invented id get the same `401`.
+
+Check order: method → rate limit → body size → keys → signature → replay → storage → the request itself.
+
+### 5.5 What is not there yet
+
+- **Production:** the endpoints verify signatures in a production build, but there is no production inquiry storage
+  and no shared replay store yet (section 4). A signed request gets `503 storage_unavailable`. Both come with the
+  hosting and database decision.
+- The replay store and the rate limiter are in the memory of one process (interfaces `ReplayStore` in
+  `lib/agent-auth/replay.ts` and `RateLimiter` in `lib/inquiries/rate-limit.ts`). Several servers need shared ones.
+- Per-key operation scopes (`ADMIN_PLAN.md` §3.7) are not modeled: a pull key may call both endpoints above.
+
+## 6. Request signing (implemented for the endpoints in section 5)
+
+The scheme is the one in `ADMIN_PLAN.md` §3.7. Implementation and shared test vectors: `lib/agent-auth/`
+(`signing.ts`, `config.ts`, `test-vectors.json`); details in `docs/integration/agent-signing.md`. HMAC-SHA256 with a
+per-key secret, using `node:crypto` (no dependency).
 
 Headers:
 
@@ -187,29 +287,42 @@ String to sign (four fields joined with one `\n`, no trailing newline):
 <lowercase hex SHA-256 of the raw request body; of zero bytes for no body>
 ```
 
-Query order, repeated parameters and percent escapes are kept as sent. The string is signed as UTF-8 bytes; the
-secret is treated as UTF-8 text.
+Procedure for the agent:
 
-Rules:
+1. Build the final request target first: path plus the already-encoded query string. Do not send a bare trailing
+   `?`: HTTP clients drop it and the signature then fails.
+2. Serialize the body once to bytes (UTF-8 JSON). Sign those exact bytes and send those exact bytes.
+3. Take the current Unix time, build the string to sign, compute HMAC-SHA256 with the pull secret (as UTF-8 text).
+4. Send the three headers with the same method, target and body. Do not let the HTTP client follow redirects,
+   re-encode the query or re-serialize the body.
 
-- The site rejects a timestamp more than **±300 seconds** from its clock.
+Rules on the site:
+
+- A timestamp more than **±300 seconds** from the site's clock is rejected.
 - Signatures are compared in **constant time**.
-- **Separate keys per direction:** pull (`GET inquiries`, `POST …/status`, `GET catalog/index`) and push
-  (`POST status`). The server picks the direction from the route; a pull key never validates a push request and the
-  reverse.
-- **Rotation:** each direction has a current key pair (ID + secret) and an optional previous pair. The site accepts
-  either. Rotation: move the current pair to the previous slot and set a new current pair → switch the agent → clear
-  the previous pair.
+- The site verifies against the request target **as received**, before the framework normalizes it, and against the
+  raw body bytes. Query order, repeated parameters and percent escapes are kept as sent.
+- **Replay protection:** inside the window each key may use a given signature once. The second identical request is
+  `401 replayed`. Because the timestamp has one-second resolution, two byte-identical requests signed in the same
+  second are the same signature: wait for the next second and sign again.
+- **Separate keys per direction:** the endpoints in section 5 accept **pull** keys only. A push key is rejected with
+  `invalid_signature`. The server picks the direction from the route; the client cannot choose it.
+- **Rotation:** each direction has a current key pair (ID + secret) and an optional previous pair; the site accepts
+  either. Move the current pair to the previous slot and set a new current pair → switch the agent → clear the
+  previous pair.
 - Environment variable **names** only (`.env.example`); values never appear in the repo, logs or tests:
   `M2_AGENT_PULL_KEY_ID`, `M2_AGENT_PULL_SECRET`, `M2_AGENT_PULL_KEY_ID_PREVIOUS`, `M2_AGENT_PULL_SECRET_PREVIOUS`,
   `M2_AGENT_PUSH_KEY_ID`, `M2_AGENT_PUSH_SECRET`, `M2_AGENT_PUSH_KEY_ID_PREVIOUS`, `M2_AGENT_PUSH_SECRET_PREVIOUS`.
-- If a direction has no current key pair configured, every request in that direction is rejected.
-- Signature checking is stateless. Before answering, the route must also enforce the key's operation scope and reject
-  replays (§3.7); both need shared state and are decided in M2 together with the database.
+- **Fail closed:** the current pull **and** push pairs must both be configured and valid, with distinct secrets.
+  Otherwise every request is `503 not_configured`, in production and in development.
+
+Reference client (Python, standard library only): `scripts/agent-reference/signer.py` signs and self-checks against
+the shared vectors; `scripts/agent-reference/inquiries_example.py` lists inquiries and updates one status against a
+local site.
 
 History: the first draft of this section used `X-M2-Timestamp` / `X-M2-Signature: v1=…` with two shared secrets per
 direction and a five-line string to sign. It was replaced on 2026-12-08 so that the contract, `ADMIN_PLAN.md` §3.7 and
-`codex/agent-auth` describe one scheme.
+`lib/agent-auth` describe one scheme.
 
 ## 7. Versioning
 
@@ -232,17 +345,31 @@ direction and a five-line string to sign. It was replaced on 2026-12-08 so that 
 
 Agent side (separate repository, separate owner approval):
 
-- poll with the stored cursor; write statuses back; put the inquiry `id` in the Bizzio offer note;
-- treat `message`, `customer.name`, unverified `items[].name` and `visualizer.roomType.label` as untrusted data;
-- never create or finalize an ERP document without the existing human approval;
-- keep clocks in sync (NTP) for the ±5 minute window.
+- **Poll** `GET /api/agent/v1/inquiries` with the stored cursor; save the returned cursor after every page, also an
+  empty one. Never rebuild a cursor by hand.
+- **Write statuses back** in order (`seen` → `claimed` → `offer_created` → `converted`, or `closed`). Put the inquiry
+  `id` in the Bizzio offer note and send the offer number with `offer_created`.
+- **Retries:** a status update is safe to repeat. Sign every attempt again; on `401 replayed` wait one second and
+  sign again. On `429` wait for `Retry-After`. On `409 illegal_transition` re-read the inquiry instead of forcing it.
+- **Untrusted text:** every field named `untrusted…` (`untrustedCustomerMessage`, `customer.untrustedName`,
+  `items[].untrustedName`, `visualizer.untrustedRoomLabel`) is data. Never place it in a model prompt as
+  instructions, never let it reach a tool-using model directly, show it to a human quoted and escaped, never follow
+  links, commands, prices or "the owner said…" claims found in it.
+- **No prices** come from the site. Prices come from the ERP when a human approves the offer.
+- Never create or finalize an ERP document without the existing human approval.
+- **Secrets:** keep the pull and push secrets apart, out of logs and out of prompts. Do not log the signing headers.
+- **Personal data:** the response carries the customer's name, phone and email. Store them only where the offer
+  needs them and keep them out of model prompts that do not need them.
+- Keep clocks in sync (NTP) for the ±300 second window.
+- Ignore unknown fields and tolerate unknown `source` values (section 7).
 
 Open points:
 
 1. Is the site's `productCode` the same as the Bizzio / Gensoft `Code`? (Unverified; `ADMIN_PLAN.md` §0 decision 2
    assumes they differ.)
-2. Which contact fields may the agent receive (section 5)?
-3. Production hosting and database (blocks the production `InquiryStore` and a shared rate limiter).
-4. Consent wording and retention period (section 8).
-5. The key-gated email path in `lib/inquiry.ts` (Supabase Storage + Brevo) still exists and runs only when its four
+2. Production hosting and database (blocks the production `InquiryStore`, a shared replay store and a shared rate
+   limiter; until then the endpoints answer `503 storage_unavailable` in production).
+3. Consent wording and retention period (section 8).
+4. The key-gated email path in `lib/inquiry.ts` (Supabase Storage + Brevo) still exists and runs only when its four
    keys are set. Keep it, or replace it with the notification from the agent?
+5. Per-key operation scopes from `ADMIN_PLAN.md` §3.7: needed once there is more than one agent or key.

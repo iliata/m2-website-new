@@ -13,3 +13,6 @@ _backup/
 .next-prod/
 test-photos/
 .admin-local/
+
+# Python (scripts/agent-reference)
+__pycache__/

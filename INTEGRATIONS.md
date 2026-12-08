@@ -186,6 +186,7 @@ npm run scrape -- --offline     # без никакви заявки към са
 
 ## Дневник
 
+- 2026-12-08 — Агентът, M2: `GET /api/agent/v1/inquiries` и `POST /api/agent/v1/inquiries/{id}/status` (подписани, през `proxy.ts`), `lib/agent-auth/` (подпис и защита от повторение), `lib/inquiries/agent-http.ts`, `agent-view.ts`; договорът е v1 за тези адреси. Без нови зависимости.
 - 2026-12-08 — Запитванията: `lib/inquiries/` (нормализиран запис, `InquiryStore`, `captureInquiry`), `docs/AGENT_CONTRACT.md` (чернова v1), имената `M2_AGENT_*` в `.env.example`.
 - 2026-12-02 — Визуализатор, Част Б: `REPLICATE_API_TOKEN` (по избор) и `/api/visualizer/segment`; `.env.example`.
 - 2026-12-02 — Визуализатор, Част A: `Product.visualizer`, `Product.isDemo`, `ProductQuery.onlyVisualizer` / `visualizerSurface`, `isVisualizerReady()`; демо записи в `data/*.demo.json`.

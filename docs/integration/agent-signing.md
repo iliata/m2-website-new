@@ -1,6 +1,6 @@
 # M2 agent request signing
 
-The office agent initiates all requests. This module verifies the agent's requests and has no HTTP routes. The header names come from [ADMIN_PLAN.md §3.7](../../ADMIN_PLAN.md). Reconcile this specification with **M2 agent contract v1 (draft)** before wiring routes.
+The office agent initiates all requests. This module verifies the agent's requests; the routes that use it are `GET /api/agent/v1/inquiries` and `POST /api/agent/v1/inquiries/{id}/status` (`lib/inquiries/agent-http.ts`, wired in `proxy.ts`), with replay protection in `lib/agent-auth/replay.ts`. The header names come from [ADMIN_PLAN.md §3.7](../../ADMIN_PLAN.md). The wire format is the same as in [M2 agent contract v1](../AGENT_CONTRACT.md) §6.
 
 ## Wire format
 
