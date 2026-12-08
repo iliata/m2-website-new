@@ -50,7 +50,7 @@ export default async function RedirectsPage({ searchParams }: { searchParams: Pr
   for (const p of last?.problems ?? []) if (p.where === "redirect" && !problemsByFrom.has(p.from)) problemsByFrom.set(p.from, p);
 
   // всички адреси: старият списък и добавените от панела
-  const all = new Map<string, string | null>(baseRedirects.map((x) => [x.from, x.to]));
+  const all = new Map<string, string | null>(baseRedirects().map((x) => [x.from, x.to]));
   for (const [f, rec] of own) all.set(f, ((rec.published ?? rec.draft) as RedirectDoc).to);
   const q = one(query.q).trim().toLowerCase();
   const page = Math.max(1, Number.parseInt(one(query.stranitsa), 10) || 1);

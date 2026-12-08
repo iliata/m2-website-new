@@ -3,11 +3,17 @@
  * Пренасочват се само адресите, чиито нови страници вече ги има (lib/content/redirect-table.ts, READY).
  * Отгоре е публикуваното от панела („Адреси и пренасочвания“, публикува само собственикът): нова цел, записано
  * решение без цел и пренасочването при смяна на адреса на статия (`/blog/стар` → `/blog/нов`).
+ *
+ * Списъкът не се внася с `import` (1,4 MB): в Node се чете от диска при първата заявка (lib/content/redirects-base.ts),
+ * а в Cloudflare Workers (`M2_CATALOG=shards`) се чете само парчето на този адрес (lib/content/redirect-shards.ts).
+ * Там няма публикувано от панела: таблицата е сметната при сборката.
  */
 import { type NextRequest, NextResponse } from "next/server";
-import redirects from "@/data/redirects.json";
-import { buildRedirectTable, resolveRedirect, type BaseRedirect } from "@/lib/content/redirect-table";
+import { createShardedRedirects } from "@/lib/content/redirect-shards";
+import { buildRedirectTable, resolveRedirect, type RedirectTable } from "@/lib/content/redirect-table";
+import { baseRedirects } from "@/lib/content/redirects-base";
 import { createRedirectsReader } from "@/lib/content/redirects-file";
+import { readDataFile, shardMode } from "@/lib/storage/data-files";
 import { agentInquiriesPath, serveAgentInquiries } from "@/lib/inquiries/agent-http";
 import { agentHttpDeps } from "@/lib/inquiries/agent-runtime";
 import { agentStatusPath, serveAgentStatus } from "@/lib/agent-status/http";
@@ -15,9 +21,16 @@ import { agentStatusDeps } from "@/lib/agent-status/runtime";
 import { agentCatalogIndexPath, serveAgentCatalogIndex } from "@/lib/catalog/agent-index-http";
 import { agentCatalogDeps } from "@/lib/catalog/agent-index-runtime";
 
-const base = redirects as BaseRedirect[];
 const readPublished = createRedirectsReader();
-let table = buildRedirectTable(base);
+let table: RedirectTable | null = null;
+const sharded = createShardedRedirects(readDataFile);
+
+async function redirectFor(pathname: string): Promise<string | null> {
+  if (shardMode()) return sharded.resolve(pathname);
+  const published = await readPublished();
+  if (!table || published.changed) table = buildRedirectTable(baseRedirects(), published.items);
+  return resolveRedirect(table, pathname);
+}
 
 export async function proxy(request: NextRequest) {
   // Адресите на агента за запитванията (docs/AGENT_CONTRACT.md §5): обслужват се тук, защото подписът се проверява
@@ -29,9 +42,7 @@ export async function proxy(request: NextRequest) {
   // Каталожният индекс (§5.7): подписан с ключа за теглене, само четене
   if (pathname === agentCatalogIndexPath) return serveAgentCatalogIndex(request, agentCatalogDeps());
 
-  const published = await readPublished();
-  if (published.changed) table = buildRedirectTable(base, published.items);
-  const to = resolveRedirect(table, request.nextUrl.pathname);
+  const to = await redirectFor(request.nextUrl.pathname);
   if (!to) return NextResponse.next();
   return NextResponse.redirect(new URL(to, request.url), 301);
 }

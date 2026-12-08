@@ -279,8 +279,8 @@ export async function runLinkCheck(): Promise<ContentActionState> {
   const at = new Date().toISOString();
   try {
     const [resolver, overrides, pages] = await Promise.all([createRouteResolver(), ctx.store.content.publishedRedirects(), collectPageLinks()]);
-    const table = buildRedirectTable(baseRedirects, overrides.redirects);
-    const result = checkLinks({ base: baseRedirects, overrides: overrides.redirects, table, resolve: resolver.resolve, pathOf: pathOnly, homeDecisions: homeRedirectDecisions, pages });
+    const table = buildRedirectTable(baseRedirects(), overrides.redirects);
+    const result = checkLinks({ base: baseRedirects(), overrides: overrides.redirects, table, resolve: resolver.resolve, pathOf: pathOnly, homeDecisions: homeRedirectDecisions, pages });
     await ctx.store.content.addRun({ kind: "links", at, by: ctx.user.id, ok: true, count: result.count, problems: result.problems.slice(0, 500) });
     revalidatePath("/admin", "layout");
     return ok(t.done.checked(result.count, result.problems.length));
@@ -299,7 +299,7 @@ export async function runSitemapCheck(): Promise<ContentActionState> {
   const at = new Date().toISOString();
   try {
     const [entries, resolver, overrides] = await Promise.all([sitemapEntries(), createRouteResolver(), ctx.store.content.publishedRedirects()]);
-    const table = buildRedirectTable(baseRedirects, overrides.redirects);
+    const table = buildRedirectTable(baseRedirects(), overrides.redirects);
     const problems: LinkProblem[] = [];
     const seen = new Set<string>();
     for (const entry of entries) {

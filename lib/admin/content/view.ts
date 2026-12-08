@@ -3,17 +3,16 @@ import "server-only";
  * Данните за екраните на „Съдържание и SEO“: записът (чернова → публикувано → стойностите по подразбиране), сигналите
  * за качество (архивирана избрана серия) и прегледите. Само четене; промените са в actions.ts.
  */
-import redirects from "@/data/redirects.json";
 import { catalog } from "@/lib/catalog";
 import { defaultFacts, defaultFaq, defaultHome, defaultLocation, defaultPage, defaultPosts } from "@/lib/content/defaults";
 import { contentDocs } from "@/lib/content/published";
-import type { BaseRedirect } from "@/lib/content/redirect-table";
+import { baseRedirects } from "@/lib/content/redirects-base";
 import type { HomeBlocks, LocationId, PageId, PostDoc, RedirectDoc } from "@/lib/content/types";
 import type { AdminStore } from "../store/types";
 import { kindOfKey } from "./rights";
 import type { ContentRecord } from "./types";
 
-export const baseRedirects = redirects as BaseRedirect[];
+export { baseRedirects };
 
 /** Стойността по подразбиране за ключ: това, което сайтът показва без публикувано от панела */
 export function defaultFor(key: string): unknown {
@@ -36,7 +35,7 @@ export function defaultFor(key: string): unknown {
     case "seo":
       return { title: "", description: "" };
     case "redirect": {
-      const base = baseRedirects.find((r) => r.from === rest);
+      const base = baseRedirects().find((r) => r.from === rest);
       return { from: rest, to: base?.to ?? null, decision: "" } satisfies RedirectDoc;
     }
     default:

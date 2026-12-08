@@ -3,7 +3,8 @@ import { load } from "cheerio";
 import { isTag } from "domhandler";
 import pages from "@/data/pages.json";
 import posts from "@/data/posts.json";
-import redirects from "@/data/redirects.json";
+import { baseRedirects } from "@/lib/content/redirects-base";
+import { shardMode } from "@/lib/storage/data-files";
 
 export const editorialPaths = [
   "/za-nas", "/uslugi", "/kontakti", "/obshti-uslovia", "/politika-za-poveritelnost",
@@ -12,7 +13,17 @@ export const editorialPaths = [
 
 export { pages, posts };
 
-const legacy = new Map(redirects.map(({ from, to }) => [from, to]));
+// Старите адреси в текстовете (връзки към m2-bg.com). Връзките в данните от стария сайт вече са оправени
+// (scripts/fix-blog-links.ts), така че картата трябва само за публикуваното от панела. Списъкът се чете от диска при
+// първото търсене; в Cloudflare Workers го няма на диска и там публикувано от панела няма.
+let legacyMap: Map<string, string> | null = null;
+const legacy = {
+  get(pathname: string): string | undefined {
+    if (shardMode()) return undefined;
+    legacyMap ??= new Map(baseRedirects().map(({ from, to }) => [from, to]));
+    return legacyMap.get(pathname);
+  },
+};
 const forbidden = "script, style, form, iframe, object, embed, link, meta, svg, math, input, button, video, audio, source";
 const allowed = new Set("a b blockquote br caption code dd div dl dt em figcaption figure h2 h3 h4 h5 h6 hr i img li ol p pre small span strong sub sup table tbody td th thead tr u ul".split(" "));
 
