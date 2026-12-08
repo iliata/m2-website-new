@@ -12,7 +12,7 @@ Run `npm run catalog:quality` from the repository root. Add `-- --strict` to fai
 | CQ006 | error | A supplier, internal or cost-price field appears in public data, even with a null value. | Remove that property from the public projection. Keep confidential prices in the private source. |
 | CQ007 | warning | An article has no usable main image, or its explicitly selected image is absent from the gallery. | Add a product image or select an existing one. |
 | CQ008 | warning | A local image is missing or is not a regular file beneath `public/`. | Restore the file or correct the local image path. |
-| CQ009 | warning | A variant image lacks an authored `imageAlts` entry. The current site may generate fallback alt text. | Supply a short description of the image, keyed by its URL. |
+| CQ009 | info / warning | One count of variant image entries without authored alt. An explicitly empty value that overrides the product-detail main image's generated alt also gets an individual warning. Empty decorative thumbnails in labeled links are allowed. | Remove an empty override to restore generated alt, or provide a short description keyed by image URL. |
 | CQ010 | warning | A series has no variants, or a category has no reachable articles in it or its descendants. | Check product assignments and retire obsolete categories as appropriate. |
 | CQ011 | warning | The article's category chain cannot be reached in its section. | Repair the category, ancestor links, section assignment or category slug. |
 | CQ012 | warning | An editable text field contains a likely placeholder such as `TODO` or `lorem ipsum`. | Inspect the marked field and replace draft text when applicable. |
@@ -20,6 +20,7 @@ Run `npm run catalog:quality` from the repository root. Add `-- --strict` to fai
 | CQ014 | warning | Two articles share an explicit legacy elem ID. | Confirm which article owns the old ID and its redirect. |
 | CQ015 | info | Aggregate counts for unknown public price, stock and, when modeled, lead time. | Leave unknown values unset until the source supplies them. A zero count with “No rows assessed” means the field is absent from the model. |
 | CQ016 | info | Distinct remote image URLs were not checked. | Verify remote assets separately if needed. This checker runs offline. |
+| CQ017 | info | Distinct remote image URLs by hostname, variants with a non-empty remote-only gallery, and variants with no usable local gallery image. | Use a verified local image where offline access matters. The no-local count also includes empty galleries and missing local files. |
 
 ## Reuse in admin and import
 
@@ -31,6 +32,6 @@ Variants nested under a series inherit the parent and category. Use `detachedVar
 
 The checker uses global series and category slug namespaces because the current source looks them up globally. Variant slugs are local to their parent, and variant URLs normally point canonically to their series. The CLI checks the public routes derived from the current model. An adapter may supply explicit `canonicalUrl` values for another public projection. Promotions and clearance are virtual categories populated by their own listing logic. The empty-category rule excludes them.
 
-The existing admin's `image`, `alt` and `price` signals informed CQ007, CQ009 and CQ015. The photo warnings are more granular than the admin's series totals and missing prices stay informational. The planned Gensoft field `legacyItemId` comes from `ADMIN_PLAN.md` §4.1. CQ014 also recognizes explicit `elemId` and `elem_id` values. It does not infer a legacy ID from a slug or item ID. The current model has no lead time field. A future adapter can provide a `leadTimes` map when the source models it.
+The existing admin's `image`, `alt` and `price` signals informed CQ007, CQ009 and CQ015. Missing prices and authored alt gaps with generated fallbacks stay informational. Product detail uses `imageAlts[url] ?? generatedAlt`, so a blank string still renders blank. CQ017 checks for local fallbacks in the variant's own gallery. If a caller omits local file evidence, a listed local path is counted as a fallback candidate. The planned Gensoft field `legacyItemId` comes from `ADMIN_PLAN.md` §4.1. CQ014 also recognizes explicit `elemId` and `elem_id` values. The current model has no lead time field. A future adapter can provide a `leadTimes` map when the source models it.
 
 Run the check on the public projection before committing an import. CQ006 detects known private price field names, including keys nested in private pricing objects, and emits only field paths. An allowlist when building the public projection remains the boundary for new supplier fields. Keep reports local.

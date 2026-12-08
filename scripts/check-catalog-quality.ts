@@ -76,11 +76,16 @@ async function main(strict: boolean) {
   const localImages = scanLocalImages(catalogImagePaths(snapshot));
   const findings = checkCatalogQuality({ ...snapshot, localImages });
   const totals = { error: 0, warning: 0, info: 0 };
-  const rules = Object.entries(catalogQualityRules).map(([ruleId, rule]) => ({ ruleId, ...rule, findings: 0 }));
+  const rules = Object.entries(catalogQualityRules).map(([ruleId, rule]) => ({
+    ruleId, ...rule, severity: ruleId === "CQ009" ? "info / warning" : rule.severity, findings: 0,
+    errors: 0, warnings: 0, information: 0,
+  }));
   const byRule = new Map(rules.map((rule) => [rule.ruleId, rule]));
   for (const finding of findings) {
     totals[finding.severity]++;
-    byRule.get(finding.ruleId)!.findings++;
+    const rule = byRule.get(finding.ruleId)!;
+    rule.findings++;
+    rule[finding.severity === "error" ? "errors" : finding.severity === "warning" ? "warnings" : "information"]++;
   }
   const scope = { categories: categories.length, series: series.length, variants: series.reduce((n, item) => n + item.variants.length, 0), localImages: localImages.size };
   const report = { scope, totals, rules, findings };

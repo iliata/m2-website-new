@@ -1,5 +1,8 @@
 import { sections } from "../../config/sections";
 import { cardImages } from "./images";
+import { productLayout, type ProductLayout } from "./presentation";
+import { cardVariant } from "./query";
+import { CategoryTree } from "./routes";
 import type { Category, Product, Series, Variant } from "./types";
 
 export const catalogQualityRules = {
@@ -11,7 +14,7 @@ export const catalogQualityRules = {
   CQ006: { severity: "error", labelBg: "Непублична цена" },
   CQ007: { severity: "warning", labelBg: "Без снимка" },
   CQ008: { severity: "warning", labelBg: "Липсващ локален файл" },
-  CQ009: { severity: "warning", labelBg: "Без написан alt текст" },
+  CQ009: { severity: "info", labelBg: "Без написан alt текст" },
   CQ010: { severity: "warning", labelBg: "Празна категория или серия" },
   CQ011: { severity: "warning", labelBg: "Недостъпен от категория" },
   CQ012: { severity: "warning", labelBg: "Тестов текст" },
@@ -19,6 +22,7 @@ export const catalogQualityRules = {
   CQ014: { severity: "warning", labelBg: "Дублиран стар номер" },
   CQ015: { severity: "info", labelBg: "Очаквани липсващи стойности" },
   CQ016: { severity: "info", labelBg: "Външни снимки без проверка" },
+  CQ017: { severity: "info", labelBg: "Зависимост от външни снимки" },
 } as const;
 
 export type CatalogQualityRule = keyof typeof catalogQualityRules;
@@ -120,11 +124,11 @@ function cleanText(value: string) {
 
 export function checkCatalogQuality(snapshot: CatalogQualitySnapshot): QualityFinding[] {
   const findings: QualityFinding[] = [];
-  const add = (ruleId: CatalogQualityRule, owner: Owner, field: string, message: string, count?: number) => {
-    const { severity, labelBg } = catalogQualityRules[ruleId];
+  const add = (ruleId: CatalogQualityRule, owner: Owner, field: string, message: string, count?: number, severity: QualitySeverity = catalogQualityRules[ruleId].severity) => {
+    const { labelBg } = catalogQualityRules[ruleId];
     findings.push({ ruleId, severity, labelBg, ...owner, field, message, ...(count === undefined ? {} : { count }) });
   };
-  const total = (ruleId: "CQ015" | "CQ016", field: string, message: string, count: number) =>
+  const total = (ruleId: "CQ009" | "CQ015" | "CQ016" | "CQ017", field: string, message: string, count: number) =>
     add(ruleId, { entityType: "catalog", entityId: "catalog" }, field, message, count);
   const codes = new Map<string, Collision[]>();
   const slugs = new Map<string, Collision[]>();
@@ -163,6 +167,10 @@ export function checkCatalogQuality(snapshot: CatalogQualitySnapshot): QualityFi
   const variantIds = new Set<string>();
   const usedCategories = new Set<string>();
   const listed = new Map<string, { priceMissing: boolean; stockMissing: boolean }>();
+  const tree = new CategoryTree([...snapshot.categories] as Category[]);
+  let missingAuthoredAlts = 0;
+  let allRemote = 0;
+  let noLocalFallback = 0;
 
   function categoryChain(categoryId: string, section: string) {
     const chain: CategoryRow[] = [];
@@ -182,7 +190,7 @@ export function checkCatalogQuality(snapshot: CatalogQualitySnapshot): QualityFi
     if (slug) record(slugs, JSON.stringify([namespace, slug]), owner, "slug");
     if (canonical) record(canonicals, canonicalPath(canonical), owner, "canonicalUrl");
   }
-  function checkArticle(row: ProductRow | VariantRow, owner: Owner) {
+  function checkArticle(row: ProductRow | VariantRow, owner: Owner, layout?: ProductLayout, fallback?: VariantRow) {
     const id = row.id;
     if (!text(row.name)) add("CQ003", owner, "name", "Product name is missing.");
     if (!text(row.code)) add("CQ003", owner, "code", "Product code is missing.");
@@ -197,21 +205,33 @@ export function checkCatalogQuality(snapshot: CatalogQualitySnapshot): QualityFi
     // The catalog's role-based photo fallback is also used when there is no explicit selection.
     const images = (row.images ?? []).map(text);
     const explicit = "primaryImage" in row ? text(row.primaryImage) : "";
-    if (!cardImages({ images, imageRoles: "imageRoles" in row ? row.imageRoles ?? undefined : undefined, primaryImage: explicit }).primary
+    const selected = cardImages({ images, imageRoles: "imageRoles" in row ? row.imageRoles ?? undefined : undefined, primaryImage: explicit }, layout).primary;
+    if (!selected
       || (explicit && !images.includes(explicit))) {
       add("CQ007", owner, "primaryImage", "Main image is missing or the selected image is not in the gallery.");
     }
     if (owner.entityType === "variant") {
       const alts = (row as VariantRow).imageAlts;
-      for (const image of new Set(images.filter(Boolean))) {
-        if (!text(alts?.[image])) add("CQ009", owner, "imageAlts", `Image has no authored alt text: ${image}`);
+      const gallery = new Set(images.filter(Boolean));
+      for (const image of gallery) {
+        if (!text(alts?.[image])) missingAuthoredAlts++;
         else checkText(owner, { imageAlts: alts?.[image] });
       }
+      // Product detail uses nullish fallback. An explicit empty string bypasses the generated text.
+      // Catalog thumbnails with empty alt use accessible link names and are decorative.
+      const main = selected ?? (!images.length && fallback?.images
+        ? cardImages({ images: fallback.images, imageRoles: fallback.imageRoles ?? undefined, primaryImage: fallback.primaryImage ?? undefined }, layout).primary
+        : undefined);
+      if (main && alts?.[main] != null && !text(alts[main])) {
+        add("CQ009", owner, "imageAlts", `Main product image renders with empty alt text: ${main}`, undefined, "warning");
+      }
+      if (gallery.size && [...gallery].every(isRemoteCatalogImage)) allRemote++;
+      if (![...gallery].some((image) => !isRemoteCatalogImage(image) && snapshot.localImages?.get(image) !== false)) noLocalFallback++;
     }
     listed.set(id, { priceMissing: row.price == null, stockMissing: row.availability == null || row.availability === "unknown" });
   }
 
-  function checkVariant(variant: VariantRow, parent?: SeriesRow) {
+  function checkVariant(variant: VariantRow, parent?: SeriesRow, layout?: ProductLayout, fallback?: VariantRow) {
     const owner: Owner = { entityType: "variant", entityId: variant.id };
     variantIds.add(variant.id);
     if (variant.parentId !== undefined
@@ -220,7 +240,7 @@ export function checkCatalogQuality(snapshot: CatalogQualitySnapshot): QualityFi
       add("CQ004", owner, "parentId", "Variant parent is missing from the catalog.");
     }
     checkAddress(owner, text(variant.slug), `variant:${parent?.id ?? variant.parentId ?? ""}`, text(variant.canonicalUrl));
-    checkArticle(variant, owner);
+    checkArticle(variant, owner, layout, fallback);
   }
 
   for (const series of snapshot.series) {
@@ -241,7 +261,11 @@ export function checkCatalogQuality(snapshot: CatalogQualitySnapshot): QualityFi
       "seo.title": series.seo?.title, "seo.description": series.seo?.description });
     checkAttributes(owner, series.attributes);
     checkPublic(owner, publicFields);
-    for (const variant of variants) checkVariant(variant, series);
+    const layout = root ? productLayout(series as Series, tree) : undefined;
+    const fallback = variants.some((variant) => !variant.images?.length)
+      ? cardVariant({ ...series, variants: variants.map((variant) => ({ ...variant, images: variant.images ?? [] })) } as Series)
+      : undefined;
+    for (const variant of variants) checkVariant(variant, series, layout, fallback);
   }
 
   for (const product of snapshot.products ?? []) {
@@ -295,12 +319,24 @@ export function checkCatalogQuality(snapshot: CatalogQualitySnapshot): QualityFi
   reportCollisions(legacyIds, "CQ014", "legacy item ID");
 
   const articles = [...listed.values()];
+  total("CQ009", "imageAlts", "Variant image entries without authored alt text, including entries with automatic fallback.", missingAuthoredAlts);
   total("CQ015", "price", `Articles without price (of ${listed.size}).`, articles.filter((a) => a.priceMissing).length);
   total("CQ015", "stock", `Articles with unknown stock (of ${listed.size}).`, articles.filter((a) => a.stockMissing).length);
   const leadTime = snapshot.leadTimes;
   total("CQ015", "leadTime", leadTime ? `Articles without lead time (of ${listed.size}).` : "Lead time is not modeled. No rows assessed.",
     leadTime ? [...listed.keys()].filter((id) => !text(leadTime.get(id)?.toString())).length : 0);
-  total("CQ016", "images", "Distinct image URLs not checked (remote).", [...catalogImagePaths(snapshot)].filter(isRemoteCatalogImage).length);
+  const remoteImages = [...catalogImagePaths(snapshot)].filter(isRemoteCatalogImage);
+  total("CQ016", "images", "Distinct image URLs not checked (remote).", remoteImages.length);
+  const domains = new Map<string, number>();
+  for (const image of remoteImages) {
+    const hostname = URL.parse(image, "https://catalog.invalid")?.hostname || "(invalid URL)";
+    domains.set(hostname, (domains.get(hostname) ?? 0) + 1);
+  }
+  for (const [domain, count] of [...domains].sort(([nameA, countA], [nameB, countB]) => countB - countA || nameA.localeCompare(nameB))) {
+    total("CQ017", domain, "Distinct image URLs not checked (remote).", count);
+  }
+  total("CQ017", "allRemoteVariants", "Variants with at least one gallery image and only remote gallery images.", allRemote);
+  total("CQ017", "variantsWithoutLocalFallback", "Variants with no usable local gallery image, including variants without any photos.", noLocalFallback);
   return findings;
 }
 

@@ -95,9 +95,16 @@ describe("catalog quality rules", () => {
     expect(rows("CQ008", baseline)).toEqual([]);
   });
 
-  it("CQ009 detects missing authored alt per variant image", () => {
-    expect(rows("CQ009", withVariant({ imageAlts: { [image]: "" } }))).toHaveLength(1);
-    expect(rows("CQ009", baseline)).toEqual([]);
+  it("CQ009 aggregates generated alt fallbacks and warns when an explicit blank overrides them", () => {
+    expect(rows("CQ009", withVariant({ imageAlts: {} }))).toEqual([expect.objectContaining({ severity: "info", count: 1 })]);
+    expect(rows("CQ009", withVariant({ imageAlts: { [image]: " " } }))).toEqual([
+      expect.objectContaining({ severity: "warning", entityId: variant.id }),
+      expect.objectContaining({ severity: "info", count: 1 }),
+    ]);
+    expect(rows("CQ009", baseline)).toEqual([expect.objectContaining({ severity: "info", count: 0 })]);
+    const emptyWithFallback = { ...variant, id: "item-3", slug: "blank", code: "003", images: [], imageAlts: { [image]: "" } };
+    expect(rows("CQ009", { ...baseline, series: [{ ...series, variants: [variant, emptyWithFallback] }] })[0])
+      .toEqual(expect.objectContaining({ severity: "warning", entityId: emptyWithFallback.id }));
   });
 
   it("CQ010 distinguishes empty series and categories from populated ancestors", () => {
@@ -150,6 +157,26 @@ describe("catalog quality rules", () => {
     expect(rows("CQ016", input)).toEqual([expect.objectContaining({ count: 1, message: expect.stringContaining("not checked (remote)") })]);
     expect(rows("CQ008", input)).toEqual([]);
     expect(rows("CQ016", baseline)[0].count).toBe(0);
+  });
+
+  it("CQ017 groups unique URLs by domain and distinguishes remote-only from unusable galleries", () => {
+    const alpha = "https://example.invalid/a.jpg";
+    const beta = "//other.invalid/b.jpg";
+    const missing = "/absent.jpg";
+    const input = {
+      ...baseline,
+      localImages: new Map([[image, true], [missing, false]]),
+      series: [{ ...series, variants: [
+        { ...variant, images: [alpha, beta, alpha] },
+        { ...variant, id: "item-2", code: "8", images: [alpha, image] },
+        { ...variant, id: "item-3", code: "9", images: [beta, missing] },
+        { ...variant, id: "item-4", code: "10", images: [] },
+      ] }],
+    };
+    expect(rows("CQ017", input).map(({ field, count, severity }) => [field, count, severity])).toEqual([
+      ["example.invalid", 1, "info"], ["other.invalid", 1, "info"], ["allRemoteVariants", 1, "info"], ["variantsWithoutLocalFallback", 3, "info"],
+    ]);
+    expect(rows("CQ017", baseline).map(({ count }) => count)).toEqual([0, 0]);
   });
 });
 
