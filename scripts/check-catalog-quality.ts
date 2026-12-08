@@ -2,6 +2,8 @@ import { lstatSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { frontTry } from "../content/front";
 import { catalog } from "../lib/catalog";
+import type { Product } from "../lib/catalog/types";
+import { specCoverage, specCoverageMarkdown } from "./catalog-spec-coverage";
 import {
   catalogImagePaths, catalogQualityExitCode, catalogQualityRules, checkCatalogQuality, isRemoteCatalogImage,
   type CatalogQualitySnapshot, type ToolProductReference,
@@ -109,6 +111,10 @@ async function main(strict: boolean) {
   mkdirSync(output, { recursive: true });
   writeFileSync(path.join(output, "report.json"), JSON.stringify(report, null, 2) + "\n");
   writeFileSync(path.join(output, "report.md"), lines.join("\n") + "\n");
+  const rawProducts: Product[] = JSON.parse(readFileSync(path.join(root, "data", "products.json"), "utf8"));
+  const coverage = specCoverage(categories, series, rawProducts);
+  writeFileSync(path.join(output, "spec-coverage.json"), JSON.stringify(coverage, null, 2) + "\n");
+  writeFileSync(path.join(output, "spec-coverage.md"), specCoverageMarkdown(coverage));
   console.table(rules.map(({ ruleId, severity, findings }) => ({ ruleId, severity, findings })));
   console.log(`${totals.error} errors, ${totals.warning} warnings, ${totals.info} information entries.`);
   for (const row of findings.filter((row) => row.count !== undefined)) console.log(`${row.field}: ${row.count} · ${row.message}`);

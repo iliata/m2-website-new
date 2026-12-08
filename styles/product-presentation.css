@@ -53,3 +53,27 @@
 /* Скорост: частите под първия екран на продукта (описание, подобни продукти, форма) се подреждат и рисуват едва
    когато наближат екрана. Съдържанието остава в страницата за търсачки, екранни четци и търсене в текста. */
 .product-edition ~ section { content-visibility: auto; contain-intrinsic-size: auto var(--px-below-fold); overflow-clip-margin: var(--px-clip-room); }
+.product-spec-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: calc(var(--m2-space-unit) * 8) calc(var(--m2-space-unit) * 16);
+}
+.spec-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 calc(var(--m2-space-unit) * 8); }
+.spec-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(var(--m2-space-unit) * 3); align-items: start; border-top: 1px solid var(--m2-line); }
+.spec-row dt, .spec-row dd { min-width: 0; overflow-wrap: anywhere; padding-block: calc(var(--m2-space-unit) * 3); }
+.spec-row dd { text-align: end; }
+.spec-help summary, .spec-more > summary, .spec-guide > summary { cursor: pointer; text-underline-offset: .22em; }
+.spec-help summary { color: var(--m2-fg-secondary); text-decoration: underline dotted; }
+.spec-help summary:focus-visible, .spec-more > summary:focus-visible, .spec-guide > summary:focus-visible { outline: 2px solid var(--m2-wine); outline-offset: 3px; }
+.spec-help p, .spec-guide p { margin-block-start: calc(var(--m2-space-unit) * 2); color: var(--m2-fg-secondary); }
+.spec-more, .spec-guide { border-block: 1px solid var(--m2-line); }
+.spec-more > summary, .spec-guide > summary { padding-block: calc(var(--m2-space-unit) * 3); }
+.spec-guide { margin-block-start: calc(var(--m2-space-unit) * 5); }
+.spec-guide svg { display: block; width: min(100%, 360px); height: auto; margin-block: calc(var(--m2-space-unit) * 3); color: var(--m2-wine); }
+.spec-guide p:last-child { padding-block-end: calc(var(--m2-space-unit) * 3); }
+@media (max-width: 760px) {
+  .product-spec-card { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1000px) {
+  .spec-list { grid-template-columns: minmax(0, 1fr); }
+}
