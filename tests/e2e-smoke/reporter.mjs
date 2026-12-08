@@ -14,7 +14,7 @@ export default class SmokeReporter {
     const status = unexpected ? "FAIL"
       : result.status === "failed" && test.expectedStatus === "failed" ? "EXPECTED FAIL"
       : result.status === "passed" && test.expectedStatus === "passed" ? "PASS"
-      : result.status === "skipped" ? "NOT RUN" : "FAIL";
+      : result.status === "skipped" ? "SKIPPED" : "FAIL";
     this.results.push({
       journey: test.title, viewport: test.parent.project()?.name, status, durationMs: result.duration,
       reasons: test.annotations.map(({ description }) => description).filter(Boolean),

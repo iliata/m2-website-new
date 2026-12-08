@@ -27,27 +27,26 @@ Rebuild after application or catalog changes, including the admin content migrat
 | --- | --- |
 | Home and navigation | The five departments, Rooms, Visualizer, Showroom and Promotions via the desktop or mobile header. |
 | Catalog and variant (T01/T02) | Floors → laminate → a Balterio series. Switching variant changes the main image source. The chosen variant has unknown stock and shows the stock inquiry label. |
-| Product codes (T02) | The visible code should change when selecting Oak Urban in Balterio Vitality Jumbo Aqua. |
-| Inquiries | Product phone and inquiry links, contact page inquiry link and an inline validation error on each empty form. The browser fixture blocks all writes. |
+| Product codes (T02) | Selecting Oak Urban in Balterio Vitality Jumbo Aqua and sending the product inquiry posts that variant's code (`6965283119737864212`), name and page. The code itself is not shown on the page (`DECISIONS.md` №29). The fixture answers this one POST locally with a demo reply, so nothing reaches the server. |
+| Inquiries | Product phone and inquiry links, contact page inquiry link and an inline validation error on each empty form. The browser fixture blocks all writes, except the one captured inquiry of the T02 journey, which it answers itself. |
 | Showroom and contacts | Street address, phone, opening hours and a rendered open/closed state on both routes. |
 | Finder | Living room → floor → light wood yields a non-empty list with a working result control. |
 | Visualizer | The example living room loads and displays actual catalog-backed material choices. |
-| 3D house | Open the 3D room selector and choose a room to reveal product choices. |
+| 3D house | Skipped: the house is hidden by the owner's decision (`DECISIONS.md` №53). |
 | WebGL refusal (T10) | With WebGL disabled, the visualizer leads to the showroom and the Rooms page still leads to room products and the catalog. |
 | Redirects | Nine legacy paths from `data/redirects.json`, including a paginated URL and a product. Each returns a single 301 or 308 to a same-origin 200 page. |
 | Crawling and 404 | Verify `robots.txt`, parse the sitemap response shape and open the branded 404 with its way back to the catalog. |
 | Product image alt | Standalone product photos need descriptive alt text. Image-only links and buttons need an accessible name. Empty alt is acceptable inside a named control. The dedicated test also checks thumbnails and swatches after they load in the visualizer. |
 
-Each HTML screen also checks document width, keyboard access to the first desktop department or the mobile menu control, and a visible focus indicator. Uncaught errors, unexpected browser console errors and attempted writes fail the run, including on journeys that carry an expected failure.
+Each HTML screen also checks document width, keyboard access to the first desktop department or the mobile menu control, and a visible focus indicator. Uncaught errors, unexpected browser console errors and attempted writes fail the run, on every journey.
 
-## Expected failures on the current catalog
+## Skipped by the owner's decision
 
-| Journey | Page | What the test observes at 390×844 and 1440×900 |
+| Journey | Page | Why |
 | --- | --- | --- |
-| Product codes (T02) | `/podove/laminat/balterio-vitality-jumbo-aqua` | Numeric catalog codes `6965283119737864210` and `6965283119737864212` are suppressed. The variant link still changes the page URL. |
-| 3D house | `/pomeshtenia` | The current Rooms page renders the RoomPicker. The 3D house launch control is absent, so the 3D product list cannot be exercised. The Rooms route itself is covered by the passing fallback journey. |
+| 3D house | `/pomeshtenia` | The 3D house is hidden (`DECISIONS.md` №53) and the Rooms page shows the RoomPicker. The test is marked `test.skip` with that reference and appears as `SKIPPED` in the report. The Rooms route itself is covered by the passing fallback journey. Remove the skip when the house returns. |
 
-Keep the assertions and remove each `test.fail` marker when the corresponding behavior changes. An unexpected pass fails the run and prompts a review.
+There are no expected failures. The numeric catalog codes stay hidden on the product page (`DECISIONS.md` №29), so the T02 journey checks the inquiry payload instead of visible text.
 
 ## Offline reports
 

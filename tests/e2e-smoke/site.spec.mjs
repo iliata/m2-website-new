@@ -4,8 +4,10 @@ import { basename, join } from "node:path";
 
 const redirects = JSON.parse(readFileSync(new URL("../../data/redirects.json", import.meta.url), "utf8"));
 const productPath = "/podove/laminat/balterio-vitality-jumbo-aqua";
-const firstCode = "6965283119737864210";
-const secondCode = "6965283119737864212";
+// Вътрешните кодове не се показват на страницата (DECISIONS.md, „Запитване от продукт“ №29),
+// но запитването трябва да носи кода на избрания вариант.
+const selectedVariantCode = "6965283119737864212";
+const inquiryApi = "/api/zapitvane";
 const offlineFontFolder = process.env.M2_SMOKE_FONT_FIXTURE;
 const offlineFontPrefix = `/${basename(process.cwd())}/.tmp/agent-auth-offline-fonts/`;
 const categories = [
@@ -29,6 +31,8 @@ const test = base.extend({
     const pageErrors = [];
     const consoleErrors = [];
     const posts = [];
+    // A test may capture one inquiry POST. It is answered here and never reaches the server.
+    const capture = { path: null, bodies: [] };
     const productAltIssues = new Map();
     productAltByPage.set(page, productAltIssues);
     const allowed = new URL(baseURL).origin;
@@ -60,6 +64,9 @@ const test = base.extend({
       } else if (offlineFontFolder && url.pathname.startsWith(offlineFontPrefix)
           && /^[a-z0-9._-]+\.woff2$/i.test(url.pathname.slice(offlineFontPrefix.length))) {
         await route.fulfill({ path: join(offlineFontFolder, basename(url.pathname)), contentType: "font/woff2" });
+      } else if (request.method() === "POST" && capture.path === url.pathname) {
+        capture.bodies.push(request.postDataJSON());
+        await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, demo: true }) });
       } else if (!["GET", "HEAD"].includes(request.method())) {
         posts.push(url.pathname);
         blocked.add(request.url());
@@ -77,7 +84,7 @@ const test = base.extend({
       else if (/Failed to load resource.*404/.test(value) && url.endsWith("/smoke-missing-page")) filteredConsole.add("Intentional 404 document");
       else consoleErrors.push({ url, value });
     });
-    try { await run(); }
+    try { await run({ captureInquiry() { capture.path = inquiryApi; return capture.bodies; } }); }
     finally {
       await info.attach("offline-observations", {
         contentType: "application/json",
@@ -91,7 +98,7 @@ const test = base.extend({
           unexpected: { posts, pageErrors, consoleErrors },
         }),
       });
-      expect(posts, "Client must never POST the empty form").toEqual([]);
+      expect(posts, "No write may leave the page (only a captured inquiry is answered locally)").toEqual([]);
       expect(pageErrors, "No uncaught exceptions").toEqual([]);
       expect(consoleErrors, "No unexpected console errors").toEqual([]);
     }
@@ -222,16 +229,29 @@ test("Category, series, main image, variant and unknown stock (T01/T02)", async 
   await expect(main.getByText(/^На склад$|^В наличност$|^Налично$/i)).toHaveCount(0);
 });
 
-test("Visible product code changes with the selected variant (T02)", async ({ page }) => {
+test("Inquiry from a selected variant carries that variant's code (T02)", async ({ page, smokeNetwork }) => {
+  const sent = smokeNetwork.captureInquiry();
   await visit(page, productPath);
   const main = page.getByRole("main");
-  const before = await page.getByText(firstCode, { exact: true }).first().isVisible();
   await main.getByRole("link", { name: /Oak Urban/i }).first().click();
   await expect(page).toHaveURL(/tsvyat=.*oak-urban/);
   await audit(page);
-  test.fail(true, "T02: both numeric catalog codes are hidden by the product page.");
-  expect({ originalCodeVisible: before, selectedCodeVisible: await page.getByText(secondCode, { exact: true }).first().isVisible() },
-    "Both model codes should be visible before and after the switch").toEqual({ originalCodeVisible: true, selectedCodeVisible: true });
+  // DECISIONS.md №29: the numeric catalog code stays hidden on the page.
+  await expect(page.getByText(selectedVariantCode, { exact: true })).toHaveCount(0);
+  await main.getByRole("link", { name: /Изпратете запитване/i }).first().click();
+  await expect(page.getByRole("heading", { name: /Запитване за оферта/i })).toBeVisible();
+  const form = page.locator("form").filter({ has: page.getByRole("textbox", { name: /имейл/i }) });
+  // Synthetic contact only. The POST is answered by the fixture and never reaches the server.
+  await form.getByRole("textbox", { name: /имейл/i }).fill("smoke-test@primer.test");
+  await form.getByRole("checkbox", { name: /Съгласявам се/i }).check();
+  await form.getByRole("button", { name: /Изпратете/i }).click();
+  await expect.poll(() => sent.length, { message: "The inquiry is posted once" }).toBe(1);
+  const [inquiry] = sent;
+  expect(inquiry.source, "Inquiry source").toBe("product");
+  expect(inquiry.products.map((product) => product.code), "The inquiry carries the selected variant's code")
+    .toEqual([selectedVariantCode]);
+  expect(inquiry.products[0].name, "The inquiry names the selected variant").toMatch(/Oak Urban/i);
+  expect(inquiry.page, "The inquiry records the variant's page").toMatch(/tsvyat=.*oak-urban/);
 });
 
 async function rejectEmptyInquiry(page) {
@@ -298,8 +318,8 @@ test("Visualizer loads sample room and products", async ({ page }) => {
 
 test("3D dollhouse loads room floor list", async ({ page }) => {
   await visit(page, "/pomeshtenia");
+  test.skip(true, "DECISIONS.md №53: the 3D house is hidden by the owner's decision; /pomeshtenia shows the RoomPicker. Re-enable when the house returns.");
   const activate = page.getByRole("button", { name: "Отворете 3D къщата" });
-  test.fail(true, "The current Rooms page renders RoomPicker and has no 3D house entry point.");
   await expect(activate).toBeVisible();
   await activate.click();
   await page.getByRole("button", { name: "Хол", exact: true }).filter({ visible: true }).last().click();
