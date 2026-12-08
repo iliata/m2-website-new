@@ -10,19 +10,23 @@ import { SiteStatusBadge } from "@/components/admin/SiteStatusBadge";
 import { SiteStatusForm } from "@/components/admin/SiteStatusForm";
 import { surfaceLabelAdmin } from "@/content/admin";
 import { agentAdminText, siteCallbackTimeLabel, siteSourceLabel, siteStatusLabel } from "@/content/admin-agent";
+import { customerCopyAdmin } from "@/content/customer-copy";
 import { showTime } from "@/lib/admin/dates";
 import { requirePage } from "@/lib/admin/guard";
 import { can } from "@/lib/admin/permissions";
 import { publicProductLinks } from "@/lib/admin/site-inquiries/links";
 import { siteInquiriesBase } from "@/lib/admin/site-inquiries/params";
+import { addressLine, location, mainPhone } from "@/lib/content";
 import { isActiveStatus, isOverdueNew, overdueNewHours, responseTarget } from "@/lib/inquiries/admin-list";
 import { inquiryStoreOrNull } from "@/lib/inquiries/agent-runtime";
+import { customerCopy } from "@/lib/inquiries/customer-copy";
 import { allowedTransitions } from "@/lib/inquiries/store";
 import type { InquiryActor } from "@/lib/inquiries/types";
 
 export const metadata: Metadata = { title: "Запитване" };
 
 const d = agentAdminText.detail;
+const cc = customerCopyAdmin;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 /** само вътрешен адрес на сайта става връзка; всичко друго се показва като текст */
@@ -36,7 +40,9 @@ export default async function SiteInquiryPage({ params }: { params: Promise<{ id
   const inq = inquiries && uuid.test(id) ? await inquiries.getById(id) : null;
   if (!inq) notFound();
 
-  const [staff, linkOf] = await Promise.all([store.staff.list(), publicProductLinks()]);
+  const [staff, linkOf, showroom] = await Promise.all([store.staff.list(), publicProductLinks(), location("showroom")]);
+  // копието до клиента: само преглед, нищо не се изпраща; контактите на шоурума са от „Обекти и работно време“
+  const copy = customerCopy(inq, { name: showroom.name, address: addressLine(showroom), phone: mainPhone(showroom).display, email: showroom.emails[0] ?? null });
   const canWork = can(user.role, "inquiries.work");
   const options = allowedTransitions[inq.status];
   const hours = overdueNewHours();
@@ -283,6 +289,24 @@ export default async function SiteInquiryPage({ params }: { params: Promise<{ id
           </ol>
         </section>
       </div>
+
+      <section className="ad-card ad-copy" aria-labelledby="sh-copy" data-customer-copy>
+        <h2 id="sh-copy" className="ad-h2">{cc.title}</h2>
+        <p className="ad-note" data-copy-pending>{cc.pending}</p>
+        <p className="ad-hint">{inq.customer.email ? cc.to(inq.customer.email) : cc.noEmail}</p>
+        <dl className="ad-dl ad-dl-tight">
+          <dt>{cc.subject}</dt>
+          <dd data-copy-subject>{copy.subject}</dd>
+        </dl>
+        <h3 className="ad-h3">{cc.text}</h3>
+        {/* шаблонът екранира текста от клиента; тук се показва като обикновен текст */}
+        <p className="ad-copy-text" data-copy-text>{copy.text}</p>
+        <details className="ad-copy-html">
+          <summary>{cc.html}</summary>
+          {/* затворена рамка без скриптове и без достъп до панела; съдържанието е от шаблона, с екраниран текст */}
+          <iframe className="ad-copy-frame" title={cc.htmlTitle} sandbox="" srcDoc={copy.html} data-copy-html />
+        </details>
+      </section>
     </article>
   );
 }
