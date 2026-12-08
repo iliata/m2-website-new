@@ -4,7 +4,7 @@
  * Сайтът трябва да върви при разработка със същия файл и същите тестови ключове (стойностите са измислени и се
  * подават само в командата, не се пишат във файл):
  *
- *   INQUIRY_LOCAL_STORE=<файл> M2_AGENT_PULL_KEY_ID=… M2_AGENT_PULL_SECRET=… M2_AGENT_PUSH_KEY_ID=… \
+ *   INQUIRY_LOCAL_STORE=<файл> AGENT_STATUS_LOCAL_STORE=<файл> M2_AGENT_PULL_KEY_ID=… M2_AGENT_PULL_SECRET=… M2_AGENT_PUSH_KEY_ID=… \
  *   M2_AGENT_PUSH_SECRET=… npx next dev -p 3250
  *   (същите променливи) BASE_URL=http://localhost:3250 npx tsx scripts/check-agent-api.ts
  *
@@ -16,6 +16,7 @@
 import "./env-d";
 import { rmSync } from "node:fs";
 import { signAgentRequest, type AgentKey } from "../lib/agent-auth/signing";
+import { createLocalAgentStatusStore } from "../lib/agent-status/local-store";
 import { createLocalInquiryStore } from "../lib/inquiries/local-store";
 import type { NewInquiry } from "../lib/inquiries/store";
 
@@ -26,6 +27,18 @@ const pull = key("M2_AGENT_PULL");
 const push = key("M2_AGENT_PUSH");
 const enc = new TextEncoder();
 const LIST = "/api/agent/v1/inquiries";
+const STATUS = "/api/agent/v1/status";
+const statusFile = process.env.AGENT_STATUS_LOCAL_STORE;
+const snapshot = (extra: Record<string, unknown> = {}) =>
+  JSON.stringify({
+    agentVersion: "1.4.2-check",
+    alive: true,
+    lastBackupAt: null,
+    dailyModelSpend: { amount: 0.5, currency: "USD" },
+    errorsSinceLastSnapshot: 0,
+    jobs: [{ name: "inquiry_poll", lastRunAt: null, result: "ok" }],
+    ...extra,
+  });
 
 const sample = (n: number): NewInquiry => ({
   id: `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`,
@@ -118,6 +131,28 @@ async function main() {
   check("записът във файла е променен точно веднъж", saved?.status === "seen" && saved.statusHistory.length === 2);
   const text = JSON.stringify([first.json, second.json, changed.json]);
   check("в отговорите няма цени и служебни полета", !/price|cost|цена|idempotencyKey|consent/i.test(text) && text.includes("untrustedCustomerMessage"));
+
+  // състоянието на агента (§5.5): само с ключа за изпращане, строга схема
+  if (!statusFile) check("състояние: зададен е AGENT_STATUS_LOCAL_STORE (същият файл като на сървъра)", false);
+  else {
+    rmSync(statusFile, { force: true });
+    const statusStore = createLocalAgentStatusStore(statusFile);
+    await expectError("състояние: без подпис → 401 missing_signature", call("POST", STATUS, { body: snapshot(), unsigned: true }), 401, "missing_signature");
+    await expectError("състояние: ключът за теглене → 401 invalid_signature", call("POST", STATUS, { body: snapshot() }), 401, "invalid_signature");
+    await expectError("състояние: старо време → 401 stale_timestamp", call("POST", STATUS, { body: snapshot(), key: push, timestamp: Math.floor(Date.now() / 1000) - 400 }), 401, "stale_timestamp");
+    await expectError("състояние: подправено тяло → 401 invalid_signature", call("POST", STATUS, { body: snapshot({ alive: false }), signBody: snapshot(), key: push }), 401, "invalid_signature");
+    await expectError("състояние: непознато поле → 400 bad_request", call("POST", STATUS, { body: snapshot({ customerName: "Тест" }), key: push }), 400, "bad_request");
+    await expectError("състояние: свободен текст като име на задача → 400 bad_request", call("POST", STATUS, { body: snapshot({ jobs: [{ name: "обади се на клиента", lastRunAt: null, result: "ok" }] }), key: push }), 400, "bad_request");
+    await expectError("състояние: твърде голямо тяло → 413 too_large", call("POST", STATUS, { body: snapshot({ pad: "x".repeat(9000) }), key: push }), 413, "too_large");
+    await expectError("състояние: грешен метод → 405", call("GET", STATUS, { key: push }), 405, "method_not_allowed");
+    check("състояние: отказаните снимки не са записани", (await statusStore.latest()) === null);
+    const stored = await call("POST", STATUS, { body: snapshot(), key: push });
+    const latest = await statusStore.latest();
+    check("състояние: подписана снимка → 200 и е записана", stored.status === 200 && stored.json.ok === true && latest?.agentVersion === "1.4.2-check" && latest.keyId === push.id, String(stored.status));
+    await expectError("състояние: същата заявка втори път → 401 replayed", call("POST", STATUS, { body: snapshot(), key: push, timestamp: stored.timestamp }), 401, "replayed");
+    check("състояние: повторението не е записано втори път", (await statusStore.history()).length === 1);
+    rmSync(statusFile, { force: true });
+  }
 
   // връща файла в начално състояние за примера на Python
   rmSync(file, { force: true });

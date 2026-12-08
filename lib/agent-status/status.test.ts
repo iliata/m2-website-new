@@ -207,7 +207,8 @@ describe("строгата схема на снимката", () => {
   });
 
   it("липсващо задължително поле и грешен вид", () => {
-    const { alive: _alive, ...withoutAlive } = report();
+    const withoutAlive: Record<string, unknown> = { ...report() };
+    delete withoutAlive.alive;
     expect(fieldsOf(withoutAlive)).toEqual({ alive: "required" });
     expect(fieldsOf(report({ alive: "yes" }))).toEqual({ alive: "invalid" });
     expect(fieldsOf(report({ errorsSinceLastSnapshot: 1.5 }))).toEqual({ errorsSinceLastSnapshot: "invalid" });

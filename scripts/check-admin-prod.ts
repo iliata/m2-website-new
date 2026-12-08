@@ -55,9 +55,12 @@ const ADMIN_URLS = [
   "/admin/seo/karta",
   "/admin/pregled-sadarzhanie?kluch=faq",
   "/api/admin/zapitvania/csv",
+  "/admin/agent/zapitvania",
+  "/admin/agent/zapitvania/00000000-0000-4000-8000-000000000001",
+  "/admin/agent/sastoyanie",
 ];
 // следи за кода на панела в публичните пакети: имена на класове и текстове само от панела
-const MARKERS = ["ad-shell", "Поеми запитването", "m2_admin_dev", "Локален режим", "ad-catalog-list", "Спри пробването", "Редакция на едро", "ad-doc-form", "Провери връзките", "Запази черновата", "pregled-sadarzhanie"];
+const MARKERS = ["ad-shell", "Поеми запитването", "m2_admin_dev", "Локален режим", "ad-catalog-list", "Спри пробването", "Редакция на едро", "ad-doc-form", "Провери връзките", "Запази черновата", "pregled-sadarzhanie", "Запитвания от сайта", "Състояние на агента", "data-agent-health"];
 
 const hash = (f: string) => (existsSync(f) ? createHash("sha256").update(readFileSync(f)).digest("hex") : "няма");
 
@@ -81,7 +84,7 @@ function actionIds(): string[] {
   const f = path.join(DIST, "server", "server-reference-manifest.json");
   const m = JSON.parse(readFileSync(f, "utf8")) as { node?: Record<string, { filename?: string; exportedName?: string }> };
   return Object.entries(m.node ?? {})
-    .filter(([, v]) => (v.filename ?? "").replace(/\\/g, "/").match(/lib\/admin\/(catalog\/|content\/)?actions/))
+    .filter(([, v]) => (v.filename ?? "").replace(/\\/g, "/").match(/lib\/admin\/(catalog\/|content\/|site-inquiries\/)?actions/))
     .map(([id]) => id);
 }
 
@@ -94,7 +97,7 @@ async function round(label: string) {
   }
 
   const ids = actionIds();
-  check(`${label}: действията на панела (запитвания, каталог и съдържание) са намерени в сборката`, ids.length >= 21, `${ids.length}`);
+  check(`${label}: действията на панела (запитвания, каталог и съдържание) са намерени в сборката`, ids.length >= 22, `${ids.length}`);
   const files = () => [store, published, ...contentFiles].map(hash).join("");
   const before = files();
   for (const id of ids) {

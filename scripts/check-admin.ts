@@ -243,7 +243,7 @@ async function phoneFlow(browser: Browser) {
   await page.waitForTimeout(400);
   check("390: Escape затваря менюто", !(await page.locator("#ad-side .ad-nav").isVisible()));
   await menu.tap();
-  await page.locator(".ad-nav").getByRole("link", { name: "Запитвания" }).tap();
+  await page.locator(".ad-nav").getByRole("link", { name: "Запитвания", exact: true }).tap();
   await page.waitForURL("**/admin/zapitvania");
   check("390: от менюто до списъка", (await page.locator("h1").innerText()).includes("Запитвания"));
 

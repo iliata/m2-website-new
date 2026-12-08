@@ -120,7 +120,8 @@ describe("страниците в хранилището за разработк
   it("връща страницата и общия брой", async () => {
     const store = createLocalInquiryStore(path.join(mkdtempSync(path.join(tmpdir(), "m2-admin-list-")), "inquiries.json"));
     for (const inquiry of all) {
-      const { rev: _rev, ...fresh } = inquiry;
+      const fresh: Partial<typeof inquiry> = { ...inquiry };
+      delete fresh.rev;
       await store.create(fresh as NewInquiry);
     }
     const first = await store.adminList({ limit: 2 });

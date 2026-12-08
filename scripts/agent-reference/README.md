@@ -43,3 +43,21 @@ Things the example shows on purpose:
 - Serialize the JSON body once and send the same bytes that were signed.
 - A retry is signed again. Two byte-identical requests signed in the same second have the same signature, so the site answers `401 replayed`; wait one second and sign again.
 - Redirects and proxies are disabled so the signed target reaches the site unchanged.
+
+## Example: push the agent status
+
+`status_example.py` sends one health snapshot to `POST /api/agent/v1/status` (`docs/AGENT_CONTRACT.md` §5.5). It is signed with the **push** key. The example also shows that the pull key is refused and that an unknown field refuses the whole snapshot.
+
+Start the site as above, with one more variable for the test status file:
+
+```powershell
+$env:AGENT_STATUS_LOCAL_STORE='D:\dev-cache\tmp\agent-status-check.json'
+```
+
+Then, with the same variables set:
+
+```powershell
+python scripts/agent-reference/status_example.py --base http://localhost:3250
+```
+
+The snapshot holds numbers, times, booleans and short machine names only. Never put a customer value, a message or a stack trace in it: the schema has no free-text field and refuses anything that is not a short lowercase code.
