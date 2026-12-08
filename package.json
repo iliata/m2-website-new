@@ -29,6 +29,7 @@
     "admin:seed": "tsx --conditions=react-server scripts/admin-seed.ts",
     "check:admin": "tsx scripts/check-admin.ts",
     "check:admin-catalog": "tsx --conditions=react-server scripts/check-admin-catalog.ts",
+    "check:admin-content": "tsx --conditions=react-server scripts/check-admin-content.ts",
     "check:admin-prod": "tsx scripts/check-admin-prod.ts"
   },
   "dependencies": {
