@@ -8,12 +8,14 @@ import { type NextRequest, NextResponse } from "next/server";
 import redirects from "@/data/redirects.json";
 import { buildRedirectTable, resolveRedirect, type BaseRedirect } from "@/lib/content/redirect-table";
 import { createRedirectsReader } from "@/lib/content/redirects-file";
+import { agentCatalogIndexPath, serveAgentCatalogIndex } from "@/lib/catalog/agent-index-http";
 
 const base = redirects as BaseRedirect[];
 const readPublished = createRedirectsReader();
 let table = buildRedirectTable(base);
 
 export async function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname === agentCatalogIndexPath) return serveAgentCatalogIndex(request);
   const published = await readPublished();
   if (published.changed) table = buildRedirectTable(base, published.items);
   const to = resolveRedirect(table, request.nextUrl.pathname);
@@ -21,4 +23,4 @@ export async function proxy(request: NextRequest) {
   return NextResponse.redirect(new URL(to, request.url), 301);
 }
 
-export const config = { matcher: ["/bg", "/bg/:path*", "/blog/:path*"] };
+export const config = { matcher: ["/bg", "/bg/:path*", "/blog/:path*", "/api/agent/v1/catalog/index"] };

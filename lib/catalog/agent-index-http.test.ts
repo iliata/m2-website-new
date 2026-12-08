@@ -5,7 +5,7 @@ import type { AgentCatalogItem } from "@/lib/catalog/agent-index";
 import { seriesHref, CategoryTree } from "@/lib/catalog/routes";
 import { emptySiteData } from "@/lib/catalog/site-fields";
 import type { Category, Series, Variant } from "@/lib/catalog/types";
-import { GET, HEAD } from "./route";
+import { agentCatalogIndexPath, serveAgentCatalogIndex as GET } from "./agent-index-http";
 
 const source = vi.hoisted(() => ({ categories: vi.fn(), listSeries: vi.fn(), siteData: vi.fn() }));
 vi.mock("@/lib/catalog", () => ({
@@ -20,7 +20,7 @@ vi.mock("@/lib/inquiry", () => ({}));
 const categories: Category[] = JSON.parse(readFileSync("data/categories.json", "utf8"));
 const series: Series[] = JSON.parse(readFileSync("data/catalog.json", "utf8")).series;
 const origin = "http://127.0.0.1:3080";
-const endpoint = "/api/agent/v1/catalog/index";
+const endpoint = agentCatalogIndexPath;
 const now = 1_800_000_000;
 const pull = { id: "fake-pull", secret: "synthetic-pull-secret" };
 const push = { id: "fake-push", secret: "synthetic-push-secret" };
@@ -150,7 +150,11 @@ describe("signed catalog index", () => {
     expect(await response.json()).toEqual({ error: "not_configured" });
   });
 
-  it("rejects HEAD", () => expect(HEAD().status).toBe(405));
+  it("rejects HEAD and writes", async () => {
+    for (const method of ["HEAD", "POST"]) {
+      expect((await GET(new Request(origin + endpoint, { method }))).status).toBe(405);
+    }
+  });
 
   it("keeps hidden and archived variants with the right URLs and omits unknown legacy IDs", async () => {
     useSynthetic();

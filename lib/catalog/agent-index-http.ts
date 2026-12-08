@@ -3,8 +3,7 @@ import { verifyAgentRequest } from "@/lib/agent-auth/signing";
 import { catalog, sourceCatalog } from "@/lib/catalog";
 import { catalogIndexItems, catalogIndexResponse, matchesCatalogETag, parseCatalogQuery } from "@/lib/catalog/agent-index";
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const agentCatalogIndexPath = "/api/agent/v1/catalog/index";
 
 const cache = { "Cache-Control": "private, no-cache" };
 const error = (status: number, code: string) => Response.json({ error: code }, {
@@ -18,7 +17,10 @@ function catalogOrigin(value?: string): string {
   return url.origin;
 }
 
-export async function GET(request: Request) {
+export async function serveAgentCatalogIndex(request: Request) {
+  if (request.method !== "GET") {
+    return new Response(null, { status: 405, headers: { Allow: "GET", "Cache-Control": "no-store" } });
+  }
   let secrets;
   try {
     secrets = loadAgentSecrets();
@@ -26,7 +28,7 @@ export async function GET(request: Request) {
     return error(503, "not_configured");
   }
 
-  // Keep the query as delivered by Next, including escape spelling and parameter order.
+  // The scoped Proxy matcher supplies the original URL before App Router query normalization.
   const path = request.url.replace(/^https?:\/\/[^/]+/i, "");
   const auth = verifyAgentRequest({
     method: request.method, path, headers: request.headers, body: new Uint8Array(await request.arrayBuffer()),
@@ -36,7 +38,7 @@ export async function GET(request: Request) {
   const length = request.headers.get("content-length");
   if ((length !== null && length !== "0") || request.headers.has("transfer-encoding")) return error(401, "bad_signature");
 
-  const query = parseCatalogQuery(new URL(request.url).searchParams);
+  const query = path.split("?", 1)[0] === agentCatalogIndexPath && parseCatalogQuery(new URL(request.url).searchParams);
   if (!query) return error(400, "invalid_query");
   let origin;
   try {
@@ -59,9 +61,4 @@ export async function GET(request: Request) {
   } catch {
     return error(503, "catalog_unavailable");
   }
-}
-
-// Next automatically maps HEAD to GET unless an explicit handler is present.
-export function HEAD() {
-  return new Response(null, { status: 405, headers: { Allow: "GET, OPTIONS", "Cache-Control": "no-store" } });
 }

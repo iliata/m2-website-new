@@ -4,7 +4,7 @@ Merge this document into **M2 agent contract v1**. The implemented headers and e
 
 ## Request
 
-`GET /api/agent/v1/catalog/index` with an empty body and a valid pull signature. Sign the origin-form request target, including the query exactly as sent. Next.js supplies the parsed URL to the route handler. Send the documented path and avoid dot segments, alternate paths and proxy URL rewrites. Query parameter order and percent escape spelling are part of the signature.
+`GET /api/agent/v1/catalog/index` with an empty body and a valid pull signature. Sign the origin-form request target, including the query exactly as sent. A scoped Next.js Proxy matcher handles the endpoint before App Router query normalization. Send the documented path and avoid dot segments, alternate paths and proxy URL rewrites. Query parameter order and percent escape spelling are part of the signature.
 
 | Query | Meaning |
 | --- | --- |

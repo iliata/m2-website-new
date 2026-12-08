@@ -6,6 +6,8 @@ import type { NextConfig } from "next";
  * Пускането ще е в Cloudflare (решение 3): тогава images получава Cloudflare loader.
  */
 const nextConfig: NextConfig = {
+  // The signed agent index needs the request query before Next re-encodes it.
+  skipProxyUrlNormalize: true,
   reactStrictMode: true,
   // Втора папка за продукционна версия до работещия `next dev` (проверки на скоростта): NEXT_DIST_DIR=.next-prod
   distDir: process.env.NEXT_DIST_DIR || ".next",
