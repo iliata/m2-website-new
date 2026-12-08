@@ -10,6 +10,8 @@ import { buildRedirectTable, resolveRedirect, type BaseRedirect } from "@/lib/co
 import { createRedirectsReader } from "@/lib/content/redirects-file";
 import { agentInquiriesPath, serveAgentInquiries } from "@/lib/inquiries/agent-http";
 import { agentHttpDeps } from "@/lib/inquiries/agent-runtime";
+import { agentStatusPath, serveAgentStatus } from "@/lib/agent-status/http";
+import { agentStatusDeps } from "@/lib/agent-status/runtime";
 
 const base = redirects as BaseRedirect[];
 const readPublished = createRedirectsReader();
@@ -20,6 +22,8 @@ export async function proxy(request: NextRequest) {
   // върху адреса точно както е дошъл, преди Next да го пренареди (next.config.ts, skipProxyUrlNormalize)
   const pathname = request.nextUrl.pathname;
   if (pathname === agentInquiriesPath || pathname.startsWith(`${agentInquiriesPath}/`)) return serveAgentInquiries(request, agentHttpDeps());
+  // Състоянието на агента (§5.5): подписано с ключа за изпращане
+  if (pathname === agentStatusPath) return serveAgentStatus(request, agentStatusDeps());
 
   const published = await readPublished();
   if (published.changed) table = buildRedirectTable(base, published.items);
@@ -28,4 +32,4 @@ export async function proxy(request: NextRequest) {
   return NextResponse.redirect(new URL(to, request.url), 301);
 }
 
-export const config = { matcher: ["/bg", "/bg/:path*", "/blog/:path*", "/api/agent/v1/inquiries", "/api/agent/v1/inquiries/:path*"] };
+export const config = { matcher: ["/bg", "/bg/:path*", "/blog/:path*", "/api/agent/v1/inquiries", "/api/agent/v1/inquiries/:path*", "/api/agent/v1/status"] };

@@ -18,6 +18,9 @@ import type { InquiryStore } from "./store";
 
 const replay = createMemoryReplayStore();
 const limiter = createMemoryRateLimiter(agentRate);
+/** Едни и същи за всички адреси на агента: подпис, приет на един адрес, не минава втори път и на друг */
+export const agentReplay = replay;
+export const agentLimiter = limiter;
 let local: InquiryStore | undefined;
 
 export function agentHttpDeps(): AgentHttpDeps {

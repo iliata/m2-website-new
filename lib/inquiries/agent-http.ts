@@ -72,6 +72,9 @@ const authCode: Record<AgentAuthError, AgentErrorCode> = {
   bad_signature: "invalid_signature",
 };
 
+/** Общите части на отговорите за другите адреси на агента (lib/agent-status/http.ts) */
+export { fail as agentFail, ok as agentOk, authCode as agentAuthCode };
+
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const offerNumber = /^[A-Za-z0-9][A-Za-z0-9 ./_#-]{0,63}$/;
 const offerStatuses: readonly InquiryStatus[] = ["offer_created", "converted", "closed"];
