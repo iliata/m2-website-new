@@ -211,7 +211,7 @@ describe("вътрешни бележки", () => {
     const saved = await get();
     const log = await audits();
     expect(log).toHaveLength(1);
-    expect(log[0]).toMatchObject({ actorKind: "staff", actorId: "u-sales", action: "update", entity: "site_inquiry", entityId: ID, before: { notes: 0 }, after: { notes: 1, noteId: saved.notes![0].id }, meta: { actor: "admin:u-sales", op: "note" } });
+    expect(log[0]).toMatchObject({ actorKind: "staff", actorId: "u-sales", action: "update", entity: "site_inquiry", entityId: ID, before: { notes: 0 }, after: { notes: 1 }, meta: { actor: "admin:u-sales", op: "note", noteId: saved.notes![0].id } });
     expect(Date.parse(log[0].at)).not.toBeNaN();
     expect(JSON.stringify(log[0])).not.toMatch(/Обадих|не вдигна|885 000 001|Клиент|primer\.test/);
   });

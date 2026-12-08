@@ -17,6 +17,7 @@ const fieldLabel: Record<string, string> = {
   status: "Статус",
   assigneeId: "Отговорник",
   bizzioOfferNumber: "Оферта в Bizzio",
+  notes: "Вътрешни бележки (брой)",
   version: "Версия",
   role: "Роля",
   staff: "Служители",

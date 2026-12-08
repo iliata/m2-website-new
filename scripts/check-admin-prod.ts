@@ -61,7 +61,7 @@ const ADMIN_URLS = [
   "/admin/agent/sastoyanie",
 ];
 // следи за кода на панела в публичните пакети: имена на класове и текстове само от панела
-const MARKERS = ["ad-shell", "Запиши отговорника", "m2_admin_dev", "Локален режим", "ad-catalog-list", "Спри пробването", "Редакция на едро", "ad-doc-form", "Провери връзките", "Запази черновата", "pregled-sadarzhanie", "Срок за първа реакция", "Състояние на агента", "data-agent-health"];
+const MARKERS = ["ad-shell", "Запиши отговорника", "m2_admin_dev", "Локален режим", "ad-catalog-list", "Спри пробването", "Редакция на едро", "ad-doc-form", "Провери връзките", "Запази черновата", "pregled-sadarzhanie", "Срок за първа реакция", "Състояние на агента", "data-agent-health", "Добави бележката", "чака решение за доставчик на имейл"];
 
 const hash = (f: string) => (existsSync(f) ? createHash("sha256").update(readFileSync(f)).digest("hex") : "няма");
 
@@ -98,7 +98,7 @@ async function round(label: string) {
   }
 
   const ids = actionIds();
-  check(`${label}: действията на панела (запитвания, каталог и съдържание) са намерени в сборката`, ids.length >= 21, `${ids.length}`);
+  check(`${label}: действията на панела (запитвания, каталог и съдържание) са намерени в сборката`, ids.length >= 22, `${ids.length}`);
   const files = () => [store, published, ...contentFiles].map(hash).join("");
   const before = files();
   for (const id of ids) {

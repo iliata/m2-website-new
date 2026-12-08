@@ -121,7 +121,7 @@ export type SiteNoteOutcome = { ok: true; inquiry: Inquiry; note: InquiryNote } 
 
 /**
  * Вътрешна бележка по запитване: само за панела, с автор и час. В журнала влиза, че служителят е добавил бележка
- * (кой, кога, към кое запитване и номерът на бележката), но НЕ и текстът ѝ: в него може да има лични данни на
+ * (кой, кога, към кое запитване, колко бележки има вече и id на новата), но НЕ и текстът ѝ: в него може да има лични данни на
  * клиента. Агентът и клиентът никога не получават бележките (agent-view.ts, customer-copy.ts).
  */
 export async function addSiteNote(deps: { user: StaffUser; inquiries: InquiryStore; audit: AuditRepository }, input: SiteNoteInput): Promise<SiteNoteOutcome> {
@@ -138,8 +138,8 @@ export async function addSiteNote(deps: { user: StaffUser; inquiries: InquirySto
     entity: "site_inquiry",
     entityId: result.inquiry.id,
     before: { notes: (result.inquiry.notes?.length ?? 1) - 1 },
-    after: { notes: result.inquiry.notes?.length ?? 1, noteId: result.note.id },
-    meta: { actor: adminActor(deps.user), role: deps.user.role, op: "note" },
+    after: { notes: result.inquiry.notes?.length ?? 1 },
+    meta: { actor: adminActor(deps.user), role: deps.user.role, op: "note", noteId: result.note.id },
   });
   return result;
 }

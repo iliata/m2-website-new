@@ -297,6 +297,51 @@ async function scenario(browser: Browser, width: number) {
   const href = (await link.count()) ? await link.first().getAttribute("href") : null;
   check(`${w} запитване: кодът води към публичната страница на варианта`, !!href && href.startsWith("/podove/") && /tsvyat=.*oak-urban/.test(href), String(href));
   check(`${w} запитване: няма цени`, !/цена|€|лв\b/i.test(body));
+
+  /* 5а. номерът за клиента: в детайла, в списъка и в търсенето */
+  const noteStore = createLocalInquiryStore(inquiryFile!);
+  const lateNumber = (await noteStore.getById(uid(OVERDUE)))!.number;
+  check(`${w} номер: детайлът показва номера за клиента (${lateNumber})`, /^Z-\d{4}-\d{6}$/.test(lateNumber) && (await op.locator("#sinq-title [data-inquiry-number]").innerText()) === lateNumber && body.includes("Номер за клиента"));
+  const byNumber = await count(`q=${lateNumber}`);
+  check(`${w} номер: търсенето по целия номер намира точно това запитване`, byNumber.length === 1 && byNumber[0] === "Тест Просрочен", byNumber.join(", "));
+  check(`${w} номер: редът в списъка показва номера`, (await sp.locator("table.ad-list tbody tr [data-inquiry-number]").first().innerText()) === lateNumber);
+  const byTail = await count(`q=${lateNumber.slice(-6)}`);
+  check(`${w} номер: търсенето по поредната част също го намира`, byTail.includes("Тест Просрочен"), byTail.join(", "));
+
+  /* 5б. копието до клиента: само преглед, без цени */
+  const copyBox = op.locator("[data-customer-copy]");
+  const copyText = await copyBox.innerText();
+  const copyHtml = (await copyBox.locator("iframe[data-copy-html]").getAttribute("srcdoc")) ?? "";
+  check(
+    `${w} копие до клиента: преглед с номера, кода и контактите на шоурума; означено, че не се изпраща`,
+    copyText.includes("Копие до клиента") && copyText.includes("Само преглед") && copyText.includes("чака решение за доставчик на имейл") && copyText.includes(lateNumber) && copyText.includes(realCode) && copyText.includes("Какво следва") && copyText.includes("Телефон:"),
+  );
+  check(`${w} копие до клиента: няма цени и няма текста на клиента`, !/цена|€|лв\b|EUR|BGN/i.test(copyText + copyHtml) && !copyText.includes("__m2x") && !copyHtml.includes("__m2x"));
+  check(`${w} копие до клиента: оформеното писмо е в затворена рамка без скриптове`, (await copyBox.locator("iframe[data-copy-html]").getAttribute("sandbox")) === "" && copyHtml.includes(lateNumber) && !/<script/i.test(copyHtml));
+
+  /* 5в. вътрешна бележка: само в панела, с автор и час; агентът не я получава */
+  const noteText = `Проба ${w}: обадих се, ще звънне пак. Вътрешно.`;
+  const cursorBeforeNote = (await agent("GET", `${LIST}?limit=200`)).json.cursor as string;
+  await op.getByLabel("Нова бележка").fill(noteText);
+  await op.getByRole("button", { name: "Добави бележката" }).click();
+  await op.getByRole("status").filter({ hasText: "Бележката е добавена" }).waitFor();
+  await op.waitForFunction((t) => document.querySelector("[data-notes]")?.textContent?.includes(t), noteText);
+  const firstNote = await op.locator("[data-notes] [data-note]").first().innerText();
+  const savedNote = (await noteStore.getById(uid(OVERDUE)))!.notes!.at(-1)!;
+  check(`${w} бележка: вижда се в панела с автора и часа, най-новата първа`, firstNote.includes(noteText) && / · /.test(firstNote) && savedNote.text === noteText && savedNote.authorId === "u-owner" && !Number.isNaN(Date.parse(savedNote.at)), firstNote.replace(/\s+/g, " ").slice(0, 120));
+  check(`${w} бележка: полето е празно след записа`, (await op.getByLabel("Нова бележка").inputValue()) === "");
+  await op.getByRole("button", { name: "Добави бележката" }).click();
+  await op.getByText("Напишете бележката.").waitFor();
+  check(`${w} бележка: празна бележка не се записва`, (await noteStore.getById(uid(OVERDUE)))!.notes!.at(-1)!.id === savedNote.id);
+  const afterNote = await agent("GET", `${LIST}?cursor=${cursorBeforeNote}&limit=200`);
+  const allForAgent = JSON.stringify((await agent("GET", `${LIST}?limit=200`)).json);
+  check(`${w} бележка: агентът не я получава и не тегли запитването наново заради нея`, afterNote.status === 200 && ((afterNote.json.items ?? []) as unknown[]).length === 0 && !allForAgent.includes("Вътрешно") && !/"notes"|authorId/.test(allForAgent) && allForAgent.includes(lateNumber));
+  await open(op, "/admin/nastroyki/zhurnal");
+  const noteLog = await op.locator(".ad-audit").innerText();
+  check(`${w} бележка: в журнала има запис за нея, без текста ѝ`, noteLog.includes("Вътрешни бележки (брой)") && !noteLog.includes("обадих се") && !noteLog.includes("Вътрешно"));
+  await open(op, `${ADMIN_LIST}/${uid(OVERDUE)}`);
+  await overflow(op, `${w} запитване с бележка и копие`);
+  await shot(op, `owner-zapitvane-belezhka-kopie-${w}`);
   await overflow(op, `${w} запитване (собственик)`);
   await shot(op, `owner-zapitvane-${w}`);
 
