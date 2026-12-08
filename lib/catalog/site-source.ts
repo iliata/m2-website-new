@@ -37,7 +37,7 @@ export function categoryWithChildren(categories: Category[], id: string): Set<st
   return ids;
 }
 
-export function createSiteSource(base: CatalogSource, file: () => string = siteDataFile, clock: () => Date = () => new Date()): CatalogSource & { siteData(): Promise<PublishedSiteData> } {
+export function createSiteSource(base: CatalogSource, file: () => string = siteDataFile, clock: () => Date = () => new Date()): CatalogSource & { siteData(): Promise<PublishedSiteData>; refresh(): void } {
   let state: FileState | null = null;
   let view: { mtime: number; today: string; first: Series | undefined; count: number; series: Series[] } | null = null;
 
@@ -77,6 +77,10 @@ export function createSiteSource(base: CatalogSource, file: () => string = siteD
     categories: () => base.categories(),
     async siteData() {
       return (await siteFile()).data;
+    },
+    /** следващото четене гледа файла веднага (след промяна от панела), без да чака 2-те секунди */
+    refresh() {
+      if (state) state.checkedAt = 0;
     },
     async listSeries(filter: SeriesFilter = {}) {
       const series = await all();

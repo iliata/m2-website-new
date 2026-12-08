@@ -12,6 +12,7 @@ import { contentAdminText as t } from "@/content/admin-content";
 import { homeRedirectDecisions } from "@/content/redirect-decisions";
 import { catalog } from "@/lib/catalog";
 import { isLive } from "@/lib/content";
+import { resetContentCache } from "@/lib/content/published";
 import { buildRedirectTable } from "@/lib/content/redirect-table";
 import { createRouteResolver, pathOnly } from "@/lib/content/routes";
 import { seoEntries } from "@/lib/content/seo";
@@ -83,7 +84,13 @@ async function gate(where: string) {
   }
 }
 
+/**
+ * След „Публикувай“: публичният сайт се обновява веднага. Първо се забравя краткият кеш на публикуваното, после
+ * всички страници се отбелязват за построяване наново (и статичните, и блогът с неговия час). Черновите не минават
+ * оттук: те не са във файла, който сайтът чете.
+ */
 function refreshSite() {
+  resetContentCache();
   revalidatePath("/", "layout");
 }
 

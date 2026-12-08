@@ -8,7 +8,7 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import { catalogAdminText as t } from "@/content/admin-catalog";
-import { sourceCatalog } from "@/lib/catalog";
+import { catalog, sourceCatalog } from "@/lib/catalog";
 import { money } from "@/lib/catalog/query";
 import { sofiaToday } from "@/lib/catalog/site-fields";
 import { showDay } from "../dates";
@@ -41,6 +41,7 @@ async function staffOr(permission: Permission, where: string): Promise<StaffCont
 
 /** след промяна, която излиза на сайта: публичните страници и панелът се зареждат наново */
 function refreshSite() {
+  catalog.refresh();
   revalidatePath("/", "layout");
 }
 

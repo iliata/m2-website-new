@@ -242,6 +242,34 @@ async function flowPhone(browser: Browser) {
   await ctx.close();
 }
 
+/** Нова статия: черновата я няма на сайта; след „Публикувай“ е в блога и на своя адрес при първото отваряне */
+async function flowPost(browser: Browser, stamp: string) {
+  const title = `Проверка на публикуването ${stamp}`;
+  const slug = `proverka-${stamp.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`.slice(0, 60).replace(/-+$/, "");
+  const list = (page: Page) => page.locator("main").innerText();
+  const ctx = await ctxFor(browser, "editor", 1440);
+  const page = await pageFor(ctx);
+  const done = watchErrors(page, "нова статия");
+  await open(page, `${base}/admin/sadarzhanie/blog/nova`);
+  const form = page.locator("form.ad-doc-form");
+  await form.getByLabel("Заглавие", { exact: true }).first().fill(title);
+  await form.getByLabel("Адрес", { exact: true }).fill(slug);
+  await form.getByLabel("Увод", { exact: true }).fill("Измислен текст за проверката.");
+  await form.getByLabel("Текст", { exact: true }).fill("<p>Измислен текст за проверката на публикуването.</p>");
+  const saved = await submit(page, "draft");
+  check("статия: черновата е запазена", saved.includes("Черновата е запазена"), saved);
+  check("статия: черновата я няма в блога", !(await publicText(browser, "/blog", 1440, list)).includes(title));
+  const draftStatus = await publicText(browser, `/blog/${slug}`, 1440, async (p) => String((await p.request.get(`${base}/blog/${slug}`)).status()));
+  check("статия: адресът на черновата дава 404", draftStatus === "404", draftStatus);
+  const pub = await submit(page, "publish");
+  check("статия: публикувана", pub.includes("Публикувано"), pub);
+  for (const w of WIDTHS) check(`статия: в блога веднага след публикуването на ${w}`, (await publicText(browser, "/blog", w, list)).includes(title));
+  const own = await publicText(browser, `/blog/${slug}`, 390, (p) => p.locator("h1").first().innerText());
+  check("статия: отваря се на своя адрес", own.includes(title), own);
+  done();
+  await ctx.close();
+}
+
 async function flowHours(browser: Browser, stamp: string) {
   const day = nextWednesday();
   const clock = new Date(sofiaIso(day, "12:00"));
@@ -331,6 +359,7 @@ async function main() {
     await flowFaq(browser, stamp);
     await flowHours(browser, stamp);
     await flowPhone(browser);
+    await flowPost(browser, stamp);
     await checks(browser);
   } finally {
     await browser.close();

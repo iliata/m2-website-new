@@ -22,7 +22,7 @@ interface FileState {
 
 export function createContentReader(file: () => string = contentDataFile) {
   let state: FileState | null = null;
-  return async function read(): Promise<PublishedContent> {
+  async function read(): Promise<PublishedContent> {
     // в продукционна версия файлът се проверява най-много веднъж на 2 s; при разработка всеки път
     const now = Date.now();
     if (state && process.env.NODE_ENV === "production" && now - state.checkedAt < 2000) return state.data;
@@ -42,10 +42,23 @@ export function createContentReader(file: () => string = contentDataFile) {
     }
     state = { mtime, data, checkedAt: now };
     return data;
+  }
+  /** следващото четене гледа файла веднага (след „Публикувай“), без да чака 2-те секунди */
+  read.reset = () => {
+    if (state) state.checkedAt = 0;
   };
+  return read;
 }
 
 const readPublished = createContentReader();
+
+/**
+ * Вика се от панела веднага след „Публикувай“, преди страниците да се построят наново: иначе в продукционна
+ * версия новата страница може да се построи от данни на до 2 секунди и да остане така.
+ */
+export function resetContentCache() {
+  readPublished.reset();
+}
 
 /** Черновите за прегледа в панела: само за текущата заявка */
 const previewSlot = cache((): { docs: Record<string, unknown> | null } => ({ docs: null }));
