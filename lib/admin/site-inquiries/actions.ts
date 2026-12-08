@@ -1,6 +1,6 @@
 "use server";
 /**
- * Сървърните действия за запитванията: ръчна смяна на статуса, „Поеми“ и смяна на отговорника. Правото се
+ * Сървърните действия за запитванията: ръчна смяна на статуса, „Поеми“, смяна на отговорника и вътрешна бележка. Правото се
  * проверява на сървъра (`inquiries.work`: собственик и продажби), не само със скрит бутон; отказът влиза в журнала
  * (guard.ts). Действие за изтриване няма.
  */
@@ -9,7 +9,7 @@ import { notFound, redirect } from "next/navigation";
 import { agentAdminText, siteStatusLabel } from "@/content/admin-agent";
 import { inquiryStoreOrNull } from "@/lib/inquiries/agent-runtime";
 import { checkStaff } from "../guard";
-import { assignSiteInquiry, changeSiteStatus } from "./change";
+import { addSiteNote, assignSiteInquiry, changeSiteStatus } from "./change";
 import type { SiteActionState } from "./action-state";
 
 const e = agentAdminText.errors;
@@ -82,4 +82,28 @@ export async function claimSiteInquiry(_prev: SiteActionState, form: FormData): 
 /** Дава запитването на друг служител или маха отговорника */
 export async function changeSiteInquiryAssignee(_prev: SiteActionState, form: FormData): Promise<SiteActionState> {
   return assign(form, false, "site-inquiry.assign");
+}
+
+/** Вътрешна бележка по запитването: само за панела; в журнала влиза без текста */
+export async function addSiteInquiryNote(_prev: SiteActionState, form: FormData): Promise<SiteActionState> {
+  const c = await checkStaff("inquiries.work", "site-inquiry.note");
+  if (!c.ok) {
+    if (c.reason === "disabled") notFound();
+    if (c.reason === "anonymous") redirect("/admin/vhod");
+    return fail(e.forbidden);
+  }
+  const inquiries = inquiryStoreOrNull();
+  if (!inquiries) return fail(e.unavailable);
+  let outcome;
+  try {
+    outcome = await addSiteNote({ user: c.ctx.user, inquiries, audit: c.ctx.store.audit }, { id: str(form, "id"), text: str(form, "text") });
+  } catch {
+    return fail(e.generic);
+  }
+  if (!outcome.ok) {
+    if (outcome.reason === "not_found") return fail(e.notFound);
+    return fail("", { note: outcome.reason === "empty" ? e.noteEmpty : e.noteTooLong });
+  }
+  revalidatePath("/admin", "layout");
+  return { status: "ok", message: e.noteSaved, at: Date.now() };
 }

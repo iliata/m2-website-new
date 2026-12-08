@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import { CustomerText } from "@/components/admin/CustomerText";
 import { Denied } from "@/components/admin/Denied";
+import { SiteNoteForm } from "@/components/admin/SiteNoteForm";
 import { SiteAssigneeForm, SiteClaimButton } from "@/components/admin/SiteOwnerForms";
 import { SiteStatusBadge } from "@/components/admin/SiteStatusBadge";
 import { SiteStatusForm } from "@/components/admin/SiteStatusForm";
@@ -243,6 +244,23 @@ export default async function SiteInquiryPage({ params }: { params: Promise<{ id
             <dt>{d.id}</dt>
             <dd className="ad-code ad-small">{inq.id}</dd>
           </dl>
+
+          <h2 className="ad-h2" id="sh-notes">{d.notes}</h2>
+          <p className="ad-hint">{d.notesLead}</p>
+          {(inq.notes ?? []).length === 0 ? (
+            <p className="ad-muted" data-notes-empty>{d.noNotes}</p>
+          ) : (
+            <ol className="ad-notes" data-notes aria-labelledby="sh-notes">
+              {/* най-новите първи; текстът е само текст (React го екранира), без връзки и без HTML */}
+              {[...(inq.notes ?? [])].reverse().map((note) => (
+                <li key={note.id} data-note>
+                  <span className="ad-note-text">{note.text}</span>
+                  <span className="ad-note-meta">{d.noteBy(staffName(note.authorId), showTime(note.at))}</span>
+                </li>
+              ))}
+            </ol>
+          )}
+          {canWork && <SiteNoteForm inquiryId={inq.id} />}
 
           <h2 className="ad-h2">{d.history}</h2>
           <ol className="ad-history" data-status-history>

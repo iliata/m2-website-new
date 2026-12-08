@@ -1098,6 +1098,12 @@ a.ad-stat:hover {
   align-self: flex-start;
 }
 
+/* текстът на вътрешна бележка: новите редове се пазят със стил, не с HTML */
+.ad-note-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .ad-notes,
 .ad-history {
   display: flex;

@@ -390,12 +390,49 @@ describe("ограничението и грешките", () => {
       getById: () => Promise.reject(new Error("x")),
       list: () => Promise.reject(new Error("EACCES: D:\\secret\\path\\inquiries.json")),
       updateStatus: () => Promise.reject(new Error("x")),
+      addNote: () => Promise.reject(new Error("x")),
       assign: () => Promise.reject(new Error("x")),
       adminList: () => Promise.reject(new Error("x")),
     };
     const { deps } = setup({ store: broken });
     const r = await send(deps, { target: agentInquiriesPath });
     expect([r.status, r.json]).toEqual([500, { error: "internal" }]);
+  });
+});
+
+describe("вътрешните бележки и полетата на панела никога не стигат до агента", () => {
+  const SECRET = "вътрешна бележка: клиентът иска отстъпка, да се обади Тест Служител";
+
+  it("списъкът и отговорът на смяната на статус не съдържат бележките, автора им, отговорника и удобното време", async () => {
+    const { store, deps } = setup();
+    await store.create({ ...sample(1), source: "callback", preferredTime: "evening" });
+    const id = sample(1).id;
+    const before = await store.getById(id);
+    const noted = await store.addNote(id, { authorId: "u-sales", text: SECRET });
+    await store.addNote(id, { authorId: "u-owner", text: "втора бележка с номер 0885 000 009" });
+    await store.assign(id, "u-sales", { actor: "admin:u-owner" });
+    expect(noted.ok && noted.inquiry.notes).toHaveLength(1);
+    // бележката не мести версията за агента: той не тегли записа наново заради нея
+    const after = await store.getById(id);
+    expect([after?.rev, after?.updatedAt]).toEqual([before?.rev, before?.updatedAt]);
+    expect(after?.notes?.map((n) => [n.authorId, n.text])).toEqual([["u-sales", SECRET], ["u-owner", "втора бележка с номер 0885 000 009"]]);
+
+    const list = await send(deps, { target: agentInquiriesPath });
+    const changed = await setStatus(deps, 1, { status: "seen" });
+    expect([list.status, changed.status]).toEqual([200, 200]);
+    for (const r of [list, changed]) {
+      const text = JSON.stringify(r.json);
+      const keys = keysOf(r.json);
+      for (const hidden of ["notes", "note", "authorId", "assigneeId", "assignmentHistory", "preferredTime"]) expect(keys).not.toContain(hidden);
+      for (const leaked of ["вътрешна бележка", "отстъпка", "Тест Служител", "втора бележка", "0885 000 009", "u-sales", "u-owner", "evening"]) expect(text).not.toContain(leaked);
+    }
+    // записът в хранилището ги пази: скрити са само за агента
+    expect((await store.getById(id))?.notes).toHaveLength(2);
+  });
+
+  it("бележка към запитване, което го няма: нищо не се пише", async () => {
+    const { store } = setup();
+    expect(await store.addNote("00000000-0000-4000-8000-000000000099", { authorId: "u-sales", text: "x" })).toEqual({ ok: false, reason: "not_found" });
   });
 });
 

@@ -38,7 +38,7 @@ process.env.INQUIRY_LOCAL_STORE = inquiryFile;
 
 const { createLocalStore } = await import("../store/local");
 const { createLocalInquiryStore } = await import("@/lib/inquiries/local-store");
-const { changeSiteInquiryStatus, claimSiteInquiry, changeSiteInquiryAssignee } = await import("./actions");
+const { changeSiteInquiryStatus, claimSiteInquiry, changeSiteInquiryAssignee, addSiteInquiryNote } = await import("./actions");
 const { siteIdle } = await import("./action-state");
 const { changeSiteStatus, assignSiteInquiry, adminActor } = await import("./change");
 const { DEV_COOKIE } = await import("../auth/dev");
@@ -184,8 +184,64 @@ describe("ръчна смяна на статуса от панела", () => {
     expect(toAgentInquiry(page.items[0]).statusHistory.at(-1)).toMatchObject({ status: "seen", actor: adminActor(owner) });
   });
 
-  it("действие за изтриване няма: модулът изнася само статуса, „Поеми“ и отговорника", async () => {
-    expect(Object.keys(await import("./actions")).sort()).toEqual(["changeSiteInquiryAssignee", "changeSiteInquiryStatus", "claimSiteInquiry"]);
+  it("действие за изтриване няма: модулът изнася само статуса, „Поеми“, отговорника и бележката", async () => {
+    expect(Object.keys(await import("./actions")).sort()).toEqual(["addSiteInquiryNote", "changeSiteInquiryAssignee", "changeSiteInquiryStatus", "claimSiteInquiry"]);
+  });
+});
+
+describe("вътрешни бележки", () => {
+  const note = (text: string, id = ID) => addSiteInquiryNote(siteIdle, form({ id, text }));
+  const TEXT = "Обадих се, не вдигна.\nДа се потърси пак утре на 0885 000 001.";
+
+  it("продажбите добавят бележка: с автор и час, а статусът и версията за агента не се пипат", async () => {
+    const before = await get();
+    as("u-sales");
+    expect(await note(`  ${TEXT}  `)).toMatchObject({ status: "ok", message: "Бележката е добавена" });
+    as("u-owner");
+    expect(await note("Втора бележка")).toMatchObject({ status: "ok" });
+    const saved = await get();
+    expect(saved.notes?.map((n) => [n.authorId, n.text])).toEqual([["u-sales", TEXT], ["u-owner", "Втора бележка"]]);
+    expect(saved.notes?.every((n) => /^[0-9a-f-]{36}$/.test(n.id) && !Number.isNaN(Date.parse(n.at)))).toBe(true);
+    expect([saved.status, saved.rev, saved.updatedAt, saved.number]).toEqual([before.status, before.rev, before.updatedAt, before.number]);
+  });
+
+  it("в журнала влиза кой и кога е добавил бележка, но не и текстът ѝ", async () => {
+    as("u-sales");
+    await note(TEXT);
+    const saved = await get();
+    const log = await audits();
+    expect(log).toHaveLength(1);
+    expect(log[0]).toMatchObject({ actorKind: "staff", actorId: "u-sales", action: "update", entity: "site_inquiry", entityId: ID, before: { notes: 0 }, after: { notes: 1, noteId: saved.notes![0].id }, meta: { actor: "admin:u-sales", op: "note" } });
+    expect(Date.parse(log[0].at)).not.toBeNaN();
+    expect(JSON.stringify(log[0])).not.toMatch(/Обадих|не вдигна|885 000 001|Клиент|primer\.test/);
+  });
+
+  it("бележките не стигат до агента: нито в изгледа му, нито в тегленето", async () => {
+    const cursor = (await inquiries.list()).cursor;
+    as("u-sales");
+    await note(TEXT);
+    // агентът не тегли записа наново заради бележка
+    expect((await inquiries.list({ cursor })).items).toHaveLength(0);
+    const view = toAgentInquiry(await get());
+    expect(Object.keys(view)).not.toContain("notes");
+    expect(JSON.stringify(view)).not.toMatch(/notes|authorId|Обадих|не вдигна|u-sales/);
+  });
+
+  it("празна и твърде дълга бележка: грешка до полето, нищо не се пише", async () => {
+    as("u-sales");
+    expect(await note("   \n ")).toMatchObject({ status: "error", errors: { note: "Напишете бележката." } });
+    expect(await note("а".repeat(2001))).toMatchObject({ status: "error", errors: { note: "Бележката е твърде дълга. Съкратете я до 2000 знака." } });
+    expect(await note("а".repeat(2000))).toMatchObject({ status: "ok" });
+    expect((await get()).notes).toHaveLength(1);
+    expect(await note("x", "00000000-0000-4000-8000-000000000077")).toMatchObject({ status: "error", message: "Запитването го няма." });
+  });
+
+  it("роля без право не добавя бележка; отказът е в журнала", async () => {
+    as("u-editor");
+    expect(await note(TEXT)).toMatchObject({ status: "error", message: "Нямате право на това действие." });
+    expect((await get()).notes ?? []).toHaveLength(0);
+    const denied = (await admin.audit.list({})).rows.filter((r) => r.action === "deny");
+    expect(denied[0]).toMatchObject({ action: "deny", actorId: "u-editor", entityId: "inquiries.work" });
   });
 });
 

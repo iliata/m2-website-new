@@ -5,7 +5,7 @@
  * статуса и редът в историята в една транзакция).
  */
 import type { AdminInquiryList, AdminInquiryQuery } from "./admin-list";
-import type { Inquiry, InquiryActor, InquiryStatus, InquiryStatusEntry } from "./types";
+import type { Inquiry, InquiryActor, InquiryNote, InquiryStatus, InquiryStatusEntry } from "./types";
 
 /** Новият запис, преди хранилището да му даде `rev` и номер за клиента (`number`) */
 export type NewInquiry = Omit<Inquiry, "rev" | "number">;
@@ -58,6 +58,11 @@ export type AssignResult =
   /** „Поеми“, но друг вече го е взел */
   | { ok: false; reason: "taken"; assigneeId: string; inquiry: Inquiry };
 
+/** най-дългата вътрешна бележка */
+export const NOTE_MAX = 2000;
+
+export type NoteResult = { ok: true; inquiry: Inquiry; note: InquiryNote } | { ok: false; reason: "not_found" };
+
 export interface InquiryStore {
   /** "local" (файл на диска) или името на базата */
   kind: string;
@@ -76,6 +81,11 @@ export interface InquiryStore {
    * Не мести `rev` и `updatedAt`: агентът не вижда отговорника и не трябва да тегли записа наново заради него.
    */
   assign(id: string, assigneeId: string | null, update: AssignUpdate): Promise<AssignResult>;
+  /**
+   * Добавя вътрешна бележка на служител (само за панела). Както отговорника, не мести `rev` и `updatedAt`: агентът
+   * не вижда бележките и не трябва да тегли записа наново заради тях. Бележките само се добавят.
+   */
+  addNote(id: string, note: { authorId: string; text: string }): Promise<NoteResult>;
   /** списъкът за панела: филтри, търсене, най-новите първи, по страници (admin-list.ts) */
   adminList(query: AdminInquiryQuery): Promise<AdminInquiryList>;
 }

@@ -174,6 +174,13 @@ export const agentAdminText = {
       late: (when: string, due: string) => `Реагирано след срока, в ${when} (срокът беше ${due})`,
     },
     targetNote: (hours: number) => `Срокът е ${span(hours)} от получаването; събота и неделя не се броят. Временен е и чака потвърждение от М2.`,
+    notes: "Вътрешни бележки",
+    notesLead: "Виждат се само в панела. Клиентът и агентът „Сийка“ не ги получават.",
+    noNotes: "Още няма бележки.",
+    noteLabel: "Нова бележка",
+    noteHint: "До 2000 знака. Бележките не се редактират и не се трият.",
+    noteSave: "Добави бележката",
+    noteBy: (who: string, when: string) => `${who} · ${when}`,
     history: "История",
     historyAssign: {
       claimed: (who: string) => `${who} пое запитването`,
@@ -207,6 +214,9 @@ export const agentAdminText = {
     taken: (who: string) => `Запитването вече е поето от ${who}.`,
     someoneElse: "друг служител",
     sameAssignee: "Отговорникът вече е този.",
+    noteEmpty: "Напишете бележката.",
+    noteTooLong: "Бележката е твърде дълга. Съкратете я до 2000 знака.",
+    noteSaved: "Бележката е добавена",
   },
 
   status: {

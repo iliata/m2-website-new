@@ -8,8 +8,8 @@
  */
 import { offerNumberPattern, offerStatuses } from "@/lib/inquiries/agent-http";
 import { isInquiryStatus } from "@/lib/inquiries/admin-list";
-import type { InquiryStore } from "@/lib/inquiries/store";
-import type { Inquiry, InquiryActor, InquiryStatus } from "@/lib/inquiries/types";
+import { NOTE_MAX, type InquiryStore } from "@/lib/inquiries/store";
+import type { Inquiry, InquiryActor, InquiryNote, InquiryStatus } from "@/lib/inquiries/types";
 import { can } from "../permissions";
 import type { AuditRepository, StaffRepository } from "../store/types";
 import type { StaffUser } from "../types";
@@ -108,4 +108,38 @@ export async function assignSiteInquiry(
     meta: { actor: adminActor(deps.user), role: deps.user.role, op: input.claim ? "claim" : "assign" },
   });
   return { ok: true, changed: true, inquiry: result.inquiry };
+}
+
+/* ───────────────────────── Вътрешни бележки ───────────────────────── */
+
+export interface SiteNoteInput {
+  id: string;
+  text: string;
+}
+
+export type SiteNoteOutcome = { ok: true; inquiry: Inquiry; note: InquiryNote } | { ok: false; reason: "not_found" | "empty" | "too_long" };
+
+/**
+ * Вътрешна бележка по запитване: само за панела, с автор и час. В журнала влиза, че служителят е добавил бележка
+ * (кой, кога, към кое запитване и номерът на бележката), но НЕ и текстът ѝ: в него може да има лични данни на
+ * клиента. Агентът и клиентът никога не получават бележките (agent-view.ts, customer-copy.ts).
+ */
+export async function addSiteNote(deps: { user: StaffUser; inquiries: InquiryStore; audit: AuditRepository }, input: SiteNoteInput): Promise<SiteNoteOutcome> {
+  if (!uuid.test(input.id)) return { ok: false, reason: "not_found" };
+  const text = input.text.replace(/\r\n/g, "\n").trim();
+  if (!text) return { ok: false, reason: "empty" };
+  if (text.length > NOTE_MAX) return { ok: false, reason: "too_long" };
+  const result = await deps.inquiries.addNote(input.id, { authorId: deps.user.id, text });
+  if (!result.ok) return { ok: false, reason: "not_found" };
+  await deps.audit.record({
+    actorKind: "staff",
+    actorId: deps.user.id,
+    action: "update",
+    entity: "site_inquiry",
+    entityId: result.inquiry.id,
+    before: { notes: (result.inquiry.notes?.length ?? 1) - 1 },
+    after: { notes: result.inquiry.notes?.length ?? 1, noteId: result.note.id },
+    meta: { actor: adminActor(deps.user), role: deps.user.role, op: "note" },
+  });
+  return result;
 }

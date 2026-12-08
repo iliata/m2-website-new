@@ -13,8 +13,8 @@ import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { filterAdminInquiries } from "./admin-list";
 import { issueInquiryNumber, noteInquiryNumber, type NumberCounters } from "./number";
-import { applyAssign, applyStatus, clampLimit, decodeCursor, encodeCursor, type AssignResult, type CreateResult, type InquiryStore, type StatusResult } from "./store";
-import type { Inquiry } from "./types";
+import { applyAssign, applyStatus, clampLimit, decodeCursor, encodeCursor, type AssignResult, type CreateResult, type InquiryStore, type NoteResult, type StatusResult } from "./store";
+import type { Inquiry, InquiryNote } from "./types";
 
 interface LocalInquiryData {
   format: 1;
@@ -156,6 +156,18 @@ export function createLocalInquiryStore(file: string = defaultInquiryFile(), clo
         // без нов `rev`: отговорникът е вътрешен за панела
         data.inquiries[index] = result.next;
         return { out: { ok: true, changed: true, inquiry: result.next }, write: true };
+      }),
+
+    addNote: (id, input) =>
+      mutate<NoteResult>((data) => {
+        const index = data.inquiries.findIndex((i) => i.id === id);
+        if (index < 0) return { out: { ok: false, reason: "not_found" }, write: false };
+        const current = data.inquiries[index];
+        const note: InquiryNote = { id: randomUUID(), at: clock().toISOString(), authorId: input.authorId, text: input.text };
+        // без нов `rev`: бележките са вътрешни за панела
+        const saved: Inquiry = { ...current, notes: [...(current.notes ?? []), note] };
+        data.inquiries[index] = saved;
+        return { out: { ok: true, inquiry: saved, note }, write: true };
       }),
 
     updateStatus: (id, to, update) =>

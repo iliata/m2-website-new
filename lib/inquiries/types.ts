@@ -126,6 +126,21 @@ export interface InquiryAssignmentEntry {
   actor: InquiryActor;
 }
 
+/**
+ * Вътрешна бележка на служител по запитването. Вижда се САМО в панела: не се подава на агента (agent-view.ts) и не
+ * влиза в копието до клиента. Бележките само се добавят: не се редактират и не се трият.
+ */
+export interface InquiryNote {
+  /** UUID v4, дава го хранилището */
+  id: string;
+  /** ISO, UTC */
+  at: string;
+  /** id на служителя, който я е написал */
+  authorId: string;
+  /** до 2000 знака; показва се само като текст */
+  text: string;
+}
+
 export interface InquiryAgentRefs {
   /** номерът на офертата в Bizzio, щом агентът я създаде */
   bizzioOfferNumber?: string;
@@ -174,5 +189,7 @@ export interface Inquiry {
   assigneeId?: string | null;
   /** историята на отговорника: само се добавя */
   assignmentHistory?: InquiryAssignmentEntry[];
+  /** вътрешните бележки на служителите: само за панела, никога към агента или клиента */
+  notes?: InquiryNote[];
   idempotencyKey: string;
 }
