@@ -240,3 +240,88 @@ describe("captureInquiry: повторно изпращане", () => {
     expect(await count()).toBe(2);
   });
 });
+
+describe("„Обадете ми се“: кратката заявка за обаждане", () => {
+  const callback = {
+    source: "callback",
+    name: "Тест Обаждане",
+    phone: "0885 000 007",
+    preferredTime: "afternoon",
+    products: [{ name: "име от браузъра", code: "TEST-FLOOR-001", href: "/podove/laminat/test" }],
+    consent: true,
+    page: "/podove/laminat/test",
+    website: "",
+    idempotencyKey: "key-callback-0000001",
+  };
+
+  it("прави едно запитване с източник callback, свой номер, удобното време и продукта от каталога", async () => {
+    const { deps, count } = setup();
+    const r = await captureInquiry(callback, ctx, deps);
+    if (r.kind !== "created") throw new Error(r.kind);
+    expect(r.inquiry).toMatchObject({
+      source: "callback",
+      number: "Z-2026-000001",
+      preferredTime: "afternoon",
+      customer: { name: "Тест Обаждане", phone: "+359885000007", email: "", preferredContact: "phone" },
+      items: [{ productCode: "TEST-FLOOR-001", name: "Тестов ламинат Дъб", verified: true }],
+      status: "new",
+      message: "",
+    });
+    expect(await count()).toBe(1);
+    // второ натискане със същия ключ: същото запитване и същият номер
+    const again = await captureInquiry(callback, ctx, deps);
+    expect(again).toMatchObject({ kind: "duplicate", inquiry: { number: "Z-2026-000001" } });
+    expect(await count()).toBe(1);
+  });
+
+  it("от „Контакти“: без продукт и без удобно време", async () => {
+    const { deps } = setup();
+    const r = await captureInquiry({ source: "callback", name: "Тест Контакти", phone: "0885000008", consent: true, page: "/kontakti" }, ctx, deps);
+    if (r.kind !== "created") throw new Error(r.kind);
+    expect(r.inquiry.source).toBe("callback");
+    expect(r.inquiry.items).toEqual([]);
+    expect(r.inquiry.preferredTime).toBeUndefined();
+    expect(r.inquiry.sourcePage).toBe("/kontakti");
+  });
+
+  it("име и телефон са задължителни; съгласието също", async () => {
+    const { deps, count } = setup();
+    expect(await captureInquiry({ source: "callback", consent: true }, ctx, deps)).toEqual({ kind: "invalid", fields: { name: "required", phone: "required" } });
+    // имейлът не замества телефона
+    expect(await captureInquiry({ source: "callback", name: "Тест", email: "test@primer.test", consent: true }, ctx, deps)).toEqual({ kind: "invalid", fields: { phone: "required" } });
+    expect(await captureInquiry({ ...callback, consent: false }, ctx, deps)).toEqual({ kind: "invalid", fields: { consent: "required" } });
+    expect(await captureInquiry({ ...callback, phone: "обадете ми се" }, ctx, deps)).toEqual({ kind: "invalid", fields: { phone: "invalid" } });
+    expect(await captureInquiry({ ...callback, preferredTime: "в полунощ" }, ctx, deps)).toEqual({ kind: "invalid", fields: { preferredTime: "invalid" } });
+    expect(await count()).toBe(0);
+  });
+
+  it("чете само своите полета: имейл, съобщение, квадратура, картинки и втори продукт се пропускат; цени няма", async () => {
+    const { deps } = setup();
+    const r = await captureInquiry(
+      {
+        ...callback,
+        email: "НЕ-Е-ИМЕЙЛ",
+        message: "текст, който формата няма",
+        area: "абв",
+        pictures: ["не е картинка"],
+        price: 24.9,
+        products: [...callback.products, { name: "втори", code: "TEST-DOOR-003", price: "19,90" }],
+      },
+      ctx,
+      deps,
+    );
+    if (r.kind !== "created") throw new Error(r.kind);
+    expect(r.inquiry.customer.email).toBe("");
+    expect(r.inquiry.message).toBe("");
+    expect(r.inquiry.areaM2).toBeUndefined();
+    expect(r.inquiry.items).toHaveLength(1);
+    expect(JSON.stringify(r.inquiry)).not.toMatch(/price|24\.9|19,90/);
+  });
+
+  it("удобното време важи само за „Обадете ми се“", async () => {
+    const { deps } = setup();
+    const r = await captureInquiry({ ...bodies.product, preferredTime: "morning" }, ctx, deps);
+    if (r.kind !== "created") throw new Error(r.kind);
+    expect(r.inquiry.preferredTime).toBeUndefined();
+  });
+});

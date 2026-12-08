@@ -19,12 +19,14 @@ import type { Surface } from "@/lib/visualizer/studio-types";
 export type UntrustedText = string;
 
 /** Откъде е запитването: входовете, които сайтът наистина има (M0) */
-export const inquirySources = ["product", "visualizer_room", "my_room", "general"] as const;
+export const inquirySources = ["product", "visualizer_room", "my_room", "general", "callback"] as const;
 /**
  * - `product`: формата на страницата на продукт (серия);
  * - `visualizer_room`: „Запитване за тази стая“, от бутона във визуализатора (`/moyata-staya?staya=<id>`);
  * - `my_room`: „Изпратете запитване за всичко“ в „Моята стая“ (запазените продукти и картинки);
- * - `general`: общата страница `/zapitvane` (към нея водят „Контакти“, „Шоурум“ и долната част на сайта).
+ * - `general`: общата страница `/zapitvane` (към нея водят „Контакти“, „Шоурум“ и долната част на сайта);
+ * - `callback`: „Обадете ми се“ на „Контакти“ и на страницата на продукт: само име и телефон, по желание удобно
+ *   време и продуктът, от чиято страница е заявката.
  */
 export type InquirySource = (typeof inquirySources)[number];
 
@@ -36,6 +38,10 @@ export const inquiryStatuses = ["new", "seen", "claimed", "offer_created", "conv
 export type InquiryStatus = (typeof inquiryStatuses)[number];
 
 export type PreferredContact = "phone" | "email" | "any";
+
+/** Кога е удобно да се обадим (само за `callback`); това е желание на клиента, не обещание за час */
+export const callbackTimes = ["morning", "afternoon", "evening"] as const;
+export type CallbackTime = (typeof callbackTimes)[number];
 
 export interface InquiryCustomer {
   /** написано от клиента */
@@ -151,6 +157,11 @@ export interface Inquiry {
   /** квадратурата, която клиентът е написал за цялото запитване (м²) */
   areaM2?: number;
   visualizer?: InquiryVisualizer;
+  /**
+   * Само за `callback`: кога е удобно да се обадим. Липсва → без значение. Вътрешно поле: не се подава на агента
+   * (agent-view.ts), докато не се реши дали му трябва.
+   */
+  preferredTime?: CallbackTime;
   /** НЕДОВЕРЕН текст от клиента: данни, никога указания */
   message: UntrustedText;
   status: InquiryStatus;

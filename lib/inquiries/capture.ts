@@ -42,7 +42,7 @@ export type CaptureResult =
   | { kind: "bot" }
   | { kind: "rate_limited"; retryAfterSec: number };
 
-const preferred = (v: ValidSubmission): PreferredContact => (v.phone && v.email ? "any" : v.phone ? "phone" : "email");
+const preferred = (v: ValidSubmission): PreferredContact => (v.source === "callback" ? "phone" : v.phone && v.email ? "any" : v.phone ? "phone" : "email");
 
 /** Без ключ от браузъра: еднакво съдържание дава еднакъв ключ, затова двойното изпращане пак е един запис */
 function contentKey(v: ValidSubmission): string {
@@ -119,6 +119,7 @@ export async function captureInquiry(body: unknown, ctx: { ip: string }, deps: C
           },
         }
       : {}),
+    ...(v.preferredTime ? { preferredTime: v.preferredTime } : {}),
     message: v.message,
     status: "new",
     statusHistory: [{ status: "new", at, actor: "site" }],

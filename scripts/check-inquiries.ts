@@ -1,6 +1,7 @@
 /**
  * Проверка на формите за запитване в браузър (.scratch/agent-integration/spec.md, M1): всеки вход прави точно един
- * запис с верния източник, на 1440 и на 390 px. Гледа и състоянията (празно, грешка по поле, изпращане, прието),
+ * запис с верния източник и свой номер (Z-ГГГГ-000123), на 1440 и на 390 px. Тук е и „Обадете ми се“ (на „Контакти“ и
+ * на страницата на продукт). Гледа и състоянията (празно, грешка по поле, изпращане, прието),
  * работата само с клавиатура и че страницата не става по-широка от екрана. Скрийншотите са в
  * `screenshots/inquiries/`.
  *
@@ -28,6 +29,9 @@ const JPEG =
   "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=";
 
 const results: [string, boolean][] = [];
+/** номерата, показани на екрана след изпращане: всеки трябва да е различен */
+const shown: string[] = [];
+const numberPattern = /^Z-\d{4}-\d{6,}$/;
 const check = (label: string, ok: boolean) => {
   results.push([label, ok]);
   console.log(`${ok ? "✓" : "✗"} ${label}`);
@@ -66,10 +70,17 @@ async function main() {
         extraHTTPHeaders: { "x-forwarded-for": `${run}.${10 + index}` },
       });
       const page = await context.newPage();
-      const form = page.locator("form[data-bar-hide]").filter({ has: page.locator('input[name="consent"]') });
+      const form = page.locator("form[data-bar-hide]:not([data-callback-form])").filter({ has: page.locator('input[name="consent"]') });
       const alert = form.locator('[role="alert"]');
       const noOverflow = async () => ((await page.evaluate("document.documentElement.scrollWidth")) as number) <= width;
       const shot = (name: string) => form.screenshot({ path: path.join(shots, `${tag}-${name}.png`) });
+      /** номерът на екрана е във вид Z-ГГГГ-000123 и е този на последния запис; до него стои срокът за отговор */
+      const numberShown = async (label: string, scope = form) => {
+        const text = ((await scope.locator("[data-inquiry-number]").first().textContent().catch(() => null)) ?? "").trim();
+        const around = await scope.innerText().catch(() => "");
+        shown.push(text);
+        check(`${tag} ${label}: след изпращане се вижда номерът (${text || "няма"}) и срокът „до един работен ден“`, numberPattern.test(text) && text === records().at(-1)?.number && around.includes("Запишете си номера") && around.includes("до един работен ден"));
+      };
       const open = async (url: string) => {
         await page.goto(`${base}${url}`, { waitUntil: "networkidle" });
         await form.scrollIntoViewIfNeeded();
@@ -136,13 +147,14 @@ async function main() {
       check(`${tag} обща: само с клавиатура (Tab стига до отметката и до бутона)`, onConsent && onSubmit);
       check(`${tag} обща: точно един запис, източник general, телефонът е нормализиран`, records().length === before + 1 && general?.source === "general" && general.customer.phone === "+359885000001" && general.consent.given === true && general.areaM2 === 24.5);
       check(`${tag} обща: прието („Демо“, защото няма ключове)`, (await alert.innerText()).includes("Демо"));
+      await numberShown("обща");
       await shot("general-5-done");
 
       // втори път със същата форма: същият ключ, няма втори запис
       before = records().length;
       await form.locator('button[type="submit"]').click();
       await page.waitForTimeout(800);
-      check(`${tag} обща: второ натискане на същата форма не прави втори запис`, records().length === before);
+      check(`${tag} обща: второ натискане на същата форма не прави втори запис и номерът е същият`, records().length === before && ((await form.locator("[data-inquiry-number]").first().textContent()) ?? "").trim() === general?.number);
 
       /* ── продукт ── */
       await open(productPath);
@@ -159,7 +171,74 @@ async function main() {
         `${tag} продукт: един запис, източник product, кодът е от каталога (${floor.code})`,
         records().length === before + 1 && product?.source === "product" && product.items.length === 1 && product.items[0].productCode === floor.code && product.items[0].verified && product.customer.preferredContact === "email",
       );
+      await numberShown("продукт");
       await shot("product-2-done");
+
+      /* ── „Обадете ми се“ на страницата на продукт: затворено, докато не го поискат ── */
+      {
+        const box = page.locator("[data-callback]");
+        const cb = box.locator("form[data-callback-form]");
+        check(`${tag} обаждане (продукт): формата е затворена в началото`, !(await cb.isVisible()));
+        await box.locator("summary").click();
+        await cb.waitFor();
+        before = records().length;
+        await cb.locator('button[type="submit"]').click();
+        await cb.locator('[role="alert"]').waitFor();
+        check(
+          `${tag} обаждане (продукт): празна форма → грешки под името, телефона и съгласието, без запис`,
+          (await cb.getByText("Напишете името си").count()) === 1 && (await cb.getByText("Оставете телефон, на който").count()) === 1 && (await cb.locator('input[name="consent"]').getAttribute("aria-invalid")) === "true" && records().length === before,
+        );
+        await cb.locator('input[name="name"]').fill("Тест Обаждане");
+        await cb.locator('input[name="phone"]').fill("0885 000 005");
+        await cb.locator('select[name="preferredTime"]').selectOption("afternoon");
+        await cb.locator('input[name="consent"]').check();
+        await box.screenshot({ path: path.join(shots, `${tag}-callback-product-1-filled.png`) });
+        check(`${tag} обаждане (продукт): страницата не е по-широка от екрана`, await noOverflow());
+        await cb.locator('button[type="submit"]').click();
+        const done = box.locator("[data-callback-done]");
+        await done.waitFor();
+        const rec = records().at(-1);
+        check(
+          `${tag} обаждане (продукт): един запис, източник callback, продуктът е от каталога (${floor.code}), удобното време е записано`,
+          records().length === before + 1 && rec?.source === "callback" && rec.items.length === 1 && rec.items[0].productCode === floor.code && rec.items[0].verified && rec.preferredTime === "afternoon" && rec.customer.phone === "+359885000005" && rec.customer.email === "",
+        );
+        await numberShown("обаждане (продукт)", done);
+        await box.screenshot({ path: path.join(shots, `${tag}-callback-product-2-done.png`) });
+      }
+
+      /* ── „Обадете ми се“ на „Контакти“ ── */
+      {
+        await page.goto(`${base}/kontakti`, { waitUntil: "networkidle" });
+        const box = page.locator("#obadete-mi-se");
+        const cb = box.locator("form[data-callback-form]");
+        await cb.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(900);
+        check(`${tag} обаждане (контакти): страницата не е по-широка от екрана`, await noOverflow());
+        await box.screenshot({ path: path.join(shots, `${tag}-callback-contacts-1-empty.png`) });
+        // само с клавиатура: име, телефон, удобно време (остава „Без значение“), отметка, бутон
+        await cb.locator('input[name="name"]').focus();
+        await page.keyboard.type("Тест Контакти");
+        await page.keyboard.press("Tab");
+        await page.keyboard.type("0885 000 006");
+        await page.keyboard.press("Tab");
+        const onTime = (await page.evaluate("document.activeElement?.getAttribute('name')")) === "preferredTime";
+        await page.keyboard.press("Tab");
+        const onConsent = (await page.evaluate("document.activeElement?.getAttribute('name')")) === "consent";
+        await page.keyboard.press("Space");
+        for (let i = 0; i < 4 && (await page.evaluate("document.activeElement?.getAttribute('type')")) !== "submit"; i++) await page.keyboard.press("Tab");
+        before = records().length;
+        await page.keyboard.press("Enter");
+        const done = box.locator("[data-callback-done]");
+        await done.waitFor();
+        const rec = records().at(-1);
+        check(`${tag} обаждане (контакти): само с клавиатура (Tab минава през удобното време и отметката)`, onTime && onConsent);
+        check(
+          `${tag} обаждане (контакти): един запис, източник callback, без продукт и без удобно време`,
+          records().length === before + 1 && rec?.source === "callback" && rec.items.length === 0 && rec.preferredTime === undefined && rec.sourcePage === "/kontakti" && rec.customer.name === "Тест Контакти",
+        );
+        await numberShown("обаждане (контакти)", done);
+        await box.screenshot({ path: path.join(shots, `${tag}-callback-contacts-2-done.png`) });
+      }
 
       /* ── „Моята стая“: запазен продукт и картинка от визуализатора (в браузъра) ── */
       const roomId = `mcheck${tag}abc`;
@@ -197,6 +276,7 @@ async function main() {
         `${tag} моята стая: един запис, източник my_room, запазеният продукт е намерен по id, чуждият телефон е приет`,
         records().length === before + 1 && all?.source === "my_room" && all.visualizer === undefined && all.items.some((i) => i.productCode === wall.code && i.verified) && all.customer.phone === "+442079460958",
       );
+      await numberShown("моята стая");
       await shot("my-room-done");
 
       /* ── стая от визуализатора: адресът, към който води бутонът „Запитване“ в него ── */
@@ -218,6 +298,7 @@ async function main() {
           room.visualizer.productCodesBySurface.wall?.[0] === wall.code &&
           room.visualizer.picturesAttached === 1,
       );
+      await numberShown("стая");
       await shot("room-2-done");
       await context.close();
     }
@@ -245,7 +326,7 @@ async function main() {
       await page.waitForURL(/\/moyata-staya\?staya=/, { timeout: 30_000 });
       await page.waitForLoadState("networkidle");
       const savedId = new URL(page.url()).searchParams.get("staya");
-      const form = page.locator("form[data-bar-hide]").filter({ has: page.locator('input[name="consent"]') });
+      const form = page.locator("form[data-bar-hide]:not([data-callback-form])").filter({ has: page.locator('input[name="consent"]') });
       await form.scrollIntoViewIfNeeded();
       await form.locator('input[name="phone"]').fill("0885 000 004");
       await form.locator('input[name="consent"]').check();
@@ -267,7 +348,7 @@ async function main() {
     const page = await limited.newPage();
     for (let i = 0; i < 10; i++) await limited.request.post(`${base}/api/zapitvane`, { data: { source: "general", website: "x" } });
     await page.goto(`${base}/zapitvane`, { waitUntil: "networkidle" });
-    const form = page.locator("form[data-bar-hide]").filter({ has: page.locator('input[name="consent"]') });
+    const form = page.locator("form[data-bar-hide]:not([data-callback-form])").filter({ has: page.locator('input[name="consent"]') });
     await form.locator('input[name="phone"]').fill("0885 000 003");
     await form.locator('input[name="consent"]').check();
     const before = records().length;
@@ -277,6 +358,9 @@ async function main() {
     await form.screenshot({ path: path.join(shots, "390-rate-limited.png") });
     await limited.close();
 
+    check(`номерата на екрана са различни за всяко запитване (${shown.length})`, shown.length === 12 && new Set(shown).size === shown.length);
+    const numbers = records().map((r) => r.number);
+    check("всеки запис има номер и няма два еднакви", numbers.every((n) => numberPattern.test(n)) && new Set(numbers).size === numbers.length);
     const raw = JSON.stringify(records());
     check("в записите няма цени и картинки", !/price|не се праща|data:image/i.test(raw));
   } finally {

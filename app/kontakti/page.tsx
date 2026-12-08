@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { CallbackForm } from "@/components/CallbackForm";
 import { ArrowIcon, PhoneIcon, PinIcon } from "@/components/icons";
 import { RevealRoot } from "@/components/home/FrontMotion";
 import { AwayBand, Faq, Lines } from "@/components/pages/PageBits";
 import { ShowroomHours } from "@/components/pages/ShowroomHours";
+import { callbackText } from "@/content/inquiry";
 import { contactsPage as t, showroomPage } from "@/content/pages";
 import { site } from "@/content/site";
 import { contactPlacesFrom, faqFor, hoursView, location, pageContent } from "@/lib/content";
@@ -95,6 +97,20 @@ export default async function ContactsPage() {
             </ul>
           </section>
         )}
+
+        {/* „Обадете ми се“: кратката заявка за обаждане (ADMIN_PLAN.md, решение 7) */}
+        <section className="wrap ct-callback" id="obadete-mi-se" aria-labelledby="ct-callback">
+          <div className="ct-callback-card" data-rv>
+            <div className="ct-callback-copy">
+              <p className="fx-label">{callbackText.section.label}</p>
+              <Lines id="ct-callback" lines={callbackText.section.title} />
+              <p className="fx-text">{callbackText.section.text}</p>
+            </div>
+            <div className="ct-callback-form">
+              <CallbackForm />
+            </div>
+          </div>
+        </section>
 
         <Faq items={faq} id="ct-faq" />
 

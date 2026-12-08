@@ -8,7 +8,7 @@ import { SiteAssigneeForm, SiteClaimButton } from "@/components/admin/SiteOwnerF
 import { SiteStatusBadge } from "@/components/admin/SiteStatusBadge";
 import { SiteStatusForm } from "@/components/admin/SiteStatusForm";
 import { surfaceLabelAdmin } from "@/content/admin";
-import { agentAdminText, siteSourceLabel, siteStatusLabel } from "@/content/admin-agent";
+import { agentAdminText, siteCallbackTimeLabel, siteSourceLabel, siteStatusLabel } from "@/content/admin-agent";
 import { showTime } from "@/lib/admin/dates";
 import { requirePage } from "@/lib/admin/guard";
 import { can } from "@/lib/admin/permissions";
@@ -97,6 +97,12 @@ export default async function SiteInquiryPage({ params }: { params: Promise<{ id
             <dd>{inq.customer.email ? <a href={`mailto:${inq.customer.email}`} className="ad-link">{inq.customer.email}</a> : <span className="ad-muted">{d.none}</span>}</dd>
             <dt>{d.preferred}</dt>
             <dd>{d.preferredLabel[inq.customer.preferredContact]}</dd>
+            {inq.source === "callback" && (
+              <>
+                <dt>{d.callbackTime}</dt>
+                <dd data-callback-time>{inq.preferredTime ? siteCallbackTimeLabel[inq.preferredTime] : d.callbackAnyTime}</dd>
+              </>
+            )}
             <dt>{d.source}</dt>
             <dd>
               {siteSourceLabel[inq.source]}

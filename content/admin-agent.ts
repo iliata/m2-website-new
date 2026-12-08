@@ -33,6 +33,14 @@ export const siteSourceLabel: Record<InquirySource, string> = {
   visualizer_room: "Стая от визуализатора",
   my_room: "Моята стая",
   general: "Обща форма",
+  callback: "Обадете ми се",
+};
+
+/** кога е удобно да се обадим (само за „Обадете ми се“) */
+export const siteCallbackTimeLabel: Record<string, string> = {
+  morning: "Сутрин, до 12 ч.",
+  afternoon: "Следобед, от 12 до 17 ч.",
+  evening: "След 17 ч.",
 };
 
 export const agentJobResultLabel: Record<AgentJobResult, string> = {
@@ -117,6 +125,8 @@ export const agentAdminText = {
     none: "Не е оставен",
     preferred: "Предпочита",
     preferredLabel: { phone: "по телефон", email: "по имейл", any: "без значение" } as Record<string, string>,
+    callbackTime: "Удобно време за обаждане",
+    callbackAnyTime: "Без значение",
     source: "Откъде е изпратено",
     received: "Получено",
     pro: "От раздела „За професионалисти“",

@@ -7,7 +7,7 @@
  */
 import { surfaces, type Surface } from "@/lib/visualizer/studio-types";
 import { normalizePhone } from "./phone";
-import { inquirySources, type InquirySource } from "./types";
+import { callbackTimes, inquirySources, type CallbackTime, type InquirySource } from "./types";
 
 /** Скритото поле срещу роботи: същото име като HONEYPOT в lib/inquiry.ts */
 export const HONEYPOT_FIELD = "website";
@@ -29,7 +29,7 @@ export const limits = {
   pictureBytes: 1_500_000,
 } as const;
 
-export type InquiryField = "source" | "contact" | "name" | "phone" | "email" | "area" | "message" | "consent" | "pictures" | "visualizer" | "idempotencyKey";
+export type InquiryField = "source" | "contact" | "name" | "phone" | "email" | "area" | "message" | "consent" | "pictures" | "visualizer" | "preferredTime" | "idempotencyKey";
 export type FieldErrorCode = "required" | "invalid" | "tooLong" | "tooBig";
 export type FieldErrors = Partial<Record<InquiryField, FieldErrorCode>>;
 
@@ -53,6 +53,8 @@ export interface ValidSubmission {
   areaM2?: number;
   items: RawItem[];
   visualizer?: { savedRoomId: string; roomId: string | null; roomLabel: string };
+  /** само за „Обадете ми се“ */
+  preferredTime?: CallbackTime;
   picturesAttached: number;
   /** null → сървърът смята ключ от съдържанието (capture.ts) */
   idempotencyKey: string | null;
@@ -97,12 +99,15 @@ export function validateSubmission(body: unknown): ValidationResult {
 
   const source = inquirySources.find((s) => s === body.source);
   if (!source) fields.source = "invalid";
+  // „Обадете ми се“: име и телефон са задължителни; имейл, съобщение, квадратура и картинки не се четат
+  const callback = source === "callback";
 
   const name = text(body.name);
   if (name.length > limits.name) fields.name = "tooLong";
+  else if (callback && !name) fields.name = "required";
 
   const phoneRaw = text(body.phone);
-  const emailRaw = text(body.email).toLowerCase();
+  const emailRaw = callback ? "" : text(body.email).toLowerCase();
   let phone = "";
   if (phoneRaw.length > limits.phone) fields.phone = "tooLong";
   else {
@@ -112,22 +117,31 @@ export function validateSubmission(body: unknown): ValidationResult {
   }
   if (emailRaw.length > limits.email) fields.email = "tooLong";
   else if (emailRaw && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailRaw)) fields.email = "invalid";
-  if (!phoneRaw && !emailRaw) fields.contact = "required";
+  if (callback) {
+    if (!phoneRaw) fields.phone = "required";
+  } else if (!phoneRaw && !emailRaw) fields.contact = "required";
 
-  const message = text(body.message);
+  const message = callback ? "" : text(body.message);
   if (message.length > limits.message) fields.message = "tooLong";
 
-  const areaRaw = text(body.area);
+  let preferredTime: CallbackTime | undefined;
+  if (callback && text(body.preferredTime)) {
+    preferredTime = callbackTimes.find((v) => v === body.preferredTime);
+    if (!preferredTime) fields.preferredTime = "invalid";
+  }
+
+  const areaRaw = callback ? "" : text(body.area);
   const area = areaRaw.length > limits.area ? "invalid" : parseArea(areaRaw);
   if (area === "invalid") fields.area = "invalid";
 
   if (body.consent !== true) fields.consent = "required";
 
-  const pictures = Array.isArray(body.pictures) ? body.pictures : [];
+  const pictures = !callback && Array.isArray(body.pictures) ? body.pictures : [];
   const badPicture = pictureError(pictures);
   if (badPicture) fields.pictures = badPicture;
 
-  const items: RawItem[] = (Array.isArray(body.products) ? body.products : []).slice(0, limits.items).flatMap((p) => {
+  // „Обадете ми се“ носи най-много един продукт: този, от чиято страница е заявката
+  const items: RawItem[] = (Array.isArray(body.products) ? body.products : []).slice(0, callback ? 1 : limits.items).flatMap((p) => {
     if (!isRecord(p)) return [];
     const itemName = text(p.name).slice(0, limits.itemName);
     const code = text(p.code).slice(0, limits.itemCode);
@@ -171,6 +185,7 @@ export function validateSubmission(body: unknown): ValidationResult {
       items,
       // блокът за стаята се пази само за запитване от стая
       ...(visualizer && source === "visualizer_room" ? { visualizer } : {}),
+      ...(preferredTime ? { preferredTime } : {}),
       picturesAttached: pictures.length,
       idempotencyKey,
     },
