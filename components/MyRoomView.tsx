@@ -1,7 +1,8 @@
 "use client";
 /**
- * „Моята стая“ (Фаза 4, решение 8): запазените продукти и картинки (от localStorage) и едно запитване за всичко.
- * Картинките се прикачат само с отметка (решение 10).
+ * „Моят проект“ (Фаза 4, решение 8; етап Б1 на плана за доверието): продуктите по стаи и картинките от
+ * визуализатора (от localStorage), връзка за споделяне, изглед за шоурума и едно запитване за всичко.
+ * Картинките се прикачат само с отметка (решение 10). Без количества, калкулатор и цени.
  */
 import Image from "next/image";
 import Link from "next/link";
@@ -9,10 +10,16 @@ import { HeartIcon } from "@/components/icons";
 import { InquiryFields } from "@/components/InquiryFields";
 import { inquiryText, myRoomText as t } from "@/content/my-room";
 import { myRoomSteps } from "@/content/pages";
+import { rooms, type RoomId } from "@/content/rooms";
 import { myRoom, useMyRoom } from "@/lib/my-room";
+import { groupByRoom, inquiryProducts, isRoomId, roomLabel, shareHref } from "@/lib/project/state";
+import { useState } from "react";
 
 export function MyRoomView({ live, projectId, attachPreview = false }: { live: boolean; projectId?: string; attachPreview?: boolean }) {
   const { products, pictures } = useMyRoom();
+  /** съобщението след местене или махане: чете го и екранният четец */
+  const [said, setSaid] = useState("");
+  const [share, setShare] = useState<{ kind: "idle" } | { kind: "copied" } | { kind: "manual"; url: string }>({ kind: "idle" });
   const empty = !products.length && !pictures.length;
 
   if (empty)
@@ -46,37 +53,104 @@ export function MyRoomView({ live, projectId, attachPreview = false }: { live: b
   const project = pictures.find((pic) => pic.id === projectId);
   const inquiryPictures = project ? [project] : pictures;
   const projectProducts = inquiryPictures.flatMap((pic) => pic.materials ?? [{ name: pic.floor, href: pic.floorHref }]);
-  const allProducts = [
-    ...(!project ? products.map((p) => ({ name: [p.name, p.colorName].filter(Boolean).join(", "), href: p.href, variantId: p.variantId })) : []),
-    ...projectProducts,
-  ];
-  const formProducts = [...new Map(allProducts.map((p) => [p.href ?? p.name, p])).values()];
+  // едно запитване за всичко: продуктите от проекта със стаите им, после материалите от картинките (без стая)
+  const allProducts = [...(!project ? inquiryProducts(products) : []), ...projectProducts];
+  const formProducts = [...new Map(allProducts.map((p) => [p.href ?? p.name, p])).values()].map((p) => ({ ...p, roomLabel: "room" in p && p.room ? roomLabel(p.room) : undefined }));
+  const groups = groupByRoom(products);
+  const fullName = (p: (typeof products)[number]) => [p.name, p.colorName].filter(Boolean).join(", ");
+
+  const move = (p: (typeof products)[number], value: string) => {
+    const room: RoomId | undefined = isRoomId(value) ? value : undefined;
+    if (myRoom.put(p, room) === "moved") setSaid(t.said.moved(fullName(p), room ? roomLabel(room) : t.noRoom));
+  };
+  const copyShare = async () => {
+    const url = `${window.location.origin}${shareHref(products)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setShare({ kind: "copied" });
+    } catch {
+      // без достъп до клипборда връзката се показва, за да се копира на ръка
+      setShare({ kind: "manual", url });
+    }
+  };
 
   return (
     <>
+      <p role="status" className="sr-only" data-project-said>{said}</p>
       {products.length > 0 && (
-        <section aria-labelledby="ms-products" className="mt-12">
-          <h2 id="ms-products" className="h2">
-            {t.products}
-          </h2>
-          <ul className="grid-catalog mt-8 gap-x-6 gap-y-11 max-sm:gap-x-4 max-sm:gap-y-8">
-            {products.map((p) => (
-              <li key={p.variantId} className="flex flex-col gap-3">
-                <Link href={p.href} className="zoom flex flex-col gap-3">
-                  <div className="relative aspect-square overflow-hidden rounded-card bg-surface">
-                    {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 700px) 25vw, 50vw" className="im object-cover" />}
-                  </div>
-                  <div>
-                    <p className="font-medium">{p.name}</p>
-                    <p className="text-small text-fg-secondary">{[p.colorName, p.price].filter(Boolean).join(" · ")}</p>
-                  </div>
-                </Link>
-                <button type="button" className="self-start text-small text-fg-secondary underline hover:text-wine" onClick={() => myRoom.removeProduct(p.variantId)}>
-                  {t.remove}
-                </button>
-              </li>
-            ))}
-          </ul>
+        <section aria-labelledby="ms-products" className="mt-12" data-project>
+          <div className="pj-head">
+            <h2 id="ms-products" className="h2">
+              {t.products}
+            </h2>
+            <div className="pj-share" data-project-share>
+              <button type="button" className="btn btn-o" onClick={() => void copyShare()}>
+                {t.share.copy}
+              </button>
+              <Link href={shareHref(products, "/moyata-staya/pechat")} className="btn btn-o" prefetch={false} data-project-print>
+                {t.share.print}
+              </Link>
+              <p className="pj-share-note">
+                <span role="status">{share.kind === "copied" ? `${t.share.copied} ` : ""}</span>
+                {t.share.text}
+              </p>
+              {share.kind === "manual" && (
+                <label className="pj-share-manual text-chip">
+                  {t.share.manual}
+                  <input className="field" readOnly value={share.url} onFocus={(e) => e.currentTarget.select()} />
+                </label>
+              )}
+            </div>
+          </div>
+          {groups.map((group) => (
+            <section key={group.room ?? "none"} className="pj-group" aria-labelledby={`ms-room-${group.room ?? "none"}`} data-project-room={group.room ?? "none"}>
+              <h3 id={`ms-room-${group.room ?? "none"}`} className="pj-group-title">
+                {group.room ? roomLabel(group.room) : t.noRoom} <small>{t.count(group.items.length)}</small>
+              </h3>
+              <ul className="pj-items">
+                {group.items.map((p) => (
+                  <li key={p.variantId} className="pj-item" data-project-item={p.variantId}>
+                    <Link href={p.href} className="pj-item-photo" aria-hidden="true" tabIndex={-1}>
+                      {p.image && <Image src={p.image} alt="" fill sizes="96px" className="object-cover" />}
+                    </Link>
+                    <div className="pj-item-text">
+                      <p className="font-medium">
+                        <Link href={p.href} className="hover:text-wine">{fullName(p)}</Link>
+                      </p>
+                      {p.code && (
+                        <p className="text-small text-fg-secondary">
+                          {t.code} <span data-project-code>{p.code}</span>
+                        </p>
+                      )}
+                    </div>
+                    <div className="pj-item-actions">
+                      <label className="pj-item-room text-small">
+                        <span>{t.room}<span className="sr-only">: {fullName(p)}</span></span>
+                        <select className="field" value={p.room ?? ""} onChange={(e) => move(p, e.target.value)} data-project-move>
+                          {rooms.map((room) => (
+                            <option key={room.id} value={room.id}>{room.label}</option>
+                          ))}
+                          <option value="">{t.noRoom}</option>
+                        </select>
+                      </label>
+                      <button
+                        type="button"
+                        className="pj-link"
+                        aria-label={`${t.remove}: ${fullName(p)}`}
+                        data-project-remove
+                        onClick={() => {
+                          myRoom.removeProduct(p.variantId);
+                          setSaid(t.said.removed(fullName(p)));
+                        }}
+                      >
+                        {t.remove}
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </section>
       )}
 
@@ -96,7 +170,7 @@ export function MyRoomView({ live, projectId, attachPreview = false }: { live: b
                   <p className="text-small text-fg-secondary">{pic.room}</p>
                 </div>
                 <div className="flex flex-wrap gap-4 text-small">
-                  {pic.editable && <Link prefetch={false} href={`/vizualizator?proekt=${encodeURIComponent(pic.id)}#snimka`} className="font-medium underline hover:text-wine">Отворете проекта</Link>}
+                  {pic.editable && <Link prefetch={false} href={`/vizualizator?proekt=${encodeURIComponent(pic.id)}#snimka`} className="font-medium underline hover:text-wine">{t.openProject}</Link>}
                   <a href={pic.src} download={`m2-${pic.id}.jpg`} className="font-medium underline hover:text-wine">
                     {t.download}
                   </a>
@@ -126,11 +200,11 @@ export function MyRoomView({ live, projectId, attachPreview = false }: { live: b
       <section id="zapitvane" aria-labelledby="ms-inquiry" className="mt-section scroll-mt-6">
         <div className="flex flex-wrap gap-x-16 gap-y-8 rounded-hero bg-wine-soft p-panel">
           <div className="flex flex-[1_1_var(--m2-basis-260)] flex-col gap-3">
-            <h2 id="ms-inquiry" className="h2">{project ? "Запитване за тази стая" : t.sendAll}</h2>
+            <h2 id="ms-inquiry" className="h2">{project ? t.sendRoom : t.sendAll}</h2>
             <p className="text-fg-secondary">{inquiryText.lead}</p>
           </div>
           <div className="flex-[2_1_var(--m2-basis-480)]">
-            <InquiryFields key={project?.id ?? "all"} source={project ? "visualizer_room" : "my_room"} room={project ? { savedRoomId: project.id, roomId: project.roomId, roomLabel: project.room } : undefined} products={formProducts} live={live} pictures={inquiryPictures.map((p) => p.src)} attachByDefault={!!project && attachPreview} />
+            <InquiryFields key={project?.id ?? "all"} source={project ? "visualizer_room" : "project"} room={project ? { savedRoomId: project.id, roomId: project.roomId, roomLabel: project.room } : undefined} products={formProducts} live={live} pictures={inquiryPictures.map((p) => p.src)} attachByDefault={!!project && attachPreview} />
           </div>
         </div>
       </section>

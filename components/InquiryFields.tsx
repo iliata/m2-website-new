@@ -18,10 +18,13 @@ export interface FormProduct {
   variantId?: string;
   /** за продукт от визуализатора: върху какво е сложен */
   surface?: string;
+  /** за продукт от „Моят проект“: id на стаята (content/rooms.ts) и името ѝ за списъка във формата */
+  room?: string;
+  roomLabel?: string;
 }
 
 /** Откъде е запитването: стойностите от lib/inquiries/types.ts (`InquirySource`) */
-export type FormSource = "product" | "visualizer_room" | "my_room" | "general";
+export type FormSource = "product" | "visualizer_room" | "my_room" | "general" | "project";
 
 /** Препратката към стаята от визуализатора (стаята стои в браузъра на посетителя) */
 export interface FormRoom {
@@ -98,7 +101,8 @@ export function InquiryFields({
           email: get("email"),
           area: get("area"),
           message: get("message"),
-          products,
+          // името на стаята е само за показване: към сървъра отива id-то ѝ
+          products: products.map(({ name, code, href, variantId, surface, room }) => ({ name, code, href, variantId, surface, room })),
           pictures: fd.get("attach") === "on" ? attachments : [],
           source,
           ...(room ? { visualizer: room } : {}),
@@ -154,6 +158,7 @@ export function InquiryFields({
           <ul className="field flex flex-col gap-1">
             {products.map((p) => (
               <li key={`${p.name}-${p.code}`}>
+                {p.roomLabel && <span className="text-fg-secondary">{p.roomLabel}: </span>}
                 {p.name}
                 {/* вътрешният номер стига до нас в писмото, но не се показва на посетителя */}
                 {shownCode(p.code) && <span className="text-fg-secondary"> ({shownCode(p.code)})</span>}
