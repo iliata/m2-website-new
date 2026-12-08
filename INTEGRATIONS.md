@@ -102,7 +102,8 @@ interface CatalogSource {
 | Админ панел | пише в същия източник или в отделна БД; сайтът чете пак през `CatalogSource` |
 | Визуализатор на помещения | Части A и Б са готови: `getCatalog().listProducts({ onlyVisualizer: true })` + `Product.visualizer`; виж `docs/VISUALIZER.md`. Част Б (снимка на посетителя) не иска нищо ново от каталога; сървърната сегментация е по избор — виж „Сегментация на сървъра“ долу |
 | AI агент / чат | само чете през `CatalogSource`; не създава поръчки, а насочва към шоурум, телефон или запитване |
-| Форма за запитване | засега само съобщение за успех; бекенд (имейл/CRM) ще е отделен модул в `lib/inquiry/` |
+| Форма за запитване | всяко запитване става един нормализиран запис през `captureInquiry` (`lib/inquiries/`); хранилището е зад `InquiryStore`, сега само файл за разработка. Виж `docs/AGENT_CONTRACT.md` |
+| Агентът „Сийка“ | договорът (чернова) е в `docs/AGENT_CONTRACT.md`: записът на запитването, статусите, планираните адреси `/api/agent/v1/*` (още ги няма) и подписът |
 
 ## Сегментация на сървъра (визуализатор, Част Б — по избор)
 
@@ -185,6 +186,7 @@ npm run scrape -- --offline     # без никакви заявки към са
 
 ## Дневник
 
+- 2026-12-08 — Запитванията: `lib/inquiries/` (нормализиран запис, `InquiryStore`, `captureInquiry`), `docs/AGENT_CONTRACT.md` (чернова v1), имената `M2_AGENT_*` в `.env.example`.
 - 2026-12-02 — Визуализатор, Част Б: `REPLICATE_API_TOKEN` (по избор) и `/api/visualizer/segment`; `.env.example`.
 - 2026-12-02 — Визуализатор, Част A: `Product.visualizer`, `Product.isDemo`, `ProductQuery.onlyVisualizer` / `visualizerSurface`, `isVisualizerReady()`; демо записи в `data/*.demo.json`.
 - 2026-12-02 — `CatalogSource` v1 и `json-source` (Фаза 0).

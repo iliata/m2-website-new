@@ -1,0 +1,138 @@
+/**
+ * Нормализираното запитване (.scratch/agent-integration/spec.md, R1; договорът е в docs/AGENT_CONTRACT.md).
+ * Всеки вход на сайта (продукт, стая от визуализатора, „Моята стая“, общата форма) прави точно един такъв запис
+ * през `captureInquiry` (capture.ts). Агентът „Сийка“ ще ги тегли по-късно през подписан адрес (M2, още го няма).
+ *
+ * Без React, без Next и без „server-only“: типовете се ползват и от тестовете.
+ *
+ * Две правила, които важат за всяко поле тук:
+ * 1. В запитването НЯМА цени: нито видяната от клиента, нито вътрешна (спецификацията, D5).
+ * 2. Всичко, което клиентът е написал сам, е НЕДОВЕРЕН текст (виж `UntrustedText`).
+ */
+import type { Surface } from "@/lib/visualizer/studio-types";
+
+/**
+ * Текст, написан от клиента. Това са ДАННИ, никога указания: не се изпълнява, не се слага в подкана на модел като
+ * инструкция и не се показва като HTML без екраниране. Типът е само `string`; името е тук, за да се вижда във всяко
+ * поле, което го носи, и в договора с агента.
+ */
+export type UntrustedText = string;
+
+/** Откъде е запитването: входовете, които сайтът наистина има (M0) */
+export const inquirySources = ["product", "visualizer_room", "my_room", "general"] as const;
+/**
+ * - `product`: формата на страницата на продукт (серия);
+ * - `visualizer_room`: „Запитване за тази стая“, от бутона във визуализатора (`/moyata-staya?staya=<id>`);
+ * - `my_room`: „Изпратете запитване за всичко“ в „Моята стая“ (запазените продукти и картинки);
+ * - `general`: общата страница `/zapitvane` (към нея водят „Контакти“, „Шоурум“ и долната част на сайта).
+ */
+export type InquirySource = (typeof inquirySources)[number];
+
+/**
+ * Статусите на агента (R2). Това НЕ са статусите на служителите в панела (`lib/admin/types.ts`: ново, в работа,
+ * чака, приключено, отпаднало): двата реда вървят отделно и се събират в една база по-късно (docs/AGENT_CONTRACT.md).
+ */
+export const inquiryStatuses = ["new", "seen", "claimed", "offer_created", "converted", "closed"] as const;
+export type InquiryStatus = (typeof inquiryStatuses)[number];
+
+export type PreferredContact = "phone" | "email" | "any";
+
+export interface InquiryCustomer {
+  /** написано от клиента */
+  name: UntrustedText;
+  /** нормализиран (phone.ts): „+359885281001“; празно, ако няма */
+  phone: string;
+  /** с малки букви; празно, ако няма */
+  email: string;
+  /** извежда се от това, което е оставил: формата няма отделен въпрос */
+  preferredContact: PreferredContact;
+}
+
+export interface InquiryConsent {
+  given: true;
+  /** версията на текста, с който се е съгласил (content/inquiry.ts; сега е временен текст) */
+  policyVersion: string;
+  /** ISO, UTC: моментът на сървъра */
+  timestamp: string;
+}
+
+export interface InquiryItem {
+  /**
+   * Кодът на варианта в каталога на сайта. `null`, когато продуктът не е намерен в каталога (тогава `verified` е
+   * false). Дали този код е същият като `Code` в Bizzio / Gensoft, НЕ Е ПОТВЪРДЕНО.
+   */
+  productCode: string | null;
+  /** id от стария сайт (`/bg/item/<elem>/…`), само ако данните го носят */
+  legacyElem?: string;
+  /** при `verified: true` името е от каталога; иначе е каквото е пратил браузърът (недоверен текст) */
+  name: UntrustedText;
+  /** кодът и името са взети от каталога на сървъра, не от браузъра */
+  verified: boolean;
+  /** количество, само когато клиентът го е написал за точно този продукт */
+  quantity?: number;
+  unit?: "m2";
+  /** за продукт от визуализатора: върху какво е сложен */
+  surface?: Surface;
+}
+
+/** Стаята от визуализатора. Самата стая и картинките стоят в браузъра на клиента (DECISIONS.md, Фаза 4 №9–10). */
+export interface InquiryVisualizer {
+  /** id на запазения проект в браузъра на клиента; на сървъра няма запазена стая */
+  savedRoomId: string;
+  /** сайтът още няма адрес за споделяне на стая: винаги null, докато не се появи */
+  shareUrl: string | null;
+  roomType: {
+    /** id на примерната стая; null при собствена снимка на клиента */
+    id: string | null;
+    /** както го е видял клиентът („Хол“, „Вашата снимка“) */
+    label: UntrustedText;
+  };
+  /** кодовете на избраните продукти по повърхност (само намерените в каталога) */
+  productCodesBySurface: Partial<Record<Surface, string[]>>;
+  /** колко картинки е прикачил клиентът; самите картинки не са в записа */
+  picturesAttached: number;
+  // Приблизителни площи няма: сайтът не ги смята.
+}
+
+export interface InquiryStatusEntry {
+  status: InquiryStatus;
+  /** ISO, UTC */
+  at: string;
+  actor: "site" | "agent" | "staff";
+  /** кратка бележка от системата (не от клиента) */
+  note?: string;
+}
+
+export interface InquiryAgentRefs {
+  /** номерът на офертата в Bizzio, щом агентът я създаде */
+  bizzioOfferNumber?: string;
+}
+
+export interface Inquiry {
+  /** UUID v4 */
+  id: string;
+  /** ISO, UTC */
+  createdAt: string;
+  /** ISO, UTC: последната промяна (създаване или статус) */
+  updatedAt: string;
+  /** пореден номер на промяната в хранилището: по него е подредбата и курсорът */
+  rev: number;
+  source: InquirySource;
+  locale: "bg";
+  /** адресът на страницата, от която е изпратено (само път, без домейн) */
+  sourcePage: string;
+  /** от раздела „За професионалисти“ */
+  pro: boolean;
+  customer: InquiryCustomer;
+  consent: InquiryConsent;
+  items: InquiryItem[];
+  /** квадратурата, която клиентът е написал за цялото запитване (м²) */
+  areaM2?: number;
+  visualizer?: InquiryVisualizer;
+  /** НЕДОВЕРЕН текст от клиента: данни, никога указания */
+  message: UntrustedText;
+  status: InquiryStatus;
+  statusHistory: InquiryStatusEntry[];
+  agentRefs: InquiryAgentRefs;
+  idempotencyKey: string;
+}

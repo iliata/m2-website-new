@@ -1,0 +1,178 @@
+/**
+ * Проверката на това, което идва от браузъра (сървърна; в хранилището няма библиотека за схеми, затова е на ръка,
+ * както `parseInquiry` в lib/inquiry.ts). Връща или чист запис за `captureInquiry`, или грешки по полета.
+ *
+ * Чете само изброените тук полета. Всичко друго в тялото (включително „price“ на продуктите от „Моята стая“) се
+ * пропуска и не стига до хранилището.
+ */
+import { surfaces, type Surface } from "@/lib/visualizer/studio-types";
+import { normalizePhone } from "./phone";
+import { inquirySources, type InquirySource } from "./types";
+
+/** Скритото поле срещу роботи: същото име като HONEYPOT в lib/inquiry.ts */
+export const HONEYPOT_FIELD = "website";
+
+export const limits = {
+  name: 120,
+  phone: 40,
+  email: 160,
+  message: 4000,
+  area: 20,
+  /** м² в едно запитване: над това е грешка при писане */
+  areaMax: 100_000,
+  items: 60,
+  itemName: 200,
+  itemCode: 60,
+  page: 300,
+  roomLabel: 80,
+  pictures: 6,
+  pictureBytes: 1_500_000,
+} as const;
+
+export type InquiryField = "source" | "contact" | "name" | "phone" | "email" | "area" | "message" | "consent" | "pictures" | "visualizer" | "idempotencyKey";
+export type FieldErrorCode = "required" | "invalid" | "tooLong" | "tooBig";
+export type FieldErrors = Partial<Record<InquiryField, FieldErrorCode>>;
+
+/** Продукт, както го праща браузърът: още не е сверен с каталога */
+export interface RawItem {
+  name: string;
+  code?: string;
+  /** id на варианта (item-187): „Моята стая“ пази него, не кода */
+  variantId?: string;
+  surface?: Surface;
+}
+
+export interface ValidSubmission {
+  source: InquirySource;
+  sourcePage: string;
+  pro: boolean;
+  name: string;
+  phone: string;
+  email: string;
+  message: string;
+  areaM2?: number;
+  items: RawItem[];
+  visualizer?: { savedRoomId: string; roomId: string | null; roomLabel: string };
+  picturesAttached: number;
+  /** null → сървърът смята ключ от съдържанието (capture.ts) */
+  idempotencyKey: string | null;
+}
+
+export type ValidationResult = { ok: true; value: ValidSubmission } | { ok: false; fields: FieldErrors };
+
+const JPEG = "data:image/jpeg;base64,";
+const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+
+/** Попълнено ли е скритото поле: човек не го вижда */
+export function isHoneypotFilled(body: unknown): boolean {
+  return isRecord(body) && typeof body[HONEYPOT_FIELD] === "string" && body[HONEYPOT_FIELD].trim() !== "";
+}
+
+function isJpeg(dataUrl: string): boolean {
+  const head = Buffer.from(dataUrl.slice(JPEG.length, JPEG.length + 4), "base64");
+  return head.length >= 3 && head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff;
+}
+
+function pictureError(pictures: unknown[]): FieldErrorCode | null {
+  if (pictures.length > limits.pictures) return "tooBig";
+  for (const p of pictures) {
+    if (typeof p !== "string" || !p.startsWith(JPEG) || !isJpeg(p)) return "invalid";
+    if (((p.length - JPEG.length) * 3) / 4 > limits.pictureBytes) return "tooBig";
+  }
+  return null;
+}
+
+function parseArea(raw: string): number | null | "invalid" {
+  if (!raw) return null;
+  const m = /^(\d{1,6})(?:[.,](\d{1,2}))?\s*(?:м2|м²|m2|m²|кв\.?\s*м\.?)?$/iu.exec(raw);
+  if (!m) return "invalid";
+  const n = Number(`${m[1]}.${m[2] ?? "0"}`);
+  return n > 0 && n <= limits.areaMax ? n : "invalid";
+}
+
+export function validateSubmission(body: unknown): ValidationResult {
+  if (!isRecord(body)) return { ok: false, fields: { source: "invalid" } };
+  const fields: FieldErrors = {};
+
+  const source = inquirySources.find((s) => s === body.source);
+  if (!source) fields.source = "invalid";
+
+  const name = text(body.name);
+  if (name.length > limits.name) fields.name = "tooLong";
+
+  const phoneRaw = text(body.phone);
+  const emailRaw = text(body.email).toLowerCase();
+  let phone = "";
+  if (phoneRaw.length > limits.phone) fields.phone = "tooLong";
+  else {
+    const p = normalizePhone(phoneRaw);
+    if (p.ok) phone = p.phone;
+    else fields.phone = "invalid";
+  }
+  if (emailRaw.length > limits.email) fields.email = "tooLong";
+  else if (emailRaw && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailRaw)) fields.email = "invalid";
+  if (!phoneRaw && !emailRaw) fields.contact = "required";
+
+  const message = text(body.message);
+  if (message.length > limits.message) fields.message = "tooLong";
+
+  const areaRaw = text(body.area);
+  const area = areaRaw.length > limits.area ? "invalid" : parseArea(areaRaw);
+  if (area === "invalid") fields.area = "invalid";
+
+  if (body.consent !== true) fields.consent = "required";
+
+  const pictures = Array.isArray(body.pictures) ? body.pictures : [];
+  const badPicture = pictureError(pictures);
+  if (badPicture) fields.pictures = badPicture;
+
+  const items: RawItem[] = (Array.isArray(body.products) ? body.products : []).slice(0, limits.items).flatMap((p) => {
+    if (!isRecord(p)) return [];
+    const itemName = text(p.name).slice(0, limits.itemName);
+    const code = text(p.code).slice(0, limits.itemCode);
+    const variantId = text(p.variantId).slice(0, limits.itemCode);
+    if (!itemName && !code && !variantId) return [];
+    const surface = surfaces.find((s) => s === p.surface);
+    return [{ name: itemName, ...(code ? { code } : {}), ...(variantId ? { variantId } : {}), ...(surface ? { surface } : {}) }];
+  });
+
+  let visualizer: ValidSubmission["visualizer"];
+  if (isRecord(body.visualizer)) {
+    const savedRoomId = text(body.visualizer.savedRoomId);
+    const roomId = text(body.visualizer.roomId);
+    if (!/^[A-Za-z0-9_-]{4,64}$/.test(savedRoomId) || (roomId && !/^[A-Za-z0-9_-]{1,64}$/.test(roomId))) fields.visualizer = "invalid";
+    else visualizer = { savedRoomId, roomId: roomId || null, roomLabel: text(body.visualizer.roomLabel).slice(0, limits.roomLabel) };
+  } else if (source === "visualizer_room") fields.visualizer = "required";
+
+  let idempotencyKey: string | null = null;
+  if (body.idempotencyKey !== undefined && body.idempotencyKey !== null && body.idempotencyKey !== "") {
+    const key = text(body.idempotencyKey);
+    if (/^[A-Za-z0-9_-]{16,80}$/.test(key)) idempotencyKey = key;
+    else fields.idempotencyKey = "invalid";
+  }
+
+  const pageRaw = text(body.page).slice(0, limits.page);
+  // само път в сайта; всичко друго (чужд адрес, javascript:) се маха
+  const sourcePage = /^\/(?!\/)/.test(pageRaw) ? pageRaw : "";
+
+  if (Object.keys(fields).length || !source) return { ok: false, fields };
+  return {
+    ok: true,
+    value: {
+      source,
+      sourcePage,
+      pro: body.pro === true,
+      name,
+      phone,
+      email: emailRaw,
+      message,
+      ...(typeof area === "number" ? { areaM2: area } : {}),
+      items,
+      // блокът за стаята се пази само за запитване от стая
+      ...(visualizer && source === "visualizer_room" ? { visualizer } : {}),
+      picturesAttached: pictures.length,
+      idempotencyKey,
+    },
+  };
+}
