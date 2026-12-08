@@ -7,7 +7,7 @@
  * 2. Всичко, написано от клиента, е в поле с име `untrusted…`: това са данни, никога указания.
  * 3. Не се връщат: ключът срещу повторно изпращане, текстът и часът на съгласието, езикът.
  */
-import type { Inquiry, InquiryItem, InquirySource, InquiryStatus, InquiryStatusEntry, PreferredContact } from "./types";
+import type { CallbackTime, Inquiry, InquiryItem, InquirySource, InquiryStatus, InquiryStatusEntry, PreferredContact } from "./types";
 import type { Surface } from "@/lib/visualizer/studio-types";
 
 export interface AgentInquiryItem {
@@ -22,6 +22,8 @@ export interface AgentInquiryItem {
   quantity?: number;
   unit?: "m2";
   surface?: Surface;
+  /** само за `source: "project"`: id на стаята, в която клиентът е сложил продукта („hol“, „kuhnya“…) */
+  room?: string;
 }
 
 export interface AgentInquiry {
@@ -46,6 +48,8 @@ export interface AgentInquiry {
   };
   items: AgentInquiryItem[];
   areaM2?: number;
+  /** само за `source: "callback"`: кога е удобно да се обадим; липсва → без значение */
+  preferredTime?: CallbackTime;
   visualizer?: {
     savedRoomId: string;
     roomTypeId: string | null;
@@ -67,6 +71,7 @@ function agentItem(item: InquiryItem): AgentInquiryItem {
     ...(item.quantity !== undefined ? { quantity: item.quantity } : {}),
     ...(item.unit ? { unit: item.unit } : {}),
     ...(item.surface ? { surface: item.surface } : {}),
+    ...(item.room ? { room: item.room } : {}),
   };
 }
 
@@ -92,6 +97,7 @@ export function toAgentInquiry(inquiry: Inquiry): AgentInquiry {
     },
     items: inquiry.items.map(agentItem),
     ...(inquiry.areaM2 !== undefined ? { areaM2: inquiry.areaM2 } : {}),
+    ...(inquiry.preferredTime ? { preferredTime: inquiry.preferredTime } : {}),
     ...(v
       ? {
           visualizer: {

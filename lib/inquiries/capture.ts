@@ -46,7 +46,7 @@ const preferred = (v: ValidSubmission): PreferredContact => (v.source === "callb
 
 /** Без ключ от браузъра: еднакво съдържание дава еднакъв ключ, затова двойното изпращане пак е един запис */
 function contentKey(v: ValidSubmission): string {
-  const basis = JSON.stringify([v.source, v.phone, v.email, v.name, v.message, v.areaM2 ?? null, v.visualizer?.savedRoomId ?? null, v.items.map((i) => [i.code ?? i.variantId ?? i.name, i.surface ?? null])]);
+  const basis = JSON.stringify([v.source, v.phone, v.email, v.name, v.message, v.areaM2 ?? null, v.visualizer?.savedRoomId ?? null, v.items.map((i) => [i.code ?? i.variantId ?? i.name, i.surface ?? null, i.room ?? null])]);
   return `auto-${createHash("sha256").update(basis).digest("hex").slice(0, 40)}`;
 }
 
@@ -59,7 +59,8 @@ async function resolveItems(raw: RawItem[], resolveProduct: ProductResolver): Pr
       ? { productCode: found.code, ...(found.legacyElem ? { legacyElem: found.legacyElem } : {}), name: found.name, verified: true }
       : { productCode: null, name: r.name, verified: false };
     if (r.surface) item.surface = r.surface;
-    const key = `${item.productCode ?? `?${item.name}`}|${item.surface ?? ""}`;
+    if (r.room) item.room = r.room;
+    const key = `${item.productCode ?? `?${item.name}`}|${item.surface ?? ""}|${item.room ?? ""}`;
     if (seen.has(key) || (!item.productCode && !item.name)) continue;
     seen.add(key);
     out.push(item);

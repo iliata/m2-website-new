@@ -19,14 +19,16 @@ import type { Surface } from "@/lib/visualizer/studio-types";
 export type UntrustedText = string;
 
 /** Откъде е запитването: входовете, които сайтът наистина има (M0) */
-export const inquirySources = ["product", "visualizer_room", "my_room", "general", "callback"] as const;
+export const inquirySources = ["product", "visualizer_room", "my_room", "general", "callback", "project"] as const;
 /**
  * - `product`: формата на страницата на продукт (серия);
  * - `visualizer_room`: „Запитване за тази стая“, от бутона във визуализатора (`/moyata-staya?staya=<id>`);
  * - `my_room`: „Изпратете запитване за всичко“ в „Моята стая“ (запазените продукти и картинки);
  * - `general`: общата страница `/zapitvane` (към нея водят „Контакти“, „Шоурум“ и долната част на сайта);
  * - `callback`: „Обадете ми се“ на „Контакти“ и на страницата на продукт: само име и телефон, по желание удобно
- *   време и продуктът, от чиято страница е заявката.
+ *   време и продуктът, от чиято страница е заявката;
+ * - `project`: „Изпратете като едно запитване“ в „Моят проект“ (`/moyata-staya`): всички продукти от проекта, всеки
+ *   със стаята си (`items[].room`). Заменя `my_room` на сайта; `my_room` остава за старите записи.
  */
 export type InquirySource = (typeof inquirySources)[number];
 
@@ -79,6 +81,11 @@ export interface InquiryItem {
   unit?: "m2";
   /** за продукт от визуализатора: върху какво е сложен */
   surface?: Surface;
+  /**
+   * Само за `project`: стаята, в която клиентът е сложил продукта. id от content/rooms.ts („hol“, „kuhnya“…);
+   * липсва → клиентът не е избрал стая.
+   */
+  room?: string;
 }
 
 /** Стаята от визуализатора. Самата стая и картинките стоят в браузъра на клиента (DECISIONS.md, Фаза 4 №9–10). */
@@ -173,8 +180,7 @@ export interface Inquiry {
   areaM2?: number;
   visualizer?: InquiryVisualizer;
   /**
-   * Само за `callback`: кога е удобно да се обадим. Липсва → без значение. Вътрешно поле: не се подава на агента
-   * (agent-view.ts), докато не се реши дали му трябва.
+   * Само за `callback`: кога е удобно да се обадим. Липсва → без значение. Подава се и на агента (договор v1.3).
    */
   preferredTime?: CallbackTime;
   /** НЕДОВЕРЕН текст от клиента: данни, никога указания */

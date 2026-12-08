@@ -34,6 +34,7 @@ export const siteSourceLabel: Record<InquirySource, string> = {
   my_room: "Моята стая",
   general: "Обща форма",
   callback: "Обадете ми се",
+  project: "Моят проект",
 };
 
 /** кога е удобно да се обадим (само за „Обадете ми се“) */
@@ -137,6 +138,7 @@ export const agentAdminText = {
     unverified: "Не е намерен в каталога. Името е пратено от браузъра на клиента.",
     quantity: "Количество",
     surface: "Повърхност",
+    noRoom: "Без избрана стая",
     area: "Квадратура за цялото запитване",
     openPublic: "Виж на сайта",
     room: "Стаята от визуализатора",

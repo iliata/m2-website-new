@@ -403,7 +403,7 @@ describe("ограничението и грешките", () => {
 describe("вътрешните бележки и полетата на панела никога не стигат до агента", () => {
   const SECRET = "вътрешна бележка: клиентът иска отстъпка, да се обади Тест Служител";
 
-  it("списъкът и отговорът на смяната на статус не съдържат бележките, автора им, отговорника и удобното време", async () => {
+  it("списъкът и отговорът на смяната на статус не съдържат бележките, автора им и отговорника", async () => {
     const { store, deps } = setup();
     await store.create({ ...sample(1), source: "callback", preferredTime: "evening" });
     const id = sample(1).id;
@@ -423,8 +423,8 @@ describe("вътрешните бележки и полетата на пане�
     for (const r of [list, changed]) {
       const text = JSON.stringify(r.json);
       const keys = keysOf(r.json);
-      for (const hidden of ["notes", "note", "authorId", "assigneeId", "assignmentHistory", "preferredTime"]) expect(keys).not.toContain(hidden);
-      for (const leaked of ["вътрешна бележка", "отстъпка", "Тест Служител", "втора бележка", "0885 000 009", "u-sales", "u-owner", "evening"]) expect(text).not.toContain(leaked);
+      for (const hidden of ["notes", "note", "authorId", "assigneeId", "assignmentHistory"]) expect(keys).not.toContain(hidden);
+      for (const leaked of ["вътрешна бележка", "отстъпка", "Тест Служител", "втора бележка", "0885 000 009", "u-sales", "u-owner"]) expect(text).not.toContain(leaked);
     }
     // записът в хранилището ги пази: скрити са само за агента
     expect((await store.getById(id))?.notes).toHaveLength(2);
@@ -433,6 +433,42 @@ describe("вътрешните бележки и полетата на пане�
   it("бележка към запитване, което го няма: нищо не се пише", async () => {
     const { store } = setup();
     expect(await store.addNote("00000000-0000-4000-8000-000000000099", { authorId: "u-sales", text: "x" })).toEqual({ ok: false, reason: "not_found" });
+  });
+});
+
+describe("добавките във v1.3: удобното време за обаждане и стаята на продукта", () => {
+  it("„Обадете ми се“ с избрано време: агентът получава preferredTime; без избор полето го няма", async () => {
+    const { store, deps } = setup();
+    await store.create({ ...sample(1), source: "callback", preferredTime: "evening" });
+    await store.create({ ...sample(2), source: "callback" });
+    await store.create(sample(3));
+    const list = await send(deps, { target: agentInquiriesPath });
+    const items = (list.json as { items: { id: string; preferredTime?: string }[] }).items;
+    const by = (n: number) => items.find((i) => i.id === sample(n).id)!;
+    expect(by(1).preferredTime).toBe("evening");
+    expect("preferredTime" in by(2)).toBe(false);
+    expect("preferredTime" in by(3)).toBe(false);
+  });
+
+  it("„Моят проект“: всеки продукт носи id на стаята си; продукт без стая няма полето", async () => {
+    const { store, deps } = setup();
+    await store.create({
+      ...sample(1),
+      source: "project",
+      sourcePage: "/moyata-staya",
+      items: [
+        { productCode: "TEST-001", name: "Тестов продукт", verified: true, room: "hol" },
+        { productCode: "TEST-002", name: "Втори тестов продукт", verified: true, room: "kuhnya" },
+        { productCode: "TEST-003", name: "Трети тестов продукт", verified: true },
+      ],
+    });
+    const list = await send(deps, { target: agentInquiriesPath });
+    const got = (list.json as { items: { source: string; items: { productCode: string; room?: string }[] }[] }).items[0];
+    expect(got.source).toBe("project");
+    expect(got.items.map((i) => [i.productCode, i.room])).toEqual([["TEST-001", "hol"], ["TEST-002", "kuhnya"], ["TEST-003", undefined]]);
+    expect("room" in got.items[2]).toBe(false);
+    // и тук няма цени
+    expect(keysOf(list.json).some((k) => /price|цена/i.test(k))).toBe(false);
   });
 });
 

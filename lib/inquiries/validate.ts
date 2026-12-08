@@ -5,6 +5,7 @@
  * Чете само изброените тук полета. Всичко друго в тялото (включително „price“ на продуктите от „Моята стая“) се
  * пропуска и не стига до хранилището.
  */
+import { isRoomId } from "@/lib/project/state";
 import { surfaces, type Surface } from "@/lib/visualizer/studio-types";
 import { normalizePhone } from "./phone";
 import { callbackTimes, inquirySources, type CallbackTime, type InquirySource } from "./types";
@@ -40,6 +41,8 @@ export interface RawItem {
   /** id на варианта (item-187): „Моята стая“ пази него, не кода */
   variantId?: string;
   surface?: Surface;
+  /** само за „Моят проект“: id на стаята (content/rooms.ts) */
+  room?: string;
 }
 
 export interface ValidSubmission {
@@ -148,7 +151,9 @@ export function validateSubmission(body: unknown): ValidationResult {
     const variantId = text(p.variantId).slice(0, limits.itemCode);
     if (!itemName && !code && !variantId) return [];
     const surface = surfaces.find((s) => s === p.surface);
-    return [{ name: itemName, ...(code ? { code } : {}), ...(variantId ? { variantId } : {}), ...(surface ? { surface } : {}) }];
+    // стаята се чете само за „Моят проект“ и само ако е от стаите на сайта; непозната стая се пропуска
+    const room = source === "project" && isRoomId(p.room) ? p.room : undefined;
+    return [{ name: itemName, ...(code ? { code } : {}), ...(variantId ? { variantId } : {}), ...(surface ? { surface } : {}), ...(room ? { room } : {}) }];
   });
 
   let visualizer: ValidSubmission["visualizer"];

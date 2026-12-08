@@ -55,8 +55,27 @@ describe("копието до клиента", () => {
     }
   });
 
+  it("„Моят проект“: продуктите са по стаи, с кодовете, в текста и в HTML", () => {
+    const copy = customerCopy(
+      inquiry({
+        source: "project",
+        areaM2: undefined,
+        items: [
+          { productCode: "TEST-FLOOR-001", name: "Тестов ламинат Дъб", verified: true, room: "kuhnya" },
+          { productCode: "000TEST-WALL", name: "Тестов стенен панел", verified: true, room: "hol" },
+          { productCode: "TEST-DOOR-003", name: "Тестова врата", verified: true },
+        ],
+      }),
+      showroom,
+    );
+    expect(copy.text).toContain("Хол:\n- Тестов стенен панел (код 000TEST-WALL)\nКухня:\n- Тестов ламинат Дъб (код TEST-FLOOR-001)\nБез избрана стая:\n- Тестова врата (код TEST-DOOR-003)");
+    expect(copy.html).toContain("<p>Хол</p><ul><li>Тестов стенен панел (код 000TEST-WALL)</li></ul>");
+    expect(copy.html).toContain("<p>Кухня</p>");
+    expect(copy.text + copy.html).not.toMatch(/hol|kuhnya/);
+  });
+
   it("няма цени: нито в шаблона, нито от съобщението на клиента", () => {
-    for (const source of ["product", "visualizer_room", "my_room", "general", "callback"] as const) {
+    for (const source of ["product", "visualizer_room", "my_room", "general", "callback", "project"] as const) {
       const copy = customerCopy(inquiry({ source }), showroom);
       for (const body of [copy.subject, copy.text, copy.html]) {
         expect(body, source).not.toMatch(pricey);

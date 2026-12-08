@@ -13,6 +13,7 @@
  * 3. Вътрешните полета (бележки, отговорник, статус, история) не влизат.
  */
 import { customerCopyText as t } from "@/content/customer-copy";
+import { groupByRoom, roomLabel } from "@/lib/project/state";
 import type { Inquiry, InquiryItem } from "./types";
 
 /** Контактите на шоурума: идват от „Обекти и работно време“ в панела (lib/content) */
@@ -46,6 +47,10 @@ function itemLine(item: InquiryItem): string {
 export function customerCopy(inquiry: Inquiry, showroom: CopyShowroom): CustomerCopy {
   const name = oneLine(inquiry.customer.name);
   const items = inquiry.items.map(itemLine);
+  // „Моят проект“: продуктите са по стаи, както ги е подредил клиентът
+  const byRoom = inquiry.items.some((item) => item.room)
+    ? groupByRoom(inquiry.items).map((group) => ({ title: group.room ? roomLabel(group.room) : t.noRoom, lines: group.items.map(itemLine) }))
+    : null;
   const facts: string[] = [];
   if (inquiry.source === "callback") {
     facts.push(t.callback);
@@ -63,7 +68,7 @@ export function customerCopy(inquiry: Inquiry, showroom: CopyShowroom): Customer
     ...(facts.length ? ["", ...facts] : []),
     "",
     t.items,
-    ...(items.length ? items.map((line) => `- ${line}`) : [t.noItems]),
+    ...(byRoom ? byRoom.flatMap((group) => [`${group.title}:`, ...group.lines.map((line) => `- ${line}`)]) : items.length ? items.map((line) => `- ${line}`) : [t.noItems]),
     "",
     t.nextTitle,
     ...t.next.map((step, i) => `${i + 1}. ${step}`),
@@ -80,7 +85,7 @@ ${p(t.greeting(name))}
 <p>${esc(t.received(inquiry.number))}<br>${esc(t.keep)}</p>
 ${facts.map(p).join("\n")}
 <p><b>${esc(t.items)}</b></p>
-${items.length ? `<ul>${items.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>` : p(t.noItems)}
+${byRoom ? byRoom.map((group) => `<p>${esc(group.title)}</p><ul>${group.lines.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>`).join("\n") : items.length ? `<ul>${items.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>` : p(t.noItems)}
 <p><b>${esc(t.nextTitle)}</b></p>
 <ol>${t.next.map((step) => `<li>${esc(step)}</li>`).join("")}</ol>
 <p><b>${esc(t.showroom)}</b><br>${contacts.map(esc).join("<br>")}</p>

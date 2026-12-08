@@ -85,6 +85,22 @@ const bodies = {
     website: "",
     idempotencyKey: "key-myroom-00000001",
   },
+  project: {
+    ...contact,
+    source: "project",
+    area: "",
+    message: "",
+    products: [
+      { name: "име от браузъра", variantId: "item-900001", code: "TEST-FLOOR-001", href: "/podove/x", room: "hol" },
+      { name: "име от браузъра", variantId: "item-900003", href: "/vrati/x", room: "hol" },
+      { name: "име от браузъра", variantId: "item-900002", href: "/steni/x", room: "kuhnya" },
+    ],
+    pictures: [],
+    pro: false,
+    page: "/moyata-staya",
+    website: "",
+    idempotencyKey: "key-project-0000001",
+  },
   general: {
     ...contact,
     phone: "",
@@ -161,6 +177,52 @@ describe("captureInquiry: всеки вход прави точно един в�
     ]);
     // квадратурата е за цялото запитване: при няколко продукта не се приписва на никой от тях
     expect(r.kind === "created" && r.inquiry.areaM2).toBe(60);
+  });
+
+  it("„Моят проект“: едно запитване с всички продукти, всеки със стаята си, намерени в каталога", async () => {
+    const { deps, count } = setup();
+    const r = await captureInquiry(bodies.project, ctx, deps);
+    expect(r.kind).toBe("created");
+    if (r.kind !== "created") return;
+    expect(await count()).toBe(1);
+    expect(r.inquiry).toMatchObject({ source: "project", sourcePage: "/moyata-staya", number: "Z-2026-000001" });
+    expect(r.inquiry.items).toEqual([
+      { productCode: "TEST-FLOOR-001", legacyElem: "900001", name: "Тестов ламинат Дъб", verified: true, room: "hol" },
+      { productCode: "TEST-DOOR-003", name: "Тестова врата", verified: true, room: "hol" },
+      { productCode: "000TEST-WALL", legacyElem: "900002", name: "Тестов стенен панел", verified: true, room: "kuhnya" },
+    ]);
+    // без цени, количества и блок за визуализатора
+    expect(r.inquiry.visualizer).toBeUndefined();
+    expect(JSON.stringify(r.inquiry)).not.toMatch(/price|quantity|име от браузъра/);
+    // същият ключ втори път: същото запитване и същият номер
+    const again = await captureInquiry(bodies.project, ctx, deps);
+    expect(again.kind === "duplicate" && again.inquiry.number).toBe(r.inquiry.number);
+    expect(await count()).toBe(1);
+  });
+
+  it("„Моят проект“: непозната стая се пропуска, продукт без стая остава без нея; цена и количество не се четат", async () => {
+    const { deps } = setup();
+    const r = await captureInquiry(
+      {
+        ...bodies.project,
+        idempotencyKey: "key-project-0000002",
+        products: [
+          { name: "x", variantId: "item-900001", room: "garazh", price: "24,90", quantity: 12 },
+          { name: "x", variantId: "item-900002" },
+          { name: "x", variantId: "item-900003", room: { id: "hol" } },
+        ],
+      },
+      ctx,
+      deps,
+    );
+    expect(r.kind === "created" && r.inquiry.items.map((i) => [i.productCode, i.room])).toEqual([["TEST-FLOOR-001", undefined], ["000TEST-WALL", undefined], ["TEST-DOOR-003", undefined]]);
+    expect(r.kind === "created" && JSON.stringify(r.inquiry)).not.toMatch(/24,90|garazh|quantity/);
+  });
+
+  it("стаята се чете само за „Моят проект“: другите входове не я пазят", async () => {
+    const { deps } = setup();
+    const r = await captureInquiry({ ...bodies.product, products: [{ ...bodies.product.products[0], room: "hol" }] }, ctx, deps);
+    expect(r.kind === "created" && r.inquiry.items[0].room).toBeUndefined();
   });
 
   it("общата форма: само имейл → предпочитан контакт имейл; без продукти", async () => {
