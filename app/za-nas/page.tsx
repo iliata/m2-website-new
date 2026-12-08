@@ -6,21 +6,21 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ArrowIcon } from "@/components/icons";
 import { RevealRoot } from "@/components/home/FrontMotion";
-import { Lines, Proofs, VisitBand } from "@/components/pages/PageBits";
+import { Faq, Lines, Proofs, VisitBand } from "@/components/pages/PageBits";
 import { aboutPage } from "@/content/pages";
 import { aboutContent } from "@/lib/about";
+import { faqFor, pageContent } from "@/lib/content";
+import { pageMetadata } from "@/lib/content/seo";
 import "@/styles/front.css";
 import "@/styles/pages.css";
 
-export const metadata: Metadata = {
-  title: "За нас | М2 Флорингс",
-  description: "М2 Флорингс е директен вносител на подове, врати, плочки и санитария от европейски производители, с шоурум в София.",
-  alternates: { canonical: "/za-nas" },
-};
+export const generateMetadata = (): Promise<Metadata> => pageMetadata("/za-nas");
 
-export default function AboutPage() {
+export default async function AboutPage() {
   const about = aboutContent();
   if (!about) notFound();
+  // надписът, заглавието и уводът са от панела („Страници и въпроси“); марките идват от старата страница
+  const [page, faq] = await Promise.all([pageContent("za-nas"), faqFor("za-nas")]);
   return (
     <>
       <Header />
@@ -28,9 +28,9 @@ export default function AboutPage() {
         <RevealRoot />
         <section className="wrap pg-hero ab-hero" aria-labelledby="ab-title">
           <div className="pg-hero-copy">
-            <p className="fx-label pg-enter">{aboutPage.label}</p>
-            <Lines as="h1" id="ab-title" lines={aboutPage.title} className="fx-title pg-title" />
-            <div className="pg-prose pg-enter" style={{ "--i": 2 } as React.CSSProperties} dangerouslySetInnerHTML={{ __html: about.intro }} />
+            <p className="fx-label pg-enter">{page.label}</p>
+            <Lines as="h1" id="ab-title" lines={page.title} className="fx-title pg-title" />
+            <div className="pg-prose pg-enter" style={{ "--i": 2 } as React.CSSProperties} dangerouslySetInnerHTML={{ __html: page.intro }} />
           </div>
           <figure className="ab-photo pg-enter" style={{ "--i": 3 } as React.CSSProperties}>
             <Image src={aboutPage.photo.src} alt={aboutPage.photo.alt} fill priority sizes="(max-width: 900px) 92vw, 44vw" quality={65} />
@@ -72,6 +72,7 @@ export default function AboutPage() {
           ))}
         </section>
 
+        <Faq items={faq} id="ab-faq" />
         <VisitBand variant="about" />
       </main>
       <Footer />

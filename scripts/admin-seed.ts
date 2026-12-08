@@ -23,6 +23,10 @@ import type {
   StaffUser,
 } from "../lib/admin/types";
 import type { Surface } from "../lib/visualizer/studio-types";
+import { defaultFacts, defaultFaq, defaultHome, defaultLocation, defaultPage, defaultPosts } from "../lib/content/defaults";
+import { LOCATION_IDS, PAGE_IDS, keys, type PageDoc } from "../lib/content/types";
+import { kindOfKey } from "../lib/admin/content/rights";
+import type { ExtraPublish } from "../lib/admin/content/types";
 
 /* ── повторяемо „случайно“ ── */
 let seed = 20261207;
@@ -156,6 +160,31 @@ export async function seedCatalog(store: AdminStore, today: string) {
   return out;
 }
 
+/**
+ * Съдържанието: внася всичко, което сайтът показва сега (началната страница, страниците, въпросите, 34-те статии,
+ * обектите с работното време, фирмените факти празни и непотвърдени), като публикувано от панела. Сайтът остава
+ * същият (проверено със scripts/snapshot-public.mjs). Отгоре: една чернова на „Услуги“ и едно предложение за
+ * пренасочване от редактора, означени като демо; черновите не се виждат на сайта.
+ */
+export async function seedContent(store: AdminStore) {
+  const system = { kind: "system" as const, id: "admin-seed" };
+  const editor = { kind: "staff" as const, id: "u-editor" };
+  const docs: [string, unknown][] = [
+    [keys.home, defaultHome()],
+    ...PAGE_IDS.map((id): [string, unknown] => [keys.page(id), defaultPage(id)]),
+    [keys.faq, defaultFaq()],
+    ...defaultPosts().map((p): [string, unknown] => [keys.post(p.id), p]),
+    ...LOCATION_IDS.map((id): [string, unknown] => [keys.location(id), defaultLocation(id)]),
+    [keys.facts, defaultFacts()],
+  ];
+  const items: ExtraPublish[] = docs.map(([key, doc]) => ({ key, kind: kindOfKey(key)!, doc }));
+  const added = await store.content.importPublished(items, system);
+  const uslugi = defaultPage("uslugi") as PageDoc;
+  await store.content.saveDraft(keys.page("uslugi"), "page", 1, { ...uslugi, lead: "Демо чернова от панела: не се вижда на сайта." }, editor);
+  await store.content.saveDraft(keys.redirect("/bg/demo-star-adres.htm"), "redirect", 0, { from: "/bg/demo-star-adres.htm", to: "/uslugi", decision: "Демо предложение от редактора." }, editor);
+  return [`внесени ${added} записа (статии: ${defaultPosts().length})`, "чернова: Услуги (демо)", "предложение за пренасочване (демо)"];
+}
+
 async function main() {
   const now = new Date();
   const today = sofiaDay(now);
@@ -276,10 +305,12 @@ async function main() {
   const store = createLocalStore();
   await store.replace(data);
   const catalogLines = await seedCatalog(store, today);
+  const contentLines = await seedContent(store);
   const by = (s: InquiryStatus) => data.inquiries.filter((i) => i.status === s).length;
   console.log(`Записани ${data.inquiries.length} примерни запитвания в ${store.file}`);
   console.log(`  ново ${by("new")}, в работа ${by("in_progress")}, чака ${by("waiting")}, приключено ${by("closed")}, отпаднало ${by("dropped")}`);
   for (const line of catalogLines) console.log(`  каталог: ${line}`);
+  for (const line of contentLines) console.log(`  съдържание: ${line}`);
   console.log(`  служители: ${data.staff.map((s) => `${s.name} (${s.role})`).join(", ")}`);
 }
 

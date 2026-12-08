@@ -9,14 +9,11 @@ import { Lines, VisitBand } from "@/components/pages/PageBits";
 import { sections } from "@/config/sections";
 import { catalogPage as t } from "@/content/pages";
 import { catalog } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/content/seo";
 import "@/styles/front.css";
 import "@/styles/pages.css";
 
-export const metadata: Metadata = {
-  title: "Каталог | М2 Флорингс",
-  description: "Разгледайте подове, врати, облицовки, плочки, санитария и материали за навън.",
-  alternates: { canonical: "/produkti" },
-};
+export const generateMetadata = (): Promise<Metadata> => pageMetadata("/produkti");
 
 const spaced = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, " ");
 

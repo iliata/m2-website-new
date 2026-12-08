@@ -20,6 +20,8 @@ import type {
 
 import type { PublishedSiteData, SiteSeriesFields } from "@/lib/catalog/site-fields";
 import type { BrandRestriction, PromotionRecord, SeriesSiteRecord, TryStop } from "../catalog/types";
+import type { CheckRun, ContentKind, ContentRecord, ContentResult, ExtraPublish } from "../content/types";
+import type { PublishedContent, PublishedRedirects } from "@/lib/content/types";
 
 /** Кой прави промяната (за журнала) */
 export interface Actor {
@@ -190,6 +192,34 @@ export interface CatalogSiteRepository {
   published(): Promise<PublishedSiteData>;
 }
 
+/* ───────────────────────── Съдържание и SEO ───────────────────────── */
+
+/**
+ * Началната страница, страниците и въпросите, блогът, обектите, фактите, SEO и пренасочванията: един вид запис с
+ * чернова, публикувана версия и история. Правата се проверяват преди хранилището (lib/admin/content/actions.ts).
+ */
+export interface ContentRepository {
+  records(kind?: ContentKind): Promise<ContentRecord[]>;
+  get(key: string): Promise<ContentRecord | null>;
+  /** записва чернова; успява само при очакваната версия (0 = още няма запис) */
+  saveDraft(key: string, kind: ContentKind, expectedVersion: number, doc: unknown, actor: Actor): Promise<ContentResult>;
+  /**
+   * черновата става публикувана (и излиза в публикувания образ) заедно с `extra` (пренасочването при смяна на
+   * адреса); `slugOf` пази адресите на статиите да не се повтарят
+   */
+  publish(key: string, expectedVersion: number, actor: Actor, extra?: ExtraPublish[]): Promise<ContentResult>;
+  discardDraft(key: string, expectedVersion: number, actor: Actor): Promise<ContentResult>;
+  /** копира публикувана версия от историята в черновата (сайтът не се сменя до „Публикувай“) */
+  restore(key: string, expectedVersion: number, n: number, actor: Actor): Promise<ContentResult>;
+  /** внасяне: записва като публикувани само липсващите записи; връща броя */
+  importPublished(items: ExtraPublish[], actor: Actor): Promise<number>;
+  addRun(run: Omit<CheckRun, "id">): Promise<CheckRun>;
+  runs(kind: CheckRun["kind"], limit?: number): Promise<CheckRun[]>;
+  /** публикуваното, както го чете публичният сайт */
+  published(): Promise<PublishedContent>;
+  publishedRedirects(): Promise<PublishedRedirects>;
+}
+
 export interface AdminStore {
   /** "local" (файл на диска) или "supabase" */
   kind: string;
@@ -198,4 +228,5 @@ export interface AdminStore {
   tasks: TaskRepository;
   audit: AuditRepository;
   catalog: CatalogSiteRepository;
+  content: ContentRepository;
 }

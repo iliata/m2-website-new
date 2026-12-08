@@ -8,21 +8,20 @@ import { RevealRoot } from "@/components/home/FrontMotion";
 import { Faq, Lines, Proofs, VisitBand } from "@/components/pages/PageBits";
 import { servicesPage as t } from "@/content/pages";
 import { site } from "@/content/site";
-import { partText, splitPage, type Part } from "@/lib/editorial-parts";
+import { faqFor, pageContent } from "@/lib/content";
+import { pageMetadata } from "@/lib/content/seo";
+import { partText, type Part } from "@/lib/editorial-parts";
 import "@/styles/front.css";
 import "@/styles/pages.css";
 
-export const metadata: Metadata = {
-  title: "Услуги | М2 Флорингс",
-  description: "Консултация, оглед и измерване, мостри, проект на баня, подготовка на основата, доставка и монтаж от собствени екипи в цялата страна.",
-  alternates: { canonical: "/uslugi" },
-};
+export const generateMetadata = (): Promise<Metadata> => pageMetadata("/uslugi");
 
 const no = (n: number) => String(n).padStart(2, "0");
 
-export default function ServicesPage() {
-  const page = splitPage("uslugi");
-  const parts = page?.parts ?? [];
+export default async function ServicesPage() {
+  // текстовете са от панела („Страници и въпроси“), без публикувано: старата страница, разделена както досега
+  const [page, faq] = await Promise.all([pageContent("uslugi"), faqFor("uslugi")]);
+  const parts: Part[] = page.sections.map((s) => ({ id: s.id, title: s.title, html: s.body, level: 2 }));
   const stepsPart = parts.find((p) => /как работим/i.test(p.title));
   const services = parts.filter((p) => p !== stepsPart);
   const used = new Set<Part>();
@@ -43,9 +42,9 @@ export default function ServicesPage() {
         <RevealRoot />
         <section className="wrap pg-hero us-hero" aria-labelledby="us-title">
           <div className="pg-hero-copy">
-            <p className="fx-label pg-enter">{t.label}</p>
-            <Lines as="h1" id="us-title" lines={t.title} className="fx-title pg-title" />
-            {page?.intro && <div className="fx-text pg-enter" style={{ "--i": 2 } as React.CSSProperties} dangerouslySetInnerHTML={{ __html: page.intro }} />}
+            <p className="fx-label pg-enter">{page.label}</p>
+            <Lines as="h1" id="us-title" lines={page.title} className="fx-title pg-title" />
+            {page.intro && <div className="fx-text pg-enter" style={{ "--i": 2 } as React.CSSProperties} dangerouslySetInnerHTML={{ __html: page.intro }} />}
             <div className="pg-actions pg-enter" style={{ "--i": 3 } as React.CSSProperties}>
               <Link prefetch={false} href="/shourum" className="fx-btn fx-btn-wine">{t.visit} <ArrowIcon /></Link>
               <a href={site.phone.href} className="fx-btn hc-btn-line"><PhoneIcon /> {t.call}</a>
@@ -119,7 +118,7 @@ export default function ServicesPage() {
           </section>
         )}
 
-        <Faq items={page?.faq ?? []} id="us-faq" />
+        <Faq items={faq} id="us-faq" />
         <VisitBand variant="services" />
       </main>
       <Footer />

@@ -10,14 +10,14 @@ import { ArrowIcon, PhoneIcon, PinIcon } from "@/components/icons";
 import { ProductEdit } from "@/components/retail/ProductEdit";
 import { sections } from "@/config/sections";
 import { brands } from "@/content/brands";
-import { frontBrands, frontFacts, frontHero, frontMaterials, frontOffers, frontProofs, frontRooms, frontStory, frontTry, frontVisit } from "@/content/front";
+import { frontBrands, frontHero, frontMaterials, frontProofs, frontRooms, frontTry, frontVisit } from "@/content/front";
 import { rooms } from "@/content/rooms";
 import { site } from "@/content/site";
-import posts from "@/data/posts.json";
 import { catalog } from "@/lib/catalog";
 import { priceText, variantName } from "@/lib/catalog/query";
 import { CategoryTree, seriesHref } from "@/lib/catalog/routes";
-import { promoPicks } from "@/lib/catalog/showcase";
+import { featuredPicks, promoPicks } from "@/lib/catalog/showcase";
+import { blockFilled, homeContent, hoursView, postBySlug, shownFacts } from "@/lib/content";
 import { FrontHero, type FanStrip } from "./FrontHero";
 import { RevealRoot, TryFloors, type TryFloor } from "./FrontMotion";
 import "@/styles/front.css";
@@ -43,8 +43,9 @@ const proofIcons: Record<string, React.ReactNode> = {
 };
 
 export async function Front() {
-  const [categories, series] = await Promise.all([catalog.categories(), catalog.listSeries()]);
+  const [categories, series, home, showroom, facts] = await Promise.all([catalog.categories(), catalog.listSeries(), homeContent(), hoursView("showroom"), shownFacts()]);
   const tree = new CategoryTree(categories);
+  const { materials, try: tryBlock, rooms: roomsBlock, offers: offersBlock, banner, story, visit } = home;
 
   // Първият екран: броят продукти и мострите във ветрилото идват от каталога.
   const counts = new Map<string, number>();
@@ -80,10 +81,14 @@ export async function Front() {
     }];
   });
 
-  const offers = promoPicks(series, 4);
-  const story = posts.find((p) => p.slug === frontStory.slug);
-  const facts = frontFacts.filter((f) => f.value);
-  const media = frontVisit.media ?? frontVisit.fallback;
+  // избраните серии от панела; архивирана или скрита серия отпада (панелът показва сигнал), без избрани: промоциите
+  const featured = featuredPicks(series, offersBlock.series);
+  const offers = featured.length ? featured : promoPicks(series, 4);
+  const storyPost = story.action?.href.startsWith("/blog/") ? await postBySlug(story.action.href.slice("/blog/".length)) : null;
+  const showStory = blockFilled("story", story) && (!story.action?.href.startsWith("/blog/") || !!storyPost);
+  const showBanner = blockFilled("banner", banner);
+  const media = visit.image;
+  const { loc } = showroom;
 
   return (
     <>
@@ -95,12 +100,12 @@ export async function Front() {
         <section className="fx-cats" aria-labelledby="fx-materials">
           <div className="wrap fx-head">
             <div>
-              <p className="fx-label" data-rv>{frontMaterials.label}</p>
-              <Title id="fx-materials" lines={frontMaterials.title} />
+              <p className="fx-label" data-rv>{materials.label}</p>
+              <Title id="fx-materials" lines={materials.title} />
             </div>
             <div className="fx-head-side" data-rv>
-              <p>{frontMaterials.text}</p>
-              <Link prefetch={false} href={frontMaterials.all.href} className="fx-link">{frontMaterials.all.label} <ArrowIcon /></Link>
+              <p>{materials.text}</p>
+              <Link prefetch={false} href={materials.link.href} className="fx-link">{materials.link.label} <ArrowIcon /></Link>
             </div>
           </div>
           <div className="fx-cat-row">
@@ -133,13 +138,13 @@ export async function Front() {
         <section className="fx-try" aria-labelledby="fx-try">
           <div className="wrap fx-try-inner">
             <div className="fx-try-copy">
-              <p className="fx-label" data-rv>{frontTry.label}</p>
-              <Title id="fx-try" lines={frontTry.title} />
-              <p className="fx-text" data-rv>{frontTry.text}</p>
+              <p className="fx-label" data-rv>{tryBlock.label}</p>
+              <Title id="fx-try" lines={tryBlock.title} />
+              <p className="fx-text" data-rv>{tryBlock.text}</p>
               <ol className="fx-steps">
                 {frontTry.steps.map((s, i) => <li key={s} data-rv style={{ "--i": i } as React.CSSProperties}><span>{i + 1}</span>{s}</li>)}
               </ol>
-              <Link prefetch={false} href={frontTry.action.href} className="fx-btn fx-btn-wine" data-rv>{frontTry.action.label} <ArrowIcon /></Link>
+              <Link prefetch={false} href={tryBlock.action.href} className="fx-btn fx-btn-wine" data-rv>{tryBlock.action.label} <ArrowIcon /></Link>
             </div>
             <div data-rv="rise"><TryFloors floors={floors} hint={frontTry.hint} /></div>
           </div>
@@ -148,11 +153,11 @@ export async function Front() {
         <section className="fx-rooms" aria-labelledby="fx-rooms">
           <div className="wrap fx-head">
             <div>
-              <p className="fx-label" data-rv>{frontRooms.label}</p>
-              <Title id="fx-rooms" lines={frontRooms.title} />
+              <p className="fx-label" data-rv>{roomsBlock.label}</p>
+              <Title id="fx-rooms" lines={roomsBlock.title} />
             </div>
             <div className="fx-head-side" data-rv>
-              <p>{frontRooms.text}</p>
+              <p>{roomsBlock.text}</p>
               <Link prefetch={false} href={frontRooms.house.href} className="fx-link">{frontRooms.house.label} <ArrowIcon /></Link>
               <Link prefetch={false} href={frontRooms.helper.href} className="fx-link">{frontRooms.helper.label} <ArrowIcon /></Link>
             </div>
@@ -172,12 +177,26 @@ export async function Front() {
           <section className="fx-offers wrap" aria-labelledby="fx-offers">
             <div className="fx-head">
               <div>
-                <p className="fx-label" data-rv>{frontOffers.label}</p>
-                <Title id="fx-offers" lines={frontOffers.title} />
+                <p className="fx-label" data-rv>{offersBlock.label}</p>
+                <Title id="fx-offers" lines={offersBlock.title} />
               </div>
-              <Link prefetch={false} href={frontOffers.all.href} className="fx-link" data-rv>{frontOffers.all.label} <ArrowIcon /></Link>
+              <Link prefetch={false} href={offersBlock.link.href} className="fx-link" data-rv>{offersBlock.link.label} <ArrowIcon /></Link>
             </div>
             <div data-rv="rise"><ProductEdit picks={offers} tree={tree} /></div>
+          </section>
+        )}
+
+        {showBanner && banner.image && banner.action && (
+          <section className="fx-story wrap" aria-labelledby="fx-banner">
+            <Link prefetch={false} href={banner.action.href} className="fx-story-photo" data-rv="rise" aria-label={banner.action.label}>
+              <Image src={banner.image.src} alt={banner.image.alt} fill sizes="(max-width: 760px) 92vw, 56vw" quality={75} />
+            </Link>
+            <div className="fx-story-copy">
+              {banner.label && <p className="fx-label" data-rv>{banner.label}</p>}
+              <Title id="fx-banner" lines={banner.title} />
+              {banner.text && <p className="fx-text" data-rv>{banner.text}</p>}
+              <Link prefetch={false} href={banner.action.href} className="fx-link" data-rv>{banner.action.label} <ArrowIcon /></Link>
+            </div>
           </section>
         )}
 
@@ -192,16 +211,16 @@ export async function Front() {
           </div>
         </section>
 
-        {story && (
+        {showStory && story.image && story.action && (
           <section className="fx-story wrap" aria-labelledby="fx-story">
-            <Link prefetch={false} href={`/blog/${story.slug}`} className="fx-story-photo" data-rv="rise" aria-label={frontStory.action}>
-              <Image src={frontStory.image.src} alt={frontStory.image.alt} fill sizes="(max-width: 760px) 92vw, 56vw" quality={75} />
+            <Link prefetch={false} href={story.action.href} className="fx-story-photo" data-rv="rise" aria-label={story.action.label}>
+              <Image src={story.image.src} alt={story.image.alt} fill sizes="(max-width: 760px) 92vw, 56vw" quality={75} />
             </Link>
             <div className="fx-story-copy">
-              <p className="fx-label" data-rv>{frontStory.label}</p>
-              <Title id="fx-story" lines={frontStory.title} />
-              <p className="fx-text" data-rv>{frontStory.text}</p>
-              <Link prefetch={false} href={`/blog/${story.slug}`} className="fx-link" data-rv>{frontStory.action} <ArrowIcon /></Link>
+              <p className="fx-label" data-rv>{story.label}</p>
+              <Title id="fx-story" lines={story.title} />
+              <p className="fx-text" data-rv>{story.text}</p>
+              <Link prefetch={false} href={story.action.href} className="fx-link" data-rv>{story.action.label} <ArrowIcon /></Link>
             </div>
           </section>
         )}
@@ -209,11 +228,11 @@ export async function Front() {
         <section id="shourum" className="fx-visit" aria-labelledby="fx-visit">
           <div className="wrap fx-visit-inner">
             <div className="fx-visit-copy">
-              <p className="fx-label" data-rv>{frontVisit.label}</p>
-              <Title id="fx-visit" lines={frontVisit.title} />
-              <p className="fx-text" data-rv>{frontVisit.text}</p>
+              <p className="fx-label" data-rv>{visit.label}</p>
+              <Title id="fx-visit" lines={visit.title} />
+              <p className="fx-text" data-rv>{visit.text}</p>
               <div className="fx-visit-actions" data-rv>
-                <Link prefetch={false} href={frontVisit.primary.href} className="fx-btn fx-btn-light">{frontVisit.primary.label} <ArrowIcon /></Link>
+                <Link prefetch={false} href={visit.action.href} className="fx-btn fx-btn-light">{visit.action.label} <ArrowIcon /></Link>
                 <a href={site.phone.href} className="fx-btn fx-btn-glass"><PhoneIcon /> {site.phone.display}</a>
               </div>
             </div>
@@ -221,12 +240,12 @@ export async function Front() {
               {/* Място за истинска снимка или видео от шоурума: content/front.ts → frontVisit.media */}
               <span className="fx-visit-photo"><Image src={media.src} alt={media.alt} fill sizes="(max-width: 760px) 92vw, 40vw" quality={65} /></span>
               <div className="fx-visit-info">
-                <a href={site.showroom.mapUrl} target="_blank" rel="noopener noreferrer" className="fx-visit-address">
-                  <PinIcon /> <span>{site.showroom.city}, {site.showroom.address}<small>{frontVisit.directions}</small></span>
+                <a href={loc.mapUrl} target="_blank" rel="noopener noreferrer" className="fx-visit-address">
+                  <PinIcon /> <span>{loc.city}, {loc.address}<small>{frontVisit.directions}</small></span>
                 </a>
                 <dl>
                   <dt>{frontVisit.hoursTitle}</dt>
-                  {site.showroom.hours.map((h) => <dd key={h.days}><span>{h.days}</span><span>{h.time}</span></dd>)}
+                  {[...showroom.rows, ...showroom.extra].map((h) => <dd key={h.days}><span>{h.days}</span><span>{h.time}</span></dd>)}
                 </dl>
               </div>
             </div>
