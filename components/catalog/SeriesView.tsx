@@ -21,7 +21,7 @@ import { orderedImages } from "@/lib/catalog/images";
 import { productTypeOf } from "@/lib/catalog/product-type";
 import { doorPortrait, humanMeasure, presentationFacts, presentationFormat, productLayout, productLayouts, shownCode, soldByArea } from "@/lib/catalog/presentation";
 import { roomsOf } from "@/lib/catalog/rooms";
-import { cardVariant, collectionSlug, money, priceText, toneOf, variantName } from "@/lib/catalog/query";
+import { cardVariant, collectionSlug, money, toneOf, variantName } from "@/lib/catalog/query";
 import { categoryHref, type CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import type { Category, Series, Variant } from "@/lib/catalog/types";
 import { absoluteUrl, breadcrumbLd, productLd } from "@/lib/seo";
@@ -177,7 +177,7 @@ export function SeriesView({
     ? roomsOf(s).find((room) => kindsForRoom(room).includes(compareKind))
     : undefined;
   const seeInRoomHref = `${seriesText.seeInRoomHref}?material=${encodeURIComponent(v.id)}#snimka`;
-  const saved = { variantId: v.id, name: s.name, colorName: v.colorName, href: seriesHref(s, tree, v), image: main, price: v.price ? priceText(v.price) : undefined };
+  const saved = { variantId: v.id, name: s.name, colorName: v.colorName, code: v.code, href: seriesHref(s, tree, v), image: main };
 
   return (
     <>

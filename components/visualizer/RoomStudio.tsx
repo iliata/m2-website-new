@@ -10,6 +10,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { actions } from "@/content/site";
+import { HeartButton } from "@/components/HeartButton";
 import { myRoom } from "@/lib/my-room";
 import type { Pt } from "@/lib/visualizer/homography";
 import { coverage } from "@/lib/visualizer/image-ops";
@@ -805,6 +806,7 @@ export function RoomStudio({ rooms, initial }: Props) {
                     <button type="button" className="vz-link" onClick={() => startReplace(layer)}>{t.list.replace}</button>
                     <button type="button" className="vz-link" onClick={() => remove(layer.id)}>{t.list.remove}</button>
                     <Link href={layer.material.href} className="vz-link" prefetch={false}>{t.list.view}</Link>
+                    <HeartButton variant="link" product={{ variantId: layer.material.id, name: layer.material.name, code: layer.material.code, href: layer.material.href, image: layer.material.image }} />
                   </div>
                 </li>
                 );

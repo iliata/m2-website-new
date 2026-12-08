@@ -9,7 +9,7 @@ export const mainNav = {
     { label: "Шоурум", href: "/shourum" },
   ],
   search: { label: "Търсене", placeholder: "Например: под за кухня, бяла врата", action: "/tarsene", submit: "Търсете" },
-  myRoom: { label: "Моята стая", href: "/moyata-staya", aria: "Моята стая, запазени продукти" },
+  myRoom: { label: "Моят проект", href: "/moyata-staya", aria: "Моят проект, избрани продукти по стаи" },
   menu: { open: "Меню", close: "Затворете менюто" },
   allProducts: "Всички продукти",
 } as const;

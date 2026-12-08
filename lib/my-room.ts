@@ -1,19 +1,19 @@
 "use client";
 /**
- * „Моята стая“ (Фаза 4, решение 8): запазени продукти (сърца) и картинки от визуализатора.
- * Само в браузъра на посетителя (localStorage), без регистрация. Картинките не излизат от устройството,
- * освен ако посетителят изрично ги прикачи към запитване (решение 10).
+ * „Моят проект“ (преди „Моята стая“; Фаза 4, решение 8 и етап Б1 на плана за доверието): продуктите по стаи и
+ * картинките от визуализатора. Само в браузъра на посетителя (localStorage), без регистрация. Картинките не излизат
+ * от устройството, освен ако посетителят изрично ги прикачи към запитване (решение 10).
+ *
+ * Правилата за списъка (добавяне, местене, групиране, връзка за споделяне) са в lib/project/state.ts; тук е само
+ * пазенето. Всяко четене и писане е в try/catch: в браузър без място или със забранено хранилище сайтът работи,
+ * само че проектът не се пази.
  */
 import { useSyncExternalStore } from "react";
+import type { RoomId } from "@/content/rooms";
+import { normalizeItems, putItem, removeItem, type ProjectItem, type PutResult } from "@/lib/project/state";
 
-export interface SavedProduct {
-  variantId: string;
-  name: string;
-  colorName?: string | null;
-  href: string;
-  image?: string;
-  price?: string;
-}
+/** Продукт в проекта (цена не се пази: вижда се само на страницата на продукта) */
+export type SavedProduct = ProjectItem;
 
 export interface SavedPicture {
   id: string;
@@ -54,7 +54,8 @@ function read(): MyRoom {
   let value = EMPTY;
   try {
     const j = raw ? JSON.parse(raw) : null;
-    if (j && Array.isArray(j.products) && Array.isArray(j.pictures)) value = j;
+    // старите записи (без стая, без код, с цена) се четат: цената се маха, продуктът отива в „Още без стая“
+    if (j && Array.isArray(j.products) && Array.isArray(j.pictures)) value = { products: normalizeItems(j.products), pictures: j.pictures };
   } catch {
     // повредени данни → празна стая
   }
@@ -88,15 +89,19 @@ export function useMyRoom(): MyRoom {
 
 export const myRoom = {
   has: (variantId: string) => read().products.some((p) => p.variantId === variantId),
-  toggle(p: SavedProduct) {
+  /**
+   * Слага продукта в стая или го мести в друга. Връща какво е станало: „added“, „moved“, „same“, „full“ (проектът
+   * е пълен) или „failed“ (браузърът не може да пази).
+   */
+  put(p: SavedProduct, room: RoomId | undefined): PutResult["change"] | "failed" {
     const cur = read();
-    const exists = cur.products.some((x) => x.variantId === p.variantId);
-    write({ ...cur, products: exists ? cur.products.filter((x) => x.variantId !== p.variantId) : [p, ...cur.products] });
-    return !exists;
+    const next = putItem(cur.products, p, room);
+    if (next.change === "same" || next.change === "full") return next.change;
+    return write({ ...cur, products: next.items }) ? next.change : "failed";
   },
   removeProduct(variantId: string) {
     const cur = read();
-    write({ ...cur, products: cur.products.filter((x) => x.variantId !== variantId) });
+    write({ ...cur, products: removeItem(cur.products, variantId) });
   },
   /** Идентификатор на снимката или false, когато браузърът не може да я запази. */
   addPicture(p: Omit<SavedPicture, "id" | "savedAt">): string | false {

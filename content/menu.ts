@@ -180,7 +180,7 @@ export const menuText = {
   showroom: { label: "Шоурум", href: "/shourum" },
   inquiry: { label: "Запитване", href: "/zapitvane" },
   search: "Търсене",
-  myRoom: "Моята стая",
+  myRoom: "Моят проект",
   open: "Отворете менюто",
   close: "Затворете менюто",
   nav: "Основно меню",

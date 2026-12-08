@@ -17,7 +17,7 @@ export const visualizerText = {
   download: "Свалете картинката",
   downloadName: "m2-vizualizator.jpg",
   save: "Запазете картинката",
-  saved: "Картинката е в „Моята стая“.",
+  saved: "Картинката е в „Моят проект“.",
   savedLink: "Вижте",
   pick: "Изберете под",
   count: (n: number) => (n === 1 ? "1 под" : `${n.toLocaleString("bg-BG")} пода`),

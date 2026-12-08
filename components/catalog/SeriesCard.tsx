@@ -83,9 +83,9 @@ export function SeriesCard({
     variantId: variant.id,
     name: series.name,
     colorName: variant.colorName,
+    code: variant.code,
     href,
     image,
-    price: price ?? undefined,
   };
   return (
     <div className="relative">

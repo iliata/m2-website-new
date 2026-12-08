@@ -489,3 +489,61 @@
   .product-edition .product-images > :not(.product-main-image, .product-plate-note) { order: 3; }
   .product-edition .product-extra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ── „Моят проект“: прозорчето за избор на стая и текстовият бутон за добавяне (components/HeartButton.tsx) ── */
+.pj-dialog {
+  width: min(26rem, calc(100vw - 2 * var(--m2-gutter)));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--m2-line);
+  border-radius: var(--m2-radius-card);
+  background: var(--m2-surface);
+  color: var(--m2-fg);
+  box-shadow: var(--m2-shadow-pop);
+  overflow: auto;
+}
+.pj-dialog::backdrop { background: var(--m2-overlay); }
+.pj-dialog-box { display: grid; gap: 0.75rem; padding: 1.5rem; }
+.pj-dialog-title { font-family: var(--m2-display); font-size: var(--m2-text-card); font-weight: 500; line-height: 1.2; }
+.pj-dialog-name { font-weight: 500; overflow-wrap: anywhere; }
+.pj-dialog-hint { color: var(--m2-fg-secondary); font-size: var(--m2-text-small); }
+.pj-rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.25rem; }
+.pj-room {
+  width: 100%;
+  min-height: var(--m2-control);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--m2-border);
+  border-radius: var(--m2-radius-pill);
+  background: var(--m2-bg);
+  font-size: var(--m2-text-chip);
+  cursor: pointer;
+  transition: background var(--m2-fast), border-color var(--m2-fast), color var(--m2-fast);
+}
+.pj-room:hover { border-color: var(--m2-wine); }
+.pj-room[aria-pressed="true"] { border-color: var(--m2-wine); background: var(--m2-wine); color: var(--m2-on-dark); }
+.pj-dialog-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; margin-top: 0.5rem; }
+.pj-dialog-actions .btn { margin-left: auto; }
+.pj-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--m2-text-small);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.pj-link:hover { color: var(--m2-wine); }
+.pj-link[data-saved] { color: var(--m2-wine); font-weight: 500; }
+.pj-dialog :focus-visible, .pj-link:focus-visible { outline: 2px solid var(--m2-wine); outline-offset: 2px; }
+
+/* на хартия: без лентата долу на телефон и без бутоните */
+@media print {
+  .m-bar, .m2-skip, [data-print-hide] { display: none !important; }
+}

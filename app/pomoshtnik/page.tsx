@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CompareButton, CompareTray } from "@/components/catalog/CompareControls";
+import { HeartButton } from "@/components/HeartButton";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { RevealRoot } from "@/components/home/FrontMotion";
@@ -151,6 +152,7 @@ export default async function DiscoveryPage({ searchParams }: Props) {
                       {/* последният ред е еднакъв във всички карти: сравнение и проба на снимка, ако моделът е във визуализатора, иначе продуктът */}
                       <div className="dv-card-actions">
                         <CompareButton kind={kind} id={variant.id} name={name} />
+                        <HeartButton variant="link" product={{ variantId: variant.id, name: series.name, colorName: variant.colorName, code: variant.code, href, image: variant.images[0] }} />
                         {surface
                           ? <Link className="discovery-try dv-try" href={`/vizualizator?material=${variant.id}#snimka`}>{t.results.tryPhoto} <ArrowIcon /></Link>
                           : <Link className="discovery-try dv-try" href={href}>{t.results.seeProduct} <ArrowIcon /></Link>}
