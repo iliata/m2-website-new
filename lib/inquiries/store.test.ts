@@ -2,10 +2,12 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { createSqliteD1 } from "@/lib/storage/sqlite-d1";
+import { createD1InquiryStore } from "./d1-store";
 import { createLocalInquiryStore } from "./local-store";
 import { formatInquiryNumber, inquiryNumberPattern, inquiryYear, issueInquiryNumber } from "./number";
 import { clientIp, createMemoryRateLimiter } from "./rate-limit";
-import { allowedTransitions, canTransition, InvalidCursorError, type NewInquiry } from "./store";
+import { allowedTransitions, canTransition, InvalidCursorError, type InquiryStore, type NewInquiry } from "./store";
 import { inquiryStatuses } from "./types";
 
 const tempFile = () => path.join(mkdtempSync(path.join(tmpdir(), "m2-inq-")), "inquiries.json");
@@ -34,9 +36,33 @@ function clockFrom(start: string) {
   return () => new Date((t += 1000));
 }
 
-describe("хранилището на запитванията (файлът за разработка)", () => {
+/**
+ * Едни и същи тестове за всяко изпълнение на хранилището. `open()` прави ново празно хранилище и връща как се
+ * отваря още един екземпляр върху него (два екземпляра са като два процеса, съответно две заявки към базата).
+ */
+const backends: { name: string; open: () => (clock?: () => Date) => InquiryStore }[] = [
+  {
+    name: "файлът за разработка",
+    open: () => {
+      const file = tempFile();
+      return (clock) => createLocalInquiryStore(file, clock);
+    },
+  },
+  {
+    // истинската схема от migrations/ върху SQLite в паметта (lib/storage/sqlite-d1.ts)
+    name: "D1",
+    open: () => {
+      const db = createSqliteD1();
+      return (clock) => createD1InquiryStore(db, clock);
+    },
+  },
+];
+
+describe.each(backends)("хранилището на запитванията ($name)", ({ open }) => {
+  const fresh = (clock?: () => Date) => open()(clock);
+
   it("create и getById: записът се връща с пореден rev", async () => {
-    const store = createLocalInquiryStore(tempFile());
+    const store = fresh();
     const a = await store.create(sample(1));
     const b = await store.create(sample(2));
     expect(a).toMatchObject({ created: true, inquiry: { rev: 1 } });
@@ -46,7 +72,7 @@ describe("хранилището на запитванията (файлът з�
   });
 
   it("същият ключ никога не прави втори запис: връща се първият", async () => {
-    const store = createLocalInquiryStore(tempFile());
+    const store = fresh();
     const first = await store.create(sample(1, "same-key-0000000001"));
     const again = await store.create({ ...sample(2, "same-key-0000000001"), message: "друг текст" });
     expect(again.created).toBe(false);
@@ -55,9 +81,9 @@ describe("хранилището на запитванията (файлът з�
   });
 
   it("осем едновременни заявки с един ключ през два екземпляра (като два процеса): точно един запис", async () => {
-    const file = tempFile();
-    const a = createLocalInquiryStore(file);
-    const b = createLocalInquiryStore(file);
+    const instance = open();
+    const a = instance();
+    const b = instance();
     const results = await Promise.all(Array.from({ length: 8 }, (_, i) => (i % 2 ? a : b).create(sample(i + 1, "race-key-0000000001"))));
     expect(results.filter((r) => r.created)).toHaveLength(1);
     expect(new Set(results.map((r) => r.inquiry.id)).size).toBe(1);
@@ -65,7 +91,7 @@ describe("хранилището на запитванията (файлът з�
   });
 
   it("номерът за клиента: Z-ГГГГ-000001, пореден за годината; повторена заявка връща същия номер", async () => {
-    const store = createLocalInquiryStore(tempFile());
+    const store = fresh();
     const a = await store.create(sample(1));
     const b = await store.create(sample(2));
     const again = await store.create(sample(3, sample(1).idempotencyKey));
@@ -79,9 +105,9 @@ describe("хранилището на запитванията (файлът з�
   });
 
   it("номерата са уникални при едновременно създаване: 40 различни запитвания през два екземпляра (като два процеса)", async () => {
-    const file = tempFile();
-    const a = createLocalInquiryStore(file);
-    const b = createLocalInquiryStore(file);
+    const instance = open();
+    const a = instance();
+    const b = instance();
     const results = await Promise.all(Array.from({ length: 40 }, (_, i) => (i % 2 ? a : b).create(sample(i + 1))));
     const numbers = results.map((r) => r.inquiry.number);
     expect(results.every((r) => r.created)).toBe(true);
@@ -92,7 +118,7 @@ describe("хранилището на запитванията (файлът з�
   });
 
   it("всяка година започва от 000001; годината е по софийско време", async () => {
-    const store = createLocalInquiryStore(tempFile());
+    const store = fresh();
     const at = (n: number, createdAt: string) => store.create({ ...sample(n), createdAt });
     const last = await at(1, "2026-12-31T21:59:59.000Z"); // 23:59 в София
     const first = await at(2, "2026-12-31T22:00:00.000Z"); // 00:00 на 1 януари в София
@@ -101,6 +127,101 @@ describe("хранилището на запитванията (файлът з�
     expect(inquiryYear("2026-12-31T22:00:00.000Z")).toBe("2027");
   });
 
+  it("списък по курсор: стабилен ред, без пропуски и без повторения, и когато междувременно идват нови", async () => {
+    const store = fresh();
+    for (let n = 1; n <= 5; n++) await store.create(sample(n));
+    const p1 = await store.list({ limit: 2 });
+    expect(p1.items.map((i) => i.rev)).toEqual([1, 2]);
+    expect(p1.hasMore).toBe(true);
+    // ново запитване между две страници не размества вече прочетеното
+    await store.create(sample(6));
+    const p2 = await store.list({ cursor: p1.cursor, limit: 2 });
+    expect(p2.items.map((i) => i.rev)).toEqual([3, 4]);
+    const p3 = await store.list({ cursor: p2.cursor, limit: 10 });
+    expect(p3.items.map((i) => i.rev)).toEqual([5, 6]);
+    expect(p3.hasMore).toBe(false);
+    // краят: същият курсор се връща и се ползва при следващото теглене
+    const end = await store.list({ cursor: p3.cursor });
+    expect(end).toEqual({ items: [], cursor: p3.cursor, hasMore: false });
+    // същата заявка втори път дава същото
+    expect(await store.list({ limit: 2 })).toEqual(p1);
+  });
+
+  it("променено запитване идва отново след курсора, с нов rev", async () => {
+    const store = fresh();
+    for (let n = 1; n <= 3; n++) await store.create(sample(n));
+    const all = await store.list();
+    await store.updateStatus(sample(2).id, "seen", { actor: "agent" });
+    const changed = await store.list({ cursor: all.cursor });
+    expect(changed.items.map((i) => [i.id, i.status, i.rev])).toEqual([[sample(2).id, "seen", 4]]);
+  });
+
+  it("невалиден курсор се отказва", async () => {
+    const store = fresh();
+    await expect(store.list({ cursor: "abc" })).rejects.toBeInstanceOf(InvalidCursorError);
+    await expect(store.list({ cursor: "r-1" })).rejects.toBeInstanceOf(InvalidCursorError);
+  });
+
+  it("целият път на статусите се пише в историята, с кой и кога", async () => {
+    const store = fresh(clockFrom("2026-12-08T10:00:00.000Z"));
+    const { inquiry } = await store.create(sample(1));
+    await store.updateStatus(inquiry.id, "seen", { actor: "agent" });
+    await store.updateStatus(inquiry.id, "claimed", { actor: "agent" });
+    await store.updateStatus(inquiry.id, "offer_created", { actor: "agent", bizzioOfferNumber: "TEST-0000123" });
+    const done = await store.updateStatus(inquiry.id, "converted", { actor: "agent", note: "тест" });
+    expect(done).toMatchObject({ ok: true, changed: true, inquiry: { status: "converted", agentRefs: { bizzioOfferNumber: "TEST-0000123" } } });
+    const saved = await store.getById(inquiry.id);
+    expect(saved?.statusHistory.map((h) => [h.status, h.actor])).toEqual([
+      ["new", "site"],
+      ["seen", "agent"],
+      ["claimed", "agent"],
+      ["offer_created", "agent"],
+      ["converted", "agent"],
+    ]);
+    expect(saved?.statusHistory[4]).toMatchObject({ at: "2026-12-08T10:00:04.000Z", note: "тест" });
+    expect(saved?.updatedAt).toBe("2026-12-08T10:00:04.000Z");
+  });
+
+  it("повторена смяна към същия статус не пише нищо втори път", async () => {
+    const store = fresh();
+    const { inquiry } = await store.create(sample(1));
+    const first = await store.updateStatus(inquiry.id, "seen", { actor: "agent" });
+    const again = await store.updateStatus(inquiry.id, "seen", { actor: "agent" });
+    expect(first).toMatchObject({ ok: true, changed: true });
+    expect(again).toMatchObject({ ok: true, changed: false });
+    const saved = await store.getById(inquiry.id);
+    expect(saved?.statusHistory).toHaveLength(2);
+    expect(saved?.rev).toBe(first.ok ? first.inquiry.rev : -1);
+  });
+
+  it("непозволен преход се отказва и не променя записа", async () => {
+    const store = fresh();
+    const { inquiry } = await store.create(sample(1));
+    expect(await store.updateStatus(inquiry.id, "offer_created", { actor: "agent" })).toEqual({ ok: false, reason: "illegal", from: "new", to: "offer_created" });
+    await store.updateStatus(inquiry.id, "closed", { actor: "agent" });
+    expect(await store.updateStatus(inquiry.id, "seen", { actor: "agent" })).toEqual({ ok: false, reason: "illegal", from: "closed", to: "seen" });
+    expect(await store.updateStatus("няма-такъв", "seen", { actor: "agent" })).toEqual({ ok: false, reason: "not_found" });
+    expect((await store.getById(inquiry.id))?.statusHistory.map((h) => h.status)).toEqual(["new", "closed"]);
+  });
+
+  it("номерът на офертата се приема от offer_created нататък и не се презаписва", async () => {
+    const store = fresh();
+    const { inquiry } = await store.create(sample(1));
+    const early = await store.updateStatus(inquiry.id, "seen", { actor: "agent", bizzioOfferNumber: "TEST-1" });
+    expect(early.ok && early.inquiry.agentRefs).toEqual({});
+    await store.updateStatus(inquiry.id, "claimed", { actor: "agent" });
+    await store.updateStatus(inquiry.id, "offer_created", { actor: "agent" });
+    // повторена заявка, този път с номера: допълва го, без нов ред в историята
+    const withNumber = await store.updateStatus(inquiry.id, "offer_created", { actor: "agent", bizzioOfferNumber: "TEST-2" });
+    expect(withNumber).toMatchObject({ ok: true, changed: true, inquiry: { agentRefs: { bizzioOfferNumber: "TEST-2" } } });
+    const other = await store.updateStatus(inquiry.id, "offer_created", { actor: "agent", bizzioOfferNumber: "TEST-3" });
+    expect(other).toMatchObject({ ok: true, changed: false, inquiry: { agentRefs: { bizzioOfferNumber: "TEST-2" } } });
+    expect((await store.getById(inquiry.id))?.statusHistory).toHaveLength(4);
+  });
+
+});
+
+describe("правилата без хранилище и старите файлове", () => {
   it("видът на номера: шест цифри, над милион не се реже", () => {
     expect(formatInquiryNumber("2026", 123)).toBe("Z-2026-000123");
     expect(formatInquiryNumber("2026", 1234567)).toBe("Z-2026-1234567");
@@ -129,98 +250,6 @@ describe("хранилището на запитванията (файлът з�
     const saved = JSON.parse(readFileSync(file, "utf8"));
     expect(saved.numbers).toEqual({ "2026": 3 });
     expect(saved.inquiries.map((i: { number: string }) => i.number)).toEqual(["Z-2026-000001", "Z-2026-000002", "Z-2026-000003"]);
-  });
-
-  it("списък по курсор: стабилен ред, без пропуски и без повторения, и когато междувременно идват нови", async () => {
-    const store = createLocalInquiryStore(tempFile());
-    for (let n = 1; n <= 5; n++) await store.create(sample(n));
-    const p1 = await store.list({ limit: 2 });
-    expect(p1.items.map((i) => i.rev)).toEqual([1, 2]);
-    expect(p1.hasMore).toBe(true);
-    // ново запитване между две страници не размества вече прочетеното
-    await store.create(sample(6));
-    const p2 = await store.list({ cursor: p1.cursor, limit: 2 });
-    expect(p2.items.map((i) => i.rev)).toEqual([3, 4]);
-    const p3 = await store.list({ cursor: p2.cursor, limit: 10 });
-    expect(p3.items.map((i) => i.rev)).toEqual([5, 6]);
-    expect(p3.hasMore).toBe(false);
-    // краят: същият курсор се връща и се ползва при следващото теглене
-    const end = await store.list({ cursor: p3.cursor });
-    expect(end).toEqual({ items: [], cursor: p3.cursor, hasMore: false });
-    // същата заявка втори път дава същото
-    expect(await store.list({ limit: 2 })).toEqual(p1);
-  });
-
-  it("променено запитване идва отново след курсора, с нов rev", async () => {
-    const store = createLocalInquiryStore(tempFile());
-    for (let n = 1; n <= 3; n++) await store.create(sample(n));
-    const all = await store.list();
-    await store.updateStatus(sample(2).id, "seen", { actor: "agent" });
-    const changed = await store.list({ cursor: all.cursor });
-    expect(changed.items.map((i) => [i.id, i.status, i.rev])).toEqual([[sample(2).id, "seen", 4]]);
-  });
-
-  it("невалиден курсор се отказва", async () => {
-    const store = createLocalInquiryStore(tempFile());
-    await expect(store.list({ cursor: "abc" })).rejects.toBeInstanceOf(InvalidCursorError);
-    await expect(store.list({ cursor: "r-1" })).rejects.toBeInstanceOf(InvalidCursorError);
-  });
-
-  it("целият път на статусите се пише в историята, с кой и кога", async () => {
-    const store = createLocalInquiryStore(tempFile(), clockFrom("2026-12-08T10:00:00.000Z"));
-    const { inquiry } = await store.create(sample(1));
-    await store.updateStatus(inquiry.id, "seen", { actor: "agent" });
-    await store.updateStatus(inquiry.id, "claimed", { actor: "agent" });
-    await store.updateStatus(inquiry.id, "offer_created", { actor: "agent", bizzioOfferNumber: "TEST-0000123" });
-    const done = await store.updateStatus(inquiry.id, "converted", { actor: "agent", note: "тест" });
-    expect(done).toMatchObject({ ok: true, changed: true, inquiry: { status: "converted", agentRefs: { bizzioOfferNumber: "TEST-0000123" } } });
-    const saved = await store.getById(inquiry.id);
-    expect(saved?.statusHistory.map((h) => [h.status, h.actor])).toEqual([
-      ["new", "site"],
-      ["seen", "agent"],
-      ["claimed", "agent"],
-      ["offer_created", "agent"],
-      ["converted", "agent"],
-    ]);
-    expect(saved?.statusHistory[4]).toMatchObject({ at: "2026-12-08T10:00:04.000Z", note: "тест" });
-    expect(saved?.updatedAt).toBe("2026-12-08T10:00:04.000Z");
-  });
-
-  it("повторена смяна към същия статус не пише нищо втори път", async () => {
-    const store = createLocalInquiryStore(tempFile());
-    const { inquiry } = await store.create(sample(1));
-    const first = await store.updateStatus(inquiry.id, "seen", { actor: "agent" });
-    const again = await store.updateStatus(inquiry.id, "seen", { actor: "agent" });
-    expect(first).toMatchObject({ ok: true, changed: true });
-    expect(again).toMatchObject({ ok: true, changed: false });
-    const saved = await store.getById(inquiry.id);
-    expect(saved?.statusHistory).toHaveLength(2);
-    expect(saved?.rev).toBe(first.ok ? first.inquiry.rev : -1);
-  });
-
-  it("непозволен преход се отказва и не променя записа", async () => {
-    const store = createLocalInquiryStore(tempFile());
-    const { inquiry } = await store.create(sample(1));
-    expect(await store.updateStatus(inquiry.id, "offer_created", { actor: "agent" })).toEqual({ ok: false, reason: "illegal", from: "new", to: "offer_created" });
-    await store.updateStatus(inquiry.id, "closed", { actor: "agent" });
-    expect(await store.updateStatus(inquiry.id, "seen", { actor: "agent" })).toEqual({ ok: false, reason: "illegal", from: "closed", to: "seen" });
-    expect(await store.updateStatus("няма-такъв", "seen", { actor: "agent" })).toEqual({ ok: false, reason: "not_found" });
-    expect((await store.getById(inquiry.id))?.statusHistory.map((h) => h.status)).toEqual(["new", "closed"]);
-  });
-
-  it("номерът на офертата се приема от offer_created нататък и не се презаписва", async () => {
-    const store = createLocalInquiryStore(tempFile());
-    const { inquiry } = await store.create(sample(1));
-    const early = await store.updateStatus(inquiry.id, "seen", { actor: "agent", bizzioOfferNumber: "TEST-1" });
-    expect(early.ok && early.inquiry.agentRefs).toEqual({});
-    await store.updateStatus(inquiry.id, "claimed", { actor: "agent" });
-    await store.updateStatus(inquiry.id, "offer_created", { actor: "agent" });
-    // повторена заявка, този път с номера: допълва го, без нов ред в историята
-    const withNumber = await store.updateStatus(inquiry.id, "offer_created", { actor: "agent", bizzioOfferNumber: "TEST-2" });
-    expect(withNumber).toMatchObject({ ok: true, changed: true, inquiry: { agentRefs: { bizzioOfferNumber: "TEST-2" } } });
-    const other = await store.updateStatus(inquiry.id, "offer_created", { actor: "agent", bizzioOfferNumber: "TEST-3" });
-    expect(other).toMatchObject({ ok: true, changed: false, inquiry: { agentRefs: { bizzioOfferNumber: "TEST-2" } } });
-    expect((await store.getById(inquiry.id))?.statusHistory).toHaveLength(4);
   });
 
   it("таблицата на преходите: само напред, „closed“ от всеки незавършен, крайните не мърдат", () => {
