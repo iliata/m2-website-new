@@ -162,43 +162,54 @@ personal data (number, type, product codes, own statuses); the master specificat
 fields needed to prepare an offer". The stored record keeps the contact so either choice can be served; the pull
 endpoint will expose only what the owner approves.
 
-## 6. Request signing — NOT IMPLEMENTED (design)
+## 6. Request signing — NOT IMPLEMENTED ON THIS BRANCH (design)
 
-HMAC-SHA256 with a shared secret, using `node:crypto` on the site (no new dependency).
+The scheme is the one in `ADMIN_PLAN.md` §3.7. A standalone implementation with shared test vectors exists on branch
+`codex/agent-auth` (`lib/agent-auth/`, `docs/integration/agent-signing.md`); it is not merged here and no route uses
+it yet. This section and that document must stay identical on the wire format.
+
+HMAC-SHA256 with a per-key secret, using `node:crypto` on the site (no new dependency).
 
 Headers:
 
-```
-X-M2-Timestamp: <unix seconds, UTC>
-X-M2-Signature: v1=<lowercase hex HMAC-SHA256>
-```
+| Header | Value |
+|---|---|
+| `X-Agent-Key-Id` | Public key ID, 1–64 ASCII letters, digits, dots, underscores or hyphens |
+| `X-Timestamp` | Non-negative Unix seconds (UTC) in decimal, no leading zeroes except `0` |
+| `X-Signature` | 64 lowercase hexadecimal characters: HMAC-SHA256 of the string to sign |
 
-String to sign (five lines joined with `\n`, no trailing newline):
+String to sign (four fields joined with one `\n`, no trailing newline):
 
 ```
-v1
 <METHOD, upper case>
 <path with query string, exactly as sent, e.g. /api/agent/v1/inquiries?cursor=r12&limit=50>
-<X-M2-Timestamp>
-<lowercase hex SHA-256 of the raw request body; of the empty string for no body>
+<X-Timestamp, exactly as sent>
+<lowercase hex SHA-256 of the raw request body; of zero bytes for no body>
 ```
+
+Query order, repeated parameters and percent escapes are kept as sent. The string is signed as UTF-8 bytes; the
+secret is treated as UTF-8 text.
 
 Rules:
 
-- The site rejects a timestamp more than **±5 minutes** from its clock.
+- The site rejects a timestamp more than **±300 seconds** from its clock.
 - Signatures are compared in **constant time**.
-- **Separate secrets per direction:** pull (`GET inquiries`, `POST …/status`, `GET catalog/index`) and push
-  (`POST status`). A pull secret never validates a push request and the reverse.
-- **Two active secrets per direction** for rotation: the site accepts a signature made with either the current or
-  the next secret. Rotation: set `_NEXT` on the site → switch the agent → move the value to the main variable and
-  clear `_NEXT`.
+- **Separate keys per direction:** pull (`GET inquiries`, `POST …/status`, `GET catalog/index`) and push
+  (`POST status`). The server picks the direction from the route; a pull key never validates a push request and the
+  reverse.
+- **Rotation:** each direction has a current key pair (ID + secret) and an optional previous pair. The site accepts
+  either. Rotation: move the current pair to the previous slot and set a new current pair → switch the agent → clear
+  the previous pair.
 - Environment variable **names** only (`.env.example`); values never appear in the repo, logs or tests:
-  `M2_AGENT_PULL_SECRET`, `M2_AGENT_PULL_SECRET_NEXT`, `M2_AGENT_PUSH_SECRET`, `M2_AGENT_PUSH_SECRET_NEXT`.
-- If a direction has no secret configured, every request in that direction is rejected.
+  `M2_AGENT_PULL_KEY_ID`, `M2_AGENT_PULL_SECRET`, `M2_AGENT_PULL_KEY_ID_PREVIOUS`, `M2_AGENT_PULL_SECRET_PREVIOUS`,
+  `M2_AGENT_PUSH_KEY_ID`, `M2_AGENT_PUSH_SECRET`, `M2_AGENT_PUSH_KEY_ID_PREVIOUS`, `M2_AGENT_PUSH_SECRET_PREVIOUS`.
+- If a direction has no current key pair configured, every request in that direction is rejected.
+- Signature checking is stateless. Before answering, the route must also enforce the key's operation scope and reject
+  replays (§3.7); both need shared state and are decided in M2 together with the database.
 
-Note: `ADMIN_PLAN.md` §3.7 sketches per-agent keys (`X-Agent-Key-Id`, scopes in a database, replay cache). That
-needs the database; this draft uses the simpler two-secrets-per-direction scheme from the master specification.
-Which one ships is decided in M2.
+History: the first draft of this section used `X-M2-Timestamp` / `X-M2-Signature: v1=…` with two shared secrets per
+direction and a five-line string to sign. It was replaced on 2026-12-08 so that the contract, `ADMIN_PLAN.md` §3.7 and
+`codex/agent-auth` describe one scheme.
 
 ## 7. Versioning
 
