@@ -12,3 +12,13 @@ python scripts/agent-reference/signer.py
 - **Push** — serialize the snapshot once, encode it as UTF-8 bytes, then pass those exact bytes to the signer and the HTTP client. For JSON, set `Content-Type: application/json` separately.
 
 If using `urllib.parse.urlencode`, call it before signing. Keep the final query unchanged when constructing the request. The client must send the returned headers with that same method, target and body. For rotation, switch the client to the new key pair after the server accepts it. The self-check only reads local fixtures and makes no HTTP requests.
+
+## Catalog index example
+
+`catalog_index.py` fetches the full signed snapshot, saves it with its ETag and reuses it on a 304. With the pull key ID and secret set in the process environment, run:
+
+```powershell
+python -B scripts/agent-reference/catalog_index.py --origin http://127.0.0.1:3080 --cache .tmp/agent-catalog-cache.json
+```
+
+Run the same command again to exercise the cached response. Use an HTTPS site origin on the agent PC. The script prints counts and one legacy ID mapping to a site code and product URL. See [the catalog index contract](../../docs/integration/agent-catalog-index.md) for the Bizzio migration.

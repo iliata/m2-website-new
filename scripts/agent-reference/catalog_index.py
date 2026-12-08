@@ -1,0 +1,110 @@
+"""Fetch, cache and inspect an M2 catalog snapshot with the site's pull key."""
+
+import argparse
+from collections import Counter
+import gzip
+import json
+import os
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
+
+from signer import sign_request
+
+TARGET = "/api/agent/v1/catalog/index"
+
+
+class NoRedirect(HTTPRedirectHandler):
+    """Keep signing headers at the origin the operator configured."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def read_cache(path, url):
+    try:
+        cache = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if isinstance(cache, dict) and cache.get("url") == url and isinstance(cache.get("etag"), str):
+        snapshot = cache.get("snapshot")
+        if isinstance(snapshot, dict) and isinstance(snapshot.get("items"), list):
+            return cache
+    return None
+
+
+def save_cache(path, cache):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    output = NamedTemporaryFile("w", dir=path.parent, encoding="utf-8", delete=False)
+    temporary = Path(output.name)
+    try:
+        with output:
+            json.dump(cache, output, ensure_ascii=False)
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def fetch_index(origin, key_id, secret, cache_path):
+    parsed = urlsplit(origin)
+    if (parsed.scheme not in ("https", "http") or not parsed.hostname or parsed.username is not None
+            or parsed.path not in ("", "/") or parsed.query or parsed.fragment or "?" in origin or "#" in origin):
+        raise ValueError("Set --origin to a site origin with no path, query or credentials.")
+    url = origin.rstrip("/") + TARGET
+    cached = read_cache(cache_path, url)
+    headers = sign_request("GET", TARGET, b"", key_id, secret)
+    headers["Accept-Encoding"] = "gzip"
+    if cached:
+        headers["If-None-Match"] = cached["etag"]
+    opener = build_opener(ProxyHandler({}), NoRedirect())
+    try:
+        with opener.open(Request(url, headers=headers), timeout=30) as reply:
+            payload = reply.read()
+            encoding = reply.headers.get("Content-Encoding", "identity")
+            if encoding == "gzip":
+                body = gzip.decompress(payload)
+            elif encoding == "identity":
+                body = payload
+            else:
+                raise ValueError("Unsupported content encoding.")
+            snapshot = json.loads(body)
+            if snapshot.get("nextCursor") is not None or len(snapshot["items"]) != snapshot["total"]:
+                raise ValueError("Incomplete catalog snapshot.")
+            etag = reply.headers.get("ETag")
+            if not etag:
+                raise ValueError("Catalog index response has no ETag.")
+            save_cache(cache_path, {"url": url, "etag": etag, "snapshot": snapshot})
+            return snapshot, f"HTTP 200 · {len(body)} JSON bytes · {len(payload)} transfer bytes ({encoding})"
+    except HTTPError as exc:
+        if exc.code == 304 and cached:
+            return cached["snapshot"], "HTTP 304 · reused the local snapshot"
+        raise
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--origin", required=True, help="Site origin, including scheme")
+    parser.add_argument("--cache", type=Path, default=Path.home() / ".cache/m2-agent/catalog-index.json")
+    args = parser.parse_args()
+    try:
+        snapshot, status = fetch_index(args.origin, os.environ.get("M2_AGENT_PULL_KEY_ID", ""),
+                                       os.environ.get("M2_AGENT_PULL_SECRET", ""), args.cache)
+    except HTTPError as exc:
+        parser.exit(1, f"Catalog request failed with HTTP {exc.code}.\n")
+    except (URLError, OSError, ValueError) as exc:
+        parser.exit(1, f"Catalog request failed: {exc.reason if isinstance(exc, URLError) else type(exc).__name__}.\n")
+
+    counts = dict.fromkeys(("public", "hidden", "archived"), 0)
+    counts.update(Counter(row["visibility"] for row in snapshot["items"]))
+    legacy = [row for row in snapshot["items"] if "legacyItemId" in row]
+    print(status)
+    print(f'Total: {snapshot["total"]} · by visibility: {counts} · with legacyItemId: {len(legacy)}')
+    if legacy:
+        item = legacy[0]
+        print(f'Sample: {item["legacyItemId"]} -> site code {item["code"]} -> {item["canonicalUrl"]}')
+
+
+if __name__ == "__main__":
+    main()

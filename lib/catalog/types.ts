@@ -35,12 +35,14 @@ export interface Price {
 }
 
 export type Availability = "in_stock" | "on_order" | "out_of_stock" | "unknown";
+export type CatalogVisibility = "public" | "hidden" | "archived";
 
 export interface Product {
   id: string;
   slug: string;
   /** Код / артикулен номер */
   code: string;
+  legacyItemId?: number | null;
   name: string;
   brand?: string;
   categoryId: string;
@@ -157,6 +159,10 @@ export interface Variant {
   id: string;
   slug: string;
   code: string;
+  /** Известен MPanel elem ID; при старите данни може да се вземе от sourceUrl. */
+  legacyItemId?: number | null;
+  /** Състояние от източника, когато той пази скрити и архивирани записи. */
+  visibility?: CatalogVisibility;
   /** Пълното име от стария сайт */
   name: string;
   /** Името на цвета/декора за кръгчето („Rovere Conero“); null ако серията има един вариант без цвят */
@@ -201,6 +207,7 @@ export interface Series {
   collection: string | null;
   sectionId: SectionId;
   categoryId: string;
+  visibility?: CatalogVisibility;
   /**
    * Вид на продукта за човек, в единствено число („Декинг“, „Интериорна врата“). Източникът може да го подаде
    * направо; иначе се извежда от категорията (lib/catalog/product-type.ts). Показва се през productTypeOf().
