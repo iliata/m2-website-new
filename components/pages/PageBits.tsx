@@ -5,6 +5,7 @@ import { ArrowIcon, PhoneIcon, PinIcon } from "@/components/icons";
 import { frontProofs } from "@/content/front";
 import { faqLabels, visitBand, visitVariants, type VisitVariant } from "@/content/pages";
 import { site } from "@/content/site";
+import { hoursView } from "@/lib/content";
 
 export const Lines = ({ lines, as: Tag = "h2", id, className = "fx-title" }: { lines: readonly string[]; as?: "h1" | "h2"; id?: string; className?: string }) => (
   <Tag id={id} className={className} data-rv={Tag === "h1" ? undefined : "lines"}>
@@ -34,9 +35,13 @@ export function Proofs() {
   );
 }
 
-/** Бордо блокът с адреса и работното време, както в края на началната страница; текстът и снимката са според страницата. */
-export function VisitBand({ variant = "default" }: { variant?: VisitVariant }) {
+/**
+ * Бордо блокът с адреса и работното време, както в края на началната страница; текстът и снимката са според
+ * страницата. Адресът и часовете са на обекта „Шоурум“ от панела (изключенията за следващите две седмици отдолу).
+ */
+export async function VisitBand({ variant = "default" }: { variant?: VisitVariant }) {
   const { title, text, photo: media } = visitVariants[variant];
+  const { loc, rows, extra } = await hoursView("showroom");
   return (
     <section className="fx-visit pg-visit" aria-labelledby="pg-visit">
       <div className="wrap fx-visit-inner">
@@ -52,12 +57,12 @@ export function VisitBand({ variant = "default" }: { variant?: VisitVariant }) {
         <div className="fx-visit-card" data-rv="rise">
           <span className="fx-visit-photo"><Image src={media.src} alt={media.alt} fill sizes="(max-width: 760px) 92vw, 40vw" quality={65} /></span>
           <div className="fx-visit-info">
-            <a href={site.showroom.mapUrl} target="_blank" rel="noopener noreferrer" className="fx-visit-address">
-              <PinIcon /> <span>{site.showroom.city}, {site.showroom.address}<small>{visitBand.directions}</small></span>
+            <a href={loc.mapUrl} target="_blank" rel="noopener noreferrer" className="fx-visit-address">
+              <PinIcon /> <span>{loc.city}, {loc.address}<small>{visitBand.directions}</small></span>
             </a>
             <dl>
               <dt>{visitBand.hoursTitle}</dt>
-              {site.showroom.hours.map((h) => <dd key={h.days}><span>{h.days}</span><span>{h.time}</span></dd>)}
+              {[...rows, ...extra].map((h) => <dd key={h.days}><span>{h.days}</span><span>{h.time}</span></dd>)}
             </dl>
           </div>
         </div>

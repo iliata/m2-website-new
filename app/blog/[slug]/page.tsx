@@ -8,31 +8,35 @@ import { ArrowIcon } from "@/components/icons";
 import { RevealRoot } from "@/components/home/FrontMotion";
 import { VisitBand } from "@/components/pages/PageBits";
 import { blogPage } from "@/content/pages";
-import { editorialHtml, posts } from "@/lib/retail-content";
+import { livePosts, postBySlug } from "@/lib/content";
+import { editorialHtml } from "@/lib/retail-content";
 import "@/styles/front.css";
 import "@/styles/pages.css";
 
 type Props = { params: Promise<{ slug: string }> };
-const getPost = (slug: string) => posts.find((post) => post.slug === slug);
 const date = (d: string) => new Intl.DateTimeFormat("bg-BG", { dateStyle: "long", timeZone: "UTC" }).format(new Date(d));
 
-export function generateStaticParams() {
-  return posts.map(({ slug }) => ({ slug }));
+/** Насрочените статии излизат сами: страниците се опресняват на всеки час, новите се правят при първото отваряне */
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  return (await livePosts()).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = getPost((await params).slug);
+  const post = await postBySlug((await params).slug);
   if (!post) notFound();
-  return { title: `${post.title} | М2 Флорингс`, description: post.excerpt || undefined,
+  return { title: post.seoTitle.trim() || `${post.title} | М2 Флорингс`, description: post.seoDescription.trim() || post.excerpt || undefined,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: { type: "article", images: post.image ? [post.image] : undefined },
   };
 }
 
 export default async function ArticlePage({ params }: Props) {
-  const post = getPost((await params).slug);
+  const post = await postBySlug((await params).slug);
   if (!post) notFound();
-  const index = posts.indexOf(post);
+  const posts = await livePosts();
+  const index = posts.findIndex((p) => p.id === post.id);
   const more = [...posts.slice(index + 1), ...posts.slice(0, index)].slice(0, 3);
   return (
     <>
@@ -47,11 +51,11 @@ export default async function ArticlePage({ params }: Props) {
           </header>
           {post.image && (
             <figure className="wrap bl-cover pg-enter" style={{ "--i": 3 } as React.CSSProperties}>
-              <span><Image src={post.image} alt="" fill priority sizes="(max-width: 1352px) 94vw, 1260px" quality={65} /></span>
+              <span><Image src={post.image} alt={post.imageAlt} fill priority sizes="(max-width: 1352px) 94vw, 1260px" quality={65} /></span>
             </figure>
           )}
           <div className="wrap">
-            <div className="pg-prose bl-body" dangerouslySetInnerHTML={{ __html: editorialHtml(post.content, post.image ?? undefined) }} />
+            <div className="pg-prose bl-body" dangerouslySetInnerHTML={{ __html: editorialHtml(post.body, post.image ?? undefined) }} />
           </div>
         </article>
 
@@ -62,7 +66,7 @@ export default async function ArticlePage({ params }: Props) {
               {more.map((p, i) => (
                 <li key={p.slug} data-rv style={{ "--i": i } as React.CSSProperties}>
                   <Link prefetch={false} href={`/blog/${p.slug}`} className="bl-card">
-                    <span className="bl-photo">{p.image && <Image src={p.image} alt="" fill sizes="(max-width: 700px) 92vw, 31vw" quality={60} />}</span>
+                    <span className="bl-photo">{p.image && <Image src={p.image} alt={p.imageAlt} fill sizes="(max-width: 700px) 92vw, 31vw" quality={60} />}</span>
                     <strong>{p.title}</strong>
                     {p.date && <time dateTime={p.date}>{date(p.date)}</time>}
                     <span className="bl-go" aria-hidden="true"><ArrowIcon /></span>

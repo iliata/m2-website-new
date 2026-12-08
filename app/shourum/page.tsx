@@ -5,27 +5,26 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ArrowIcon, PhoneIcon, PinIcon } from "@/components/icons";
 import { RevealRoot } from "@/components/home/FrontMotion";
-import { Lines, Proofs } from "@/components/pages/PageBits";
+import { Faq, Lines, Proofs } from "@/components/pages/PageBits";
 import { ShowroomHours } from "@/components/pages/ShowroomHours";
 import { sections } from "@/config/sections";
 import { frontMaterials } from "@/content/front";
 import { showroomPage as t } from "@/content/pages";
 import { site } from "@/content/site";
 import { catalog } from "@/lib/catalog";
+import { faqFor, hoursView, pageContent } from "@/lib/content";
+import { pageMetadata } from "@/lib/content/seo";
 import "@/styles/front.css";
 import "@/styles/pages.css";
 
-export const metadata: Metadata = {
-  title: "Шоурум в София | М2 Флорингс",
-  description: "Вижте подове, врати, облицовки и обзавеждане за баня на живо в шоурума на М2 Флорингс, бул. Симеоновско шосе 120, София.",
-  alternates: { canonical: "/shourum" },
-};
+export const generateMetadata = (): Promise<Metadata> => pageMetadata("/shourum");
 
 const spaced = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, " ");
 const departments = ["floors", "walls", "doors", "bath", "outdoor"].map((id) => sections.find((s) => s.id === id)!);
 
 export default async function ShowroomPage() {
-  const series = await catalog.listSeries();
+  const [series, page, faq, { loc, rows, client }] = await Promise.all([catalog.listSeries(), pageContent("shourum"), faqFor("shourum"), hoursView("showroom")]);
+  const phone = loc.phones[0] ?? { href: site.phone.href, display: site.phone.display };
   const counts = new Map<string, number>();
   for (const s of series) counts.set(s.sectionId, (counts.get(s.sectionId) ?? 0) + s.variants.length);
   const photo = frontMaterials.photos.bath;
@@ -37,12 +36,12 @@ export default async function ShowroomPage() {
         <RevealRoot />
         <section className="wrap pg-hero sr-hero" aria-labelledby="sr-title">
           <div className="pg-hero-copy">
-            <p className="fx-label pg-enter"><span className="hc-pulse" aria-hidden="true" />{t.label}</p>
-            <Lines as="h1" id="sr-title" lines={t.title} className="fx-title pg-title" />
-            <p className="fx-text pg-enter" style={{ "--i": 2 } as React.CSSProperties}>{t.lead}</p>
+            <p className="fx-label pg-enter"><span className="hc-pulse" aria-hidden="true" />{page.label}</p>
+            <Lines as="h1" id="sr-title" lines={page.title} className="fx-title pg-title" />
+            <p className="fx-text pg-enter" style={{ "--i": 2 } as React.CSSProperties}>{page.lead}</p>
             <div className="pg-actions pg-enter" style={{ "--i": 3 } as React.CSSProperties}>
-              <a href={site.showroom.mapUrl} target="_blank" rel="noopener noreferrer" className="fx-btn fx-btn-wine"><PinIcon /> {t.directions}</a>
-              <a href={site.phone.href} className="fx-btn hc-btn-line"><PhoneIcon /> {t.call}</a>
+              <a href={loc.mapUrl} target="_blank" rel="noopener noreferrer" className="fx-btn fx-btn-wine"><PinIcon /> {t.directions}</a>
+              <a href={phone.href} className="fx-btn hc-btn-line"><PhoneIcon /> {t.call}</a>
             </div>
             <Link prefetch={false} href="/zapitvane" className="fx-link pg-enter" style={{ "--i": 4 } as React.CSSProperties}>{t.inquiry} <ArrowIcon /></Link>
           </div>
@@ -54,14 +53,14 @@ export default async function ShowroomPage() {
             </figure>
             <div className="sr-card pg-enter" style={{ "--i": 3 } as React.CSSProperties}>
               <p className="sr-card-label">{t.card.address}</p>
-              <a href={site.showroom.mapUrl} target="_blank" rel="noopener noreferrer" className="sr-address">
-                <span>{site.showroom.address}<br />{site.showroom.city}</span>
+              <a href={loc.mapUrl} target="_blank" rel="noopener noreferrer" className="sr-address">
+                <span>{loc.address}<br />{loc.city}</span>
                 <small>{t.card.map} <ArrowIcon /></small>
               </a>
               <p className="sr-card-label">{t.card.hours}</p>
-              <ShowroomHours hours={site.showroom.hours} labels={t.status} todayLabel={t.card.today} />
+              <ShowroomHours hours={rows} labels={t.status} todayLabel={t.card.today} exceptions={client} />
               <p className="sr-card-label">{t.card.phone}</p>
-              <a href={site.phone.href} className="sr-phone">{site.phone.display}</a>
+              <a href={phone.href} className="sr-phone">{phone.display}</a>
             </div>
           </div>
         </section>
@@ -102,16 +101,18 @@ export default async function ShowroomPage() {
             </div>
           </div>
           <ol>
-            {t.steps.items.map((s, i) => (
+            {page.sections.map((s, i) => (
               <li key={s.title} data-rv style={{ "--i": i } as React.CSSProperties}>
                 <span className="sr-step-no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{s.title}</h3>
-                <p>{s.text}</p>
+                <p>{s.body}</p>
                 {s.link && <Link prefetch={false} href={s.link.href} className="fx-link">{s.link.label} <ArrowIcon /></Link>}
               </li>
             ))}
           </ol>
         </section>
+
+        <Faq items={faq} id="sr-faq" />
 
         <section className="sr-away" aria-labelledby="sr-away">
           <div className="wrap sr-away-inner">
@@ -121,7 +122,7 @@ export default async function ShowroomPage() {
               <p className="fx-text" data-rv>{t.away.text}</p>
             </div>
             <div className="sr-away-actions" data-rv>
-              <a href={site.phone.href} className="sr-big-link"><PhoneIcon /><span>{site.phone.display}</span><ArrowIcon /></a>
+              <a href={phone.href} className="sr-big-link"><PhoneIcon /><span>{phone.display}</span><ArrowIcon /></a>
               <Link prefetch={false} href="/zapitvane" className="sr-big-link"><span className="sr-big-dot" aria-hidden="true" /><span>{t.inquiry}</span><ArrowIcon /></Link>
             </div>
           </div>

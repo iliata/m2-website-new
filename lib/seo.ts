@@ -6,6 +6,8 @@
 import { site } from "@/content/site";
 import type { Series, Variant } from "@/lib/catalog/types";
 import { variantName } from "@/lib/catalog/query";
+import { WEEK_ORDER, weekFromRows } from "@/lib/content/hours";
+import type { Location } from "@/lib/content/types";
 
 export const absoluteUrl = (path: string) => new URL(path, site.url).toString();
 
@@ -44,14 +46,22 @@ export function productLd(s: Series, v: Variant, url: string, description: strin
   };
 }
 
-/** Дните от работното време (content/site.ts) → schema.org */
-const DAYS: Record<string, string[]> = {
-  "Пн–Пт": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-  Сб: ["Saturday"],
-  Нд: ["Sunday"],
-};
+/** schema.org: дните от седмицата, неделя = 0 */
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-export function localBusinessLd() {
+/** Шоурумът: адресът и седмичното работно време от панела („Обекти и работно време“), без него: content/site.ts */
+export function localBusinessLd(showroom?: Pick<Location, "city" | "address" | "week">) {
+  const where = showroom ?? { city: site.showroom.city, address: site.showroom.address, week: weekFromRows(site.showroom.hours) };
+  // поредните дни с еднакви часове заедно, по реда на седмицата (Пн–Нд), както на сайта
+  const groups: { days: number[]; opens: string; closes: string }[] = [];
+  const order: readonly number[] = WEEK_ORDER;
+  for (const d of WEEK_ORDER) {
+    const h = where.week[d];
+    const last = groups.at(-1);
+    if (!h) continue;
+    if (last && last.opens === h.open && last.closes === h.close && order.indexOf(last.days.at(-1)!) === order.indexOf(d) - 1) last.days.push(d);
+    else groups.push({ days: [d], opens: h.open, closes: h.close });
+  }
   return {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
@@ -60,13 +70,10 @@ export function localBusinessLd() {
     telephone: site.phone.display.replace(/\s/g, ""),
     address: {
       "@type": "PostalAddress",
-      streetAddress: site.showroom.address,
-      addressLocality: site.showroom.city,
+      streetAddress: where.address,
+      addressLocality: where.city,
       addressCountry: "BG",
     },
-    openingHoursSpecification: site.showroom.hours.flatMap((h) => {
-      const [opens, closes] = h.time.split("–");
-      return DAYS[h.days] && closes ? [{ "@type": "OpeningHoursSpecification", dayOfWeek: DAYS[h.days], opens, closes }] : [];
-    }),
+    openingHoursSpecification: groups.map((g) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: g.days.map((d) => DAY_NAMES[d]), opens: g.opens, closes: g.closes })),
   };
 }

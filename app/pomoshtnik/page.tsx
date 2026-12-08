@@ -16,17 +16,14 @@ import { priceText, variantName } from "@/lib/catalog/query";
 import { CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import { visualizerFloors } from "@/lib/catalog/visualizer";
 import { studioSurface } from "@/lib/visualizer/studio-catalog";
+import { pageMetadata } from "@/lib/content/seo";
 import "@/styles/front.css";
 import "@/styles/pages.css";
 import "@/styles/discovery.css";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
-export const metadata: Metadata = {
-  title: "Намерете подходящи продукти | М2 Флорингс",
-  description: "Изберете помещение и вижте кратък подбор на продукти за вашия ремонт.",
-  alternates: { canonical: "/pomoshtnik" },
-};
+export const generateMetadata = (): Promise<Metadata> => pageMetadata("/pomoshtnik");
 
 const featuredRooms: RoomId[] = ["banya", "hol", "kuhnya", "spalnya", "koridor", "terasa", "kabinet"];
 const no = (n: number) => String(n).padStart(2, "0");

@@ -2,7 +2,7 @@
  * Подборки за началната страница (преглед В5). Само това, което данните казват:
  * „ново“ няма в изтеглените данни, затова блокът показва истинските промоции (isPromo + стара цена).
  */
-import { recommendedRank } from "./query";
+import { cardVariant, recommendedRank } from "./query";
 import type { Series, Variant } from "./types";
 
 export interface Pick {
@@ -11,6 +11,19 @@ export interface Pick {
 }
 
 const isShownPromo = (v: Variant) => v.isPromo && !!v.price && !!v.oldPrice && v.images.length > 0;
+
+/**
+ * Избраните от панела серии за началната (по адрес на серия), в избрания ред. Серия, която я няма в каталога или
+ * е скрита, отпада; панелът показва сигнал за нея (lib/admin/content/signals.ts).
+ */
+export function featuredPicks(all: Series[], slugs: readonly string[]): Pick[] {
+  if (!slugs.length) return [];
+  const bySlug = new Map(all.map((s) => [s.slug, s]));
+  return slugs.flatMap((slug) => {
+    const series = bySlug.get(slug);
+    return series ? [{ series, variant: cardVariant(series) }] : [];
+  });
+}
 
 /** До `n` серии на промоция — първо по една от марка, после допълва; по „Препоръчани“, после по отстъпка */
 export function promoPicks(all: Series[], n: number): Pick[] {

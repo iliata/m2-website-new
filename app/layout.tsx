@@ -3,6 +3,7 @@ import { Geologica, Onest } from "next/font/google";
 import { MobileBar } from "@/components/MobileBar";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/content/site";
+import { location } from "@/lib/content";
 import { localBusinessLd } from "@/lib/seo";
 import "@/styles/globals.css";
 import "@/styles/retail.css";
@@ -21,14 +22,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#f8f4ee" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const showroom = await location("showroom");
   return (
     <html lang="bg" className={`${font.variable} ${display.variable}`}>
       <body>
         <a href="#main" className="m2-skip">Към съдържанието</a>
         {children}
         <MobileBar />
-        <JsonLd data={localBusinessLd()} />
+        <JsonLd data={localBusinessLd(showroom)} />
       </body>
     </html>
   );

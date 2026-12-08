@@ -8,22 +8,21 @@ import { RevealRoot } from "@/components/home/FrontMotion";
 import { AwayBand, Faq, Lines } from "@/components/pages/PageBits";
 import { proPage as t } from "@/content/pages";
 import { site } from "@/content/site";
-import { partText, splitPage } from "@/lib/editorial-parts";
+import { faqFor, pageContent } from "@/lib/content";
+import { pageMetadata } from "@/lib/content/seo";
+import { partText } from "@/lib/editorial-parts";
 import "@/styles/front.css";
 import "@/styles/pages.css";
 
-export const metadata: Metadata = {
-  title: "За архитекти, дизайнери и строителни фирми | М2 Флорингс",
-  description: "Мостри, технически листове, оферти по проект и монтаж от собствени екипи за архитекти, дизайнери, строителни фирми и дистрибутори.",
-  alternates: { canonical: "/stranitsi/raboti-s-nas" },
-};
+export const generateMetadata = (): Promise<Metadata> => pageMetadata("/stranitsi/raboti-s-nas");
 
 const tones = ["sand", "blush", "sage"] as const;
 const cap = (s: string) => s.charAt(0).toLocaleUpperCase("bg") + s.slice(1);
 
-export default function ProPage() {
-  const page = splitPage("raboti-s-nas");
-  if (!page) return null;
+export default async function ProPage() {
+  // текстовете са от панела („Страници и въпроси“), без публикувано: старата страница, разделена както досега
+  const [doc, faq] = await Promise.all([pageContent("raboti-s-nas"), faqFor("raboti-s-nas")]);
+  const page = { intro: doc.intro, parts: doc.sections.map((s) => ({ id: s.id, title: s.title, html: s.body })), faq };
   // Абзацът само с връзки към частите („Архитекти и дизайнери · …“) се заменя с бутончетата отдолу.
   const intro = partText(page.intro).paragraphs.filter((p) => !/^(\s*<a [^>]*>[^<]*<\/a>\s*·?\s*)+$/.test(p));
   const contactMail = site.inquiryEmail.pro;
@@ -35,8 +34,8 @@ export default function ProPage() {
         <RevealRoot />
         <section className="wrap pg-hero pr-hero" aria-labelledby="pr-title">
           <div className="pg-hero-copy">
-            <p className="fx-label pg-enter">{t.label}</p>
-            <Lines as="h1" id="pr-title" lines={t.title} className="fx-title pg-title" />
+            <p className="fx-label pg-enter">{doc.label}</p>
+            <Lines as="h1" id="pr-title" lines={doc.title} className="fx-title pg-title" />
             {intro.map((p, i) => <p key={p} className="fx-text pg-enter" style={{ "--i": 2 + i } as React.CSSProperties} dangerouslySetInnerHTML={{ __html: p }} />)}
             <nav className="pr-jump pg-enter" style={{ "--i": 3 } as React.CSSProperties} aria-label={t.jump}>
               {page.parts.map((p) => <a key={p.id} href={`#${p.id}`}>{cap(p.title.replace(/^За /, ""))}</a>)}
