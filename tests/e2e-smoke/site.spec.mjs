@@ -165,19 +165,36 @@ async function visit(page, path, status = 200) {
   await audit(page);
 }
 
+/**
+ * Clicks a link and waits for the address it leads to.
+ *
+ * A client-side navigation changes the address only after the destination has rendered. Asserting the address right
+ * after the click measured that render against the 3.5 s assertion window: under load (two workers starting cold) the
+ * first department page took 3.4–4.2 s and the step failed although the menu had opened and the click had landed.
+ * The wait is therefore a navigation wait (bounded by the test's own time budget) that starts before the click, and
+ * the address is asserted once it has arrived.
+ */
+async function follow(page, address, link) {
+  const arrived = page.waitForURL(address);
+  await link.click();
+  await arrived;
+  await expect(page).toHaveURL(address);
+}
+
 async function chooseDepartment(page, isMobile, [name, all, path]) {
   const header = page.getByRole("banner");
+  let menu = header;
   if (isMobile) {
     await header.getByRole("button", { name: openMenu }).click();
-    const menu = page.getByRole("dialog", { name: menuName });
+    menu = page.getByRole("dialog", { name: menuName });
     await menu.getByRole("button", { name, exact: true }).click();
-    await menu.getByRole("link", { name: all, exact: true }).click();
   } else {
     const button = header.getByRole("navigation", { name: menuName }).getByRole("button", { name, exact: true });
     await button.focus();
-    await header.getByRole("link", { name: all, exact: true }).click();
+    // the panel of this department is open before its link is used
+    await expect(button).toHaveAttribute("aria-expanded", "true");
   }
-  await expect(page).toHaveURL(new RegExp(`${path}$`));
+  await follow(page, new RegExp(`${path}$`), menu.getByRole("link", { name: all, exact: true }));
   await audit(page);
 }
 
@@ -194,35 +211,30 @@ test("Home and main navigation", async ({ page, isMobile }) => {
   for (const [label, path] of links) {
     if (isMobile) await page.getByRole("banner").getByRole("button", { name: openMenu }).click();
     const navigation = isMobile ? page.getByRole("dialog", { name: menuName }) : page.getByRole("banner");
-    await navigation.getByRole("link", { name: label, exact: true }).click();
-    await expect(page).toHaveURL(new RegExp(`${path}$`));
+    await follow(page, new RegExp(`${path}$`), navigation.getByRole("link", { name: label, exact: true }));
     await audit(page);
   }
   const header = page.getByRole("banner");
   if (isMobile) await header.getByRole("button", { name: openMenu }).click();
   else await header.getByRole("navigation", { name: menuName }).getByRole("button", { name: "Подове", exact: true }).focus();
   const menu = isMobile ? page.getByRole("dialog", { name: menuName }) : header;
-  await menu.getByRole("link", { name: "Промоции", exact: true }).click();
-  await expect(page).toHaveURL(/\/kategorii\/promotsii$/);
+  await follow(page, /\/kategorii\/promotsii$/, menu.getByRole("link", { name: "Промоции", exact: true }));
   await audit(page);
 });
 
 test("Category, series, main image, variant and unknown stock (T01/T02)", async ({ page }) => {
   await visit(page, "/podove");
-  await page.getByRole("main").getByRole("link", { name: "Ламинат", exact: true }).first().click();
-  await expect(page).toHaveURL(/\/podove\/laminat(?:[?#]|$)/);
+  await follow(page, /\/podove\/laminat(?:[?#]|$)/, page.getByRole("main").getByRole("link", { name: "Ламинат", exact: true }).first());
   await audit(page);
   const category = page.getByRole("main");
-  await category.getByRole("heading", { name: "Balterio Vitality Superb Aqua", exact: true }).getByRole("link").click();
-  await expect(page).toHaveURL(/\/balterio-vitality-superb-aqua(?:[?#]|$)/);
+  await follow(page, /\/balterio-vitality-superb-aqua(?:[?#]|$)/, category.getByRole("heading", { name: "Balterio Vitality Superb Aqua", exact: true }).getByRole("link"));
   await audit(page);
   const main = page.getByRole("main");
   const image = main.getByRole("figure").getByRole("img", { name: /Balterio Vitality Superb Aqua/i }).first();
   await expect(image).toBeVisible();
   const src = await image.getAttribute("src");
   const choice = main.getByRole("link", { name: /Oak Vancouver/i }).first();
-  await choice.click();
-  await expect(page).toHaveURL(/tsvyat=.*oak-vancouver/);
+  await follow(page, /tsvyat=.*oak-vancouver/, choice);
   await expect(image).not.toHaveAttribute("src", src);
   await audit(page);
   await expect(main.getByText(/^Наличност при запитване$/i)).toBeVisible();
@@ -233,8 +245,7 @@ test("Inquiry from a selected variant carries that variant's code (T02)", async 
   const sent = smokeNetwork.captureInquiry();
   await visit(page, productPath);
   const main = page.getByRole("main");
-  await main.getByRole("link", { name: /Oak Urban/i }).first().click();
-  await expect(page).toHaveURL(/tsvyat=.*oak-urban/);
+  await follow(page, /tsvyat=.*oak-urban/, main.getByRole("link", { name: /Oak Urban/i }).first());
   await audit(page);
   // DECISIONS.md №29: the numeric catalog code stays hidden on the page.
   await expect(page.getByText(selectedVariantCode, { exact: true })).toHaveCount(0);
@@ -274,8 +285,7 @@ test("Product inquiry validates an empty form", async ({ page }) => {
 
 test("Contacts inquiry entry point validates an empty form", async ({ page }) => {
   await visit(page, "/kontakti");
-  await page.getByRole("main").getByRole("link", { name: /Изпратете запитване/i }).click();
-  await expect(page).toHaveURL(/\/zapitvane$/);
+  await follow(page, /\/zapitvane$/, page.getByRole("main").getByRole("link", { name: /Изпратете запитване/i }));
   await audit(page);
   await rejectEmptyInquiry(page);
 });
@@ -293,14 +303,11 @@ test("Showroom and contacts opening details", async ({ page }) => {
 
 test("Finder returns products for a light wood living-room floor", async ({ page }) => {
   await visit(page, "/pomoshtnik");
-  await page.getByRole("main").getByRole("link", { name: "Хол", exact: true }).click();
-  await expect(page).toHaveURL(/pomeshtenie=hol/);
+  await follow(page, /pomeshtenie=hol/, page.getByRole("main").getByRole("link", { name: "Хол", exact: true }));
   await audit(page);
-  await page.getByRole("main").getByRole("link", { name: /^Под\b|Дървесен вид/iu }).first().click();
-  await expect(page).toHaveURL(/vid=floors/);
+  await follow(page, /vid=floors/, page.getByRole("main").getByRole("link", { name: /^Под\b|Дървесен вид/iu }).first());
   await audit(page);
-  await page.getByRole("link", { name: "Светло дърво" }).click();
-  await expect(page).toHaveURL(/vizhiya=light-wood/);
+  await follow(page, /vizhiya=light-wood/, page.getByRole("link", { name: "Светло дърво" }));
   await audit(page);
   await expect(page.getByRole("heading", { name: /[1-9]\d* предложения за начало/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /^Сравни / }).first()).toBeVisible();
@@ -339,15 +346,13 @@ test("WebGL refusal leaves usable navigation from both tools (T10)", async ({ pa
   if (await room.isVisible()) await room.click();
   const fallback = page.getByRole("alert").getByRole("link", { name: /шоурума/i });
   await expect(fallback).toBeVisible();
-  await fallback.click();
-  await expect(page).toHaveURL(/\/shourum$/);
+  await follow(page, /\/shourum$/, fallback);
   await audit(page);
   await visit(page, "/pomeshtenia");
   const activate = page.getByRole("button", { name: "Отворете 3D къщата" });
   if (await activate.isVisible()) await activate.click();
   await page.getByRole("main").getByRole("link", { name: "Хол", exact: true }).click();
-  await page.getByRole("main").getByRole("link", { name: "Всичко за хола" }).first().click();
-  await expect(page).toHaveURL(/\/pomeshtenia\//);
+  await follow(page, /\/pomeshtenia\//, page.getByRole("main").getByRole("link", { name: "Всичко за хола" }).first());
   await audit(page);
   await visit(page, "/produkti");
 });
