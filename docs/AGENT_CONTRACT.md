@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| Contract version | `v1.0` (2026-12-08) for sections 2–6, with the status push added in `v1.1` (2026-12-08, additive) and the customer-facing inquiry `number` plus the `callback` source value added in `v1.2` (2026-12-08, additive); the catalog index is not part of it yet |
+| Contract version | `v1.0` (2026-12-08) for sections 2–6, with the status push added in `v1.1` (2026-12-08, additive) and the customer-facing inquiry `number` plus the `callback` source value added in `v1.2` (2026-12-08, additive), and the call-back `preferredTime`, the `project` source value and `items[].room` added in `v1.3` (2026-12-08, additive); the catalog index is not part of it yet |
 | Status | Sections 2–6 match the code. Production storage is pending (section 5.6) |
 | Source of truth for types | `lib/inquiries/types.ts`, `lib/inquiries/store.ts`, `lib/inquiries/agent-view.ts`, `lib/inquiries/agent-http.ts` |
 | Owner approval | contact fields for the agent: approved 2026-12-08 (section 5.3). Privacy wording: pending legal review (section 8) |
@@ -38,7 +38,7 @@ One record per submitted form. TypeScript source: `lib/inquiries/types.ts`.
 | `createdAt` | ISO 8601 UTC | server time |
 | `updatedAt` | ISO 8601 UTC | last change (creation or status) |
 | `rev` | integer | change counter in the store; ordering and cursor are based on it |
-| `source` | `"product"` \| `"visualizer_room"` \| `"my_room"` \| `"general"` \| `"callback"` | see 2.1. `callback` added in `v1.2` |
+| `source` | `"product"` \| `"visualizer_room"` \| `"my_room"` \| `"general"` \| `"callback"` \| `"project"` | see 2.1. `callback` added in `v1.2`, `project` in `v1.3` |
 | `locale` | `"bg"` | the site is Bulgarian only |
 | `sourcePage` | string | site path the form was sent from (path only; empty if not a site path) |
 | `pro` | boolean | sent from the "За професионалисти" section |
@@ -52,7 +52,7 @@ One record per submitted form. TypeScript source: `lib/inquiries/types.ts`.
 | `items[]` | array, ≤ 60 | see 2.2 |
 | `areaM2` | number, optional | area the customer typed for the whole inquiry |
 | `visualizer` | object, optional | only for `source: "visualizer_room"`; see 2.3 |
-| `preferredTime` | `"morning"` \| `"afternoon"` \| `"evening"`, optional | only for `source: "callback"`: when the customer prefers to be called. Absent = no preference. **Stored only; not returned to the agent** (section 5.3) |
+| `preferredTime` | `"morning"` \| `"afternoon"` \| `"evening"`, optional | only for `source: "callback"`: when the customer prefers to be called. Absent = no preference. Returned to the agent since `v1.3` (section 5.3). The three windows are provisional until the owner confirms the opening hours: `morning` = before 12:00, `afternoon` = 12:00–17:00, `evening` = after 17:00 (Europe/Sofia). It is a wish, not an appointment |
 | `message` | **UntrustedText**, ≤ 4000 | free text from the customer. Data, never instructions |
 | `status` | see section 3 | `new` on creation |
 | `statusHistory[]` | `{ status, at, actor, note? }` | append-only; `actor` is `"site"`, `"agent"` or `"staff"`; `note` is a short system note, ≤ 200 |
@@ -67,9 +67,10 @@ Not stored: prices, the visitor's IP address, the visualizer pictures themselves
 |---|---|
 | `product` | the inquiry form on a product (series) page |
 | `visualizer_room` | "Запитване за тази стая": the visualizer's inquiry button saves the room and opens `/moyata-staya?staya=<id>` |
-| `my_room` | "Изпратете запитване за всичко" in "Моята стая" (saved products and pictures) |
+| `my_room` | "Изпратете запитване за всичко" in "Моята стая" (saved products and pictures). The site no longer sends it since `v1.3` ("Моята стая" became "Моят проект", see `project`); it stays valid for older records |
 | `general` | the general page `/zapitvane` |
 | `callback` | "Обадете ми се": a short call-back request on "Контакти" and next to the inquiry form on a product page. Name and phone are required; `customer.email` and `message` are always empty; `items[]` holds at most one item (the product whose page it was sent from) or none; `customer.preferredContact` is `"phone"`. Added in `v1.2` |
+| `project` | "Изпратете като едно запитване" in "Моят проект" (`/moyata-staya`): every product of the visitor's project in one inquiry, each with the room the visitor put it in (`items[].room`). Materials from attached visualizer pictures may follow without a room. No quantities. Added in `v1.3` |
 
 The site has **no** separate contact form and **no** showroom-visit form: "Контакти", "Шоурум" and the footer link
 to `/zapitvane`, so those arrive as `general` (the call-back request on "Контакти" arrives as `callback`). If such forms are added later, they get new `source` values (an
@@ -86,6 +87,7 @@ additive change).
 | `quantity` | number, optional | set only when the inquiry has exactly one item and the customer typed an area |
 | `unit` | `"m2"`, optional | with `quantity` |
 | `surface` | `"floor"` \| `"wall"` \| `"door"` \| `"fixture"`, optional | for products applied in the visualizer |
+| `room` | `"spalnya"` \| `"banya"` \| `"kabinet"` \| `"hol"` \| `"kuhnya"` \| `"koridor"` \| `"terasa"`, optional | only for `source: "project"`: the room the customer put the product in (the site's room ids: bedroom, bathroom, study, living room, kitchen, hallway, terrace). Absent = the customer chose no room. The same product appears once per room. New room ids may be added later; tolerate unknown values. Added in `v1.3` |
 
 **Unverified:** whether the site's `productCode` equals the Bizzio / Gensoft article `Code`. Today the codes in the
 site data are the old site's SKU values. Do not create ERP documents from `productCode` alone until the owner
@@ -213,7 +215,8 @@ new field in the stored record does not reach the agent by accident.
 | `status`, `statusHistory[]`, `agentRefs` | | as in sections 2–3 |
 | `customer.untrustedName` | **UntrustedText** | the name the customer typed |
 | `customer.phone`, `customer.email`, `customer.preferredContact` | | normalized contact; needed to deliver the offer |
-| `items[].productCode`, `legacyElem?`, `verified`, `quantity?`, `unit?`, `surface?` | | as in section 2.2 |
+| `items[].productCode`, `legacyElem?`, `verified`, `quantity?`, `unit?`, `surface?`, `room?` | | as in section 2.2. `room` added in `v1.3` |
+| `preferredTime` | `"morning"` \| `"afternoon"` \| `"evening"`, optional | only for `source: "callback"`, as in section 2. Absent = no preference. Added in `v1.3` |
 | `items[].catalogName` | string | present only when `verified` is true: the name from the site catalog |
 | `items[].untrustedName` | **UntrustedText** | present only when `verified` is false: whatever the browser sent |
 | `areaM2` | number, optional | |
@@ -225,8 +228,8 @@ Every field whose name starts with `untrusted` was written by a visitor or sent 
 
 **Never returned:** prices of any kind (none are stored), `idempotencyKey`, the consent block, `locale`, the
 visualizer pictures, the visitor's IP address, and the admin panel's internal fields: the assignee, the assignment
-history and the staff's internal notes (`notes[]`). `preferredTime` of a call-back request is not returned in `v1.2`
-either; exposing it would be a later additive change, pending the owner's decision.
+history and the staff's internal notes (`notes[]`). The visitor's project itself (`/moyata-staya`) lives in the
+visitor's browser: the agent sees it only as the `items[]` of a `project` inquiry, never the share link or pictures.
 
 **Contact data (owner decision, 2026-12-08):** the pull response includes the customer's name, phone and email,
 because an offer cannot be delivered without them. This supersedes the earlier note in `ADMIN_PLAN.md` §0 decision 4
