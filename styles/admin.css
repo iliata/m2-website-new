@@ -1678,3 +1678,221 @@ a.ad-stat:hover {
 [data-promo-state] .ad-list td.ad-code {
   white-space: nowrap;
 }
+
+/* ───────────────────────── Съдържание и SEO (етап 4) ───────────────────────── */
+
+/* дългите заглавия и адреси се пренасят, вместо да разширяват таблицата */
+.ad-content-list .ad-row-link,
+.ad-content-list td:nth-child(n) {
+  white-space: normal;
+}
+
+.ad-content-list .ad-code,
+.ad-content-list .ad-small {
+  overflow-wrap: anywhere;
+}
+
+.ad-content {
+  display: grid;
+  gap: var(--m2-ad-gap);
+}
+
+.ad-doc-form {
+  display: grid;
+  gap: var(--m2-ad-gap);
+}
+
+.ad-doc-form > .ad-plain {
+  display: grid;
+  gap: var(--m2-ad-gap);
+}
+
+.ad-doc-buttons {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 12px 0;
+  background: var(--m2-bg);
+  border-top: 1px solid var(--m2-line);
+}
+
+.ad-field-wide {
+  grid-column: 1 / -1;
+}
+
+.ad-field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px var(--m2-ad-gap);
+  align-items: start;
+}
+
+.ad-textarea-code {
+  font-size: var(--m2-ad-text-sm);
+  line-height: 1.5;
+}
+
+.ad-list-field {
+  display: grid;
+  gap: 12px;
+}
+
+.ad-list-items {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  counter-reset: ad-item;
+}
+
+.ad-list-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--m2-line);
+  border-radius: var(--m2-ad-radius);
+  background: var(--m2-surface, var(--m2-bg));
+}
+
+.ad-list-item[data-missing] {
+  border-color: var(--m2-ad-alert);
+  background: var(--m2-ad-alert-soft);
+}
+
+.ad-list-body {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ad-list-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.ad-block .ad-chip {
+  justify-self: start;
+}
+
+.ad-plain-list {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 8px 0 0;
+  list-style: none;
+}
+
+.ad-location-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--m2-ad-gap);
+}
+
+.ad-location-cards .ad-card {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.ad-week input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+}
+
+.ad-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--m2-ad-gap);
+}
+
+.ad-chip[data-state="draft"],
+.ad-chip[data-state="proposal"],
+.ad-chip[data-state="scheduled"] {
+  background: var(--m2-ad-wait-soft);
+  border-color: transparent;
+  color: var(--m2-ad-wait);
+}
+
+.ad-chip[data-state="published"],
+.ad-chip[data-state="live"] {
+  background: var(--m2-ad-ok-soft);
+  border-color: transparent;
+  color: var(--m2-ad-ok);
+}
+
+.ad-chip[data-state="archived"],
+.ad-chip[data-state="default"],
+.ad-chip[data-state="new"] {
+  background: var(--m2-ad-quiet-soft);
+  border-color: transparent;
+  color: var(--m2-fg-secondary);
+}
+
+.ad-chip[data-state="missing"],
+.ad-chip[data-state="loop"],
+.ad-chip[data-state="chain"],
+.ad-chip[data-state="error"],
+.ad-chip[data-state="home"] {
+  background: var(--m2-ad-alert-soft);
+  border-color: transparent;
+  color: var(--m2-ad-alert);
+}
+
+/* прегледът: страницата в истинската ширина, смалена да влезе в колоната */
+.ad-preview-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: var(--m2-ad-gap);
+  align-items: start;
+}
+
+.ad-preview-pair figure {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  min-width: 0;
+}
+
+.ad-preview-viewport {
+  position: relative;
+  width: 100%;
+  max-width: var(--ad-frame-w);
+  height: calc(var(--m2-ad-preview-h) * var(--ad-frame-scale, 1));
+  overflow: hidden;
+  border: 1px solid var(--m2-line);
+  border-radius: var(--m2-ad-radius);
+  background: var(--m2-bg);
+}
+
+.ad-preview-viewport iframe {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--ad-frame-w);
+  height: var(--m2-ad-preview-h);
+  border: 0;
+  transform: scale(var(--ad-frame-scale, 1));
+  transform-origin: 0 0;
+}
+
+@media (max-width: 1279px) {
+  .ad-preview-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 759px) {
+  .ad-list-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ad-list-tools {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .ad-doc-buttons {
+    flex-wrap: wrap;
+  }
+}
