@@ -7,8 +7,8 @@
 import type { AdminInquiryList, AdminInquiryQuery } from "./admin-list";
 import type { Inquiry, InquiryActor, InquiryStatus, InquiryStatusEntry } from "./types";
 
-/** Новият запис, преди хранилището да му даде `rev` */
-export type NewInquiry = Omit<Inquiry, "rev">;
+/** Новият запис, преди хранилището да му даде `rev` и номер за клиента (`number`) */
+export type NewInquiry = Omit<Inquiry, "rev" | "number">;
 
 export interface CreateResult {
   /** false → вече има запис със същия ключ и той се връща непроменен */
@@ -61,7 +61,10 @@ export type AssignResult =
 export interface InquiryStore {
   /** "local" (файл на диска) или името на базата */
   kind: string;
-  /** един ключ → един запис, и при две едновременни заявки */
+  /**
+   * Един ключ → един запис, и при две едновременни заявки. Тук се издава и номерът за клиента (number.ts): пореден
+   * за годината и уникален и при едновременно създаване. Повторена заявка връща първия запис със същия номер.
+   */
   create(inquiry: NewInquiry): Promise<CreateResult>;
   getById(id: string): Promise<Inquiry | null>;
   /** хвърля `InvalidCursorError` при курсор, който не е издаден от хранилището */

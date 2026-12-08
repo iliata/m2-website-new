@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| Contract version | `v1.0` (2026-12-08) for sections 2–6, with the status push added in `v1.1` (2026-12-08, additive); the catalog index is not part of it yet |
+| Contract version | `v1.0` (2026-12-08) for sections 2–6, with the status push added in `v1.1` (2026-12-08, additive) and the customer-facing inquiry `number` added in `v1.2` (2026-12-08, additive); the catalog index is not part of it yet |
 | Status | Sections 2–6 match the code. Production storage is pending (section 5.6) |
 | Source of truth for types | `lib/inquiries/types.ts`, `lib/inquiries/store.ts`, `lib/inquiries/agent-view.ts`, `lib/inquiries/agent-http.ts` |
 | Owner approval | contact fields for the agent: approved 2026-12-08 (section 5.3). Privacy wording: pending legal review (section 8) |
@@ -34,6 +34,7 @@ One record per submitted form. TypeScript source: `lib/inquiries/types.ts`.
 | Field | Type | Notes |
 |---|---|---|
 | `id` | string, UUID v4 | assigned by the site |
+| `number` | string, `Z-<year>-<6+ digits>` | the customer-facing inquiry number, e.g. `Z-2026-000123`. Issued by the store on creation, unique, sequential per year (year in Europe/Sofia time), never changes. Shown to the customer on the form's success state. It is a reference only: not a secret and not a credential. Added in `v1.2` |
 | `createdAt` | ISO 8601 UTC | server time |
 | `updatedAt` | ISO 8601 UTC | last change (creation or status) |
 | `rev` | integer | change counter in the store; ordering and cursor are based on it |
@@ -205,6 +206,7 @@ new field in the stored record does not reach the agent by accident.
 | Field | Type | Notes |
 |---|---|---|
 | `id`, `rev`, `createdAt`, `updatedAt` | | as in section 2 |
+| `number` | string | the customer-facing inquiry number (`Z-2026-000123`), as in section 2. The customer quotes it by phone; use it in messages to the customer instead of the UUID. Added in `v1.2`; requests still address an inquiry by `id` |
 | `source`, `sourcePage`, `pro` | | as in section 2 |
 | `status`, `statusHistory[]`, `agentRefs` | | as in sections 2–3 |
 | `customer.untrustedName` | **UntrustedText** | the name the customer typed |

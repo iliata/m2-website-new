@@ -1,8 +1,9 @@
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { createLocalInquiryStore } from "./local-store";
+import { formatInquiryNumber, inquiryNumberPattern, inquiryYear, issueInquiryNumber } from "./number";
 import { clientIp, createMemoryRateLimiter } from "./rate-limit";
 import { allowedTransitions, canTransition, InvalidCursorError, type NewInquiry } from "./store";
 import { inquiryStatuses } from "./types";
@@ -61,6 +62,73 @@ describe("хранилището на запитванията (файлът з�
     expect(results.filter((r) => r.created)).toHaveLength(1);
     expect(new Set(results.map((r) => r.inquiry.id)).size).toBe(1);
     expect((await a.list()).items).toHaveLength(1);
+  });
+
+  it("номерът за клиента: Z-ГГГГ-000001, пореден за годината; повторена заявка връща същия номер", async () => {
+    const store = createLocalInquiryStore(tempFile());
+    const a = await store.create(sample(1));
+    const b = await store.create(sample(2));
+    const again = await store.create(sample(3, sample(1).idempotencyKey));
+    const c = await store.create(sample(4));
+    expect([a.inquiry.number, b.inquiry.number, c.inquiry.number]).toEqual(["Z-2026-000001", "Z-2026-000002", "Z-2026-000003"]);
+    expect(again).toMatchObject({ created: false, inquiry: { number: "Z-2026-000001" } });
+    expect((await store.getById(sample(2).id))?.number).toBe("Z-2026-000002");
+    // смяната на статуса не пипа номера
+    const seen = await store.updateStatus(sample(2).id, "seen", { actor: "agent" });
+    expect(seen.ok && seen.inquiry.number).toBe("Z-2026-000002");
+  });
+
+  it("номерата са уникални при едновременно създаване: 40 различни запитвания през два екземпляра (като два процеса)", async () => {
+    const file = tempFile();
+    const a = createLocalInquiryStore(file);
+    const b = createLocalInquiryStore(file);
+    const results = await Promise.all(Array.from({ length: 40 }, (_, i) => (i % 2 ? a : b).create(sample(i + 1))));
+    const numbers = results.map((r) => r.inquiry.number);
+    expect(results.every((r) => r.created)).toBe(true);
+    expect(new Set(numbers).size).toBe(40);
+    // без пропуски: точно 000001–000040
+    expect([...numbers].sort()).toEqual(Array.from({ length: 40 }, (_, i) => formatInquiryNumber("2026", i + 1)));
+    expect((await a.list({ limit: 200 })).items.map((i) => i.number).sort()).toEqual([...numbers].sort());
+  });
+
+  it("всяка година започва от 000001; годината е по софийско време", async () => {
+    const store = createLocalInquiryStore(tempFile());
+    const at = (n: number, createdAt: string) => store.create({ ...sample(n), createdAt });
+    const last = await at(1, "2026-12-31T21:59:59.000Z"); // 23:59 в София
+    const first = await at(2, "2026-12-31T22:00:00.000Z"); // 00:00 на 1 януари в София
+    const second = await at(3, "2027-01-02T10:00:00.000Z");
+    expect([last.inquiry.number, first.inquiry.number, second.inquiry.number]).toEqual(["Z-2026-000001", "Z-2027-000001", "Z-2027-000002"]);
+    expect(inquiryYear("2026-12-31T22:00:00.000Z")).toBe("2027");
+  });
+
+  it("видът на номера: шест цифри, над милион не се реже", () => {
+    expect(formatInquiryNumber("2026", 123)).toBe("Z-2026-000123");
+    expect(formatInquiryNumber("2026", 1234567)).toBe("Z-2026-1234567");
+    expect(inquiryNumberPattern.test("Z-2026-000123")).toBe(true);
+    expect(inquiryNumberPattern.test("Z-26-123")).toBe(false);
+    const counters = { "2026": 122 };
+    expect(issueInquiryNumber(counters, "2026-06-01T10:00:00.000Z")).toBe("Z-2026-000123");
+    expect(counters).toEqual({ "2026": 123 });
+  });
+
+  it("записи отпреди номерата получават номер по реда на създаването и новият продължава след тях", async () => {
+    const file = tempFile();
+    const store = createLocalInquiryStore(file);
+    await store.create(sample(1));
+    await store.create(sample(2));
+    // стар файл: без номера и без броячи
+    const old = JSON.parse(readFileSync(file, "utf8"));
+    delete old.numbers;
+    for (const i of old.inquiries) delete i.number;
+    writeFileSync(file, JSON.stringify(old), "utf8");
+
+    expect((await store.getById(sample(1).id))?.number).toBe("Z-2026-000001");
+    expect((await store.getById(sample(2).id))?.number).toBe("Z-2026-000002");
+    const next = await store.create(sample(3));
+    expect(next.inquiry.number).toBe("Z-2026-000003");
+    const saved = JSON.parse(readFileSync(file, "utf8"));
+    expect(saved.numbers).toEqual({ "2026": 3 });
+    expect(saved.inquiries.map((i: { number: string }) => i.number)).toEqual(["Z-2026-000001", "Z-2026-000002", "Z-2026-000003"]);
   });
 
   it("списък по курсор: стабилен ред, без пропуски и без повторения, и когато междувременно идват нови", async () => {

@@ -12,6 +12,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { filterAdminInquiries } from "./admin-list";
+import { issueInquiryNumber, noteInquiryNumber, type NumberCounters } from "./number";
 import { applyAssign, applyStatus, clampLimit, decodeCursor, encodeCursor, type AssignResult, type CreateResult, type InquiryStore, type StatusResult } from "./store";
 import type { Inquiry } from "./types";
 
@@ -19,10 +20,23 @@ interface LocalInquiryData {
   format: 1;
   /** последният издаден `rev` */
   lastRev: number;
+  /** броячите на номерата за клиента по години (number.ts) */
+  numbers: NumberCounters;
   inquiries: Inquiry[];
 }
 
-const empty = (): LocalInquiryData => ({ format: 1, lastRev: 0, inquiries: [] });
+const empty = (): LocalInquiryData => ({ format: 1, lastRev: 0, numbers: {}, inquiries: [] });
+
+/**
+ * Запис отпреди номерата получава номер по реда на създаването си. Резултатът е един и същ при всяко четене на
+ * същия файл, а първото записване го запазва.
+ */
+function withNumbers(data: LocalInquiryData): LocalInquiryData {
+  const numbers: NumberCounters = { ...data.numbers };
+  for (const i of data.inquiries) if (i.number) noteInquiryNumber(numbers, i.number);
+  const inquiries = data.inquiries.map((i) => (i.number ? i : { ...i, number: issueInquiryNumber(numbers, i.createdAt) }));
+  return { ...data, numbers, inquiries };
+}
 
 export const defaultInquiryFile = () => process.env.INQUIRY_LOCAL_STORE || path.join(process.cwd(), ".admin-local", "inquiries.json");
 
@@ -65,7 +79,7 @@ function serialized<T>(file: string, fn: () => Promise<T>): Promise<T> {
 
 async function readData(file: string): Promise<LocalInquiryData> {
   try {
-    return { ...empty(), ...(JSON.parse(await readFile(file, "utf8")) as LocalInquiryData) };
+    return withNumbers({ ...empty(), ...(JSON.parse(await readFile(file, "utf8")) as LocalInquiryData) });
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code === "ENOENT") return empty();
     throw err;
@@ -104,7 +118,8 @@ export function createLocalInquiryStore(file: string = defaultInquiryFile(), clo
       mutate<CreateResult>((data) => {
         const existing = data.inquiries.find((i) => i.idempotencyKey === inquiry.idempotencyKey);
         if (existing) return { out: { created: false, inquiry: existing }, write: false };
-        const saved: Inquiry = { ...inquiry, rev: ++data.lastRev };
+        // номерът се издава под същата ключалка като записа: два записа не получават един номер
+        const saved: Inquiry = { ...inquiry, number: issueInquiryNumber(data.numbers, inquiry.createdAt), rev: ++data.lastRev };
         data.inquiries.push(saved);
         return { out: { created: true, inquiry: saved }, write: true };
       }),

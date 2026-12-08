@@ -128,6 +128,11 @@ export interface InquiryAgentRefs {
 export interface Inquiry {
   /** UUID v4 */
   id: string;
+  /**
+   * Номерът, който вижда клиентът: `Z-2026-000123` (number.ts). Пореден в рамките на годината, издава го само
+   * хранилището при създаването. Не е таен и не дава достъп до нищо.
+   */
+  number: string;
   /** ISO, UTC */
   createdAt: string;
   /** ISO, UTC: последната промяна (създаване или статус) */

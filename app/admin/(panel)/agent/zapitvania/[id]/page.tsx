@@ -74,7 +74,7 @@ export default async function SiteInquiryPage({ params }: { params: Promise<{ id
       </nav>
       <header className="ad-head ad-inquiry-head">
         <div>
-          <h1 id="sinq-title" className="ad-title">{d.title}</h1>
+          <h1 id="sinq-title" className="ad-title">{d.title} <span data-inquiry-number>{inq.number}</span></h1>
           <p className="ad-meta">
             <span className="ad-chip">{siteSourceLabel[inq.source]}</span>
             <SiteStatusBadge status={inq.status} />
@@ -105,7 +105,10 @@ export default async function SiteInquiryPage({ params }: { params: Promise<{ id
             </dd>
             <dt>{d.received}</dt>
             <dd>{showTime(inq.createdAt)}</dd>
+            <dt>{d.number}</dt>
+            <dd className="ad-code">{inq.number}</dd>
           </dl>
+          <p className="ad-hint">{d.numberNote}</p>
 
           <h3 className="ad-h3" id="sh-message">{d.message}</h3>
           <p className="ad-hint">{d.messageNote}</p>

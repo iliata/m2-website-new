@@ -672,6 +672,15 @@ a.ad-stat:hover {
   color: var(--m2-ad-alert);
 }
 
+/* номерът за клиента под името в списъка */
+.ad-row-number {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  color: var(--m2-ad-muted);
+  white-space: nowrap;
+}
+
 .ad-late-block {
   margin-top: 8px;
   font-size: var(--m2-ad-text-sm);

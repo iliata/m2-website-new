@@ -26,6 +26,8 @@ export interface AgentInquiryItem {
 
 export interface AgentInquiry {
   id: string;
+  /** номерът, който клиентът е видял след изпращането (`Z-2026-000123`); с него пита по телефона */
+  number: string;
   rev: number;
   createdAt: string;
   updatedAt: string;
@@ -72,6 +74,7 @@ export function toAgentInquiry(inquiry: Inquiry): AgentInquiry {
   const v = inquiry.visualizer;
   return {
     id: inquiry.id,
+    number: inquiry.number,
     rev: inquiry.rev,
     createdAt: inquiry.createdAt,
     updatedAt: inquiry.updatedAt,

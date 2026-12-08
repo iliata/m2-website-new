@@ -13,6 +13,7 @@ import type { Inquiry } from "./types";
 
 const base = (n: number, extra: Partial<Inquiry> = {}): Inquiry => ({
   id: `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`,
+  number: `Z-2026-${String(n).padStart(6, "0")}`,
   createdAt: `2026-12-0${n}T09:00:00.000Z`,
   updatedAt: `2026-12-0${n}T09:00:00.000Z`,
   rev: n,
@@ -81,6 +82,15 @@ describe("търсене по име, телефон и код на продук
     expect(ids(filterAdminInquiries(all, { search: "6965283119737864212" }))).toEqual([3]);
     expect(ids(filterAdminInquiries(all, { search: "test-001" }))).toEqual([1]);
     expect(ids(filterAdminInquiries(all, { search: "няма такова" }))).toEqual([]);
+  });
+
+  it("номер на запитването: целият, с малки букви или само поредната част", () => {
+    expect(ids(filterAdminInquiries(all, { search: "Z-2026-000003" }))).toEqual([3]);
+    expect(ids(filterAdminInquiries(all, { search: " z-2026-000004 " }))).toEqual([4]);
+    expect(ids(filterAdminInquiries(all, { search: "000005" }))).toEqual([5]);
+    expect(ids(filterAdminInquiries(all, { search: "Z-2026-000099" }))).toEqual([]);
+    // под три знака не е номер
+    expect(matchesAdminSearch(all[0], "z-")).toBe(false);
   });
 
   it("не търси в имейла и в съобщението", () => {

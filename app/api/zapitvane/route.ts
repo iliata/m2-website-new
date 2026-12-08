@@ -49,15 +49,16 @@ export async function POST(req: Request) {
   if (result.kind === "invalid") return Response.json({ ok: false, error: legacyError(result.fields), fields: result.fields }, { status: 400 });
 
   const live = inquiryLive();
-  const id = result.kind === "valid" ? undefined : result.inquiry.id;
-  // същият ключ втори път: връща се първият запис и нищо не се праща отново
-  if (result.kind === "duplicate") return Response.json({ ok: true, id, duplicate: true, ...(live ? {} : { demo: true }) });
-  if (!live) return Response.json({ ok: true, demo: true, id });
+  // id и номерът за клиента (Z-2026-000123) има само когато има хранилище; иначе формата показва „прието“ без номер
+  const ref = result.kind === "valid" ? {} : { id: result.inquiry.id, number: result.inquiry.number };
+  // същият ключ втори път: връща се първият запис (със същия номер) и нищо не се праща отново
+  if (result.kind === "duplicate") return Response.json({ ok: true, ...ref, duplicate: true, ...(live ? {} : { demo: true }) });
+  if (!live) return Response.json({ ok: true, demo: true, ...ref });
   const parsed = parseInquiry(body);
   if (!parsed.ok) return Response.json({ ok: false, error: parsed.error }, { status: 400 });
   try {
     await sendInquiry(parsed.inquiry);
-    return Response.json({ ok: true, id });
+    return Response.json({ ok: true, ...ref });
   } catch (e) {
     console.error("[zapitvane]", (e as Error).message);
     return Response.json({ ok: false, error: "send" }, { status: 502 });

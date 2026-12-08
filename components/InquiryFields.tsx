@@ -4,6 +4,7 @@
  * Ползва се от страницата на продукта и от „Моята стая“. Без ключовете (docs/ACCOUNTS.md) е „Демо“.
  */
 import { useId, useRef, useState, type FormEvent } from "react";
+import { InquiryReceipt } from "@/components/InquiryReceipt";
 import { inquiryConsent, inquiryFieldErrors, inquiryStates } from "@/content/inquiry";
 import { inquiryText as t, MAX_INQUIRY_PICTURES } from "@/content/my-room";
 import { site } from "@/content/site";
@@ -31,7 +32,7 @@ export interface FormRoom {
 
 /** Грешките по полета: поле → текст за човек */
 type FieldMessages = Partial<Record<string, string>>;
-type State = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "demo" } | { kind: "error"; message: string; fields?: FieldMessages };
+type State = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; number?: string } | { kind: "demo"; number?: string } | { kind: "error"; message: string; fields?: FieldMessages };
 
 /** Ключът срещу повторно изпращане: един за формата, същият при втори опит */
 const newKey = () =>
@@ -108,8 +109,8 @@ export function InquiryFields({
           website: get("website"),
         }),
       });
-      const j = (await r.json().catch(() => ({}))) as { ok?: boolean; demo?: boolean; error?: string; fields?: Record<string, string> };
-      if (j.ok) return setState({ kind: j.demo ? "demo" : "sent" });
+      const j = (await r.json().catch(() => ({}))) as { ok?: boolean; demo?: boolean; number?: string; error?: string; fields?: Record<string, string> };
+      if (j.ok) return setState({ kind: j.demo ? "demo" : "sent", number: j.number });
       if (j.error === "rate") return setState({ kind: "error", message: `${inquiryStates.rate} ${site.phone.display}.` });
       const fields = j.fields ? fieldMessages(j.fields) : {};
       const known = j.error && j.error in t.errors ? t.errors[j.error as keyof typeof t.errors] : null;
@@ -123,6 +124,7 @@ export function InquiryFields({
     return (
       <div role="status" className="flex flex-col gap-2">
         <p className="text-card font-medium">{t.sent.title}</p>
+        <InquiryReceipt number={state.number} />
         <p className="text-fg-secondary">{t.sent.text}</p>
       </div>
     );
@@ -227,6 +229,12 @@ export function InquiryFields({
             state.message
           )}
         </p>
+      )}
+      {/* при разработка записът е в локалното хранилище и има номер: показва се и в „Демо“ */}
+      {state.kind === "demo" && state.number && (
+        <div role="status" className="col-span-full flex flex-col gap-1">
+          <InquiryReceipt number={state.number} withTarget />
+        </div>
       )}
       <button type="submit" className="btn btn-p col-span-full justify-self-start max-sm:w-full" disabled={state.kind === "sending"}>
         {state.kind === "sending" ? t.sending : t.submit}

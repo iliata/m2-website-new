@@ -427,9 +427,11 @@ describe("какво се връща", () => {
       { productCode: "TEST-001", verified: true, catalogName: "Тестов продукт" },
       { productCode: null, verified: false, untrustedName: "нещо от браузъра" },
     ]);
+    // номерът за клиента е добавено поле в договора (docs/AGENT_CONTRACT.md §5.3)
+    expect(item.number).toBe("Z-2026-000001");
     expect(item.visualizer).toEqual({ savedRoomId: "room-1", roomTypeId: "hol", untrustedRoomLabel: "Хол", productCodesBySurface: { floor: ["TEST-001"] }, picturesAttached: 2 });
     expect(Object.keys(item).sort()).toEqual([
-      "agentRefs", "areaM2", "createdAt", "customer", "id", "items", "pro", "rev", "source", "sourcePage", "status", "statusHistory",
+      "agentRefs", "areaM2", "createdAt", "customer", "id", "items", "number", "pro", "rev", "source", "sourcePage", "status", "statusHistory",
       "untrustedCustomerMessage", "updatedAt", "visualizer",
     ]);
   });

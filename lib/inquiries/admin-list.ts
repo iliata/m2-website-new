@@ -43,10 +43,14 @@ const national = (s: string) => {
   return d.startsWith("359") ? d.slice(3) : d.replace(/^0/, "");
 };
 
-/** Търсене по име (част от него), телефон (поне три цифри) или код на продукт (част от кода, без значение на буквите) */
+/**
+ * Търсене по име (част от него), телефон (поне три цифри), код на продукт (част от кода, без значение на буквите)
+ * или номер на запитването (целият `Z-2026-000123` или част от него с поне три знака, например „000123“).
+ */
 export function matchesAdminSearch(inquiry: Inquiry, raw: string): boolean {
   const q = raw.trim().toLowerCase();
   if (!q) return true;
+  if (q.length >= 3 && inquiry.number.toLowerCase().includes(q)) return true;
   if (inquiry.customer.name.toLowerCase().includes(q)) return true;
   if (inquiry.items.some((item) => item.productCode?.toLowerCase().includes(q))) return true;
   // телефон: само ако търсеното е номер (цифри, интервали, +, скоби и тирета)
