@@ -138,7 +138,7 @@ export default async function SiteInquiriesPage({ searchParams }: { searchParams
                 <tr key={r.id} data-late={overdue || undefined} data-status={r.status} data-assignee={r.assigneeId ?? ""} data-target={target.state}>
                   <th scope="row" data-label={t.cols.client}>
                     <Link href={`${siteInquiriesBase}/${r.id}`} className="ad-row-link" aria-label={t.open(name)}>{name}</Link>
-                    {overdue && <span className="ad-late">{t.overdue(hours)}</span>}
+                    {overdue && <span className="ad-late">{t.overdue}</span>}
                   </th>
                   <td data-label={t.cols.received}>{showTime(r.createdAt)}</td>
                   <td data-label={t.cols.source}>{siteSourceLabel[r.source]}</td>

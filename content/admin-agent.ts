@@ -6,6 +6,9 @@ import type { AgentHealth } from "@/lib/agent-status/store";
 import type { AgentJobResult } from "@/lib/agent-status/types";
 import type { InquirySource, InquiryStatus } from "@/lib/inquiries/types";
 
+/** Срокът за първа реакция с думи: 24 часа е „един работен ден“ (временна стойност, чака потвърждение от М2) */
+const span = (hours: number) => (hours === 24 ? "един работен ден" : `${hours} часа`);
+
 export const siteStatusLabel: Record<InquiryStatus, string> = {
   new: "Ново",
   seen: "Видяно",
@@ -88,9 +91,9 @@ export const agentAdminText = {
     open: (name: string) => `Отвори запитването на ${name}`,
     noName: "Без име",
     noOffer: "—",
-    overdue: (hours: number) => `Над ${hours} ч без реакция`,
-    targetNote: (hours: number) => `Срокът за първа реакция е ${hours} часа от получаването. Първа реакция е първата смяна на статуса след „Ново“, от агента или от служител.`,
-    overdueNote: (hours: number) => `Запитване, което стои „Ново“ повече от ${hours} часа, се оцветява. Прагът е временен и чака потвърждение от М2.`,
+    overdue: "Просрочено",
+    targetNote: (hours: number) => `Срокът за първа реакция е ${span(hours)} от получаването; събота и неделя не се броят. Първа реакция е първата смяна на статуса след „Ново“, от агента или от служител.`,
+    overdueNote: (hours: number) => `Запитване, което стои „Ново“ повече от ${span(hours)}, се оцветява. Срокът е временен и чака потвърждение от М2.`,
     emptyNone: "Още няма запитвания.",
     emptyFilter: "Няма съвпадения.",
     count: (from: number, to: number, total: number) => (total === 0 ? "0 запитвания" : total <= to - from + 1 ? plural(total, "запитване", "запитвания") : `${from}–${to} от ${total}`),
@@ -158,7 +161,7 @@ export const agentAdminText = {
       met: (when: string) => `Реагирано в срок, в ${when}`,
       late: (when: string, due: string) => `Реагирано след срока, в ${when} (срокът беше ${due})`,
     },
-    targetNote: (hours: number) => `Срокът е ${hours} часа от получаването. Временен е и чака потвърждение от М2.`,
+    targetNote: (hours: number) => `Срокът е ${span(hours)} от получаването; събота и неделя не се броят. Временен е и чака потвърждение от М2.`,
     history: "История",
     historyAssign: {
       claimed: (who: string) => `${who} пое запитването`,
@@ -174,7 +177,7 @@ export const agentAdminText = {
     save: "Запиши статуса",
     final: "Статусът е краен и не се сменя повече.",
     readOnly: "Ролята Ви може само да гледа.",
-    overdue: (hours: number) => `Стои „Ново“ повече от ${hours} часа`,
+    overdue: (hours: number) => `Стои „Ново“ повече от ${span(hours)}`,
   },
 
   errors: {
@@ -230,7 +233,7 @@ export const agentAdminText = {
   dashboard: {
     unclaimed: "Нови без отговорник",
     overdue: "Просрочени",
-    overdueNote: (hours: number) => `Над ${hours} ч без реакция`,
+    overdueNote: (hours: number) => `Над ${span(hours)} без реакция`,
     mine: "Моите в работа",
     active: "В работа",
     allCalm: "Няма чакащи без отговорник",

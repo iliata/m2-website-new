@@ -101,7 +101,8 @@ async function seedInquiries() {
     await store.create(sample(n, 72 + n, { source, status: "closed", statusHistory: [{ status: "new", at: ago(72 + n), actor: "site" }, { status: "closed", at: ago(60), actor: "agent" }] }));
   }
   await store.create(
-    sample(OVERDUE, 30, {
+    // 76 часа: над срока от един работен ден и когато между тях има събота и неделя (най-много 72 часа)
+    sample(OVERDUE, 76, {
       source: "product",
       sourcePage: "/podove/laminat/balterio-vitality-jumbo-aqua?tsvyat=oak-urban",
       customer: { name: "Тест Просрочен", phone: "+359885000777", email: "prosrochen@primer.test", preferredContact: "phone" },
@@ -213,8 +214,8 @@ async function scenario(browser: Browser, width: number) {
   check(`${w} списък: най-новите първи, 25 на страница`, names.length === 25 && names[0] === "Мария Тестова" && names[1] === "Тест Стая" && names[2] === "Тест Просрочен", names.slice(0, 3).join(", "));
   const lateRow = sp.locator("table.ad-list tbody tr", { hasText: "Тест Просрочен" });
   const lateText = await lateRow.innerText();
-  check(`${w} списък: „ново“ над 24 часа е оцветено, по-новото не е`, (await lateRow.getAttribute("data-late")) === "true" && lateText.includes("Над 24 ч без реакция") && (await sp.locator("tr[data-late]").count()) === 1);
-  check(`${w} списък: редът показва източник, брой продукти и възраст`, lateText.includes("Продукт") && lateText.includes("1 продукт") && /30 ч/.test(lateText), lateText.replace(/\s+/g, " ").slice(0, 120));
+  check(`${w} списък: „ново“ след срока от един работен ден е оцветено, по-новото не е`, (await lateRow.getAttribute("data-late")) === "true" && lateText.includes("Просрочено") && (await sp.locator("tr[data-late]").count()) === 1);
+  check(`${w} списък: редът показва източник, брой продукти и възраст`, lateText.includes("Продукт") && lateText.includes("1 продукт") && /3 дни/.test(lateText), lateText.replace(/\s+/g, " ").slice(0, 120));
   check(`${w} списък: общият брой и страниците`, (await sp.locator(".ad-count").innerText()).includes("1–25 от 31"));
   await overflow(sp, `${w} списък (продажби)`);
   await shot(sp, `sales-zapitvania-${w}`);
@@ -291,7 +292,7 @@ async function scenario(browser: Browser, width: number) {
   check(`${w} текст от клиента: скриптът не се е изпълнил`, (await op.evaluate("window.__m2x")) === undefined);
   check(`${w} текст от клиента: означен като текст от клиента`, (await op.locator("#sh-message").innerText()) === "Текст от клиента");
   const body = await op.locator(".ad-inquiry").innerText();
-  check(`${w} запитване: контакт, код, съгласие и предупреждение за чакане`, body.includes("+359885000777") && body.includes("prosrochen@primer.test") && body.includes(realCode) && body.includes("test-v0") && body.includes("Стои „Ново“ повече от 24 часа"));
+  check(`${w} запитване: контакт, код, съгласие и предупреждение за чакане`, body.includes("+359885000777") && body.includes("prosrochen@primer.test") && body.includes(realCode) && body.includes("test-v0") && body.includes("Стои „Ново“ повече от един работен ден"));
   const link = op.getByRole("link", { name: "Виж на сайта" });
   const href = (await link.count()) ? await link.first().getAttribute("href") : null;
   check(`${w} запитване: кодът води към публичната страница на варианта`, !!href && href.startsWith("/podove/") && /tsvyat=.*oak-urban/.test(href), String(href));
@@ -314,7 +315,7 @@ async function scenario(browser: Browser, width: number) {
   };
   const d0 = await dash(op);
   check(`${w} табло: „Нови без отговорник“ и „Просрочени“ броят истинските запитвания`, d0["Нови без отговорник"] === 2 && d0["Просрочени"] === 1, JSON.stringify(d0));
-  check(`${w} табло: просроченото е оцветено, с прага`, (await op.locator("[data-inquiry-counters] a.ad-stat[data-alert]").innerText()).includes("Над 24 ч без реакция"));
+  check(`${w} табло: просроченото е оцветено, с прага`, (await op.locator("[data-inquiry-counters] a.ad-stat[data-alert]").innerText()).includes("Над един работен ден без реакция"));
   await shot(op, `owner-nachalo-${w}`);
   await op.locator("[data-inquiry-counters] a.ad-stat", { hasText: "Просрочени" }).click();
   await op.waitForURL(/prosrocheni=1/);

@@ -6,7 +6,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { filterAdminInquiries, inquiryAge, isOverdueNew, matchesAdminSearch, overdueNewHours, responseTarget } from "./admin-list";
+import { filterAdminInquiries, inquiryAge, isOverdueNew, matchesAdminSearch, overdueNewHours, responseDueAt, responseTarget } from "./admin-list";
 import { createLocalInquiryStore } from "./local-store";
 import type { NewInquiry } from "./store";
 import type { Inquiry } from "./types";
@@ -137,7 +137,9 @@ describe("отговорник, „в работа“ и просрочени", 
   it("просрочени: още „Ново“ след срока, по подаден часовник", () => {
     const overdue = { now: "2026-12-05T10:00:00.000Z", hours: 24 };
     expect(ids(filterAdminInquiries(rows, { overdue }))).toEqual([1]);
-    expect(ids(filterAdminInquiries(rows, { overdue: { now: "2026-12-06T09:00:01.000Z", hours: 24 } }))).toEqual([5, 1]);
+    // 5-ото е получено в събота: срокът му е понеделник по същото време, не неделя
+    expect(ids(filterAdminInquiries(rows, { overdue: { now: "2026-12-06T09:00:01.000Z", hours: 24 } }))).toEqual([1]);
+    expect(ids(filterAdminInquiries(rows, { overdue: { now: "2026-12-07T09:00:01.000Z", hours: 24 } }))).toEqual([5, 1]);
     expect(ids(filterAdminInquiries(rows, { overdue, assignee: "none" }))).toEqual([]);
   });
 });
@@ -154,6 +156,20 @@ describe("срок за първа реакция (с подаден часов�
   it("точно на срока още не е просрочено; след него е", () => {
     expect(responseTarget(inquiry, new Date("2026-12-02T09:00:00.000Z"), 24).state).toBe("pending");
     expect(responseTarget(inquiry, new Date("2026-12-02T09:00:01.000Z"), 24).state).toBe("overdue");
+  });
+
+  it("един работен ден: събота и неделя не се броят", () => {
+    const due = (createdAt: string) => new Date(responseDueAt(createdAt)).toISOString();
+    expect(due("2026-12-03T13:00:00.000Z")).toBe("2026-12-04T13:00:00.000Z"); // четвъртък → петък
+    expect(due("2026-12-04T13:00:00.000Z")).toBe("2026-12-07T13:00:00.000Z"); // петък → понеделник
+    expect(due("2026-12-05T09:00:00.000Z")).toBe("2026-12-07T09:00:00.000Z"); // събота → понеделник
+    expect(due("2026-12-06T09:00:00.000Z")).toBe("2026-12-07T09:00:00.000Z"); // неделя → понеделник
+    // късно вечерта в петък по UTC е вече събота в София
+    expect(due("2026-12-04T22:30:00.000Z")).toBe("2026-12-06T22:30:00.000Z");
+    const friday = { ...inquiry, createdAt: "2026-12-04T13:00:00.000Z" };
+    expect(responseTarget(friday, new Date("2026-12-06T13:00:00.000Z")).state).toBe("pending");
+    expect(isOverdueNew(friday, new Date("2026-12-07T13:00:00.000Z"))).toBe(false);
+    expect(isOverdueNew(friday, new Date("2026-12-07T13:00:01.000Z"))).toBe(true);
   });
 
   it("първата смяна след „Ново“ е реакцията: в срок или след срока, без значение колко е часът сега", () => {

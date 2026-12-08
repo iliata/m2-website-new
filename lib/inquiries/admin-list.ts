@@ -79,7 +79,10 @@ export function filterAdminInquiries(all: readonly Inquiry[], query: AdminInquir
 
 /* ───────────────────────── „Чака твърде дълго“ ───────────────────────── */
 
-/** ВРЕМЕННО, „да се потвърди от М2“: след толкова часа в статус „ново“ запитването се оцветява */
+/**
+ * ВРЕМЕННО, „да се потвърди от М2“: срокът за първа реакция е **един работен ден** (24 часа, като събота и неделя
+ * не се броят). След него запитване, което още е „ново“, се оцветява. Решение на собственика от 2026-12-08.
+ */
 export const overdueNewHoursDefault = 24;
 
 export function overdueNewHours(env: Readonly<Record<string, string | undefined>> = process.env): number {
@@ -87,9 +90,33 @@ export function overdueNewHours(env: Readonly<Record<string, string | undefined>
   return Number.isFinite(n) && n >= 1 && n <= 720 ? n : overdueNewHoursDefault;
 }
 
-/** Още „ново“ и получено преди повече от прага */
+/** ден от седмицата за ГГГГ-ММ-ДД: 0 = неделя */
+const weekday = (day: string) => new Date(`${day}T12:00:00Z`).getUTCDay();
+
+/** колко календарни дни има до следващия работен ден след `day` (петък → 3, събота → 2, иначе 1) */
+function daysToNextWorkingDay(day: string): number {
+  const at = new Date(`${day}T12:00:00Z`);
+  let days = 0;
+  do {
+    at.setUTCDate(at.getUTCDate() + 1);
+    days++;
+  } while (weekday(at.toISOString().slice(0, 10)) === 0 || weekday(at.toISOString().slice(0, 10)) === 6);
+  return days;
+}
+
+/**
+ * Докога трябва да има първа реакция (в милисекунди): получаването плюс прага, като събота и неделя не се броят.
+ * При праг 24 часа това е същият час в следващия работен ден: получено в петък в 15:00 → понеделник в 15:00;
+ * в събота или неделя → понеделник по същото време. Денят е по софийско време. Празниците още не се броят.
+ */
+export function responseDueAt(createdAt: string, hours = overdueNewHoursDefault): number {
+  const skipped = daysToNextWorkingDay(sofiaDay(createdAt)) - 1;
+  return Date.parse(createdAt) + (hours + skipped * 24) * 3_600_000;
+}
+
+/** Още „ново“ и срокът за първа реакция е минал */
 export function isOverdueNew(inquiry: Pick<Inquiry, "status" | "createdAt">, now: Date, hours = overdueNewHoursDefault): boolean {
-  return inquiry.status === "new" && now.getTime() - Date.parse(inquiry.createdAt) > hours * 3_600_000;
+  return inquiry.status === "new" && now.getTime() > responseDueAt(inquiry.createdAt, hours);
 }
 
 const ACTIVE: readonly InquiryStatus[] = ["new", "seen", "claimed", "offer_created"];
@@ -98,8 +125,8 @@ export const isActiveStatus = (s: InquiryStatus) => ACTIVE.includes(s);
 /* ───────────────────────── Срок за първа реакция ───────────────────────── */
 
 /**
- * Срокът за първа реакция: получаването плюс прага (същият ВРЕМЕНЕН праг като за „чака твърде дълго“). Първата
- * реакция е първата смяна на статуса след „Ново“, от агента или от служител.
+ * Срокът за първа реакция: един работен ден от получаването (`responseDueAt`; същият ВРЕМЕНЕН праг като за „чака
+ * твърде дълго“). Първата реакция е първата смяна на статуса след „Ново“, от агента или от служител.
  */
 export interface ResponseTarget {
   /** ISO: докога трябва да има реакция */
@@ -111,7 +138,7 @@ export interface ResponseTarget {
 }
 
 export function responseTarget(inquiry: Pick<Inquiry, "createdAt" | "statusHistory">, now: Date, hours = overdueNewHoursDefault): ResponseTarget {
-  const due = Date.parse(inquiry.createdAt) + hours * 3_600_000;
+  const due = responseDueAt(inquiry.createdAt, hours);
   const respondedAt = inquiry.statusHistory.find((h) => h.status !== "new")?.at ?? null;
   const state = respondedAt ? (Date.parse(respondedAt) <= due ? "met" : "late") : now.getTime() > due ? "overdue" : "pending";
   return { dueAt: new Date(due).toISOString(), respondedAt, state };
