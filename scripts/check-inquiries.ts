@@ -240,7 +240,7 @@ async function main() {
         await box.screenshot({ path: path.join(shots, `${tag}-callback-contacts-2-done.png`) });
       }
 
-      /* ── „Моята стая“: запазен продукт и картинка от визуализатора (в браузъра) ── */
+      /* ── „Моят проект“ (преди „Моята стая“): запазен продукт и картинка от визуализатора (в браузъра) ── */
       const roomId = `mcheck${tag}abc`;
       const myRoom = {
         products: [{ variantId: wall.id, name: wall.name, href: seriesHref(walls[0], tree, wall), price: "не се праща" }],
@@ -273,8 +273,8 @@ async function main() {
       await alert.waitFor();
       const all = records().at(-1);
       check(
-        `${tag} моята стая: един запис, източник my_room, запазеният продукт е намерен по id, чуждият телефон е приет`,
-        records().length === before + 1 && all?.source === "my_room" && all.visualizer === undefined && all.items.some((i) => i.productCode === wall.code && i.verified) && all.customer.phone === "+442079460958",
+        `${tag} моят проект: един запис, източник project, запазеният продукт е намерен по id, чуждият телефон е приет`,
+        records().length === before + 1 && all?.source === "project" && all.visualizer === undefined && all.items.some((i) => i.productCode === wall.code && i.verified) && all.customer.phone === "+442079460958",
       );
       await numberShown("моята стая");
       await shot("my-room-done");
