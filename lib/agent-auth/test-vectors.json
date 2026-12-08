@@ -1,0 +1,98 @@
+[
+  {
+    "name": "pull with an encoded cursor",
+    "direction": "pull",
+    "keySlot": "current",
+    "method": "GET",
+    "path": "/api/agent/v1/inquiries?cursor=A%2Fb%3D&limit=2",
+    "bodyHex": "",
+    "timestamp": 1800000000,
+    "keyId": "pull-demo-current",
+    "secret": "TEST-ONLY-NOT-A-SECRET-pull-current",
+    "signature": "fb446bd94fe63d7420cc5b31aa26fae328e415dbd004c5dc9069350c801287e9"
+  },
+  {
+    "name": "push with a Bulgarian UTF-8 snapshot",
+    "direction": "push",
+    "keySlot": "current",
+    "method": "POST",
+    "path": "/api/agent/v1/health",
+    "bodyHex": "7b22737461747573223a22d093d0bed182d0bed0b2d0be227d",
+    "timestamp": 1800000000,
+    "keyId": "push-demo-current",
+    "secret": "TEST-ONLY-NOT-A-SECRET-push-current",
+    "signature": "9d6b38d85fcd06a8168d6677cf712702cda956ad4f78cefbf58a9a4da72da54a"
+  },
+  {
+    "name": "empty push body",
+    "direction": "push",
+    "keySlot": "current",
+    "method": "POST",
+    "path": "/api/agent/v1/health",
+    "bodyHex": "",
+    "timestamp": 1800000000,
+    "keyId": "push-demo-current",
+    "secret": "TEST-ONLY-NOT-A-SECRET-push-current",
+    "signature": "7b98ce58d74bc991aa3bc5d6d4f56504d7f27f383b308d7e9cbdaa2a98b747db"
+  },
+  {
+    "name": "previous pull key",
+    "direction": "pull",
+    "keySlot": "previous",
+    "method": "GET",
+    "path": "/api/agent/v1/catalog/index",
+    "bodyHex": "",
+    "timestamp": 1800000000,
+    "keyId": "pull-demo-previous",
+    "secret": "TEST-ONLY-NOT-A-SECRET-pull-previous",
+    "signature": "3781cabb4f170287b109f46c2f014ed31cc3327b2d540031d5a1dfd3752e9be0"
+  },
+  {
+    "name": "previous push key",
+    "direction": "push",
+    "keySlot": "previous",
+    "method": "POST",
+    "path": "/api/agent/v1/inquiries/example/events",
+    "bodyHex": "7b22737461747573223a227365656e227d",
+    "timestamp": 1800000000,
+    "keyId": "push-demo-previous",
+    "secret": "TEST-ONLY-NOT-A-SECRET-push-previous",
+    "signature": "34378ccfd0a143397f504064f4bced9a1d3ab30462d619ae95bb9f4857e429b7"
+  },
+  {
+    "name": "method folding and repeated query keys",
+    "direction": "pull",
+    "keySlot": "current",
+    "method": "get",
+    "path": "/api/agent/v1/inquiries?tag=&tag=%2f&tag=%2F",
+    "bodyHex": "",
+    "timestamp": 1800000000,
+    "keyId": "pull-demo-current",
+    "secret": "TEST-ONLY-NOT-A-SECRET-pull-current",
+    "signature": "accbd59f93e5fc57d211db3ec40a0955ba6c487d622383bc11cc0c3d7a271770"
+  },
+  {
+    "name": "binary bytes without UTF-8 decoding",
+    "direction": "push",
+    "keySlot": "current",
+    "method": "POST",
+    "path": "/api/agent/v1/health?raw=1",
+    "bodyHex": "00ff0d0a80",
+    "timestamp": 1800000000,
+    "keyId": "push-demo-current",
+    "secret": "TEST-ONLY-NOT-A-SECRET-push-current",
+    "signature": "38ff9f06a57ac4e19e0f2077acb9ca7e4fe51c7f91c61e7d6c366a443766bdf3"
+  },
+  {
+    "name": "JSON trailing newline",
+    "direction": "push",
+    "keySlot": "current",
+    "method": "POST",
+    "path": "/api/agent/v1/health",
+    "bodyHex": "7b22737461747573223a227265616479227d0a",
+    "timestamp": 1800000000,
+    "keyId": "push-demo-current",
+    "secret": "TEST-ONLY-NOT-A-SECRET-push-current",
+    "signature": "c054970b7c0c4addd5766177a50bcff9968a6b33d6a83db312c31ce332b238c1"
+  }
+]
