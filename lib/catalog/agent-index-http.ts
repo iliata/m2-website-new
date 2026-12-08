@@ -2,8 +2,7 @@ import { loadAgentSecrets } from "@/lib/agent-auth/config";
 import { verifyAgentRequest } from "@/lib/agent-auth/signing";
 import { catalog, sourceCatalog } from "@/lib/catalog";
 import { catalogIndexItems, catalogIndexResponse, matchesCatalogETag, parseCatalogQuery } from "@/lib/catalog/agent-index";
-
-export const agentCatalogIndexPath = "/api/agent/v1/catalog/index";
+import { agentCatalogIndexPath } from "./agent-index-target";
 
 const cache = { "Cache-Control": "private, no-cache" };
 const error = (status: number, code: string) => Response.json({ error: code }, {
@@ -17,7 +16,7 @@ function catalogOrigin(value?: string): string {
   return url.origin;
 }
 
-export async function serveAgentCatalogIndex(request: Request) {
+export async function serveAgentCatalogIndex(request: Pick<Request, "method" | "headers">, path: string) {
   if (request.method !== "GET") {
     return new Response(null, { status: 405, headers: { Allow: "GET", "Cache-Control": "no-store" } });
   }
@@ -28,17 +27,16 @@ export async function serveAgentCatalogIndex(request: Request) {
     return error(503, "not_configured");
   }
 
-  // The scoped Proxy matcher supplies the original URL before App Router query normalization.
-  const path = request.url.replace(/^https?:\/\/[^/]+/i, "");
-  const auth = verifyAgentRequest({
-    method: request.method, path, headers: request.headers, body: new Uint8Array(await request.arrayBuffer()),
-  }, "pull", secrets, Math.floor(Date.now() / 1000));
-  if (!auth.ok) return error(401, auth.error);
-  // Next's Node adapter strips GET bodies. Reject announced bodies instead of treating them as empty.
+  // GET is bodyless by contract. Refuse any announced payload without buffering it.
   const length = request.headers.get("content-length");
   if ((length !== null && length !== "0") || request.headers.has("transfer-encoding")) return error(401, "bad_signature");
-
-  const query = path.split("?", 1)[0] === agentCatalogIndexPath && parseCatalogQuery(new URL(request.url).searchParams);
+  const auth = verifyAgentRequest({
+    method: request.method, path, headers: request.headers, body: new Uint8Array(),
+  }, "pull", secrets, Math.floor(Date.now() / 1000));
+  if (!auth.ok) return error(401, auth.error);
+  const separator = path.indexOf("?");
+  const pathname = separator === -1 ? path : path.slice(0, separator);
+  const query = pathname === agentCatalogIndexPath && parseCatalogQuery(new URLSearchParams(separator === -1 ? "" : path.slice(separator + 1)));
   if (!query) return error(400, "invalid_query");
   let origin;
   try {

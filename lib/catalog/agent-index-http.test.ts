@@ -1,3 +1,4 @@
+import { channel } from "node:diagnostics_channel";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { signAgentRequest } from "@/lib/agent-auth/signing";
@@ -5,7 +6,9 @@ import type { AgentCatalogItem } from "@/lib/catalog/agent-index";
 import { seriesHref, CategoryTree } from "@/lib/catalog/routes";
 import { emptySiteData } from "@/lib/catalog/site-fields";
 import type { Category, Series, Variant } from "@/lib/catalog/types";
-import { agentCatalogIndexPath, serveAgentCatalogIndex as GET } from "./agent-index-http";
+import { serveAgentCatalogIndex } from "./agent-index-http";
+import { agentCatalogIndexPath, originalTargetHeader, readOriginalTarget } from "./agent-index-target";
+import { registerAgentCatalogTarget } from "./agent-index-ingress";
 
 const source = vi.hoisted(() => ({ categories: vi.fn(), listSeries: vi.fn(), siteData: vi.fn() }));
 vi.mock("@/lib/catalog", () => ({
@@ -25,6 +28,10 @@ const now = 1_800_000_000;
 const pull = { id: "fake-pull", secret: "synthetic-pull-secret" };
 const push = { id: "fake-push", secret: "synthetic-push-secret" };
 const empty = new Uint8Array();
+
+function GET(request: Request) {
+  return serveAgentCatalogIndex(request, request.url.slice(origin.length));
+}
 
 function request(path = endpoint, options: { signed?: string; key?: typeof pull; time?: number;
   headers?: Record<string, string>; body?: Uint8Array; unsigned?: boolean } = {}) {
@@ -77,6 +84,23 @@ afterEach(() => {
 });
 
 describe("signed catalog index", () => {
+  it("uses only the trusted ingress target and preserves escape spelling", async () => {
+    const route = await import("@/app/api/agent/v1/catalog/index/route");
+    const original = `${endpoint}?limit=%32`;
+    const normalized = `${endpoint}?limit=2`;
+    expect((await route.GET(request(normalized, { headers: { [originalTargetHeader]: normalized } }))).status).toBe(401);
+    registerAgentCatalogTarget();
+    const ingress = channel("http.server.request.start");
+    const raw = { url: original, headers: { [originalTargetHeader]: normalized } };
+    ingress.publish({ request: raw });
+    expect(readOriginalTarget(raw.headers[originalTargetHeader])).toBe(original);
+    expect(readOriginalTarget(raw.headers[originalTargetHeader].replace("%32", "2"))).toBe("");
+    expect((await route.GET(request(normalized, { signed: original, headers: raw.headers }))).status).toBe(200);
+    raw.url = endpoint + ".rsc";
+    ingress.publish({ request: raw });
+    expect(raw.headers).not.toHaveProperty(originalTargetHeader);
+  });
+
   it("returns each temporary catalog variant once, allowing only the documented keys", async () => {
     const response = await GET(request());
     expect(response.status).toBe(200);
@@ -125,6 +149,8 @@ describe("signed catalog index", () => {
     ["bad_signature", request.bind(null, endpoint, { signed: endpoint + "/other" })],
     ["bad_signature", request.bind(null, `${endpoint}?limit=2`, { signed: `${endpoint}?limit=1` })],
     ["bad_signature", request.bind(null, `${endpoint}?limit=%31`, { signed: `${endpoint}?limit=1` })],
+    ["bad_signature", request.bind(null, `${endpoint}?limit=2.rsc`, { signed: `${endpoint}?limit=2` })],
+    ["bad_signature", request.bind(null, `${endpoint}?`, { signed: endpoint })],
     ["bad_signature", request.bind(null, endpoint, { body: new Uint8Array([9]) })],
     ["bad_signature", request.bind(null, endpoint, { headers: { "Content-Length": "1" } })],
   ])("rejects authentication failure %s", async (code, make) => {
