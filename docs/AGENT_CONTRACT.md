@@ -11,7 +11,7 @@
 | Contract version | `v1.0` (2026-12-08) for sections 2–6; the catalog index and the status push are not part of it yet |
 | Status | Sections 2–6 match the code. Production storage is pending (section 5.5) |
 | Source of truth for types | `lib/inquiries/types.ts`, `lib/inquiries/store.ts`, `lib/inquiries/agent-view.ts`, `lib/inquiries/agent-http.ts` |
-| Owner approval | pending |
+| Owner approval | contact fields for the agent: approved 2026-12-08 (section 5.3). Privacy wording: pending legal review (section 8) |
 
 ## 1. Principles
 
@@ -222,10 +222,10 @@ Every field whose name starts with `untrusted` was written by a visitor or sent 
 **Never returned:** prices of any kind (none are stored), `idempotencyKey`, the consent block, `locale`, the
 visualizer pictures, the visitor's IP address.
 
-**Contact data (to be confirmed by the owner):** the M2 requirement is "only the fields needed to prepare an offer".
-It is read here as including the customer's name, phone and email, because an offer cannot be delivered without
-them. This differs from `ADMIN_PLAN.md` §0 decision 4 ("Сийка" starts without personal data) and awaits
-confirmation. The agent must store and log them accordingly (section 9).
+**Contact data (owner decision, 2026-12-08):** the pull response includes the customer's name, phone and email,
+because an offer cannot be delivered without them. This supersedes the earlier note in `ADMIN_PLAN.md` §0 decision 4
+("Сийка" starts without personal data). The contact fields are for the Bizzio offer and the draft email only and
+must not be sent to the agent's LLM (section 9).
 
 ### 5.4 Errors
 
@@ -331,8 +331,10 @@ direction and a five-line string to sign. It was replaced on 2026-12-08 so that 
 - Removing or renaming a field, changing a type or the meaning of a status needs `/v2/` next to `/v1/`.
 - This document's `Contract version` line changes with every edit; the code's types are the reference.
 
-## 8. Privacy and retention — PLACEHOLDERS
+## 8. Privacy and retention — PLACEHOLDERS, pending legal review
 
+- **The privacy text is pending legal review.** It must also describe that the inquiry, including the contact
+  fields, is processed by the owner's agent to prepare an offer. Nothing here is final legal wording.
 - **Consent text: placeholder.** The checkbox label in the form (`content/inquiry.ts`, `inquiryConsent`) and the
   policy version `placeholder-2026-12` are temporary and await confirmation by the owner and a lawyer. No legal
   wording has been written.
@@ -358,8 +360,9 @@ Agent side (separate repository, separate owner approval):
 - **No prices** come from the site. Prices come from the ERP when a human approves the offer.
 - Never create or finalize an ERP document without the existing human approval.
 - **Secrets:** keep the pull and push secrets apart, out of logs and out of prompts. Do not log the signing headers.
-- **Personal data:** the response carries the customer's name, phone and email. Store them only where the offer
-  needs them and keep them out of model prompts that do not need them.
+- **Customer contact fields** (`customer.untrustedName`, `customer.phone`, `customer.email`): **must not be sent to
+  the agent's LLM**, in a prompt, a tool result or a log the model can read. Use them only for the Bizzio offer and
+  the draft email to the customer. Store them only where the offer needs them and keep them out of general logs.
 - Keep clocks in sync (NTP) for the ±300 second window.
 - Ignore unknown fields and tolerate unknown `source` values (section 7).
 
