@@ -3,24 +3,24 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ArrowIcon, PhoneIcon, PinIcon } from "@/components/icons";
 import { RevealRoot } from "@/components/home/FrontMotion";
-import { AwayBand, Lines } from "@/components/pages/PageBits";
+import { AwayBand, Faq, Lines } from "@/components/pages/PageBits";
 import { ShowroomHours } from "@/components/pages/ShowroomHours";
 import { contactsPage as t, showroomPage } from "@/content/pages";
 import { site } from "@/content/site";
-import { contactPlaces } from "@/lib/editorial-parts";
+import { contactPlacesFrom, faqFor, hoursView, location, pageContent } from "@/lib/content";
+import { pageMetadata } from "@/lib/content/seo";
 import "@/styles/front.css";
 import "@/styles/pages.css";
 
-export const metadata: Metadata = {
-  title: "Контакти | М2 Флорингс",
-  description: "Шоурум и склад на бул. Симеоновско шосе 120, София. Телефони, имейли и работно време на шоурума и отделите на М2 Флорингс.",
-  alternates: { canonical: "/kontakti" },
-};
+export const generateMetadata = (): Promise<Metadata> => pageMetadata("/kontakti");
 
-export default function ContactsPage() {
-  const places = contactPlaces();
+export default async function ContactsPage() {
+  // обектите (шоурум, склад, администрация) и отделите са от панела; без публикувано: старата страница „За контакти“
+  const [page, faq, { loc, rows, client }, warehouse, office] = await Promise.all([pageContent("kontakti"), faqFor("kontakti"), hoursView("showroom"), location("warehouse"), location("office")]);
+  const places = contactPlacesFrom([loc, warehouse, office], page.sections);
   const showroom = places[0];
   const email = showroom?.emails[0] ?? site.inquiryEmail.default;
+  const phone = loc.phones[0] ?? { href: site.phone.href, display: site.phone.display };
 
   return (
     <>
@@ -29,15 +29,15 @@ export default function ContactsPage() {
         <RevealRoot />
         <section className="wrap pg-hero ct-hero" aria-labelledby="ct-title">
           <div className="pg-hero-copy">
-            <p className="fx-label pg-enter"><span className="hc-pulse" aria-hidden="true" />{t.label}</p>
-            <Lines as="h1" id="ct-title" lines={t.title} className="fx-title pg-title" />
-            <p className="fx-text pg-enter" style={{ "--i": 2 } as React.CSSProperties}>{t.lead}</p>
+            <p className="fx-label pg-enter"><span className="hc-pulse" aria-hidden="true" />{page.label}</p>
+            <Lines as="h1" id="ct-title" lines={page.title} className="fx-title pg-title" />
+            <p className="fx-text pg-enter" style={{ "--i": 2 } as React.CSSProperties}>{page.lead}</p>
           </div>
 
           <div className="ct-board pg-enter" style={{ "--i": 2 } as React.CSSProperties}>
-            <a href={site.phone.href} className="ct-row ct-row-big">
+            <a href={phone.href} className="ct-row ct-row-big">
               <span className="ct-row-label">{t.card.phone}</span>
-              <span className="ct-row-value"><PhoneIcon /> {site.phone.display}</span>
+              <span className="ct-row-value"><PhoneIcon /> {phone.display}</span>
               <ArrowIcon />
             </a>
             <a href={`mailto:${email}`} className="ct-row">
@@ -45,14 +45,14 @@ export default function ContactsPage() {
               <span className="ct-row-value">{email}</span>
               <ArrowIcon />
             </a>
-            <a href={site.showroom.mapUrl} target="_blank" rel="noopener noreferrer" className="ct-row">
+            <a href={loc.mapUrl} target="_blank" rel="noopener noreferrer" className="ct-row">
               <span className="ct-row-label">{t.card.address}</span>
-              <span className="ct-row-value"><PinIcon /> {site.showroom.city}, {site.showroom.address}<small>{t.landmark}</small></span>
+              <span className="ct-row-value"><PinIcon /> {loc.city}, {loc.address}<small>{loc.landmark}</small></span>
               <ArrowIcon />
             </a>
             <div className="ct-hours">
               <span className="ct-row-label">{t.card.hours}</span>
-              <ShowroomHours hours={site.showroom.hours} labels={showroomPage.status} todayLabel={t.card.today} />
+              <ShowroomHours hours={rows} labels={showroomPage.status} todayLabel={t.card.today} exceptions={client} />
             </div>
           </div>
         </section>
@@ -95,6 +95,8 @@ export default function ContactsPage() {
             </ul>
           </section>
         )}
+
+        <Faq items={faq} id="ct-faq" />
 
         <AwayBand
           id="ct-away"

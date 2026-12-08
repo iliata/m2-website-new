@@ -29,6 +29,8 @@ import { emptySiteData, promoState, sofiaToday, type PublishedSiteData, type Sit
 import { mergeFields } from "../catalog/fields";
 import type { BrandRestriction, PromotionRecord, SeriesSiteRecord, TryStop } from "../catalog/types";
 import type { Actor, AdminStore, AuditQuery, BulkChange, ChangeResult, ClaimResult, InquiryChange, PromotionResult, SiteChangeResult, TaskQuery } from "./types";
+import type { CheckRun, ContentRecord } from "../content/types";
+import { contentFileFor, createLocalContent, publishedContentOf, publishedRedirectsOf, redirectsFileFor } from "./content-local";
 
 export interface LocalData {
   format: 1;
@@ -47,6 +49,9 @@ export interface LocalData {
   promotions: PromotionRecord[];
   tryStops: TryStop[];
   brandRestrictions: BrandRestriction[];
+  /** съдържанието и SEO (етап 4): записите и проверките на връзките и на картата на сайта */
+  content: ContentRecord[];
+  checkRuns: CheckRun[];
 }
 
 export const emptyData = (): LocalData => ({
@@ -64,6 +69,8 @@ export const emptyData = (): LocalData => ({
   promotions: [],
   tryStops: [],
   brandRestrictions: [],
+  content: [],
+  checkRuns: [],
 });
 
 export const defaultStoreFile = () => process.env.ADMIN_LOCAL_STORE || path.join(process.cwd(), ".admin-local", "store.json");
@@ -207,9 +214,18 @@ export function publishedOf(data: LocalData): PublishedSiteData {
 }
 
 async function writePublished(storeFile: string, data: LocalData): Promise<void> {
-  const file = publishedFileFor(storeFile);
+  await writeJson(publishedFileFor(storeFile), publishedOf(data));
+}
+
+/** образите на съдържанието и на пренасочванията (lib/content/published.ts и proxy.ts ги четат) */
+async function writeContentPublished(storeFile: string, data: LocalData): Promise<void> {
+  await writeJson(contentFileFor(storeFile), publishedContentOf(data));
+  await writeJson(redirectsFileFor(storeFile), publishedRedirectsOf(data));
+}
+
+async function writeJson(file: string, value: unknown): Promise<void> {
   const tmp = `${file}.${process.pid}.${randomUUID()}.tmp`;
-  await writeFile(tmp, JSON.stringify(publishedOf(data)), "utf8");
+  await writeFile(tmp, JSON.stringify(value), "utf8");
   for (let i = 0; ; i++) {
     try {
       await rename(tmp, file);
@@ -251,6 +267,16 @@ export function createLocalStore(file: string = defaultStoreFile(), clock: () =>
       await writePublished(file, data);
       return out;
     });
+  /** публикуване на съдържание: след записа се обновяват образите на съдържанието и на пренасочванията */
+  const mutateContent = <T>(fn: (data: LocalData, at: string) => T | Promise<T>): Promise<T> =>
+    serialized(file, async () => {
+      const data = await readData(file);
+      const at = clock().toISOString();
+      const out = await fn(data, at);
+      await writeData(file, data);
+      await writeContentPublished(file, data);
+      return out;
+    });
   const siteChange = (
     seriesId: string,
     codes: string[],
@@ -283,7 +309,10 @@ export function createLocalStore(file: string = defaultStoreFile(), clock: () =>
       serialized(file, async () => {
         await writeData(file, data);
         await writePublished(file, { ...emptyData(), ...data });
+        await writeContentPublished(file, { ...emptyData(), ...data });
       }),
+
+    content: createLocalContent(read, mutate, mutateContent),
 
     staff: {
       async list() {

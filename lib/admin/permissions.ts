@@ -15,7 +15,14 @@ export type Permission =
   | "catalog.edit"
   | "promotions.manage"
   | "visualizer.stop"
-  | "visualizer.brand";
+  | "visualizer.brand"
+  | "content.read"
+  | "content.edit"
+  | "legal.publish"
+  | "facts.publish"
+  | "redirects.read"
+  | "redirects.propose"
+  | "redirects.publish";
 
 const matrix: Record<Permission, readonly Role[]> = {
   "dashboard.view": ["owner", "sales", "editor"],
@@ -35,6 +42,16 @@ const matrix: Record<Permission, readonly Role[]> = {
   // визуализаторът: редакторът спира и връща пробването; ограничението на марка се маха само от собственика (§5)
   "visualizer.stop": ["owner", "editor"],
   "visualizer.brand": ["owner"],
+  // съдържанието (§7): редакторът редактира и публикува страници, блог, въпроси, работно време и SEO текстове;
+  // продажбите само четат публикуваното
+  "content.read": ["owner", "sales", "editor"],
+  "content.edit": ["owner", "editor"],
+  // правните текстове, фирмените факти и пренасочванията: редакторът предлага (чернова), публикува само собственикът
+  "legal.publish": ["owner"],
+  "facts.publish": ["owner"],
+  "redirects.read": ["owner", "editor"],
+  "redirects.propose": ["owner", "editor"],
+  "redirects.publish": ["owner"],
 };
 
 export function can(role: Role | null | undefined, permission: Permission): boolean {
@@ -107,13 +124,13 @@ export const nav: NavSection[] = [
     id: "sadarzhanie",
     label: "Съдържание",
     children: [
-      { id: "nachalna", label: "Начална страница", href: "/admin/sadarzhanie/nachalna", roles: all, built: false, stage: "етап 4",
+      { id: "nachalna", label: "Начална страница", href: "/admin/sadarzhanie/nachalna", roles: all, built: true, stage: "етап 4",
         about: "Фиксираните блокове с избор на серии, банер, снимка и текст на бутона. Преглед за телефон и компютър." },
-      { id: "stranitsi", label: "Страници и въпроси", href: "/admin/sadarzhanie/stranitsi", roles: all, built: false, stage: "етап 4",
+      { id: "stranitsi", label: "Страници и въпроси", href: "/admin/sadarzhanie/stranitsi", roles: all, built: true, stage: "етап 4",
         about: "Чернова, преглед, публикуване и връщане на предишна версия." },
-      { id: "blog", label: "Блог", href: "/admin/sadarzhanie/blog", roles: all, built: false, stage: "етап 4",
+      { id: "blog", label: "Блог", href: "/admin/sadarzhanie/blog", roles: all, built: true, stage: "етап 4",
         about: "Статии: заглавие, адрес, увод, текст, снимка и полета за Google." },
-      { id: "obekti", label: "Обекти и работно време", href: "/admin/sadarzhanie/obekti", roles: all, built: false, stage: "етап 4",
+      { id: "obekti", label: "Обекти и работно време", href: "/admin/sadarzhanie/obekti", roles: all, built: true, stage: "етап 4",
         about: "Шоурум, склад и офис: адрес, телефон, седмичен график и изключения за конкретни дати." },
     ],
   },
@@ -121,9 +138,11 @@ export const nav: NavSection[] = [
     id: "seo",
     label: "SEO",
     children: [
-      { id: "adresi", label: "Адреси и пренасочвания", href: "/admin/seo/adresi", roles: ownerEditor, built: false, stage: "етап 4",
+      { id: "zaglavia", label: "Заглавия и описания", href: "/admin/seo/zaglavia", roles: ownerEditor, built: true, stage: "етап 4",
+        about: "Заглавие и описание за Google за всяка страница, раздел и категория, с преглед как изглежда в търсенето." },
+      { id: "adresi", label: "Адреси и пренасочвания", href: "/admin/seo/adresi", roles: ownerEditor, built: true, stage: "етап 4",
         about: "Таблица „Стар адрес → нова страница“ със статус. Редакторът предлага, собственикът публикува." },
-      { id: "karta", label: "Карта на сайта", href: "/admin/seo/karta", roles: ownerEditor, built: false, stage: "етап 4",
+      { id: "karta", label: "Карта на сайта", href: "/admin/seo/karta", roles: ownerEditor, built: true, stage: "етап 4",
         about: "Състоянието на картата на сайта: само публичните адреси." },
     ],
   },
@@ -131,7 +150,7 @@ export const nav: NavSection[] = [
     id: "nastroyki",
     label: "Настройки",
     children: [
-      { id: "firma", label: "Фирма и правни текстове", href: "/admin/nastroyki/firma", roles: ownerEditor, built: false, stage: "етап 4",
+      { id: "firma", label: "Фирма и правни текстове", href: "/admin/nastroyki/firma", roles: ownerEditor, built: true, stage: "етап 4",
         about: "Фирмените факти и правните текстове. Празен факт остава скрит на сайта." },
       { id: "izvestia", label: "Известия", href: "/admin/nastroyki/izvestia", roles: owner, built: false, stage: "етап 2",
         about: "Получателите на имейла за ново запитване, по вид запитване (по подразбиране office@m2-bg.com)." },

@@ -8,6 +8,7 @@ import { Lines } from "@/components/pages/PageBits";
 import { ShowroomHours } from "@/components/pages/ShowroomHours";
 import { inquiryPage as t, showroomPage } from "@/content/pages";
 import { site } from "@/content/site";
+import { hoursView } from "@/lib/content";
 import { inquiryLive } from "@/lib/inquiry";
 import "@/styles/front.css";
 import "@/styles/pages.css";
@@ -17,7 +18,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-export default function InquiryPage() {
+export default async function InquiryPage() {
+  const { rows, client } = await hoursView("showroom");
   return (
     <>
       <Header />
@@ -41,7 +43,7 @@ export default function InquiryPage() {
               <p className="sr-card-label">{t.call}</p>
               <a href={site.phone.href} className="sr-phone iq-phone"><PhoneIcon /> {site.phone.display}</a>
               <p className="sr-card-label">{t.hours}</p>
-              <ShowroomHours hours={site.showroom.hours} labels={showroomPage.status} todayLabel={showroomPage.card.today} />
+              <ShowroomHours hours={rows} labels={showroomPage.status} todayLabel={showroomPage.card.today} exceptions={client} />
             </div>
           </aside>
         </section>

@@ -5,6 +5,7 @@ import { sections } from "@/config/sections";
 import { accessoryCategories, sectionLead } from "@/content/catalog";
 import { site } from "@/content/site";
 import { catalog } from "@/lib/catalog";
+import { seoOverride } from "@/lib/content";
 import { parseQuery } from "@/lib/catalog/query";
 import { CategoryTree, sectionBySlug } from "@/lib/catalog/routes";
 
@@ -16,9 +17,11 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const section = sectionBySlug((await params).section);
   if (!section) return {};
+  // заглавието и описанието от панела (SEO) имат предимство; празно = подразбиращото се
+  const seo = await seoOverride(section.href);
   return {
-    title: `${section.label} — ${site.name}`,
-    description: sectionLead[section.id],
+    title: seo.title ?? `${section.label} — ${site.name}`,
+    description: seo.description ?? sectionLead[section.id],
     alternates: { canonical: section.href },
   };
 }

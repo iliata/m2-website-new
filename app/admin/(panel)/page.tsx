@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { RetryButton } from "@/components/admin/RetryButton";
+import { ContentCard } from "@/components/admin/content/ContentCard";
 import { adminText } from "@/content/admin";
 import { catalogAdminText, problemLabel } from "@/content/admin-catalog";
 import { PROBLEM_KINDS, listHref as catalogHref, problemCounts } from "@/lib/admin/catalog/rows";
@@ -143,9 +144,7 @@ export default async function Dashboard() {
         {header}
         <p className="ad-lead">{t.editorLead}</p>
         <Quality store={store} />
-        <div className="ad-later-grid">
-          <Later title={t.publications} text={t.publicationsText} />
-        </div>
+        <ContentCard store={store} user={user} />
       </>
     );
   }
@@ -203,6 +202,7 @@ export default async function Dashboard() {
       )}
 
       {isOwner && <Quality store={store} />}
+      {isOwner && <ContentCard store={store} user={user} />}
       {isOwner && (
         <div className="ad-later-grid">
           <Later title={t.proposals} text={t.proposalsText} />

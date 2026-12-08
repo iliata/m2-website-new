@@ -4,14 +4,11 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { RoomStudio } from "@/components/visualizer/RoomStudio";
 import { studioRooms } from "@/lib/visualizer/studio-catalog";
+import { pageMetadata } from "@/lib/content/seo";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
-export const metadata: Metadata = {
-  title: "Визуализатор на стая | М2 Флорингс",
-  description: "Пробвайте подове, облицовки, врати и санитария върху снимка на вашата стая.",
-  alternates: { canonical: "/vizualizator" },
-};
+export const generateMetadata = (): Promise<Metadata> => pageMetadata("/vizualizator");
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 const itemId = (v: string | undefined) => (v && /^item-\d{1,12}$/u.test(v) ? v : undefined);

@@ -4,6 +4,7 @@ import { CatalogView } from "@/components/catalog/CatalogView";
 import { sectionLead } from "@/content/catalog";
 import { site } from "@/content/site";
 import { catalog } from "@/lib/catalog";
+import { seoOverride } from "@/lib/content";
 import { leadSentence } from "@/lib/catalog/description";
 import { parseQuery } from "@/lib/catalog/query";
 import { CategoryTree, categoryHref, sectionBySlug } from "@/lib/catalog/routes";
@@ -26,9 +27,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await params;
   const found = await load(p.section, p.category);
   if (!found) return {};
+  // заглавието и описанието от панела (SEO) имат предимство; празно = подразбиращото се
+  const seo = await seoOverride(categoryHref(found.root));
   return {
-    title: `${found.root.name} — ${found.section.label} | ${site.name}`,
-    description: (found.root.description && leadSentence(found.root.description)) || sectionLead[found.section.id],
+    title: seo.title ?? `${found.root.name} — ${found.section.label} | ${site.name}`,
+    description: seo.description ?? ((found.root.description && leadSentence(found.root.description)) || sectionLead[found.section.id]),
     alternates: { canonical: categoryHref(found.root) },
   };
 }
