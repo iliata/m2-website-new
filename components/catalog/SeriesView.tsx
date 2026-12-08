@@ -13,13 +13,13 @@ import { CheckIcon, CubeIcon, PinIcon } from "@/components/icons";
 import { JsonLd } from "@/components/seo/JsonLd";
 import type { SectionConfig } from "@/config/sections";
 import { catalogText, seriesText } from "@/content/catalog";
-import { durabilityLabels, materialLabels, moistureLabels, plankKindLabels, roomLabels, toneLabels, yesNo } from "@/content/characteristics";
+import { durabilityLabels, moistureLabels, roomLabels } from "@/content/characteristics";
 import { site } from "@/content/site";
 import { cleanDescription, leadSentence } from "@/lib/catalog/description";
 import { discoveryHref, discoveryKind, kindsForRoom } from "@/lib/catalog/discovery";
 import { orderedImages } from "@/lib/catalog/images";
 import { productTypeOf } from "@/lib/catalog/product-type";
-import { doorPortrait, humanMeasure, presentationFacts, presentationFormat, productLayout, productLayouts, shownCode, soldByArea } from "@/lib/catalog/presentation";
+import { doorPortrait, presentationFormat, productLayout, productLayouts, soldByArea } from "@/lib/catalog/presentation";
 import { roomsOf } from "@/lib/catalog/rooms";
 import { cardVariant, collectionSlug, money, toneOf, variantName } from "@/lib/catalog/query";
 import type { Related } from "@/lib/catalog/related";
@@ -29,63 +29,12 @@ import { absoluteUrl, breadcrumbLd, productLd } from "@/lib/seo";
 import { InquiryForm } from "./InquiryForm";
 import { studioSurface } from "@/lib/visualizer/studio-catalog";
 import { SeriesCard } from "./SeriesCard";
+import { ProductSpecCard } from "./ProductSpecCard";
+import { specGroupOf, specRows } from "@/lib/catalog/spec-card";
 import "@/styles/cards.css";
 import "@/styles/discovery.css";
 import "@/styles/product-presentation.css";
 import "@/styles/sections.css";
-
-const n = (x: number) => String(x).replace(".", ",");
-
-/** „Какво трябва да знаете“: само сигурните характеристики, с човешки имена (правило 2) */
-function factRows(s: Series, v: Variant): [string, string][] {
-  const c = s.characteristics;
-  const rows: [string, string][] = [];
-  const ok = <T,>(f: { confident: boolean; value: T } | undefined) => (f?.confident ? f.value : undefined);
-  if (!["doors", "bath", "pro"].includes(s.sectionId)) {
-    const material = ok(c.material);
-    if (material) rows.push(["Материал", materialLabels[material]]);
-    const kind = ok(v.plankKind) ?? ok(c.plankKind);
-    if (kind) rows.push(["Вид", plankKindLabels[kind]]);
-    if (v.format.widthMm && (v.format.lengthMm || v.format.lengthRangeMm)) {
-      const len = v.format.lengthRangeMm ? `${n(v.format.lengthRangeMm[0])}–${n(v.format.lengthRangeMm[1])}` : n(v.format.lengthMm!);
-      rows.push(["Размер", `${n(v.format.widthMm)} × ${len} мм`]);
-    }
-    const thick = v.format.thicknessMm?.length ? v.format.thicknessMm : ok(c.thicknessMm);
-    if (thick?.length) rows.push(["Дебелина", `${thick.map(n).join(" / ")} мм`]);
-    const dur = ok(c.durability);
-    if (dur) rows.push(["Издръжливост", `${durabilityLabels[dur]}${c.durability?.note ? ` (${c.durability.note})` : ""}`]);
-    // Скалата за влага е за помещения (до „За баня“): за настилка навън не значи нищо (преглед r4, №3)
-    const moist = s.sectionId === "outdoor" ? undefined : ok(c.moisture);
-    if (moist) rows.push(["Влага", moistureLabels[moist]]);
-    const heat = ok(c.underfloorHeating);
-    if (heat !== undefined) rows.push(["Подово отопление", heat ? yesNo.yes : yesNo.no]);
-    const rooms = ok(c.rooms);
-    if (rooms?.length) rows.push(["Помещения", rooms.map((r) => roomLabels[r]).join(", ")]);
-    const tone = toneOf(v);
-    if (tone) rows.push(["Цвят", toneLabels[tone]]);
-  } else {
-    // Врати, Баня, За професионалисти: старата таблица (решение 5). Мерките на български („2043 мм“).
-    // Цветовете на вратите в данните са английски имена по групи на производителя („Цвят DRE CELL“: „white matt,
-    // walnut…“). Не ги превеждаме наизуст (правило 3): показваме само колко са, мострите са в шоурума.
-    const doorColors = new Set<string>();
-    for (const [k, val] of Object.entries(s.attributes)) {
-      if (k === "Производител" || k === "Колекция") continue;
-      if (s.sectionId === "doors" && /^Цвят/u.test(k) && !/\p{Script=Cyrillic}/u.test(val)) {
-        for (const name of val.split(",")) if (name.trim()) doorColors.add(name.trim().toLowerCase());
-        continue;
-      }
-      // непознато име на поле на латиница — не знаем какво значи за човек, затова не го показваме
-      if (/\p{Script=Latin}{2,}/u.test(k)) continue;
-      rows.push([k.replace(/^Цвят$/, "Цветове"), humanMeasure(val)]);
-    }
-    if (doorColors.size > 1) rows.push(["Цветове", seriesText.doorColors(doorColors.size)]);
-  }
-  if (s.brand) rows.push(["Марка", s.brand]);
-  if (s.collection) rows.push(["Колекция", s.collection]);
-  const code = shownCode(v.code);
-  if (code) rows.push(["Код", code]);
-  return rows;
-}
 
 /** Отметките под цената — само сигурните, най-важните */
 function checks(s: Series): string[] {
@@ -134,7 +83,9 @@ export function SeriesView({
   const type = productTypeOf(s);
   const portrait = doorPortrait(layout, main);
   const treatment = productLayouts[layout];
-  const quickFacts = presentationFacts(layout, s, v);
+  const specGroup = specGroupOf(s, tree);
+  const specs = specRows(specGroup, s, v);
+  const quickFacts = specs.filter(({ importance, value }) => importance === "key" && value).slice(0, 3);
   const isDoor = layout === "doors";
   const contain = layout === "doors" || layout === "gallery" || layout === "details";
 
@@ -148,7 +99,6 @@ export function SeriesView({
     (label) => [label, pick((x) => formatOf(x) === label, (x) => x.colorName === v.colorName)!] as const,
   );
   const tag = "Наличност при запитване";
-  const facts = factRows(s, v).sort(([first], [second]) => Number(treatment.priority.test(second)) - Number(treatment.priority.test(first)));
   const ticks = checks(s);
   const { fromCollection, like } = related;
   const productName = variantName(s, v, " · ");
@@ -235,7 +185,7 @@ export function SeriesView({
             <h1 className="text-product-title">{s.name}</h1>
             {lead && <p className="max-w-measure-md text-fg-secondary">{lead}</p>}
             {!!quickFacts.length && <dl className="product-quick-facts">
-              {quickFacts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
+              {quickFacts.map(({ key, label, value }) => <div key={key}><dt>{label}</dt><dd>{value}</dd></div>)}
             </dl>}
             <p className="text-small text-fg-secondary">{tag}</p>
             {v.price ? (
@@ -353,19 +303,7 @@ export function SeriesView({
         </div>
       </main>
 
-      {facts.length > 0 && (
-        <section className="wrap mt-26 flex flex-wrap gap-x-16 gap-y-8">
-          <h2 className="h2 flex-[1_1_var(--m2-basis-260)]">{treatment.facts}</h2>
-          <dl className="grid flex-[2_1_var(--m2-basis-480)] grid-cols-[repeat(auto-fit,minmax(var(--m2-basis-260),1fr))] gap-x-10">
-            {facts.map(([k, val]) => (
-              <div key={k} className="flex justify-between gap-4 border-t border-line py-4">
-                <dt className="text-fg-secondary">{k}</dt>
-                <dd className="text-right">{val}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
+      <ProductSpecCard group={specGroup} rows={specs} />
 
       {description && (
         <section className="wrap mt-16">
