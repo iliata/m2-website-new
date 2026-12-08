@@ -61,3 +61,13 @@ python scripts/agent-reference/status_example.py --base http://localhost:3250
 ```
 
 The snapshot holds numbers, times, booleans and short machine names only. Never put a customer value, a message or a stack trace in it: the schema has no free-text field and refuses anything that is not a short lowercase code.
+
+## Catalog index example
+
+`catalog_index.py` fetches the full signed snapshot, saves it with its ETag and reuses it on a 304. With the pull key ID and secret set in the process environment, run:
+
+```powershell
+python -B scripts/agent-reference/catalog_index.py --origin http://127.0.0.1:3080 --cache .tmp/agent-catalog-cache.json
+```
+
+Run the same command again to exercise the cached response. Use an HTTPS site origin on the agent PC. The script prints counts and one legacy ID mapping to a site code and product URL. See [the catalog index contract](../../docs/integration/agent-catalog-index.md) for the Bizzio migration.
