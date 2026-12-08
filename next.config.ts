@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
   // Разработка от телефон в същата мрежа (npm run dev -- -H 0.0.0.0): без това Next.js спира скриптовете
   // към друг адрес и 3D къщата не тръгва. Важи само за `next dev`, не и за сайта на живо.
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
+  // Подписаните адреси на агента (/api/agent/v1/*, proxy.ts) проверяват подписа върху адреса точно както е дошъл;
+  // без това Next пренарежда заявката (query), преди proxy.ts да я види.
+  skipProxyUrlNormalize: true,
   images: {
     formats: ["image/webp"],
     qualities: [60, 65, 75],
