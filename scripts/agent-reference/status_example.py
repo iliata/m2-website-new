@@ -1,6 +1,6 @@
-"""Push one agent status snapshot to a local site (docs/AGENT_CONTRACT.md section 5.5).
+"""Push one agent status snapshot to a local or staging site (docs/AGENT_CONTRACT.md section 5.5).
 
-Standard library only. It refuses any base address that is not loopback. The snapshot carries numbers, times,
+Standard library only. It refuses any base address that is not loopback or the staging site on *.workers.dev. The snapshot carries numbers, times,
 booleans and short machine names only: no customer data and no free text. The request is signed with the PUSH key;
 the pull key is refused for this endpoint.
 

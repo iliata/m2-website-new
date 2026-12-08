@@ -1,11 +1,12 @@
-"""M2 agent reference client: list inquiries and update one status against a LOCAL site.
+"""M2 agent reference client: list inquiries and update one status against a LOCAL or STAGING site.
 
 Run from the repo root while the site runs in development mode with test keys:
 
     python scripts/agent-reference/inquiries_example.py [--base http://localhost:3000]
 
 Reads the pull key pair from M2_AGENT_PULL_KEY_ID and M2_AGENT_PULL_SECRET. Uses only the standard library and
-talks only to a loopback address. It prints ids, statuses and counts; it never prints customer data or the secret.
+talks only to a loopback address or to the staging site on https://<name>.workers.dev (test keys, synthetic
+inquiries only). It prints ids, statuses and counts; it never prints customer data or the secret.
 """
 
 import argparse
@@ -22,13 +23,17 @@ from signer import sign_request  # noqa: E402
 
 LIST_PATH = "/api/agent/v1/inquiries"
 LOOPBACK = {"localhost", "127.0.0.1", "::1"}
+# The staging site (Cloudflare Workers): test keys and synthetic inquiries only. Never the live domain.
+STAGING_SUFFIX = ".workers.dev"
 
 
 class AgentClient:
     def __init__(self, base, key_id, secret):
         parsed = urllib.parse.urlsplit(base)
-        if parsed.scheme != "http" or parsed.hostname not in LOOPBACK or parsed.path not in ("", "/"):
-            raise ValueError("This example only talks to a local site, e.g. http://localhost:3000")
+        local = parsed.scheme == "http" and parsed.hostname in LOOPBACK
+        staging = parsed.scheme == "https" and (parsed.hostname or "").endswith(STAGING_SUFFIX)
+        if not (local or staging) or parsed.username is not None or parsed.path not in ("", "/"):
+            raise ValueError("This example only talks to a local site (http://localhost:3000) or to the staging site (https://<name>.workers.dev)")
         self.base = f"{parsed.scheme}://{parsed.netloc}"
         self.key_id = key_id
         self.secret = secret

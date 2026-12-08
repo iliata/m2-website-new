@@ -15,7 +15,7 @@ If using `urllib.parse.urlencode`, call it before signing. Keep the final query 
 
 ## Example: list inquiries and update one status
 
-`inquiries_example.py` is a runnable client for the two inquiry endpoints (`docs/AGENT_CONTRACT.md` §5). It uses only the standard library and refuses any base address that is not loopback.
+`inquiries_example.py` is a runnable client for the two inquiry endpoints (`docs/AGENT_CONTRACT.md` §5). It uses only the standard library and refuses any base address that is not loopback or the staging site (`https://<name>.workers.dev`, test keys and synthetic inquiries only).
 
 Start the site in development mode with test keys and a test store file. The values below are placeholders for local testing, not secrets:
 
@@ -71,3 +71,13 @@ python -B scripts/agent-reference/catalog_index.py --origin http://localhost:325
 ```
 
 Run the same command again to exercise the cached response (`HTTP 304`). Each run signs a fresh request: the site accepts a signature once, so two runs inside the same second get `401 replayed`. Use an HTTPS site origin on the agent PC. The script prints counts and one `legacyElem` mapping to a site code and product URL; on a refusal it prints the HTTP status and the contract error code. See [section 5.7 of the contract](../../docs/AGENT_CONTRACT.md) for the Bizzio migration.
+
+## Refusals and the staging site
+
+`rejections_example.py` shows what the site refuses: a request without signature headers (all three endpoints), a signature made with another secret, a signature for another address, an old timestamp, and the same signed request sent twice (`401 replayed`). It changes nothing on the site.
+
+```
+python scripts/agent-reference/rejections_example.py --base http://localhost:3250
+```
+
+The same four scripts run against the staging site on Cloudflare Workers with `--base https://<name>.workers.dev` (`--origin` for `catalog_index.py`). The key IDs and secrets come from the process environment, as above; they are the test values set on the staging Worker with `wrangler secret put`.
