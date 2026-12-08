@@ -186,8 +186,8 @@
     "semantic_hash": ""
   },
   "tsconfig.json": {
-    "mtime": 1796755537.13985,
-    "seen": 1796755712.5199955,
+    "mtime": 1796757090.1212754,
+    "seen": 1796759664.249186,
     "ast_hash": "8ddbc483671bc22b98b30fa707de7283",
     "semantic_hash": ""
   },
@@ -258,9 +258,9 @@
     "semantic_hash": ""
   },
   "DECISIONS.md": {
-    "mtime": 1796755694.5056286,
-    "seen": 1796755712.5446265,
-    "ast_hash": "ecccdbdacb0615fe59facfa339efd05c",
+    "mtime": 1796759651.0492702,
+    "seen": 1796759664.2806702,
+    "ast_hash": "e69b9062f3f93eab2c5e27f8d305f2b9",
     "semantic_hash": ""
   },
   "DESIGN.md": {
@@ -7146,9 +7146,9 @@
     "semantic_hash": ""
   },
   "docs/AGENT_CONTRACT.md": {
-    "mtime": 1796746937.9164073,
-    "seen": 1796749255.5974562,
-    "ast_hash": "4bbec3994349c355efab06f170229934",
+    "mtime": 1796756616.8987188,
+    "seen": 1796759664.2864041,
+    "ast_hash": "91a2010f470111026f54161f6152ae5f",
     "semantic_hash": ""
   },
   "app/admin/(panel)/nastroyki/firma/[id]/page.tsx": {
@@ -7506,9 +7506,9 @@
     "semantic_hash": ""
   },
   "scripts/agent-reference/inquiries_example.py": {
-    "mtime": 1796755269.3277721,
-    "seen": 1796755712.4989526,
-    "ast_hash": "54c2672dc4d1c75b9f969eb21ef02fc6",
+    "mtime": 1796756731.2294562,
+    "seen": 1796759664.2218533,
+    "ast_hash": "5d29f19b930c0d41e43b2b6b210058b1",
     "semantic_hash": ""
   },
   "scripts/agent-reference/signer.py": {
@@ -7530,9 +7530,9 @@
     "semantic_hash": ""
   },
   "scripts/agent-reference/README.md": {
-    "mtime": 1796755279.439807,
-    "seen": 1796755712.5535667,
-    "ast_hash": "e14835846af628b74b9c7b8ed000f67a",
+    "mtime": 1796756616.8936605,
+    "seen": 1796759664.2910419,
+    "ast_hash": "59b2fd2330820c4a6ee8724d120f0c10",
     "semantic_hash": ""
   },
   "lib/catalog/quality.test.ts": {
@@ -7890,9 +7890,9 @@
     "semantic_hash": ""
   },
   "scripts/agent-reference/catalog_index.py": {
-    "mtime": 1796748517.3326678,
-    "seen": 1796749255.5974562,
-    "ast_hash": "4aa1e2ebde44d20e0e0358b2afe0d03f",
+    "mtime": 1796756731.231511,
+    "seen": 1796759664.2218533,
+    "ast_hash": "116da815dc192d11ac1db1682e6844c3",
     "semantic_hash": ""
   },
   "scripts/check-agent-catalog.ts": {
@@ -7902,9 +7902,9 @@
     "semantic_hash": ""
   },
   "cloudflare/worker.ts": {
-    "mtime": 1796754461.321025,
-    "seen": 1796754894.604894,
-    "ast_hash": "30ccc18701f33539531e4b79e0e5b4e6",
+    "mtime": 1796759029.8923419,
+    "seen": 1796759664.0666566,
+    "ast_hash": "bfd4a0ac447c4d96a5aa6210f0f09b73",
     "semantic_hash": ""
   },
   "data/clearance.json": {
@@ -8040,15 +8040,15 @@
     "semantic_hash": ""
   },
   "scripts/cf-build.mjs": {
-    "mtime": 1796754485.8891757,
-    "seen": 1796754894.7264733,
-    "ast_hash": "b33907b905e64f6412f3796b7017668e",
+    "mtime": 1796759048.8807886,
+    "seen": 1796759664.223851,
+    "ast_hash": "f29880948921c135d87016f9d3a3b5b3",
     "semantic_hash": ""
   },
   "scripts/check-cf.mjs": {
-    "mtime": 1796755495.3346555,
-    "seen": 1796755712.5028083,
-    "ast_hash": "2c02f0f82258d19526ec2d0894db7a54",
+    "mtime": 1796756731.6270435,
+    "seen": 1796759664.2276,
+    "ast_hash": "6f283e7a77da9e097c0e9820f90091e6",
     "semantic_hash": ""
   },
   "lib/content/redirect-shards.test.ts": {
@@ -8070,9 +8070,27 @@
     "semantic_hash": ""
   },
   "scripts/agent-reference/rejections_example.py": {
-    "mtime": 1796755279.4385328,
-    "seen": 1796755712.4989526,
-    "ast_hash": "fb5fe3004485571c59a44d31d6c838a4",
+    "mtime": 1796756731.2305093,
+    "seen": 1796759664.2218533,
+    "ast_hash": "c66c774e769c98183405b68b41e9543c",
+    "semantic_hash": ""
+  },
+  "lib/agent-auth/access-headers.test.ts": {
+    "mtime": 1796756800.8991055,
+    "seen": 1796759664.1471121,
+    "ast_hash": "de1c15a56a1ad6fad6b11546dcc18dc9",
+    "semantic_hash": ""
+  },
+  "scripts/agent-reference/access.py": {
+    "mtime": 1796756731.2288818,
+    "seen": 1796759664.2218533,
+    "ast_hash": "f7eac20d33abcaa66cf1546ec8c88efd",
+    "semantic_hash": ""
+  },
+  "docs/LAUNCH.md": {
+    "mtime": 1796759029.9036186,
+    "seen": 1796759664.2884066,
+    "ast_hash": "fe88ff2accbcb07f4303ccb411fbf4b3",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -80,6 +80,12 @@ async function snapshotPages() {
       if (attempt > 120) throw new Error("местният сайт не отговори за 60 s");
       await new Promise((resolve) => setTimeout(resolve, 500));
     }
+    // robots.txt: готов файл, за да не го рисува Next при всяка заявка (cloudflare/worker.ts го подава от тук)
+    const robots = await fetch(`${base}/robots.txt`, { signal: AbortSignal.timeout(30_000) });
+    const robotsText = await robots.text();
+    if (!robots.ok || !/^User-Agent:/im.test(robotsText)) throw new Error(`robots.txt: отговор ${robots.status}`);
+    mkdirSync(html, { recursive: true });
+    writeFileSync(path.join(html, "robots.txt"), robotsText);
     const kinds = {};
     const skipped = [];
     let saved = 0;

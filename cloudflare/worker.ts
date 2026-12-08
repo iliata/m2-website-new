@@ -7,6 +7,7 @@
  *    `/_html/<път>.html` (scripts/cf-build.mjs, lib/routing/snapshots.ts). За тях Next не се вика изобщо:
  *    безплатният план дава 10 ms процесорно време на заявка и рисуването на страница не се побира в тях. Заявките
  *    на Next за преход между страници (заглавие RSC) и адресите с параметри (филтри) отиват при Next.
+    Същото важи за `robots.txt`: записан е при сборката като `/_html/robots.txt`.
  * 3. Слага `X-Robots-Tag: noindex, nofollow` на всеки отговор, докато сайтът е пробен (`M2_NOINDEX=1`).
  *
  * Тук няма тайни и нищо не се пише в журнала.
@@ -52,6 +53,11 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: unknown): Promise<Response> {
     const url = new URL(request.url);
     if (HIDDEN.test(url.pathname)) return finish(new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } }), env);
+
+    if (url.pathname === "/robots.txt" && (request.method === "GET" || request.method === "HEAD")) {
+      const found = await env.ASSETS.fetch(new Request(new URL("/_html/robots.txt", url.origin), { method: request.method }));
+      if (found.status === 200) return finish(found, env);
+    }
 
     const page = staticPagePath(request, url);
     if (page) {
