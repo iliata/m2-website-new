@@ -19,7 +19,7 @@ import { cleanDescription, leadSentence } from "@/lib/catalog/description";
 import { discoveryHref, discoveryKind, kindsForRoom } from "@/lib/catalog/discovery";
 import { orderedImages } from "@/lib/catalog/images";
 import { productTypeOf } from "@/lib/catalog/product-type";
-import { doorPortrait, presentationFormat, productLayout, productLayouts, soldByArea } from "@/lib/catalog/presentation";
+import { doorPortrait, presentationFacts, presentationFormat, productLayout, productLayouts, soldByArea } from "@/lib/catalog/presentation";
 import { roomsOf } from "@/lib/catalog/rooms";
 import { cardVariant, collectionSlug, money, toneOf, variantName } from "@/lib/catalog/query";
 import { amountText, priceText, promoOf } from "@/lib/catalog/price";
@@ -86,7 +86,7 @@ export function SeriesView({
   const treatment = productLayouts[layout];
   const specGroup = specGroupOf(s, tree);
   const specs = specRows(specGroup, s, v);
-  const quickFacts = specs.filter(({ importance, value }) => importance === "key" && value).slice(0, 3);
+  const quickFacts = presentationFacts(layout, s, v);
   const isDoor = layout === "doors";
   const contain = layout === "doors" || layout === "gallery" || layout === "details";
 
@@ -186,7 +186,7 @@ export function SeriesView({
             <h1 className="text-product-title">{s.name}</h1>
             {lead && <p className="max-w-measure-md text-fg-secondary">{lead}</p>}
             {!!quickFacts.length && <dl className="product-quick-facts">
-              {quickFacts.map(({ key, label, value }) => <div key={key}><dt>{label}</dt><dd>{value}</dd></div>)}
+              {quickFacts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
             </dl>}
             {v.price ? (
               <div className="mt-1.5 flex flex-col gap-1">
