@@ -10,7 +10,9 @@
 import "server-only";
 import { loadAgentSecrets } from "@/lib/agent-auth/config";
 import { agentLimiter, agentReplay } from "@/lib/inquiries/agent-runtime";
+import { readDataFile, shardMode } from "@/lib/storage/data-files";
 import { createCatalogIndexCache } from "./agent-index-cache";
+import { createShardedAgentIndex } from "./agent-index-shards";
 import type { AgentCatalogDeps } from "./agent-index-http";
 import { catalog, sourceCatalog } from "./index";
 
@@ -23,8 +25,12 @@ const snapshot = createCatalogIndexCache({
   refresh: () => catalog.refresh(),
 });
 
+/** В Cloudflare Workers индексът е готов на парчета (`npm run shards`): не се смята от каталога при заявка */
+const sharded = createShardedAgentIndex(readDataFile);
+
 export function agentCatalogDeps(): AgentCatalogDeps {
   return {
+    ...(shardMode() ? { respond: sharded } : {}),
     secrets: () => loadAgentSecrets(),
     replay: agentReplay,
     limiter: agentLimiter,

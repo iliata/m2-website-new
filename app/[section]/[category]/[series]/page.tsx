@@ -6,7 +6,8 @@ import { catalog } from "@/lib/catalog";
 import { leadSentence } from "@/lib/catalog/description";
 import { CategoryTree, sectionBySlug, seriesHref } from "@/lib/catalog/routes";
 import { variantName } from "@/lib/catalog/query";
-import { isVisualizerReady } from "@/lib/catalog/visualizer";
+import { relatedSeries } from "@/lib/catalog/related-source";
+import { isFloorReady } from "@/lib/catalog/visualizer";
 import { inquiryLive } from "@/lib/inquiry";
 
 type Props = {
@@ -51,7 +52,7 @@ export default async function SeriesPage({ params, searchParams }: Props) {
   if (!found) notFound();
   const { section, series, tree, root, variant } = found;
   if (found.wrongCategory) permanentRedirect(seriesHref(series, tree, variant));
-  const [sectionSeries, visualizerReady] = await Promise.all([catalog.listSeries({ sectionId: section.id }), isVisualizerReady(variant.id)]);
+  const related = await relatedSeries(series, variant, tree);
   return (
     <SeriesView
       section={section}
@@ -59,8 +60,8 @@ export default async function SeriesPage({ params, searchParams }: Props) {
       tree={tree}
       series={series}
       variant={variant}
-      sectionSeries={sectionSeries}
-      visualizerReady={visualizerReady}
+      related={related}
+      visualizerReady={isFloorReady(variant)}
       inquiryLive={inquiryLive()}
       patternOpen={one(query.sharka) === "1"}
     />

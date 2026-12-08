@@ -18,6 +18,7 @@ vi.mock("@/lib/catalog", () => ({
 }));
 vi.mock("@/components/catalog/SeriesView", () => ({ SeriesView: vi.fn() }));
 vi.mock("@/lib/catalog/visualizer", () => ({}));
+vi.mock("@/lib/catalog/related-source", () => ({}));
 vi.mock("@/lib/inquiry", () => ({}));
 
 const categories: Category[] = JSON.parse(readFileSync("data/categories.json", "utf8"));

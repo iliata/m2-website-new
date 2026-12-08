@@ -42,7 +42,10 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const found = await load(p.section, p.category);
   if (!found) notFound();
   const { section, tree, root } = found;
-  const series = await catalog.listSeries({ sectionId: section.id });
-  const scope = series.filter((s) => tree.root(s.categoryId)?.id === root.id);
-  return <CatalogView section={section} root={root} tree={tree} scope={scope} sectionSeries={series} query={parseQuery(await searchParams)} />;
+  // само сериите на тази категория (с подкатегориите ѝ), не целият раздел
+  const [scope, rootIds] = await Promise.all([
+    catalog.listSeries({ sectionId: section.id, categoryId: root.id, withSubcategories: true }),
+    catalog.sectionRoots(section.id),
+  ]);
+  return <CatalogView section={section} root={root} tree={tree} scope={scope} rootIds={rootIds} query={parseQuery(await searchParams)} />;
 }

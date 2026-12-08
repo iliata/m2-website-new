@@ -14,7 +14,7 @@ import { catalog } from "@/lib/catalog";
 import { comparisonDetails, discoveryHref, discoveryKind, discoveryKinds, discoveryName, parseDiscovery } from "@/lib/catalog/discovery";
 import { variantName } from "@/lib/catalog/query";
 import { CategoryTree, seriesHref } from "@/lib/catalog/routes";
-import { visualizerFloors } from "@/lib/catalog/visualizer";
+import { isFloorReady } from "@/lib/catalog/visualizer";
 import { studioSurface } from "@/lib/visualizer/studio-catalog";
 import "@/styles/front.css";
 import "@/styles/pages.css";
@@ -60,7 +60,7 @@ export default async function ComparePage({ searchParams }: Props) {
     </>
   );
 
-  const supported = new Set(kind === "floors" ? (await visualizerFloors()).map(({ variant }) => variant.id) : []);
+  const supported = new Set(kind === "floors" ? items.filter(({ variant }) => isFloorReady(variant)).map(({ variant }) => variant.id) : []);
   const details: Record<string, string | undefined | null>[] = items.map(({ series, variant }) => comparisonDetails(series, variant, kind));
   const rows = [...new Set(details.flatMap((item) => Object.keys(item)))].filter((label) => details.some((item) => item[label]));
   const differ = (label: string) => new Set(details.map((item) => item[label] ?? "")).size > 1;

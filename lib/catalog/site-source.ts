@@ -11,7 +11,8 @@ import "server-only";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { applySiteData, emptySiteData, sofiaToday, type PublishedSiteData } from "./site-fields";
-import type { CatalogSource, Category, Series, SeriesFilter } from "./types";
+import { findByCodeIn, hasPromo, searchDocsOf, sectionRootsOf } from "./shards";
+import type { CatalogSource, Category, SearchDoc, Series, SeriesFilter } from "./types";
 
 export const siteDataFile = () => process.env.SITE_DATA_FILE || path.join(process.cwd(), ".admin-local", "site-published.json");
 
@@ -63,6 +64,12 @@ export function createSiteSource(base: CatalogSource, file: () => string = siteD
     return state;
   }
 
+  /** редовете за търсене на последния образ с публикуваното */
+  let docs: { series: Series[]; docs: SearchDoc[] } | null = null;
+
+  /** Няма публикувано от панела: каталогът е точно източникът и всяко четене отива направо в него (на парчета) */
+  const plain = async () => !(await siteFile()).mtime;
+
   async function all(): Promise<Series[]> {
     const [raw, site] = await Promise.all([base.listSeries(), siteFile()]);
     if (!site.mtime) return raw;
@@ -83,24 +90,41 @@ export function createSiteSource(base: CatalogSource, file: () => string = siteD
       if (state) state.checkedAt = 0;
     },
     async listSeries(filter: SeriesFilter = {}) {
+      if (await plain()) return base.listSeries(filter);
       const series = await all();
-      if (!filter.sectionId && !filter.categoryId) return series;
+      if (!filter.sectionId && !filter.categoryId && !filter.promo) return series;
       const cats = filter.categoryId
         ? filter.withSubcategories
           ? categoryWithChildren(await base.categories(), filter.categoryId)
           : new Set([filter.categoryId])
         : null;
-      return series.filter((s) => (!filter.sectionId || s.sectionId === filter.sectionId) && (!cats || cats.has(s.categoryId)));
+      return series.filter((s) => (!filter.sectionId || s.sectionId === filter.sectionId) && (!cats || cats.has(s.categoryId)) && (!filter.promo || hasPromo(s)));
     },
     async getSeries(slug) {
+      if (await plain()) return base.getSeries(slug);
       return (await all()).find((s) => s.slug === slug) ?? null;
     },
     async getVariant(id) {
+      if (await plain()) return base.getVariant(id);
       for (const series of await all()) {
         const variant = series.variants.find((v) => v.id === id);
         if (variant) return { series, variant };
       }
       return null;
+    },
+    async findByCode(code) {
+      if (await plain()) return base.findByCode(code);
+      return findByCodeIn(await all(), code);
+    },
+    async sectionRoots(sectionId) {
+      if (await plain()) return base.sectionRoots(sectionId);
+      return sectionRootsOf(await all(), await base.categories(), sectionId);
+    },
+    async searchDocs(sectionId) {
+      if (await plain()) return base.searchDocs(sectionId);
+      const series = await all();
+      if (docs?.series !== series) docs = { series, docs: searchDocsOf(series, await base.categories()) };
+      return sectionId ? docs.docs.filter((doc) => doc.sectionId === sectionId) : docs.docs;
     },
   };
 }

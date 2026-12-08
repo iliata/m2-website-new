@@ -5,10 +5,11 @@
  * Имената, цените и връзките идват от каталога (lib/catalog), не от тези файлове.
  */
 import "server-only";
-import { readFileSync, statSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import materialsData from "@/data/visualizer/materials.json";
 import { catalog } from "@/lib/catalog";
+import { derived } from "@/lib/storage/data-files";
 import { CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import { visualizerFloors } from "@/lib/catalog/visualizer";
 import { priceText, variantName } from "@/lib/catalog/query";
@@ -34,32 +35,14 @@ interface Entry {
 }
 
 const ROOT = process.cwd();
-const FILE = path.join(ROOT, "data/visualizer/materials.json");
 /** Полето около изрязаните снимки (scripts/visualizer/tryable.ts, CUTOUT_PAD) */
 const CUTOUT_PAD = 0.08;
-let cache: { mtime: number; data: Record<string, Entry> } | null = null;
 
-/** В разработка файлът се чете наново, щом се смени; в продукция — веднъж */
-function entries(): Record<string, Entry> {
-  let mtime = 0;
-  if (!(process.env.NODE_ENV === "production" && cache)) {
-    try {
-      mtime = statSync(FILE).mtimeMs;
-    } catch {
-      mtime = 0;
-    }
-  } else mtime = cache.mtime;
-  if (!cache || cache.mtime !== mtime) {
-    let data: Record<string, Entry> = {};
-    try {
-      data = JSON.parse(readFileSync(FILE, "utf8"));
-    } catch {
-      data = {};
-    }
-    cache = { mtime, data };
-  }
-  return cache.data;
-}
+/**
+ * Файлът е част от сборката (малък е): в Cloudflare Workers няма диск. При разработка Next го зарежда наново,
+ * щом се смени (scripts/visualizer/tryable.ts).
+ */
+const entries = (): Record<string, Entry> => materialsData as unknown as Record<string, Entry>;
 
 /** На коя повърхност може да се пробва вариантът (бутонът „Вижте в стая“); undefined = не може */
 export function studioSurface(variant: Variant, _rootId: string, floorReady: boolean): Surface | undefined {
@@ -75,8 +58,12 @@ export function studioSurface(variant: Variant, _rootId: string, floorReady: boo
 const cm = (mm: number) => (mm / 10).toLocaleString("bg-BG", { maximumFractionDigits: 1 });
 
 /** Всички продукти, които могат да се пробват, по повърхност (аргументът е останал от по-стария адрес и не се ползва) */
-export async function studioMaterials(initialMaterial?: string): Promise<Materials> {
+export function studioMaterials(initialMaterial?: string): Promise<Materials> {
   void initialMaterial;
+  return derived("studio-materials", computeStudioMaterials);
+}
+
+async function computeStudioMaterials(): Promise<Materials> {
   const [all, cats, floorList] = await Promise.all([catalog.listSeries(), catalog.categories(), visualizerFloors()]);
   const tree = new CategoryTree(cats);
   const data = entries();
@@ -140,7 +127,11 @@ export interface StudioRoom {
 const ROOMS: [string, string][] = [["hol", "Хол"], ["spalnya", "Спалня"], ["kuhnya", "Кухня"], ["banya", "Баня"]];
 
 /** Новите стаи (public/visualizer/rooms2, договорът е в docs/ROOMS2.md), а докато ги няма — старите (само под) */
-export async function studioRooms(): Promise<StudioRoom[]> {
+export function studioRooms(): Promise<StudioRoom[]> {
+  return derived("studio-rooms", computeStudioRooms);
+}
+
+async function computeStudioRooms(): Promise<StudioRoom[]> {
   const rooms: StudioRoom[] = [];
   for (const [id, label] of ROOMS) {
     for (const [dir, version] of [["rooms2", 2], ["rooms", 1]] as const) {

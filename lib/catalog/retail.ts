@@ -1,4 +1,4 @@
-import products from "@/data/products.json";
+import clearance from "@/data/clearance.json";
 import type { CategoryTree } from "./routes";
 import type { Pick } from "./showcase";
 import type { Series } from "./types";
@@ -24,7 +24,11 @@ export function editorialPicks(series: Series[], tree: CategoryTree, limit: numb
   return selected;
 }
 
-const clearanceIds = new Set(products.filter((product) => product.listedIn.includes("cat-284")).map((product) => product.id));
+/**
+ * Продуктите от „Разпродажба“ на стария сайт (категория cat-284). Списъкът е `data/clearance.json`: малък файл,
+ * който `npm run catalog` пише от `data/products.json` (21 MB, не влиза в сборката).
+ */
+const clearanceIds = new Set(clearance as string[]);
 
 export function offerPicks(series: Series[], section?: string, clearance = false): Pick[] {
   return series.flatMap((item) => {

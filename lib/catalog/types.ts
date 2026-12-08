@@ -238,6 +238,27 @@ export interface SeriesFilter {
   categoryId?: string;
   /** Включва подкатегориите */
   withSubcategories?: boolean;
+  /** Само сериите с поне един вариант в промоция (страниците „Промоции“ и „Разпродажба“) */
+  promo?: boolean;
+}
+
+/**
+ * Един ред за търсенето (lib/catalog/search.ts): готовите за сравнение полета на серията, без самата серия.
+ * Страницата с резултати зарежда само показаните серии по `slug`.
+ */
+export interface SearchDoc {
+  slug: string;
+  sectionId: SectionId | null;
+  /** за подреждането при равен резултат */
+  name: string;
+  /** полетата, вече с малки букви и без ударения: име, марка, колекция, кодове, варианти, категории, всекидневни думи */
+  fields: [name: string, brand: string, collection: string, code: string, variant: string, category: string, everyday: string];
+  /** вариантите: код, име и id (за точното търсене по код) */
+  variants: [code: string, name: string, id: string][];
+  /** „Препоръчани“ (lib/catalog/query.ts, recommendedRank) */
+  rank: number[];
+  /** мястото на серията в каталога: редът при напълно равни резултати */
+  order: number;
 }
 
 /**
@@ -249,4 +270,10 @@ export interface CatalogSource {
   listSeries(filter?: SeriesFilter): Promise<Series[]>;
   getSeries(slug: string): Promise<Series | null>;
   getVariant(id: string): Promise<{ series: Series; variant: Variant } | null>;
+  /** Вариантът с точно този код (текст, с водещите нули) */
+  findByCode(code: string): Promise<{ series: Series; variant: Variant } | null>;
+  /** id на категориите от първо ниво в раздела, в които има серии */
+  sectionRoots(sectionId: SectionId): Promise<string[]>;
+  /** Редовете за търсенето: целият каталог или един раздел */
+  searchDocs(sectionId?: SectionId): Promise<SearchDoc[]>;
 }

@@ -3,8 +3,10 @@
  * Подовете: data/visualizer/floors.json (`npm run visualizer:floors`), стаите: public/visualizer/rooms/<стая>/room.json.
  */
 import "server-only";
-import { readFile, readdir, stat } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import floorsData from "@/data/visualizer/floors.json";
+import { derived } from "@/lib/storage/data-files";
 import type { FloorPlanks, SampleRoom } from "@/lib/visualizer/types";
 import { catalog } from "./index";
 import type { Series, Variant } from "./types";
@@ -16,34 +18,28 @@ export interface VisualizerFloor {
 }
 
 const ROOT = process.cwd();
-const FLOORS = path.join(ROOT, "data/visualizer/floors.json");
-let floorsCache: { mtime: number; data: Promise<Record<string, FloorPlanks>> } | null = null;
-
-/** В разработка се чете наново, щом файлът се смени (npm run visualizer:floors); в продукция — веднъж. */
-async function floorsFile() {
-  const mtime = process.env.NODE_ENV === "production" && floorsCache ? floorsCache.mtime : await stat(FLOORS).then((s) => s.mtimeMs, () => 0);
-  if (!floorsCache || floorsCache.mtime !== mtime)
-    floorsCache = {
-      mtime,
-      data: readFile(FLOORS, "utf8")
-        .then((t) => JSON.parse(t) as Record<string, FloorPlanks>)
-        .catch(() => ({})),
-    };
-  return floorsCache.data;
-}
+/**
+ * Файлът е част от сборката (малък е): в Cloudflare Workers няма диск. При разработка Next го зарежда наново,
+ * щом се смени (npm run visualizer:floors).
+ */
+const planks = floorsData as unknown as Record<string, FloorPlanks>;
 
 /** Готовите подове в реда на каталога */
-export async function visualizerFloors(): Promise<VisualizerFloor[]> {
-  const planks = await floorsFile();
-  const out: VisualizerFloor[] = [];
-  for (const s of await catalog.listSeries({ sectionId: "floors" }))
-    for (const v of s.variants) if (planks[v.id] && !v.tryStopped) out.push({ series: s, variant: v, planks: planks[v.id] });
-  return out;
+export function visualizerFloors(): Promise<VisualizerFloor[]> {
+  return derived("visualizer-floors", async () => {
+    const out: VisualizerFloor[] = [];
+    for (const s of await catalog.listSeries({ sectionId: "floors" }))
+      for (const v of s.variants) if (planks[v.id] && !v.tryStopped) out.push({ series: s, variant: v, planks: planks[v.id] });
+    return out;
+  });
 }
+
+/** Подът е над прага на визуализатора и не е спрян: за вариант, който вече е зареден */
+export const isFloorReady = (variant: Variant) => !!planks[variant.id] && !variant.tryStopped;
 
 /** Има ли вариантът под във визуализатора (бутонът „Виж в моята стая“) */
 export async function isVisualizerReady(variantId: string): Promise<boolean> {
-  if (!(await floorsFile())[variantId]) return false;
+  if (!planks[variantId]) return false;
   // спрян от панела или от ограничение на марката (lib/catalog/site-fields.ts): действа на следващата заявка
   return !(await catalog.getVariant(variantId))?.variant.tryStopped;
 }

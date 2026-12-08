@@ -32,15 +32,16 @@ const distinct = <T,>(values: T[]) => [...new Set(values)];
 const promoOff = ({ price, oldPrice }: Series["variants"][number]) =>
   price && oldPrice && oldPrice.amount > price.amount ? ` −${Math.round((1 - price.amount / oldPrice.amount) * 100)}%` : "";
 
-export function CatalogView({ section, root, tree, scope, sectionSeries, query }: {
-  section: SectionConfig; root?: Category; tree: CategoryTree; scope: Series[]; sectionSeries: Series[]; query: CatalogQuery;
+export function CatalogView({ section, root, tree, scope, rootIds, query }: {
+  /** `rootIds`: категориите от първо ниво в раздела, в които има серии (CatalogSource.sectionRoots) */
+  section: SectionConfig; root?: Category; tree: CategoryTree; scope: Series[]; rootIds: string[]; query: CatalogQuery;
 }) {
   const base = root ? categoryHref(root) : section.href;
   const lead = (root && categoryLead[root.slug]) || (root?.description && leadSentence(root.description)) || sectionLead[section.id];
   const chainOf = categoryChain(tree);
   const chains = new Map(scope.map((series) => [series.id, chainOf(series)]));
   const result = runQuery(scope, query, (item) => chains.get(item.id) ?? [], resultsPerPage);
-  const rootsWithProducts = new Set(sectionSeries.map((series) => tree.root(series.categoryId)?.id));
+  const rootsWithProducts = new Set(rootIds);
   const roots = tree.roots(section.id).filter((node) => rootsWithProducts.has(node.id));
   const chainsWithProducts = new Set([...chains.values()].flat());
   const children = (root ? tree.children(root.id) : roots.flatMap((item) => section.id === "doors" ? [] : tree.children(item.id))).filter((item) => chainsWithProducts.has(item.slug));

@@ -28,7 +28,7 @@ export default async function OffersPage({ params, searchParams }: Props) {
   if (!options[oferta]) notFound();
   const query = await searchParams;
   const section = sections.find(({ href }) => href === `/${query.razdel}`);
-  const [series, categories] = await Promise.all([catalog.listSeries(), catalog.categories()]);
+  const [series, categories] = await Promise.all([catalog.listSeries({ promo: true }), catalog.categories()]);
   const picks = offerPicks(series, section?.id, oferta === "razprodazhba");
   const count = Math.max(1, Math.ceil(picks.length / size));
   const page = Math.min(count, Math.max(1, Number.parseInt(query.stranitsa ?? "1", 10) || 1));

@@ -9,10 +9,16 @@ import { rooms, roomThe } from "@/content/rooms";
 import { roomsOf } from "./rooms";
 import { sections, type SectionId } from "@/config/sections";
 import { recommendedRank } from "./query";
-import type { Series } from "./types";
+import type { SearchDoc, Series } from "./types";
 
 export interface SearchHit {
   series: Series;
+  score: number;
+}
+
+/** Намерен ред от индекса за търсене: серията се зарежда по `doc.slug` само ако ще се покаже */
+export interface SearchDocHit {
+  doc: SearchDoc;
   score: number;
 }
 
@@ -63,28 +69,44 @@ function everydayWords(series: Series) {
   return normalize(values.join(" "));
 }
 
-export function searchSeries(all: Series[], query: string, categoryNames: (s: Series) => string[]): SearchHit[] {
+/** полетата на SearchDoc.fields, в същия ред */
+const FIELDS = ["name", "brand", "collection", "code", "variant", "category", "everyday"] as const satisfies readonly (keyof typeof WEIGHT)[];
+
+/** Редът на серията в индекса за търсене; `order` е мястото ѝ в каталога */
+export function searchDoc(s: Series, categoryNames: string[], order: number): SearchDoc {
+  return {
+    slug: s.slug,
+    sectionId: s.sectionId,
+    name: s.name,
+    fields: [
+      normalize(s.name),
+      normalize(s.brand ?? ""),
+      normalize(s.collection ?? ""),
+      normalize(s.variants.map((v) => v.code).join(" ")),
+      normalize(s.variants.map((v) => `${v.name} ${v.colorName ?? ""}`).join(" ")),
+      normalize(categoryNames.join(" ")),
+      everydayWords(s),
+    ],
+    variants: s.variants.map((v) => [v.code, v.name, v.id]),
+    rank: recommendedRank(s),
+    order,
+  };
+}
+
+/** Търсене в готовите редове (каталогът не се чете целият: само индексът, после показаните серии) */
+export function searchDocs(docs: SearchDoc[], query: string): SearchDocHit[] {
   const q = normalize(query);
   const words = q.split(" ").filter((w) => w.length >= 2 && !smallWords.has(w));
   if (!words.length) return [];
 
-  const hits: SearchHit[] = [];
-  for (const s of all) {
-    const fields: [keyof typeof WEIGHT, string][] = [
-      ["name", normalize(s.name)],
-      ["brand", normalize(s.brand ?? "")],
-      ["collection", normalize(s.collection ?? "")],
-      ["code", normalize(s.variants.map((v) => v.code).join(" "))],
-      ["variant", normalize(s.variants.map((v) => `${v.name} ${v.colorName ?? ""}`).join(" "))],
-      ["category", normalize(categoryNames(s).join(" "))],
-      ["everyday", everydayWords(s)],
-    ];
+  const hits: SearchDocHit[] = [];
+  for (const doc of docs) {
     let score = 0;
     let all_ = true;
     for (const w of words) {
       let best = 0;
       for (const [form, k] of forms(w))
-        for (const [field, text] of fields) if (text.includes(form)) best = Math.max(best, WEIGHT[field] * k);
+        for (let f = 0; f < FIELDS.length; f++) if (doc.fields[f].includes(form)) best = Math.max(best, WEIGHT[FIELDS[f]] * k);
       if (!best) {
         all_ = false;
         break;
@@ -93,22 +115,28 @@ export function searchSeries(all: Series[], query: string, categoryNames: (s: Se
     }
     if (!all_) continue;
     // точният код (цялото търсене) → най-отгоре
-    if (s.variants.some((v) => normalize(v.code) === q)) score += 1000;
-    hits.push({ series: s, score });
+    if (doc.variants.some(([code]) => normalize(code) === q)) score += 1000;
+    hits.push({ doc, score });
   }
 
   return hits.sort((a, b) => {
     if (a.score !== b.score) return b.score - a.score;
-    const ra = recommendedRank(a.series);
-    const rb = recommendedRank(b.series);
+    const ra = a.doc.rank;
+    const rb = b.doc.rank;
     for (let i = 0; i < ra.length; i++) if (ra[i] !== rb[i]) return ra[i] - rb[i];
-    return a.series.name.localeCompare(b.series.name, "bg");
+    return a.doc.name.localeCompare(b.doc.name, "bg") || a.doc.order - b.doc.order;
   });
 }
 
+export function searchSeries(all: Series[], query: string, categoryNames: (s: Series) => string[]): SearchHit[] {
+  const bySlug = new Map(all.map((s) => [s.slug, s]));
+  return searchDocs(all.map((s, order) => searchDoc(s, categoryNames(s), order)), query).map(({ doc, score }) => ({ series: bySlug.get(doc.slug)!, score }));
+}
+
 /** Резултатите по раздели, в реда на менюто; редът вътре се пази */
-export function groupBySection(hits: SearchHit[]): { sectionId: SectionId; hits: SearchHit[] }[] {
+export function groupBySection<H extends SearchHit | SearchDocHit>(hits: H[]): { sectionId: SectionId; hits: H[] }[] {
+  const sectionOf = (h: H) => ("doc" in h ? h.doc.sectionId : h.series.sectionId);
   return sections
-    .map((sec) => ({ sectionId: sec.id, hits: hits.filter((h) => h.series.sectionId === sec.id) }))
+    .map((sec) => ({ sectionId: sec.id, hits: hits.filter((h) => sectionOf(h) === sec.id) }))
     .filter((g) => g.hits.length > 0);
 }

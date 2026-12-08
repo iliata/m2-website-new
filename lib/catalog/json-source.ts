@@ -5,7 +5,8 @@
 import "server-only";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
-import type { CatalogSource, Category, Series, SeriesFilter } from "./types";
+import { findByCodeIn, hasPromo, searchDocsOf, sectionRootsOf } from "./shards";
+import type { CatalogSource, Category, SearchDoc, Series, SeriesFilter } from "./types";
 
 interface CatalogFile {
   builtAt: string;
@@ -51,6 +52,9 @@ function withChildren(categories: Category[], id: string): Set<string> {
   return ids;
 }
 
+/** редовете за търсене се смятат веднъж за един зареден каталог */
+const docsBySeries = new WeakMap<Series[], SearchDoc[]>();
+
 export const jsonCatalog: CatalogSource = {
   async categories() {
     return (await load()).categories;
@@ -58,10 +62,23 @@ export const jsonCatalog: CatalogSource = {
   async listSeries(filter: SeriesFilter = {}) {
     const { series, categories } = await load();
     const cats = filter.categoryId ? (filter.withSubcategories ? withChildren(categories, filter.categoryId) : new Set([filter.categoryId])) : null;
-    return series.filter((s) => (!filter.sectionId || s.sectionId === filter.sectionId) && (!cats || cats.has(s.categoryId)));
+    return series.filter((s) => (!filter.sectionId || s.sectionId === filter.sectionId) && (!cats || cats.has(s.categoryId)) && (!filter.promo || hasPromo(s)));
   },
   async getSeries(slug) {
     return (await load()).series.find((s) => s.slug === slug) ?? null;
+  },
+  async findByCode(code) {
+    return findByCodeIn((await load()).series, code);
+  },
+  async sectionRoots(sectionId) {
+    const { series, categories } = await load();
+    return sectionRootsOf(series, categories, sectionId);
+  },
+  async searchDocs(sectionId) {
+    const { series, categories } = await load();
+    let docs = docsBySeries.get(series);
+    if (!docs) docsBySeries.set(series, (docs = searchDocsOf(series, categories)));
+    return sectionId ? docs.filter((doc) => doc.sectionId === sectionId) : docs;
   },
   async getVariant(id) {
     for (const series of (await load()).series) {

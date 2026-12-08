@@ -4,7 +4,7 @@ import { priceText, toneOf, variantName } from "./query";
 import { roomTier } from "./rooms";
 import { appearance } from "./appearance";
 import type { CategoryTree } from "./routes";
-import type { Series, Variant } from "./types";
+import type { Series, Variant, SeriesFilter } from "./types";
 
 export const discoveryKinds = {
   floors: { label: "Под", note: "Дървесен вид, винил и други настилки", href: "/podove" },
@@ -133,6 +133,17 @@ const bathKinds: Record<string, DiscoveryKind> = {
   "cat-106": "tiles", "cat-348": "basins", "cat-340": "showers", "cat-347": "toilets",
   "cat-342": "furniture", "cat-338": "tubs",
 };
+
+/**
+ * Кои серии да се заредят за един вид: всяка серия от този вид е сред тях (виж discoveryKind долу).
+ * Така помощникът чете само раздела или категорията си, не целия каталог.
+ */
+export function discoveryScope(kind: DiscoveryKind): SeriesFilter {
+  if (kind === "floors" || kind === "walls" || kind === "outdoor") return { sectionId: kind };
+  if (kind === "doors") return { sectionId: "doors", categoryId: "cat-70", withSubcategories: true };
+  const categoryId = Object.entries(bathKinds).find(([, value]) => value === kind)?.[0];
+  return { sectionId: "bath", categoryId };
+}
 
 export function discoveryKind(series: Series, tree: CategoryTree): DiscoveryKind | undefined {
   const root = tree.root(series.categoryId)?.id;

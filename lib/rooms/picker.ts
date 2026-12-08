@@ -10,6 +10,7 @@ import { catalog } from "@/lib/catalog";
 import { cardPrice, cardVariant, variantName } from "@/lib/catalog/query";
 import { type RoomGroup, roomProducts } from "@/lib/catalog/room-page";
 import { categoryChain, CategoryTree, seriesHref } from "@/lib/catalog/routes";
+import { derived } from "@/lib/storage/data-files";
 import { studioRooms } from "@/lib/visualizer/studio-catalog";
 
 export interface PickerItem {
@@ -64,7 +65,12 @@ export async function sampleRoomIds(): Promise<Set<string>> {
 }
 
 /** Всички стаи с групите си и по `perGroup` примера от всяка */
-export async function pickerRooms(perGroup = 4): Promise<PickerRoom[]> {
+export function pickerRooms(perGroup = 4): Promise<PickerRoom[]> {
+  // страницата „Помещения“ пита само с 4: този подбор е сметнат предварително за готовия сайт
+  return perGroup === 4 ? derived("picker-rooms-4", () => computePickerRooms(4)) : computePickerRooms(perGroup);
+}
+
+async function computePickerRooms(perGroup: number): Promise<PickerRoom[]> {
   const [all, categories, samples] = await Promise.all([catalog.listSeries(), catalog.categories(), sampleRoomIds()]);
   const tree = new CategoryTree(categories);
   const chain = categoryChain(tree);

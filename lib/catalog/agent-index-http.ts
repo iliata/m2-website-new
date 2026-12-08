@@ -15,7 +15,8 @@ import { replayExpiry, type ReplayStore } from "@/lib/agent-auth/replay";
 import { verifyAgentRequest, type AcceptedAgentSecrets } from "@/lib/agent-auth/signing";
 import { agentAuthCode, agentFail, agentMaxBodyBytes } from "@/lib/inquiries/agent-http";
 import { clientIp, type RateLimiter } from "@/lib/inquiries/rate-limit";
-import { catalogIndexResponse, matchesCatalogETag, parseCatalogQuery, type CatalogSnapshot } from "./agent-index";
+import { catalogIndexResponse, matchesCatalogETag, parseCatalogQuery, type CatalogQuery, type CatalogSnapshot } from "./agent-index";
+import type { AgentIndexAnswer } from "./agent-index-shards";
 
 export const agentCatalogIndexPath = "/api/agent/v1/catalog/index";
 
@@ -29,6 +30,11 @@ export interface AgentCatalogDeps {
   origin: () => string | undefined;
   /** сметнатият индекс за този адрес; идва от кеша (agent-index-cache.ts) */
   snapshot: (origin: string) => Promise<CatalogSnapshot>;
+  /**
+   * Готовият отговор от индекса на парчета (agent-index-shards.ts, Cloudflare Workers). Когато е даден, `snapshot`
+   * не се вика: целият индекс не се смята и не се държи в паметта.
+   */
+  respond?: (origin: string, query: CatalogQuery) => Promise<AgentIndexAnswer>;
 }
 
 /** Успешният отговор се пази от агента по ETag; винаги се пита сайтът, затова `no-cache`, не `no-store` */
@@ -98,15 +104,16 @@ async function serve(request: Request, deps: AgentCatalogDeps): Promise<Response
   const origin = catalogOrigin(deps.origin());
   if (!origin) return agentFail(503, "not_configured");
 
-  let snapshot: CatalogSnapshot;
+  let result: AgentIndexAnswer;
   try {
-    snapshot = await deps.snapshot(origin);
+    result = deps.respond ? await deps.respond(origin, parsed) : catalogIndexResponse(await deps.snapshot(origin), parsed);
   } catch {
     // каталогът не се чете или в него има повторен или празен код: агентът опитва пак по-късно
     return agentFail(503, "storage_unavailable");
   }
 
-  const result = catalogIndexResponse(snapshot, parsed);
+  // индексът е сметнат за друг адрес на сайта от настроения
+  if ("error" in result && result.error === "not_configured") return agentFail(503, "not_configured");
   if ("error" in result) return agentFail(400, "bad_request", { fields: { cursor: result.error === "cursor_expired" ? "expired" : "invalid" } });
   const headers = { ...revalidate, ETag: result.etag };
   if (matchesCatalogETag(request.headers.get("if-none-match"), result.etag)) return new Response(null, { status: 304, headers });

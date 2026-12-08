@@ -16,8 +16,8 @@ import { catalog } from "@/lib/catalog";
 import { productLayout } from "@/lib/catalog/presentation";
 import { cardVariant, countText, PAGE_SIZE } from "@/lib/catalog/query";
 import { CategoryTree, sectionBySlug, seriesHref } from "@/lib/catalog/routes";
-import { groupBySection, searchSeries } from "@/lib/catalog/search";
-import { exactProduct } from "@/lib/catalog/exact-search";
+import { groupBySection, searchDocs } from "@/lib/catalog/search";
+import { exactDoc } from "@/lib/catalog/exact-search";
 import { discoveryHref, spokenDiscovery } from "@/lib/catalog/discovery";
 import type { Series } from "@/lib/catalog/types";
 import "@/styles/pages.css";
@@ -48,17 +48,14 @@ export default async function SearchPage({ searchParams }: Props) {
   const page = Math.max(1, Math.min(100, Number(one(params.stranitsa)) || 1));
 
   const tree = new CategoryTree(await catalog.categories());
-  const series = q ? await catalog.listSeries() : [];
-  const exact = q ? exactProduct(series, q) : undefined;
-  if (exact) redirect(seriesHref(exact.series, tree, exact.variant));
+  // търси се в индекса (малки редове за всяка серия); самите серии се зареждат само за показаните карти
+  const docs = q ? await catalog.searchDocs() : [];
+  const exact = q ? exactDoc(docs, q) : undefined;
+  const exactHit = exact ? await catalog.getVariant(exact.variantId) : null;
+  if (exactHit) redirect(seriesHref(exactHit.series, tree, exactHit.variant));
   const intent = !section && spokenDiscovery(q);
   if (intent) redirect(discoveryHref(intent));
-  const categoryNames = (s: Series) => {
-    const out: string[] = [];
-    for (let c = tree.get(s.categoryId); c; c = c.parentId ? tree.get(c.parentId) : undefined) out.push(c.name);
-    return out;
-  };
-  const hits = q ? searchSeries(series, q, categoryNames) : [];
+  const hits = q ? searchDocs(docs, q) : [];
   const groups = groupBySection(hits);
   const href = (change: { razdel?: SectionId; stranitsa?: number }) => {
     const p = new URLSearchParams({ q });
@@ -70,8 +67,11 @@ export default async function SearchPage({ searchParams }: Props) {
     const v = cardVariant(s);
     return <SeriesCard key={s.id} series={s} variant={v} href={seriesHref(s, tree, v)} priority={i < 4} layout={productLayout(s, tree)} />;
   };
-  const inSection = section ? hits.filter((h) => h.series.sectionId === section.id) : [];
-  const shown = inSection.slice(0, page * PAGE_SIZE);
+  const inSection = section ? hits.filter((h) => h.doc.sectionId === section.id) : [];
+  const shownHits = section ? inSection.slice(0, page * PAGE_SIZE) : groups.flatMap((g) => g.hits.slice(0, PER_GROUP));
+  const loaded = new Map((await Promise.all(shownHits.map((h) => catalog.getSeries(h.doc.slug)))).flatMap((s) => (s ? [[s.slug, s] as const] : [])));
+  const seriesOf = (hit: (typeof hits)[number]) => loaded.get(hit.doc.slug);
+  const shown = section ? shownHits : [];
 
   return (
     <>
@@ -158,7 +158,7 @@ export default async function SearchPage({ searchParams }: Props) {
 
               {section ? (
                 <div className="mt-10">
-                  <div className="grid-catalog gap-x-6 gap-y-11 max-sm:gap-x-4 max-sm:gap-y-8">{shown.map((h, i) => card(h.series, i))}</div>
+                  <div className="grid-catalog gap-x-6 gap-y-11 max-sm:gap-x-4 max-sm:gap-y-8">{shown.map((h, i) => { const s = seriesOf(h); return s ? card(s, i) : null; })}</div>
                   {inSection.length > shown.length && (
                     <div className="mt-12 flex justify-center">
                       <Link className="btn btn-o" href={href({ razdel: section.id, stranitsa: page + 1 })} scroll={false}>
@@ -183,7 +183,7 @@ export default async function SearchPage({ searchParams }: Props) {
                         )}
                       </div>
                       <div className="grid-catalog gap-x-6 gap-y-11 max-sm:gap-x-4 max-sm:gap-y-8">
-                        {g.hits.slice(0, PER_GROUP).map((h, i) => card(h.series, gi === 0 ? i : 99))}
+                        {g.hits.slice(0, PER_GROUP).map((h, i) => { const s = seriesOf(h); return s ? card(s, gi === 0 ? i : 99) : null; })}
                       </div>
                     </section>
                   );

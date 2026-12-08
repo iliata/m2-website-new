@@ -22,6 +22,7 @@ import { productTypeOf } from "@/lib/catalog/product-type";
 import { doorPortrait, humanMeasure, presentationFacts, presentationFormat, productLayout, productLayouts, shownCode, soldByArea } from "@/lib/catalog/presentation";
 import { roomsOf } from "@/lib/catalog/rooms";
 import { cardVariant, collectionSlug, money, toneOf, variantName } from "@/lib/catalog/query";
+import type { Related } from "@/lib/catalog/related";
 import { categoryHref, type CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import type { Category, Series, Variant } from "@/lib/catalog/types";
 import { absoluteUrl, breadcrumbLd, productLd } from "@/lib/seo";
@@ -97,31 +98,13 @@ function checks(s: Series): string[] {
   return out;
 }
 
-/** Подобните: същата категория; първо същият тон, после най-близката цена */
-function similar(s: Series, v: Variant, pool: Series[], tree: CategoryTree): Series[] {
-  const root = tree.root(s.categoryId)?.id;
-  const tone = toneOf(v);
-  const price = s.priceFrom?.amount;
-  return pool
-    .filter((x) => x.id !== s.id && tree.root(x.categoryId)?.id === root && x.variants.some((y) => y.images.length))
-    .map((x) => ({
-      x,
-      score:
-        (tone && x.variants.some((y) => toneOf(y) === tone) ? 0 : 1) * 1000 +
-        (price && x.priceFrom ? Math.min(999, Math.abs(x.priceFrom.amount - price)) : 999),
-    }))
-    .sort((a, b) => a.score - b.score)
-    .slice(0, 4)
-    .map((e) => e.x);
-}
-
 export function SeriesView({
   section,
   root,
   tree,
   series: s,
   variant: v,
-  sectionSeries,
+  related,
   visualizerReady,
   inquiryLive,
   patternOpen,
@@ -135,7 +118,8 @@ export function SeriesView({
   tree: CategoryTree;
   series: Series;
   variant: Variant;
-  sectionSeries: Series[];
+  /** подобните и вратите от същата колекция (lib/catalog/related.ts) */
+  related: Related;
 }) {
   const url = absoluteUrl(seriesHref(s, tree, v));
   const lead = v.lead ?? leadSentence(s.description);
@@ -166,9 +150,7 @@ export function SeriesView({
   const tag = "Наличност при запитване";
   const facts = factRows(s, v).sort(([first], [second]) => Number(treatment.priority.test(second)) - Number(treatment.priority.test(first)));
   const ticks = checks(s);
-  const fromCollection =
-    isDoor && s.collection ? sectionSeries.filter((x) => x.id !== s.id && x.collection === s.collection).slice(0, 8) : [];
-  const like = similar(s, v, sectionSeries, tree);
+  const { fromCollection, like } = related;
   const productName = variantName(s, v, " · ");
   // „Виж в моята стая“ само ако продуктът е във визуализатора (решение 4); стените и вратите идват във Фаза 4б
   const visualizer = studioSurface(v, root.id, visualizerReady);

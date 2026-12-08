@@ -12,7 +12,7 @@ import { helperPage as t } from "@/content/discovery";
 import { frontRooms } from "@/content/front";
 import { rooms, type RoomId } from "@/content/rooms";
 import { catalog } from "@/lib/catalog";
-import { budgetsForKind, catalogLink, discoveryHref, discoveryKinds, discoveryMaterial, discoveryName, discoverySize, kindsForRoom, looks, looksForKind, parseDiscovery, shortlist } from "@/lib/catalog/discovery";
+import { budgetsForKind, catalogLink, discoveryHref, discoveryKinds, discoveryMaterial, discoveryName, discoverySize, kindsForRoom, looks, looksForKind, parseDiscovery, shortlist, discoveryScope } from "@/lib/catalog/discovery";
 import { priceText, variantName } from "@/lib/catalog/query";
 import { CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import { visualizerFloors } from "@/lib/catalog/visualizer";
@@ -35,7 +35,7 @@ export default async function DiscoveryPage({ searchParams }: Props) {
   const { room, kind } = choice;
   const roomName = rooms.find((item) => item.id === room)?.label;
   const ready = room && kind
-    ? await Promise.all([catalog.listSeries(), catalog.categories(), kind === "floors" ? visualizerFloors() : []])
+    ? await Promise.all([catalog.listSeries(discoveryScope(kind)), catalog.categories(), kind === "floors" ? visualizerFloors() : []])
     : undefined;
   const tree = ready ? new CategoryTree(ready[1]) : undefined;
   const floorIds = new Set(ready?.[2].map(({ variant }) => variant.id));

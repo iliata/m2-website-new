@@ -140,4 +140,6 @@ const stats = {
   productTypes,
 };
 writeFileSync(path.join(ROOT, "data/catalog-report.json"), JSON.stringify(stats, null, 2) + "\n");
+// „Разпродажба“ на стария сайт (cat-284): само id-тата, за да не влиза data/products.json в сборката (lib/catalog/retail.ts)
+writeFileSync(path.join(ROOT, "data/clearance.json"), JSON.stringify(products.filter((product) => product.listedIn?.includes("cat-284")).map((product) => product.id)) + "\n");
 console.log(JSON.stringify(stats, null, 2));

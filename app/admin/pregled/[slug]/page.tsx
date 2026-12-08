@@ -7,6 +7,7 @@ import { draftSeries, loadSeries } from "@/lib/admin/catalog/view";
 import { requirePage } from "@/lib/admin/guard";
 import { catalog } from "@/lib/catalog";
 import { getSection } from "@/config/sections";
+import { relatedIn } from "@/lib/catalog/related";
 import { isVisualizerReady } from "@/lib/catalog/visualizer";
 
 export const metadata: Metadata = { title: "Преглед на чернова" };
@@ -29,7 +30,7 @@ export default async function DraftPagePreview({ params }: { params: Promise<{ s
   const [sectionSeries, visualizerReady] = await Promise.all([catalog.listSeries({ sectionId: section.id }), isVisualizerReady(variant.id)]);
   return (
     <div className="ad-site-preview">
-      <SeriesView section={section} root={root} tree={found.tree} series={shown} variant={variant} sectionSeries={sectionSeries} visualizerReady={visualizerReady && !variant.tryStopped} inquiryLive={false} patternOpen={false} />
+      <SeriesView section={section} root={root} tree={found.tree} series={shown} variant={variant} related={relatedIn(shown, variant, sectionSeries, found.tree)} visualizerReady={visualizerReady && !variant.tryStopped} inquiryLive={false} patternOpen={false} />
     </div>
   );
 }
