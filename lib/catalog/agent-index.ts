@@ -4,9 +4,14 @@ import { categoryChain, CategoryTree, seriesHref } from "./routes";
 import { applyFields, codeIndex, publishedFor, type PublishedSiteData } from "./site-fields";
 import type { CatalogVisibility, Category, Series, Variant } from "./types";
 
+/**
+ * Един ред от каталожния индекс за агента (docs/AGENT_CONTRACT.md §5.7). Старото id се казва `legacyElem` и е низ
+ * или null, точно както при запитванията (§2.2). Вътре в сайта полето е `legacyItemId: number | null`
+ * (ADMIN_PLAN §4.1, lib/catalog/types.ts); превръща се в низ само тук, на излизане.
+ */
 export interface AgentCatalogItem {
   code: string;
-  legacyItemId?: number;
+  legacyElem: string | null;
   name: string;
   canonicalUrl: string;
   categoryPath: string[];
@@ -53,7 +58,7 @@ export function catalogIndexItems(categories: Category[], all: Series[], publish
       const legacyItemId = legacyItemIdOf(variant);
       items.push({
         code: variant.code,
-        ...(legacyItemId === undefined ? {} : { legacyItemId }),
+        legacyElem: legacyItemId === undefined ? null : String(legacyItemId),
         name: variantName(series, variant),
         canonicalUrl: new URL(seriesHref(urlSeries, tree, variant), origin).href,
         categoryPath,
@@ -73,7 +78,7 @@ export function matchesCatalogETag(header: string | null, etag: string): boolean
   return header?.split(",").some((value) => value.trim().replace(/^W\//, "") === etag.slice(2)) ?? false;
 }
 
-type CatalogQuery =
+export type CatalogQuery =
   | { limit: null }
   | { limit: number; cursor: string | null };
 
@@ -88,30 +93,46 @@ export function parseCatalogQuery(params: URLSearchParams): CatalogQuery | null 
   return { limit: Number(size), cursor };
 }
 
-export function catalogIndexResponse(items: AgentCatalogItem[], query: CatalogQuery):
-  { body: string; etag: string } | { error: "invalid_query" | "snapshot_changed" } {
-  const total = items.length;
-  const full = JSON.stringify({ items, total, nextCursor: null });
-  if (query.limit === null) return { body: full, etag: etagFor(full) };
-  const snapshot = hash(full);
+/** Сметнатият индекс: редовете, готовото тяло на пълния отговор и неговият ETag. Смята се веднъж и се пази. */
+export interface CatalogSnapshot {
+  items: AgentCatalogItem[];
+  total: number;
+  /** тялото на пълния отговор (без `limit`) */
+  body: string;
+  etag: string;
+  /** sha256 на пълното тяло: по него курсорът познава от кой образ е */
+  revision: string;
+}
+
+export function catalogSnapshot(items: AgentCatalogItem[]): CatalogSnapshot {
+  const body = JSON.stringify({ items, total: items.length, nextCursor: null });
+  const revision = hash(body);
+  return { items, total: items.length, body, etag: `W/"${revision}"`, revision };
+}
+
+/** `cursor_expired`: курсорът е от по-стар образ на каталога и страниците се събират отначало */
+export function catalogIndexResponse(snapshot: CatalogSnapshot, query: CatalogQuery):
+  { body: string; etag: string } | { error: "cursor_invalid" | "cursor_expired" } {
+  const { items, total, revision } = snapshot;
+  if (query.limit === null) return { body: snapshot.body, etag: snapshot.etag };
   let start = 0;
   if (query.cursor !== null) {
     let decoded: unknown;
     try {
       decoded = JSON.parse(Buffer.from(query.cursor, "base64url").toString("utf8"));
     } catch {
-      return { error: "invalid_query" };
+      return { error: "cursor_invalid" };
     }
     if (!Array.isArray(decoded) || decoded.length !== 2 || typeof decoded[0] !== "string"
-      || !/^[0-9a-f]{64}$/.test(decoded[0]) || typeof decoded[1] !== "string") return { error: "invalid_query" };
-    if (decoded[0] !== snapshot) return { error: "snapshot_changed" };
+      || !/^[0-9a-f]{64}$/.test(decoded[0]) || typeof decoded[1] !== "string") return { error: "cursor_invalid" };
+    if (decoded[0] !== revision) return { error: "cursor_expired" };
     const previous = items.findIndex(({ code }) => code === decoded[1]);
-    if (previous < 0 || previous === total - 1) return { error: "invalid_query" };
+    if (previous < 0 || previous === total - 1) return { error: "cursor_invalid" };
     start = previous + 1;
   }
   const end = start + query.limit;
   const page = items.slice(start, end);
-  const nextCursor = end < total ? Buffer.from(JSON.stringify([snapshot, page[page.length - 1].code])).toString("base64url") : null;
+  const nextCursor = end < total ? Buffer.from(JSON.stringify([revision, page[page.length - 1].code])).toString("base64url") : null;
   const body = JSON.stringify({ items: page, total, nextCursor });
   return { body, etag: etagFor(body) };
 }

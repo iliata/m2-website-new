@@ -9,6 +9,7 @@ import { revalidatePath } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import { catalogAdminText as t } from "@/content/admin-catalog";
 import { catalog, sourceCatalog } from "@/lib/catalog";
+import { invalidateAgentCatalogIndex } from "@/lib/catalog/agent-index-cache";
 import { money } from "@/lib/catalog/query";
 import { sofiaToday } from "@/lib/catalog/site-fields";
 import { showDay } from "../dates";
@@ -39,9 +40,10 @@ async function staffOr(permission: Permission, where: string): Promise<StaffCont
   return fail(e.forbidden);
 }
 
-/** след промяна, която излиза на сайта: публичните страници и панелът се зареждат наново */
+/** след промяна, която излиза на сайта: публичните страници и панелът се зареждат наново, а агентът получава нов индекс */
 function refreshSite() {
   catalog.refresh();
+  invalidateAgentCatalogIndex();
   revalidatePath("/", "layout");
 }
 

@@ -12,6 +12,8 @@ import { agentInquiriesPath, serveAgentInquiries } from "@/lib/inquiries/agent-h
 import { agentHttpDeps } from "@/lib/inquiries/agent-runtime";
 import { agentStatusPath, serveAgentStatus } from "@/lib/agent-status/http";
 import { agentStatusDeps } from "@/lib/agent-status/runtime";
+import { agentCatalogIndexPath, serveAgentCatalogIndex } from "@/lib/catalog/agent-index-http";
+import { agentCatalogDeps } from "@/lib/catalog/agent-index-runtime";
 
 const base = redirects as BaseRedirect[];
 const readPublished = createRedirectsReader();
@@ -24,6 +26,8 @@ export async function proxy(request: NextRequest) {
   if (pathname === agentInquiriesPath || pathname.startsWith(`${agentInquiriesPath}/`)) return serveAgentInquiries(request, agentHttpDeps());
   // Състоянието на агента (§5.5): подписано с ключа за изпращане
   if (pathname === agentStatusPath) return serveAgentStatus(request, agentStatusDeps());
+  // Каталожният индекс (§5.7): подписан с ключа за теглене, само четене
+  if (pathname === agentCatalogIndexPath) return serveAgentCatalogIndex(request, agentCatalogDeps());
 
   const published = await readPublished();
   if (published.changed) table = buildRedirectTable(base, published.items);
@@ -32,4 +36,4 @@ export async function proxy(request: NextRequest) {
   return NextResponse.redirect(new URL(to, request.url), 301);
 }
 
-export const config = { matcher: ["/bg", "/bg/:path*", "/blog/:path*", "/api/agent/v1/inquiries", "/api/agent/v1/inquiries/:path*", "/api/agent/v1/status"] };
+export const config = { matcher: ["/bg", "/bg/:path*", "/blog/:path*", "/api/agent/v1/inquiries", "/api/agent/v1/inquiries/:path*", "/api/agent/v1/status", "/api/agent/v1/catalog/index"] };

@@ -40,8 +40,9 @@ export type QualityFinding = {
 };
 
 type OptionalFields<T> = { readonly [K in keyof T]?: T[K] | null };
-// legacyItemId is in ADMIN_PLAN §4.1. The other spellings are accepted only if explicitly supplied.
-type ImportIdentity = { canonicalUrl?: string; legacyItemId?: string | number; elemId?: string | number; elem_id?: string | number };
+// legacyItemId is in ADMIN_PLAN §4.1 and has the model's one type (lib/catalog/types.ts): a number, or null when unknown.
+// The other spellings are accepted only if explicitly supplied.
+type ImportIdentity = { canonicalUrl?: string; legacyItemId?: number | null; elemId?: string | number; elem_id?: string | number };
 type CategoryRow = Pick<Category, "id"> & OptionalFields<Omit<Category, "id">> & Pick<ImportIdentity, "canonicalUrl">;
 type ProductRow = Pick<Product, "id"> & OptionalFields<Omit<Product, "id">> & ImportIdentity;
 type VariantRow = Pick<Variant, "id"> & OptionalFields<Omit<Variant, "id">> & ImportIdentity & { parentId?: string };

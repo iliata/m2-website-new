@@ -1,14 +1,14 @@
-import { channel } from "node:diagnostics_channel";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { signAgentRequest } from "@/lib/agent-auth/signing";
+import { createMemoryReplayStore, type ReplayStore } from "@/lib/agent-auth/replay";
+import { signAgentRequest, type AcceptedAgentSecrets } from "@/lib/agent-auth/signing";
+import { createMemoryRateLimiter, type RateLimiter } from "@/lib/inquiries/rate-limit";
 import type { AgentCatalogItem } from "@/lib/catalog/agent-index";
 import { seriesHref, CategoryTree } from "@/lib/catalog/routes";
 import { emptySiteData } from "@/lib/catalog/site-fields";
 import type { Category, Series, Variant } from "@/lib/catalog/types";
-import { serveAgentCatalogIndex } from "./agent-index-http";
-import { agentCatalogIndexPath, originalTargetHeader, readOriginalTarget } from "./agent-index-target";
-import { registerAgentCatalogTarget } from "./agent-index-ingress";
+import { createCatalogIndexCache, invalidateAgentCatalogIndex, type CatalogIndexCache } from "./agent-index-cache";
+import { agentCatalogIndexPath, serveAgentCatalogIndex, type AgentCatalogDeps } from "./agent-index-http";
 
 const source = vi.hoisted(() => ({ categories: vi.fn(), listSeries: vi.fn(), siteData: vi.fn() }));
 vi.mock("@/lib/catalog", () => ({
@@ -29,15 +29,23 @@ const pull = { id: "fake-pull", secret: "synthetic-pull-secret" };
 const push = { id: "fake-push", secret: "synthetic-push-secret" };
 const empty = new Uint8Array();
 
-function GET(request: Request) {
-  return serveAgentCatalogIndex(request, request.url.slice(origin.length));
-}
+let secrets: () => AcceptedAgentSecrets;
+let configuredOrigin: string | undefined;
+let replay: ReplayStore;
+let limiter: RateLimiter;
+let snapshot: CatalogIndexCache;
+let refreshes: number;
+let tick: number;
+
+const deps = (): AgentCatalogDeps => ({ secrets, replay, limiter, now: () => new Date(now * 1000), origin: () => configuredOrigin, snapshot });
+const GET = (request: Request) => serveAgentCatalogIndex(request, deps());
 
 function request(path = endpoint, options: { signed?: string; key?: typeof pull; time?: number;
   headers?: Record<string, string>; body?: Uint8Array; unsigned?: boolean } = {}) {
   const headers = options.unsigned ? {} : signAgentRequest({
     method: "GET", path: options.signed ?? path, body: options.body ?? empty,
-  }, options.key ?? pull, options.time ?? now);
+    // всяка заявка е с друго време: еднакъв подпис в същата секунда е повторение
+  }, options.key ?? pull, options.time ?? now - tick++);
   return new Request(origin + path, { headers: { ...headers, ...options.headers } });
 }
 
@@ -65,40 +73,34 @@ function useSynthetic() {
   } });
 }
 
+const blank = emptySiteData();
+
 beforeEach(() => {
-  vi.useFakeTimers({ toFake: ["Date"] });
-  vi.setSystemTime(new Date(now * 1000));
-  vi.stubEnv("M2_AGENT_PULL_KEY_ID", pull.id);
-  vi.stubEnv("M2_AGENT_PULL_SECRET", pull.secret);
-  vi.stubEnv("M2_AGENT_PUSH_KEY_ID", push.id);
-  vi.stubEnv("M2_AGENT_PUSH_SECRET", push.secret);
-  vi.stubEnv("M2_AGENT_CATALOG_ORIGIN", origin);
+  secrets = () => ({ pull: [pull], push: [push] });
+  configuredOrigin = origin;
+  replay = createMemoryReplayStore();
+  limiter = createMemoryRateLimiter({ limit: 1000, windowMs: 60_000 });
+  refreshes = 0;
+  tick = 0;
+  snapshot = createCatalogIndexCache({
+    load: async () => ({ categories: await source.categories(), series: await source.listSeries(), published: await source.siteData() }),
+    refresh: () => void (refreshes += 1),
+  });
   source.categories.mockResolvedValue(categories);
   source.listSeries.mockResolvedValue(series);
-  source.siteData.mockResolvedValue(emptySiteData());
+  source.siteData.mockResolvedValue(blank);
 });
 afterEach(() => {
-  vi.useRealTimers();
-  vi.unstubAllEnvs();
   vi.clearAllMocks();
 });
 
 describe("signed catalog index", () => {
-  it("uses only the trusted ingress target and preserves escape spelling", async () => {
-    const route = await import("@/app/api/agent/v1/catalog/index/route");
+  it("the signature covers the target exactly as sent, escape spelling included", async () => {
     const original = `${endpoint}?limit=%32`;
     const normalized = `${endpoint}?limit=2`;
-    expect((await route.GET(request(normalized, { headers: { [originalTargetHeader]: normalized } }))).status).toBe(401);
-    registerAgentCatalogTarget();
-    const ingress = channel("http.server.request.start");
-    const raw = { url: original, headers: { [originalTargetHeader]: normalized } };
-    ingress.publish({ request: raw });
-    expect(readOriginalTarget(raw.headers[originalTargetHeader])).toBe(original);
-    expect(readOriginalTarget(raw.headers[originalTargetHeader].replace("%32", "2"))).toBe("");
-    expect((await route.GET(request(normalized, { signed: original, headers: raw.headers }))).status).toBe(200);
-    raw.url = endpoint + ".rsc";
-    ingress.publish({ request: raw });
-    expect(raw.headers).not.toHaveProperty(originalTargetHeader);
+    expect((await GET(request(normalized, { signed: original }))).status).toBe(401);
+    expect((await GET(request(original, { signed: normalized }))).status).toBe(401);
+    expect((await GET(request(original))).status).toBe(200);
   });
 
   it("returns each temporary catalog variant once, allowing only the documented keys", async () => {
@@ -112,9 +114,10 @@ describe("signed catalog index", () => {
     expect(items.map(({ code }) => code)).toEqual(codes);
     expect(new Set(items.map(({ canonicalUrl }) => canonicalUrl)).size).toBe(total);
     for (const item of items) {
-      expect(Object.keys(item).sort()).toEqual(["canonicalUrl", "categoryPath", "code", "legacyItemId", "name", "series", "visibility"]);
+      expect(Object.keys(item).sort()).toEqual(["canonicalUrl", "categoryPath", "code", "legacyElem", "name", "series", "visibility"]);
+      // старото id е низ от цифри, както при запитванията (legacyElem), не число
       if (!item.name || !item.series || !item.categoryPath.length || item.visibility !== "public"
-        || !item.canonicalUrl.startsWith(origin + "/") || !Number.isSafeInteger(item.legacyItemId)) {
+        || !item.canonicalUrl.startsWith(origin + "/") || typeof item.legacyElem !== "string" || !/^[1-9][0-9]*$/.test(item.legacyElem)) {
         throw new Error("Missing required catalog data");
       }
     }
@@ -140,59 +143,101 @@ describe("signed catalog index", () => {
   });
 
   it.each([
-    ["missing_header", request.bind(null, endpoint, { unsigned: true })],
-    ["stale", request.bind(null, endpoint, { time: now - 301 })],
-    ["future", request.bind(null, endpoint, { time: now + 301 })],
+    ["missing_signature", request.bind(null, endpoint, { unsigned: true })],
+    ["stale_timestamp", request.bind(null, endpoint, { time: now - 301 })],
+    ["future_timestamp", request.bind(null, endpoint, { time: now + 301 })],
     ["malformed_timestamp", request.bind(null, endpoint, { headers: { "X-Timestamp": "invalid" } })],
-    ["unknown_key", request.bind(null, endpoint, { key: push })],
-    ["bad_signature", request.bind(null, endpoint, { key: { id: pull.id, secret: push.secret } })],
-    ["bad_signature", request.bind(null, endpoint, { signed: endpoint + "/other" })],
-    ["bad_signature", request.bind(null, `${endpoint}?limit=2`, { signed: `${endpoint}?limit=1` })],
-    ["bad_signature", request.bind(null, `${endpoint}?limit=%31`, { signed: `${endpoint}?limit=1` })],
-    ["bad_signature", request.bind(null, `${endpoint}?limit=2.rsc`, { signed: `${endpoint}?limit=2` })],
-    ["bad_signature", request.bind(null, `${endpoint}?`, { signed: endpoint })],
-    ["bad_signature", request.bind(null, endpoint, { body: new Uint8Array([9]) })],
-    ["bad_signature", request.bind(null, endpoint, { headers: { "Content-Length": "1" } })],
-  ])("rejects authentication failure %s", async (code, make) => {
+    // ключът за изпращане тук не важи: същият отговор като за грешен подпис
+    ["invalid_signature", request.bind(null, endpoint, { key: push })],
+    ["invalid_signature", request.bind(null, endpoint, { key: { id: "unknown-key", secret: pull.secret } })],
+    ["invalid_signature", request.bind(null, endpoint, { key: { id: pull.id, secret: push.secret } })],
+    ["invalid_signature", request.bind(null, endpoint, { signed: endpoint + "/other" })],
+    ["invalid_signature", request.bind(null, `${endpoint}?limit=2`, { signed: `${endpoint}?limit=1` })],
+    ["invalid_signature", request.bind(null, `${endpoint}?limit=%31`, { signed: `${endpoint}?limit=1` })],
+    ["invalid_signature", request.bind(null, `${endpoint}?limit=2.rsc`, { signed: `${endpoint}?limit=2` })],
+    ["invalid_signature", request.bind(null, `${endpoint}?`, { signed: endpoint })],
+    ["invalid_signature", request.bind(null, endpoint, { body: new Uint8Array([9]) })],
+    ["invalid_signature", request.bind(null, endpoint, { headers: { "Content-Length": "1" } })],
+  ])("rejects authentication failure with the contract code %s", async (code, make) => {
     const response = await GET(make());
     expect(response.status).toBe(401);
+    expect(response.headers.get("cache-control")).toBe("no-store");
     expect(await response.json()).toEqual({ error: code });
     expect(source.listSeries).not.toHaveBeenCalled();
   });
 
-  it("fails closed when the production key configuration is incomplete", async () => {
-    vi.stubEnv("NODE_ENV", "production");
-    vi.stubEnv("M2_AGENT_PULL_SECRET", "");
+  it("the same signed request is accepted once: the second time is 401 replayed", async () => {
+    const headers = signAgentRequest({ method: "GET", path: endpoint, body: empty }, pull, now);
+    const send = () => GET(new Request(origin + endpoint, { headers }));
+    expect((await send()).status).toBe(200);
+    const again = await send();
+    expect(again.status).toBe(401);
+    expect(await again.json()).toEqual({ error: "replayed" });
+    // и условната заявка със същия подпис не минава
+    const conditional = await GET(new Request(origin + endpoint, { headers: { ...headers, "If-None-Match": "*" } }));
+    expect(await conditional.json()).toEqual({ error: "replayed" });
+    // нов подпис (следващата секунда) минава
+    expect((await GET(request(endpoint, { time: now + 1 }))).status).toBe(200);
+  });
+
+  it("shares the rate limit of the agent endpoints: 429 rate_limited with Retry-After", async () => {
+    limiter = createMemoryRateLimiter({ limit: 2, windowMs: 60_000 });
+    expect((await GET(request())).status).toBe(200);
+    expect((await GET(request(endpoint, { unsigned: true }))).status).toBe(401);
+    const third = await GET(request());
+    expect(third.status).toBe(429);
+    expect(Number(third.headers.get("retry-after"))).toBeGreaterThan(0);
+    expect(await third.json()).toEqual({ error: "rate_limited" });
+  });
+
+  it("fails closed when the key configuration is incomplete", async () => {
+    secrets = () => {
+      throw new Error("synthetic: no keys");
+    };
     const response = await GET(request());
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({ error: "not_configured" });
     expect(source.listSeries).not.toHaveBeenCalled();
   });
 
-  it("fails closed without a single canonical origin", async () => {
-    vi.stubEnv("M2_AGENT_CATALOG_ORIGIN", origin + "/unexpected");
+  it.each([origin + "/unexpected", undefined, "", "ftp://127.0.0.1", "not a url"])("fails closed without a single canonical origin (%s)", async (value) => {
+    configuredOrigin = value;
     const response = await GET(request());
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({ error: "not_configured" });
   });
 
+  it("an unreadable catalog or a duplicate code is 503 storage_unavailable, with no details", async () => {
+    source.listSeries.mockRejectedValue(new Error("synthetic: D:/secret/path"));
+    const unreadable = await GET(request());
+    expect(unreadable.status).toBe(503);
+    expect(await unreadable.text()).toBe(JSON.stringify({ error: "storage_unavailable" }));
+    useSynthetic();
+    const [first] = await source.listSeries() as Series[];
+    source.listSeries.mockResolvedValue([first, { ...first, id: "copy" }]);
+    expect(await (await GET(request())).json()).toEqual({ error: "storage_unavailable" });
+  });
+
   it("rejects HEAD and writes", async () => {
-    for (const method of ["HEAD", "POST"]) {
-      expect((await GET(new Request(origin + endpoint, { method }))).status).toBe(405);
+    for (const method of ["HEAD", "POST", "DELETE"]) {
+      const response = await GET(new Request(origin + endpoint, { method }));
+      expect(response.status).toBe(405);
+      expect(response.headers.get("allow")).toBe("GET");
+      expect(await response.json()).toEqual({ error: "method_not_allowed" });
     }
   });
 
-  it("keeps hidden and archived variants with the right URLs and omits unknown legacy IDs", async () => {
+  it("keeps hidden and archived variants with the right URLs; an unknown legacy id is null", async () => {
     useSynthetic();
     const { items } = await (await GET(request())).json() as { items: AgentCatalogItem[] };
-    expect(items.map(({ code, legacyItemId, visibility }) => [code, legacyItemId, visibility])).toEqual([
-      ["001", 31, "hidden"], ["002", undefined, "public"], ["003", undefined, "archived"], ["004", undefined, "hidden"],
+    expect(items.map(({ code, legacyElem, visibility }) => [code, legacyElem, visibility])).toEqual([
+      ["001", "31", "hidden"], ["002", null, "public"], ["003", null, "archived"], ["004", null, "hidden"],
     ]);
     expect(items[0].canonicalUrl).toContain("?tsvyat=was-default");
     expect(items[1].canonicalUrl).not.toContain("?");
     expect(items[2].canonicalUrl).toContain("?tsvyat=archived");
     expect(items[1].categoryPath).toEqual(["laminat", "nested"]);
-    expect(Object.keys(items[1]).sort()).toEqual(["canonicalUrl", "categoryPath", "code", "name", "series", "visibility"]);
+    expect(Object.keys(items[1]).sort()).toEqual(["canonicalUrl", "categoryPath", "code", "legacyElem", "name", "series", "visibility"]);
   });
 
   it("requires authentication for a 304 and changes the tag when exported data changes", async () => {
@@ -226,10 +271,41 @@ describe("signed catalog index", () => {
     expect(pageTwo.nextCursor).toBeNull();
     source.siteData.mockResolvedValue(emptySiteData());
     const changed = await GET(request(second));
-    expect(changed.status).toBe(409);
-    expect(await changed.json()).toEqual({ error: "snapshot_changed" });
-    const bad = await GET(request(`${endpoint}?limit=2&limit=3`));
-    expect(bad.status).toBe(400);
-    expect(await bad.json()).toEqual({ error: "invalid_query" });
+    expect(changed.status).toBe(400);
+    expect(await changed.json()).toEqual({ error: "bad_request", fields: { cursor: "expired" } });
+    const garbled = await GET(request(`${endpoint}?cursor=AAAA&limit=2`));
+    expect(await garbled.json()).toEqual({ error: "bad_request", fields: { cursor: "invalid" } });
+    for (const query of ["limit=2&limit=3", "limit=0", "limit=1001", "cursor=abc", "other=1"]) {
+      const bad = await GET(request(`${endpoint}?${query}`));
+      expect(bad.status).toBe(400);
+      expect(await bad.json()).toEqual({ error: "bad_request", fields: { query: "invalid" } });
+    }
+  });
+
+  it("computes the index once and reuses it until the catalog is published again", async () => {
+    useSynthetic();
+    const build = vi.spyOn(JSON, "stringify");
+    const isFull = (value: unknown) => typeof value === "object" && value !== null && (value as { nextCursor?: unknown }).nextCursor === null
+      && Array.isArray((value as { items?: unknown }).items) && (value as { total?: number }).total === 4;
+    const fullBuilds = () => build.mock.calls.filter(([value]) => isFull(value)).length;
+    const first = await GET(request());
+    const etag = first.headers.get("etag");
+    expect(fullBuilds()).toBe(1);
+    for (let i = 0; i < 3; i++) expect((await GET(request())).headers.get("etag")).toBe(etag);
+    expect((await GET(request(`${endpoint}?limit=2`))).status).toBe(200);
+    expect(fullBuilds()).toBe(1);
+    expect(refreshes).toBe(0);
+    // „Публикувай“ в панела: същата кука, която зарежда наново страниците
+    const [one, two] = await source.listSeries() as Series[];
+    source.listSeries.mockResolvedValue([{ ...one, name: "Published web series name" }, two]);
+    invalidateAgentCatalogIndex();
+    const after = await GET(request());
+    expect(after.status).toBe(200);
+    expect(after.headers.get("etag")).not.toBe(etag);
+    expect(refreshes).toBe(1);
+    expect(fullBuilds()).toBe(2);
+    expect((await GET(request(endpoint, { headers: { "If-None-Match": after.headers.get("etag")! } }))).status).toBe(304);
+    expect(fullBuilds()).toBe(2);
+    build.mockRestore();
   });
 });
