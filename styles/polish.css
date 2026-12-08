@@ -28,6 +28,10 @@
   --m2-radius-thumb: 8px;
   --m2-radius-logo: 9px;
   --px-radius-lg: 22px;
+  /* Скорост: запазено място за част под първия екран, преди браузърът да я е подредил (content-visibility). */
+  --px-below-fold: 700px;
+  --px-below-fold-sm: 360px;
+  --px-clip-room: 12px;
   /* Заглавията: модерен безсерифен шрифт с кирилица (изборът е в app/layout.tsx). */
   --m2-display: var(--font-display), var(--font-onest), system-ui, sans-serif;
   --px-track: -0.035em;

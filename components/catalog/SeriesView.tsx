@@ -207,6 +207,8 @@ export function SeriesView({
                 alt={v.imageAlts?.[main] ?? catalogText.photoAlt(type, productName, mainRole)}
                 fill
                 preload
+                // най-голямото нещо на първия екран: без това браузърът го тегли с нисък приоритет, след скриптовете
+                fetchPriority="high"
                 sizes={layout === "doors" ? "(min-width: 900px) 38vw, 92vw" : "(min-width: 900px) 58vw, 92vw"}
                 style={portrait ? { objectPosition: `${portrait} center` } : undefined}
                 className={contain ? "object-contain" : "object-cover"}

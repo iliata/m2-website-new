@@ -49,3 +49,7 @@
   [data-product-layout="doors"] .product-main-image { max-height: 53svh; }
   .product-summary .text-product-title { font-size: clamp(2rem, 8.9vw, 3.7rem); }
 }
+
+/* Скорост: частите под първия екран на продукта (описание, подобни продукти, форма) се подреждат и рисуват едва
+   когато наближат екрана. Съдържанието остава в страницата за търсачки, екранни четци и търсене в текста. */
+.product-edition ~ section { content-visibility: auto; contain-intrinsic-size: auto var(--px-below-fold); overflow-clip-margin: var(--px-clip-room); }

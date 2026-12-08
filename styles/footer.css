@@ -67,3 +67,8 @@
   .ft-door, .ft-arrow, .ft-visit svg, .ft-cols a { transition: none; }
   .ft-door:hover { transform: none; }
 }
+
+/* Скорост: големите блокове на долната част се подреждат и рисуват едва когато наближат екрана (на всяка страница тя
+   струваше около една трета от първото подреждане). Последният ред (.ft-bottom) остава извън това, за да е краят на
+   страницата винаги с истинската си височина. Полето около изрязването пази рамките при фокус с клавиатура. */
+.ft-doors, .ft-main, .ft-brands { content-visibility: auto; contain-intrinsic-size: auto var(--px-below-fold-sm); overflow-clip-margin: var(--px-clip-room); }
