@@ -10,9 +10,8 @@ import { ShowroomHours } from "@/components/pages/ShowroomHours";
 import { sections } from "@/config/sections";
 import { frontMaterials } from "@/content/front";
 import { showroomPage as t } from "@/content/pages";
-import { site } from "@/content/site";
 import { catalog } from "@/lib/catalog";
-import { faqFor, hoursView, pageContent } from "@/lib/content";
+import { faqFor, hoursView, mainPhone, pageContent } from "@/lib/content";
 import { pageMetadata } from "@/lib/content/seo";
 import "@/styles/front.css";
 import "@/styles/pages.css";
@@ -24,7 +23,7 @@ const departments = ["floors", "walls", "doors", "bath", "outdoor"].map((id) => 
 
 export default async function ShowroomPage() {
   const [series, page, faq, { loc, rows, client }] = await Promise.all([catalog.listSeries(), pageContent("shourum"), faqFor("shourum"), hoursView("showroom")]);
-  const phone = loc.phones[0] ?? { href: site.phone.href, display: site.phone.display };
+  const phone = mainPhone(loc);
   const counts = new Map<string, number>();
   for (const s of series) counts.set(s.sectionId, (counts.get(s.sectionId) ?? 0) + s.variants.length);
   const photo = frontMaterials.photos.bath;

@@ -12,13 +12,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { mobileBar } from "@/content/navigation";
-import { site } from "@/content/site";
 import { PhoneIcon, PinIcon } from "./icons";
 
 const FIELD = "input, textarea, select";
 const NO_BAR = ["/vizualizator", "/admin"];
 
-export function MobileBar() {
+/** `phoneHref` идва от обекта в панела (lib/content, `mainPhone`), не от `content/site.ts` */
+export function MobileBar({ phoneHref }: { phoneHref: string }) {
   const pathname = usePathname();
   const [typing, setTyping] = useState(false);
   const [formOnScreen, setFormOnScreen] = useState(false);
@@ -72,7 +72,7 @@ export function MobileBar() {
       <Link prefetch={false} href={mobileBar.showroom.href} className="btn btn-p">
         <PinIcon /> {mobileBar.showroom.label}
       </Link>
-      <a href={site.phone.href} className="btn btn-o">
+      <a href={phoneHref} className="btn btn-o">
         <PhoneIcon /> {mobileBar.phone.label}
       </a>
     </nav>

@@ -7,6 +7,7 @@ import { contentDocs, previewKeys } from "./published";
 import { defaultFacts, defaultFaq, defaultHome, defaultLocation, defaultPage, defaultPosts } from "./defaults";
 import { addDays, exceptionRow, longRows, sofiaMoment, upcomingExceptions, weekRows } from "./hours";
 import type { Place } from "@/lib/editorial-parts";
+import { site } from "@/content/site";
 import { factCaptions, hoursText } from "@/content/site-content";
 import {
   keys,
@@ -42,6 +43,15 @@ export async function faqFor(page: PageId): Promise<FaqItem[]> {
 }
 
 export const location = (id: LocationId): Promise<Location> => doc(keys.location(id), () => defaultLocation(id));
+
+/**
+ * Телефонът за бутона „Обадете се“: първият телефон на обекта от панела („Обекти и работно време“). Един източник
+ * за шоурума, „Контакти“ и лентата долу на телефон; `content/site.ts` остава само като резерва, ако обектът няма телефон.
+ */
+export function mainPhone(loc: Pick<Location, "phones">): { href: string; display: string } {
+  const first = loc.phones.find((p) => p.href.trim() && p.display.trim());
+  return first ? { href: first.href, display: first.display } : { href: site.phone.href, display: site.phone.display };
+}
 
 /** Изключенията, които сайтът показва сега: от днес до две седмици напред */
 export function shownExceptions(loc: Location, now: Date = new Date()) {

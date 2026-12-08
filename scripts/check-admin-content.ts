@@ -214,6 +214,34 @@ function nextWednesday(): string {
   return d;
 }
 
+/** Телефонът в лентата долу на телефон идва от обекта в панела: чернова не го сменя, публикуването го сменя веднага */
+async function flowPhone(browser: Browser) {
+  const bar = (page: Page) => page.locator(".m-bar a[href^='tel:']").first().getAttribute("href").then((h) => h ?? "");
+  const test = "+359 885 00 01 02"; // измислен номер за проверката
+  const ctx = await ctxFor(browser, "editor", 1440);
+  const page = await pageFor(ctx);
+  const done = watchErrors(page, "телефон в лентата");
+  await open(page, `${base}/admin/sadarzhanie/obekti/showroom`);
+  const input = page.locator("form.ad-doc-form input[type='tel']").first();
+  const original = await input.inputValue();
+  const before = await publicText(browser, "/podove", 390, bar);
+  check("лентата: телефонът е този на обекта в панела", before === `tel:${original.replace(/[^\d+]/g, "")}`, `${before} / ${original}`);
+  await input.fill(test);
+  const saved = await submit(page, "draft");
+  check("лентата: черновата с новия телефон е запазена", saved.includes("Черновата е запазена"), saved);
+  check("лентата: черновата не сменя телефона на сайта", (await publicText(browser, "/podove", 390, bar)) === before);
+  const pub = await submit(page, "publish");
+  check("лентата: публикувано", pub.includes("Публикувано"), pub);
+  for (const url of ["/podove", "/", "/blog"]) {
+    const after = await publicText(browser, url, 390, bar);
+    check(`лентата: новият телефон е на ${url} веднага след публикуването`, after === "tel:+359885000102", after);
+  }
+  const hero = await publicText(browser, "/shourum", 390, (p) => p.locator("main a[href^='tel:']").first().getAttribute("href").then((h) => h ?? ""));
+  check("лентата: „Шоурум“ чете същия телефон", hero === "tel:+359885000102", hero);
+  done();
+  await ctx.close();
+}
+
 async function flowHours(browser: Browser, stamp: string) {
   const day = nextWednesday();
   const clock = new Date(sofiaIso(day, "12:00"));
@@ -302,6 +330,7 @@ async function main() {
     await flowPage(browser, stamp);
     await flowFaq(browser, stamp);
     await flowHours(browser, stamp);
+    await flowPhone(browser);
     await checks(browser);
   } finally {
     await browser.close();

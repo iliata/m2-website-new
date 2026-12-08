@@ -3,7 +3,7 @@ import { Geologica, Onest } from "next/font/google";
 import { MobileBar } from "@/components/MobileBar";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/content/site";
-import { location } from "@/lib/content";
+import { location, mainPhone } from "@/lib/content";
 import { localBusinessLd } from "@/lib/seo";
 import "@/styles/globals.css";
 import "@/styles/retail.css";
@@ -29,7 +29,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <a href="#main" className="m2-skip">Към съдържанието</a>
         {children}
-        <MobileBar />
+        <MobileBar phoneHref={mainPhone(showroom).href} />
         <JsonLd data={localBusinessLd(showroom)} />
       </body>
     </html>
