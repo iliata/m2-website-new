@@ -1,8 +1,8 @@
 {
   "INTEGRATIONS.md": {
-    "mtime": 1796720432.4532652,
-    "seen": 1796721310.164718,
-    "ast_hash": "c5bccea81dc6787bed3f9c8f64c72f71",
+    "mtime": 1796726954.8473537,
+    "seen": 1796727375.4488492,
+    "ast_hash": "559729b96b5bf4d8f317dde1b547ec34",
     "semantic_hash": ""
   },
   "docs/agents/domain.md": {
@@ -126,9 +126,9 @@
     "semantic_hash": ""
   },
   "next.config.ts": {
-    "mtime": 1796561261.6828017,
-    "seen": 1796715971.981323,
-    "ast_hash": "bb5a6e88d899d540eedd25724bcd8da3",
+    "mtime": 1796726631.953225,
+    "seen": 1796727375.4488492,
+    "ast_hash": "1eddc2b48b3112046a83e2cde45fd418",
     "semantic_hash": ""
   },
   "package.json": {
@@ -186,8 +186,8 @@
     "semantic_hash": ""
   },
   "tsconfig.json": {
-    "mtime": 1796724662.4279096,
-    "seen": 1796726357.5717316,
+    "mtime": 1796727018.0094323,
+    "seen": 1796727375.4488492,
     "ast_hash": "004e3fb06a906112511a729b9612738d",
     "semantic_hash": ""
   },
@@ -258,9 +258,9 @@
     "semantic_hash": ""
   },
   "DECISIONS.md": {
-    "mtime": 1796726319.096731,
-    "seen": 1796726357.5717316,
-    "ast_hash": "1971967f79874a4ab94eaeb76dcc0c16",
+    "mtime": 1796726954.843654,
+    "seen": 1796727375.4488492,
+    "ast_hash": "ce32e040391ea489310eb07c14b43464",
     "semantic_hash": ""
   },
   "DESIGN.md": {
@@ -1236,9 +1236,9 @@
     "semantic_hash": ""
   },
   "proxy.ts": {
-    "mtime": 1796724583.656177,
-    "seen": 1796726357.5717316,
-    "ast_hash": "0b033c361d87352b0ad7761192638364",
+    "mtime": 1796726631.9522347,
+    "seen": 1796727375.4488492,
+    "ast_hash": "a2cb29dee33dfcabdd64b45d3084fe25",
     "semantic_hash": ""
   },
   "scripts/redirects.ts": {
@@ -6942,9 +6942,9 @@
     "semantic_hash": ""
   },
   "docs/plans/customer-trust-plan.md": {
-    "mtime": 1796712981.6528635,
-    "seen": 1796715971.981323,
-    "ast_hash": "e2cd64ec780d27e03039fe61f932cb1c",
+    "mtime": 1796726459.9741933,
+    "seen": 1796727375.4488492,
+    "ast_hash": "59bb7c19e72c883fa04fb3956d15146f",
     "semantic_hash": ""
   },
   "docs/research/customer-complaints-2026-12.md": {
@@ -7224,9 +7224,9 @@
     "semantic_hash": ""
   },
   "docs/AGENT_CONTRACT.md": {
-    "mtime": 1796726319.0930426,
-    "seen": 1796726357.5717316,
-    "ast_hash": "0dc759c60b39dbbc8c50d1dfa2243247",
+    "mtime": 1796726954.840687,
+    "seen": 1796727375.4488492,
+    "ast_hash": "7d5cb27133cc0e28e594c8cf97f3f1cf",
     "semantic_hash": ""
   },
   "app/admin/(panel)/nastroyki/firma/[id]/page.tsx": {
@@ -7515,6 +7515,102 @@
     "mtime": 1796724583.5096123,
     "seen": 1796726357.5717316,
     "ast_hash": "9ef5743eb7aa3fc62ed51b39a8b26405",
+    "semantic_hash": ""
+  },
+  "lib/agent-auth/config.test.ts": {
+    "mtime": 1796726465.5663855,
+    "seen": 1796727375.4488492,
+    "ast_hash": "9de5e5a23a52b0287601864d41dafb52",
+    "semantic_hash": ""
+  },
+  "lib/agent-auth/config.ts": {
+    "mtime": 1796726465.5663855,
+    "seen": 1796727375.4488492,
+    "ast_hash": "6575d9c94787fc4010531385c63f1190",
+    "semantic_hash": ""
+  },
+  "lib/agent-auth/replay.test.ts": {
+    "mtime": 1796726965.6343737,
+    "seen": 1796727375.4488492,
+    "ast_hash": "4fd600f6a32f5207cf88d3bbe8497214",
+    "semantic_hash": ""
+  },
+  "lib/agent-auth/replay.ts": {
+    "mtime": 1796726556.157004,
+    "seen": 1796727375.4488492,
+    "ast_hash": "c2d0d2636e5300a373b625b0b0b96748",
+    "semantic_hash": ""
+  },
+  "lib/agent-auth/signing.test.ts": {
+    "mtime": 1796726465.5673811,
+    "seen": 1796727375.4488492,
+    "ast_hash": "00ebd4bdabf257cd2e4988c870a24d0d",
+    "semantic_hash": ""
+  },
+  "lib/agent-auth/signing.ts": {
+    "mtime": 1796726465.568473,
+    "seen": 1796727375.4488492,
+    "ast_hash": "8d891dba27a9c92845c5a786496f6df6",
+    "semantic_hash": ""
+  },
+  "lib/agent-auth/test-vectors.json": {
+    "mtime": 1796726465.5694747,
+    "seen": 1796727375.4488492,
+    "ast_hash": "53c6947597859a73536b03229458e003",
+    "semantic_hash": ""
+  },
+  "lib/inquiries/agent-http.test.ts": {
+    "mtime": 1796727025.1638336,
+    "seen": 1796727375.4488492,
+    "ast_hash": "1a2181f06d34ee96b1e6904246724b47",
+    "semantic_hash": ""
+  },
+  "lib/inquiries/agent-http.ts": {
+    "mtime": 1796726608.266174,
+    "seen": 1796727375.4488492,
+    "ast_hash": "868bb6ac40106afc3949ed31203ffc6b",
+    "semantic_hash": ""
+  },
+  "lib/inquiries/agent-runtime.ts": {
+    "mtime": 1796726618.8460174,
+    "seen": 1796727375.4488492,
+    "ast_hash": "f6e6fbb11f9bb6ac7a1bdd2b4e0f16fe",
+    "semantic_hash": ""
+  },
+  "lib/inquiries/agent-view.ts": {
+    "mtime": 1796726568.9523368,
+    "seen": 1796727375.4488492,
+    "ast_hash": "a6bb28d247de31b6cc485623bfe3f9f8",
+    "semantic_hash": ""
+  },
+  "scripts/agent-reference/inquiries_example.py": {
+    "mtime": 1796726813.4152465,
+    "seen": 1796727375.4488492,
+    "ast_hash": "804da1fec47bdda283665228132ec8ef",
+    "semantic_hash": ""
+  },
+  "scripts/agent-reference/signer.py": {
+    "mtime": 1796726465.5714784,
+    "seen": 1796727375.4488492,
+    "ast_hash": "cb60d418d795e56fbf178b7d17ee93c2",
+    "semantic_hash": ""
+  },
+  "scripts/check-agent-api.ts": {
+    "mtime": 1796726813.4152465,
+    "seen": 1796727375.4488492,
+    "ast_hash": "9b84bbbdb5d34a1ab43ad0e9f7fe49ab",
+    "semantic_hash": ""
+  },
+  "docs/integration/agent-signing.md": {
+    "mtime": 1796726954.849362,
+    "seen": 1796727375.4488492,
+    "ast_hash": "1f736d59c3a354bdd9be09dd933f3c71",
+    "semantic_hash": ""
+  },
+  "scripts/agent-reference/README.md": {
+    "mtime": 1796726954.851359,
+    "seen": 1796727375.4488492,
+    "ast_hash": "ef725138bb7b21f49a827b3d3b318852",
     "semantic_hash": ""
   },
   "package-lock.json": {
