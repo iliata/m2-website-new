@@ -46,8 +46,18 @@ async function staffOr(permission: Permission, where: string): Promise<StaffCont
   return fail(e.forbidden);
 }
 
-/** Ключът от формата: само познатите видове записи */
-async function knownKey(key: string): Promise<ContentKind | null> {
+/**
+ * Първата проверка на всяко действие, преди да се чете формата: в продукция (панелът е затворен) 404, без вход към
+ * екрана за вход. Правото за конкретния запис се проверява след това, когато видът му е известен.
+ */
+async function gate(where: string) {
+  const c = await checkStaff("content.read", where);
+  if (c.ok) return;
+  if (c.reason === "disabled") notFound();
+  if (c.reason === "anonymous") redirect("/admin/vhod");
+}
+
+/** Ключът от формата: само познатите видове записи */async function knownKey(key: string): Promise<ContentKind | null> {
   const kind = kindOfKey(key);
   const rest = key.slice(key.indexOf(":") + 1);
   switch (kind) {
@@ -142,6 +152,7 @@ async function slugTaken(ctx: StaffContext, key: string, doc: PostDoc): Promise<
  * после черновата излиза на сайта. Без право за публикуване черновата остава като предложение.
  */
 export async function saveContent(_prev: ContentActionState, form: FormData): Promise<ContentActionState> {
+  await gate("content.saveContent");
   const key = str(form, "kluch");
   const kind = await knownKey(key);
   if (!kind) return fail(e.notFound);
@@ -202,6 +213,7 @@ export async function saveContent(_prev: ContentActionState, form: FormData): Pr
 
 /** „Публикувай“ на вече запазена чернова (предложение), без да се праща формата */
 export async function publishDraft(_prev: ContentActionState, form: FormData): Promise<ContentActionState> {
+  await gate("content.publishDraft");
   const key = str(form, "kluch");
   const kind = await knownKey(key);
   if (!kind) return fail(e.notFound);
@@ -225,6 +237,7 @@ export async function publishDraft(_prev: ContentActionState, form: FormData): P
 }
 
 export async function discardContent(_prev: ContentActionState, form: FormData): Promise<ContentActionState> {
+  await gate("content.discardContent");
   const key = str(form, "kluch");
   const kind = await knownKey(key);
   if (!kind) return fail(e.notFound);
@@ -237,6 +250,7 @@ export async function discardContent(_prev: ContentActionState, form: FormData):
 }
 
 export async function restoreContent(_prev: ContentActionState, form: FormData): Promise<ContentActionState> {
+  await gate("content.restoreContent");
   const key = str(form, "kluch");
   const kind = await knownKey(key);
   if (!kind) return fail(e.notFound);
