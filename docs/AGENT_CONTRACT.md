@@ -2,14 +2,14 @@
 
 **Накратко на български.** Това е договорът между сайта и агента „Сийка“. Готови са: приемането и пазенето на
 запитванията (раздели 2–4), двата подписани адреса за теглене и за смяна на статус (раздел 5) и подписването
-(раздел 6). Индексът на каталога и изпращането на състояние от агента **още ги няма** тук. В продукция адресите
+(раздел 6). Индексът на каталога **още го няма** тук; изпращането на състояние от агента е готово (раздел 5.5, M4). В продукция адресите
 проверяват подписа, но нямат хранилище, докато не се реши къде е базата. Текстът надолу е на английски, защото го чете
 и страната на агента. Пълната спецификация е в `.scratch/agent-integration/spec.md`.
 
 | | |
 |---|---|
-| Contract version | `v1.0` (2026-12-08) for sections 2–6; the catalog index and the status push are not part of it yet |
-| Status | Sections 2–6 match the code. Production storage is pending (section 5.5) |
+| Contract version | `v1.0` (2026-12-08) for sections 2–6, with the status push added in `v1.1` (2026-12-08, additive); the catalog index is not part of it yet |
+| Status | Sections 2–6 match the code. Production storage is pending (section 5.6) |
 | Source of truth for types | `lib/inquiries/types.ts`, `lib/inquiries/store.ts`, `lib/inquiries/agent-view.ts`, `lib/inquiries/agent-http.ts` |
 | Owner approval | contact fields for the agent: approved 2026-12-08 (section 5.3). Privacy wording: pending legal review (section 8) |
 
@@ -143,15 +143,15 @@ storage work.
 
 ## 5. Endpoints
 
-Namespace `/api/agent/v1/*`. The agent always initiates. Every request must carry a valid signature made with a
-**pull** key (section 6). Responses are JSON with `Cache-Control: no-store`.
+Namespace `/api/agent/v1/*`. The agent always initiates. Every request must carry a valid signature (section 6):
+the inquiry endpoints take a **pull** key, the status push takes a **push** key. Responses are JSON with `Cache-Control: no-store`.
 
 | Method and path | Status | Purpose |
 |---|---|---|
 | `GET /api/agent/v1/inquiries?cursor=&limit=` | **implemented (v1)** | new or changed inquiries after the cursor |
 | `POST /api/agent/v1/inquiries/{id}/status` | **implemented (v1)** | move an inquiry to the next status |
 | `GET /api/agent/v1/catalog/index` | not on this branch (M3) | read-only product identity index |
-| `POST /api/agent/v1/status` | not implemented (M4) | non-PII health snapshot, signed with a **push** key |
+| `POST /api/agent/v1/status` | **implemented (v1, M4)** | non-PII health snapshot, signed with a **push** key (section 5.5) |
 
 Code: `lib/inquiries/agent-http.ts` (request handling), `lib/inquiries/agent-view.ts` (what the agent sees),
 `lib/agent-auth/` (signature and replay protection), wired in `proxy.ts`. Contract tests:
@@ -255,14 +255,70 @@ and an invented id get the same `401`.
 
 Check order: method → rate limit → body size → keys → signature → replay → storage → the request itself.
 
-### 5.5 What is not there yet
+### 5.5 Agent status push (implemented, M4)
+
+`POST /api/agent/v1/status`, signed with a **push** key. A pull key gets `401 invalid_signature`. No query string.
+Body: one JSON object, UTF-8, at most **8192 bytes**. The agent reports its own health; the site stores and shows
+it in the admin panel and does nothing else with it. The site never calls the agent.
+
+```json
+{
+  "agentVersion": "1.4.2",
+  "alive": true,
+  "lastBackupAt": "2026-12-08T03:00:00Z",
+  "dailyModelSpend": { "amount": 1.25, "currency": "USD" },
+  "errorsSinceLastSnapshot": 1,
+  "errorCodes": ["bizzio_timeout"],
+  "jobs": [
+    { "name": "inquiry_poll", "lastRunAt": "2026-12-08T09:55:00Z", "result": "ok" },
+    { "name": "backup", "lastRunAt": "2026-12-08T03:00:00Z", "result": "failed", "errorCode": "disk_full" }
+  ]
+}
+```
+
+| Field | Required | Rule |
+|---|---|---|
+| `agentVersion` | yes | 1–32 characters: letters, digits and `. + _ -` |
+| `alive` | yes | boolean: the agent considers itself healthy |
+| `lastBackupAt` | yes | time or `null` (no backup yet) |
+| `dailyModelSpend` | yes | `{ "amount": 0–100000, "currency": "USD" or "EUR" }`, model spend since the start of the day |
+| `errorsSinceLastSnapshot` | yes | integer 0–1 000 000 |
+| `errorCodes` | no | up to 10 distinct short codes |
+| `jobs` | yes | up to 30 scheduled jobs, distinct names; may be empty |
+| `jobs[].name` | yes | short code |
+| `jobs[].lastRunAt` | yes | time or `null` (never run) |
+| `jobs[].result` | yes | `ok`, `failed`, `running` or `skipped` |
+| `jobs[].errorCode` | no | short code, only with `result: "failed"` |
+
+- **Strict schema.** An unknown field at any level, a missing required field, a wrong type or a value out of range
+  refuses the whole snapshot with `400 bad_request` and nothing is stored. `fields` names the path
+  (`{ "jobs.1.name": "invalid" }`, `{ "alive": "required" }`, `{ "jobs": "tooMany" }`, `{ "errorCodes.1": "duplicate" }`).
+  An unknown field is reported by position only (`{ "unknown.0": "unknown" }`): its name and value are not echoed.
+- **No personal data and no free text.** A *short code* is `^[a-z][a-z0-9_.:-]{0,39}$` and may not contain seven or
+  more digits in a row. Job names and error codes are machine names (`inquiry_poll`, `bizzio_timeout`), never a
+  message, a customer name, a phone or an email. There is no free-text field.
+- **Time** is ISO 8601 in UTC with a trailing `Z` (`2026-12-08T03:00:00Z`, optional milliseconds), not more than
+  300 s ahead of the site's clock.
+- **Response:** `200 { "ok": true, "receivedAt": "<site clock, ISO UTC>" }`.
+- **Storage:** the latest snapshot plus a short history. Retention is **provisional: 7 days**, at most 2500
+  snapshots. The panel shows the agent as not reporting after **30 minutes** without a push (provisional,
+  `M2_AGENT_OFFLINE_MINUTES`), so push at least every 10–15 minutes.
+- Errors, replay protection, the rate limit and the check order are those of section 5.4, with two differences:
+  the body limit is 8192 bytes, and `storage_unavailable` refers to the status storage.
+
+Code: `lib/agent-status/` (`http.ts`, `validate.ts`, `store.ts`, `local-store.ts`). Contract tests:
+`lib/agent-status/status.test.ts`. Example: `scripts/agent-reference/status_example.py`.
+
+### 5.6 What is not there yet
 
 - **Production:** the endpoints verify signatures in a production build, but there is no production inquiry storage
   and no shared replay store yet (section 4). A signed request gets `503 storage_unavailable`. Both come with the
   hosting and database decision.
 - The replay store and the rate limiter are in the memory of one process (interfaces `ReplayStore` in
   `lib/agent-auth/replay.ts` and `RateLimiter` in `lib/inquiries/rate-limit.ts`). Several servers need shared ones.
-- Per-key operation scopes (`ADMIN_PLAN.md` §3.7) are not modeled: a pull key may call both endpoints above.
+- Per-key operation scopes (`ADMIN_PLAN.md` §3.7) are not modeled beyond the direction: a pull key may call both
+  inquiry endpoints, a push key only the status push.
+- The status storage is a development file. Production has none yet: a signed push gets `503 storage_unavailable`.
 
 ## 6. Request signing (implemented for the endpoints in section 5)
 
@@ -363,6 +419,10 @@ Agent side (separate repository, separate owner approval):
 - **Customer contact fields** (`customer.untrustedName`, `customer.phone`, `customer.email`): **must not be sent to
   the agent's LLM**, in a prompt, a tool result or a log the model can read. Use them only for the Bizzio offer and
   the draft email to the customer. Store them only where the offer needs them and keep them out of general logs.
+- **Status push:** send a snapshot every 10–15 minutes with the **push** key (section 5.5). Only numbers, times,
+  booleans and short machine codes: never a customer value, a message or a stack trace.
+- **Status history actors:** `statusHistory[].actor` is `site`, `agent` or `admin:<staff id>` (a manual change in the
+  admin panel, by the same lifecycle rules). Treat any other value as a human or system actor; do not parse the id.
 - Keep clocks in sync (NTP) for the ±300 second window.
 - Ignore unknown fields and tolerate unknown `source` values (section 7).
 
