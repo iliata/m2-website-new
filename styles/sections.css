@@ -121,3 +121,10 @@
 @media (prefers-reduced-motion: reduce) {
   .product-edition[data-sec] .pe-live, .product-edition[data-sec] .pe-live::before { animation: none; display: none; }
 }
+
+/* Телефон: без поява с движение на продуктовата страница. Снимката и блоковете с текст се виждат веднага.
+   Причината е скоростта: тези анимации замразяваха браузъра за 50–300 ms около първата секунда (PERFORMANCE.md).
+   На компютър движението е същото; при „намалено движение“ правилата по-горе остават. */
+@media (max-width: 900px) {
+  .product-edition .product-main-image, .product-edition[data-sec] .product-main-image, .product-edition .product-summary > * { animation: none; }
+}

@@ -318,3 +318,11 @@
 /* Скорост: секциите под първия екран се подреждат и рисуват едва когато наближат екрана.
    Долната част не е тук: тя е последна и на телефон е много по-висока от запазеното място, затова краят ѝ излизаше извън страницата. */
 .fx > :nth-child(n+3) { content-visibility: auto; contain-intrinsic-size: auto 760px; }
+
+/* Телефон: без поява с движение на началната страница, по решение на собственика (скорост, PERFORMANCE.md).
+   Текстът и снимката на първия екран и секциите под него се виждат веднага. Пулсиращата точка и подсказката за скрол
+   остават. На компютър всичко е както беше. */
+@media (max-width: 900px) {
+  .hc-line > span, .hc-label, .hc-lead, .hc-actions, .hc-cat, .hf-chip, .hf-shot { animation: none; }
+  .rv-on .fx [data-rv], .rv-on .fx [data-rv="lines"] .fx-line > span, .rv-on .fx .fx-cat[data-rv="deal"] { opacity: 1; transform: none; }
+}
