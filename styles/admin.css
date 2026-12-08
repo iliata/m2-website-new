@@ -1985,3 +1985,8 @@ a.ad-stat:hover {
 .ad-agent-state[data-agent-health="unwell"] .ad-agent-dot {
   background: var(--m2-ad-alert);
 }
+
+/* продуктите от „Моят проект“ по стаи в картата на запитването */
+.ad-room + .ad-room {
+  margin-top: var(--m2-ad-gap);
+}

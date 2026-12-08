@@ -20,6 +20,7 @@ import { addressLine, location, mainPhone } from "@/lib/content";
 import { isActiveStatus, isOverdueNew, overdueNewHours, responseTarget } from "@/lib/inquiries/admin-list";
 import { inquiryStoreOrNull } from "@/lib/inquiries/agent-runtime";
 import { customerCopy } from "@/lib/inquiries/customer-copy";
+import { groupByRoom, roomLabel } from "@/lib/project/state";
 import { allowedTransitions } from "@/lib/inquiries/store";
 import type { InquiryActor } from "@/lib/inquiries/types";
 
@@ -42,6 +43,9 @@ export default async function SiteInquiryPage({ params }: { params: Promise<{ id
 
   const [staff, linkOf, showroom] = await Promise.all([store.staff.list(), publicProductLinks(), location("showroom")]);
   // копието до клиента: само преглед, нищо не се изпраща; контактите на шоурума са от „Обекти и работно време“
+  // „Моят проект“: продуктите се показват по стаи, както ги е подредил клиентът
+  const byRoom = inq.items.some((item) => item.room);
+  const itemGroups = byRoom ? groupByRoom(inq.items) : [{ room: null, items: inq.items }];
   const copy = customerCopy(inq, { name: showroom.name, address: addressLine(showroom), phone: mainPhone(showroom).display, email: showroom.emails[0] ?? null });
   const canWork = can(user.role, "inquiries.work");
   const options = allowedTransitions[inq.status];
@@ -148,8 +152,11 @@ export default async function SiteInquiryPage({ params }: { params: Promise<{ id
           {inq.items.length === 0 ? (
             <p className="ad-muted">{d.noProducts}</p>
           ) : (
-            <ul className="ad-items">
-              {inq.items.map((item, i) => {
+            itemGroups.map((group) => (
+              <div key={group.room ?? "none"} className="ad-room" data-inquiry-room={byRoom ? (group.room ?? "none") : undefined}>
+                {byRoom && <h3 className="ad-h3">{group.room ? roomLabel(group.room) : d.noRoom}</h3>}
+                <ul className="ad-items">
+              {group.items.map((item, i) => {
                 const href = item.verified ? linkOf(item.productCode) : null;
                 return (
                   <li key={`${item.productCode ?? "x"}-${i}`} className="ad-item">
@@ -182,6 +189,8 @@ export default async function SiteInquiryPage({ params }: { params: Promise<{ id
                 );
               })}
             </ul>
+              </div>
+            ))
           )}
           {inq.areaM2 !== undefined && (
             <dl className="ad-dl ad-dl-tight">
