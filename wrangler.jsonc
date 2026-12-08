@@ -24,7 +24,7 @@
       "binding": "DB",
       "database_name": "m2-staging",
       // попълва се след `wrangler d1 create m2-staging` (не е тайна)
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "bbf6be19-e13f-4b2b-b005-82791622798b",
       "migrations_dir": "migrations"
     }
   ],
@@ -34,7 +34,7 @@
     // всеки отговор носи X-Robots-Tag: noindex (cloudflare/worker.ts)
     "M2_NOINDEX": "1",
     // адресът на пробния сайт: влиза в каталожния индекс за агента и в сборката (scripts/cf-build.mjs)
-    "M2_AGENT_CATALOG_ORIGIN": "https://m2-staging.example.workers.dev"
+    "M2_AGENT_CATALOG_ORIGIN": "https://m2-staging.iliabakalov5.workers.dev"
   },
   "observability": { "enabled": true }
 }
