@@ -11,6 +11,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
+from access import remote_headers
 from signer import sign_request
 
 TARGET = "/api/agent/v1/catalog/index"
@@ -56,6 +57,8 @@ def fetch_index(origin, key_id, secret, cache_path):
     cached = read_cache(cache_path, url)
     headers = sign_request("GET", TARGET, b"", key_id, secret)
     headers["Accept-Encoding"] = "gzip"
+    # Behind Cloudflare Access: the service token rides along; it is not part of the signature.
+    headers.update(remote_headers(origin))
     if cached:
         headers["If-None-Match"] = cached["etag"]
     opener = build_opener(ProxyHandler({}), NoRedirect())

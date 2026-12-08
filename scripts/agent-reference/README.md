@@ -72,6 +72,14 @@ python -B scripts/agent-reference/catalog_index.py --origin http://localhost:325
 
 Run the same command again to exercise the cached response (`HTTP 304`). Each run signs a fresh request: the site accepts a signature once, so two runs inside the same second get `401 replayed`. Use an HTTPS site origin on the agent PC. The script prints counts and one `legacyElem` mapping to a site code and product URL; on a refusal it prints the HTTP status and the contract error code. See [section 5.7 of the contract](../../docs/AGENT_CONTRACT.md) for the Bizzio migration.
 
+## Behind Cloudflare Access
+
+When the site sits behind Cloudflare Access (the staging site does), set `CF_ACCESS_CLIENT_ID` and
+`CF_ACCESS_CLIENT_SECRET` in the process environment to the two values of an Access service token. Every script
+then sends them as `CF-Access-Client-Id` and `CF-Access-Client-Secret` (`access.py`). Without the variables the
+scripts send exactly what they sent before. The token is not part of the M2 signature and is never printed
+(`docs/AGENT_CONTRACT.md` section 6.1).
+
 ## Refusals and the staging site
 
 `rejections_example.py` shows what the site refuses: a request without signature headers (all three endpoints), a signature made with another secret, a signature for another address, an old timestamp, and the same signed request sent twice (`401 replayed`). It changes nothing on the site.

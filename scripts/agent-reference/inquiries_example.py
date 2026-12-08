@@ -19,6 +19,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from access import remote_headers  # noqa: E402
 from signer import sign_request  # noqa: E402
 
 LIST_PATH = "/api/agent/v1/inquiries"
@@ -53,6 +54,8 @@ class AgentClient:
 
     def _send(self, method, target, body):
         headers = sign_request(method, target, body, self.key_id, self.secret)
+        # Behind Cloudflare Access: the service token rides along; it is not part of the signature.
+        headers.update(remote_headers(self.base))
         if body:
             headers["Content-Type"] = "application/json"
         request = urllib.request.Request(self.base + target, data=body or None, method=method, headers=headers)

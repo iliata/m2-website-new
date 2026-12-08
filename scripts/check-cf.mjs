@@ -10,6 +10,10 @@
  * изпращане на общата форма (връща номер Z-ГГГГ-000123; `--no-form` го пропуска). Запитването е с измислени данни
  * (`*.test`); имейл не се праща, защото пробният сайт няма ключове за поща.
  *
+ * Зад Cloudflare Access: с `CF_ACCESS_CLIENT_ID` и `CF_ACCESS_CLIENT_SECRET` в средата (служебен токен) всяка
+ * заявка към сайта носи двете заглавия на Access, а една заявка без тях проверява, че сайтът е заключен. Стойностите
+ * не се печатат; към други сайтове (снимките от m2-bg.com) не се пращат. Без променливите нищо не се променя.
+ *
  * Подписаните заявки на агента се проверяват с примерите на Python (scripts/agent-reference/), не тук: този файл
  * не чете ключове. Времето до всяка страница е по часовник; процесорното време се мери в Cloudflare.
  */
@@ -30,9 +34,16 @@ function check(name, ok, detail = "") {
   console.log(rows.at(-1));
 }
 
-async function get(url, init = {}) {
+const accessId = (process.env.CF_ACCESS_CLIENT_ID ?? "").trim();
+const accessSecret = (process.env.CF_ACCESS_CLIENT_SECRET ?? "").trim();
+/** заглавията на служебния токен за Cloudflare Access, когато са зададени и двете променливи */
+const access = accessId && accessSecret ? { "CF-Access-Client-Id": accessId, "CF-Access-Client-Secret": accessSecret } : {};
+const behindAccess = Object.keys(access).length > 0;
+
+async function get(url, init = {}, { bare = false } = {}) {
   const started = performance.now();
-  const response = await fetch(base + url, { redirect: "manual", signal: AbortSignal.timeout(60_000), ...init });
+  const headers = { "User-Agent": "m2-check-cf/1.0", ...(init.headers ?? {}), ...(bare ? {} : access) };
+  const response = await fetch(base + url, { redirect: "manual", signal: AbortSignal.timeout(60_000), ...init, headers });
   const text = await response.text();
   return { status: response.status, headers: response.headers, text, ms: Math.round(performance.now() - started) };
 }
@@ -48,7 +59,17 @@ if (existsSync(pagesFile)) {
   sample = { category: first("category", (p) => p.url.startsWith("/podove/")) ?? sample.category, series: first("series", (p) => p.url.startsWith("/podove/")), variant: first("variant") };
 }
 
-console.log(`Пробен сайт: ${base}\n`);
+console.log(`Пробен сайт: ${base}${behindAccess ? " (със служебен токен за Cloudflare Access)" : ""}\n`);
+
+if (behindAccess) {
+  // без токена Access не пуска до сайта: пренасочва към входа си или отказва
+  for (const url of ["/", "/podove", "/api/agent/v1/inquiries", "/robots.txt"]) {
+    const r = await get(url, {}, { bare: true });
+    const location = r.headers.get("location") ?? "";
+    const locked = (r.status === 302 && location.includes("cloudflareaccess.com")) || r.status === 401 || r.status === 403;
+    check(`без токен Access не пуска: ${url}`, locked && !r.text.includes("__next"), `${r.status}${location ? " → вход на Access" : ""}`);
+  }
+}
 
 const ready = [["начална", "/"], ["раздел", "/podove"], ["категория", sample.category], ["продукт", sample.series], ["продукт с избран цвят", sample.variant], ["шоурум", "/shourum"], ["блог", "/blog"], ["контакти", "/kontakti"], ["за нас", "/za-nas"], ["помощник", "/pomoshtnik"], ["визуализатор", "/vizualizator"], ["търсене", "/tarsene"]];
 let home = null;
@@ -100,6 +121,8 @@ const { chromium } = await import("playwright");
 const browser = await chromium.launch();
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  // токенът за Access само към пробния сайт, не и към други адреси (снимките идват от m2-bg.com)
+  if (behindAccess) await context.route(`${base}/**`, (route) => route.continue({ headers: { ...route.request().headers(), ...access } }));
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));

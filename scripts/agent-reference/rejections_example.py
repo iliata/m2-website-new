@@ -15,6 +15,7 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from access import remote_headers  # noqa: E402
 from inquiries_example import AgentClient, LIST_PATH  # noqa: E402
 from signer import sign_request  # noqa: E402
 
@@ -24,6 +25,9 @@ ENDPOINTS = [("GET", LIST_PATH + "?limit=1"), ("GET", "/api/agent/v1/catalog/ind
 def send(client, method, target, headers):
     """One request with exactly these headers. Returns (status, error code or None)."""
     body = b"{}" if method == "POST" else None
+    # Behind Cloudflare Access every request carries the service token, also the ones the site must refuse:
+    # the refusals below come from the site's own signature check, not from Access.
+    headers = {**headers, **remote_headers(client.base)}
     if body:
         headers = {**headers, "Content-Type": "application/json"}
     request = urllib.request.Request(client.base + target, data=body, method=method, headers=headers)

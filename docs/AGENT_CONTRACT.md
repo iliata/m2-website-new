@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| Contract version | `v1.0` (2026-12-08) for sections 2–6, with the status push added in `v1.1` (2026-12-08, additive) and the customer-facing inquiry `number` plus the `callback` source value added in `v1.2` (2026-12-08, additive), and the call-back `preferredTime`, the `project` source value and `items[].room` added in `v1.3` (2026-12-08, additive), and the signed catalog index added in `v1.4` (2026-12-08, additive; section 5.7) |
+| Contract version | `v1.0` (2026-12-08) for sections 2–6, with the status push added in `v1.1` (2026-12-08, additive) and the customer-facing inquiry `number` plus the `callback` source value added in `v1.2` (2026-12-08, additive), and the call-back `preferredTime`, the `project` source value and `items[].room` added in `v1.3` (2026-12-08, additive), and the signed catalog index added in `v1.4` (2026-12-08, additive; section 5.7), and the note on Cloudflare Access in front of the site added in `v1.5` (2026-12-08, additive; section 6.1) |
 | Status | Sections 2–6 match the code. Production storage is pending (section 5.6) |
 | Source of truth for types | `lib/inquiries/types.ts`, `lib/inquiries/store.ts`, `lib/inquiries/agent-view.ts`, `lib/inquiries/agent-http.ts`; for the catalog index `lib/catalog/agent-index.ts` |
 | Owner approval | contact fields for the agent: approved 2026-12-08 (section 5.3). Privacy wording: pending legal review (section 8) |
@@ -460,6 +460,30 @@ Rules on the site:
   `M2_AGENT_PUSH_KEY_ID`, `M2_AGENT_PUSH_SECRET`, `M2_AGENT_PUSH_KEY_ID_PREVIOUS`, `M2_AGENT_PUSH_SECRET_PREVIOUS`.
 - **Fail closed:** the current pull **and** push pairs must both be configured and valid, with distinct secrets.
   Otherwise every request is `503 not_configured`, in production and in development.
+
+### 6.1 Cloudflare Access in front of the site (added in `v1.5`)
+
+The staging site and the production site may sit behind **Cloudflare Access**. Access then stops every request
+before it reaches the site, including the agent's. In that case the agent sends an Access **service token** in
+addition to the M2 signature:
+
+| Header | Value |
+|---|---|
+| `CF-Access-Client-Id` | The Client ID of the service token |
+| `CF-Access-Client-Secret` | The Client Secret of the service token |
+
+- The two headers go on **every** request to the site, next to `X-Agent-Key-Id`, `X-Timestamp` and `X-Signature`.
+- The service token is **transport only**. It is **not** part of the string to sign: the signature still covers
+  exactly the method, the request target, the timestamp and the body (section 6), and the site verifies it exactly
+  as before. A valid service token without a valid signature gets `401`; a valid signature without the token never
+  reaches the site (Access answers with its own `302` or `403`, which is not JSON).
+- The agent must not follow the Access redirect and must treat a non-JSON answer as a transport failure, not as an
+  API error.
+- The token is a secret of its own, separate from the pull and push secrets: its own rotation, its own expiry.
+  Values never appear in the repo, logs or tests. The reference scripts read `CF_ACCESS_CLIENT_ID` and
+  `CF_ACCESS_CLIENT_SECRET` from the environment (`scripts/agent-reference/access.py`) and send nothing extra when
+  they are not set.
+- When the site is not behind Access the two headers are not needed and the site ignores them.
 
 Reference client (Python, standard library only): `scripts/agent-reference/signer.py` signs and self-checks against
 the shared vectors; `scripts/agent-reference/inquiries_example.py` lists inquiries and updates one status against a
