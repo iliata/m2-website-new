@@ -104,6 +104,11 @@ scripts/             scrape.ts, slice-images.ts, screenshots.ts
   след „Публикувай“); сайтът върви с тестовите ключове и `M2_AGENT_CATALOG_ORIGIN`, виж началото на файла
 - `npx tsx --conditions=react-server scripts/check-project.ts` — „Моят проект“ на 390 и 1440: добавяне в стаи, споделяне,
   печат, едно запитване и панелът (сайтът при разработка с `INQUIRY_LOCAL_STORE`, виж началото на файла)
+- `npm run cf:build` — сборката за пробния сайт в Cloudflare Workers (нищо не качва): каталогът на парчета
+  (`npm run shards` → `.shards/`), Worker-ът в `.open-next/`, готовите страници под `_html/` и проверка на лимитите
+  на безплатния план. `npm run cf:preview` го пуска местно на :8787 (workerd, местна D1; ключовете за проба са в
+  `.dev.vars`, извън git). `npm run cf:deploy` качва на `*.workers.dev` — **само след изрично потвърждение от
+  собственика**. Подробности: `DECISIONS.md` → „Пробен сайт в Cloudflare Workers“
 - `npm run inquiries:setup [-- --test]` — хранилището за запитвания в Supabase (след ключовете в `.env.local`)
 
 ## Език и стил на текста
