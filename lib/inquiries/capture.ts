@@ -47,7 +47,9 @@ const preferred = (v: ValidSubmission): PreferredContact => (v.source === "callb
 /** Без ключ от браузъра: еднакво съдържание дава еднакъв ключ, затова двойното изпращане пак е един запис */
 function contentKey(v: ValidSubmission): string {
   const basis = JSON.stringify([v.source, v.phone, v.email, v.name, v.message, v.areaM2 ?? null, v.visualizer?.savedRoomId ?? null, v.items.map((i) => [i.code ?? i.variantId ?? i.name, i.surface ?? null, i.room ?? null])]);
-  return `auto-${createHash("sha256").update(basis).digest("hex").slice(0, 40)}`;
+  // денят за посещение влиза в ключа само когато го има: ключовете на другите входове остават същите
+  const withVisit = v.visitDate ? `${basis}|${v.visitDate}` : basis;
+  return `auto-${createHash("sha256").update(withVisit).digest("hex").slice(0, 40)}`;
 }
 
 async function resolveItems(raw: RawItem[], resolveProduct: ProductResolver): Promise<InquiryItem[]> {
@@ -79,7 +81,7 @@ export async function checkSubmission(body: unknown, ctx: { ip: string }, limite
   const rate = await limiter.hit(ctx.ip, now);
   if (!rate.ok) return { kind: "rate_limited", retryAfterSec: rate.retryAfterSec };
   if (isHoneypotFilled(body)) return { kind: "bot" };
-  const parsed = validateSubmission(body);
+  const parsed = validateSubmission(body, now);
   return parsed.ok ? { kind: "valid", value: parsed.value } : { kind: "invalid", fields: parsed.fields };
 }
 
@@ -121,6 +123,7 @@ export async function captureInquiry(body: unknown, ctx: { ip: string }, deps: C
         }
       : {}),
     ...(v.preferredTime ? { preferredTime: v.preferredTime } : {}),
+    ...(v.visitDate ? { visitDate: v.visitDate } : {}),
     message: v.message,
     status: "new",
     statusHistory: [{ status: "new", at, actor: "site" }],

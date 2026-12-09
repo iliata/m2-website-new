@@ -35,6 +35,7 @@ export const siteSourceLabel: Record<InquirySource, string> = {
   general: "Обща форма",
   callback: "Обадете ми се",
   project: "Моят проект",
+  sample_check: "Проверка на мостра",
 };
 
 /** кога е удобно да се обадим (само за „Обадете ми се“) */
@@ -127,6 +128,9 @@ export const agentAdminText = {
     preferred: "Предпочита",
     preferredLabel: { phone: "по телефон", email: "по имейл", any: "без значение" } as Record<string, string>,
     callbackTime: "Удобно време за обаждане",
+    visitDate: "Кога мисли да дойде в шоурума",
+    visitAnyDay: "Не е посочил ден",
+    sampleNote: "Клиентът пита дали мострите са изложени. Проверете в шоурума и му потвърдете.",
     callbackAnyTime: "Без значение",
     source: "Откъде е изпратено",
     received: "Получено",

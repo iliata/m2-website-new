@@ -35,6 +35,8 @@ export const inquiryFieldErrors: Record<string, string> = {
   "consent.required": "Отметнете съгласието, за да изпратим запитването.",
   "pictures.tooBig": "Картинките са твърде големи. Изпратете по-малко картинки.",
   "pictures.invalid": "Някоя от картинките не може да се прикачи. Махнете отметката и опитайте пак.",
+  "products.required": "Няма избран продукт. Добавете продукт и опитайте пак.",
+  "visitDate.invalid": "Изберете ден от днес до една година напред или оставете полето празно.",
 };
 
 export const inquiryStates = {

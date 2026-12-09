@@ -5,6 +5,7 @@
  * Чете само изброените тук полета. Всичко друго в тялото (включително „price“ на продуктите от „Моята стая“) се
  * пропуска и не стига до хранилището.
  */
+import { sofiaMoment } from "@/lib/content/hours";
 import { isRoomId } from "@/lib/project/state";
 import { surfaces, type Surface } from "@/lib/visualizer/studio-types";
 import { normalizePhone } from "./phone";
@@ -30,7 +31,7 @@ export const limits = {
   pictureBytes: 1_500_000,
 } as const;
 
-export type InquiryField = "source" | "contact" | "name" | "phone" | "email" | "area" | "message" | "consent" | "pictures" | "visualizer" | "preferredTime" | "idempotencyKey";
+export type InquiryField = "source" | "contact" | "name" | "phone" | "email" | "area" | "message" | "consent" | "pictures" | "visualizer" | "preferredTime" | "idempotencyKey" | "products" | "visitDate";
 export type FieldErrorCode = "required" | "invalid" | "tooLong" | "tooBig";
 export type FieldErrors = Partial<Record<InquiryField, FieldErrorCode>>;
 
@@ -58,6 +59,8 @@ export interface ValidSubmission {
   visualizer?: { savedRoomId: string; roomId: string | null; roomLabel: string };
   /** само за „Обадете ми се“ */
   preferredTime?: CallbackTime;
+  /** само за „Проверете мостра“: ГГГГ-ММ-ДД */
+  visitDate?: string;
   picturesAttached: number;
   /** null → сървърът смята ключ от съдържанието (capture.ts) */
   idempotencyKey: string | null;
@@ -96,7 +99,23 @@ function parseArea(raw: string): number | null | "invalid" {
   return n > 0 && n <= limits.areaMax ? n : "invalid";
 }
 
-export function validateSubmission(body: unknown): ValidationResult {
+/** Най-далечният ден за посещение, който се приема: една година напред */
+export const VISIT_DAYS_AHEAD = 366;
+
+/**
+ * Денят за посещение от „Проверете мостра“: празно → няма; иначе истинска дата от днес (софийско време) до година
+ * напред. `today` е ГГГГ-ММ-ДД.
+ */
+export function readVisitDate(raw: string, today: string): string | null | "invalid" {
+  if (!raw) return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) return "invalid";
+  const at = Date.parse(`${raw}T00:00:00Z`);
+  if (Number.isNaN(at) || new Date(at).toISOString().slice(0, 10) !== raw) return "invalid";
+  const from = Date.parse(`${today}T00:00:00Z`);
+  return at < from || at > from + VISIT_DAYS_AHEAD * 86_400_000 ? "invalid" : raw;
+}
+
+export function validateSubmission(body: unknown, now: Date = new Date()): ValidationResult {
   if (!isRecord(body)) return { ok: false, fields: { source: "invalid" } };
   const fields: FieldErrors = {};
 
@@ -156,6 +175,16 @@ export function validateSubmission(body: unknown): ValidationResult {
     return [{ name: itemName, ...(code ? { code } : {}), ...(variantId ? { variantId } : {}), ...(surface ? { surface } : {}), ...(room ? { room } : {}) }];
   });
 
+  // „Проверете мостра“: поне един продукт и по желание денят на посещението
+  let visitDate: string | undefined;
+  if (source === "sample_check") {
+    if (!items.length) fields.products = "required";
+    const raw = text(body.visitDate);
+    const read = raw.length > 10 ? "invalid" : readVisitDate(raw, sofiaMoment(now).date);
+    if (read === "invalid") fields.visitDate = "invalid";
+    else if (read) visitDate = read;
+  }
+
   let visualizer: ValidSubmission["visualizer"];
   if (isRecord(body.visualizer)) {
     const savedRoomId = text(body.visualizer.savedRoomId);
@@ -191,6 +220,7 @@ export function validateSubmission(body: unknown): ValidationResult {
       // блокът за стаята се пази само за запитване от стая
       ...(visualizer && source === "visualizer_room" ? { visualizer } : {}),
       ...(preferredTime ? { preferredTime } : {}),
+      ...(visitDate ? { visitDate } : {}),
       picturesAttached: pictures.length,
       idempotencyKey,
     },

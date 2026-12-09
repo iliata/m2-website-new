@@ -10,6 +10,40 @@ const errors = (body: unknown) => {
   return r.ok ? {} : r.fields;
 };
 
+describe("„Проверете мостра преди посещение“ (sample_check)", () => {
+  const today = new Date("2026-12-09T10:00:00Z");
+  const sample = { ...base, source: "sample_check", products: [{ name: "Проба", code: "TEST-1" }] };
+  it("приема продукт и ден за посещение от днес до година напред", () => {
+    const r = validateSubmission({ ...sample, visitDate: "2026-12-09" }, today);
+    expect(r.ok && r.value.source).toBe("sample_check");
+    expect(r.ok && r.value.visitDate).toBe("2026-12-09");
+    expect(validateSubmission({ ...sample, visitDate: "2027-12-09" }, today).ok).toBe(true);
+  });
+  it("денят е по желание", () => {
+    const r = validateSubmission(sample, today);
+    expect(r.ok && r.value.visitDate).toBeUndefined();
+  });
+  it("минал ден, ден след година, несъществуващ ден или друг формат: грешка по полето", () => {
+    for (const v of ["2026-12-08", "2028-01-01", "2026-02-30", "09.12.2026", "2026-12-9", "2026-12-09T10:00"]) {
+      const r = validateSubmission({ ...sample, visitDate: v }, today);
+      expect(r.ok ? null : r.fields.visitDate, v).toBe("invalid");
+    }
+  });
+  it("без продукт: грешка, нищо не се записва", () => {
+    const r = validateSubmission({ ...sample, products: [] }, today);
+    expect(r.ok ? null : r.fields.products).toBe("required");
+  });
+  it("денят се чете само за sample_check", () => {
+    const r = validateSubmission({ ...base, visitDate: "2026-12-10" }, today);
+    expect(r.ok && "visitDate" in r.value).toBe(false);
+  });
+  it("софийският ден: в 23:30 UTC на 9-ти в София вече е 10-ти", () => {
+    const late = new Date("2026-12-09T23:30:00Z");
+    expect(validateSubmission({ ...sample, visitDate: "2026-12-09" }, late).ok).toBe(false);
+    expect(validateSubmission({ ...sample, visitDate: "2026-12-10" }, late).ok).toBe(true);
+  });
+});
+
 describe("телефонът в един вид", () => {
   it.each([
     ["0885 28 10 01", "+359885281001"],

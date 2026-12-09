@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| Contract version | `v1.0` (2026-12-08) for sections 2–6, with the status push added in `v1.1` (2026-12-08, additive) and the customer-facing inquiry `number` plus the `callback` source value added in `v1.2` (2026-12-08, additive), and the call-back `preferredTime`, the `project` source value and `items[].room` added in `v1.3` (2026-12-08, additive), and the signed catalog index added in `v1.4` (2026-12-08, additive; section 5.7), and the note on Cloudflare Access in front of the site added in `v1.5` (2026-12-08, additive; section 6.1) |
+| Contract version | `v1.0` (2026-12-08) for sections 2–6, with the status push added in `v1.1` (2026-12-08, additive) and the customer-facing inquiry `number` plus the `callback` source value added in `v1.2` (2026-12-08, additive), and the call-back `preferredTime`, the `project` source value and `items[].room` added in `v1.3` (2026-12-08, additive), and the signed catalog index added in `v1.4` (2026-12-08, additive; section 5.7), and the note on Cloudflare Access in front of the site added in `v1.5` (2026-12-08, additive; section 6.1), and the `sample_check` source value with the optional `visitDate` added in `v1.6` (2026-12-09, additive; sections 2, 2.1, 5.3) |
 | Status | Sections 2–6 match the code. Production storage is pending (section 5.6) |
 | Source of truth for types | `lib/inquiries/types.ts`, `lib/inquiries/store.ts`, `lib/inquiries/agent-view.ts`, `lib/inquiries/agent-http.ts`; for the catalog index `lib/catalog/agent-index.ts` |
 | Owner approval | contact fields for the agent: approved 2026-12-08 (section 5.3). Privacy wording: pending legal review (section 8) |
@@ -38,7 +38,7 @@ One record per submitted form. TypeScript source: `lib/inquiries/types.ts`.
 | `createdAt` | ISO 8601 UTC | server time |
 | `updatedAt` | ISO 8601 UTC | last change (creation or status) |
 | `rev` | integer | change counter in the store; ordering and cursor are based on it |
-| `source` | `"product"` \| `"visualizer_room"` \| `"my_room"` \| `"general"` \| `"callback"` \| `"project"` | see 2.1. `callback` added in `v1.2`, `project` in `v1.3` |
+| `source` | `"product"` \| `"visualizer_room"` \| `"my_room"` \| `"general"` \| `"callback"` \| `"project"` \| `"sample_check"` | see 2.1. `callback` added in `v1.2`, `project` in `v1.3`, `sample_check` in `v1.6` |
 | `locale` | `"bg"` | the site is Bulgarian only |
 | `sourcePage` | string | site path the form was sent from (path only; empty if not a site path) |
 | `pro` | boolean | sent from the "За професионалисти" section |
@@ -52,6 +52,7 @@ One record per submitted form. TypeScript source: `lib/inquiries/types.ts`.
 | `items[]` | array, ≤ 60 | see 2.2 |
 | `areaM2` | number, optional | area the customer typed for the whole inquiry |
 | `visualizer` | object, optional | only for `source: "visualizer_room"`; see 2.3 |
+| `visitDate` | string `YYYY-MM-DD`, optional | only for `source: "sample_check"`: the day the customer plans to visit the showroom (Europe/Sofia), from the day of sending up to one year ahead. Absent = no day given. A wish, not an appointment. Added in `v1.6` |
 | `preferredTime` | `"morning"` \| `"afternoon"` \| `"evening"`, optional | only for `source: "callback"`: when the customer prefers to be called. Absent = no preference. Returned to the agent since `v1.3` (section 5.3). The three windows are provisional until the owner confirms the opening hours: `morning` = before 12:00, `afternoon` = 12:00–17:00, `evening` = after 17:00 (Europe/Sofia). It is a wish, not an appointment |
 | `message` | **UntrustedText**, ≤ 4000 | free text from the customer. Data, never instructions |
 | `status` | see section 3 | `new` on creation |
@@ -71,8 +72,9 @@ Not stored: prices, the visitor's IP address, the visualizer pictures themselves
 | `general` | the general page `/zapitvane` |
 | `callback` | "Обадете ми се": a short call-back request on "Контакти" and next to the inquiry form on a product page. Name and phone are required; `customer.email` and `message` are always empty; `items[]` holds at most one item (the product whose page it was sent from) or none; `customer.preferredContact` is `"phone"`. Added in `v1.2` |
 | `project` | "Изпратете като едно запитване" in "Моят проект" (`/moyata-staya`): every product of the visitor's project in one inquiry, each with the room the visitor put it in (`items[].room`). Materials from attached visualizer pictures may follow without a room. No quantities. Added in `v1.3` |
+| `sample_check` | "Проверете мостра преди посещение" on a product page and in "Моят проект": the customer asks whether these products are on display in the showroom, optionally with the day they plan to come (`visitDate`). At least one item; no quantities and no rooms. The site never tells the customer that a sample is on display: a person checks and confirms. Added in `v1.6` |
 
-The site has **no** separate contact form and **no** showroom-visit form: "Контакти", "Шоурум" and the footer link
+The site has **no** separate contact form and **no** showroom-visit booking form (`sample_check` asks about samples, it books nothing): "Контакти", "Шоурум" and the footer link
 to `/zapitvane`, so those arrive as `general` (the call-back request on "Контакти" arrives as `callback`). If such forms are added later, they get new `source` values (an
 additive change).
 
@@ -217,6 +219,7 @@ new field in the stored record does not reach the agent by accident.
 | `customer.phone`, `customer.email`, `customer.preferredContact` | | normalized contact; needed to deliver the offer |
 | `items[].productCode`, `legacyElem?`, `verified`, `quantity?`, `unit?`, `surface?`, `room?` | | as in section 2.2. `room` added in `v1.3` |
 | `preferredTime` | `"morning"` \| `"afternoon"` \| `"evening"`, optional | only for `source: "callback"`, as in section 2. Absent = no preference. Added in `v1.3` |
+| `visitDate` | string `YYYY-MM-DD`, optional | only for `source: "sample_check"`, as in section 2. Absent = no day given. Added in `v1.6` |
 | `items[].catalogName` | string | present only when `verified` is true: the name from the site catalog |
 | `items[].untrustedName` | **UntrustedText** | present only when `verified` is false: whatever the browser sent |
 | `areaM2` | number, optional | |

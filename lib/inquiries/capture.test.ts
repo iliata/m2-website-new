@@ -3,6 +3,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { captureInquiry, type CaptureDeps, type ProductResolver } from "./capture";
+import { toAgentInquiry } from "./agent-view";
+import { customerCopy } from "./customer-copy";
 import { createLocalInquiryStore } from "./local-store";
 import { createMemoryRateLimiter } from "./rate-limit";
 
@@ -385,5 +387,74 @@ describe("„Обадете ми се“: кратката заявка за о�
     const r = await captureInquiry({ ...bodies.product, preferredTime: "morning" }, ctx, deps);
     if (r.kind !== "created") throw new Error(r.kind);
     expect(r.inquiry.preferredTime).toBeUndefined();
+  });
+});
+
+describe("„Проверете мостра преди посещение“: sample_check", () => {
+  const sample = {
+    source: "sample_check",
+    ...contact,
+    visitDate: "2026-12-12",
+    products: [
+      { name: "име от браузъра", code: "TEST-FLOOR-001", href: "/podove/laminat/test" },
+      { name: "запазен в проекта", variantId: "item-900003", room: "hol" },
+    ],
+    page: "/moyata-staya",
+    website: "",
+  };
+
+  it("прави едно запитване със свой номер, кодовете от каталога и деня на посещението", async () => {
+    const { deps, count } = setup();
+    const r = await captureInquiry(sample, ctx, deps);
+    if (r.kind !== "created") throw new Error(r.kind);
+    expect(r.inquiry).toMatchObject({
+      source: "sample_check",
+      number: "Z-2026-000001",
+      visitDate: "2026-12-12",
+      sourcePage: "/moyata-staya",
+      items: [
+        { productCode: "TEST-FLOOR-001", name: "Тестов ламинат Дъб", verified: true },
+        { productCode: "TEST-DOOR-003", name: "Тестова врата", verified: true },
+      ],
+    });
+    // стаята се пази само за „Моят проект“; тук не
+    expect(r.inquiry.items.every((i) => i.room === undefined)).toBe(true);
+    expect(await count()).toBe(1);
+    // агентът получава деня като ново поле по желание (договор v1.6)
+    expect(toAgentInquiry(r.inquiry)).toMatchObject({ source: "sample_check", visitDate: "2026-12-12", items: [{ productCode: "TEST-FLOOR-001" }, { productCode: "TEST-DOOR-003" }] });
+  });
+
+  it("без ден: полето липсва и в записа, и при агента", async () => {
+    const { deps } = setup();
+    const { visitDate: _drop, ...noDay } = sample;
+    const r = await captureInquiry(noDay, ctx, deps);
+    if (r.kind !== "created") throw new Error(r.kind);
+    expect("visitDate" in r.inquiry).toBe(false);
+    expect("visitDate" in toAgentInquiry(r.inquiry)).toBe(false);
+  });
+
+  it("същите продукти за друг ден са ново питане; за същия ден е същото", async () => {
+    const { deps, count } = setup();
+    await captureInquiry(sample, ctx, deps);
+    expect((await captureInquiry(sample, ctx, deps)).kind).toBe("duplicate");
+    expect((await captureInquiry({ ...sample, visitDate: "2026-12-13" }, ctx, deps)).kind).toBe("created");
+    expect(await count()).toBe(2);
+  });
+
+  it("минал ден или без продукт: отказ без запис", async () => {
+    const { deps, count } = setup();
+    expect(await captureInquiry({ ...sample, visitDate: "2026-12-01" }, ctx, deps)).toMatchObject({ kind: "invalid", fields: { visitDate: "invalid" } });
+    expect(await captureInquiry({ ...sample, products: [] }, ctx, deps)).toMatchObject({ kind: "invalid", fields: { products: "required" } });
+    expect(await count()).toBe(0);
+  });
+
+  it("копието до клиента казва, че ще проверим, а не че мострата е там", async () => {
+    const { deps } = setup();
+    const r = await captureInquiry(sample, ctx, deps);
+    if (r.kind !== "created") throw new Error(r.kind);
+    const copy = customerCopy(r.inquiry, { name: "Шоурум", address: "адрес", phone: "телефон", email: null });
+    expect(copy.text).toContain("Ще проверим и ще Ви потвърдим.");
+    expect(copy.text).toContain("Кога мислите да дойдете: 12.12.2026");
+    expect(copy.text).not.toMatch(/изложен[аи]? е|има я в шоурума|е в шоурума/);
   });
 });

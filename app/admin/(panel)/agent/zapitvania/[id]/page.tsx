@@ -114,6 +114,12 @@ export default async function SiteInquiryPage({ params }: { params: Promise<{ id
                 <dd data-callback-time>{inq.preferredTime ? siteCallbackTimeLabel[inq.preferredTime] : d.callbackAnyTime}</dd>
               </>
             )}
+            {inq.source === "sample_check" && (
+              <>
+                <dt>{d.visitDate}</dt>
+                <dd data-visit-date>{inq.visitDate ? inq.visitDate.split("-").reverse().join(".") : d.visitAnyDay}</dd>
+              </>
+            )}
             <dt>{d.source}</dt>
             <dd>
               {siteSourceLabel[inq.source]}
@@ -126,6 +132,7 @@ export default async function SiteInquiryPage({ params }: { params: Promise<{ id
             <dd className="ad-code">{inq.number}</dd>
           </dl>
           <p className="ad-hint">{d.numberNote}</p>
+          {inq.source === "sample_check" && <p className="ad-hint" data-sample-note>{d.sampleNote}</p>}
 
           <h3 className="ad-h3" id="sh-message">{d.message}</h3>
           <p className="ad-hint">{d.messageNote}</p>

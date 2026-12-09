@@ -36,6 +36,8 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const num = (n: number) => String(n).replace(".", ",");
 /** едно име на ред: без нови редове и излишни интервали */
 const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
+/** ГГГГ-ММ-ДД като „12.01.2027“ */
+const showDay = (iso: string) => iso.split("-").reverse().join(".");
 
 function itemLine(item: InquiryItem): string {
   const name = oneLine(item.name);
@@ -55,6 +57,10 @@ export function customerCopy(inquiry: Inquiry, showroom: CopyShowroom): Customer
   if (inquiry.source === "callback") {
     facts.push(t.callback);
     if (inquiry.preferredTime) facts.push(`${t.callbackTime} ${t.callbackTimeLabel[inquiry.preferredTime]}`);
+  }
+  if (inquiry.source === "sample_check") {
+    facts.push(t.sampleCheck);
+    if (inquiry.visitDate) facts.push(`${t.visitDate} ${showDay(inquiry.visitDate)}`);
   }
   if (inquiry.areaM2 !== undefined) facts.push(`${t.area} ${num(inquiry.areaM2)} м²`);
   if (inquiry.visualizer) facts.push(`${t.room} ${oneLine(inquiry.visualizer.roomType.label)}`);

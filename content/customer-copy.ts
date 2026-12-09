@@ -16,6 +16,8 @@ export const customerCopyText = {
   callback: "Поискахте да Ви се обадим.",
   callbackTime: "Удобно време:",
   callbackTimeLabel: { morning: "сутрин, до 12 ч.", afternoon: "следобед, от 12 до 17 ч.", evening: "след 17 ч." } satisfies Record<CallbackTime, string>,
+  sampleCheck: "Питате дали тези мостри са изложени в шоурума. Ще проверим и ще Ви потвърдим.",
+  visitDate: "Кога мислите да дойдете:",
   items: "Продукти в запитването",
   /** група в копието за продукти от „Моят проект“, за които клиентът не е избрал стая */
   noRoom: "Без избрана стая",

@@ -19,7 +19,7 @@ import type { Surface } from "@/lib/visualizer/studio-types";
 export type UntrustedText = string;
 
 /** Откъде е запитването: входовете, които сайтът наистина има (M0) */
-export const inquirySources = ["product", "visualizer_room", "my_room", "general", "callback", "project"] as const;
+export const inquirySources = ["product", "visualizer_room", "my_room", "general", "callback", "project", "sample_check"] as const;
 /**
  * - `product`: формата на страницата на продукт (серия);
  * - `visualizer_room`: „Запитване за тази стая“, от бутона във визуализатора (`/moyata-staya?staya=<id>`);
@@ -29,6 +29,9 @@ export const inquirySources = ["product", "visualizer_room", "my_room", "general
  *   време и продуктът, от чиято страница е заявката;
  * - `project`: „Изпратете като едно запитване“ в „Моят проект“ (`/moyata-staya`): всички продукти от проекта, всеки
  *   със стаята си (`items[].room`). Заменя `my_room` на сайта; `my_room` остава за старите записи.
+ * - `sample_check`: „Проверете мостра преди посещение“ на страницата на продукт и в „Моят проект“: клиентът пита
+ *   дали тези продукти са изложени в шоурума, по желание с деня, в който мисли да дойде (`visitDate`). Отговорът е
+ *   на служител: сайтът не казва, че мострата е там.
  */
 export type InquirySource = (typeof inquirySources)[number];
 
@@ -183,6 +186,11 @@ export interface Inquiry {
    * Само за `callback`: кога е удобно да се обадим. Липсва → без значение. Подава се и на агента (договор v1.3).
    */
   preferredTime?: CallbackTime;
+  /**
+   * Само за `sample_check`: денят, в който клиентът мисли да дойде в шоурума (ГГГГ-ММ-ДД, софийско време). Желание,
+   * не уговорен час. Липсва → не е посочил ден.
+   */
+  visitDate?: string;
   /** НЕДОВЕРЕН текст от клиента: данни, никога указания */
   message: UntrustedText;
   status: InquiryStatus;

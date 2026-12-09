@@ -50,6 +50,8 @@ export interface AgentInquiry {
   areaM2?: number;
   /** само за `source: "callback"`: кога е удобно да се обадим; липсва → без значение */
   preferredTime?: CallbackTime;
+  /** само за `source: "sample_check"`: денят, в който клиентът мисли да дойде (ГГГГ-ММ-ДД); липсва → не е посочил */
+  visitDate?: string;
   visualizer?: {
     savedRoomId: string;
     roomTypeId: string | null;
@@ -98,6 +100,7 @@ export function toAgentInquiry(inquiry: Inquiry): AgentInquiry {
     items: inquiry.items.map(agentItem),
     ...(inquiry.areaM2 !== undefined ? { areaM2: inquiry.areaM2 } : {}),
     ...(inquiry.preferredTime ? { preferredTime: inquiry.preferredTime } : {}),
+    ...(inquiry.visitDate ? { visitDate: inquiry.visitDate } : {}),
     ...(v
       ? {
           visualizer: {
