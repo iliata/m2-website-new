@@ -70,7 +70,7 @@ async function main() {
         extraHTTPHeaders: { "x-forwarded-for": `${run}.${10 + index}` },
       });
       const page = await context.newPage();
-      const form = page.locator("form[data-bar-hide]:not([data-callback-form])").filter({ has: page.locator('input[name="consent"]') });
+      const form = page.locator("form[data-bar-hide]:not([data-callback-form]):not([data-sample-form])").filter({ has: page.locator('input[name="consent"]') });
       const alert = form.locator('[role="alert"]');
       const noOverflow = async () => ((await page.evaluate("document.documentElement.scrollWidth")) as number) <= width;
       const shot = (name: string) => form.screenshot({ path: path.join(shots, `${tag}-${name}.png`) });
@@ -326,7 +326,7 @@ async function main() {
       await page.waitForURL(/\/moyata-staya\?staya=/, { timeout: 30_000 });
       await page.waitForLoadState("networkidle");
       const savedId = new URL(page.url()).searchParams.get("staya");
-      const form = page.locator("form[data-bar-hide]:not([data-callback-form])").filter({ has: page.locator('input[name="consent"]') });
+      const form = page.locator("form[data-bar-hide]:not([data-callback-form]):not([data-sample-form])").filter({ has: page.locator('input[name="consent"]') });
       await form.scrollIntoViewIfNeeded();
       await form.locator('input[name="phone"]').fill("0885 000 004");
       await form.locator('input[name="consent"]').check();
@@ -343,12 +343,99 @@ async function main() {
       await context.close();
     }
 
+    /* ── „Проверете мостра преди посещение“ (продукт и „Моят проект“) и страницата на шоурума, на 1440 и на 390 px ── */
+    for (const [index, width] of [1440, 390].entries()) {
+      const tag = `${width}`;
+      const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 900 }, isMobile: width === 390, hasTouch: width === 390, extraHTTPHeaders: { "x-forwarded-for": `${run}.${30 + index}` } });
+      const page = await context.newPage();
+      const noOverflow = async () => ((await page.evaluate("document.documentElement.scrollWidth")) as number) <= width;
+      // ден след три дни: винаги „от днес нататък“ и по софийско време
+      const day = new Date(Date.now() + 3 * 86_400_000).toISOString().slice(0, 10);
+      // без ключовете за поща формата е „Демо“: номерът се показва в нея; с ключовете е „прието“ с текста „ще Ви потвърдим“
+      const sampleDone = async (label: string, box: import("playwright").Locator) => {
+        const numberEl = box.locator("[data-inquiry-number]").first();
+        await numberEl.waitFor({ timeout: 30_000 });
+        const text = await box.innerText();
+        const number = ((await numberEl.textContent().catch(() => null)) ?? "").trim();
+        const live = (await box.locator("[data-sample-done]").count()) > 0;
+        shown.push(number);
+        check(`${tag} мостра (${label}): след изпращане се вижда номерът (${number || "няма"})${live ? " и „ще Ви потвърдим“" : " (Демо)"}, без да казва, че мострата е там`, numberPattern.test(number) && number === records().at(-1)?.number && (!live || text.includes("ще Ви потвърдим")) && !/изложена е|е в шоурума|има я/i.test(text));
+      };
+
+      // продукт
+      await page.goto(`${base}${productPath}`, { waitUntil: "networkidle" });
+      const box = page.locator("[data-sample-check]");
+      const sf = box.locator("form[data-sample-form]");
+      await box.scrollIntoViewIfNeeded();
+      check(`${tag} мостра (продукт): блокът е затворен в началото`, (await box.count()) === 1 && !(await sf.isVisible()));
+      await box.locator("summary").click();
+      await sf.waitFor();
+      check(`${tag} мостра (продукт): пита за деня на посещението, не за квадратура`, (await sf.locator('input[name="visitDate"][type="date"]').count()) === 1 && (await sf.locator('input[name="area"]').count()) === 0);
+      let before = records().length;
+      await sf.locator('button[type="submit"]').click();
+      await sf.locator('[role="alert"]').waitFor();
+      check(`${tag} мостра (продукт): празна форма → съобщение, без запис`, (await sf.locator('[role="alert"]').innerText()).includes("телефон или имейл") && records().length === before);
+      await sf.locator('input[name="name"]').fill("Тест Мостра");
+      await sf.locator('input[name="email"]').fill("mostra@primer.test");
+      await sf.locator('input[name="visitDate"]').fill(day);
+      await sf.locator('input[name="consent"]').check();
+      check(`${tag} мостра (продукт): страницата не е по-широка от екрана`, await noOverflow());
+      await box.screenshot({ path: path.join(shots, `${tag}-sample-product-1-filled.png`) });
+      await sf.locator('button[type="submit"]').click();
+      await sampleDone("продукт", box);
+      const fromProduct = records().at(-1);
+      check(
+        `${tag} мостра (продукт): един запис, източник sample_check, кодът от каталога (${floor.code}) и денят ${day}`,
+        records().length === before + 1 && fromProduct?.source === "sample_check" && fromProduct.items.length === 1 && fromProduct.items[0].productCode === floor.code && fromProduct.items[0].verified && fromProduct.visitDate === day && fromProduct.areaM2 === undefined,
+      );
+      await box.screenshot({ path: path.join(shots, `${tag}-sample-product-2-done.png`) });
+
+      // „Моят проект“
+      await page.goto(`${base}/moyata-staya`, { waitUntil: "domcontentloaded" });
+      await page.evaluate((value) => window.localStorage.setItem("m2-moyata-staya", value), JSON.stringify({ products: [{ variantId: wall.id, name: wall.name, href: seriesHref(walls[0], tree, wall), price: "не се праща" }], pictures: [] }));
+      await page.goto(`${base}/moyata-staya`, { waitUntil: "networkidle" });
+      const pbox = page.locator("[data-sample-check]");
+      const pf = pbox.locator("form[data-sample-form]");
+      await pbox.scrollIntoViewIfNeeded();
+      await pbox.locator("summary").click();
+      await pf.waitFor();
+      await pf.locator('input[name="phone"]').fill("0885 000 008");
+      await pf.locator('input[name="consent"]').check();
+      check(`${tag} мостра (проект): страницата не е по-широка от екрана`, await noOverflow());
+      before = records().length;
+      await pf.locator('button[type="submit"]').click();
+      await sampleDone("проект", pbox);
+      const fromProject = records().at(-1);
+      check(
+        `${tag} мостра (проект): един запис, източник sample_check, запазеният продукт е намерен по id (${wall.code}), без ден`,
+        records().length === before + 1 && fromProject?.source === "sample_check" && fromProject.items.some((i) => i.productCode === wall.code && i.verified) && fromProject.visitDate === undefined && fromProject.sourcePage === "/moyata-staya",
+      );
+      await pbox.screenshot({ path: path.join(shots, `${tag}-sample-project-done.png`) });
+
+      // страницата на шоурума: адрес и карта, часове, статус, телефон, имейл; „Как да ни намерите“ е скрито, докато е празно
+      await page.goto(`${base}/shourum`, { waitUntil: "networkidle" });
+      await page.waitForFunction(`(document.querySelector(".sr-status")?.textContent ?? "").trim().length > 2`, null, { timeout: 15_000 });
+      const card = page.locator(".sr-card");
+      check(`${tag} шоурум: страницата не е по-широка от екрана`, await noOverflow());
+      check(
+        `${tag} шоурум: адрес с връзка към картата, седмичен график, надпис „отворено/затворено“, телефон и имейл`,
+        (await card.locator("a.sr-address[href^='https://']").count()) === 1 &&
+          (await card.locator(".sr-hours > div").count()) >= 2 &&
+          /Отворено сега|Сега е затворено/.test(await card.locator(".sr-status").innerText()) &&
+          (await card.locator("a.sr-phone[href^='tel:']").count()) === 1 &&
+          (await card.locator("a.sr-mail[href^='mailto:']").count()) === 1,
+      );
+      check(`${tag} шоурум: „Как да ни намерите“ не се показва, докато нищо не е потвърдено`, (await page.locator("[data-visit]").count()) === 0);
+      await page.screenshot({ path: path.join(shots, `${tag}-showroom.png`) });
+      await context.close();
+    }
+
     /* ── ограничението по адрес: след 10 заявки формата казва да се опита пак ── */
     const limited = await browser.newContext({ viewport: { width: 390, height: 844 }, extraHTTPHeaders: { "x-forwarded-for": `${run}.99` } });
     const page = await limited.newPage();
     for (let i = 0; i < 10; i++) await limited.request.post(`${base}/api/zapitvane`, { data: { source: "general", website: "x" } });
     await page.goto(`${base}/zapitvane`, { waitUntil: "networkidle" });
-    const form = page.locator("form[data-bar-hide]:not([data-callback-form])").filter({ has: page.locator('input[name="consent"]') });
+    const form = page.locator("form[data-bar-hide]:not([data-callback-form]):not([data-sample-form])").filter({ has: page.locator('input[name="consent"]') });
     await form.locator('input[name="phone"]').fill("0885 000 003");
     await form.locator('input[name="consent"]').check();
     const before = records().length;
@@ -358,7 +445,7 @@ async function main() {
     await form.screenshot({ path: path.join(shots, "390-rate-limited.png") });
     await limited.close();
 
-    check(`номерата на екрана са различни за всяко запитване (${shown.length})`, shown.length === 12 && new Set(shown).size === shown.length);
+    check(`номерата на екрана са различни за всяко запитване (${shown.length})`, shown.length === 16 && new Set(shown).size === shown.length);
     const numbers = records().map((r) => r.number);
     check("всеки запис има номер и няма два еднакви", numbers.every((n) => numberPattern.test(n)) && new Set(numbers).size === numbers.length);
     const raw = JSON.stringify(records());

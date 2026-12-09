@@ -4,6 +4,7 @@
  */
 import { CallbackForm } from "@/components/CallbackForm";
 import { InquiryFields } from "@/components/InquiryFields";
+import { SampleCheck } from "@/components/SampleCheck";
 import { callbackText } from "@/content/inquiry";
 import { inquiryText } from "@/content/my-room";
 
@@ -26,6 +27,7 @@ export function InquiryForm({ productName, code, href, live, pro, askArea = true
               <CallbackForm product={{ name: productName, code, href }} pro={pro} />
             </div>
           </details>
+          <SampleCheck products={[{ name: productName, code, href }]} live={live} pro={pro} />
         </div>
         <div className="flex-[2_1_var(--m2-basis-480)]">
           <InquiryFields source="product" products={[{ name: productName, code, href }]} live={live} pro={pro} askArea={askArea} />

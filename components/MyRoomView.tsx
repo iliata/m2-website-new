@@ -8,6 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HeartIcon } from "@/components/icons";
 import { InquiryFields } from "@/components/InquiryFields";
+import { SampleCheck } from "@/components/SampleCheck";
 import { inquiryText, myRoomText as t } from "@/content/my-room";
 import { myRoomSteps } from "@/content/pages";
 import { rooms, type RoomId } from "@/content/rooms";
@@ -202,6 +203,7 @@ export function MyRoomView({ live, projectId, attachPreview = false }: { live: b
           <div className="flex flex-[1_1_var(--m2-basis-260)] flex-col gap-3">
             <h2 id="ms-inquiry" className="h2">{project ? t.sendRoom : t.sendAll}</h2>
             <p className="text-fg-secondary">{inquiryText.lead}</p>
+            {!project && <SampleCheck key="sample" products={formProducts} live={live} />}
           </div>
           <div className="flex-[2_1_var(--m2-basis-480)]">
             <InquiryFields key={project?.id ?? "all"} source={project ? "visualizer_room" : "project"} room={project ? { savedRoomId: project.id, roomId: project.roomId, roomLabel: project.room } : undefined} products={formProducts} live={live} pictures={inquiryPictures.map((p) => p.src)} attachByDefault={!!project && attachPreview} />

@@ -3,7 +3,7 @@
  * Полетата на запитването и изпращането към /api/zapitvane (Фаза 4, решение 9).
  * Ползва се от страницата на продукта и от „Моята стая“. Без ключовете (docs/ACCOUNTS.md) е „Демо“.
  */
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { InquiryReceipt } from "@/components/InquiryReceipt";
 import { inquiryConsent, inquiryFieldErrors, inquiryStates } from "@/content/inquiry";
 import { inquiryText as t, MAX_INQUIRY_PICTURES } from "@/content/my-room";
@@ -24,7 +24,7 @@ export interface FormProduct {
 }
 
 /** Откъде е запитването: стойностите от lib/inquiries/types.ts (`InquirySource`) */
-export type FormSource = "product" | "visualizer_room" | "my_room" | "general" | "project";
+export type FormSource = "product" | "visualizer_room" | "my_room" | "general" | "project" | "sample_check";
 
 /** Препратката към стаята от визуализатора (стаята стои в браузъра на посетителя) */
 export interface FormRoom {
@@ -40,6 +40,12 @@ type State = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; number?: s
 /** Ключът срещу повторно изпращане: един за формата, същият при втори опит */
 const newKey = () =>
   typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `k-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}${Math.random().toString(36).slice(2, 12)}`;
+
+/** днешният ден в браузъра (ГГГГ-ММ-ДД) за най-ранната дата в календара; сървърът проверява по софийско време */
+const todayIso = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
 
 const fieldMessages = (fields: Record<string, string>): FieldMessages =>
   Object.fromEntries(Object.entries(fields).flatMap(([field, code]) => (inquiryFieldErrors[`${field}.${code}`] ? [[field, inquiryFieldErrors[`${field}.${code}`]]] : [])));
@@ -66,6 +72,14 @@ export function InquiryFields({
   /** „Квадратура, м²“ само за продукти на квадратен метър (soldByArea в lib/catalog/presentation.ts) */
   askArea?: boolean;
 }) {
+  // „Проверете мостра преди посещение“: вместо квадратурата се пита за деня на посещението
+  const sample = source === "sample_check";
+  const showArea = askArea && !sample;
+  // най-ранният ден в календара се смята в браузъра: страницата е готова отпреди (статична) и денят ѝ е стар
+  const [minDay, setMinDay] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    if (sample) setMinDay(todayIso());
+  }, [sample]);
   const [state, setState] = useState<State>({ kind: "idle" });
   const email = pro ? site.inquiryEmail.pro : site.inquiryEmail.default;
   const attachments = pictures.slice(0, MAX_INQUIRY_PICTURES);
@@ -99,7 +113,8 @@ export function InquiryFields({
           name: get("name"),
           phone: get("phone"),
           email: get("email"),
-          area: get("area"),
+          area: showArea ? get("area") : "",
+          ...(sample ? { visitDate: get("visitDate") } : {}),
           message: get("message"),
           // името на стаята е само за показване: към сървъра отива id-то ѝ
           products: products.map(({ name, code, href, variantId, surface, room }) => ({ name, code, href, variantId, surface, room })),
@@ -124,17 +139,18 @@ export function InquiryFields({
     }
   }
 
+  const sent = sample ? t.sample.sent : t.sent;
   if (state.kind === "sent")
     return (
-      <div role="status" className="flex flex-col gap-2">
-        <p className="text-card font-medium">{t.sent.title}</p>
+      <div role="status" className="flex flex-col gap-2" data-sample-done={sample || undefined}>
+        <p className="text-card font-medium">{sent.title}</p>
         <InquiryReceipt number={state.number} />
-        <p className="text-fg-secondary">{t.sent.text}</p>
+        <p className="text-fg-secondary">{sent.text}</p>
       </div>
     );
 
   return (
-    <form className="grid grid-cols-2 gap-4 max-sm:grid-cols-1" onSubmit={submit} noValidate data-bar-hide>
+    <form className="grid grid-cols-2 gap-4 max-sm:grid-cols-1" onSubmit={submit} noValidate data-bar-hide data-sample-form={sample || undefined}>
       {/* скритото поле срещу роботи (преглед В8); името съвпада с HONEYPOT в lib/inquiry.ts */}
       <div aria-hidden="true" className="sr-only">
         <label>
@@ -177,12 +193,20 @@ export function InquiryFields({
         <input className="field" name="phone" type="tel" autoComplete="tel" {...invalid("phone")} />
         {fieldError("phone")}
       </label>
-      <label className={`flex flex-col gap-1.5 text-chip${askArea ? "" : " col-span-full"}`}>
+      <label className={`flex flex-col gap-1.5 text-chip${showArea || sample ? "" : " col-span-full"}`}>
         {t.email}
         <input className="field" name="email" type="email" autoComplete="email" {...invalid("email")} />
         {fieldError("email")}
       </label>
-      {askArea && (
+      {sample && (
+        <label className="flex flex-col gap-1.5 text-chip">
+          {t.sample.visitDate}
+          <input className="field" name="visitDate" type="date" min={minDay} aria-describedby={errors.visitDate ? `${uid}-visitDate` : `${uid}-visit-hint`} {...(errors.visitDate ? { "aria-invalid": true } : {})} />
+          <span id={`${uid}-visit-hint`} className="text-small text-fg-secondary">{t.sample.visitDateHint}</span>
+          {fieldError("visitDate")}
+        </label>
+      )}
+      {showArea && (
         <label className="flex flex-col gap-1.5 text-chip">
           {t.area}
           <input className="field" name="area" inputMode="decimal" {...invalid("area")} />
@@ -220,6 +244,9 @@ export function InquiryFields({
         {fieldError("consent")}
       </div>
       <p className="col-span-full text-small text-fg-secondary">{t.contactHint}</p>
+      {errors.products && (
+        <p id={`${uid}-products`} className="col-span-full text-small font-medium text-wine">{errors.products}</p>
+      )}
       {(state.kind === "error" || state.kind === "demo") && (
         <p role="alert" className="col-span-full text-chip font-medium text-wine">
           {state.kind === "demo" ? (
@@ -242,7 +269,7 @@ export function InquiryFields({
         </div>
       )}
       <button type="submit" className="btn btn-p col-span-full justify-self-start max-sm:w-full" disabled={state.kind === "sending"}>
-        {state.kind === "sending" ? t.sending : t.submit}
+        {state.kind === "sending" ? t.sending : sample ? (products.length > 1 ? t.sample.submitMany : t.sample.submit) : t.submit}
       </button>
     </form>
   );
