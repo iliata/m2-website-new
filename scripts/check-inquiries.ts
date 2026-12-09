@@ -11,6 +11,10 @@
  *
  * Данните са измислени (име „Тест…“, телефон 0885 000 00x, имейл …@primer.test); продуктите се четат от каталога.
  * Нищо не излиза навън: без ключовете формата е „Демо“.
+ *
+ * Имейлите (DECISIONS.md № 36–38): сървърът и проверката четат същите MAIL_OUTBOX_DIR, MAIL_LOG_FILE и MAIL_ALLOWLIST
+ * (launch.json → m2-dev-inquiries). За всяко запитване от това пускане: писмо до екипа и копие до клиента (ако е
+ * оставил имейл), всяко веднъж, в местната пощенска кутия, само до адреса за проби и без цени.
  */
 import "./env-d";
 import fs from "node:fs";
@@ -18,9 +22,15 @@ import path from "node:path";
 import { sourceCatalog as catalog } from "../lib/catalog";
 import { CategoryTree, seriesHref } from "../lib/catalog/routes";
 import type { Inquiry } from "../lib/inquiries/types";
+import { findPriceMention } from "../lib/mail/guard";
+import type { OutboxEntry } from "../lib/mail/outbox";
+import type { MailRecord } from "../lib/mail/types";
 
 const base = process.env.BASE_URL ?? "http://localhost:3210";
 const storeFile = process.env.INQUIRY_LOCAL_STORE;
+const outboxDir = process.env.MAIL_OUTBOX_DIR;
+const mailLogFile = process.env.MAIL_LOG_FILE;
+const allow = (process.env.MAIL_ALLOWLIST ?? "").split(/[,;\s]+/).filter(Boolean)[0]?.toLowerCase();
 const shots = path.join("screenshots", "inquiries");
 /** измислен „адрес“ за това пускане, за да не се натрупва ограничението от предишното */
 const run = `10.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
@@ -47,6 +57,8 @@ function records(): Inquiry[] {
 
 async function main() {
   if (!storeFile) throw new Error("Задайте INQUIRY_LOCAL_STORE (същия файл като на сървъра).");
+  if (!outboxDir || !mailLogFile || !allow) throw new Error("Задайте MAIL_OUTBOX_DIR, MAIL_LOG_FILE и MAIL_ALLOWLIST (същите като на сървъра).");
+  const firstNew = records().length;
   fs.mkdirSync(shots, { recursive: true });
 
   const tree = new CategoryTree(await catalog.categories());
@@ -450,6 +462,8 @@ async function main() {
     check("всеки запис има номер и няма два еднакви", numbers.every((n) => numberPattern.test(n)) && new Set(numbers).size === numbers.length);
     const raw = JSON.stringify(records());
     check("в записите няма цени и картинки", !/price|не се праща|data:image/i.test(raw));
+
+    await checkMail(records().slice(firstNew));
   } finally {
     await browser.close();
   }
@@ -457,6 +471,47 @@ async function main() {
   const failed = results.filter(([, ok]) => !ok);
   console.log(`\n${results.length - failed.length} от ${results.length} проверки минаха.`);
   if (failed.length) process.exit(1);
+}
+
+/** Писмата се пращат след отговора: чакаме, докато всички редове в журнала излязат от „изпраща се“ */
+async function checkMail(made: Inquiry[]) {
+  const ids = new Set(made.map((r) => r.id));
+  const expected = made.length + made.filter((r) => r.customer.email).length;
+  const readLog = (): (MailRecord & { recipientKey?: string })[] => {
+    try {
+      return (JSON.parse(fs.readFileSync(mailLogFile!, "utf8")) as { rows: MailRecord[] }).rows.filter((r) => ids.has(r.inquiryId));
+    } catch {
+      return [];
+    }
+  };
+  let rows = readLog();
+  for (let i = 0; i < 60 && rows.filter((r) => r.status !== "pending").length < made.length * 2; i++) {
+    await new Promise((r) => setTimeout(r, 500));
+    rows = readLog();
+  }
+  const outbox: OutboxEntry[] = fs
+    .readdirSync(outboxDir!)
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => JSON.parse(fs.readFileSync(path.join(outboxDir!, f), "utf8")) as OutboxEntry)
+    .filter((e) => ids.has(e.key.split(":")[0]));
+
+  check(`имейли: в журнала по два реда на запитване (${rows.length} за ${made.length}), без „изпраща се“`, rows.length === made.length * 2 && rows.every((r) => r.status !== "pending"));
+  check(`имейли: в пощенската кутия ${outbox.length} писма, очаквани ${expected} (до екипа за всяко, копие при имейл)`, outbox.length === expected);
+  for (const inq of made) {
+    const mine = outbox.filter((e) => e.key.startsWith(`${inq.id}:`));
+    const staff = mine.filter((e) => e.key.endsWith(":staff"));
+    const copy = mine.filter((e) => e.key.endsWith(":customer"));
+    const log = rows.filter((r) => r.inquiryId === inq.id);
+    const staffTo = inq.pro ? "contract@m2-bg.com" : "office@m2-bg.com";
+    const okStaff = staff.length === 1 && staff[0].to === allow && staff[0].subject.includes(`за: ${staffTo}`) && staff[0].subject.includes(inq.number) && log.some((r) => r.kind === "staff" && r.status === "sent");
+    const okCopy = inq.customer.email
+      ? copy.length === 1 && copy[0].to === allow && copy[0].subject.includes(`за: ${inq.customer.email}`) && copy[0].replyTo?.email === "office@m2-bg.com" && !findPriceMention(copy[0].subject, copy[0].text, copy[0].html) && log.some((r) => r.kind === "customer" && r.status === "sent")
+      : copy.length === 0 && log.some((r) => r.kind === "customer" && r.status === "skipped" && r.reason === "no_email");
+    check(`имейли ${inq.number} (${inq.source}${inq.customer.email ? ", с имейл" : ", без имейл"}): до екипа веднъж, ${inq.customer.email ? "копие веднъж, без цени" : "без копие"}, само до адреса за проби`, okStaff && okCopy);
+  }
+  check("имейли: никое писмо не е тръгнало към истински адрес", outbox.every((e) => e.to === allow));
+  const copies = outbox.filter((e) => e.key.endsWith(":customer"));
+  check(`имейли: в копията няма цени, съобщения на клиента и „не се праща“ (${copies.length})`, copies.every((e) => !findPriceMention(e.subject, e.text, e.html) && !/не се праща|price/i.test(e.text + e.html)));
 }
 
 main().catch((e) => {

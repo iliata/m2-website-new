@@ -308,13 +308,15 @@ async function scenario(browser: Browser, width: number) {
   const byTail = await count(`q=${lateNumber.slice(-6)}`);
   check(`${w} номер: търсенето по поредната част също го намира`, byTail.includes("Тест Просрочен"), byTail.join(", "));
 
-  /* 5б. копието до клиента: само преглед, без цени */
+  /* 5б. имейлите и копието до клиента: без цени; запитване, записано без формата, няма ред за писма */
+  const mailBox = op.locator("[data-mail-status]");
+  check(`${w} имейли: разделът „Имейли“ е над копието и казва, че няма запис`, (await mailBox.count()) === 1 && (await mailBox.innerText()).includes("Имейли") && (await mailBox.locator("[data-mail-none]").count()) === 1);
   const copyBox = op.locator("[data-customer-copy]");
   const copyText = await copyBox.innerText();
   const copyHtml = (await copyBox.locator("iframe[data-copy-html]").getAttribute("srcdoc")) ?? "";
   check(
-    `${w} копие до клиента: преглед с номера, кода и контактите на шоурума; означено, че не се изпраща`,
-    copyText.includes("Копие до клиента") && copyText.includes("Само преглед") && copyText.includes("чака решение за доставчик на имейл") && copyText.includes(lateNumber) && copyText.includes(realCode) && copyText.includes("Какво следва") && copyText.includes("Телефон:"),
+    `${w} копие до клиента: преглед с номера, кода и контактите на шоурума; препраща към „Имейли“ за изпращането`,
+    copyText.includes("Копие до клиента") && copyText.includes("Дали и кога е изпратено") && copyText.includes(lateNumber) && copyText.includes(realCode) && copyText.includes("Какво следва") && copyText.includes("Телефон:"),
   );
   check(`${w} копие до клиента: няма цени и няма текста на клиента`, !/цена|€|лв\b|EUR|BGN/i.test(copyText + copyHtml) && !copyText.includes("__m2x") && !copyHtml.includes("__m2x"));
   check(`${w} копие до клиента: оформеното писмо е в затворена рамка без скриптове`, (await copyBox.locator("iframe[data-copy-html]").getAttribute("sandbox")) === "" && copyHtml.includes(lateNumber) && !/<script/i.test(copyHtml));
