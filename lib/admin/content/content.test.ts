@@ -133,6 +133,48 @@ describe("фирмените факти: скрит, докато не е поп
   });
 });
 
+describe("„Как да ни намерите“: предлага редакторът, публикува собственикът, скрито докато не е потвърдено", () => {
+  const visit = (over: Record<string, unknown> = {}) => ({
+    entrance: { text: "", confirmed: false },
+    parking: { text: "", confirmed: false },
+    route: { text: "", confirmed: false },
+    photos: [],
+    photosConfirmed: false,
+    ...over,
+  });
+  it("по подразбиране няма нищо за показване", async () => {
+    expect(await content.visitInfo("showroom")).toEqual({ notes: [], photos: [] });
+  });
+  it("потвърждение без текст или без снимки е грешка до полето", async () => {
+    as("u-owner");
+    const res = await save("visit:showroom", visit({ parking: { text: "", confirmed: true }, photosConfirmed: true }), "publish");
+    expect(res.status).toBe("error");
+    expect(res.errors?.["parking.text"]).toBeTruthy();
+    expect(res.errors?.photosConfirmed).toBeTruthy();
+  });
+  it("снимка без описание се отказва", async () => {
+    as("u-owner");
+    const res = await save("visit:showroom", visit({ photos: [{ src: "/img/proba.webp", alt: "" }] }), "publish");
+    expect(res.status).toBe("error");
+    expect(res.errors?.["photos.0.alt"]).toBeTruthy();
+  });
+  it("редакторът предлага, публикуването му е отказано; собственикът публикува и сайтът го показва", async () => {
+    as("u-editor");
+    const doc = visit({ parking: { text: "Проба: паркинг пред входа", confirmed: true } });
+    expect((await save("visit:showroom", doc, "publish")).status).toBe("error");
+    expect(await content.visitInfo("showroom")).toEqual({ notes: [], photos: [] });
+    expect((await denials()).some((d) => d.entityId === "facts.publish")).toBe(true);
+    expect((await save("visit:showroom", doc)).status).toBe("ok");
+    as("u-owner");
+    expect((await actions.publishDraft(idleContent, form({ kluch: "visit:showroom", versia: (await store.content.get("visit:showroom"))!.version }))).status).toBe("ok");
+    expect(await content.visitInfo("showroom")).toEqual({ notes: [{ id: "parking", text: "Проба: паркинг пред входа" }], photos: [] });
+  });
+  it("непознат обект се отказва", async () => {
+    as("u-owner");
+    expect((await save("visit:nyama", visit(), "publish")).status).toBe("error");
+  });
+});
+
 describe("работното време: изключението заменя графика и надписът на сайта го следва", () => {
   const thursdayNoon = new Date("2026-12-24T10:00:00Z"); // четвъртък, 12:00 в София
   it("публикувано изключение „затворено“ сменя надписа за този ден", async () => {

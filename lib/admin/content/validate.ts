@@ -23,6 +23,8 @@ import {
   type PostDoc,
   type RedirectDoc,
   type SeoDoc,
+  type VisitDoc,
+  type VisitNoteId,
   type Week,
 } from "@/lib/content/types";
 import type { ContentKind } from "./types";
@@ -345,6 +347,32 @@ function readLocation(raw: unknown, id: Location["id"]): Checked<Location> {
   return { doc, errors: r.errors };
 }
 
+/* ───────────────────────── Как да ни намерите ───────────────────────── */
+
+import { MAX_VISIT_PHOTOS } from "./limits";
+
+function readVisit(raw: unknown): Checked<VisitDoc> {
+  const r = new Reader();
+  const o = obj(raw);
+  const note = (id: VisitNoteId) => {
+    const s = obj(o[id]);
+    const value = r.str(s.text, `${id}.text`, 400);
+    const confirmed = r.bool(s.confirmed);
+    // потвърждава се само попълнено: празна бележка остава скрита
+    if (confirmed && !value) r.errors[`${id}.text`] = e.confirmEmpty;
+    return { text: value, confirmed: confirmed && !!value };
+  };
+  const given = arr(o.photos);
+  if (given.length > MAX_VISIT_PHOTOS) r.errors.photos = e.tooMany(MAX_VISIT_PHOTOS);
+  const photos = given.slice(0, MAX_VISIT_PHOTOS).flatMap((x, i) => {
+    const img = r.image(x, `photos.${i}`, false);
+    return img ? [img] : [];
+  });
+  const photosConfirmed = r.bool(o.photosConfirmed);
+  if (photosConfirmed && !photos.length) r.errors.photosConfirmed = e.confirmEmpty;
+  return { doc: { entrance: note("entrance"), parking: note("parking"), route: note("route"), photos, photosConfirmed: photosConfirmed && photos.length > 0 }, errors: r.errors };
+}
+
 /* ───────────────────────── Фирмени факти ───────────────────────── */
 
 function readFacts(raw: unknown): Checked<FactsDoc> {
@@ -404,6 +432,8 @@ export function readDoc(kind: ContentKind, key: string, json: string): Checked<u
       return readPost(raw, rest);
     case "location":
       return readLocation(raw, rest as Location["id"]);
+    case "visit":
+      return readVisit(raw);
     case "facts":
       return readFacts(raw);
     case "seo":

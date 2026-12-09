@@ -6,6 +6,7 @@
  */
 import { useId, useState } from "react";
 import { blockHint, blockLabel, contentAdminText as t, factLabel, pageLabel, weekDayLabel } from "@/content/admin-content";
+import { MAX_VISIT_PHOTOS } from "@/lib/admin/content/limits";
 import { FAQ_PAGES, type DateException, type FaqItem, type HomeBlocks, type PageDoc, type PageId, type PageSection } from "@/lib/content/types";
 import { AreaField, CheckField, DocForm, ImageFields, LinesField, LinkFields, ListField, PhoneList, SelectField, StringList, TextField, getAt, useDoc } from "./DocForm";
 
@@ -391,6 +392,44 @@ export function LocationEditor(p: Base<unknown>) {
       <p className="ad-hint">{t.locations.publicNote}</p>
     </DocForm>
   );
+}
+
+/* ───────────────────────── Как да ни намерите ───────────────────────── */
+
+export function VisitEditor(p: Base<unknown>) {
+  const v = t.visit;
+  return (
+    <DocForm {...p}>
+      {(["entrance", "parking", "route"] as const).map((id) => (
+        <fieldset key={id} className="ad-card ad-fieldset">
+          <legend className="ad-h3">{v.notes[id].label}</legend>
+          <p className="ad-hint">{v.notes[id].hint}</p>
+          <AreaField path={[id, "text"]} label={v.text} rows={2} max={400} />
+          <CheckField path={[id, "confirmed"]} label={v.confirmed} />
+          <VisitError field={`${id}.text`} />
+        </fieldset>
+      ))}
+      <section className="ad-card">
+        <ListField<{ src: string; alt: string }>
+          path={["photos"]}
+          legend={v.photos}
+          hint={v.photosHint}
+          addLabel={v.addPhoto}
+          blank={() => ({ src: "", alt: "" })}
+          name={(x, i) => x.alt || `${v.photo} ${i + 1}`}
+          max={MAX_VISIT_PHOTOS}
+          item={(i) => <ImageFields path={["photos", i]} />}
+        />
+        <CheckField path={["photosConfirmed"]} label={v.photosConfirmed} />
+        <VisitError field="photosConfirmed" />
+      </section>
+    </DocForm>
+  );
+}
+
+function VisitError({ field }: { field: string }) {
+  const { errors } = useDoc();
+  return errors[field] ? <p className="ad-field-error" role="alert">{errors[field]}</p> : null;
 }
 
 /* ───────────────────────── Фирмени факти ───────────────────────── */

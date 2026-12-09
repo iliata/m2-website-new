@@ -51,7 +51,7 @@ export default async function ContentPreview({ searchParams }: { searchParams: P
   else if (kind === "faq") {
     const page = one(query.stranitsa) as PageId;
     view = await pages[FAQ_PAGES.includes(page) ? page : "uslugi"]?.();
-  } else if (kind === "location") view = rest === "showroom" ? await ShowroomPage() : await ContactsPage();
+  } else if (kind === "location" || kind === "visit") view = rest === "showroom" ? await ShowroomPage() : await ContactsPage();
   else if (kind === "post") {
     const slug = (draft as PostDoc | null)?.slug ?? (await import("@/lib/content/defaults")).defaultPosts().find((p) => p.id === rest)?.slug;
     if (!slug) notFound();

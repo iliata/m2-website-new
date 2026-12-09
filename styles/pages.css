@@ -63,6 +63,20 @@
 .sr-phone { font-family: var(--m2-display); font-size: 1.2rem; font-weight: 500; font-variant-numeric: tabular-nums; width: fit-content; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size var(--px-mid) var(--px-ease-out), color var(--px-fast) ease; }
 .sr-phone:hover { color: var(--m2-wine); background-size: 100% 1.5px; }
 
+.sr-mail { width: fit-content; font-size: 0.98rem; font-weight: 500; overflow-wrap: anywhere; transition: color var(--px-fast) ease; }
+.sr-mail:hover { color: var(--m2-wine); }
+
+/* „Как да ни намерите“: само попълненото и потвърденото от собственика */
+.sr-visit { padding-top: var(--pg-gap); }
+.sr-visit-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+.sr-visit-notes div { display: grid; align-content: start; gap: 0.6rem; padding: clamp(1.2rem, 2.2vw, 1.9rem); border-radius: var(--px-radius-lg); background: var(--m2-surface); border: 1px solid var(--m2-line); }
+.sr-visit-notes dt { font-family: var(--m2-display); font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 500; letter-spacing: -0.015em; }
+.sr-visit-notes dd { color: var(--m2-fg-secondary); line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.sr-visit-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: clamp(0.8rem, 1.6vw, 1.2rem); margin-top: clamp(1rem, 2vw, 1.5rem); }
+.sr-visit-notes + .sr-visit-photos { margin-top: clamp(1rem, 2vw, 1.5rem); }
+.sr-visit-photos li { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--px-radius-lg); background: var(--m2-panel); }
+.sr-visit-photos img { object-fit: cover; }
+
 .sr-see { padding-top: var(--pg-gap); }
 .sr-steps { padding-bottom: var(--pg-gap); }
 .sr-steps ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }

@@ -163,6 +163,33 @@ export interface Location {
   exceptions: DateException[];
 }
 
+/* ───────────────────────── Как да ни намерите (към обект) ───────────────────────── */
+
+export type VisitNoteId = "entrance" | "parking" | "route";
+export const VISIT_NOTE_IDS: readonly VisitNoteId[] = ["entrance", "parking", "route"];
+
+/** Една бележка за посещението: текст и потвърждение от собственика (като фирмените факти) */
+export interface VisitNote {
+  text: string;
+  /** без потвърждение не излиза на сайта */
+  confirmed: boolean;
+}
+
+/**
+ * Практичното за посещение на обекта: как се влиза, къде се паркира, как се стига. Отделен запис от обекта
+ * (`visit:showroom`), защото го публикува само собственикът; седмичният график остава за редактора. Всичко е
+ * по желание: празно или непотвърдено не се показва.
+ */
+export interface VisitDoc {
+  entrance: VisitNote;
+  parking: VisitNote;
+  /** градски транспорт или път с кола */
+  route: VisitNote;
+  /** истински снимки от обекта, с текст за незрящи */
+  photos: ImageRef[];
+  photosConfirmed: boolean;
+}
+
 /* ───────────────────────── Фирмени факти ───────────────────────── */
 
 export type FactId = "founded" | "projects" | "showroomArea";
@@ -198,7 +225,7 @@ export interface RedirectDoc {
 
 export interface PublishedContent {
   format: 1;
-  /** по ключ на записа: "home", "page:uslugi", "faq", "post:<id>", "location:showroom", "facts", "seo:/uslugi" */
+  /** по ключ на записа: "home", "page:uslugi", "faq", "post:<id>", "location:showroom", "visit:showroom", "facts", "seo:/uslugi" */
   docs: Record<string, unknown>;
 }
 
@@ -217,6 +244,7 @@ export const keys = {
   faq: "faq",
   post: (id: string) => `post:${id}`,
   location: (id: LocationId) => `location:${id}`,
+  visit: (id: LocationId) => `visit:${id}`,
   facts: "facts",
   seo: (path: string) => `seo:${path}`,
   redirect: (from: string) => `redirect:${from}`,

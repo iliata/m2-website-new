@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Denied } from "@/components/admin/Denied";
 import { LocationEditor } from "@/components/admin/content/Editors";
@@ -68,6 +69,9 @@ export default async function LocationEditorPage({ params, searchParams }: Props
         </dl>
         <p className="ad-hint">{byException ? t.locations.previewByException : t.locations.previewByWeek}</p>
       </section>
+      <p className="ad-card">
+        <Link href={`/admin/sadarzhanie/obekti/${id}/poseshtenie`} className="ad-row-link" data-visit-link>{t.locations.visitLink}</Link>
+      </p>
       <LocationEditor recordKey={key} version={w.version} initial={w.doc} canEdit={canEdit} canPublish={canPublish} />
     </RecordFrame>
   );

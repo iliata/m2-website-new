@@ -70,6 +70,7 @@ async function gate(where: string) {
     case "legal":
       return PAGE_IDS.includes(rest as PageId) ? kind : null;
     case "location":
+    case "visit":
       return LOCATION_IDS.includes(rest as LocationId) ? kind : null;
     case "post":
       return /^[a-z0-9-]{1,40}$/i.test(rest) ? kind : null;

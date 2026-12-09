@@ -11,7 +11,8 @@ import { sections } from "@/config/sections";
 import { frontMaterials } from "@/content/front";
 import { showroomPage as t } from "@/content/pages";
 import { catalog } from "@/lib/catalog";
-import { faqFor, hoursView, mainPhone, pageContent } from "@/lib/content";
+import { faqFor, hoursView, mainPhone, pageContent, visitInfo } from "@/lib/content";
+import { visitHasContent } from "@/lib/content/visit";
 import { pageMetadata } from "@/lib/content/seo";
 import "@/styles/front.css";
 import "@/styles/pages.css";
@@ -22,8 +23,9 @@ const spaced = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, " ");
 const departments = ["floors", "walls", "doors", "bath", "outdoor"].map((id) => sections.find((s) => s.id === id)!);
 
 export default async function ShowroomPage() {
-  const [series, page, faq, { loc, rows, client }] = await Promise.all([catalog.listSeries(), pageContent("shourum"), faqFor("shourum"), hoursView("showroom")]);
+  const [series, page, faq, { loc, rows, client }, visit] = await Promise.all([catalog.listSeries(), pageContent("shourum"), faqFor("shourum"), hoursView("showroom"), visitInfo("showroom")]);
   const phone = mainPhone(loc);
+  const email = loc.emails.find((x) => x.trim())?.trim() ?? null;
   const counts = new Map<string, number>();
   for (const s of series) counts.set(s.sectionId, (counts.get(s.sectionId) ?? 0) + s.variants.length);
   const photo = frontMaterials.photos.bath;
@@ -60,9 +62,45 @@ export default async function ShowroomPage() {
               <ShowroomHours hours={rows} labels={t.status} todayLabel={t.card.today} exceptions={client} />
               <p className="sr-card-label">{t.card.phone}</p>
               <a href={phone.href} className="sr-phone">{phone.display}</a>
+              {email && (
+                <>
+                  <p className="sr-card-label">{t.card.email}</p>
+                  <a href={`mailto:${email}`} className="sr-mail">{email}</a>
+                </>
+              )}
             </div>
           </div>
         </section>
+
+        {visitHasContent(visit) && (
+          <section className="wrap sr-visit" aria-labelledby="sr-visit" data-visit>
+            <div className="fx-head">
+              <div>
+                <p className="fx-label" data-rv>{t.visit.label}</p>
+                <Lines id="sr-visit" lines={t.visit.title} />
+              </div>
+            </div>
+            {visit.notes.length > 0 && (
+              <dl className="sr-visit-notes">
+                {visit.notes.map((n, i) => (
+                  <div key={n.id} data-rv style={{ "--i": i } as React.CSSProperties}>
+                    <dt>{t.visit.notes[n.id]}</dt>
+                    <dd>{n.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {visit.photos.length > 0 && (
+              <ul className="sr-visit-photos" aria-label={t.visit.photos}>
+                {visit.photos.map((ph, i) => (
+                  <li key={ph.src} data-rv style={{ "--i": i } as React.CSSProperties}>
+                    <Image src={ph.src} alt={ph.alt} fill sizes="(max-width: 760px) 92vw, 30vw" quality={70} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
 
         <Proofs />
 

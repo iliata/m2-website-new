@@ -5,7 +5,7 @@
  */
 import type { RedirectDoc } from "@/lib/content/types";
 
-export type ContentKind = "home" | "page" | "legal" | "faq" | "post" | "location" | "facts" | "seo" | "redirect";
+export type ContentKind = "home" | "page" | "legal" | "faq" | "post" | "location" | "visit" | "facts" | "seo" | "redirect";
 
 export interface ContentVersion {
   /** номерът на публикуването (1, 2, 3 …) */

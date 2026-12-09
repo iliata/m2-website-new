@@ -87,6 +87,7 @@ const SCREENS: [string, string][] = [
   ["sadarzhanie-statia", "/admin/sadarzhanie/blog/post-43"],
   ["sadarzhanie-obekti", "/admin/sadarzhanie/obekti"],
   ["sadarzhanie-obekt", "/admin/sadarzhanie/obekti/showroom"],
+  ["sadarzhanie-poseshtenie", "/admin/sadarzhanie/obekti/showroom/poseshtenie"],
   ["sadarzhanie-firma", "/admin/nastroyki/firma"],
   ["sadarzhanie-praven-tekst", "/admin/nastroyki/firma/obshti-uslovia"],
   ["sadarzhanie-seo", "/admin/seo/zaglavia"],
@@ -134,6 +135,8 @@ async function roles(browser: Browser) {
   const p2 = await pageFor(ed);
   await open(p2, `${base}/admin/nastroyki/firma`);
   check("редакторът: фактите нямат бутон „Публикувай“, само предложение", (await p2.locator('button[name="op"][value="publish"]').count()) === 0 && (await p2.locator('button[name="op"][value="draft"]').count()) === 1);
+  await open(p2, `${base}/admin/sadarzhanie/obekti/showroom/poseshtenie`);
+  check("редакторът: „Как да ни намерите“ няма бутон „Публикувай“, само предложение", (await p2.locator('button[name="op"][value="publish"]').count()) === 0 && (await p2.locator('button[name="op"][value="draft"]').count()) === 1);
   await open(p2, `${base}/admin/seo/adresi?ot=%2Fbg%2F38%2Flaminat.htm`);
   check("редакторът: пренасочването няма бутон „Публикувай“, само предложение", (await p2.locator('button[name="op"][value="publish"]').count()) === 0 && (await p2.locator('button[name="op"][value="draft"]').count()) === 1);
   await open(p2, `${base}/admin/sadarzhanie/stranitsi/uslugi`);

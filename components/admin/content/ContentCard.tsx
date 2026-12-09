@@ -18,14 +18,14 @@ export async function ContentCard({ store, user }: { store: AdminStore; user: St
   try {
     const [records, posts, missing, runs] = await Promise.all([store.content.records(), postRows(store), missingFeatured(store), store.content.runs("links", 1)]);
     const withDraft = records.filter((r) => r.draft !== null);
-    const proposals = withDraft.filter((r) => !can(user.role, publishPermission(r.kind)) || ["legal", "facts", "redirect"].includes(r.kind));
+    const proposals = withDraft.filter((r) => !can(user.role, publishPermission(r.kind)) || ["legal", "facts", "visit", "redirect"].includes(r.kind));
     const drafts = withDraft.filter((r) => !proposals.includes(r));
     const now = new Date();
     const scheduled = posts.filter((p) => p.live && !p.live.archived && !isLive(p.live, now)).length;
     const problems = runs[0]?.problems.length ?? 0;
     items = [
       { kind: "drafts", count: drafts.length, label: d.drafts(drafts.length), href: "/admin/sadarzhanie/stranitsi" },
-      { kind: "proposals", count: proposals.length, label: d.proposals(proposals.length), href: proposals.some((p) => p.kind === "redirect") ? "/admin/seo/adresi" : "/admin/nastroyki/firma", alert: proposals.length > 0 && user.role === "owner" },
+      { kind: "proposals", count: proposals.length, label: d.proposals(proposals.length), href: proposals.some((p) => p.kind === "redirect") ? "/admin/seo/adresi" : proposals.find((p) => p.kind === "visit") ? `/admin/sadarzhanie/obekti/${proposals.find((p) => p.kind === "visit")!.key.slice("visit:".length)}/poseshtenie` : "/admin/nastroyki/firma", alert: proposals.length > 0 && user.role === "owner" },
       { kind: "scheduled", count: scheduled, label: d.scheduled(scheduled), href: "/admin/sadarzhanie/blog?pokazhi=scheduled" },
       { kind: "missing-series", count: missing.length, label: d.missingSeries(missing.length), href: "/admin/sadarzhanie/nachalna", alert: missing.length > 0 },
       { kind: "link-problems", count: problems, label: d.linkProblems(problems), href: "/admin/seo/adresi", alert: problems > 0 },

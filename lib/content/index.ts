@@ -6,6 +6,7 @@ import "server-only";
 import { contentDocs, previewKeys } from "./published";
 import { defaultFacts, defaultFaq, defaultHome, defaultLocation, defaultPage, defaultPosts } from "./defaults";
 import { addDays, exceptionRow, longRows, sofiaMoment, upcomingExceptions, weekRows } from "./hours";
+import { emptyVisit, normalizeVisit, visitShown, type ShownVisit } from "./visit";
 import type { Place } from "@/lib/editorial-parts";
 import { site } from "@/content/site";
 import { factCaptions, hoursText } from "@/content/site-content";
@@ -43,6 +44,11 @@ export async function faqFor(page: PageId): Promise<FaqItem[]> {
 }
 
 export const location = (id: LocationId): Promise<Location> => doc(keys.location(id), () => defaultLocation(id));
+
+/** „Как да ни намерите“ за обекта: само попълненото и потвърденото (lib/content/visit.ts) */
+export async function visitInfo(id: LocationId = "showroom"): Promise<ShownVisit> {
+  return visitShown(normalizeVisit(await doc<unknown>(keys.visit(id), emptyVisit)));
+}
 
 /**
  * Телефонът за бутона „Обадете се“: първият телефон на обекта от панела („Обекти и работно време“). Един източник

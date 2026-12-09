@@ -17,6 +17,8 @@ export function publishPermission(kind: ContentKind): Permission {
     case "legal":
       return "legal.publish";
     case "facts":
+    // „Как да ни намерите“ (вход, паркиране, път, снимки): факти за посещение, потвърждава ги собственикът
+    case "visit":
       return "facts.publish";
     case "redirect":
       return "redirects.publish";
@@ -44,6 +46,8 @@ export function kindOfKey(key: string): ContentKind | null {
       return "post";
     case "location":
       return "location";
+    case "visit":
+      return "visit";
     case "seo":
       return "seo";
     case "redirect":

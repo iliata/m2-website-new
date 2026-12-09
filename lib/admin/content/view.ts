@@ -6,6 +6,7 @@ import "server-only";
 import { catalog } from "@/lib/catalog";
 import { defaultFacts, defaultFaq, defaultHome, defaultLocation, defaultPage, defaultPosts } from "@/lib/content/defaults";
 import { contentDocs } from "@/lib/content/published";
+import { emptyVisit } from "@/lib/content/visit";
 import { baseRedirects } from "@/lib/content/redirects-base";
 import type { HomeBlocks, LocationId, PageId, PostDoc, RedirectDoc } from "@/lib/content/types";
 import type { AdminStore } from "../store/types";
@@ -30,6 +31,8 @@ export function defaultFor(key: string): unknown {
       return defaultPosts().find((p) => p.id === rest) ?? null;
     case "location":
       return defaultLocation(rest as LocationId);
+    case "visit":
+      return emptyVisit();
     case "facts":
       return defaultFacts();
     case "seo":
