@@ -109,7 +109,8 @@ scripts/             scrape.ts, slice-images.ts, screenshots.ts
   на безплатния план. `npm run cf:preview` го пуска местно на :8787 (workerd, местна D1; ключовете за проба са в
   `.dev.vars`, извън git). `npm run cf:deploy` качва на `*.workers.dev` — **само след изрично потвърждение от
   собственика**. Подробности: `DECISIONS.md` → „Пробен сайт в Cloudflare Workers“
-- `npm run inquiries:setup [-- --test]` — хранилището за запитвания в Supabase (след ключовете в `.env.local`)
+- Имейлите (Brevo): без ключ при разработка писмата отиват в `.admin-local/mail-outbox/`; ръчните стъпки за
+  ключа и DNS са в `docs/MAIL.md`
 
 ## Език и стил на текста
 

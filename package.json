@@ -24,7 +24,6 @@
     "tones-ai": "tsx scripts/tones-ai.ts",
     "redirects": "tsx scripts/redirects.ts",
     "visualizer:floors": "tsx scripts/visualizer/floors.ts",
-    "inquiries:setup": "tsx --conditions=react-server scripts/inquiries-setup.ts",
     "check:reveal": "tsx scripts/check-reveal.ts",
     "check:mobile-bar": "tsx scripts/check-mobile-bar.ts",
     "lint": "eslint .",

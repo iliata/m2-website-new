@@ -1,17 +1,18 @@
-﻿/**
+/**
  * POST /api/zapitvane — запитване от продукт, от „Моята стая“ или от визуализатора (Фаза 4, решение 9).
- * Без ключовете връща { demo: true } и не праща нищо.
  *
  * Всяко прието запитване първо става един нормализиран запис през `captureInquiry` (lib/inquiries/capture.ts):
  * ограничение по адрес, скрито поле, проверка по полета, ключ срещу повторно изпращане. При разработка записът
- * отива във файла `.admin-local/inquiries.json`; в продукционна сборка още няма хранилище (lib/inquiries/runtime.ts)
- * и важат само проверките. Старият път с ключовете (lib/inquiry.ts) не е променен.
+ * отива във файла `.admin-local/inquiries.json`, на Cloudflare в D1 (lib/inquiries/runtime.ts).
+ *
+ * Имейлите (DECISIONS.md № 36–38): след записа, без да се чакат, тръгват писмото до екипа и копието до клиента
+ * (lib/mail/). Отговорът към браузъра не зависи от тях. Без ключ за Brevo отговорът носи `demo: true`.
  */
-import { inquiryLive, parseInquiry, sendInquiry } from "@/lib/inquiry";
 import { captureInquiry, checkSubmission } from "@/lib/inquiries/capture";
 import { clientIp } from "@/lib/inquiries/rate-limit";
 import { captureDeps, inquiryLimiter } from "@/lib/inquiries/runtime";
 import type { FieldErrors } from "@/lib/inquiries/validate";
+import { mailConfigured, scheduleInquiryMail } from "@/lib/mail/runtime";
 
 const MAX_BODY = 10_000_000;
 
@@ -48,19 +49,22 @@ export async function POST(req: Request) {
   if (result.kind === "bot") return Response.json({ ok: true });
   if (result.kind === "invalid") return Response.json({ ok: false, error: legacyError(result.fields), fields: result.fields }, { status: 400 });
 
-  const live = inquiryLive();
+  const live = mailConfigured();
   // id и номерът за клиента (Z-2026-000123) има само когато има хранилище; иначе формата показва „прието“ без номер
   const ref = result.kind === "valid" ? {} : { id: result.inquiry.id, number: result.inquiry.number };
-  // същият ключ втори път: връща се първият запис (със същия номер) и нищо не се праща отново
-  if (result.kind === "duplicate") return Response.json({ ok: true, ...ref, duplicate: true, ...(live ? {} : { demo: true }) });
-  if (!live) return Response.json({ ok: true, demo: true, ...ref });
-  const parsed = parseInquiry(body);
-  if (!parsed.ok) return Response.json({ ok: false, error: parsed.error }, { status: 400 });
+  const demo = live ? {} : { demo: true };
+  // същият ключ втори път: връща се първият запис (със същия номер) и писмата не тръгват отново
+  if (result.kind === "duplicate") return Response.json({ ok: true, ...ref, duplicate: true, ...demo });
+  // ново запитване: писмата тръгват след отговора, най-много по веднъж (lib/mail/dispatch.ts)
+  if (result.kind === "created") scheduleInquiryMail(result.inquiry, originOf(req));
+  return Response.json({ ok: true, ...ref, ...demo });
+}
+
+/** Адресът на сайта от заявката: от него зависи дали писмата тръгват наистина (само https://m2-bg.com) */
+function originOf(req: Request): string | null {
   try {
-    await sendInquiry(parsed.inquiry);
-    return Response.json({ ok: true, ...ref });
-  } catch (e) {
-    console.error("[zapitvane]", (e as Error).message);
-    return Response.json({ ok: false, error: "send" }, { status: 502 });
+    return new URL(req.url).origin;
+  } catch {
+    return null;
   }
 }

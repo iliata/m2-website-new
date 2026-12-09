@@ -11,6 +11,7 @@ import { SiteStatusForm } from "@/components/admin/SiteStatusForm";
 import { surfaceLabelAdmin } from "@/content/admin";
 import { agentAdminText, siteCallbackTimeLabel, siteSourceLabel, siteStatusLabel } from "@/content/admin-agent";
 import { customerCopyAdmin } from "@/content/customer-copy";
+import { mailAdminText, staffMailText } from "@/content/mail";
 import { showTime } from "@/lib/admin/dates";
 import { requirePage } from "@/lib/admin/guard";
 import { can } from "@/lib/admin/permissions";
@@ -23,11 +24,22 @@ import { customerCopy } from "@/lib/inquiries/customer-copy";
 import { groupByRoom, roomLabel } from "@/lib/project/state";
 import { allowedTransitions } from "@/lib/inquiries/store";
 import type { InquiryActor } from "@/lib/inquiries/types";
+import { getMailLog } from "@/lib/mail/runtime";
+import type { MailKind, MailRecord } from "@/lib/mail/types";
 
 export const metadata: Metadata = { title: "Запитване" };
 
 const d = agentAdminText.detail;
 const cc = customerCopyAdmin;
+const mt = mailAdminText;
+
+/** Едно писмо: пратено (до кого и кога), изпраща се, или „Имейлът не е изпратен“ с причината */
+function mailLine(r: MailRecord): { ok: boolean; text: string } {
+  if (r.status === "sent") return { ok: true, text: `${mt.sent(r.sentTo ?? "")} · ${showTime(r.updatedAt)}` };
+  if (r.status === "pending") return { ok: true, text: mt.pending };
+  const why = r.status === "failed" ? `${mt.failed}${r.error ? ` (${r.error})` : ""}` : r.reason ? mt.reasons[r.reason] : "";
+  return { ok: false, text: `${mt.notSent}${why ? `: ${why}` : ""}` };
+}
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 /** само вътрешен адрес на сайта става връзка; всичко друго се показва като текст */
@@ -41,7 +53,7 @@ export default async function SiteInquiryPage({ params }: { params: Promise<{ id
   const inq = inquiries && uuid.test(id) ? await inquiries.getById(id) : null;
   if (!inq) notFound();
 
-  const [staff, linkOf, showroom] = await Promise.all([store.staff.list(), publicProductLinks(), location("showroom")]);
+  const [staff, linkOf, showroom, mails] = await Promise.all([store.staff.list(), publicProductLinks(), location("showroom"), getMailLog()?.list(inq.id).catch(() => []) ?? Promise.resolve([] as MailRecord[])]);
   // копието до клиента: само преглед, нищо не се изпраща; контактите на шоурума са от „Обекти и работно време“
   // „Моят проект“: продуктите се показват по стаи, както ги е подредил клиентът
   const byRoom = inq.items.some((item) => item.room);
@@ -305,6 +317,30 @@ export default async function SiteInquiryPage({ params }: { params: Promise<{ id
           </ol>
         </section>
       </div>
+
+      <section className="ad-card ad-copy" aria-labelledby="sh-mail" data-mail-status>
+        <h2 id="sh-mail" className="ad-h2">{mt.title}</h2>
+        {mails.length === 0 ? (
+          <p className="ad-hint" data-mail-none>{mt.none}</p>
+        ) : (
+          <dl className="ad-dl ad-dl-tight">
+            {(["staff", "customer"] as MailKind[]).map((kind) => {
+              const r = mails.find((m) => m.kind === kind);
+              if (!r) return null;
+              const line = mailLine(r);
+              return (
+                <Fragment key={kind}>
+                  <dt>{mt.kinds[kind]}</dt>
+                  <dd data-mail-kind={kind} data-mail-state={r.status} data-mail-reason={r.reason ?? undefined}>
+                    {line.ok ? line.text : <span className="ad-badge">{line.text}</span>}
+                    {r.subject?.startsWith(staffMailText.testMark) && <span className="ad-small"> {mt.test}</span>}
+                  </dd>
+                </Fragment>
+              );
+            })}
+          </dl>
+        )}
+      </section>
 
       <section className="ad-card ad-copy" aria-labelledby="sh-copy" data-customer-copy>
         <h2 id="sh-copy" className="ad-h2">{cc.title}</h2>

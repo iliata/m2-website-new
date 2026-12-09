@@ -151,7 +151,7 @@ export function InquiryFields({
 
   return (
     <form className="grid grid-cols-2 gap-4 max-sm:grid-cols-1" onSubmit={submit} noValidate data-bar-hide data-sample-form={sample || undefined}>
-      {/* скритото поле срещу роботи (преглед В8); името съвпада с HONEYPOT в lib/inquiry.ts */}
+      {/* скритото поле срещу роботи (преглед В8); името съвпада с HONEYPOT_FIELD в lib/inquiries/validate.ts */}
       <div aria-hidden="true" className="sr-only">
         <label>
           {t.honeypot}

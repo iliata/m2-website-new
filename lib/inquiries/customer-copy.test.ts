@@ -45,7 +45,9 @@ describe("копието до клиента", () => {
       expect(body).toContain("Тест Клиент");
       expect(body).toContain("Тестов ламинат Дъб (код TEST-FLOOR-001), 24,5 м²");
       expect(body).toContain("Тестов стенен панел (код 000TEST-WALL)");
-      expect(body).toContain("нещо от браузъра");
+      // ненамерен продукт: без името от браузъра (DECISIONS.md № 38)
+      expect(body).not.toContain("нещо от браузъра");
+      expect(body).toContain("продукт, който ще уточним заедно");
       expect(body).toContain("Какво следва");
       expect(body).toContain("до един работен ден");
       expect(body).toContain("Тестов шоурум");
@@ -93,18 +95,21 @@ describe("копието до клиента", () => {
     }
   });
 
-  it("текстът от клиента е екраниран в HTML и остава на един ред в текста", () => {
+  it("текст от клиента не влиза; каквото влиза, е екранирано в HTML", () => {
     const copy = customerCopy(
       inquiry({
         customer: { name: '<script>alert("x")</script>\nВтори ред', phone: "", email: "x@primer.test", preferredContact: "email" },
-        items: [{ productCode: null, name: '<img src=x onerror="alert(1)"> & <b>', verified: false }],
+        items: [
+          { productCode: null, name: '<img src=x onerror="alert(1)"> & <b>', verified: false },
+          { productCode: "TEST-1", name: "Каталог <b> & Ко", verified: true },
+        ],
       }),
       showroom,
     );
-    expect(copy.html).not.toMatch(/<script|<img|onerror="/i);
-    expect(copy.html).toContain("&lt;script&gt;");
-    expect(copy.html).toContain("&lt;img src=x");
-    expect(copy.text).toContain('Здравейте, <script>alert("x")</script> Втори ред,');
+    expect(copy.html + copy.text).not.toMatch(/<script|<img|onerror=|alert/i);
+    // името не прилича на име: поздравът е без него (DECISIONS.md № 38)
+    expect(copy.text.startsWith("Здравейте,\n")).toBe(true);
+    expect(copy.html).toContain("Каталог &lt;b&gt; &amp; Ко");
   });
 
   it("„Обадете ми се“: казва, че ще се обадим, и удобното време; без продукти има ясен ред", () => {

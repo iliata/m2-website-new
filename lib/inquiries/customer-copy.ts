@@ -8,11 +8,14 @@
  * Правила:
  * 1. Без цени. Записът не пази цени (types.ts), а съобщението на клиента (свободен текст, в който може да има суми)
  *    нарочно не влиза в копието.
- * 2. Името на клиента и името на ненамерен в каталога продукт са НЕДОВЕРЕН текст: в HTML се екранират, връзки от
- *    тях не се правят.
+ * 2. Без свободен текст от клиента (DECISIONS.md № 38): съобщението не влиза; ненамерен в каталога продукт се
+ *    показва като „продукт, който ще уточним“, без името и кода от браузъра; стаята от визуализатора само по
+ *    познатото име от сайта. Името на клиента влиза в поздрава само ако прилича на име (`greetingName`):
+ *    букви, интервали, тире, точка и апостроф, до 60 знака и до 4 думи; иначе поздравът е без име.
  * 3. Вътрешните полета (бележки, отговорник, статус, история) не влизат.
  */
 import { customerCopyText as t } from "@/content/customer-copy";
+import { rooms, type RoomId } from "@/content/rooms";
 import { groupByRoom, roomLabel } from "@/lib/project/state";
 import type { Inquiry, InquiryItem } from "./types";
 
@@ -39,7 +42,16 @@ const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 /** ГГГГ-ММ-ДД като „12.01.2027“ */
 const showDay = (iso: string) => iso.split("-").reverse().join(".");
 
+/** Името от формата, само ако прилича на име; иначе празно (тогава поздравът е без име) */
+export function greetingName(raw: string): string {
+  const name = oneLine(raw);
+  // без адреси: точка, залепена за буква („www.x“), не е в име; „Ив. Петров“ минава
+  if (!name || name.length > 60 || name.split(" ").length > 4 || /\.\p{L}/u.test(name)) return "";
+  return /^[\p{L}][\p{L}\p{M} .'’-]*$/u.test(name) ? name : "";
+}
+
 function itemLine(item: InquiryItem): string {
+  if (!item.verified) return t.unverified;
   const name = oneLine(item.name);
   const code = item.productCode ? `${t.code} ${item.productCode}` : "";
   const quantity = item.quantity !== undefined ? `, ${num(item.quantity)}${item.unit === "m2" ? " м²" : ""}` : "";
@@ -47,7 +59,7 @@ function itemLine(item: InquiryItem): string {
 }
 
 export function customerCopy(inquiry: Inquiry, showroom: CopyShowroom): CustomerCopy {
-  const name = oneLine(inquiry.customer.name);
+  const name = greetingName(inquiry.customer.name);
   const items = inquiry.items.map(itemLine);
   // „Моят проект“: продуктите са по стаи, както ги е подредил клиентът
   const byRoom = inquiry.items.some((item) => item.room)
@@ -63,7 +75,8 @@ export function customerCopy(inquiry: Inquiry, showroom: CopyShowroom): Customer
     if (inquiry.visitDate) facts.push(`${t.visitDate} ${showDay(inquiry.visitDate)}`);
   }
   if (inquiry.areaM2 !== undefined) facts.push(`${t.area} ${num(inquiry.areaM2)} м²`);
-  if (inquiry.visualizer) facts.push(`${t.room} ${oneLine(inquiry.visualizer.roomType.label)}`);
+  const knownRoom = inquiry.visualizer ? rooms.find((room) => room.id === (inquiry.visualizer!.roomType.id as RoomId | null)) : undefined;
+  if (inquiry.visualizer) facts.push(knownRoom ? `${t.room} ${knownRoom.label}` : t.ownRoom);
   const contacts = [showroom.name, showroom.address, `${t.phone} ${showroom.phone}`, showroom.email ? `${t.email} ${showroom.email}` : null].filter((v): v is string => !!v);
 
   const text = [
