@@ -156,7 +156,7 @@ try {
 
   if (withForm) {
     await page.goto(`${base}/zapitvane`, { waitUntil: "networkidle" });
-    const form = page.locator("form[data-bar-hide]:not([data-callback-form])").filter({ has: page.locator('input[name="consent"]') });
+    const form = page.locator("form[data-bar-hide]:not([data-callback-form]):not([data-sample-form])").filter({ has: page.locator('input[name="consent"]') });
     await form.scrollIntoViewIfNeeded();
     await form.locator('input[name="name"]').fill("Проба Пробен сайт");
     await form.locator('input[name="email"]').fill(`staging-${Date.now()}@primer.test`);
