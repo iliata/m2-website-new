@@ -8,6 +8,7 @@ import { cardImages, hoverImage } from "@/lib/catalog/images";
 import type { ProductLayout } from "@/lib/catalog/presentation";
 import { productTypeOf } from "@/lib/catalog/product-type";
 import { cardPrice, variantName } from "@/lib/catalog/query";
+import { amountText, priceText, promoOf } from "@/lib/catalog/price";
 import type { Series, Variant } from "@/lib/catalog/types";
 import "@/styles/cards.css";
 
@@ -39,9 +40,9 @@ export function seriesMeta(s: Series, shownType?: string): string {
   return parts.filter((part) => part !== shownType).join(" · ");
 }
 
-/** Етикет върху снимката: промоция (бордо) или наличност. „На склад“ само ако старият сайт го казва (решение 8). */
+/** Етикет върху снимката: само промоция (бордо). Наличност не се показва (решение 41). */
 function tagOf(s: Series): { label: string; wine: boolean } | null {
-  if (s.variants.some((x) => x.isPromo))
+  if (s.variants.some((x) => x.isPromo && promoOf(x)))
     return { label: catalogText.tags.promo, wine: true };
   return null;
 }
@@ -78,7 +79,9 @@ export function SeriesCard({
   const tag = unknownNote
     ? { label: unknownNote, wine: false }
     : tagOf(series);
-  const price = cardPrice(series);
+  // при истинска промоция на показания вариант: неговата цена и зачертаната редовна; иначе „от …“ за серията
+  const promo = promoOf(variant);
+  const price = promo ? priceText(promo.price) : cardPrice(series);
   const saved = {
     variantId: variant.id,
     name: series.name,
@@ -140,6 +143,7 @@ export function SeriesCard({
             className={`whitespace-nowrap ${price ? "" : "text-small text-fg-secondary"}`}
           >
             {price ?? catalogText.priceOnRequest}
+            {promo && <> <del className="text-small text-fg-secondary"><span className="sr-only">{catalogText.oldPrice} </span>{amountText(promo.old)}</del></>}
           </p>
         </div>
       </Link>

@@ -214,7 +214,12 @@ export const catalogText = {
   partialTag: "Без пълна информация",
   more: (n: number) => `Покажете още ${n}`,
   priceOnRequest: "Цена при запитване",
-  tags: { promo: "Промоция", inStock: "На склад", onOrder: "По поръчка" },
+  /** след всяка цена (решение 50) */
+  vat: "с ДДС",
+  /** зачертаната стара цена до промоционалната (за екранния четец) */
+  oldPrice: "Редовна цена",
+  /** Наличност не се показва никога (решение 41) */
+  tags: { promo: "Промоция" },
   noPhoto: "Снимката идва скоро",
   /** Описание на снимката (alt): „Декинг Labor Legno Hyperdeck, Soft Brushed Bronzo“; сцената си казва, че е сцена */
   photoAlt: (type: string, name: string, role: "product" | "scene" | "unknown") =>
@@ -243,9 +248,9 @@ export const catalogText = {
 } as const;
 
 export const seriesText = {
-  perUnit: (unit?: string) => (unit ? `на ${unit}, с ДДС` : "с ДДС"),
+  /** „/м² с ДДС“ под голямата сума; мярката е точно от данните (решение 51) */
+  perUnit: (unit?: string) => (unit ? `/${unit} с ДДС` : "с ДДС"),
   oldPrice: "Преди",
-  pack: (price: string, unit?: string) => `${price}${unit ? ` за ${unit === "пакет" ? "пакет" : unit}` : ""}`,
   color: "Цвят",
   finish: "Покритие",
   variant: "Вариант",

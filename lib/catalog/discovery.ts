@@ -1,6 +1,7 @@
 import { durabilityLabels, moistureLabels } from "@/content/characteristics";
 import { rooms, type RoomId } from "@/content/rooms";
-import { priceText, toneOf, variantName } from "./query";
+import { priceOrAsk } from "./price";
+import { toneOf, variantName } from "./query";
 import { roomTier } from "./rooms";
 import { appearance } from "./appearance";
 import type { CategoryTree } from "./routes";
@@ -316,7 +317,7 @@ export function comparisonDetails(series: Series, variant: Variant, kind: Discov
   const face = appearance(series, variant);
   const finish = series.attributes["Покритие"];
   return {
-    "Цена": price ? priceText(price) : "При запитване",
+    "Цена": priceOrAsk(price),
     "Марка": series.brand,
     "Размер": discoverySize(series, variant, kind),
     ...(kind === "floors" ? {

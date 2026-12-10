@@ -10,7 +10,8 @@ import { FINISH_IDS, type FinishId, finishOf, isShowerPart, TILE_SHAPES, type Ti
 import { roomFit, roomTier } from "./rooms";
 import { isSegmentId, type SegmentId } from "./segments";
 import { appearance } from "./appearance";
-import type { Price, RoomKey, Series, Tone, Variant } from "./types";
+import { priceText } from "./price";
+import type { RoomKey, Series, Tone, Variant } from "./types";
 
 export const PAGE_SIZE = 24;
 
@@ -229,15 +230,14 @@ function softMatches(s: Series, q: CatalogQuery): [UnknownKey, Match][] {
 }
 
 const hasPhoto = (s: Series) => s.variants.some((v) => v.images.length > 0);
-const isInStock = (s: Series) => s.variants.some((v) => v.availability === "in_stock");
 
 /**
  * „Препоръчани“ (решение 5): снимка + цена + сигурен цвят → основен продукт (частите за монтаж на душа след
- * него, преглед r5) → на склад → повече цветове. Промоцията не се вдига.
+ * него, преглед r5) → повече цветове. Промоцията не се вдига. Наличността не участва (решение 41).
  */
 export function recommendedRank(s: Series): number[] {
   const complete = hasPhoto(s) && !!s.priceFrom && (s.variants.some((v) => toneOf(v)) || !s.variants.some((v) => v.tone));
-  return [complete ? 0 : 1, isShowerPart(s) ? 1 : 0, isInStock(s) ? 0 : 1, -s.variants.length];
+  return [complete ? 0 : 1, isShowerPart(s) ? 1 : 0, -s.variants.length];
 }
 
 function compareRecommended(a: Series, b: Series): number {
@@ -339,15 +339,10 @@ export function cardVariant(s: Series, tone?: Tone): Variant {
   return pool.find((v) => v.primaryImage) ?? pool.find((v) => v.imageRoles?.includes("product")) ?? pool[0] ?? s.variants[0];
 }
 
-/** „24,90“ */
-export const money = (n: number) => n.toLocaleString("bg-BG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+/** Цените се показват само през lib/catalog/price.ts (с ДДС, мярката от данните) */
+export { money, priceText } from "./price";
 
-/** „24,90 €/м²“; без мярка → „24,90 €“ */
-export function priceText(p: Price): string {
-  return `${money(p.amount)} €${p.unit ? `/${p.unit}` : ""}`;
-}
-
-/** Цената на картата: „от 24,90 €/м²“, ако вариантите са на различни цени; null → „Цена при запитване“ */
+/** Цената на картата: „от 24,90 €/м² с ДДС“, ако вариантите са на различни цени; null → „Цена при запитване“ */
 export function cardPrice(s: Series): string | null {
   if (!s.priceFrom) return null;
   const prices = new Set(s.variants.filter((v) => v.price).map((v) => v.price!.amount));

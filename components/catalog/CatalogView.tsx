@@ -15,7 +15,8 @@ import { discoveryKind, discoverySize } from "@/lib/catalog/discovery";
 import { cardImages, hoverImage, leadVariant } from "@/lib/catalog/images";
 import { productTypeOf } from "@/lib/catalog/product-type";
 import { doorPortrait, presentationFacts, productLayout, productLayouts, type ProductLayout } from "@/lib/catalog/presentation";
-import { brandSlug, catalogVariants, collectionSlug, queryHref, runQuery, TONES, toneOf, variantName, priceText, type CatalogQuery } from "@/lib/catalog/query";
+import { brandSlug, catalogVariants, collectionSlug, queryHref, runQuery, TONES, toneOf, variantName, type CatalogQuery } from "@/lib/catalog/query";
+import { amountText, priceOrAsk, promoOf, promoPercent } from "@/lib/catalog/price";
 import { roomsOf } from "@/lib/catalog/rooms";
 import { categoryChain, categoryHref, seriesHref, subcategoryHref, type CategoryTree } from "@/lib/catalog/routes";
 import type { Category, Series, Tone } from "@/lib/catalog/types";
@@ -30,8 +31,10 @@ import "@/styles/sections.css";
 const resultsPerPage = 12;
 const distinct = <T,>(values: T[]) => [...new Set(values)];
 /** „ −20%“ към етикета „Промоция“, само когато в данните има и старата цена */
-const promoOff = ({ price, oldPrice }: Series["variants"][number]) =>
-  price && oldPrice && oldPrice.amount > price.amount ? ` −${Math.round((1 - price.amount / oldPrice.amount) * 100)}%` : "";
+const promoOff = (v: Series["variants"][number]) => {
+  const off = promoPercent(v);
+  return off ? ` −${off}%` : "";
+};
 
 export function CatalogView({ section, root, sub, tree, scope, rootIds, query }: {
   /** `rootIds`: категориите от първо ниво в раздела, в които има серии (CatalogSource.sectionRoots) */
@@ -120,13 +123,13 @@ export function CatalogView({ section, root, sub, tree, scope, rootIds, query }:
             <Link href={href} prefetch={false} className={`material-photo${position ? " material-photo-focused" : ""}`} aria-label={catalogText.photoAlt(type, variantName(series, variant), pictures.lead === "none" ? "unknown" : pictures.lead)} data-alt={hover ? "" : undefined} data-lead={pictures.lead} style={hover ? { "--alt": hover } as React.CSSProperties : undefined}>
               {image ? <EditorialImage src={image} alt="" sizes={sizes} quality={layout === "boards" || layout === "panels" ? 60 : 75} style={position ? { objectPosition: `${position} center` } : undefined} loading={index === 0 ? "eager" : "lazy"} /> : <span className="card-empty"><strong>{type}</strong>{catalogText.noPhoto}</span>}
               {unclear && <span className="card-type-pill">{type}</span>}
-              {variant.isPromo && <span className="material-offer">{catalogText.tags.promo}{promoOff(variant)}</span>}
+              {promoOf(variant) && <span className="material-offer">{catalogText.tags.promo}{promoOff(variant)}</span>}
             </Link>
             <div className="material-entry-copy">
               <p className="m2-kicker card-type"><span>{type}</span>{series.brand && <span>{series.brand}</span>}</p>
               <h2><Link prefetch={false} href={href}>{series.name}</Link></h2>
               {(variant.colorName || tone || size) && <p>{distinct([variant.colorName, tone ? toneLabels[tone] : undefined, size].filter(Boolean)).join(" · ")}</p>}
-              <strong>{variant.price ? priceText(variant.price) : "Цена при запитване"}</strong>
+              <strong>{priceOrAsk(variant.price)}{promoOf(variant) && <> <del><span className="sr-only">{catalogText.oldPrice} </span>{amountText(variant.oldPrice!)}</del></>}</strong>
               {series.variants.length > 1 && <div className="material-swatches" aria-label={`${series.variants.length} варианта`}>
                 {swatches.map((option) => <Link prefetch={false} key={option.id} href={seriesHref(series, tree, option)} aria-label={variantName(series, option)} title={variantName(series, option)}>
                   <EditorialImage src={option.images[0]} alt="" sizes={layout === "boards" ? "62px" : "44px"} />

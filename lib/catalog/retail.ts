@@ -2,6 +2,7 @@ import clearance from "@/data/clearance.json";
 import type { CategoryTree } from "./routes";
 import type { Pick } from "./showcase";
 import type { Series } from "./types";
+import { promoOf } from "./price";
 
 export function editorialPicks(series: Series[], tree: CategoryTree, limit: number): Pick[] {
   const selected: Pick[] = [];
@@ -34,7 +35,8 @@ export function offerPicks(series: Series[], section?: string, clearance = false
   return series.flatMap((item) => {
     if (section && item.sectionId !== section) return [];
     return item.variants
-      .filter((variant) => variant.isPromo && (!clearance || clearanceIds.has(variant.id)))
+      // „Разпродажба“: списъкът от стария сайт; „Промоции“: само с промоционална и редовна цена в данните (етап О3)
+      .filter((variant) => (clearance ? variant.isPromo && clearanceIds.has(variant.id) : !!promoOf(variant)))
       .map((variant) => ({ series: item, variant }));
   });
 }
