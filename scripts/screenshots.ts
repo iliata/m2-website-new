@@ -12,6 +12,9 @@ const [phase = "current", ...paths] = process.argv.slice(2);
 const routes = paths.length ? paths : ["/"];
 const base = process.env.BASE_URL ?? "http://localhost:3000";
 
+/** височината на една снимка: под границата на Chromium (около 8192 px) */
+const PART = 8000;
+
 const viewports = [
   { name: "desktop-1440", width: 1440, height: 900, isMobile: false },
   { name: "mobile-390", width: 390, height: 844, isMobile: true },
@@ -48,11 +51,29 @@ async function main() {
         await page.evaluate(() => document.fonts.ready);
         // Визуализаторът: чакаме платното да нарисува стаята.
         if (await page.$("canvas[data-ready]")) await page.waitForSelector('canvas[data-ready="1"]', { timeout: 60000 });
+        // Цяла страница: частите извън екрана иначе излизат празни. Картите се появяват с анимация при скрол
+        // (`animation-timeline: view()`, .material-entry в styles/polish.css), а футърът е с content-visibility: auto.
+        // За снимката анимацията се спира в крайното състояние и всичко се рисува; снимките се зареждат веднага.
+        await page.addStyleTag({ content: ".material-entry { animation: none !important; } .ft-doors, .ft-main, .ft-brands, .fx > *, .product-edition ~ section { content-visibility: visible !important; }" });
+        await page.evaluate(async () => {
+          for (const img of Array.from(document.images)) img.loading = "eager";
+          await Promise.all(Array.from(document.images).map((img) =>
+            img.complete ? img.decode().catch(() => {}) : new Promise((r) => { img.addEventListener("load", r, { once: true }); img.addEventListener("error", r, { once: true }); })));
+        });
+        await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
         await page.waitForTimeout(1200);
         const slug = route === "/" ? "home" : route.replace(/^\/|\/$/g, "").replace(/\//g, "_").replace(/[?=&]/g, "-");
         const file = path.join(outDir, `${slug}-${vp.name}.png`);
-        await page.screenshot({ path: file, fullPage: true });
-        console.log(file);
+        // Chromium рисува най-много около 8192 px наведнъж; по-надолу започва отначало (повторено начало на страницата).
+        // Затова дългите страници се снимат на части по PART px: <име>.png, <име>-2.png, …
+        const height = await page.evaluate(() => { window.scrollTo(0, 0); return document.documentElement.scrollHeight; });
+        const files: string[] = [];
+        for (let y = 0, n = 1; y < height; y += PART, n++) {
+          const part = n === 1 ? file : file.replace(/\.png$/, `-${n}.png`);
+          await page.screenshot({ path: part, fullPage: true, clip: { x: 0, y, width: vp.width, height: Math.min(PART, height - y) } });
+          files.push(part);
+        }
+        console.log(files.join("\n"));
       }
       await context.close();
     }
