@@ -238,8 +238,9 @@ test("Category, series, main image, variant and unknown stock (T01/T02)", async 
   await follow(page, /tsvyat=.*oak-vancouver/, choice);
   await expect(image).not.toHaveAttribute("src", src);
   await audit(page);
-  await expect(main.getByText(/^Наличност при запитване$/i)).toBeVisible();
-  await expect(main.getByText(/^На склад$|^В наличност$|^Налично$/i)).toHaveCount(0);
+  // наличност не се показва никога (решение 41); цената е с ДДС (решение 50)
+  await expect(main.getByText(/наличност|^на склад$|^по поръчка$|^налично$/i)).toHaveCount(0);
+  await expect(main.getByText(/с ДДС|Цена при запитване/).first()).toBeVisible();
 });
 
 test("Inquiry from a selected variant carries that variant's code (T02)", async ({ page, smokeNetwork }) => {

@@ -97,14 +97,14 @@ describe("runQuery", () => {
     expect(r.unknown).toEqual([{ key: "ton", count: 1 }]);
   });
 
-  it("„Препоръчани“: пълните (снимка + цена) първо, после на склад, после с повече цветове", () => {
+  it("„Препоръчани“: пълните (снимка + цена) първо, после с повече цветове; наличността не участва (решение 41)", () => {
     const all = [
       s("no-photo", { variants: [v("x", { images: [] })] }),
       s("few", { variants: [v("f1")] }),
       s("stock", { variants: [v("s1", { availability: "in_stock" })] }),
       s("many", { variants: [v("m1"), v("m2"), v("m3")] }),
     ];
-    expect(runQuery(all, parseQuery({}), cat).items.map((x) => x.id)).toEqual(["stock", "many", "few", "no-photo"]);
+    expect(runQuery(all, parseQuery({}), cat).items.map((x) => x.id)).toEqual(["many", "few", "stock", "no-photo"]);
   });
 
   it("по цена; „цена при запитване“ е накрая", () => {
@@ -171,8 +171,8 @@ describe("карта", () => {
   });
   it("„от“ само при различни цени", () => {
     const x = s("x", { variants: [v("a"), v("b", { price: { amount: 25, currency: "EUR", unit: "м²" } })] });
-    expect(cardPrice(x)).toBe("от 20,00 €/м²");
-    expect(cardPrice(s("y"))).toBe("20,00 €/м²");
+    expect(cardPrice(x)).toBe("от 20,00 €/м² с ДДС");
+    expect(cardPrice(s("y"))).toBe("20,00 €/м² с ДДС");
     expect(cardPrice(s("z", { priceFrom: null }))).toBeNull();
   });
 });
