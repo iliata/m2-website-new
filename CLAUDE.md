@@ -96,7 +96,9 @@ scripts/             scrape.ts, slice-images.ts, screenshots.ts
   хоризонтален скрол, грешки, счупени снимки, първият екран на началната (сайтът трябва да върви)
 - `NEXT_DIST_DIR=.next-prod npx next build` и `next start -p 3100` със същата променлива — продукционна версия
   до работещия `npm run dev` (за Lighthouse; Lighthouse е в `D:\dev-cache	ools\lh`, не е глобален)
-- `npm run screenshots -- <фаза>` — скрийншоти 1440 и 390 (сайтът трябва да върви на :3000) → `screenshots/<фаза>/`
+- `npm run screenshots -- <фаза>` — скрийншоти 1440 и 390 (сайтът трябва да върви на :3000) → `screenshots/<фаза>/`; страниците над 8000 px
+  се записват на части (`<име>-2.png`, …). В Git Bash пред пътищата: `MSYS_NO_PATHCONV=1`
+- `npm run check:redirects` — всяка цел в `data/redirects.json` е страница на сайта, без вериги (без мрежа)
 - `npm run visualizer:floors [вариант…]` — изрязва дъските за визуализатора (праг, отчет, `data/review/visualizer-floors.json`)
 - `npm run admin:seed` — примерни данни за панела (`/admin`, само при `npm run dev`); `npm run check:admin` и
   `npm run check:admin-prod` — проверките на панела (`docs/ADMIN.md`)
