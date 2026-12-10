@@ -109,8 +109,8 @@ async function main() {
       check(`${tag} клавиатура: Enter върху стаята добавя продукта в „Кухня“`, (await stored()).some((p) => p.variantId === finderId && p.room === "kuhnya") && (await finderAdd.innerText()) === "В проекта: Кухня" && (await said()).includes("Кухня"));
       check(`${tag} помощник: страницата не е по-широка от екрана`, await noOverflow());
 
-      /* ── 3. от карта с продукт (сърцето върху снимката, страницата на стаята): трети продукт, пак в „Хол“ ── */
-      await open("/pomeshtenia/hol");
+      /* ── 3. от карта с продукт (сърцето върху снимката, страницата „За дома“): трети продукт, пак в „Хол“ ── */
+      await open("/obekti/dom");
       const ids = (await stored()).map((p) => p.variantId);
       const hearts = page.locator("button.heart[data-project-add]");
       const total = await hearts.count();

@@ -14,6 +14,8 @@ const categories = [
   ["Подове", "Всички подове", "/podove"], ["Стени", "Всички стени", "/steni"],
   ["Врати", "Всички врати", "/vrati"], ["Баня", "Всичко за банята", "/banya"],
   ["Навън", "Всичко за навън", "/navan"],
+  // „По вид обект“ (DECISIONS.md № 54): свой панел на мястото на „Помещения“
+  ["По вид обект", "Всички видове обекти", "/obekti"],
 ];
 const menuName = "Основно меню";
 const openMenu = "Отворете менюто";
@@ -204,7 +206,6 @@ test("Home and main navigation", async ({ page, isMobile }) => {
     await chooseDepartment(page, isMobile, department);
   }
   const links = [
-    ["Помещения", "/pomeshtenia"],
     ["Визуализатор", "/vizualizator"],
     [isMobile ? "Посетете шоурума" : "Шоурум", "/shourum"],
   ];
@@ -324,8 +325,8 @@ test("Visualizer loads sample room and products", async ({ page }) => {
 });
 
 test("3D dollhouse loads room floor list", async ({ page }) => {
+  test.skip(true, "DECISIONS.md №53 and №54: the 3D house is hidden and /pomeshtenia is gone (301). Re-enable with a new address when the house returns.");
   await visit(page, "/pomeshtenia");
-  test.skip(true, "DECISIONS.md №53: the 3D house is hidden by the owner's decision; /pomeshtenia shows the RoomPicker. Re-enable when the house returns.");
   const activate = page.getByRole("button", { name: "Отворете 3D къщата" });
   await expect(activate).toBeVisible();
   await activate.click();
@@ -348,11 +349,10 @@ test("WebGL refusal leaves usable navigation from both tools (T10)", async ({ pa
   await expect(fallback).toBeVisible();
   await follow(page, /\/shourum$/, fallback);
   await audit(page);
-  await visit(page, "/pomeshtenia");
-  const activate = page.getByRole("button", { name: "Отворете 3D къщата" });
-  if (await activate.isVisible()) await activate.click();
-  await page.getByRole("main").getByRole("link", { name: "Хол", exact: true }).click();
-  await follow(page, /\/pomeshtenia\//, page.getByRole("main").getByRole("link", { name: "Всичко за хола" }).first());
+  // „По вид обект“ (на мястото на „По помещение“): от индекса към вида обект и оттам към филтрирана категория
+  await visit(page, "/obekti");
+  await follow(page, /\/obekti\/ofis$/, page.getByRole("main").getByRole("link", { name: /^Офис/ }));
+  await follow(page, /\?obekt=ofis$/, page.getByRole("main").getByRole("link", { name: /^Всички \d/ }).first());
   await audit(page);
   await visit(page, "/produkti");
 });
@@ -361,6 +361,8 @@ const redirectSamples = [
   "/bg/index.htm", "/bg/75/blog.htm", "/bg/2/za-nas.htm", "/bg/6/uslugi.htm", "/bg/3/kontakti.htm",
   "/bg/38/laminat.htm", "/bg/38/:page(\\d+)/laminat.htm", "/bg/44/trisloen-parket.htm",
   "/bg/item/1/balterio-vitality-jumbo-aqua-4v-8mm-oak-loft-jum00430apl.htm",
+  // махнатите страници „По помещение“ (DECISIONS.md № 54)
+  "/pomeshtenia", "/pomeshtenia/hol", "/pomeshtenia/banya", "/pomeshtenia/terasa",
 ];
 test("Old links redirect permanently in one hop", async ({ page, baseURL }) => {
   for (const source of redirectSamples) {

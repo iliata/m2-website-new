@@ -16,7 +16,7 @@ const out = process.argv[3] ?? "screenshots/public-snapshot";
 
 const fixed = [
   "/", "/za-nas", "/uslugi", "/kontakti", "/shourum", "/blog", "/obshti-uslovia", "/politika-za-poveritelnost",
-  "/stranitsi/raboti-s-nas", "/zapitvane", "/produkti", "/podove", "/steni", "/pomeshtenia", "/kategorii/promotsii",
+  "/stranitsi/raboti-s-nas", "/zapitvane", "/produkti", "/podove", "/steni", "/obekti", "/kategorii/promotsii",
   "/tarsene", "/za-profesionalisti",
 ];
 
@@ -52,8 +52,8 @@ async function main() {
   await writeFile(path.join(out, "robots.txt"), await (await get(`${base}/robots.txt`)).text());
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
   const posts = urls.filter((u) => u.startsWith("/blog/")).slice(0, 5);
-  const series = urls.filter((u) => u.split("/").length === 4 && !u.startsWith("/blog/") && !u.startsWith("/pomeshtenia")).filter((_, i) => i % 1500 === 0);
-  const cats = urls.filter((u) => u.split("/").length === 3 && !u.startsWith("/blog/") && !u.startsWith("/pomeshtenia") && !u.startsWith("/kategorii") && !u.startsWith("/stranitsi")).slice(0, 2);
+  const series = urls.filter((u) => u.split("/").length === 4 && !u.startsWith("/blog/") && !u.startsWith("/obekti")).filter((_, i) => i % 1500 === 0);
+  const cats = urls.filter((u) => u.split("/").length === 3 && !u.startsWith("/blog/") && !u.startsWith("/obekti") && !u.startsWith("/kategorii") && !u.startsWith("/stranitsi")).slice(0, 2);
   const pages = [...new Set([...fixed, ...posts, ...series, ...cats])];
   const report = [];
   for (const p of pages) {
