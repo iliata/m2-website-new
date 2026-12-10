@@ -6,7 +6,7 @@
 import type { RedirectDoc } from "./types";
 
 /** новите страници, към които старите адреси вече водят (останалите чакат своята фаза) */
-export const READY = /^\/(?:$|\?|(?:podove|steni|vrati|banya|navan|za-profesionalisti|pomoshtnik|blog|za-nas|stranitsi|uslugi|kontakti|obshti-uslovia|politika-za-poveritelnost|kategorii)(?:[/?]|$))/;
+export const READY = /^\/(?:$|\?|(?:podove|steni|vrati|banya|navan|za-profesionalisti|pomoshtnik|obekti|blog|za-nas|stranitsi|uslugi|kontakti|obshti-uslovia|politika-za-poveritelnost|kategorii)(?:[/?]|$))/;
 
 export const PAGE = ":page(\\d+)";
 const escapeRe = (x: string) => x.replace(/[.*+?^$()|[\]\\{}]/g, "\\$&");

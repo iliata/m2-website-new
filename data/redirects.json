@@ -32382,5 +32382,37 @@
   {
     "from": "/bg/blog-2-osnovi-za-polagane-na-podovi-pokritiq.htm",
     "to": "/blog/osnovi-za-polagane-na-podovi-pokritia"
+  },
+  {
+    "from": "/pomeshtenia",
+    "to": "/obekti/dom"
+  },
+  {
+    "from": "/pomeshtenia/hol",
+    "to": "/podove?pomeshtenie=hol"
+  },
+  {
+    "from": "/pomeshtenia/spalnya",
+    "to": "/podove?pomeshtenie=spalnya"
+  },
+  {
+    "from": "/pomeshtenia/kabinet",
+    "to": "/podove?pomeshtenie=kabinet"
+  },
+  {
+    "from": "/pomeshtenia/kuhnya",
+    "to": "/podove?pomeshtenie=kuhnya"
+  },
+  {
+    "from": "/pomeshtenia/koridor",
+    "to": "/podove?pomeshtenie=koridor"
+  },
+  {
+    "from": "/pomeshtenia/banya",
+    "to": "/banya"
+  },
+  {
+    "from": "/pomeshtenia/terasa",
+    "to": "/navan"
   }
 ]

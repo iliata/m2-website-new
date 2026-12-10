@@ -1,5 +1,6 @@
 /**
- * 301 от старите адреси на m2-bg.com (решение 13, Фаза 3). Списъкът е data/redirects.json (`npm run redirects`).
+ * 301 от старите адреси на m2-bg.com (решение 13, Фаза 3) и от махнатите страници „По помещение“ /pomeshtenia
+ * (DECISIONS.md № 46, № 54). Списъкът е data/redirects.json (`npm run redirects`).
  * Пренасочват се само адресите, чиито нови страници вече ги има (lib/content/redirect-table.ts, READY).
  * Отгоре е публикуваното от панела („Адреси и пренасочвания“, публикува само собственикът): нова цел, записано
  * решение без цел и пренасочването при смяна на адреса на статия (`/blog/стар` → `/blog/нов`).
@@ -47,4 +48,4 @@ export async function proxy(request: NextRequest) {
   return NextResponse.redirect(new URL(to, request.url), 301);
 }
 
-export const config = { matcher: ["/bg", "/bg/:path*", "/blog/:path*", "/api/agent/v1/inquiries", "/api/agent/v1/inquiries/:path*", "/api/agent/v1/status", "/api/agent/v1/catalog/index"] };
+export const config = { matcher: ["/bg", "/bg/:path*", "/blog/:path*", "/pomeshtenia", "/pomeshtenia/:path*", "/api/agent/v1/inquiries", "/api/agent/v1/inquiries/:path*", "/api/agent/v1/status", "/api/agent/v1/catalog/index"] };
