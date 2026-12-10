@@ -7,7 +7,7 @@
  */
 import { sections } from "@/config/sections";
 import { snapshotKey } from "@/lib/routing/snapshots";
-import { CategoryTree } from "./routes";
+import { CategoryTree, subcategoryHref, subcategoryPages } from "./routes";
 import type { Category, Series } from "./types";
 
 /** страниците извън каталога, които четат параметри от адреса и затова Next не ги рисува при сборката */
@@ -29,6 +29,11 @@ export function catalogPagePaths(categories: Category[], series: Series[]): Page
     const base = section.href;
     pages.push({ url: base, key: base, kind: "section" });
     for (const root of tree.roots(section.id)) pages.push({ url: `${base}/${root.slug}`, key: `${base}/${root.slug}`, kind: "category" });
+  }
+  // подкатегориите със своя страница (банята, решение 64)
+  for (const c of subcategoryPages(tree, series)) {
+    const url = subcategoryHref(c, tree)!;
+    pages.push({ url, key: url, kind: "category" });
   }
   for (const s of series) {
     const section = s.sectionId && slugOf.get(s.sectionId);

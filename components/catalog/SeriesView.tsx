@@ -150,7 +150,7 @@ export function SeriesView({
   const tag = "Наличност при запитване";
   const facts = factRows(s, v).sort(([first], [second]) => Number(treatment.priority.test(second)) - Number(treatment.priority.test(first)));
   const ticks = checks(s);
-  const { fromCollection, like } = related;
+  const { fromCollection, like, accessories } = related;
   const productName = variantName(s, v, " · ");
   // „Виж в моята стая“ само ако продуктът е във визуализатора (решение 4); стените и вратите идват във Фаза 4б
   const visualizer = studioSurface(v, root.id, visualizerReady);
@@ -388,6 +388,17 @@ export function SeriesView({
           <SectionHead title={seriesText.collection(s.collection!)} link={{ label: catalogText.all, href: `${categoryHref(root)}?kolektsiya=${collectionSlug(s.collection!)}` }} />
           <div className="grid-products gap-x-6 gap-y-10 max-sm:grid-cols-2 max-sm:gap-x-4">
             {fromCollection.map((x) => (
+              <SeriesCard key={x.id} series={x} variant={cardVariant(x)} href={seriesHref(x, tree)} layout={productLayout(x, tree)} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {accessories.length > 0 && (
+        <section className="wrap mt-26">
+          <SectionHead title={seriesText.accessories} link={{ label: catalogText.all, href: categoryHref(tree.root(accessories[0].categoryId) ?? root) }} />
+          <div className="grid-products gap-x-6 gap-y-10 max-sm:grid-cols-2 max-sm:gap-x-4">
+            {accessories.map((x) => (
               <SeriesCard key={x.id} series={x} variant={cardVariant(x)} href={seriesHref(x, tree)} layout={productLayout(x, tree)} />
             ))}
           </div>

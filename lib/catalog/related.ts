@@ -4,6 +4,7 @@
  * Подборът зависи от целия раздел, затова за готовия сайт се смята предварително (`npm run shards` →
  * `related/<n>.json`): страницата чете само адресите на подбраните серии и зарежда тях (related-source.ts).
  */
+import { accessoryCategories } from "@/content/catalog";
 import { productLayout } from "./presentation";
 import { toneOf } from "./query";
 import type { CategoryTree } from "./routes";
@@ -15,6 +16,8 @@ export interface Related {
   like: Series[];
   /** вратите от същата колекция */
   fromCollection: Series[];
+  /** аксесоарите към облицовката от същата марка (ъгли, профили, лепила — решение 68) */
+  accessories: Series[];
 }
 
 /** Подобните: същата категория; първо същият тон, после най-близката цена */
@@ -38,14 +41,23 @@ export function collectionMatesOf(s: Series, pool: Series[], tree: CategoryTree)
   return productLayout(s, tree) === "doors" && s.collection ? pool.filter((x) => x.id !== s.id && x.collection === s.collection).slice(0, 8) : [];
 }
 
+/** Аксесоарите към стенен панел: сериите от категориите за аксесоари в раздела, от същата марка */
+export function accessoriesOf(s: Series, pool: Series[], tree: CategoryTree): Series[] {
+  const isAccessory = (x: Series) => accessoryCategories.includes(tree.root(x.categoryId)?.slug ?? "");
+  if (s.sectionId !== "walls" || !s.brand || isAccessory(s)) return [];
+  return pool.filter((x) => x.id !== s.id && x.brand === s.brand && isAccessory(x)).slice(0, 8);
+}
+
 /** `pool` са сериите на раздела */
 export function relatedIn(s: Series, v: Variant, pool: Series[], tree: CategoryTree): Related {
-  return { like: similarOf(s, toneOf(v), pool, tree), fromCollection: collectionMatesOf(s, pool, tree) };
+  return { like: similarOf(s, toneOf(v), pool, tree), fromCollection: collectionMatesOf(s, pool, tree), accessories: accessoriesOf(s, pool, tree) };
 }
 
 /** Записът за една серия: адресите (slug) на подбраните; подобните са по тон на варианта („“ = без сигурен тон) */
 export interface RelatedRecord {
   mates: string[];
+  /** аксесоарите към облицовката; липсва в по-старите парчета */
+  acc?: string[];
   like: Record<string, string[]>;
 }
 
@@ -57,5 +69,6 @@ export const relatedFile = (slug: string) => `related/${bucketOf(slug, RELATED_B
 export function relatedRecord(s: Series, pool: Series[], tree: CategoryTree): RelatedRecord {
   const like: Record<string, string[]> = {};
   for (const v of s.variants) like[toneKey(v)] ??= similarOf(s, toneOf(v), pool, tree).map((x) => x.slug);
-  return { mates: collectionMatesOf(s, pool, tree).map((x) => x.slug), like };
+  const acc = accessoriesOf(s, pool, tree).map((x) => x.slug);
+  return { mates: collectionMatesOf(s, pool, tree).map((x) => x.slug), like, ...(acc.length ? { acc } : {}) };
 }

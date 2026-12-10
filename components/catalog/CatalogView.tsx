@@ -17,7 +17,7 @@ import { productTypeOf } from "@/lib/catalog/product-type";
 import { doorPortrait, presentationFacts, productLayout, productLayouts, type ProductLayout } from "@/lib/catalog/presentation";
 import { brandSlug, catalogVariants, collectionSlug, queryHref, runQuery, TONES, toneOf, variantName, priceText, type CatalogQuery } from "@/lib/catalog/query";
 import { roomsOf } from "@/lib/catalog/rooms";
-import { categoryChain, categoryHref, seriesHref, type CategoryTree } from "@/lib/catalog/routes";
+import { categoryChain, categoryHref, seriesHref, subcategoryHref, type CategoryTree } from "@/lib/catalog/routes";
 import type { Category, Series, Tone } from "@/lib/catalog/types";
 import { breadcrumbLd } from "@/lib/seo";
 import { CatalogFilters, type Facet } from "./CatalogFilters";
@@ -33,14 +33,17 @@ const distinct = <T,>(values: T[]) => [...new Set(values)];
 const promoOff = ({ price, oldPrice }: Series["variants"][number]) =>
   price && oldPrice && oldPrice.amount > price.amount ? ` −${Math.round((1 - price.amount / oldPrice.amount) * 100)}%` : "";
 
-export function CatalogView({ section, root, tree, scope, rootIds, query }: {
+export function CatalogView({ section, root, sub, tree, scope, rootIds, query }: {
   /** `rootIds`: категориите от първо ниво в раздела, в които има серии (CatalogSource.sectionRoots) */
   section: SectionConfig; root?: Category; tree: CategoryTree; scope: Series[]; rootIds: string[]; query: CatalogQuery;
+  /** подкатегория със своя страница (решение 64): заглавието и снимките са нейните, филтрите са на категорията */
+  sub?: Category;
 }) {
   const base = root ? categoryHref(root) : section.href;
-  const lead = (root && categoryLead[root.slug]) || (root?.description && leadSentence(root.description)) || sectionLead[section.id];
+  const lead = (sub && categoryLead[sub.slug]) || (root && categoryLead[root.slug]) || (root?.description && leadSentence(root.description)) || sectionLead[section.id];
   const chainOf = categoryChain(tree);
   const chains = new Map(scope.map((series) => [series.id, chainOf(series)]));
+  const stageScope = sub ? scope.filter((series) => chains.get(series.id)?.includes(sub.slug)) : scope;
   const result = runQuery(scope, query, (item) => chains.get(item.id) ?? [], resultsPerPage);
   const rootsWithProducts = new Set(rootIds);
   const roots = tree.roots(section.id).filter((node) => rootsWithProducts.has(node.id));
@@ -76,11 +79,11 @@ export function CatalogView({ section, root, tree, scope, rootIds, query }: {
     else groups.push({ layout, items: [{ series, index }] });
   });
   return <>
-    <JsonLd data={breadcrumbLd([{ name: "Начало", href: "/" }, { name: section.label, href: section.href }, ...(root ? [{ name: root.name, href: base }] : [])])} />
+    <JsonLd data={breadcrumbLd([{ name: "Начало", href: "/" }, { name: section.label, href: section.href }, ...(root ? [{ name: root.name, href: base }] : []), ...(sub ? [{ name: sub.name, href: subcategoryHref(sub, tree) ?? base }] : [])])} />
     <Header />
     <main id="main" className="wrap m2-inner-main material-catalog">
-      <nav className="material-crumb" aria-label="Път"><Link href="/produkti" prefetch={false}>Каталог</Link><span aria-hidden="true">›</span>{root ? <Link href={section.href} prefetch={false}>{section.label}</Link> : <span aria-current="page">{section.label}</span>}</nav>
-      <SectionStage section={section} root={root} tree={tree} scope={scope} lead={lead} />
+      <nav className="material-crumb" aria-label="Път"><Link href="/produkti" prefetch={false}>Каталог</Link><span aria-hidden="true">›</span>{root ? <Link href={section.href} prefetch={false}>{section.label}</Link> : <span aria-current="page">{section.label}</span>}{sub && root && <><span aria-hidden="true">›</span><Link href={base} prefetch={false}>{root.name}</Link></>}</nav>
+      <SectionStage section={section} root={sub ?? root} tree={tree} scope={stageScope} lead={lead} />
       <CatalogFilters base={base} query={query} total={result.total} facets={facets.filter(({ options }) => options.length)}
         tones={TONES.filter((tone) => tones.has(tone) || query.ton === tone)} allowLook={allowLook}
         showUsage={section.id === "floors"}

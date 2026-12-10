@@ -7,7 +7,7 @@ import { catalog } from "@/lib/catalog";
 import { seoOverride } from "@/lib/content";
 import { leadSentence } from "@/lib/catalog/description";
 import { parseQuery } from "@/lib/catalog/query";
-import { CategoryTree, categoryHref, sectionBySlug } from "@/lib/catalog/routes";
+import { CategoryTree, categoryHref, sectionBySlug, subcategoryHref } from "@/lib/catalog/routes";
 
 type Props = {
   params: Promise<{ section: string; category: string }>;
@@ -23,16 +23,20 @@ async function load(sectionSlug: string, categorySlug: string) {
   return { section, tree, root };
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const p = await params;
   const found = await load(p.section, p.category);
   if (!found) return {};
+  // филтърът ?vid= за подкатегория със своя страница сочи нея като каноничен адрес (решение 64)
+  const vid = (await searchParams).vid;
+  const sub = typeof vid === "string" ? found.tree.bySlugIn(vid) : undefined;
+  const subHref = sub && sub.parentId === found.root.id ? subcategoryHref(sub, found.tree) : undefined;
   // заглавието и описанието от панела (SEO) имат предимство; празно = подразбиращото се
   const seo = await seoOverride(categoryHref(found.root));
   return {
     title: seo.title ?? `${found.root.name} — ${found.section.label} | ${site.name}`,
     description: seo.description ?? ((found.root.description && leadSentence(found.root.description)) || sectionLead[found.section.id]),
-    alternates: { canonical: categoryHref(found.root) },
+    alternates: { canonical: subHref ?? categoryHref(found.root) },
   };
 }
 

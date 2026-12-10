@@ -7,7 +7,7 @@ import "server-only";
 import { sections } from "@/config/sections";
 import { segments } from "@/content/segments";
 import { catalog } from "@/lib/catalog";
-import { CategoryTree, categoryHref, seriesHref } from "@/lib/catalog/routes";
+import { CategoryTree, categoryHref, seriesHref, subcategoryHref, subcategoryPages } from "@/lib/catalog/routes";
 import { editorialPaths } from "@/lib/retail-content";
 import { livePosts } from "./index";
 
@@ -31,6 +31,7 @@ export async function sitemapEntries(now: Date = new Date()): Promise<SitemapEnt
     ...segments.map((g) => ({ path: `/obekti/${g.id}`, priority: 0.7 })),
     ...sections.map((s) => ({ path: s.href, priority: 0.8 })),
     ...categories.filter((c) => !c.parentId && c.sectionId && withSeries.has(c.id)).map((c) => ({ path: categoryHref(c), priority: 0.7 })),
+    ...subcategoryPages(tree, series).map((c) => ({ path: subcategoryHref(c, tree)!, priority: 0.6 })),
     ...series.map((s) => ({ path: seriesHref(s, tree), priority: 0.5 })),
   ];
 }

@@ -8,7 +8,7 @@ import { sections } from "@/config/sections";
 import { segments } from "@/content/segments";
 import { site } from "@/content/site";
 import { catalog } from "@/lib/catalog";
-import { CategoryTree, categoryHref, seriesHref } from "@/lib/catalog/routes";
+import { CategoryTree, categoryHref, seriesHref, subcategoryHref, subcategoryPages } from "@/lib/catalog/routes";
 import { editorialPaths } from "@/lib/retail-content";
 import { livePosts } from "./index";
 
@@ -66,6 +66,7 @@ export async function createRouteResolver(now: Date = new Date()): Promise<Route
   const ok = new Set<string>(STATIC_PATHS);
   for (const s of sections) ok.add(s.href);
   for (const c of categories) if (!c.parentId && c.sectionId) ok.add(categoryHref(c));
+  for (const c of subcategoryPages(tree, series)) ok.add(subcategoryHref(c, tree)!);
   for (const p of posts) ok.add(`/blog/${p.slug}`);
   for (const g of segments) ok.add(`/obekti/${g.id}`);
   const seriesBySlug = new Map<string, string>();

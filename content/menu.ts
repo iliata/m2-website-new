@@ -68,6 +68,7 @@ export const menuPanels: Record<MenuSectionId, MenuPanel> = {
         links: [
           { label: "Стенни облицовки", href: "/steni/stenni-oblitsovki" },
           { label: "Плочки и фаянс", href: "/banya/plochki-granitogres-i-fayans" },
+          { label: "Аксесоари за облицовки", href: "/steni/aksesoari-za-oblitsovki" },
         ],
       },
     ],
@@ -103,14 +104,43 @@ export const menuPanels: Record<MenuSectionId, MenuPanel> = {
     },
   },
   bath: {
-    lead: "Плочки, санитария и смесители за цялата баня.",
+    lead: "Плочки, санитария, смесители и обзавеждане за цялата баня.",
     all: "Всичко за банята",
     groups: [
       {
-        title: "Баня",
+        title: "Плочки и санитарен фаянс",
         links: [
-          { label: "Плочки, гранитогрес и фаянс", href: "/banya/plochki-granitogres-i-fayans" },
-          { label: "Санитария и смесители", href: "/banya/sanitaren-fayans" },
+          { label: "Плочки и фаянс", href: "/banya/plochki-granitogres-i-fayans" },
+          { label: "Тоалетни чинии", href: "/banya/sanitaren-fayans/toaletni-chinii" },
+          { label: "Умивалници", href: "/banya/sanitaren-fayans/umivalnitsi" },
+          { label: "Седалки и капаци", href: "/banya/sanitaren-fayans/sedalki-i-kapatsi" },
+          { label: "Целият санитарен фаянс", href: "/banya/sanitaren-fayans" },
+        ],
+      },
+      {
+        title: "Душ и вана",
+        links: [
+          { label: "Смесители", href: "/banya/smesiteli" },
+          { label: "Душове и душ системи", href: "/banya/dushove-i-dush-sistemi" },
+          { label: "Душ кабини и паравани", href: "/banya/paravani-i-dush-kabini" },
+          { label: "Вани", href: "/banya/vani" },
+        ],
+      },
+      {
+        title: "Обзавеждане",
+        links: [
+          { label: "Мебели за баня", href: "/banya/mebeli" },
+          { label: "Огледала", href: "/banya/ogledala" },
+          { label: "Аксесоари за баня", href: "/banya/aksesoari" },
+        ],
+      },
+      {
+        title: "Монтаж и части",
+        links: [
+          { label: "Структури и казанчета", href: "/banya/kazancheta-i-strukturi" },
+          { label: "Тела за вграждане", href: "/banya/chasti-za-vgrazhdane" },
+          { label: "Сифони", href: "/banya/sifoni" },
+          { label: "Резервни части", href: "/banya/rezervni-chasti" },
         ],
       },
       {
@@ -130,13 +160,14 @@ export const menuPanels: Record<MenuSectionId, MenuPanel> = {
     },
   },
   outdoor: {
-    lead: "Декинг и изкуствена трева за терасата и двора.",
+    lead: "Декинг, външна облицовка и изкуствена трева за терасата и двора.",
     all: "Всичко за навън",
     groups: [
       {
         title: "Навън",
         links: [
           { label: "Декинг", href: "/navan/deking" },
+          { label: "Външна облицовка", href: "/navan/vanshna-oblitsovka" },
           { label: "Изкуствена трева", href: "/navan/izkustvena-treva" },
         ],
       },

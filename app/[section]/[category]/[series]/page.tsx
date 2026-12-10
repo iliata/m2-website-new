@@ -4,8 +4,8 @@ import { SeriesView } from "@/components/catalog/SeriesView";
 import { site } from "@/content/site";
 import { catalog } from "@/lib/catalog";
 import { leadSentence } from "@/lib/catalog/description";
-import { CategoryTree, sectionBySlug, seriesHref } from "@/lib/catalog/routes";
-import { variantName } from "@/lib/catalog/query";
+import { CategoryTree, sectionBySlug, seriesHref, subcategoryHref } from "@/lib/catalog/routes";
+import { parseQuery, variantName } from "@/lib/catalog/query";
 import { relatedSeries } from "@/lib/catalog/related-source";
 import { isFloorReady } from "@/lib/catalog/visualizer";
 import { inquiryLive } from "@/lib/inquiry";
@@ -29,7 +29,32 @@ async function load(p: { section: string; category: string; series: string }, ts
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
+/**
+ * Подкатегория със своя страница (решение 64): /banya/sanitaren-fayans/toaletni-chinii. Същият каталог като
+ * категорията с филтъра ?vid=, но със свой адрес, заглавие и каноничен адрес. Сериите нямат такива адреси.
+ */
+async function loadSubcategory(p: { section: string; category: string; series: string }) {
+  const section = sectionBySlug(p.section);
+  if (!section) return null;
+  const tree = new CategoryTree(await catalog.categories());
+  const sub = tree.bySlugIn(p.series);
+  const root = sub?.parentId ? tree.get(sub.parentId) : undefined;
+  if (!sub || !root || root.slug !== p.category || root.sectionId !== section.id || !subcategoryHref(sub, tree)) return null;
+  return { section, tree, root, sub, href: subcategoryHref(sub, tree)! };
+}
+
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+  const sub = await loadSubcategory(await params);
+  if (sub) {
+    // при нужда: страниците на сериите не зареждат съдържанието от панела
+    const { seoOverride } = await import("@/lib/content");
+    const seo = await seoOverride(sub.href);
+    return {
+      title: seo.title ?? `${sub.sub.name} — ${sub.root.name} | ${site.name}`,
+      description: seo.description ?? `${sub.sub.name}: ${sub.root.name.toLowerCase()} в шоурума на ${site.name} в София.`,
+      alternates: { canonical: sub.href },
+    };
+  }
   const found = await load(await params, one((await searchParams).tsvyat));
   if (!found) return {};
   const { series: s, variant: v, root, tree } = found;
@@ -47,6 +72,15 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 export default async function SeriesPage({ params, searchParams }: Props) {
   const p = await params;
   const query = await searchParams;
+  const sub = await loadSubcategory(p);
+  if (sub) {
+    const { CatalogView } = await import("@/components/catalog/CatalogView");
+    const [scope, rootIds] = await Promise.all([
+      catalog.listSeries({ sectionId: sub.section.id, categoryId: sub.root.id, withSubcategories: true }),
+      catalog.sectionRoots(sub.section.id),
+    ]);
+    return <CatalogView section={sub.section} root={sub.root} sub={sub.sub} tree={sub.tree} scope={scope} rootIds={rootIds} query={{ ...parseQuery(query), vid: sub.sub.slug }} />;
+  }
   const tsvyat = one(query.tsvyat);
   const found = await load(p, tsvyat);
   if (!found) notFound();
