@@ -153,22 +153,50 @@ async function measure(ref: Reference | null, side: number, repeats: number, dum
   const colour = roomFromSegmentation(null, pixels);
   const argmax = rawMasks(raw, width, height, truth);
   const compareWithRef = (masks: Record<Surface, Mask>) => truth ? compare(masks, truth) : null;
-  let wallLead35 = null;
+  let wallLead35 = null, floorLead35 = null, rugBlock = null, rugAndWall = null, rugAndBoth = null, rugToFloor = null, wallLeadIfLow = null, combined = null, baseWallShare = null;
   if (truth && side === 640) {
-    // Diagnostic ablation. Restore weak wall pixels only where wall wins across all original classes.
-    const groups = raw.groups.slice();
+    // Диагностични проби, само тук. Сайтът не се променя (О10, docs/plans/visualizer-eval.md).
     const area = raw.w * raw.h;
-    for (let i = 0; i < area; i++) {
-      if (raw.classIds[i] === 0 && groups[area + i] >= Math.round(0.35 * 255)) {
-        groups[area + i] = Math.max(groups[area + i], Math.round(0.52 * 255));
+    // слабите пиксели се вдигат над прага само там, където класът и без това води сред всички класове на модела
+    const lead = (groups: Uint8Array, cls: number, group: number) => {
+      for (let i = 0; i < area; i++) {
+        if (raw.classIds[i] === cls && groups[group * area + i] >= Math.round(0.35 * 255)) {
+          groups[group * area + i] = Math.max(groups[group * area + i], Math.round(0.52 * 255));
+        }
       }
-    }
-    wallLead35 = compareWithRef(roomFromSegmentation({ ...raw, groups }, pixels).own.masks);
+    };
+    // килимът като преграда и за пода по цвят: групата „завеса/щора“ (block) се сменя с max(block, килим)
+    const rug = (groups: Uint8Array) => {
+      for (let i = 0; i < area; i++) groups[6 * area + i] = Math.max(groups[6 * area + i], groups[5 * area + i]);
+    };
+    const variant = (...steps: ((groups: Uint8Array) => void)[]) => {
+      const groups = raw.groups.slice();
+      for (const step of steps) step(groups);
+      return compareWithRef(roomFromSegmentation({ ...raw, groups }, pixels).own.masks);
+    };
+    wallLead35 = variant((g) => lead(g, 0, 1));
+    floorLead35 = variant((g) => lead(g, 3, 0));
+    rugBlock = variant(rug);
+    rugAndWall = variant(rug, (g) => lead(g, 0, 1));
+    rugAndBoth = variant(rug, (g) => lead(g, 0, 1), (g) => lead(g, 3, 0));
+    // килимът като под, само когато моделът почти не вижда под (под 4 % от снимката), а „килим“ води на поне 10 %
+    const share = (cls: number) => raw.classIds.reduce((sum, id) => sum + Number(id === cls), 0) / area;
+    const rugFloor = (groups: Uint8Array) => {
+      if (share(3) >= 0.04 || share(28) < 0.1) return;
+      for (let i = 0; i < area; i++) groups[i] = Math.max(groups[i], groups[5 * area + i]);
+    };
+    // вдигането на слабата стена само когато стената от модела е малка (под 25 % от снимката)
+    const baseWall = detected.own.masks.wall.reduce((sum, v) => sum + Number(v >= 128), 0) / detected.own.masks.wall.length;
+    const wallIfLow = (groups: Uint8Array) => { if (baseWall < 0.25) lead(groups, 0, 1); };
+    baseWallShare = baseWall;
+    rugToFloor = variant(rugFloor);
+    wallLeadIfLow = variant(wallIfLow);
+    combined = variant(rugFloor, wallIfLow);
   }
   return {
     side, input: raw.input, output: [raw.w, raw.h], size: [width, height], times, postMs, result: detected.result,
     raw: compareWithRef(argmax.masks), refined: compareWithRef(only), final: compareWithRef(detected.own.masks),
-    colour: compareWithRef(colour.own.masks), wallLead35, rawTop: { floor: argmax.floorClasses, wall: argmax.wallClasses },
+    colour: compareWithRef(colour.own.masks), wallLead35, floorLead35, rugBlock, rugAndWall, rugAndBoth, rugToFloor, wallLeadIfLow, combined, baseWall: baseWallShare, rawTop: { floor: argmax.floorClasses, wall: argmax.wallClasses },
     ...(dump && { masks: Object.fromEntries(surfaces.map((surface) => [surface, png(detected.own.masks[surface], width, height)])) }),
   };
 }
