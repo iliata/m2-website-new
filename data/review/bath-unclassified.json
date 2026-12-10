@@ -1,0 +1,812 @@
+{
+ "note": "Серии от банята без доказателство за категория (остават в „Санитарен фаянс“) и разминавания между името и полето „Тип“ от стария сайт (решава името). data/category-structure.json",
+ "moved": {
+  "name": 1773,
+  "kit": 69,
+  "mirror": 49,
+  "oldType": 84
+ },
+ "review": [
+  {
+   "slug": "promo-komplekt-grohe-rapid-sl-2-v-1-s-skate-air-3850500-38763001",
+   "name": "Промо комплект Grohe Rapid Sl 2 в 1 с Skate Air +3850500 38763001",
+   "from": "cat-335",
+   "oldType": "Други"
+  },
+  {
+   "slug": "ideal-standard-shumoizolirashta-podlozhka-r017467",
+   "name": "Ideal Standard шумоизолираща подложка R017467",
+   "from": "cat-339",
+   "oldType": "Други"
+  },
+  {
+   "slug": "ideal-standard-ceraplus-elektronna-upravlyavashta-kutia-bez-zahranvane-a3809nu",
+   "name": "Ideal Standard Ceraplus електронна управляваща кутия без захранване A3809NU",
+   "from": "cat-339",
+   "oldType": "Други"
+  },
+  {
+   "slug": "roca-elegant-plus-komplekt-2-drazhki-583mm-cheren-mat-a816992485",
+   "name": "Roca Elegant Plus комплект 2 дръжки (583мм)? черен мат A816992485",
+   "from": "cat-339"
+  },
+  {
+   "slug": "roca-shumoizolirasht-element-890063000",
+   "name": "Roca шумоизолиращ елемент 890063000",
+   "from": "cat-339"
+  },
+  {
+   "slug": "roca-the-gap-konzola-a337470000",
+   "name": "Roca The Gap конзола A337470000",
+   "from": "cat-339"
+  },
+  {
+   "slug": "roca-debba-konzola-a335990000",
+   "name": "Roca Debba конзола A335990000",
+   "from": "cat-339",
+   "oldType": "Други"
+  },
+  {
+   "slug": "roca-the-gap-polukonzola-s-kr-el-a337471000",
+   "name": "Roca The Gap полуконзола с кр.ел. A337471000",
+   "from": "cat-339",
+   "oldType": "Други"
+  },
+  {
+   "slug": "roca-promopaket-vgraden-cala-white-matt-a5a066eb00-a5b5250b00-a5b2250b00-a5b0250b00-a5b8113b00-a5b2116b00",
+   "name": "Roca промопакет вграден Cala White Matt A5A066EB00+A5B5250B00+A5B2250B00+A5B0250B00+A5B8113B00+A5B2116B00",
+   "from": "cat-335"
+  },
+  {
+   "slug": "roca-promopaket-vgraden-t-1000-a5a0d09cn0-a525869403-a5b0250cn0-a5b5250cn0-a5b2118cn0-a5b9b61cn0-a5b3950cn0-titanium-black",
+   "name": "Roca промопакет вграден T-1000 A5A0D09CN0+A525869403+A5B0250CN0+A5B5250CN0+A5B2118CN0+A5B9B61CN0+A5B3950CN0, Titanium Black",
+   "from": "cat-335"
+  },
+  {
+   "slug": "roca-promopaket-optica-vortex-duplo-s-compact-a8900a0020-a346v13000-a801f72002-2020120113019",
+   "name": "Roca промопакет Optica Vortex + Duplo S Compact A8900A0020+A346V13000+A801F72002 2020120113019",
+   "from": "cat-335"
+  },
+  {
+   "slug": "roca-promopaket-optica-vortex-duplo-s-a8900a902e-a346v13000-a801f72002-2020120113018",
+   "name": "Roca промопакет Optica Vortex + Duplo S A8900A902E+A346V13000+A801F72002 2020120113018",
+   "from": "cat-335"
+  },
+  {
+   "slug": "grohe-promopaket-rapid-sl-2-v-1-s-skate-air-3850500-38763001",
+   "name": "Grohe промопакет Rapid Sl 2 в 1 с Skate Air +3850500 38763001",
+   "from": "cat-280",
+   "oldType": "Комплекти (промо)"
+  },
+  {
+   "slug": "grohe-promo-26250000-rainshower-system-smartcontrol-360duo-26250000",
+   "name": "Grohe промо 26250000 Rainshower System Smartcontrol 360DUO `26250000",
+   "from": "cat-280",
+   "oldType": "Други"
+  },
+  {
+   "slug": "grohe-38528001-3855800m-38732dc0-promo-paket-3-v-1-supersteel-4454510043",
+   "name": "Grohe 38528001+3855800м+38732dc0 промо пакет 3 в 1 - Supersteel 4454510043",
+   "from": "cat-280",
+   "oldType": "Комплекти (промо)"
+  },
+  {
+   "slug": "grohe-38528001-3855800m-38732da0-promo-paket-3-v-1-warm-sunset-4454510038",
+   "name": "Grohe 38528001+3855800м+38732da0 промо пакет 3 в 1 - Warm Sunset 4454510038",
+   "from": "cat-280",
+   "oldType": "Комплекти (промо)"
+  },
+  {
+   "slug": "grohe-38528001-3855800m-38732dl0-promo-paket-3-v-1-brushed-warm-sunset-4454510037",
+   "name": "Grohe 38528001+3855800м+38732dl0 промо пакет 3 в 1 - Brushed Warm Sunset 4454510037",
+   "from": "cat-280",
+   "oldType": "Комплекти (промо)"
+  },
+  {
+   "slug": "grohe-svarzvane-na-fitingi-42944000",
+   "name": "Grohe свързване на фитинги 42944000",
+   "from": "cat-280",
+   "oldType": "Други"
+  },
+  {
+   "slug": "grohe-kutia-za-infrachervena-elektronika-36264000",
+   "name": "Grohe kутия за инфрачервена електроника 36264000",
+   "from": "cat-280",
+   "oldType": "Други"
+  },
+  {
+   "slug": "grohe-grohe-sense-guard-inteligenten-kontrol-na-vodata-22500ln0",
+   "name": "Grohe Grohe Sense Guard интелигентен контрол на водата 22500LN0",
+   "from": "cat-280",
+   "oldType": "Други"
+  },
+  {
+   "slug": "grohe-relexa-65-stranichna-hidromasazhna-dyuza-s-2-strui-27067000",
+   "name": "Grohe Relexa 65 странична хидромасажна дюза с 2 струи 27067000",
+   "from": "cat-280",
+   "oldType": "Други"
+  },
+  {
+   "slug": "grohe-grohtherm-micro-svarzvasht-kopmlekt-47533000",
+   "name": "Grohe Grohtherm Micro свързващ копмлект 47533000",
+   "from": "cat-280",
+   "oldType": "Други"
+  },
+  {
+   "slug": "grohe-f-digital-deluxe-generator-za-para-transformator-400-v-27934000",
+   "name": "Grohe F-digital Deluxe генератор за пара, трансформатор 400 V 27934000",
+   "from": "cat-280",
+   "oldType": "Други"
+  },
+  {
+   "slug": "grohe-f-digital-deluxe-bluetooth-adaptor-36371000",
+   "name": "Grohe F-digital Deluxe Bluetooth адаптор 36371000",
+   "from": "cat-280",
+   "oldType": "Други"
+  },
+  {
+   "slug": "grohe-f-digital-deluxe-zahranvane-s-transformator-kam-elektricheskata-mrezha-42429000",
+   "name": "Grohe F-digital Deluxe захранване с трансформатор към електрическата мрежа 42429000",
+   "from": "cat-280",
+   "oldType": "Други"
+  },
+  {
+   "slug": "grohe-38528001-3855800m-38732a00-promo-paket-3-v-1-hard-graphite-4454510042",
+   "name": "Grohe 38528001+3855800м+38732a00 промо пакет 3 в 1 - Hard Graphite 4454510042",
+   "from": "cat-280",
+   "oldType": "Промо комплекти"
+  },
+  {
+   "slug": "grohe-38528001-3855800m-38732al0-promo-paket-3-v-1-brushed-hard-graphite-4454510041",
+   "name": "Grohe 38528001+3855800м+38732al0 промо пакет 3 в 1 - Brushed Hard Graphite 4454510041",
+   "from": "cat-280",
+   "oldType": "Промо комплекти"
+  },
+  {
+   "slug": "grohe-38528001-3855800m-38732gn0-promo-paket-3-v-1-brushed-cool-sunrise-4454510040",
+   "name": "Grohe 38528001+3855800м+38732gn0 промо пакет 3 в 1 - Brushed Cool Sunrise 4454510040",
+   "from": "cat-280",
+   "oldType": "Промо комплекти"
+  },
+  {
+   "slug": "grohe-38528001-3855800m-38732gl0-promo-paket-3-v-1-cool-sunrise-4454510039",
+   "name": "Grohe 38528001+3855800м+38732gl0 промо пакет 3 в 1 - Cool Sunrise 4454510039",
+   "from": "cat-280",
+   "oldType": "Промо комплекти"
+  },
+  {
+   "slug": "grohe-grohe-blue-adaptor-co2-40962000",
+   "name": "Grohe Grohe Blue адаптор CO2 40962000",
+   "from": "cat-280",
+   "oldType": "Други"
+  },
+  {
+   "slug": "grohe-eurosmart-new-stoyasht-kuhnya-33202003",
+   "name": "Grohe Eurosmart New стоящ кухня 33202003",
+   "from": "cat-280",
+   "oldType": "Други"
+  },
+  {
+   "slug": "grohe-distantsionno-za-nastroyka-na-vsichki-infracherveni-produkti-36407001",
+   "name": "Grohe дистанционно за настройка на всички инфрачервени продукти 36407001",
+   "from": "cat-280",
+   "oldType": "Други"
+  },
+  {
+   "slug": "grohe-adaptor-za-gd2-4-5-l-42333000",
+   "name": "Grohe aдаптор за GD2, 4,5 L 42333000",
+   "from": "cat-280",
+   "oldType": "Други"
+  },
+  {
+   "slug": "grohe-komplekt-za-spestyavane-na-voda-48189000",
+   "name": "Grohe комплект за спестяване на вода 48189000",
+   "from": "cat-280",
+   "oldType": "Други"
+  },
+  {
+   "slug": "grohe-bau-ceramic-konzola-39425000",
+   "name": "Grohe Bau Ceramic конзола 39425000",
+   "from": "cat-280",
+   "oldType": "Други"
+  },
+  {
+   "slug": "grohe-rapid-sl-za-invalidni-drazhki-pridarzhasht-element-1-13m-visochina-38559001",
+   "name": "Grohe Rapid Sl за инвалидни дръжки, придържащ елемент, 1.13м височина 38559001",
+   "from": "cat-280",
+   "oldType": "Други"
+  },
+  {
+   "slug": "ideal-standard-connect-polukonzola-golyama-e797401",
+   "name": "Ideal Standard Connect полуконзола голяма E797401",
+   "from": "cat-339",
+   "oldType": "Други"
+  },
+  {
+   "slug": "rapid-sl-shumoizolirasht-37131000",
+   "name": "Rapid Sl шумоизолиращ 37131000",
+   "from": "cat-339"
+  },
+  {
+   "slug": "strada-ii-polukonzola-t299601",
+   "name": "Strada II полуконзола T299601",
+   "from": "cat-339"
+  },
+  {
+   "slug": "adele-polukonzola-a335191000",
+   "name": "Adele полуконзола A335191000",
+   "from": "cat-339"
+  },
+  {
+   "slug": "debba-polukonzola-a337991000",
+   "name": "Debba полуконзола A337991000",
+   "from": "cat-339"
+  }
+ ],
+ "conflicts": [
+  {
+   "slug": "promo-komplekt-grohe-rapid-sl-3-v-1-struktura-za-vgrazhdane-rapid-sl-buton-skate-air-s-vklyuchena-montazhna-kutia-39503000",
+   "name": "Промо комплект Grohe Rapid Sl 3 в 1 структура за вграждане Rapid Sl + бутон Skate Air S + включена монтажна кутия 39503000",
+   "byName": "cat-341",
+   "byOldType": "cat-349"
+  },
+  {
+   "slug": "hansgrohe-klik-za-umivalnik-s-prelivnik-push-open-tsvyat-hrom-50100000",
+   "name": "Hansgrohe клик за умивалник с преливник (Push-open), цвят хром 50100000",
+   "byName": "cat-350",
+   "byOldType": "cat-348"
+  },
+  {
+   "slug": "hansgrohe-klik-za-umivalnik-s-prelivnik-push-open-tsvyat-matt-black-50100670",
+   "name": "Hansgrohe клик за умивалник с преливник (Push-open), цвят Matt Black 50100670",
+   "byName": "cat-350",
+   "byOldType": "cat-348"
+  },
+  {
+   "slug": "grohe-29197dl0-essence-vgraden-smesitel-za-dush-s-vatreshna-chast-malka-rozetka-brushed-warm-sunset-29197dl0",
+   "name": "Grohe 29197DL0 Essence вграден смесител за душ с вътрешна част (малка розетка), Brushed Warm Sunset `29197DL0",
+   "byName": "cat-346",
+   "byOldType": "cat-349"
+  },
+  {
+   "slug": "grohe-1024642430-klik-klak-izpraznitel-za-mivka-s-prelivnik-matt-black-1024642430",
+   "name": "Grohe 1024642430 клик-клак изпразнител за мивка с преливник, Matt Black `1024642430",
+   "byName": "cat-350",
+   "byOldType": "cat-348"
+  },
+  {
+   "slug": "grohe-1024712430-essentials-drazhka-za-vana-matt-black-1024712430",
+   "name": "Grohe 1024712430 Essentials дръжка за вана, Matt Black `1024712430",
+   "byName": "cat-336",
+   "byOldType": "cat-338"
+  },
+  {
+   "slug": "grohe-promo-euphoria-smartcontrol-system-310-duo-dush-s-ma-termostat-26507000",
+   "name": "Grohe промо Euphoria Smartcontrol System 310 Duo душ с-ма термостат `26507000",
+   "byName": "cat-340",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-promo-33591003-eurostyle-new-za-vana-dush-bez-aksesoari-33591003",
+   "name": "Grohe промо 33591003 Eurostyle New за вана душ без аксесоари `33591003",
+   "byName": "cat-338",
+   "byOldType": "cat-336"
+  },
+  {
+   "slug": "grohe-solido-euro-ceramic-3in1-rimless-vortex-bez-buton-136862sh00",
+   "name": "Grohe Solido Euro Ceramic 3in1 Rimless Vortex - без бутон 136862SH00",
+   "byName": "cat-347",
+   "byOldType": "cat-341"
+  },
+  {
+   "slug": "grohe-tempesta-cosmopolitan-100-dush-garnitura-s-2-vida-strui-900-mm-27788002",
+   "name": "Grohe Tempesta Cosmopolitan 100 душ гарнитура с 2 вида струи ,900 Mm 27788002",
+   "byName": "cat-340",
+   "byOldType": "cat-344"
+  },
+  {
+   "slug": "grohe-tectron-bau-e-buton-s-infracherven-senzor-6v-litieva-bateria-39882000",
+   "name": "Grohe Tectron Bau E бутон с инфрачервен сензор, 6V литиева батерия 39882000",
+   "byName": "cat-341",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-essence-infracherven-ventil-za-umivalnik-s-transformator-220v-36447000",
+   "name": "Grohe Essence инфрачервен вентил за умивалник ,с трансформатор 220V 36447000",
+   "byName": "cat-346",
+   "byOldType": "cat-344"
+  },
+  {
+   "slug": "grohe-cube-ceramic-umivalnik-50-sm-s-otvor-za-smesitel-3947400h",
+   "name": "Grohe Cube Ceramic умивалник 50 см с отвор за смесител 3947400H",
+   "byName": "cat-348",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-klik-klak-klapan-za-umivalnik-1-1-4-cool-sunrise-65807gl0",
+   "name": "Grohe клик-клак клапан за умивалник 1 1/4“ Cool Sunrise 65807GL0",
+   "byName": "cat-350",
+   "byOldType": "cat-344"
+  },
+  {
+   "slug": "grohe-cube-ceramic-umivalnik-za-vgrazhdane-80-sm-s-otvor-za-smesitel-3947600h",
+   "name": "Grohe Cube Ceramic умивалник за вграждане 80 см с отвор за смесител 3947600H",
+   "byName": "cat-348",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-universalen-izpraznitel-ventil-servo-43486000",
+   "name": "Grohe универсален изпразнител вентил, серво 43486000",
+   "byName": "cat-350",
+   "byOldType": "cat-344"
+  },
+  {
+   "slug": "grohe-rainshower-icon-100-dush-garnitura-27383000",
+   "name": "Grohe Rainshower Icon 100 душ гарнитура 27383000",
+   "byName": "cat-340",
+   "byOldType": "cat-344"
+  },
+  {
+   "slug": "grohe-rainshower-smartactive-130-cube-dush-garnitura-s-postavka-za-dush-s-3-strui-26589000",
+   "name": "Grohe Rainshower Smartactive 130 Cube душ гарнитура с поставка за душ с 3 струи 26589000",
+   "byName": "cat-340",
+   "byOldType": "cat-336"
+  },
+  {
+   "slug": "grohe-cube-ceramic-umivalnik-45sm-s-otvor-za-smesitel-3948300h",
+   "name": "Grohe Cube Ceramic умивалник 45см с отвор за смесител 3948300H",
+   "byName": "cat-348",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-tyalo-za-vgrazhdane-kam-chetiri-petdupkova-kombinatsia-za-vana-29037002",
+   "name": "Grohe тяло за вграждане към четири/петдупкова комбинация за вана 29037002",
+   "byName": "cat-349",
+   "byOldType": "cat-338"
+  },
+  {
+   "slug": "grohe-klik-klak-klapan-za-umivalnik-bez-prelivnik-1-1-4-hard-graphite-65807a00",
+   "name": "Grohe клик-клак клапан за умивалник без преливник 1 1/4“, Hard Graphite 65807A00",
+   "byName": "cat-350",
+   "byOldType": "cat-344"
+  },
+  {
+   "slug": "grohe-rapid-sl-struktura-za-vgrazhdane-za-wc-1-13m-visochina-38536001",
+   "name": "Grohe Rapid Sl структура за вграждане за Wc, 1.13м височина 38536001",
+   "byName": "cat-341",
+   "byOldType": "cat-347"
+  },
+  {
+   "slug": "grohe-concetto-sink-bundle-komplekt-kuhnenska-mivka-86-50-i-smesitel-31570sd0",
+   "name": "Grohe Concetto Sink Bundle комплект кухненска мивка 86*50 и смесител 31570SD0",
+   "byName": "cat-348",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-bauloop-kuhnenski-ventil-1-2-31222000",
+   "name": "Grohe Bauloop кухненски вентил 1/2? 31222000",
+   "byName": "cat-346",
+   "byOldType": "cat-344"
+  },
+  {
+   "slug": "grohe-klik-klak-klapan-za-umivalnik-bez-prelivnik-1-1-4-65807000",
+   "name": "Grohe клик-клак клапан за умивалник без преливник 1 1/4 65807000",
+   "byName": "cat-350",
+   "byOldType": "cat-344"
+  },
+  {
+   "slug": "grohe-akrilna-postavka-za-dush-sistema-26362ln1",
+   "name": "Grohe акрилна поставка за душ система 26362LN1",
+   "byName": "cat-336",
+   "byOldType": "cat-340"
+  },
+  {
+   "slug": "grohe-grohtherm-dush-garnitura-rainshower-cosmopolitan-310-34730000",
+   "name": "Grohe Grohtherm душ гарнитура Rainshower Cosmopolitan 310 34730000",
+   "byName": "cat-340",
+   "byOldType": "cat-344"
+  },
+  {
+   "slug": "grohe-bauloop-dvudupkov-smesitel-za-umivalnik-vanshna-i-vatreshna-chast-20289000",
+   "name": "Grohe Bauloop двудупков смесител за умивалник (външна и вътрешна част) 20289000",
+   "byName": "cat-346",
+   "byOldType": "cat-349"
+  },
+  {
+   "slug": "grohe-surf-buton-za-pisoar-38808000",
+   "name": "Grohe Surf бутон за писоар 38808000",
+   "byName": "cat-341",
+   "byOldType": "cat-343"
+  },
+  {
+   "slug": "grohe-tectron-skate-infrachervena-aktivator-za-pisoar-6v-hrom-37324001",
+   "name": "Grohe Tectron Skate инфрачервена активатор за писоар 6V, хром 37324001",
+   "byName": "cat-341",
+   "byOldType": "cat-343"
+  },
+  {
+   "slug": "grohe-essentials-rezervna-chetka-cherna-40791ks1",
+   "name": "Grohe Essentials резервна четка, черна 40791KS1",
+   "byName": "cat-344",
+   "byOldType": "cat-336"
+  },
+  {
+   "slug": "grohe-grandera-drazhka-za-vana-hrom-zlato-40633ig0",
+   "name": "Grohe Grandera дръжка за вана хром/злато 40633IG0",
+   "byName": "cat-336",
+   "byOldType": "cat-338"
+  },
+  {
+   "slug": "grohe-essentials-rezervna-chetka-byala-40791001",
+   "name": "Grohe Essentials резервна четка бяла 40791001",
+   "byName": "cat-344",
+   "byOldType": "cat-336"
+  },
+  {
+   "slug": "grohe-rapid-sl-za-umivalnik-za-stenen-smesitel-38546000",
+   "name": "Grohe Rapid Sl за умивалник за стенен смесител 38546000",
+   "byName": "cat-348",
+   "byOldType": "cat-341"
+  },
+  {
+   "slug": "grohe-grandera-chetiridupkova-kombinatsia-za-vana-tsvyat-warm-sunset-19936da0",
+   "name": "Grohe Grandera четиридупкова комбинация за вана, цвят: Warm Sunset 19936DA0",
+   "byName": "cat-338",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-veris-chetiridupkova-kombinatsia-za-vana-rachen-dush-i-metalen-shlauh-2000-mm-19373000",
+   "name": "Grohe Veris четиридупкова комбинация за вана ръчен душ и метален шлаух 2000 Mm 19373000",
+   "byName": "cat-338",
+   "byOldType": "cat-340"
+  },
+  {
+   "slug": "grohe-eurosmart-cosmopolitan-chuchur-za-vana-s-prevklyuchvatel-za-vana-dush-13262000",
+   "name": "Grohe Eurosmart Cosmopolitan, чучур за вана, с превключвател за вана/душ 13262000",
+   "byName": "cat-338",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-universal-cube-chuchur-za-vana-13304000",
+   "name": "Grohe Universal Cube чучур за вана 13304000",
+   "byName": "cat-338",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-chetiridupkova-kombinatsia-za-vana-vanshna-chast-19577001",
+   "name": "Grohe четиридупкова комбинация за вана, външна част 19577001",
+   "byName": "cat-338",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-eurocube-chetiridupkova-kombinatsia-za-vana-19897001",
+   "name": "Grohe Eurocube четиридупкова комбинация за вана 19897001",
+   "byName": "cat-338",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-conceto-chuchur-za-vana-13280001",
+   "name": "Grohe Conceto чучур за вана 13280001",
+   "byName": "cat-338",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-euphoria-system-260-termostatna-sistema-za-vana-27475001",
+   "name": "Grohe Euphoria System 260 термостатна система за вана 27475001",
+   "byName": "cat-346",
+   "byOldType": "cat-340"
+  },
+  {
+   "slug": "grohe-rezervna-chetka-za-grandera-40673000",
+   "name": "Grohe резервна четка за Grandera 40673000",
+   "byName": "cat-344",
+   "byOldType": "cat-336"
+  },
+  {
+   "slug": "grohe-eurosmart-care-s-izpraznitel-32788000",
+   "name": "Grohe Eurosmart Care с изпразнител 32788000",
+   "byName": "cat-350",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-veris-stoyasht-chuchur-za-vana-13292000",
+   "name": "Grohe Veris стоящ чучур за вана 13292000",
+   "byName": "cat-338",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-grandera-4-dupkova-kombinatsia-za-vana-19936000",
+   "name": "Grohe Grandera 4 дупкова комбинация за вана 19936000",
+   "byName": "cat-338",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-allure-tridupkova-kombinatsia-za-vana-19316000",
+   "name": "Grohe Allure тридупкова комбинация за вана 19316000",
+   "byName": "cat-338",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-eurostyle-vana-stoyasht-s-edin-otvor-bez-aks-33614001",
+   "name": "Grohe Eurostyle вана стоящ с един отвор без акс. 33614001",
+   "byName": "cat-338",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-veris-smesitel-za-vana-dush-s-aksesoari-rachen-dush-darzhach-za-dush-27188-i-shlauh-1-50-32196000",
+   "name": "Grohe Veris смесител за вана/душ с аксесоари- ръчен душ, държач за душ (27188) и шлаух 1,50 32196000",
+   "byName": "cat-346",
+   "byOldType": "cat-340"
+  },
+  {
+   "slug": "grohe-rapid-sl-struktora-za-vgrazdane-za-wc-1-0m-visochina-38525001",
+   "name": "Grohe Rapid Sl структора за вграздане за Wc, 1.0м височина 38525001",
+   "byName": "cat-347",
+   "byOldType": "cat-341"
+  },
+  {
+   "slug": "grohe-eurocube-chuchur-za-vana-13303000",
+   "name": "Grohe Eurocube чучур за вана 13303000",
+   "byName": "cat-338",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-eurocube-smesitel-za-vana-s-aks-darzhach-za-rachen-dush-rachen-dush-i-shlauh-1-50-23141000",
+   "name": "Grohe Eurocube смесител за вана с акс.-държач за ръчен душ, ръчен душ и шлаух 1.50 23141000",
+   "byName": "cat-346",
+   "byOldType": "cat-340"
+  },
+  {
+   "slug": "grohe-vana-dush-s-aksesoari-rachen-dush-stenno-okachvane-i-shlauh-32832000",
+   "name": "Grohe вана/душ с аксесоари- ръчен душ, стенно окачване и шлаух 32832000",
+   "byName": "cat-338",
+   "byOldType": "cat-340"
+  },
+  {
+   "slug": "grohe-allure-brilliant-chetiridupkova-kombinatsia-za-vana-rachen-dush-i-metalen-shlauh-2000-mm-19787000",
+   "name": "Grohe Allure Brilliant четиридупкова комбинация за вана ръчен душ и метален шлаух 2000 Mm 19787000",
+   "byName": "cat-338",
+   "byOldType": "cat-340"
+  },
+  {
+   "slug": "grohe-grohtherm-3000-cosmopolitan-termostaten-smesitel-za-dush-s-aks-trabno-okachvane-rachen-dush-i-shlauh-34275000",
+   "name": "Grohe Grohtherm 3000 Cosmopolitan термостатен смесител за душ с акс. тръбно окачване ръчен душ и шлаух 34275000",
+   "byName": "cat-346",
+   "byOldType": "cat-340"
+  },
+  {
+   "slug": "grohe-rapido-t-tyalo-za-vgrazhdane-za-termostaten-smesitel-vatreshna-chast-35500000",
+   "name": "Grohe Rapido T tяло за вграждане за термостатен смесител - вътрешна част 35500000",
+   "byName": "cat-346",
+   "byOldType": "cat-349"
+  },
+  {
+   "slug": "grohe-eurostyle-cosmopolitan-4-dupkova-kombinatsia-za-vgrazhdane-za-vana-bez-aks-23048002",
+   "name": "Grohe Eurostyle Cosmopolitan 4-дупкова комбинация за вграждане за вана без акс. 23048002",
+   "byName": "cat-338",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-eurostyle-cosmopolitan-smesitel-za-vana-s-aks-rachen-dush-postavka-za-rachen-dush-27056-shlauh-1-50-33592002",
+   "name": "Grohe Eurostyle Cosmopolitan смесител за вана с акс- ръчен душ, поставка за ръчен душ (27056) шлаух 1.50 33592002",
+   "byName": "cat-346",
+   "byOldType": "cat-340"
+  },
+  {
+   "slug": "grohe-eurodisc-cosmopolitan-smesitel-za-vana-dush-s-aks-rachen-dush-postavka-za-rachen-dush-27056-i-shlauh-1-50-33395002",
+   "name": "Grohe Eurodisc Cosmopolitan смесител за вана/душ с акс.- ръчен душ, поставка за ръчен душ (27056) и шлаух 1,50 33395002",
+   "byName": "cat-346",
+   "byOldType": "cat-340"
+  },
+  {
+   "slug": "grohe-cubeo-vana-dush-bez-aks-matt-black-1018132430",
+   "name": "Grohe Cubeo вана/душ без акс., Matt Black 1018132430",
+   "byName": "cat-338",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-cubeo-vana-dush-bez-aks-1018130000",
+   "name": "Grohe Cubeo вана/душ без акс. 1018130000",
+   "byName": "cat-338",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-universal-chuchur-za-vana-kam-dush-sistema-matt-black-1022132430",
+   "name": "Grohe Universal чучур за вана към душ система, Matt Black 1022132430",
+   "byName": "cat-338",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-rainshower-universal-tyalo-za-vgrazhdane-za-pita-26484000",
+   "name": "Grohe Rainshower Universal тяло за вграждане за пита 26484000",
+   "byName": "cat-349",
+   "byOldType": "cat-340"
+  },
+  {
+   "slug": "grohe-klik-klak-izpraznitel-za-mivka-phantom-black-29510kf0",
+   "name": "Grohe клик-клак изпразнител за мивка, Phantom Black 29510KF0",
+   "byName": "cat-350",
+   "byOldType": "cat-348"
+  },
+  {
+   "slug": "grohe-klik-klak-klapan-za-umivalnik-bez-prelivnik-1-1-4-brushed-hard-graphite-65807al0",
+   "name": "Grohe клик-клак клапан за умивалник без преливник 1 1/4“,brushed Hard Graphite 65807AL0",
+   "byName": "cat-350",
+   "byOldType": "cat-344"
+  },
+  {
+   "slug": "grohe-klik-klak-klapan-za-umivalnik-bez-prelivnik-1-1-4-65807dl0",
+   "name": "Grohe клик-клак клапан за умивалник без преливник 1 1/4“ 65807DL0",
+   "byName": "cat-350",
+   "byOldType": "cat-344"
+  },
+  {
+   "slug": "grohe-surf-buton-za-struktura-za-wc-tsvyat-hrom-glants-37063000",
+   "name": "Grohe Surf бутон за структура за Wc, цвят: хром гланц 37063000",
+   "byName": "cat-341",
+   "byOldType": "cat-347"
+  },
+  {
+   "slug": "grohe-eurosmart-ce-infracherven-ventil-bez-smesvane-na-voda-220v-s-transformator-6v-36270000",
+   "name": "Grohe Eurosmart Ce инфрачервен вентил (без смесване на вода), 220V с трансформатор 6V 36270000",
+   "byName": "cat-346",
+   "byOldType": "cat-344"
+  },
+  {
+   "slug": "grohe-cube-ceramic-umivalnik-za-vgrazhdane-60-sm-s-otvor-za-smesitel-3947900h",
+   "name": "Grohe Cube Ceramic умивалник за вграждане 60 см с отвор за смесител 3947900H",
+   "byName": "cat-348",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-grohtherm-3000-cosmopolitan-termostatichen-dush-komplekt-s-pita-rainshower-cosmopolitan-310-i-ramo-ot-stenata-34571000",
+   "name": "Grohe Grohtherm 3000 Cosmopolitan термостатичен душ комплект с пита Rainshower Cosmopolitan 310 и рамо от стената 34571000",
+   "byName": "cat-346",
+   "byOldType": "cat-340"
+  },
+  {
+   "slug": "grohe-rapid-sl-struktura-za-vgrazhdane-za-umivalnik-s-vgraden-sifon-38625001",
+   "name": "Grohe Rapid Sl структура за вграждане за умивалник с вграден сифон 38625001",
+   "byName": "cat-341",
+   "byOldType": "cat-350"
+  },
+  {
+   "slug": "grohe-rapid-sl-struktura-za-vgrazhdane-za-wc-1-13-m-visochina-na-montazh-s-fiksirasht-element-za-opora-na-garba-i-poddarzhashti-relsi-39140000",
+   "name": "Grohe Rapid Sl структура за вграждане за Wc, 1.13 M височина на монтаж с фиксиращ елемент за опора на гърба и поддържащи релси 39140000",
+   "byName": "cat-341",
+   "byOldType": "cat-347"
+  },
+  {
+   "slug": "grohe-eurosmart-komplekt-kuhnenska-mivka-k200-86-50-i-smesitel-eurosmart-31565sd1",
+   "name": "Grohe Eurosmart комплект кухненска мивка K200 86*50 и смесител Eurosmart 31565SD1",
+   "byName": "cat-348",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-cube-ceramic-umivalnik-60-sm-s-otvor-za-smesitel-3947300h",
+   "name": "Grohe Cube Ceramic умивалник 60 см с отвор за смесител 3947300H",
+   "byName": "cat-348",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-essentials-cube-rezervna-postavka-za-toaletna-hartia-40623001",
+   "name": "Grohe Essentials Cube, резервна поставка за тоалетна хартия 40623001",
+   "byName": "cat-344",
+   "byOldType": "cat-336"
+  },
+  {
+   "slug": "grohe-allure-tyalo-za-vgrazhdane-za-tridupkova-kombinatsia-za-vana-33339000",
+   "name": "Grohe Allure тяло за вграждане за тридупкова комбинация за вана 33339000",
+   "byName": "cat-349",
+   "byOldType": "cat-338"
+  },
+  {
+   "slug": "grohe-tectron-skate-infracherven-aktivator-za-pisoar-6v-nerazhdaema-stomana-37324sd1",
+   "name": "Grohe Tectron Skate инфрачервен активатор за писоар 6V, неръждаема стомана 37324SD1",
+   "byName": "cat-341",
+   "byOldType": "cat-343"
+  },
+  {
+   "slug": "grohe-rondo-promiven-kran-za-pisoar-37342000",
+   "name": "Grohe Rondo промивен кран за писоар 37342000",
+   "byName": "cat-346",
+   "byOldType": "cat-343"
+  },
+  {
+   "slug": "grohe-arena-cosmopolitan-buton-za-struktura-za-wc-tsvyat-hrom-38858000",
+   "name": "Grohe Arena Cosmopolitan бутон за структура за Wc, цвят: хром 38858000",
+   "byName": "cat-341",
+   "byOldType": "cat-347"
+  },
+  {
+   "slug": "grohe-rapid-sl-struktura-za-bide-0-82m-visochina-38543000",
+   "name": "Grohe Rapid Sl структура за биде, 0.82м височина 38543000",
+   "byName": "cat-341",
+   "byOldType": "cat-337"
+  },
+  {
+   "slug": "grohe-skate-cosmopolitan-buton-za-struktura-za-wc-tsvyat-cherno-staklo-38845ks0",
+   "name": "Grohe Skate Cosmopolitan бутон за структура за Wc, цвят: черно стъкло 38845KS0",
+   "byName": "cat-341",
+   "byOldType": "cat-347"
+  },
+  {
+   "slug": "grohe-skate-cosmopolitan-buton-za-struktura-za-wc-tsvyat-frosted-white-38845mf0",
+   "name": "Grohe Skate Cosmopolitan бутон за структура за Wc, цвят: Frosted White 38845MF0",
+   "byName": "cat-341",
+   "byOldType": "cat-347"
+  },
+  {
+   "slug": "grohe-smes-vgr-vana-dush-hr-zlato-bez-aks-19920ig0",
+   "name": "Grohe смес.вгр. вана/душ хр.злато без акс. 19920IG0",
+   "byName": "cat-338",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-tectron-skate-ingracherven-aktivator-za-wc-240-v-nerazhdaema-stomana-38698sd1",
+   "name": "Grohe Tectron Skate инграчервен активатор за Wc, 240 V, неръждаема стомана 38698SD1",
+   "byName": "cat-341",
+   "byOldType": "cat-347"
+  },
+  {
+   "slug": "grohe-skate-cosmopolitan-buton-za-struktura-za-wc-tsvyat-moon-white-38845ls0",
+   "name": "Grohe Skate Cosmopolitan бутон за структура за Wc, цвят: Moon White 38845LS0",
+   "byName": "cat-341",
+   "byOldType": "cat-347"
+  },
+  {
+   "slug": "grohe-rapid-sl-struktura-za-umivalnik-ednodupkova-instalatsia-s-shumoizolirani-armaturni-vrazki-38554001",
+   "name": "Grohe Rapid Sl структура за умивалник, еднодупкова инсталация, с шумоизолирани арматурни връзки 38554001",
+   "byName": "cat-341",
+   "byOldType": "cat-348"
+  },
+  {
+   "slug": "grohe-vgr-vana-dush-bez-aks-32879000",
+   "name": "Grohe вгр. вана/душ без акс. 32879000",
+   "byName": "cat-338",
+   "byOldType": "cat-340"
+  },
+  {
+   "slug": "grohe-micro-mikrotermostat-za-montazh-pod-mivka-34487000",
+   "name": "Grohe Micro микротермостат за монтаж под мивка 34487000",
+   "byName": "cat-348",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-34337-precision-joy-vana-dush-termostat-bez-aks-34337000",
+   "name": "Grohe 34337 Precision Joy вана-душ термостат без акс. 34337000",
+   "byName": "cat-338",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "roca-targa-vgradeno-tyalo-za-smesitel-za-mivka-brushed-brass-a5e3503va0",
+   "name": "Roca Targa вградено тяло за смесител за мивка, Brushed Brass A5E3503VA0",
+   "byName": "cat-349",
+   "byOldType": "cat-346"
+  },
+  {
+   "slug": "roca-even-t-round-termostatna-dush-kolona-rose-gold-v-pvd-a5a9a2erg2",
+   "name": "Roca Even-t Round термостатна душ колона Rose Gold в Pvd A5A9A2ERG2",
+   "byName": "cat-346",
+   "byOldType": "cat-340"
+  },
+  {
+   "slug": "grohe-cubeo-vgraden-smesitel-za-dush-s-vatreshna-chast-malka-rozetka-1017750000",
+   "name": "Grohe Cubeo вграден смесител за душ с вътрешна част (малка розетка) 1017750000",
+   "byName": "cat-346",
+   "byOldType": "cat-349"
+  },
+  {
+   "slug": "grohe-new-euro-ceramic-toaletno-kazanche-za-wc-block-dolno-vodopodavane-102503sh00",
+   "name": "Grohe New Euro Ceramic тоалетно казанче за WC Block, долно водоподаване 102503SH00",
+   "byName": "cat-341",
+   "byOldType": "cat-347"
+  },
+  {
+   "slug": "grohe-eurodisc-cosmopolitan-postavka-za-sapun-nad-smesitel-18349l02",
+   "name": "Grohe Eurodisc Cosmopolitan поставка за сапун над смесител 18349L02",
+   "byName": "cat-336",
+   "byOldType": "cat-346"
+  }
+ ]
+}

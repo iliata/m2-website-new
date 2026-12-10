@@ -25,6 +25,8 @@ export interface Category {
   order?: number;
   /** Демонстрационна категория (data/categories.demo.json) */
   isDemo?: boolean;
+  /** Подкатегориите ѝ имат свои страници: /<раздел>/<категория>/<подкатегория> (решение 64) */
+  childPages?: boolean;
 }
 
 export interface Price {

@@ -16,7 +16,6 @@ const INDOOR: RoomKey[] = ["hol", "spalnya", "kabinet", "koridor", "kuhnya", "ba
 export const ROOM_CATEGORIES = {
   interiorDoors: "interiorni-vrati",
   tiles: "plochki-granitogres-i-fayans",
-  sanitary: "sanitaren-fayans",
   carpetTiles: "moket-na-plochi",
 } as const;
 
@@ -35,8 +34,8 @@ export function roomsByType(s: Pick<Series, "sectionId" | "characteristics">, ch
       return chain.includes(ROOM_CATEGORIES.interiorDoors) ? INDOOR : [];
     case "bath":
       if (chain.includes(ROOM_CATEGORIES.tiles)) return ["banya", "kuhnya"];
-      if (chain.includes(ROOM_CATEGORIES.sanitary)) return ["banya"];
-      return [];
+      // санитарията е в свои категории от първо ниво (решение 64): всичко друго в банята е за банята
+      return ["banya"];
     case "outdoor":
       return ["terasa"];
     case "pro":

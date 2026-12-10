@@ -1,6 +1,7 @@
 /**
  * Сглобява каталога „Серия → Варианти“ (Фаза 2):
- *   data/products.json + data/categories.json        (изтеглянето)
+ *   data/products.json + data/categories.source.json (изтеглянето)
+ *   + data/category-structure.json                  (подредбата на категориите — решения 64–70)
  *   + data/enrichment/series-facts.json              (AI от описанията — направено в Claude Code, решение 8)
  *   + data/enrichment/collections.json                (AI: серия за продукти без колекция — в Claude Code)
  *   + data/enrichment/tones.json                      (AI тон по снимката — направено в Claude Code)
@@ -9,6 +10,8 @@
  *   + data/enrichment/image-roles.json               (снимка на продукта или сцена — scripts/image-roles.ts)
  *   + data/review/answers.csv                        (одобрено/поправено от собственика, решение 10)
  *   → data/catalog.json                              (чете се само през lib/catalog, правило 9)
+ *   → data/categories.json                           (категориите след подредбата)
+ *   → data/review/bath-unclassified.json             (банята: серии без доказателство за категория)
  *   → data/review/review.csv                         (всичко несигурно, за Excel)
  *
  *   npm run catalog
@@ -22,6 +25,7 @@ import { productLayout } from "../lib/catalog/presentation";
 import { deriveProductType } from "../lib/catalog/product-type";
 import { roomsByType } from "../lib/catalog/rooms";
 import { CategoryTree, categoryChain } from "../lib/catalog/routes";
+import { mergeSeries, placeSeries, restructureCategories, type CategoryStructure } from "../lib/catalog/category-structure";
 import { assignHomeCategory, buildSeries, confirmGrouping, refreshRooms, type CollectionHint } from "../lib/catalog/group";
 import { applyAnswers, parseAnswersCsv, reviewRows, toCsv } from "../lib/catalog/review";
 import type { Category, Product } from "../lib/catalog/types";
@@ -33,7 +37,8 @@ const read = <T>(rel: string, fallback: T): T => {
 };
 
 const products = read<Product[]>("data/products.json", []);
-const categories = read<Category[]>("data/categories.json", []);
+const sourceCategories = read<Category[]>("data/categories.source.json", []);
+const structure = read<CategoryStructure | null>("data/category-structure.json", null);
 const facts = read<SeriesFactsFile>("data/enrichment/series-facts.json", {});
 const tones = read<TonesFile>("data/enrichment/tones.json", {});
 /** Изчистени имена на цветовете (само думи от оригиналното име — проверено при `npm run ai -- merge`) */
@@ -42,8 +47,15 @@ const colorNames = read<Record<string, string>>("data/enrichment/color-names.jso
 /** Серия за продукти без колекция — предложена от AI в Claude Code; приема се само с думи от името (group.ts) */
 const collectionHints = read<Record<string, CollectionHint>>("data/enrichment/collections.json", {});
 
-const { series, excluded } = buildSeries(products, categories, collectionHints);
-assignHomeCategory(series, categories);
+const built = buildSeries(products, sourceCategories, collectionHints);
+const excluded = built.excluded;
+assignHomeCategory(built.series, sourceCategories);
+
+// подредбата на категориите (data/category-structure.json): банята в свои категории, аксесоарите за облицовки,
+// външната облицовка; повторените серии се сливат. Оттук нататък всичко вижда новите категории.
+const categories = structure ? restructureCategories(sourceCategories, structure) : sourceCategories;
+const series = structure ? mergeSeries(built.series, structure) : built.series;
+const placement = structure ? placeSeries(series, structure, categories) : null;
 
 // първата снимка с надписи/чертеж → следващата (решение 11, Фаза 3); при една снимка — без снимка
 const photoSkip = read<Record<string, string>>("data/review/photo-skip.json", {});
@@ -99,6 +111,17 @@ for (const s of series) {
 const rows = reviewRows(series);
 mkdirSync(path.join(ROOT, "data/review"), { recursive: true });
 writeFileSync(path.join(ROOT, "data/review/review.csv"), toCsv(rows));
+
+writeFileSync(path.join(ROOT, "data/categories.json"), JSON.stringify(categories, null, 2) + "\n");
+if (placement) {
+  const by: Record<string, number> = {};
+  for (const m of placement.moved) by[m.by] = (by[m.by] ?? 0) + 1;
+  writeFileSync(
+    path.join(ROOT, "data/review/bath-unclassified.json"),
+    JSON.stringify({ note: "Серии от банята без доказателство за категория (остават в „Санитарен фаянс“) и разминавания между името и полето „Тип“ от стария сайт (решава името). data/category-structure.json", moved: by, review: placement.review, conflicts: placement.conflicts }, null, 1) + "\n",
+  );
+  console.log("Баня: преместени", by, "за преглед", placement.review.length, "разминавания", placement.conflicts.length);
+}
 
 writeFileSync(
   path.join(ROOT, "data/catalog.json"),

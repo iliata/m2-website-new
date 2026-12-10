@@ -45,6 +45,26 @@ export function categoryHref(c: Category): string {
   return c.sectionId ? `${getSection(c.sectionId).href}/${c.slug}` : "/";
 }
 
+/** Подкатегория със своя страница (решение 64): /<раздел>/<категория>/<подкатегория>; иначе undefined */
+export function subcategoryHref(c: Category, tree: CategoryTree): string | undefined {
+  const parent = c.parentId ? tree.get(c.parentId) : undefined;
+  return parent && !parent.parentId && parent.childPages ? `${categoryHref(parent)}/${c.slug}` : undefined;
+}
+
+/** Подкатегориите със своя страница, в които има серии (за картата на сайта и готовите страници) */
+export function subcategoryPages(tree: CategoryTree, series: Pick<Series, "categoryId">[]): Category[] {
+  const used = new Set<string>();
+  for (const s of series) for (let c = tree.get(s.categoryId); c; c = c.parentId ? tree.get(c.parentId) : undefined) used.add(c.id);
+  return tree.all.filter((c) => used.has(c.id) && subcategoryHref(c, tree)).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+}
+
+/** Адресът на всяка категория: своята страница или филтърът ?vid= в категорията от първо ниво */
+export function anyCategoryHref(c: Category, tree: CategoryTree): string {
+  if (!c.parentId) return categoryHref(c);
+  const root = tree.root(c.id) ?? c;
+  return subcategoryHref(c, tree) ?? `${categoryHref(root)}?vid=${c.slug}`;
+}
+
 export function seriesHref(s: Series, tree: CategoryTree, variant?: Variant): string {
   const root = tree.root(s.categoryId);
   const base = `${getSection(s.sectionId).href}/${root?.slug ?? "drugi"}/${s.slug}`;

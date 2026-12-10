@@ -19,7 +19,7 @@
  * повторни опити с нарастваща пауза, общ User-Agent. Всеки отговор се кешира в .scrape-cache/,
  * така че повторно пускане не удря сайта.
  *
- * Пише: data/categories.json, products.json, posts.json, pages.json, redirects.json, scrape-report.json.
+ * Пише: data/categories.source.json, products.json, posts.json, pages.json, redirects.json, scrape-report.json.
  * Не копира визията на стария сайт — само данни и адреси (без CSS, класове, inline стилове, скриптове).
  */
 import { createHash } from "node:crypto";
@@ -1302,7 +1302,7 @@ async function main() {
 
   // ───────── запис ─────────
   const write = (file: string, data: unknown) => writeFile(path.join(DATA_DIR, file), JSON.stringify(data, null, 2) + "\n");
-  await write("categories.json", outCategories);
+  await write("categories.source.json", outCategories); // подредбата за сайта: npm run catalog → data/categories.json
   await write("products.json", outProducts);
   await write("posts.json", posts);
   await write("pages.json", outPages);
