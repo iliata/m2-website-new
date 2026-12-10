@@ -3,7 +3,7 @@
  * Полетата на запитването и изпращането към /api/zapitvane (Фаза 4, решение 9).
  * Ползва се от страницата на продукта и от „Моята стая“. Без ключовете (docs/ACCOUNTS.md) е „Демо“.
  */
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useId, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { InquiryReceipt } from "@/components/InquiryReceipt";
 import { inquiryConsent, inquiryFieldErrors, inquiryStates } from "@/content/inquiry";
 import { inquiryText as t, MAX_INQUIRY_PICTURES } from "@/content/my-room";
@@ -47,6 +47,10 @@ const todayIso = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
 
+/** денят не се променя отвън: абонаментът е празен; сървърът няма ден */
+const noSubscribe = () => () => {};
+const noDay = () => undefined;
+
 const fieldMessages = (fields: Record<string, string>): FieldMessages =>
   Object.fromEntries(Object.entries(fields).flatMap(([field, code]) => (inquiryFieldErrors[`${field}.${code}`] ? [[field, inquiryFieldErrors[`${field}.${code}`]]] : [])));
 
@@ -76,10 +80,9 @@ export function InquiryFields({
   const sample = source === "sample_check";
   const showArea = askArea && !sample;
   // най-ранният ден в календара се смята в браузъра: страницата е готова отпреди (статична) и денят ѝ е стар
-  const [minDay, setMinDay] = useState<string | undefined>(undefined);
-  useEffect(() => {
-    if (sample) setMinDay(todayIso());
-  }, [sample]);
+  // на сървъра няма ден (undefined), в браузъра е днешният; без setState в ефект
+  const today = useSyncExternalStore(noSubscribe, todayIso, noDay);
+  const minDay = sample ? today : undefined;
   const [state, setState] = useState<State>({ kind: "idle" });
   const email = pro ? site.inquiryEmail.pro : site.inquiryEmail.default;
   const attachments = pictures.slice(0, MAX_INQUIRY_PICTURES);
