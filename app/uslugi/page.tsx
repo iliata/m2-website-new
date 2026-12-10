@@ -9,6 +9,7 @@ import { Faq, Lines, Proofs, VisitBand } from "@/components/pages/PageBits";
 import { servicesPage as t } from "@/content/pages";
 import { site } from "@/content/site";
 import { faqFor, pageContent } from "@/lib/content";
+import { adjustServices } from "@/lib/content/defaults";
 import { pageMetadata } from "@/lib/content/seo";
 import { partText, type Part } from "@/lib/editorial-parts";
 import "@/styles/front.css";
@@ -21,7 +22,7 @@ const no = (n: number) => String(n).padStart(2, "0");
 export default async function ServicesPage() {
   // текстовете са от панела („Страници и въпроси“), без публикувано: старата страница, разделена както досега
   const [page, faq] = await Promise.all([pageContent("uslugi"), faqFor("uslugi")]);
-  const parts: Part[] = page.sections.map((s) => ({ id: s.id, title: s.title, html: s.body, level: 2 }));
+  const parts: Part[] = adjustServices(page.sections.map((s) => ({ id: s.id, title: s.title, html: s.body, level: 2 })), (id, title, html) => ({ id, title, html, level: 2 }));
   const stepsPart = parts.find((p) => /как работим/i.test(p.title));
   const services = parts.filter((p) => p !== stepsPart);
   const used = new Set<Part>();

@@ -59,6 +59,23 @@ export function defaultHome(): HomeBlocks {
 
 const parts = (slug: string): PageSection[] => (splitPage(slug)?.parts ?? []).map((p) => ({ id: p.id, title: p.title, body: p.html }));
 
+/** Услугите от стария сайт: без частта за наличност; липсващите услуги с означено място за текст (етап О3) */
+function serviceParts(): PageSection[] {
+  return adjustServices(parts("uslugi"));
+}
+
+/** И за текста, публикуван от панела (app/uslugi/page.tsx): без наличност, с липсващите услуги */
+export function adjustServices<T extends { id: string; title: string }>(sections: T[], make: (id: string, title: string, html: string) => T = (id, title, html) => ({ id, title, body: html }) as unknown as T): T[] {
+  const starts = (title: string, words: readonly string[]) => words.some((w) => title.toLowerCase().startsWith(w));
+  const out = sections.filter((p) => !starts(p.title, servicesPage.dropped));
+  for (const m of servicesPage.missing) {
+    if (out.some((p) => p.title.toLowerCase().startsWith(m.title.toLowerCase()))) continue;
+    const at = out.findIndex((p) => starts(p.title, [m.after]));
+    out.splice(at < 0 ? out.length : at + 1, 0, make(m.id, m.title, `<p>${servicesPage.placeholder}</p>`));
+  }
+  return out;
+}
+
 /** „Контакти“ от стария сайт: обектите (шоурум, склад, администрация) и отделите */
 function places(): Place[] {
   return contactPlaces();
@@ -73,7 +90,7 @@ export function defaultPage(id: PageId): PageDoc {
     case "za-nas":
       return { ...empty, label: aboutPage.label, title: lines(aboutPage.title), intro: aboutContent()?.intro ?? "" };
     case "uslugi":
-      return { ...empty, label: servicesPage.label, title: lines(servicesPage.title), intro: splitPage("uslugi")?.intro ?? "", sections: parts("uslugi") };
+      return { ...empty, label: servicesPage.label, title: lines(servicesPage.title), intro: splitPage("uslugi")?.intro ?? "", sections: serviceParts() };
     case "raboti-s-nas":
       return { ...empty, label: proPage.label, title: lines(proPage.title), intro: splitPage("raboti-s-nas")?.intro ?? "", sections: parts("raboti-s-nas") };
     case "obshti-uslovia":
