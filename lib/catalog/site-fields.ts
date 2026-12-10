@@ -101,6 +101,10 @@ export function activePromotions(promotions: SitePromotion[], today: string): Ma
   return out;
 }
 
+export function publicVariantPrice(price: Price | null, promo?: SitePromotion): Price | null {
+  return promo && price && promo.price < price.amount ? { ...price, amount: promo.price } : price;
+}
+
 /* ───────────────────────── Пробване ───────────────────────── */
 
 const norm = (s: string) => s.trim().toLocaleLowerCase("bg");
@@ -211,9 +215,10 @@ export function applySiteData(all: Series[], categories: Category[], data: Publi
         if (!promo && !stopped) return v;
         const next: Variant = { ...v };
         // промоцията важи само върху базова цена в същата валута и мярка и само ако е по-ниска (ADMIN_SPEC §4)
-        if (promo && v.price && promo.price < v.price.amount) {
+        const price = publicVariantPrice(v.price, promo);
+        if (price !== v.price) {
           next.oldPrice = v.price;
-          next.price = { ...v.price, amount: promo.price };
+          next.price = price;
           next.isPromo = true;
         }
         if (stopped) next.tryStopped = true;

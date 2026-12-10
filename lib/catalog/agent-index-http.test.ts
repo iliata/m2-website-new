@@ -8,7 +8,8 @@ import { seriesHref, CategoryTree } from "@/lib/catalog/routes";
 import { emptySiteData } from "@/lib/catalog/site-fields";
 import type { Category, Series, Variant } from "@/lib/catalog/types";
 import { createCatalogIndexCache, invalidateAgentCatalogIndex, type CatalogIndexCache } from "./agent-index-cache";
-import { agentCatalogIndexPath, serveAgentCatalogIndex, type AgentCatalogDeps } from "./agent-index-http";
+import { agentCatalogIndexPath, agentCatalogProductPath, serveAgentCatalogIndex, type AgentCatalogDeps } from "./agent-index-http";
+import { productLinkIdentity } from "./product-links";
 
 const source = vi.hoisted(() => ({ categories: vi.fn(), listSeries: vi.fn(), siteData: vi.fn() }));
 vi.mock("@/lib/catalog", () => ({
@@ -96,6 +97,70 @@ afterEach(() => {
 });
 
 describe("signed catalog index", () => {
+  it("looks up the exact same row by code or legacy elem after authentication", async () => {
+    const listing = await GET(request());
+    const { items } = await listing.json() as { items: AgentCatalogItem[] };
+    const item = items.find(({ legacyElem }) => legacyElem !== null)!;
+    const byCode = `${agentCatalogProductPath}?code=${encodeURIComponent(item.code)}`;
+    const byElem = `${agentCatalogProductPath}?legacyElem=${item.legacyElem}`;
+    const signed = request(byCode);
+    for (const target of [signed.clone(), request(byElem)]) {
+      const response = await GET(target);
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual(item);
+      const conditional = await GET(request(byElem, { headers: { "If-None-Match": response.headers.get("etag")! } }));
+      expect(conditional.status).toBe(304);
+    }
+    for (const [req, code] of [
+      [signed, "replayed"],
+      [request(byCode, { unsigned: true }), "missing_signature"],
+      [request(byCode, { key: push }), "invalid_signature"],
+      [request(byElem, { signed: byCode }), "invalid_signature"],
+    ] as const) {
+      const reply = await GET(req);
+      expect(reply.status).toBe(401);
+      expect(await reply.json()).toEqual({ error: code });
+    }
+    expect((await GET(request(`${byCode}&legacyElem=1`))).status).toBe(400);
+    expect((await GET(request(`${agentCatalogProductPath}?legacyElem=999999`))).status).toBe(404);
+  });
+
+  it("exports only the current public VAT price and unit when enabled", async () => {
+    useSynthetic();
+    const rows = await source.listSeries() as Series[];
+    const price = { amount: 114, currency: "EUR", unit: "м²", supplierPrice: 42, cost: 33 } as const;
+    rows[0].variants[1] = { ...rows[0].variants[1], price, oldPrice: price, secondaryPrice: price };
+    const published = await source.siteData();
+    published.promotions = [{ id: "p1", code: "002", price: 99.95, startsOn: "2026-01-01", endsOn: "2026-01-01" }];
+    const load = snapshot;
+    const read = async () => (await (await GET(request())).json() as { items: AgentCatalogItem[] }).items;
+    const without = await read();
+    expect(without.every((item) => !Object.hasOwn(item, "publicPrice"))).toBe(true);
+    snapshot = (origin) => load(origin, "2026-01-01");
+    const withPrice = await read();
+    expect(withPrice.map(({ publicPrice }) => publicPrice)).toEqual([null, { amount: 99.95, currency: "EUR", unit: "м²" }, null, null]);
+    const lookup = await GET(request(`${agentCatalogProductPath}?code=002`));
+    expect(await lookup.json()).toEqual(withPrice[1]);
+    snapshot = (origin) => load(origin, "2026-01-02");
+    expect((await read())[1].publicPrice).toEqual({ amount: 114, currency: "EUR", unit: "м²" });
+    snapshot = load;
+    expect(await read()).toEqual(without);
+  });
+
+  it.each([
+    ["/bg/item/31/old.htm", { legacyElem: "31" }],
+    ["/bg/item/31/съвсем/друг.json", { legacyElem: "31" }],
+    ["/bg/item/31/", { legacyElem: "31" }],
+    ["/bg/item/31.html", { legacyElem: "31" }],
+    ["/p/e/31", { legacyElem: "31" }],
+    ["/p/c/000A%2BB%2FC", { code: "000A+B/C" }],
+    ["/bg/item/nope/31", null],
+    ["/p/c/%00", null],
+    ["/bg/33/page.htm", undefined],
+  ])("recognizes the product identity in %s", (path, identity) => {
+    expect(productLinkIdentity(path)).toEqual(identity);
+  });
+
   it("the signature covers the target exactly as sent, escape spelling included", async () => {
     const original = `${endpoint}?limit=%32`;
     const normalized = `${endpoint}?limit=2`;

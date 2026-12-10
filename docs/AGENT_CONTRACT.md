@@ -10,6 +10,7 @@
 |---|---|
 | Contract version | `v1.0` (2026-12-08) for sections 2–6, with the status push added in `v1.1` (2026-12-08, additive) and the customer-facing inquiry `number` plus the `callback` source value added in `v1.2` (2026-12-08, additive), and the call-back `preferredTime`, the `project` source value and `items[].room` added in `v1.3` (2026-12-08, additive), and the signed catalog index added in `v1.4` (2026-12-08, additive; section 5.7), and the note on Cloudflare Access in front of the site added in `v1.5` (2026-12-08, additive; section 6.1), and the `sample_check` source value with the optional `visitDate` added in `v1.6` (2026-12-09, additive; sections 2, 2.1, 5.3) |
 | Status | Sections 2–6 match the code. Production storage is pending (section 5.6) |
+| Latest minor version | `v1.7` (2026-12-10, additive). Product lookup, permanent product links and optional public VAT-inclusive price are described in section 5.8. |
 | Source of truth for types | `lib/inquiries/types.ts`, `lib/inquiries/store.ts`, `lib/inquiries/agent-view.ts`, `lib/inquiries/agent-http.ts`; for the catalog index `lib/catalog/agent-index.ts` |
 | Owner approval | contact fields for the agent: approved 2026-12-08 (section 5.3). Privacy wording: pending legal review (section 8) |
 
@@ -363,7 +364,7 @@ snapshot.
 | `series` | string | the website series display name |
 | `visibility` | `"public"` \| `"hidden"` \| `"archived"` | `hidden` by the source or by the published site settings; `archived` as supplied by the source |
 
-There are no prices, stock or customer data in the index, and no other fields. All three visibility states stay in the
+The index has seven required fields. Section 5.8 defines the optional public price added in `v1.7`. All three visibility states stay in the
 index. Hidden and archived variants keep their variant-qualified address for reference; such a URL may resolve to the
 series' active default or be unavailable. Only turn `public` URLs into customer-facing links.
 
@@ -396,8 +397,7 @@ production build too.
 **Replacing the legacy mapping (agent side):**
 
 1. Cache a validated snapshot and build `legacyElem → { code, canonicalUrl, visibility }` plus a lookup by exact site
-   code. Skip rows whose `legacyElem` is `null`. Keep the existing verified Bizzio mapping during migration. There is
-   no separate lookup endpoint.
+   code. Skip rows whose `legacyElem` is `null`. Keep the existing verified Bizzio mapping during migration. Section 5.8 describes the single-product lookup.
 2. Compare the Bizzio code against the site code when both systems have a record for the same legacy id. **Equality
    between site, Gensoft and Bizzio codes is unverified.** Store verified matches or an explicit cross-reference. Never
    send a derived or unverified site code to Bizzio as though it were a Bizzio code.
@@ -406,11 +406,21 @@ production build too.
    unresolved mappings untouched until reviewed.
 4. For an old offer-PDF product link, parse the numeric id from `/bg/item/<elem>/…` and use the indexed canonical URL
    for a confirmed `public` item. If the id is unknown, conflicting or not public, keep the original reference for
-   review and add no new customer link. The site's own redirects are unchanged.
+   review and add no new customer link. Section 5.8 defines permanent PDF links and product redirects by legacy ID.
 
 Code: `lib/catalog/agent-index.ts` (rows, paging, ETag), `lib/catalog/agent-index-http.ts` (request handling),
 `lib/catalog/agent-index-cache.ts`, `lib/catalog/agent-index-runtime.ts`. Contract tests:
 `lib/catalog/agent-index-http.test.ts`. Reference client: `scripts/agent-reference/catalog_index.py`.
+
+### 5.8 Product lookup and permanent links (O1, `v1.7`)
+
+`GET /api/agent/v1/catalog/product?code=<code>` or `GET /api/agent/v1/catalog/product?legacyElem=<elem>` returns one index item directly as JSON. Send exactly one parameter. URL-encode the code before signing. Codes are case-sensitive and retain all leading zeros. Use the decimal legacy ID from the index. The endpoint shares pull authentication, exact-target signing, rate limiting, replay protection, error codes, ETag and caching rules with the index. A repeated signature is `401 replayed`. A push key is `401 invalid_signature`. Missing or ambiguous identities return `404 not_found` after authentication. Missing, invalid or repeated parameters return `400 bad_request` with `fields.query = "invalid"`. Hidden and archived rows can still be resolved for private mapping.
+
+On the public site, use `/p/c/<encoded-code>` or `/p/e/<elem>` in offer PDFs. Each 301 points directly to the current product or selected variant. `/bg/item/<elem>/…` also resolves by ID, including old extensions and alternate slugs. Links resolve for public products. An unknown, ambiguous, unpublished or excluded identity gives the site’s 404. Treat these links as stable while the underlying product identity remains available. The Bizzio cross-reference remains agent-side and equality with the site code is unverified.
+
+Set `M2_AGENT_CATALOG_PUBLIC_PRICE=1` to include `publicPrice` in both endpoints. The default omits the field. When enabled it is `null` for unpublished products and products without a public price. Otherwise it contains `amount`, `currency` and the optional `unit` from the primary public variant price, VAT included. The amount follows active published promotions. Cloudflare’s shard build uses the same catalog revision as the public site. Old, secondary, internal, supplier and cost prices, stock and customer data are outside this response.
+
+**Open item — competitor price tracking.** The agent can join its existing competitor observations to the site’s `code` or `legacyElem`, then use `publicPrice` when enabled as the M2 comparison price. The index supplies M2 identity and pricing only. Competitor sources, collection, matching and scheduling remain open.
 
 ## 6. Request signing (implemented for the endpoints in section 5)
 

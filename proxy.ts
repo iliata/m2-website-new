@@ -19,8 +19,9 @@ import { agentInquiriesPath, serveAgentInquiries } from "@/lib/inquiries/agent-h
 import { agentHttpDeps } from "@/lib/inquiries/agent-runtime";
 import { agentStatusPath, serveAgentStatus } from "@/lib/agent-status/http";
 import { agentStatusDeps } from "@/lib/agent-status/runtime";
-import { agentCatalogIndexPath, serveAgentCatalogIndex } from "@/lib/catalog/agent-index-http";
-import { agentCatalogDeps } from "@/lib/catalog/agent-index-runtime";
+import { agentCatalogIndexPath, agentCatalogProductPath, serveAgentCatalogIndex } from "@/lib/catalog/agent-index-http";
+import { agentCatalogDeps, publicProductPath } from "@/lib/catalog/agent-index-runtime";
+import { productLinkIdentity } from "@/lib/catalog/product-links";
 
 const readPublished = createRedirectsReader();
 let table: RedirectTable | null = null;
@@ -41,11 +42,19 @@ export async function proxy(request: NextRequest) {
   // Състоянието на агента (§5.5): подписано с ключа за изпращане
   if (pathname === agentStatusPath) return serveAgentStatus(request, agentStatusDeps());
   // Каталожният индекс (§5.7): подписан с ключа за теглене, само четене
-  if (pathname === agentCatalogIndexPath) return serveAgentCatalogIndex(request, agentCatalogDeps());
+  if (pathname === agentCatalogIndexPath || pathname === agentCatalogProductPath) return serveAgentCatalogIndex(request, agentCatalogDeps());
+
+  const identity = productLinkIdentity(pathname);
+  if (identity !== undefined) {
+    const target = identity && await publicProductPath(identity);
+    return target ? NextResponse.redirect(new URL(target, request.url), {
+      status: 301, headers: { "Cache-Control": "no-cache" },
+    }) : NextResponse.next();
+  }
 
   const to = await redirectFor(request.nextUrl.pathname);
   if (!to) return NextResponse.next();
   return NextResponse.redirect(new URL(to, request.url), 301);
 }
 
-export const config = { matcher: ["/bg", "/bg/:path*", "/blog/:path*", "/pomeshtenia", "/pomeshtenia/:path*", "/api/agent/v1/inquiries", "/api/agent/v1/inquiries/:path*", "/api/agent/v1/status", "/api/agent/v1/catalog/index"] };
+export const config = { matcher: ["/bg", "/bg/:path*", "/p/:path*", "/blog/:path*", "/pomeshtenia", "/pomeshtenia/:path*", "/api/agent/v1/inquiries", "/api/agent/v1/inquiries/:path*", "/api/agent/v1/status", "/api/agent/v1/catalog/index", "/api/agent/v1/catalog/product"] };

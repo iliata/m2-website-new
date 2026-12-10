@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { variantName } from "./query";
 import { categoryChain, CategoryTree, seriesHref } from "./routes";
-import { applyFields, codeIndex, publishedFor, type PublishedSiteData } from "./site-fields";
-import type { CatalogVisibility, Category, Series, Variant } from "./types";
+import { activePromotions, applyFields, codeIndex, publishedFor, publicVariantPrice, sofiaToday, type PublishedSiteData } from "./site-fields";
+import type { CatalogVisibility, Category, Price, Series, Variant } from "./types";
 
 /**
  * Един ред от каталожния индекс за агента (docs/AGENT_CONTRACT.md §5.7). Старото id се казва `legacyElem` и е низ
@@ -17,6 +17,7 @@ export interface AgentCatalogItem {
   categoryPath: string[];
   series: string;
   visibility: CatalogVisibility;
+  publicPrice?: Price | null;
 }
 
 export function legacyItemIdOf({ legacyItemId, sourceUrl }: Pick<Variant, "legacyItemId" | "sourceUrl">): number | undefined {
@@ -34,11 +35,12 @@ export function legacyItemIdOf({ legacyItemId, sourceUrl }: Pick<Variant, "legac
 }
 
 // Keep the full source inventory, then apply the same published category and variant ordering as the website.
-export function catalogIndexItems(categories: Category[], all: Series[], published: PublishedSiteData, origin: string): AgentCatalogItem[] {
+export function catalogIndexItems(categories: Category[], all: Series[], published: PublishedSiteData, origin: string, priceDay?: string): AgentCatalogItem[] {
   const tree = new CategoryTree(categories);
   const chainOf = categoryChain(tree);
   const publishedByCode = codeIndex(published);
   const codes = new Set<string>();
+  const promotions = priceDay === undefined ? undefined : activePromotions(published.promotions, priceDay);
   const items: AgentCatalogItem[] = [];
   for (const base of all) {
     const fields = publishedFor(base, published, publishedByCode)?.fields;
@@ -56,6 +58,7 @@ export function catalogIndexItems(categories: Category[], all: Series[], publish
       // An unpublished variant must never reuse the bare URL of a different current default variant.
       const urlSeries = visibility === "public" ? series : { ...series, variants: [] };
       const legacyItemId = legacyItemIdOf(variant);
+      const price = promotions && visibility === "public" ? publicVariantPrice(variant.price, promotions.get(variant.code)) : null;
       items.push({
         code: variant.code,
         legacyElem: legacyItemId === undefined ? null : String(legacyItemId),
@@ -64,14 +67,45 @@ export function catalogIndexItems(categories: Category[], all: Series[], publish
         categoryPath,
         series: series.name,
         visibility,
+        ...(promotions && { publicPrice: price ? { amount: price.amount, currency: price.currency, ...(price.unit !== undefined && { unit: price.unit }) } : null }),
       });
     }
   }
   return items.sort((a, b) => a.code < b.code ? -1 : a.code > b.code ? 1 : 0);
 }
 
+export const priceExportDay = () => process.env.M2_AGENT_CATALOG_PUBLIC_PRICE === "1" ? sofiaToday() : undefined;
+
+export function catalogOrigin(value?: string): string | null {
+  try {
+    const url = new URL(value ?? "");
+    if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || url.href !== `${url.origin}/`) return null;
+    return url.origin;
+  } catch {
+    return null;
+  }
+}
+
+export type CatalogIdentity = { code: string } | { legacyElem: string };
+export const matchesIdentity = (identity: CatalogIdentity, item: AgentCatalogItem) =>
+  "code" in identity ? item.code === identity.code : item.legacyElem === identity.legacyElem;
+
+export function uniqueCatalogItem(items: AgentCatalogItem[], identity: CatalogIdentity): AgentCatalogItem | null {
+  const found = items.filter((item) => matchesIdentity(identity, item));
+  return found.length === 1 ? found[0] : null;
+}
+
+export function parseCatalogIdentity(params: URLSearchParams): CatalogIdentity | null {
+  const entries = [...params.entries()];
+  if (entries.length !== 1) return null;
+  const [[key, value]] = entries;
+  if (key === "code" && value.trim() && value.length <= 256 && !/[\x00-\x1f\x7f]/.test(value)) return { code: value };
+  if (key === "legacyElem" && /^[1-9]\d{0,15}$/.test(value) && Number.isSafeInteger(Number(value))) return { legacyElem: value };
+  return null;
+}
+
 const hash = (value: string) => createHash("sha256").update(value).digest("hex");
-const etagFor = (body: string) => `W/"${hash(body)}"`;
+export const catalogETag = (body: string) => `W/"${hash(body)}"`;
 
 export function matchesCatalogETag(header: string | null, etag: string): boolean {
   if (header?.trim() === "*") return true;
@@ -134,5 +168,5 @@ export function catalogIndexResponse(snapshot: CatalogSnapshot, query: CatalogQu
   const page = items.slice(start, end);
   const nextCursor = end < total ? Buffer.from(JSON.stringify([revision, page[page.length - 1].code])).toString("base64url") : null;
   const body = JSON.stringify({ items: page, total, nextCursor });
-  return { body, etag: etagFor(body) };
+  return { body, etag: catalogETag(body) };
 }

@@ -19,7 +19,9 @@ from access import remote_headers  # noqa: E402
 from inquiries_example import AgentClient, LIST_PATH  # noqa: E402
 from signer import sign_request  # noqa: E402
 
-ENDPOINTS = [("GET", LIST_PATH + "?limit=1"), ("GET", "/api/agent/v1/catalog/index"), ("POST", "/api/agent/v1/status")]
+INDEX_PAGE = "/api/agent/v1/catalog/index?limit=1"
+PRODUCT_LOOKUP = "/api/agent/v1/catalog/product?legacyElem=3"
+ENDPOINTS = [("GET", LIST_PATH + "?limit=1"), ("GET", INDEX_PAGE), ("GET", PRODUCT_LOOKUP), ("POST", "/api/agent/v1/status")]
 
 
 def send(client, method, target, headers):
@@ -82,12 +84,11 @@ def main():
     expect("signed request, first time", send(client, "GET", target, headers), 200)
     expect("the same signed request again", send(client, "GET", target, headers), 401, "replayed")
 
-    # 6. The same for the catalog index.
-    time.sleep(1.1)
-    index = "/api/agent/v1/catalog/index"
-    headers = sign_request("GET", index, b"", key_id, secret)
-    expect("catalog index, first time", send(client, "GET", index, headers), 200)
-    expect("catalog index, same signature again", send(client, "GET", index, headers), 401, "replayed")
+    # 6. Replay protection also covers the catalog index and the single-product lookup.
+    for label, path in [("catalog index", INDEX_PAGE), ("product lookup", PRODUCT_LOOKUP)]:
+        headers = sign_request("GET", path, b"", key_id, secret)
+        expect(f"{label}, first time", send(client, "GET", path, headers), 200)
+        expect(f"{label}, same signature again", send(client, "GET", path, headers), 401, "replayed")
 
     if failed:
         sys.exit("FAIL")

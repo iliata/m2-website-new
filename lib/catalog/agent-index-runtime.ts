@@ -12,7 +12,8 @@ import { loadAgentSecrets } from "@/lib/agent-auth/config";
 import { agentLimiter, agentReplay } from "@/lib/inquiries/agent-runtime";
 import { readDataFile, shardMode } from "@/lib/storage/data-files";
 import { createCatalogIndexCache } from "./agent-index-cache";
-import { createShardedAgentIndex } from "./agent-index-shards";
+import { catalogOrigin, priceExportDay, uniqueCatalogItem, type CatalogIdentity } from "./agent-index";
+import { createShardedAgentIndex, createShardedCatalogLookup } from "./agent-index-shards";
 import type { AgentCatalogDeps } from "./agent-index-http";
 import { catalog, sourceCatalog } from "./index";
 
@@ -26,16 +27,37 @@ const snapshot = createCatalogIndexCache({
 });
 
 /** В Cloudflare Workers индексът е готов на парчета (`npm run shards`): не се смята от каталога при заявка */
-const sharded = createShardedAgentIndex(readDataFile);
+const plain = {
+  respond: createShardedAgentIndex(readDataFile),
+  lookup: createShardedCatalogLookup(readDataFile),
+};
+const priced = {
+  respond: createShardedAgentIndex(readDataFile, true),
+  lookup: createShardedCatalogLookup(readDataFile, true),
+};
+
+/** Product links also work on sites where the signed feed is disabled. */
+export async function publicProductPath(identity: CatalogIdentity): Promise<string | null> {
+  let item;
+  if (shardMode()) item = await plain.lookup(identity);
+  else {
+    const origin = catalogOrigin(process.env.M2_AGENT_CATALOG_ORIGIN) ?? "https://example.invalid";
+    item = uniqueCatalogItem((await snapshot(origin)).items, identity);
+  }
+  if (!item || item === "not_configured" || item.visibility !== "public") return null;
+  const url = new URL(item.canonicalUrl);
+  return url.pathname + url.search;
+}
 
 export function agentCatalogDeps(): AgentCatalogDeps {
+  const priceDay = priceExportDay();
   return {
-    ...(shardMode() ? { respond: sharded } : {}),
+    ...(shardMode() ? priceDay === undefined ? plain : priced : {}),
     secrets: () => loadAgentSecrets(),
     replay: agentReplay,
     limiter: agentLimiter,
     now: () => new Date(),
     origin: () => process.env.M2_AGENT_CATALOG_ORIGIN,
-    snapshot,
+    snapshot: (origin) => snapshot(origin, priceDay),
   };
 }

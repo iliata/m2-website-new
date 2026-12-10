@@ -8,13 +8,14 @@ import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 from access import remote_headers
 from signer import sign_request
 
 TARGET = "/api/agent/v1/catalog/index"
+LOOKUP = "/api/agent/v1/catalog/product"
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -48,12 +49,17 @@ def save_cache(path, cache):
         temporary.unlink(missing_ok=True)
 
 
-def fetch_index(origin, key_id, secret, cache_path):
+def validated_origin(origin):
     parsed = urlsplit(origin)
     if (parsed.scheme not in ("https", "http") or not parsed.hostname or parsed.username is not None
             or parsed.path not in ("", "/") or parsed.query or parsed.fragment or "?" in origin or "#" in origin):
         raise ValueError("Set --origin to a site origin with no path, query or credentials.")
-    url = origin.rstrip("/") + TARGET
+    return origin.rstrip("/")
+
+
+def fetch_index(origin, key_id, secret, cache_path):
+    origin = validated_origin(origin)
+    url = origin + TARGET
     cached = read_cache(cache_path, url)
     headers = sign_request("GET", TARGET, b"", key_id, secret)
     headers["Accept-Encoding"] = "gzip"
@@ -86,14 +92,43 @@ def fetch_index(origin, key_id, secret, cache_path):
         raise
 
 
+def fetch_product(origin, key_id, secret, code=None, legacy_elem=None):
+    origin = validated_origin(origin)
+    if (code is None) == (legacy_elem is None):
+        raise ValueError("Provide exactly one product identity.")
+    target = LOOKUP + "?" + urlencode({"code": code} if code is not None else {"legacyElem": legacy_elem})
+    headers = sign_request("GET", target, b"", key_id, secret)
+    headers.update(remote_headers(origin))
+    opener = build_opener(ProxyHandler({}), NoRedirect())
+    with opener.open(Request(origin + target, headers=headers), timeout=30) as reply:
+        return json.load(reply)
+
+
+def offer_links(origin, item):
+    if item["visibility"] != "public":
+        return []
+    links = [origin.rstrip("/") + "/p/c/" + quote(item["code"], safe="")]
+    if item["legacyElem"] is not None:
+        links.append(origin.rstrip("/") + "/p/e/" + item["legacyElem"])
+    return links
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin", required=True, help="Site origin, including scheme")
     parser.add_argument("--cache", type=Path, default=Path.home() / ".cache/m2-agent/catalog-index.json")
+    identity = parser.add_mutually_exclusive_group()
+    identity.add_argument("--code", help="Look up one exact site product code")
+    identity.add_argument("--legacy-elem", help="Look up one old MPanel product number")
     args = parser.parse_args()
+    key_id = os.environ.get("M2_AGENT_PULL_KEY_ID", "")
+    secret = os.environ.get("M2_AGENT_PULL_SECRET", "")
     try:
-        snapshot, status = fetch_index(args.origin, os.environ.get("M2_AGENT_PULL_KEY_ID", ""),
-                                       os.environ.get("M2_AGENT_PULL_SECRET", ""), args.cache)
+        if args.code is not None or args.legacy_elem is not None:
+            item = fetch_product(args.origin, key_id, secret, args.code, args.legacy_elem)
+            print(json.dumps({"product": item, "offerLinks": offer_links(args.origin, item)}, ensure_ascii=False))
+            return
+        snapshot, status = fetch_index(args.origin, key_id, secret, args.cache)
     except HTTPError as exc:
         # the body is {"error": "<contract code>"}; print only a short code-shaped value
         try:

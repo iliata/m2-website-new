@@ -7,8 +7,8 @@
  *   - парчетата на каталога (серии по адрес, списъци по категория, индекс за търсене …);
  *   - `related/<n>.json`: подбраните „подобни“ и „от колекцията“ за всяка серия (lib/catalog/related.ts);
  *   - `derived/<име>.json`: сметнатото, което зависи само от каталога (визуализаторът, „Помещения“);
- *   - `agent-index/…`: каталожният индекс за агента (lib/catalog/agent-index-shards.ts), ако е даден
- *     `M2_AGENT_CATALOG_ORIGIN` (адресът на сайта влиза в редовете);
+ *   - `agent-index/…`: самоличност и адрес на продуктите, без цени (lib/catalog/agent-index-shards.ts);
+ *   - `agent-index-priced/…`: индекс с публичните цени, ако е даден `M2_AGENT_CATALOG_ORIGIN`;
  *   - `redirects/…`: пренасочванията от старите адреси (lib/content/redirect-shards.ts), за proxy.ts;
  *   - `pages.json`: адресите на страниците на каталога, които сборката записва като готови страници
  *     (lib/catalog/page-paths.ts). Чете го само scripts/cf-build.mjs; не се качва.
@@ -34,7 +34,8 @@ async function main() {
   const { visualizerFloors } = await import("../lib/catalog/visualizer");
   const { studioMaterials, studioRooms } = await import("../lib/visualizer/studio-catalog");
   const { buildAgentIndexShards } = await import("../lib/catalog/agent-index-shards");
-  const { emptySiteData } = await import("../lib/catalog/site-fields");
+  const { catalogOrigin } = await import("../lib/catalog/agent-index");
+  const { emptySiteData, sofiaToday } = await import("../lib/catalog/site-fields");
   const { catalogPagePaths } = await import("../lib/catalog/page-paths");
   const { buildRedirectTable } = await import("../lib/content/redirect-table");
   const { buildRedirectShards } = await import("../lib/content/redirect-shards");
@@ -68,8 +69,11 @@ async function main() {
   };
   for (const [name, value] of Object.entries(derived)) files.set(`derived/${name}.json`, JSON.stringify(value));
 
-  const origin = process.env.M2_AGENT_CATALOG_ORIGIN;
-  if (origin) for (const [name, text] of buildAgentIndexShards(categories, series, emptySiteData(), origin)) files.set(name, text);
+  const origin = catalogOrigin(process.env.M2_AGENT_CATALOG_ORIGIN);
+  const published = emptySiteData();
+  // Aliases need the price-free lookup even when the signed index has no configured origin.
+  for (const [name, text] of buildAgentIndexShards(categories, series, published, origin ?? "https://example.invalid")) files.set(name, text);
+  if (origin) for (const [name, text] of buildAgentIndexShards(categories, series, published, origin, sofiaToday())) files.set(name, text);
 
   // старите адреси (301): таблицата е без публикуваното от панела, както каталогът
   const redirectTable = buildRedirectTable(baseRedirects());
@@ -101,7 +105,7 @@ async function main() {
   console.log(`Парчета: ${files.size} файла, ${(bytes / 1024 / 1024).toFixed(1)} MB в ${path.relative(ROOT, OUT) || OUT}`);
   console.log(`Серии: ${series.length} в ${SERIES_BUCKETS} кофи. Най-голям файл: ${largest.name} (${(largest.size / 1024).toFixed(0)} KB)`);
   console.log(`Пренасочвания: ${redirectTable.exact.size} точни адреса и ${redirectTable.patterns.length} шаблона`);
-  console.log(origin ? `Каталожен индекс за агента: адрес ${origin}` : "Каталожен индекс за агента: пропуснат (няма M2_AGENT_CATALOG_ORIGIN)");
+  console.log(origin ? `Каталожен индекс за агента: адрес ${origin}` : "Каталожен индекс: само за пренасочване (няма валиден M2_AGENT_CATALOG_ORIGIN)");
 }
 
 main().catch((error) => {

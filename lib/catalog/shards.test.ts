@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { sections } from "@/config/sections";
 import { catalogIndexItems, catalogIndexResponse, catalogSnapshot, type CatalogQuery } from "./agent-index";
-import { AGENT_INDEX_PAGE, buildAgentIndexShards, createShardedAgentIndex } from "./agent-index-shards";
+import { AGENT_INDEX_PAGE, buildAgentIndexShards, createShardedAgentIndex, createShardedCatalogLookup } from "./agent-index-shards";
 import { exactDoc, exactProduct } from "./exact-search";
 import { CategoryTree } from "./routes";
 import { searchDocs, searchSeries } from "./search";
@@ -107,6 +107,26 @@ describe("agent catalog index in shards", () => {
     return indexFiles.get(name) ?? null;
   });
   const cursorOf = (body: string) => (JSON.parse(body) as { nextCursor: string | null }).nextCursor;
+
+  it("looks up an exact row by either identity and uses only the requested price view", async () => {
+    const files = new Map([...indexFiles, ...buildAgentIndexShards(categories, series, published, origin, "2026-01-01")]);
+    const reads: string[] = [];
+    const read = async (name: string) => { reads.push(name); return files.get(name) ?? null; };
+    const plain = createShardedCatalogLookup(read);
+    const priced = createShardedCatalogLookup(read, true);
+    const item = snapshot.items.find(({ legacyElem }) => legacyElem !== null)!;
+    const expected = catalogIndexItems(categories, series, published, origin, "2026-01-01").find(({ code }) => code === item.code);
+    expect(await plain({ code: item.code }, origin)).toEqual(item);
+    expect(reads).toEqual(["agent-index/meta.json", expect.stringMatching(/^agent-index\/p\d+\.json$/)]);
+    reads.length = 0;
+    expect(await priced({ legacyElem: item.legacyElem! }, origin)).toEqual(expected);
+    expect(reads).toEqual(["agent-index-priced/meta.json", expect.stringMatching(/^agent-index\/elem-\d+\.json$/),
+      expect.stringMatching(/^agent-index-priced\/p\d+\.json$/)]);
+    expect(await priced({ code: "__missing__" }, origin)).toBeNull();
+    expect(await priced({ code: item.code }, "https://other.invalid")).toBe("not_configured");
+    expect(await createShardedAgentIndex(read, true)(origin, { limit: null }))
+      .toEqual(catalogIndexResponse(catalogSnapshot(catalogIndexItems(categories, series, published, origin, "2026-01-01")), { limit: null }));
+  });
 
   it("returns the same bytes and ETag as the whole index", async () => {
     const queries: CatalogQuery[] = [{ limit: null }, { limit: 1, cursor: null }, { limit: 100, cursor: null }, { limit: AGENT_INDEX_PAGE, cursor: null }, { limit: 1000, cursor: null }];

@@ -42,25 +42,27 @@ export interface CatalogIndexCacheDeps {
   generation?: () => number;
 }
 
-export type CatalogIndexCache = (origin: string) => Promise<CatalogSnapshot>;
+export type CatalogIndexCache = (origin: string, priceDay?: string) => Promise<CatalogSnapshot>;
 
 export function createCatalogIndexCache(deps: CatalogIndexCacheDeps): CatalogIndexCache {
   const generationOf = deps.generation ?? catalogIndexGeneration;
   let seen = generationOf();
-  let held: { origin: string; inputs: CatalogIndexInputs; snapshot: CatalogSnapshot } | null = null;
-  return async (origin) => {
+  const held = new Map<boolean, { origin: string; priceDay?: string; inputs: CatalogIndexInputs; snapshot: CatalogSnapshot }>();
+  return async (origin, priceDay) => {
     const generation = generationOf();
     if (generation !== seen) {
       seen = generation;
-      held = null;
+      held.clear();
       deps.refresh?.();
     }
     const inputs = await deps.load();
-    if (held && held.origin === origin && held.inputs.categories === inputs.categories && held.inputs.series === inputs.series
-      && held.inputs.published === inputs.published) return held.snapshot;
-    const snapshot = catalogSnapshot(catalogIndexItems(inputs.categories, inputs.series, inputs.published, origin));
+    const priced = priceDay !== undefined;
+    const cached = held.get(priced);
+    if (cached && cached.origin === origin && cached.priceDay === priceDay && cached.inputs.categories === inputs.categories && cached.inputs.series === inputs.series
+      && cached.inputs.published === inputs.published) return cached.snapshot;
+    const snapshot = catalogSnapshot(catalogIndexItems(inputs.categories, inputs.series, inputs.published, origin, priceDay));
     // публикуване по време на смятането: резултатът се връща, но не се пази
-    if (generationOf() === generation) held = { origin, inputs, snapshot };
+    if (generationOf() === generation) held.set(priced, { origin, priceDay, inputs, snapshot });
     return snapshot;
   };
 }

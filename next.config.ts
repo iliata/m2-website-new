@@ -19,6 +19,15 @@ const nextConfig: NextConfig = {
   // Подписаните адреси на агента (/api/agent/v1/*, proxy.ts) проверяват подписа върху адреса точно както е дошъл;
   // без това Next пренарежда заявката (query), преди proxy.ts да я види.
   skipProxyUrlNormalize: true,
+  // Let product aliases with a final slash reach Proxy directly. Keep the 308 for other paths.
+  skipTrailingSlashRedirect: true,
+  async redirects() {
+    return [{
+      source: "/:path((?!(?:bg/item|p)(?:/|$))(?:[^/]+/)*[^/]+)/",
+      destination: "/:path",
+      permanent: true,
+    }];
+  },
   images: {
     // Пробният сайт в Cloudflare (npm run cf:build): браузърът тегли снимките направо от m2-bg.com, без преоразмеряване
     // през Worker-а. Така снимките не харчат заявки и процесорно време; платена услуга за снимки не се ползва.

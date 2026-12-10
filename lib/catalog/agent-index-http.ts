@@ -15,10 +15,12 @@ import { replayExpiry, type ReplayStore } from "@/lib/agent-auth/replay";
 import { verifyAgentRequest, type AcceptedAgentSecrets } from "@/lib/agent-auth/signing";
 import { agentAuthCode, agentFail, agentMaxBodyBytes } from "@/lib/inquiries/agent-http";
 import { clientIp, type RateLimiter } from "@/lib/inquiries/rate-limit";
-import { catalogIndexResponse, matchesCatalogETag, parseCatalogQuery, type CatalogQuery, type CatalogSnapshot } from "./agent-index";
+import { catalogETag, catalogIndexResponse, catalogOrigin, matchesCatalogETag, parseCatalogIdentity, parseCatalogQuery, uniqueCatalogItem,
+  type AgentCatalogItem, type CatalogIdentity, type CatalogQuery, type CatalogSnapshot } from "./agent-index";
 import type { AgentIndexAnswer } from "./agent-index-shards";
 
 export const agentCatalogIndexPath = "/api/agent/v1/catalog/index";
+export const agentCatalogProductPath = "/api/agent/v1/catalog/product";
 
 export interface AgentCatalogDeps {
   /** чете ключовете; хвърля, когато липсват или са невалидни (тогава всичко се отказва) */
@@ -35,20 +37,11 @@ export interface AgentCatalogDeps {
    * не се вика: целият индекс не се смята и не се държи в паметта.
    */
   respond?: (origin: string, query: CatalogQuery) => Promise<AgentIndexAnswer>;
+  lookup?: (identity: CatalogIdentity, origin: string) => Promise<AgentCatalogItem | null | "not_configured">;
 }
 
 /** Успешният отговор се пази от агента по ETag; винаги се пита сайтът, затова `no-cache`, не `no-store` */
 const revalidate = { "Cache-Control": "private, no-cache" } as const;
-
-function catalogOrigin(value?: string): string | null {
-  try {
-    const url = new URL(value ?? "");
-    if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || url.href !== `${url.origin}/`) return null;
-    return url.origin;
-  } catch {
-    return null;
-  }
-}
 
 export async function serveAgentCatalogIndex(request: Request, deps: AgentCatalogDeps): Promise<Response> {
   try {
@@ -67,7 +60,8 @@ async function serve(request: Request, deps: AgentCatalogDeps): Promise<Response
   const query = mark === -1 ? "" : target.slice(mark + 1);
   const method = request.method.toUpperCase();
 
-  if (pathname === agentCatalogIndexPath && method !== "GET") return agentFail(405, "method_not_allowed", {}, { Allow: "GET" });
+  const isLookup = pathname === agentCatalogProductPath;
+  if ((pathname === agentCatalogIndexPath || isLookup) && method !== "GET") return agentFail(405, "method_not_allowed", {}, { Allow: "GET" });
 
   const now = deps.now();
   const rate = await deps.limiter.hit(`agent:${clientIp(request.headers)}`, now);
@@ -97,7 +91,8 @@ async function serve(request: Request, deps: AgentCatalogDeps): Promise<Response
   const signature = request.headers.get("x-signature") ?? "";
   if (!(await deps.replay.remember(auth.keyId, signature, replayExpiry(timestamp), nowSec))) return agentFail(401, "replayed");
 
-  if (pathname !== agentCatalogIndexPath) return agentFail(404, "not_found");
+  if (pathname !== agentCatalogIndexPath && !isLookup) return agentFail(404, "not_found");
+  if (isLookup) return serveProductLookup(request, deps, new URLSearchParams(query));
   const parsed = parseCatalogQuery(new URLSearchParams(query));
   if (!parsed) return agentFail(400, "bad_request", { fields: { query: "invalid" } });
 
@@ -115,7 +110,28 @@ async function serve(request: Request, deps: AgentCatalogDeps): Promise<Response
   // индексът е сметнат за друг адрес на сайта от настроения
   if ("error" in result && result.error === "not_configured") return agentFail(503, "not_configured");
   if ("error" in result) return agentFail(400, "bad_request", { fields: { cursor: result.error === "cursor_expired" ? "expired" : "invalid" } });
-  const headers = { ...revalidate, ETag: result.etag };
-  if (matchesCatalogETag(request.headers.get("if-none-match"), result.etag)) return new Response(null, { status: 304, headers });
-  return new Response(result.body, { status: 200, headers: { ...headers, "Content-Type": "application/json; charset=utf-8" } });
+  return catalogResponse(request, result.body, result.etag);
+}
+
+async function serveProductLookup(request: Request, deps: AgentCatalogDeps, query: URLSearchParams): Promise<Response> {
+  const identity = parseCatalogIdentity(query);
+  if (!identity) return agentFail(400, "bad_request", { fields: { query: "invalid" } });
+  const origin = catalogOrigin(deps.origin());
+  if (!origin) return agentFail(503, "not_configured");
+  let item;
+  try {
+    item = deps.lookup ? await deps.lookup(identity, origin) : uniqueCatalogItem((await deps.snapshot(origin)).items, identity);
+  } catch {
+    return agentFail(503, "storage_unavailable");
+  }
+  if (item === "not_configured") return agentFail(503, "not_configured");
+  if (!item) return agentFail(404, "not_found");
+  const body = JSON.stringify(item);
+  return catalogResponse(request, body, catalogETag(body));
+}
+
+function catalogResponse(request: Request, body: string, etag: string): Response {
+  const headers = { ...revalidate, ETag: etag };
+  if (matchesCatalogETag(request.headers.get("if-none-match"), etag)) return new Response(null, { status: 304, headers });
+  return new Response(body, { status: 200, headers: { ...headers, "Content-Type": "application/json; charset=utf-8" } });
 }

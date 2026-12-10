@@ -72,6 +72,14 @@ python -B scripts/agent-reference/catalog_index.py --origin http://localhost:325
 
 Run the same command again to exercise the cached response (`HTTP 304`). Each run signs a fresh request: the site accepts a signature once, so two runs inside the same second get `401 replayed`. Use an HTTPS site origin on the agent PC. The script prints counts and one `legacyElem` mapping to a site code and product URL; on a refusal it prints the HTTP status and the contract error code. See [section 5.7 of the contract](../../docs/AGENT_CONTRACT.md) for the Bizzio migration.
 
+For a signed single-product lookup, pass the exact `--code` or `--legacy-elem` from the index:
+
+```powershell
+python -B scripts/agent-reference/catalog_index.py --origin http://localhost:3250 --legacy-elem 3
+```
+
+The lookup prints the product row and eligible permanent PDF links. Set `M2_AGENT_CATALOG_PUBLIC_PRICE=1` on the site to include the VAT-inclusive public price. See [contract v1.7](../../docs/AGENT_CONTRACT.md#58-product-lookup-and-permanent-links-o1-v17).
+
 ## Behind Cloudflare Access
 
 When the site sits behind Cloudflare Access (the staging site does), set `CF_ACCESS_CLIENT_ID` and
@@ -82,7 +90,7 @@ scripts send exactly what they sent before. The token is not part of the M2 sign
 
 ## Refusals and the staging site
 
-`rejections_example.py` shows what the site refuses: a request without signature headers (all three endpoints), a signature made with another secret, a signature for another address, an old timestamp, and the same signed request sent twice (`401 replayed`). It changes nothing on the site.
+`rejections_example.py` checks unsigned requests to inquiries, the catalog index, product lookup and status. It also checks a wrong secret, a signature for another address, an old timestamp, and replayed requests (`401 replayed`). It changes nothing on the site and uses legacy item `3` from the temporary catalog.
 
 ```
 python scripts/agent-reference/rejections_example.py --base http://localhost:3250
