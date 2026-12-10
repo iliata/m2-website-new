@@ -36,17 +36,25 @@ const priced = {
   lookup: createShardedCatalogLookup(readDataFile, true),
 };
 
-/** Product links also work on sites where the signed feed is disabled. */
-export async function publicProductPath(identity: CatalogIdentity): Promise<string | null> {
+/**
+ * Product links also work on sites where the signed feed is disabled.
+ * `hiddenToCategory`: an old-site link (/bg/item/…) to a product hidden in the panel goes to its category instead of
+ * the 404 (the category page is the closest live page). Permanent /p/… links keep the 404 (AGENT_CONTRACT.md §5.8).
+ */
+export async function publicProductPath(identity: CatalogIdentity, hiddenToCategory = false): Promise<string | null> {
   let item;
   if (shardMode()) item = await plain.lookup(identity);
   else {
     const origin = catalogOrigin(process.env.M2_AGENT_CATALOG_ORIGIN) ?? "https://example.invalid";
     item = uniqueCatalogItem((await snapshot(origin)).items, identity);
   }
-  if (!item || item === "not_configured" || item.visibility !== "public") return null;
+  if (!item || item === "not_configured") return null;
   const url = new URL(item.canonicalUrl);
-  return url.pathname + url.search;
+  if (item.visibility === "public") return url.pathname + url.search;
+  if (!hiddenToCategory || item.visibility !== "hidden") return null;
+  // /<раздел>/<категория>/<серия> → /<раздел>/<категория>
+  const parts = url.pathname.split("/").filter(Boolean);
+  return parts.length === 3 ? `/${parts[0]}/${parts[1]}` : null;
 }
 
 export function agentCatalogDeps(): AgentCatalogDeps {

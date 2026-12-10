@@ -46,7 +46,7 @@ export async function proxy(request: NextRequest) {
 
   const identity = productLinkIdentity(pathname);
   if (identity !== undefined) {
-    const target = identity && await publicProductPath(identity);
+    const target = identity && await publicProductPath(identity, pathname.startsWith("/bg/"));
     return target ? NextResponse.redirect(new URL(target, request.url), {
       status: 301, headers: { "Cache-Control": "no-cache" },
     }) : NextResponse.next();

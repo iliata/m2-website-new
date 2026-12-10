@@ -569,15 +569,15 @@
   },
   {
     "from": "/bg/335/promo-komplekti.htm",
-    "to": "/kategorii/promotsii"
+    "to": "/banya/sanitaren-fayans/komplekti"
   },
   {
     "from": "/bg/335/:page(\\d+)/promo-komplekti.htm",
-    "to": "/kategorii/promotsii"
+    "to": "/banya/sanitaren-fayans/komplekti"
   },
   {
     "from": "/bg/manufacturer/335/promo-komplekti.htm",
-    "to": "/kategorii/promotsii"
+    "to": "/banya/sanitaren-fayans/komplekti"
   },
   {
     "from": "/bg/339/drugi.htm",
@@ -10297,7 +10297,7 @@
   },
   {
     "from": "/bg/item/5574/ideal-standard-evrovit-toaletno-kazanche-za-wc-komplekt-s-dvoen-buton-4-5-3-l-dolno-vodopodavane-w328001.htm",
-    "to": "/banya/sanitaren-fayans/ideal-standard-evrovit-toaletno-kazanche-za-wc-komplekt-s-dvoen-buton-4-5-3-l-dolno-vodopodavane-w328001"
+    "to": "/banya/kazancheta-i-strukturi/ideal-standard-evrovit-toaletno-kazanche-za-wc-komplekt-s-dvoen-buton-4-5-3-l-dolno-vodopodavane-w328001"
   },
   {
     "from": "/bg/item/5575/ideal-standard-i-life-floor-standing-wc-bowl-rimls-t537101-t472401-t500301.htm",
@@ -15981,7 +15981,7 @@
   },
   {
     "from": "/bg/item/7302/grohe-euro-ceramic-toaletno-kazanche-za-wc-komplekt-stranichno-vodopodavane-39333000.htm",
-    "to": "/banya/sanitaren-fayans/grohe-euro-ceramic-toaletno-kazanche-za-wc-komplekt-stranichno-vodopodavane-39333000"
+    "to": "/banya/kazancheta-i-strukturi/grohe-euro-ceramic-toaletno-kazanche-za-wc-komplekt-stranichno-vodopodavane-39333000"
   },
   {
     "from": "/bg/item/7303/grohe-minta-kuhnenski-smesitel-s-l-chuchur-31375dc0.htm",
@@ -20401,7 +20401,7 @@
   },
   {
     "from": "/bg/item/8408/grohe-euro-ceramic-toaletno-kazanche-za-wc-komplekt-dolno-vodopodavane-39332000.htm",
-    "to": "/banya/sanitaren-fayans/grohe-euro-ceramic-toaletno-kazanche-za-wc-komplekt-dolno-vodopodavane-39332000"
+    "to": "/banya/kazancheta-i-strukturi/grohe-euro-ceramic-toaletno-kazanche-za-wc-komplekt-dolno-vodopodavane-39332000"
   },
   {
     "from": "/bg/item/8409/grohe-euro-ceramic-stoqsta-toaletna-chiniq-za-mb-39338000.htm",

@@ -80,7 +80,16 @@ const categoryTarget = (id: string): string | undefined => {
   if (structure.moveCategory[c.id]) return categoryTarget(structure.moveCategory[c.id]);
   return structure.emptyCategoryTarget[c.id];
 };
+/** старите адреси на категория без продукти (/bg/335/…) следват emptyCategoryTarget и когато целта ѝ се смени */
+const oldCategory = (from: string) => /^\/bg\/(?:manufacturer\/)?(\d+)\//.exec(from)?.[1];
 for (const r of redirects) {
+  const old = oldCategory(r.from);
+  const emptyTarget = old && structure.emptyCategoryTarget[`cat-${old}`] ? categoryTarget(`cat-${old}`) : undefined;
+  if (emptyTarget) {
+    if (emptyTarget !== r.to) retarget.categories++;
+    r.to = emptyTarget;
+    continue;
+  }
   const url = new URL(r.to, "https://m2.local");
   const parts = url.pathname.split("/").filter(Boolean);
   if (!sectionHrefs.has(`/${parts[0]}`) || parts.length < 2) continue;

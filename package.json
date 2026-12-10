@@ -38,7 +38,8 @@
     "shards": "tsx --conditions=react-server scripts/build-shards.ts",
     "cf:build": "node scripts/cf-build.mjs",
     "cf:preview": "wrangler dev --port 8787",
-    "cf:deploy": "wrangler deploy"
+    "cf:deploy": "wrangler deploy",
+    "check:redirects": "tsx --conditions=react-server scripts/check-redirects.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
