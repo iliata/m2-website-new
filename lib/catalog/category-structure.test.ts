@@ -21,6 +21,7 @@ describe("подредбата на категориите", () => {
     expect(tree.get("cat-347")?.parentId).toBe("cat-280");
     expect(tree.get("cat-280")?.childPages).toBe(true);
     expect(tree.get("cat-m2-ogledala")?.sectionId).toBe("bath");
+    expect(tree.get("cat-m2-komplekti")?.parentId).toBe("cat-280");
   });
 
   it("дава адрес на подкатегориите на „Санитарен фаянс“ и ?vid= на останалите", () => {
@@ -42,7 +43,7 @@ describe("подредбата на категориите", () => {
     expect(categoryByName("Grohe Grohe Sense Guard интелигентен контрол на водата", words)).toBeUndefined();
   });
 
-  it("мести по името, после по „Тип“ от стария сайт; без доказателство — за преглед", () => {
+  it("мести по името, после по „Тип“ от стария сайт; комплектите с тоалетна отделно; без доказателство — за преглед", () => {
     const cats = restructureCategories(source, rules);
     const list = [
       s("a", "Grohe Essence смесител за вана", "cat-280", { attributes: { Тип: "Вани" } }),
@@ -52,9 +53,12 @@ describe("подредбата на категориите", () => {
       s("e", "Hansgrohe Addstoris увеличително огледало", "cat-342"),
       s("f", "Roca шкаф с огледало", "cat-342"),
       s("g", "Roca Ona вана", "cat-338"),
+      s("h", "Промо комплект Grohe Solido стр-ра + конзолна т.ч. Bau Ceramic Rimless и капак", "cat-347"),
+      s("i", "Tesi стояща тоалетна чиния за WC комплект T008701", "cat-347"),
+      s("j", "Tesi Rimls+ конзолна тоалетна чиния T4932V1", "cat-347"),
     ];
     const report = placeSeries(list, rules, cats);
-    expect(list.map((x) => x.categoryId)).toEqual(["cat-346", "cat-336", "cat-280", "cat-347", "cat-m2-ogledala", "cat-342", "cat-338"]);
+    expect(list.map((x) => x.categoryId)).toEqual(["cat-346", "cat-336", "cat-280", "cat-m2-komplekti", "cat-m2-ogledala", "cat-342", "cat-338", "cat-m2-komplekti", "cat-347", "cat-347"]);
     expect(report.review.map((x) => x.slug)).toEqual(["c"]);
     expect(report.conflicts.map((x) => x.slug)).toEqual(["a"]);
   });

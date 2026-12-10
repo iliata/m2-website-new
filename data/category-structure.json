@@ -40,6 +40,13 @@
       "name": "Външна облицовка",
       "parentId": null,
       "sectionId": "outdoor"
+    },
+    {
+      "id": "cat-m2-komplekti",
+      "slug": "komplekti",
+      "name": "Комплекти",
+      "parentId": "cat-280",
+      "sectionId": "bath"
     }
   ],
   "order": [
@@ -67,7 +74,7 @@
   ],
   "emptyCategoryTarget": {
     "$comment": "Старите адреси на категории, които остават без продукти след подредбата",
-    "cat-335": "/kategorii/promotsii",
+    "cat-335": "/banya/sanitaren-fayans/komplekti",
     "cat-339": "/banya"
   },
   "moveCategory": {
@@ -104,9 +111,16 @@
       "unless": "шкаф\\S*|мебел\\S*|модул\\S*|комплект\\S*|умивалник\\S*"
     },
     "kitToilet": {
-      "to": "cat-347",
+      "to": "cat-m2-komplekti",
       "kit": "комплект\\S*|промопакет|пакет|\\+",
-      "words": "тоалетна|тоалетни|wc|т\\.ч\\.|rimless|чиния"
+      "words": "тоалетна|тоалетни|wc|т\\.ч\\.|rimless|чиния",
+      "from": [
+        "cat-280",
+        "cat-335",
+        "cat-339",
+        "cat-347"
+      ],
+      "unless": "за (?:wc )?комплект\\S*"
     },
     "words": [
       [

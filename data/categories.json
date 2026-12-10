@@ -1707,5 +1707,12 @@
     "parentId": null,
     "sectionId": "outdoor",
     "order": 16
+  },
+  {
+    "id": "cat-m2-komplekti",
+    "slug": "komplekti",
+    "name": "Комплекти",
+    "parentId": "cat-280",
+    "sectionId": "bath"
   }
 ]

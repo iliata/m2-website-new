@@ -40,7 +40,8 @@ export const categoryLead: Record<string, string> = {
   "chasti-za-vgrazhdane": "Тела за вграждане на смесители и душове, които остават в стената.",
   sifoni: "Сифони и изпразнители за умивалник, вана и душ.",
   "rezervni-chasti": "Пълнещи механизми, ъглови вентили, филтри и други резервни части.",
-  "toaletni-chinii": "Тоалетни чинии за стена и за под, и комплекти с тоалетна и структура за вграждане.",
+  "toaletni-chinii": "Тоалетни чинии за стена и за под. Комплектите с тоалетна, структура и седалка са в „Комплекти“.",
+  komplekti: "Тоалетна чиния заедно със структура за вграждане, седалка или бутон, в един пакет.",
   ogledala: "Огледала за баня, някои с осветление. Шкафовете с огледало са при мебелите за баня.",
   "aksesoari-za-oblitsovki":
     "Ъгли, колони, завършващи профили, лепила и грунд към стенните панели. Изберете ги заедно с панела, за който са.",
@@ -89,6 +90,7 @@ export const productTypes: Record<string, string | null | { label: string; inNam
   "plochki-granitogres-i-fayans": { label: "Плочка", inName: ["Гранитогрес", "Фаянс"] },
   "sanitaren-fayans": "Санитария",
   "toaletni-chinii": "Тоалетна чиния",
+  komplekti: "Комплект с тоалетна",
   "kazancheta-i-strukturi": { label: "Казанче и структура", inName: ["Казанче", "Структура"] },
   "chasti-za-vgrazhdane": "Част за вграждане",
   "sedalki-i-kapatsi": "Седалка за тоалетна",
@@ -113,6 +115,9 @@ export const productTypes: Record<string, string | null | { label: string; inNam
 };
 
 /** Аксесоарите не се смесват с подовете в „Всички“; имат свои чипове след подовете */
+/** Промоциите показват сериите с промоционална цена; промо комплектите с тоалетна са с обикновена цена и стоят в своя подкатегория (решение 71) */
+export const promoKitsLink = { text: "Промо комплектите с тоалетна, структура и седалка са в отделна категория.", label: "Вижте комплектите", href: "/banya/sanitaren-fayans/komplekti" };
+
 export const accessoryCategories = ["podlozhki", "pervazi", "laysni", "aksesoari-za-oblitsovki"];
 
 /** Филтрите с всички характеристики (решение 3) — само там, където данните ги имат */

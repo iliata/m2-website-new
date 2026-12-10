@@ -4,6 +4,7 @@ import Link from "next/link";
 import { InteriorPage } from "@/components/retail/InteriorPage";
 import { ProductEdit } from "@/components/retail/ProductEdit";
 import { sections } from "@/config/sections";
+import { promoKitsLink } from "@/content/catalog";
 import { catalog } from "@/lib/catalog";
 import { offerPicks } from "@/lib/catalog/retail";
 import { CategoryTree } from "@/lib/catalog/routes";
@@ -44,6 +45,7 @@ export default async function OffersPage({ params, searchParams }: Props) {
       <Link href={href(1)} aria-current={section ? undefined : "page"}>Всички</Link>
       {sections.filter(({ id }) => id !== "pro").map((item) => <Link key={item.id} href={href(1, item.href.slice(1))} aria-current={section?.id === item.id ? "page" : undefined}>{item.label}</Link>)}
     </nav>
+    {oferta === "promotsii" && (!section || section.id === "bath") && <p>{promoKitsLink.text} <Link className="m2-text-link" href={promoKitsLink.href}>{promoKitsLink.label}</Link></p>}
     {picks.length > 0
       ? <ProductEdit picks={picks.slice((page - 1) * size, page * size)} tree={new CategoryTree(categories)} />
       : <p>Няма предложения в този раздел. <Link className="m2-text-link" href={base}>Вижте всички предложения</Link></p>}

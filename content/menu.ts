@@ -114,6 +114,7 @@ export const menuPanels: Record<MenuSectionId, MenuPanel> = {
           { label: "Тоалетни чинии", href: "/banya/sanitaren-fayans/toaletni-chinii" },
           { label: "Умивалници", href: "/banya/sanitaren-fayans/umivalnitsi" },
           { label: "Седалки и капаци", href: "/banya/sanitaren-fayans/sedalki-i-kapatsi" },
+          { label: "Комплекти с тоалетна", href: "/banya/sanitaren-fayans/komplekti" },
           { label: "Целият санитарен фаянс", href: "/banya/sanitaren-fayans" },
         ],
       },

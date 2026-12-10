@@ -1,8 +1,8 @@
 {
  "note": "Серии от банята без доказателство за категория (остават в „Санитарен фаянс“) и разминавания между името и полето „Тип“ от стария сайт (решава името). data/category-structure.json",
  "moved": {
-  "name": 1773,
-  "kit": 69,
+  "name": 1777,
+  "kit": 68,
   "mirror": 49,
   "oldType": 84
  },
@@ -263,6 +263,12 @@
    "byOldType": "cat-348"
   },
   {
+   "slug": "ideal-standard-evrovit-toaletno-kazanche-za-wc-komplekt-s-dvoen-buton-4-5-3-l-dolno-vodopodavane-w328001",
+   "name": "Ideal Standard Evrovit тоалетно казанче за WC комплект с двоен бутон 4,5/3 L, долно водоподаване W328001",
+   "byName": "cat-341",
+   "byOldType": "cat-347"
+  },
+  {
    "slug": "grohe-29197dl0-essence-vgraden-smesitel-za-dush-s-vatreshna-chast-malka-rozetka-brushed-warm-sunset-29197dl0",
    "name": "Grohe 29197DL0 Essence вграден смесител за душ с вътрешна част (малка розетка), Brushed Warm Sunset `29197DL0",
    "byName": "cat-346",
@@ -315,6 +321,12 @@
    "name": "Grohe Essence инфрачервен вентил за умивалник ,с трансформатор 220V 36447000",
    "byName": "cat-346",
    "byOldType": "cat-344"
+  },
+  {
+   "slug": "grohe-euro-ceramic-toaletno-kazanche-za-wc-komplekt-stranichno-vodopodavane-39333000",
+   "name": "Grohe Euro Ceramic тоалетно казанче за WC комплект,странично водоподаване 39333000",
+   "byName": "cat-341",
+   "byOldType": "cat-347"
   },
   {
    "slug": "grohe-cube-ceramic-umivalnik-50-sm-s-otvor-za-smesitel-3947400h",
@@ -681,6 +693,12 @@
    "name": "Grohe Eurosmart комплект кухненска мивка K200 86*50 и смесител Eurosmart 31565SD1",
    "byName": "cat-348",
    "byOldType": "cat-346"
+  },
+  {
+   "slug": "grohe-euro-ceramic-toaletno-kazanche-za-wc-komplekt-dolno-vodopodavane-39332000",
+   "name": "Grohe Euro Ceramic тоалетно казанче за WC комплект,долно водоподаване 39332000",
+   "byName": "cat-341",
+   "byOldType": "cat-347"
   },
   {
    "slug": "grohe-cube-ceramic-umivalnik-60-sm-s-otvor-za-smesitel-3947300h",

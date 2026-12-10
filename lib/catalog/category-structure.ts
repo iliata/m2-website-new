@@ -28,7 +28,8 @@ export interface CategoryStructure {
     sources: string[];
     fallback: string;
     mirror: { to: string; from: string[]; words: string; unless: string };
-    kitToilet: { to: string; kit: string; words: string };
+    /** комплекти с тоалетна (структура, седалка, бутон): в своя подкатегория, за да не изместват единичните тоалетни */
+    kitToilet: { to: string; from: string[]; kit: string; words: string; unless?: string };
     words: [string, string][];
     oldType: Record<string, string>;
   };
@@ -94,6 +95,7 @@ export function placeSeries(series: Series[], rules: CategoryStructure, categori
   const report: BathPlacement = { moved: [], review: [], conflicts: [] };
   const mirror = wordRx(b.mirror.words), notMirror = wordRx(b.mirror.unless);
   const kit = wordRx(b.kitToilet.kit), kitToilet = wordRx(b.kitToilet.words);
+  const notKit = b.kitToilet.unless ? wordRx(b.kitToilet.unless) : null;
   for (const s of series) {
     const from = s.categoryId;
     if (rules.moveCategory[from]) s.categoryId = rules.moveCategory[from];
@@ -105,14 +107,14 @@ export function placeSeries(series: Series[], rules: CategoryStructure, categori
       report.moved.push({ slug: s.slug, name: s.name, from, to: s.categoryId, by: "mirror" });
       continue;
     }
-    if (!b.sources.includes(from)) continue;
-    const oldType = typeof s.attributes?.["Тип"] === "string" ? (s.attributes["Тип"] as string) : undefined;
-    const byOld = oldType ? b.oldType[oldType] : undefined;
-    if (kit.test(s.name) && kitToilet.test(s.name)) {
+    if (b.kitToilet.from.includes(from) && kit.test(s.name) && kitToilet.test(s.name) && !notKit?.test(s.name)) {
       s.categoryId = b.kitToilet.to;
       report.moved.push({ slug: s.slug, name: s.name, from, to: s.categoryId, by: "kit" });
       continue;
     }
+    if (!b.sources.includes(from)) continue;
+    const oldType = typeof s.attributes?.["Тип"] === "string" ? (s.attributes["Тип"] as string) : undefined;
+    const byOld = oldType ? b.oldType[oldType] : undefined;
     const byName = categoryByName(s.name, b.words);
     if (byName && byOld && byName !== byOld) report.conflicts.push({ slug: s.slug, name: s.name, byName, byOldType: byOld });
     const to = byName ?? byOld;
