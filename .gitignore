@@ -28,3 +28,6 @@ playwright-report/
 .shards/
 .wrangler/
 .dev.vars*
+# Снимките за оценката на визуализатора не влизат в git (docs/plans/visualizer-eval.md)
+viz-eval-photos/
+*.jfif
