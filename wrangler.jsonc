@@ -34,7 +34,9 @@
     // всеки отговор носи X-Robots-Tag: noindex (cloudflare/worker.ts)
     "M2_NOINDEX": "1",
     // адресът на пробния сайт: влиза в каталожния индекс за агента и в сборката (scripts/cf-build.mjs)
-    "M2_AGENT_CATALOG_ORIGIN": "https://m2-staging.iliabakalov5.workers.dev"
+    "M2_AGENT_CATALOG_ORIGIN": "https://m2-staging.iliabakalov5.workers.dev",
+    // публичната цена в индекса за агента: изключена на пробния сайт, докато собственикът не реши друго (договор v1.7)
+    "M2_AGENT_CATALOG_PUBLIC_PRICE": "0"
   },
   "observability": { "enabled": true }
 }
