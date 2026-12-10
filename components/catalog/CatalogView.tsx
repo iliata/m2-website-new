@@ -6,6 +6,7 @@ import { ArrowIcon } from "@/components/icons";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { categoryLead, catalogText, finishLabels, sectionLead, tileShapeLabels } from "@/content/catalog";
 import { roomLabels, toneLabels } from "@/content/characteristics";
+import { segments, segmentText } from "@/content/segments";
 import type { SectionConfig } from "@/config/sections";
 import { appearance } from "@/lib/catalog/appearance";
 import { FINISH_IDS, finishOf, TILE_SHAPES } from "@/lib/catalog/bath";
@@ -49,6 +50,7 @@ export function CatalogView({ section, root, tree, scope, rootIds, query }: {
   const collections = section.id === "doors" ? distinct(scope.flatMap(({ collection }) => collection ? [collection] : [])).sort((a, b) => a.localeCompare(b, "bg")) : [];
   const rooms = distinct(scope.flatMap(roomsOf));
   const finishes = new Set(scope.map(finishOf));
+  const obekti = new Set(scope.flatMap((series) => series.segments ?? []));
   const tones = new Set<Tone>();
   for (const series of scope) for (const variant of series.variants) {
     const tone = toneOf(variant) ?? appearance(series, variant).tone;
@@ -57,6 +59,7 @@ export function CatalogView({ section, root, tree, scope, rootIds, query }: {
   const facets: Facet[] = [
     { key: "vid", label: "Вид продукт", options: children.map((item) => ({ value: item.slug, label: item.name })) },
     { key: "pomeshtenie", label: "Стая", options: rooms.map((value) => ({ value, label: roomLabels[value] })) },
+    { key: "obekt", label: segmentText.facet, options: segments.filter((g) => obekti.has(g.id)).map((g) => ({ value: g.id, label: g.label })) },
     { key: "marka", label: "Марка", options: brands.map((label) => ({ value: brandSlug(label), label })) },
     { key: "kolektsiya", label: "Колекция", options: collections.map((label) => ({ value: collectionSlug(label), label })) },
     { key: "pokritie", label: "Покритие", options: FINISH_IDS.filter((id) => finishes.has(id)).map((value) => ({ value, label: finishLabels[value] })) },

@@ -227,6 +227,8 @@ export interface Series {
   groupingConfident: boolean;
   /** Стаите, за които видът на продукта е подходящ (lib/catalog/rooms.ts); след отбелязаните стаи */
   roomsByType?: RoomKey[];
+  /** Видовете обекти („По вид обект“), сметнати по data/segment-rules.json (lib/catalog/segments.ts) */
+  segments?: string[];
   /** Защо групирането е под въпрос (за списъка за преглед) */
   groupingNote?: string;
   /** Заглавие и описание за Google, написани в панела (поле на сайта); празно → автоматичните */

@@ -5,6 +5,7 @@
 import "server-only";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
+import { tagSegments } from "./segments";
 import { findByCodeIn, hasPromo, searchDocsOf, sectionRootsOf } from "./shards";
 import type { CatalogSource, Category, SearchDoc, Series, SeriesFilter } from "./types";
 
@@ -31,7 +32,8 @@ async function load() {
       readFile(path.join(root, "data/catalog.json"), "utf8").then((t) => JSON.parse(t) as CatalogFile),
       readFile(path.join(root, "data/categories.json"), "utf8").then((t) => JSON.parse(t) as Category[]),
     ]);
-    return { series: cat.series, categories: cats };
+    // видовете обекти се смятат при зареждане, по правилата във файла (lib/catalog/segments.ts)
+    return { series: tagSegments(cat.series, cats), categories: cats };
   })();
   return cache;
 }

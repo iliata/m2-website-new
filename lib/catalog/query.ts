@@ -8,6 +8,7 @@
 import { slugify } from "@/lib/slug";
 import { FINISH_IDS, type FinishId, finishOf, isShowerPart, TILE_SHAPES, type TileShape, tileShapeOf } from "./bath";
 import { roomFit, roomTier } from "./rooms";
+import { isSegmentId, type SegmentId } from "./segments";
 import { appearance } from "./appearance";
 import type { Price, RoomKey, Series, Tone, Variant } from "./types";
 
@@ -33,6 +34,8 @@ export interface CatalogQuery {
   /** Марка — slug */
   marka?: string;
   pomeshtenie?: RoomKey;
+  /** Вид обект („По вид обект“, lib/catalog/segments.ts) */
+  obekt?: SegmentId;
   /** Колекция (вратите) — slug */
   kolektsiya?: string;
   /** Покритие (банята) — групата */
@@ -74,6 +77,7 @@ export function parseQuery(params: Params): CatalogQuery {
     ton: ton && TONES.includes(ton) ? ton : undefined,
     marka: one(params.marka),
     pomeshtenie: room && ROOMS.includes(room) ? room : undefined,
+    obekt: isSegmentId(one(params.obekt)) ? (one(params.obekt) as SegmentId) : undefined,
     kolektsiya: one(params.kolektsiya),
     pokritie: pokritie && FINISH_IDS.includes(pokritie) ? pokritie : undefined,
     forma: forma && TILE_SHAPES.includes(forma) ? forma : undefined,
@@ -99,6 +103,7 @@ export function queryHref(base: string, q: CatalogQuery, change: Partial<Catalog
   if (next.ton) p.set("ton", next.ton);
   if (next.marka) p.set("marka", next.marka);
   if (next.pomeshtenie) p.set("pomeshtenie", next.pomeshtenie);
+  if (next.obekt) p.set("obekt", next.obekt);
   if (next.kolektsiya) p.set("kolektsiya", next.kolektsiya);
   if (next.pokritie) p.set("pokritie", next.pokritie);
   if (next.forma) p.set("forma", next.forma);
@@ -188,6 +193,7 @@ export type CategoryOf = (s: Series) => string[];
 /** Филтрите без „не знаем“ (вид, марка, колекция, търсене) */
 function hardMatch(s: Series, q: CatalogQuery, categoryOf: CategoryOf): boolean {
   if (q.vid && !categoryOf(s).includes(q.vid)) return false;
+  if (q.obekt && !s.segments?.includes(q.obekt)) return false;
   if (q.marka && (!s.brand || brandSlug(s.brand) !== q.marka)) return false;
   if (q.kolektsiya && (!s.collection || collectionSlug(s.collection) !== q.kolektsiya)) return false;
   if (q.pokritie && finishOf(s) !== q.pokritie) return false;
@@ -204,7 +210,7 @@ function hardMatch(s: Series, q: CatalogQuery, categoryOf: CategoryOf): boolean 
  * Сериите за броя до един филтър: всички „твърди“ филтри на заявката без самия него
  * (на „Смесители“ до „Черно“ стои броят на черните смесители, не на всичко черно в Банята).
  */
-export function facetScope(all: Series[], q: CatalogQuery, categoryOf: CategoryOf, omit: "vid" | "marka" | "kolektsiya" | "pokritie"): Series[] {
+export function facetScope(all: Series[], q: CatalogQuery, categoryOf: CategoryOf, omit: "vid" | "marka" | "kolektsiya" | "pokritie" | "obekt"): Series[] {
   const rest = { ...q, [omit]: undefined };
   return all.filter((s) => hardMatch(s, rest, categoryOf));
 }

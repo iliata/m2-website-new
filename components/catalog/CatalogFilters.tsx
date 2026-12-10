@@ -6,7 +6,7 @@ import { flagLabels } from "@/content/catalog";
 import { FLAG_IDS, queryHref, type CatalogQuery } from "@/lib/catalog/query";
 import type { Tone } from "@/lib/catalog/types";
 
-export type Facet = { key: "vid" | "marka" | "pomeshtenie" | "kolektsiya" | "pokritie" | "forma"; label: string; options: { value: string; label: string }[] };
+export type Facet = { key: "vid" | "marka" | "pomeshtenie" | "obekt" | "kolektsiya" | "pokritie" | "forma"; label: string; options: { value: string; label: string }[] };
 const swatches: Record<Tone, [string, string]> = {
   white: ["Бяло", "#efede6"], light: ["Светло", "#ddc9a5"], natural: ["Топло", "#af814e"],
   grey: ["Сиво", "#a9aba9"], dark: ["Тъмно", "#5c4134"],
