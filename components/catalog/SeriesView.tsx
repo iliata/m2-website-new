@@ -22,6 +22,7 @@ import { productTypeOf } from "@/lib/catalog/product-type";
 import { doorPortrait, humanMeasure, presentationFacts, presentationFormat, productLayout, productLayouts, shownCode, soldByArea } from "@/lib/catalog/presentation";
 import { roomsOf } from "@/lib/catalog/rooms";
 import { cardVariant, collectionSlug, money, toneOf, variantName } from "@/lib/catalog/query";
+import { amountText, priceText, promoOf } from "@/lib/catalog/price";
 import type { Related } from "@/lib/catalog/related";
 import { categoryHref, type CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import type { Category, Series, Variant } from "@/lib/catalog/types";
@@ -147,7 +148,7 @@ export function SeriesView({
   const formats = [...new Set(s.variants.map(formatOf).filter((x): x is string => !!x))].map(
     (label) => [label, pick((x) => formatOf(x) === label, (x) => x.colorName === v.colorName)!] as const,
   );
-  const tag = "Наличност при запитване";
+  const promo = promoOf(v);
   const facts = factRows(s, v).sort(([first], [second]) => Number(treatment.priority.test(second)) - Number(treatment.priority.test(first)));
   const ticks = checks(s);
   const { fromCollection, like, accessories } = related;
@@ -200,7 +201,7 @@ export function SeriesView({
             )}
             {main && mainRole !== "product" && <span className="card-type-pill">{type}</span>}
             {main && <span className="pe-live" aria-hidden="true" />}
-            {v.isPromo && <span className="m2-offer-mark">{catalogText.tags.promo}</span>}
+            {promo && <span className="m2-offer-mark">{catalogText.tags.promo}</span>}
           </figure>
           {(treatment.image || (layout !== "gallery" && v.formatLabel)) && <div className="product-plate-note">{treatment.image && <span>{treatment.image}</span>}{layout !== "gallery" && v.formatLabel && <span>{v.formatLabel}</span>}</div>}
           {portrait && main && <a className="m2-text-link" href={main}>Вижте целия интериор</a>}
@@ -237,20 +238,19 @@ export function SeriesView({
             {!!quickFacts.length && <dl className="product-quick-facts">
               {quickFacts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
             </dl>}
-            <p className="text-small text-fg-secondary">{tag}</p>
             {v.price ? (
               <div className="mt-1.5 flex flex-col gap-1">
                 <p className="flex flex-wrap items-baseline gap-x-3">
                   <span className="text-price">{money(v.price.amount)} €</span>
                   <span className="text-chip text-fg-secondary">{seriesText.perUnit(v.price.unit)}</span>
-                  {v.oldPrice && v.oldPrice.amount > v.price.amount && (
-                    <span className="text-chip text-fg-secondary line-through">
-                      {seriesText.oldPrice} {money(v.oldPrice.amount)} €
-                    </span>
+                  {promo && (
+                    <del className="text-chip text-fg-secondary">
+                      <span className="sr-only">{catalogText.oldPrice} </span>{amountText(promo.old)}
+                    </del>
                   )}
                 </p>
                 {v.secondaryPrice && (
-                  <p className="text-chip text-fg-secondary">{seriesText.pack(`${money(v.secondaryPrice.amount)} €`, v.secondaryPrice.unit)}</p>
+                  <p className="text-chip text-fg-secondary">{priceText(v.secondaryPrice)}</p>
                 )}
               </div>
             ) : (

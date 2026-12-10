@@ -63,6 +63,12 @@ function cleanTags(html: string): string {
     .replace(/<(p|li|h3|h4|strong|em)>\s*<\/\1>/g, "");
 }
 
+/** Изречение за наличност (решение 41: наличност не се показва никога); „по поръчка от фабриката“ е факт за продукта и остава */
+const STOCK_SENTENCE = /[^.!?<>]*наличност[^.!?<>]*[.!?]?\s*/giu;
+
+/** Маха изреченията за наличност от текста на блока; празният блок изчезва после */
+const withoutStock = (block: string) => block.replace(/>([^<]*)</g, (_m, text: string) => `>${text.replace(STOCK_SENTENCE, "")}<`);
+
 export function cleanDescription(html: string): string {
   const blocks = html.match(/<(p|li|h[2-4])[^>]*>[\s\S]*?<\/\1>|<(?:ul|ol|table)[^>]*>|<\/(?:ul|ol|table)>|[^<]+|<[^>]+>/gi) ?? [];
   const kept = blocks.filter((b) => {
@@ -70,7 +76,7 @@ export function cleanDescription(html: string): string {
     const text = textOf(b);
     return !(TOOL_PROMO.test(text) || CONTACT.test(text));
   });
-  return cleanTags(kept.join("").replace(OLD_SITE_LINK, ""))
+  return cleanTags(kept.map(withoutStock).join("").replace(OLD_SITE_LINK, ""))
     .replace(/<(ul|ol)>\s*<\/\1>/g, "")
     .trim();
 }

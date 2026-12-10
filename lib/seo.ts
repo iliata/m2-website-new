@@ -1,6 +1,7 @@
 /**
  * SEO (решение 13, Фаза 3): BreadcrumbList, Product + Offer, LocalBusiness на шоурума.
- * Offer: цена в EUR. Наличността се потвърждава със запитване.
+ * Offer: цена в EUR с ДДС, мярката от данните; продава се само в шоурума (InStoreOnly). Наличност не се казва
+ * (решение 41): няма InStock/BackOrder.
  * при „цена при запитване“ — без Offer (решение на собственика).
  */
 import { site } from "@/content/site";
@@ -25,6 +26,14 @@ export function offerLd(v: Variant, url: string) {
     "@type": "Offer",
     price: v.price.amount.toFixed(2),
     priceCurrency: "EUR",
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: v.price.amount.toFixed(2),
+      priceCurrency: "EUR",
+      valueAddedTaxIncluded: true,
+      ...(v.price.unit ? { unitText: v.price.unit } : {}),
+    },
+    availability: "https://schema.org/InStoreOnly",
     url,
     seller: { "@type": "Organization", name: site.name },
   };
