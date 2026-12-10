@@ -363,6 +363,9 @@ const redirectSamples = [
   "/bg/item/1/balterio-vitality-jumbo-aqua-4v-8mm-oak-loft-jum00430apl.htm",
   // махнатите страници „По помещение“ (DECISIONS.md № 54)
   "/pomeshtenia", "/pomeshtenia/hol", "/pomeshtenia/banya", "/pomeshtenia/terasa",
+  // новите категории в банята, стените и навън (DECISIONS.md № 64–70)
+  "/bg/346/smesiteli.htm", "/bg/347/toaletni-chinii.htm", "/bg/335/promo-komplekti.htm", "/bg/66/deking.htm",
+  "/bg/item/4671/promo-komplekt-roca-cala-smesitel-za-vgrajdane-cala-higienen-dush-be-fresh-dyrjach-cheren-mat.htm",
 ];
 test("Old links redirect permanently in one hop", async ({ page, baseURL }) => {
   for (const source of redirectSamples) {

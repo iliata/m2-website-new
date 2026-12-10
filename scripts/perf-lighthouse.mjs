@@ -19,7 +19,7 @@ const pages = given.length
   : [
       "/podove/lvt-spc-nastilki/berry-alloc-zenn-55",
       "/vrati/interiorni-vrati/vrata-deco-dre",
-      "/banya/sanitaren-fayans/promo-komplekt-roca-cala-smesitel-za-vgrazhdane-cala-higienen-dush-be-fresh-darzhach-cheren-mat",
+      "/banya/smesiteli/promo-komplekt-roca-cala-smesitel-za-vgrazhdane-cala-higienen-dush-be-fresh-darzhach-cheren-mat",
       "/",
       "/kontakti",
     ];

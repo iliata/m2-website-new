@@ -12,7 +12,8 @@ const origin = process.argv[2] ?? "http://localhost:3000";
 const widths = [320, 375, 390, 768, 1024, 1440];
 const routes = process.argv[3] ? process.argv[3].split(",") : [
   "/", "/produkti", "/podove", "/podove/laminat", "/podove/parket", "/steni", "/vrati/interiorni-vrati",
-  "/banya", "/banya/plochki-granitogres-i-fayans", "/navan", "/obekti", "/obekti/ofis", "/pomoshtnik", "/shourum", "/vizualizator",
+  "/banya", "/banya/plochki-granitogres-i-fayans", "/banya/smesiteli", "/banya/sanitaren-fayans/toaletni-chinii", "/steni/stenni-oblitsovki", "/steni/aksesoari-za-oblitsovki",
+  "/navan", "/navan/deking", "/navan/vanshna-oblitsovka", "/obekti", "/obekti/ofis", "/pomoshtnik", "/shourum", "/vizualizator",
   "/za-nas", "/blog", "/blog/form-at-wood-darveni-3d-paneli-sazdadeni-da-se-dokosvat",
   "/uslugi", "/kontakti", "/stranitsi/raboti-s-nas", "/obshti-uslovia", "/politika-za-poveritelnost",
   "/zapitvane", "/sravnenie", "/moyata-staya", "/tarsene",
