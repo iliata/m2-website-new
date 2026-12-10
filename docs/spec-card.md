@@ -1,6 +1,6 @@
 # Product specification card
 
-`lib/catalog/spec-card.ts` defines the headings, key and secondary field order, Bulgarian labels, display formats, source mappings and short explanations. `specGroupOf()` selects a group by catalog category. `specRows()` is the shared adapter for the server-rendered product card and the coverage report.
+`lib/catalog/spec-card.ts` defines the headings, key and secondary field order, Bulgarian labels, display formats, source mappings and short explanations. `specGroupOf()` selects a group by catalog category. Since the bathroom restructuring (DECISIONS.md № 64) the bathroom categories are top-level roots; `rootGroups` and `bathSubgroups` map them, and the wall accessories and outdoor cladding categories (№ 68, № 70) map to trim and panels. `specRows()` is the shared adapter for the server-rendered product card and the coverage report.
 
 | Group | Key fields |
 | --- | --- |
@@ -35,8 +35,8 @@ Currently the catalog has no populated entrance-door category. A generic schema 
 
 The card uses only the series, selected variant and category tree already passed to the product view. It adds no client code, fetching or catalog-load path. The section keeps the approved product typography, spacing and colors. Secondary rows and terminology use native `details` / `summary` disclosures.
 
-## Map Gensoft at the schema boundary
+## Map manufacturer data at the schema boundary
 
-Keep the field keys stable. Normalize incoming dimensions to the existing structured format or add a typed, variant-level field before wiring the reader. Keep total board thickness separate from its wear layer or upper wood layer. Keep door leaf, frame and wall opening measurements separate, and record the manufacturer's handing convention. Keep bathroom width, depth and height labeled and confirm what comes in the box. Supply finish, mounting, compatibility and included hardware as explicit confirmed values.
+Gensoft is not used (DECISIONS.md № 40): products come from the admin panel or a manufacturer file. Keep the field keys stable. Normalize incoming dimensions to the existing structured format or add a typed, variant-level field before wiring the reader. Keep total board thickness separate from its wear layer or upper wood layer. Keep door leaf, frame and wall opening measurements separate, and record the manufacturer's handing convention. Keep bathroom width, depth and height labeled and confirm what comes in the box. Supply finish, mounting, compatibility and included hardware as explicit confirmed values.
 
 Today the tile reader trusts structured millimetres and the old tile table’s documented centimetre convention for `Размер на плочите`. Bathroom dimensions must have an explicit unit. Names supply finish only when a single explicit finish descriptor is present. Source inventory covers raw attributes as well as facts passed to the page. See [catalog quality](catalog-quality.md) for the coverage outputs.
