@@ -11,7 +11,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { sections } from "../config/sections";
-import { CategoryTree, categoryHref, seriesHref } from "../lib/catalog/routes";
+import type { CategoryStructure } from "../lib/catalog/category-structure";
+import { CategoryTree, anyCategoryHref, categoryHref, seriesHref } from "../lib/catalog/routes";
 import type { Category, Product, Series } from "../lib/catalog/types";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -59,6 +60,47 @@ for (const r of redirects) {
   }
   stats.untouched++;
 }
+
+/*
+ * Новата подредба на категориите (data/category-structure.json, решения 64–70): целите, които вече сочат към
+ * новия сайт, се насочват наново, за да остане едно пренасочване:
+ *   /<раздел>/<категория>?vid=<подкат.> → страницата на подкатегорията или новата ѝ категория от първо ниво
+ *   /<раздел>/<категория>/<серия>?tsvyat=… → новият адрес на серията (и на слетите серии)
+ */
+const structure = read<CategoryStructure>("data/category-structure.json");
+const seriesBySlug = new Map(series.map((s) => [s.slug, s]));
+for (const [from, into] of Object.entries(structure.mergeSeries)) if (seriesBySlug.has(into)) seriesBySlug.set(from, seriesBySlug.get(into)!);
+const filled = new Set<string>();
+for (const s of series) for (let c = tree.get(s.categoryId); c; c = c.parentId ? tree.get(c.parentId) : undefined) filled.add(c.id);
+const retarget = { categories: 0, series: 0, missing: [] as string[] };
+const categoryTarget = (id: string): string | undefined => {
+  const c = tree.get(id);
+  if (!c) return undefined;
+  if (filled.has(c.id)) return anyCategoryHref(c, tree);
+  if (structure.moveCategory[c.id]) return categoryTarget(structure.moveCategory[c.id]);
+  return structure.emptyCategoryTarget[c.id];
+};
+for (const r of redirects) {
+  const url = new URL(r.to, "https://m2.local");
+  const parts = url.pathname.split("/").filter(Boolean);
+  if (!sectionHrefs.has(`/${parts[0]}`) || parts.length < 2) continue;
+  let to: string | undefined;
+  if (parts.length === 2) {
+    const vid = url.searchParams.get("vid");
+    const c = tree.bySlugIn(vid ?? parts[1]);
+    to = c ? categoryTarget(c.id) : undefined;
+    if (to && to !== r.to) retarget.categories++;
+  } else if (parts.length === 3) {
+    const s = seriesBySlug.get(parts[2]);
+    const tsvyat = url.searchParams.get("tsvyat");
+    to = s ? seriesHref(s, tree, s.variants.find((v) => v.slug === tsvyat)) : undefined;
+    if (to && to !== r.to) retarget.series++;
+  }
+  if (to) r.to = to;
+  else retarget.missing.push(`${r.from} → ${r.to}`);
+}
+console.log("Нова подредба:", { categories: retarget.categories, series: retarget.series, missing: retarget.missing.length });
+if (retarget.missing.length) console.log(retarget.missing.slice(0, 10).join("\n"));
 
 writeFileSync(path.join(ROOT, "data/redirects.json"), JSON.stringify(redirects, null, 2) + "\n");
 console.log(stats);
