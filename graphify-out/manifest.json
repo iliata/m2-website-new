@@ -8358,9 +8358,9 @@
     "semantic_hash": ""
   },
   "scripts/visualizer/eval-surfaces-browser.ts": {
-    "mtime": 1796931899.7694867,
-    "seen": 1796932086.7439332,
-    "ast_hash": "5f395c933250c81a4f170e86183b43fb",
+    "mtime": 1796932707.02218,
+    "seen": 1796934058.815742,
+    "ast_hash": "74febba8f3e59c31eaabc890f5b8bd0f",
     "semantic_hash": ""
   },
   "scripts/visualizer/eval-surfaces-refs.json": {
@@ -8376,15 +8376,27 @@
     "semantic_hash": ""
   },
   "docs/plans/visualizer-eval.md": {
-    "mtime": 1796931906.1750522,
-    "seen": 1796932086.7844803,
-    "ast_hash": "5c714dbb3a5c703da92e3c1d98981f1a",
+    "mtime": 1796934035.1599512,
+    "seen": 1796934058.8726354,
+    "ast_hash": "f84d718017b590352879cb6aef04050f",
     "semantic_hash": ""
   },
   "docs/spec-card.md": {
     "mtime": 1796931874.801055,
     "seen": 1796932086.7854762,
     "ast_hash": "499efac2a906a8df85c920038b643adb",
+    "semantic_hash": ""
+  },
+  "scripts/visualizer/eval-taps-browser.ts": {
+    "mtime": 1796933535.2693627,
+    "seen": 1796934058.8167486,
+    "ast_hash": "c3e5a37439401cb55b4da63f4aa31fab",
+    "semantic_hash": ""
+  },
+  "scripts/visualizer/eval-taps.mjs": {
+    "mtime": 1796933535.2693627,
+    "seen": 1796934058.8167486,
+    "ast_hash": "5ca85f3c6001bdfbca48489a8a094533",
     "semantic_hash": ""
   },
   "package-lock.json": {
