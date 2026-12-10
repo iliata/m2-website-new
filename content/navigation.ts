@@ -4,7 +4,7 @@ export const mainNav = {
   /** „Продукти“ отваря падащо меню с шестте раздела */
   products: { label: "Продукти", href: "/produkti" },
   links: [
-    { label: "Помещения", href: "/pomeshtenia" },
+    { label: "По вид обект", href: "/obekti" },
     { label: "Визуализатор", href: "/vizualizator" },
     { label: "Шоурум", href: "/shourum" },
   ],
@@ -36,7 +36,7 @@ export const footerColumns = [
     title: "Фирмата",
     links: [
       { label: "За нас", href: "/za-nas" },
-      { label: "Обекти", href: "/obekti" },
+      { label: "По вид обект", href: "/obekti" },
       { label: "Блог", href: "/blog" },
       { label: "Контакти", href: "/kontakti" },
     ],

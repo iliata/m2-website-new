@@ -10,8 +10,8 @@ import { ArrowIcon, PhoneIcon, PinIcon } from "@/components/icons";
 import { ProductEdit } from "@/components/retail/ProductEdit";
 import { sections } from "@/config/sections";
 import { brands } from "@/content/brands";
-import { frontBrands, frontHero, frontMaterials, frontProofs, frontRooms, frontTry, frontVisit } from "@/content/front";
-import { rooms } from "@/content/rooms";
+import { frontBrands, frontHero, frontMaterials, frontProofs, frontTry, frontVisit } from "@/content/front";
+import { segments, segmentText } from "@/content/segments";
 import { site } from "@/content/site";
 import { catalog } from "@/lib/catalog";
 import { priceText, variantName } from "@/lib/catalog/query";
@@ -158,16 +158,15 @@ export async function Front() {
             </div>
             <div className="fx-head-side" data-rv>
               <p>{roomsBlock.text}</p>
-              <Link prefetch={false} href={frontRooms.house.href} className="fx-link">{frontRooms.house.label} <ArrowIcon /></Link>
-              <Link prefetch={false} href={frontRooms.helper.href} className="fx-link">{frontRooms.helper.label} <ArrowIcon /></Link>
+              <Link prefetch={false} href={segmentText.home.all.href} className="fx-link">{segmentText.home.all.label} <ArrowIcon /></Link>
+              <Link prefetch={false} href={segmentText.home.helper.href} className="fx-link">{segmentText.home.helper.label} <ArrowIcon /></Link>
             </div>
           </div>
           <div className="fx-rail" data-rv="rise">
-            {rooms.map((r) => (
-              <Link key={r.id} prefetch={false} href={`/pomeshtenia/${r.id}`} className="fx-room">
-                <span className="fx-room-photo"><Image src={frontRooms.photos[r.id].src} alt={frontRooms.photos[r.id].alt} fill sizes="(max-width: 760px) 74vw, 30vw" quality={65} /></span>
-                <span className="fx-room-name">{r.label} <ArrowIcon /></span>
-                <span className="fx-room-suits">{r.suits.join(" · ")}</span>
+            {segments.map((g) => (
+              <Link key={g.id} prefetch={false} href={`/obekti/${g.id}`} className="fx-room">
+                <span className="fx-room-photo"><Image src={g.photo.src} alt={g.photo.alt} fill sizes="(max-width: 760px) 74vw, 30vw" quality={65} /></span>
+                <span className="fx-room-name">{g.label} <ArrowIcon /></span>
               </Link>
             ))}
           </div>

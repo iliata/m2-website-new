@@ -26,7 +26,7 @@ export const pageLabel: Record<PageId, string> = {
 export const blockLabel: Record<HomeBlockId, string> = {
   materials: "Разделите",
   try: "Пробване у дома",
-  rooms: "Помещенията",
+  rooms: "Видовете обекти",
   offers: "Предложения",
   banner: "Банер",
   story: "Вдъхновение",
@@ -36,7 +36,7 @@ export const blockLabel: Record<HomeBlockId, string> = {
 export const blockHint: Record<HomeBlockId, string> = {
   materials: "Петте раздела със снимки. Снимките и броят на продуктите идват от каталога.",
   try: "Блокът за визуализатора: заглавие, текст и бутон.",
-  rooms: "Помещенията (кухня, баня, хол …). Самите помещения идват от каталога.",
+  rooms: "„По вид обект“ (дом, офис, училище …): заглавие и текст. Видовете обекти и снимките идват от content/segments.ts.",
   offers: "Карти с продукти. Без избрани серии сайтът сам показва продуктите в промоция.",
   banner: "Незадължителен. Празен банер не се показва на сайта.",
   story: "Незадължителен. Показва се само попълнен: заглавие, снимка и бутон към страница от сайта.",
@@ -417,7 +417,7 @@ export const contentAdminText = {
     open: "Отвори sitemap.xml",
     never: "Още не е проверявана",
     groups: "По вид",
-    kinds: { page: "Страници", blog: "Статии", catalog: "Раздели и категории", series: "Серии", rooms: "Помещения" },
+    kinds: { page: "Страници", blog: "Статии", catalog: "Раздели и категории", series: "Серии", rooms: "Видове обекти" },
     errorsTitle: "Адреси с проблем",
     noErrors: "Всички адреси в картата отварят страница.",
   },

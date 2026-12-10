@@ -12,7 +12,7 @@ const s = t.sitemap;
 
 function kindOf(path: string): keyof typeof s.kinds {
   if (path.startsWith("/blog/")) return "blog";
-  if (path.startsWith("/pomeshtenia/")) return "rooms";
+  if (path.startsWith("/obekti/")) return "rooms";
   const parts = path.split("/").filter(Boolean);
   if (parts.length === 3 && !["kategorii", "stranitsi", "vizualizator"].includes(parts[0])) return "series";
   if (/^\/(podove|steni|vrati|banya|navan|za-profesionalisti)(\/|$)/.test(path)) return "catalog";

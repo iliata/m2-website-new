@@ -70,14 +70,6 @@ export const menuPanels: Record<MenuSectionId, MenuPanel> = {
           { label: "Плочки и фаянс", href: "/banya/plochki-granitogres-i-fayans" },
         ],
       },
-      {
-        title: "По помещение",
-        links: [
-          { label: "За хола", href: "/pomeshtenia/hol" },
-          { label: "За спалнята", href: "/pomeshtenia/spalnya" },
-          { label: "За кухнята", href: "/pomeshtenia/kuhnya" },
-        ],
-      },
     ],
     feature: {
       image: "/img/sections/photo-walls.webp",
@@ -98,14 +90,6 @@ export const menuPanels: Record<MenuSectionId, MenuPanel> = {
           { label: "Интериорни врати", href: "/vrati/interiorni-vrati" },
           { label: "Каси", href: "/vrati/kasi-za-interiorni-vrati" },
           { label: "Дръжки", href: "/vrati/drazhki-za-interiorni-vrati" },
-        ],
-      },
-      {
-        title: "По помещение",
-        links: [
-          { label: "За коридора", href: "/pomeshtenia/koridor" },
-          { label: "За спалнята", href: "/pomeshtenia/spalnya" },
-          { label: "За банята", href: "/pomeshtenia/banya" },
         ],
       },
     ],
@@ -132,7 +116,6 @@ export const menuPanels: Record<MenuSectionId, MenuPanel> = {
       {
         title: "Помощ",
         links: [
-          { label: "Какво подхожда на банята", href: "/pomeshtenia/banya" },
           { label: "3D проект на баня", href: "/uslugi#3d-banya" },
         ],
       },
@@ -157,10 +140,6 @@ export const menuPanels: Record<MenuSectionId, MenuPanel> = {
           { label: "Изкуствена трева", href: "/navan/izkustvena-treva" },
         ],
       },
-      {
-        title: "По помещение",
-        links: [{ label: "За терасата", href: "/pomeshtenia/terasa" }],
-      },
     ],
     feature: {
       image: "/img/sections/photo-outdoor.webp",
@@ -174,7 +153,8 @@ export const menuPanels: Record<MenuSectionId, MenuPanel> = {
 };
 
 export const menuText = {
-  rooms: { label: "Помещения", href: "/pomeshtenia" },
+  /** „По вид обект“ (DECISIONS.md № 46, № 54): на мястото на „Помещения“; панелът е segmentPanel по-долу */
+  segments: { label: "По вид обект", href: "/obekti" },
   visualizer: { label: "Визуализатор", href: "/vizualizator" },
   promos: { label: "Промоции", href: "/kategorii/promotsii" },
   showroom: { label: "Шоурум", href: "/shourum" },
@@ -184,4 +164,20 @@ export const menuText = {
   open: "Отворете менюто",
   close: "Затворете менюто",
   nav: "Основно меню",
+} as const;
+
+/**
+ * Панелът „По вид обект“ в горната лента (по примера на менюто по сегменти при производителите на настилки, без
+ * техния текст). Видовете обекти и снимките са в content/segments.ts.
+ */
+export const segmentPanel = {
+  lead: "Дом, офис, училище, болница, хотел, магазин, спорт или склад: показваме продуктите, които производителите посочват за всеки от тях.",
+  all: "Всички видове обекти",
+  groups: ["За дома и работата", "За обществени и спортни сгради"],
+  feature: {
+    title: "Не знаете откъде да започнете?",
+    text: "Помощникът пита за помещението и предлага подходящи подове.",
+    href: "/pomoshtnik",
+    action: "Към помощника",
+  },
 } as const;

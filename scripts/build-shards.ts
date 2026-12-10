@@ -33,7 +33,6 @@ async function main() {
   const { CategoryTree } = await import("../lib/catalog/routes");
   const { visualizerFloors } = await import("../lib/catalog/visualizer");
   const { studioMaterials, studioRooms } = await import("../lib/visualizer/studio-catalog");
-  const { pickerRooms } = await import("../lib/rooms/picker");
   const { buildAgentIndexShards } = await import("../lib/catalog/agent-index-shards");
   const { emptySiteData } = await import("../lib/catalog/site-fields");
   const { catalogPagePaths } = await import("../lib/catalog/page-paths");
@@ -66,7 +65,6 @@ async function main() {
     "visualizer-floors": await visualizerFloors(),
     "studio-materials": await studioMaterials(),
     "studio-rooms": await studioRooms(),
-    "picker-rooms-4": await pickerRooms(4),
   };
   for (const [name, value] of Object.entries(derived)) files.set(`derived/${name}.json`, JSON.stringify(value));
 

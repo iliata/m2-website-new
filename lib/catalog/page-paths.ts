@@ -11,7 +11,7 @@ import { CategoryTree } from "./routes";
 import type { Category, Series } from "./types";
 
 /** страниците извън каталога, които четат параметри от адреса и затова Next не ги рисува при сборката */
-const OTHER = ["/tarsene", "/pomoshtnik", "/pomeshtenia", "/vizualizator", "/sravnenie", "/moyata-staya", "/kategorii/promotsii", "/kategorii/razprodazhba"];
+const OTHER = ["/tarsene", "/pomoshtnik", "/vizualizator", "/sravnenie", "/moyata-staya", "/kategorii/promotsii", "/kategorii/razprodazhba"];
 
 export interface PagePath {
   /** адресът, който се отваря при сборката */

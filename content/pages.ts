@@ -202,7 +202,7 @@ export const myRoomSteps = [
 ] as const;
 
 /** Търсенето без дума: откъде да започнете. */
-export const searchStart = { sections: "Или разгледайте раздел", rooms: "Или изберете по стая" } as const;
+export const searchStart = { sections: "Или разгледайте раздел", segments: "Или изберете по вид обект" } as const;
 
 /** „Сравнение“ без продукти */
 export const compareEmpty = {

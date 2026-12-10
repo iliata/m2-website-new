@@ -6,6 +6,7 @@
  * - Стои закована горе: скрива се при скрол надолу и се връща при скрол нагоре.
  * - variant="over": прозрачна върху първия екран на началната, докато страницата е най-горе.
  * - На телефон: меню на цял екран с разгъващи се раздели.
+ * - „По вид обект“ (DECISIONS.md № 46, № 54) отваря свой панел с видовете обекти (content/segments.ts).
  * Текстовете и връзките са в content/menu.ts.
  */
 import Image from "next/image";
@@ -13,7 +14,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { sections, type SectionConfig } from "@/config/sections";
-import { menuPanels, menuText, type MenuSectionId } from "@/content/menu";
+import { menuPanels, menuText, segmentPanel, type MenuSectionId } from "@/content/menu";
+import { segments } from "@/content/segments";
 import { site } from "@/content/site";
 import { MyRoomCount } from "./HeartButton";
 import { ArrowIcon, CloseIcon, HeartIcon, MenuIcon, PhoneIcon, SearchIcon } from "./icons";
@@ -22,16 +24,21 @@ import { SearchDialog } from "./SearchDialog";
 
 const CLOSE_DELAY = 160;
 
+/** Отвореният панел: раздел или „По вид обект“ */
+type PanelId = MenuSectionId | "obekti";
+/** Двете колони на панела „По вид обект“: първите четири и останалите */
+const segmentColumns = [segments.slice(0, 4), segments.slice(4)];
+
 /** Само разделите с панел в content/menu.ts. „За професионалисти“ не е в лентата (решение на собственика, 2026-12-07). */
 const barSections = sections.filter((s): s is SectionConfig & { id: MenuSectionId } => s.id in menuPanels);
 
 export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
   const pathname = usePathname();
   const [searchOpen, setSearchOpen] = useState(false);
-  const [open, setOpen] = useState<MenuSectionId | null>(null);
+  const [open, setOpen] = useState<PanelId | null>(null);
   const [atTop, setAtTop] = useState(true);
   const [hidden, setHidden] = useState(false);
-  const [mobileSection, setMobileSection] = useState<MenuSectionId | null>(null);
+  const [mobileSection, setMobileSection] = useState<PanelId | null>(null);
   const menu = useRef<HTMLDialogElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const openRef = useRef(open);
@@ -67,7 +74,7 @@ export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     closeTimer.current = null;
   }, []);
-  const show = useCallback((id: MenuSectionId) => { cancelClose(); setOpen(id); }, [cancelClose]);
+  const show = useCallback((id: PanelId) => { cancelClose(); setOpen(id); }, [cancelClose]);
   const scheduleClose = useCallback(() => {
     cancelClose();
     closeTimer.current = setTimeout(() => setOpen(null), CLOSE_DELAY);
@@ -82,8 +89,8 @@ export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
   }, [open]);
 
   const over = variant === "over" && atTop && !open;
-  const panel = open ? menuPanels[open] : null;
-  const openSection = open ? sections.find((s) => s.id === open) : null;
+  const panel = open && open !== "obekti" ? menuPanels[open] : null;
+  const openSection = panel ? sections.find((s) => s.id === open) : null;
 
   return (
     <>
@@ -117,9 +124,18 @@ export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
               </button>
             ))}
             <span className="hx-sep" aria-hidden="true" />
-            <Link prefetch={false} href={menuText.rooms.href} className="hx-link" onMouseEnter={scheduleClose} data-current={pathname.startsWith(menuText.rooms.href) ? "" : undefined}>
-              {menuText.rooms.label}
-            </Link>
+            <button
+              type="button"
+              className="hx-link"
+              aria-expanded={open === "obekti"}
+              aria-controls="hx-panel"
+              data-current={pathname.startsWith(menuText.segments.href) ? "" : undefined}
+              onMouseEnter={() => show("obekti")}
+              onFocus={() => show("obekti")}
+              onClick={() => setOpen((v) => (v === "obekti" ? null : "obekti"))}
+            >
+              {menuText.segments.label}
+            </button>
             <Link prefetch={false} href={menuText.visualizer.href} className="hx-link hx-link-try" onMouseEnter={scheduleClose} data-current={pathname.startsWith(menuText.visualizer.href) ? "" : undefined}>
               <span className="hx-dot" aria-hidden="true" />{menuText.visualizer.label}
             </Link>
@@ -166,6 +182,37 @@ export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
               </Link>
             </div>
           )}
+          {open === "obekti" && (
+            <div className="hx-panel-inner" key="obekti">
+              <div className="hx-panel-intro">
+                <p className="hx-panel-title">{menuText.segments.label}</p>
+                <p className="hx-panel-lead">{segmentPanel.lead}</p>
+                <Link prefetch={false} href={menuText.segments.href} className="hx-panel-all">{segmentPanel.all} <ArrowIcon /></Link>
+              </div>
+              <div className="hx-panel-groups">
+                {segmentColumns.map((col, i) => (
+                  <div key={segmentPanel.groups[i]}>
+                    <p className="hx-panel-group">{segmentPanel.groups[i]}</p>
+                    <ul>
+                      {col.map((g) => (
+                        <li key={g.id}><Link prefetch={false} href={`/obekti/${g.id}`}>{g.label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <Link prefetch={false} href={segmentPanel.feature.href} className="hx-feature">
+                <span className="hx-feature-photo">
+                  <Image src={segments[1].photo.src} alt={segments[1].photo.alt} fill sizes="360px" quality={65} />
+                </span>
+                <span className="hx-feature-copy">
+                  <strong>{segmentPanel.feature.title}</strong>
+                  <span>{segmentPanel.feature.text}</span>
+                  <span className="hx-feature-action">{segmentPanel.feature.action} <ArrowIcon /></span>
+                </span>
+              </Link>
+            </div>
+          )}
         </div>
       </header>
       <div className="hx-veil" data-on={open ? "" : undefined} aria-hidden="true" onClick={() => setOpen(null)} />
@@ -195,10 +242,22 @@ export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
               </div>
             );
           })}
+          <div className="hx-mobile-item" style={{ "--i": barSections.length } as React.CSSProperties} data-on={mobileSection === "obekti" ? "" : undefined}>
+            <button type="button" aria-expanded={mobileSection === "obekti"} onClick={() => setMobileSection(mobileSection === "obekti" ? null : "obekti")}>
+              {menuText.segments.label}<span className="hx-plus" aria-hidden="true" />
+            </button>
+            <div className="hx-mobile-sub" inert={mobileSection !== "obekti"}>
+              <div>
+                <Link prefetch={false} href={menuText.segments.href} className="hx-mobile-all">{segmentPanel.all} <ArrowIcon /></Link>
+                {segments.map((g) => (
+                  <Link prefetch={false} key={g.id} href={`/obekti/${g.id}`}>{g.label}</Link>
+                ))}
+              </div>
+            </div>
+          </div>
         </nav>
         <div className="hx-mobile-more">
           <Link prefetch={false} href={menuText.visualizer.href} className="hx-mobile-try"><span className="hx-dot" aria-hidden="true" />{menuText.visualizer.label} <ArrowIcon /></Link>
-          <Link prefetch={false} href={menuText.rooms.href}>{menuText.rooms.label}</Link>
           <Link prefetch={false} href={menuText.promos.href}>{menuText.promos.label}</Link>
           <Link prefetch={false} href={menuText.inquiry.href}>{menuText.inquiry.label}</Link>
         </div>

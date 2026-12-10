@@ -1,5 +1,6 @@
 ﻿/**
- * Помещенията: къщата на началната и на /pomeshtenia, страниците /pomeshtenia/<стая> (Фаза 5).
+ * Помещенията: „Моят проект“, помощникът, визуализаторът и скритата 3D къща. Страниците /pomeshtenia са махнати
+ * (DECISIONS.md № 46, № 54): старите им адреси водят с 301 към продуктите (data/redirects.json, roomProductsHref).
  * Позициите на точките са от макета (% от снимката dollhouse). Списъците „подходящо“ са само
  * категории, които съществуват в каталога (data/categories.json).
  */
@@ -13,9 +14,15 @@ export interface Room {
   suits: string[];
 }
 
-/** „Към продуктите“ от къщата → страницата на стаята (Фаза 5, DECISIONS grill-me Фаза 5 №12) */
+/**
+ * „Към продуктите“ за стаята. След махането на „По помещение“ (DECISIONS.md № 46) това е същата цел като 301-ът от
+ * стария адрес /pomeshtenia/<стая> (data/redirects.json; тест: lib/content/segment-redirects.test.ts):
+ * подовете с филтъра за стаята, а банята и терасата — техните раздели.
+ */
 export function roomProductsHref(id: RoomId): string {
-  return `/pomeshtenia/${id}`;
+  if (id === "banya") return "/banya";
+  if (id === "terasa") return "/navan";
+  return `/podove?pomeshtenie=${id}`;
 }
 
 export const rooms: Room[] = [

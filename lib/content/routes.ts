@@ -5,7 +5,7 @@ import "server-only";
  * отваря адресите, затова никога не пита m2-bg.com или друг сайт.
  */
 import { sections } from "@/config/sections";
-import { rooms } from "@/content/rooms";
+import { segments } from "@/content/segments";
 import { site } from "@/content/site";
 import { catalog } from "@/lib/catalog";
 import { CategoryTree, categoryHref, seriesHref } from "@/lib/catalog/routes";
@@ -17,7 +17,7 @@ export const STATIC_PATHS = [
   "/",
   "/produkti",
   "/pomoshtnik",
-  "/pomeshtenia",
+  "/obekti",
   "/shourum",
   "/vizualizator",
   "/vizualizator/pretsizen-pod",
@@ -67,7 +67,7 @@ export async function createRouteResolver(now: Date = new Date()): Promise<Route
   for (const s of sections) ok.add(s.href);
   for (const c of categories) if (!c.parentId && c.sectionId) ok.add(categoryHref(c));
   for (const p of posts) ok.add(`/blog/${p.slug}`);
-  for (const r of rooms) ok.add(`/pomeshtenia/${r.id}`);
+  for (const g of segments) ok.add(`/obekti/${g.id}`);
   const seriesBySlug = new Map<string, string>();
   for (const s of series) {
     const href = seriesHref(s, tree);

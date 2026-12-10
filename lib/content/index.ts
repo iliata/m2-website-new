@@ -31,7 +31,15 @@ const doc = async <T>(key: string, fallback: () => T): Promise<T> => {
   return (docs[key] as T | undefined) ?? fallback();
 };
 
-export const homeContent = (): Promise<HomeBlocks> => doc(keys.home, defaultHome);
+/**
+ * Блокът „rooms“ на началната вече е „По вид обект“ (DECISIONS.md № 54). Публикувано от панела преди смяната, което
+ * още носи стария надпис „По помещение“, се заменя с новите стойности по подразбиране; всичко друго остава.
+ */
+const OLD_ROOMS_LABEL = "По помещение";
+export const homeContent = async (): Promise<HomeBlocks> => {
+  const home = await doc(keys.home, defaultHome);
+  return home.rooms?.label === OLD_ROOMS_LABEL ? { ...home, rooms: defaultHome().rooms } : home;
+};
 
 /** Незадължителен блок (банер, „Вдъхновение“) се показва само попълнен: заглавие, снимка, текст на бутона и цел */
 export function blockFilled(_id: "banner" | "story", b: HomeBlocks["banner"] | HomeBlocks["story"]): boolean {

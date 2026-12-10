@@ -91,13 +91,12 @@ export const frontTry = {
   ],
 } as const;
 
+/**
+ * Снимките на стаите за помощника (/pomoshtnik). Блокът „По помещение“ на началната е заменен с „По вид обект“
+ * (DECISIONS.md № 46, № 54; текстовете са в content/segments.ts).
+ */
 export const frontRooms = {
-  label: "По помещение",
-  title: ["Всяка стая", "иска нещо различно"],
-  text: "Кажете за коя стая търсите и ще Ви покажем какво ѝ подхожда.",
-  house: { label: "Всички помещения", href: "/pomeshtenia" },
-  helper: { label: "Помощник за избор", href: "/pomoshtnik" },
-  /** Снимки на производителите (проверени за надписи и лога), същите като на „Помещения“: content/room-pages.ts. */
+  /** Снимки на производителите (проверени за надписи и лога): content/room-pages.ts. */
   photos: Object.fromEntries(Object.entries(roomPhotos).map(([id, p]) => [id, { src: p.tall, alt: p.alt }])) as Record<RoomId, { src: string; alt: string }>,
 } as const;
 

@@ -52,7 +52,7 @@ export const readDataFile: DataReader = (name) => {
 export const shardMode = () => process.env.M2_CATALOG === "shards";
 
 /** Имената на сметнатото предварително (`derived/<име>.json`); скриптът `npm run shards` ги записва всичките */
-export type DerivedName = "visualizer-floors" | "studio-materials" | "studio-rooms" | "picker-rooms-4";
+export type DerivedName = "visualizer-floors" | "studio-materials" | "studio-rooms";
 
 /**
  * Резултат, който зависи само от каталога и файловете на сайта, не от заявката. На парчета се чете готов

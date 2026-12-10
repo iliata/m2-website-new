@@ -9,7 +9,7 @@ import { getSection, sections, type SectionId } from "@/config/sections";
 import { catalogText } from "@/content/catalog";
 import { mainNav } from "@/content/navigation";
 import { searchStart } from "@/content/pages";
-import { roomProductsHref, rooms } from "@/content/rooms";
+import { segments } from "@/content/segments";
 import { searchText as t } from "@/content/search";
 import { actions, site } from "@/content/site";
 import { catalog } from "@/lib/catalog";
@@ -118,9 +118,9 @@ export default async function SearchPage({ searchParams }: Props) {
               <ul className="ts-chips">
                 {sections.map((s) => <li key={s.id}><Link prefetch={false} href={s.href}>{s.label}</Link></li>)}
               </ul>
-              <p className="ts-start-label">{searchStart.rooms}</p>
+              <p className="ts-start-label">{searchStart.segments}</p>
               <ul className="ts-chips">
-                {rooms.map((r) => <li key={r.id}><Link prefetch={false} href={roomProductsHref(r.id)}>{r.label}</Link></li>)}
+                {segments.map((g) => <li key={g.id}><Link prefetch={false} href={`/obekti/${g.id}`}>{g.label}</Link></li>)}
               </ul>
             </div>
           ) : !hits.length ? (

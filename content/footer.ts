@@ -25,7 +25,7 @@ export const footerText = {
     {
       title: "За ремонта",
       links: [
-        { label: "Помещения", href: "/pomeshtenia" },
+        { label: "По вид обект", href: "/obekti" },
         { label: "Визуализатор", href: "/vizualizator" },
         { label: "Помощник за избор", href: "/pomoshtnik" },
         { label: "Услуги", href: "/uslugi" },

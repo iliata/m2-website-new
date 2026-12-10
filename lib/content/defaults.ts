@@ -6,7 +6,8 @@ import "server-only";
  * изглежда точно както преди. Внасянето в панела (`scripts/admin-seed.ts`) записва същите стойности като
  * публикувани.
  */
-import { frontFacts, frontMaterials, frontOffers, frontRooms, frontStory, frontTry, frontVisit } from "@/content/front";
+import { frontFacts, frontMaterials, frontOffers, frontStory, frontTry, frontVisit } from "@/content/front";
+import { segmentText } from "@/content/segments";
 import { aboutPage, contactsPage, proPage, servicesPage, showroomPage } from "@/content/pages";
 import { site } from "@/content/site";
 import { factCaptions, hoursText } from "@/content/site-content";
@@ -35,7 +36,8 @@ export function defaultHome(): HomeBlocks {
   return {
     materials: { label: frontMaterials.label, title: lines(frontMaterials.title), text: frontMaterials.text, link: { ...frontMaterials.all } },
     try: { label: frontTry.label, title: lines(frontTry.title), text: frontTry.text, action: { ...frontTry.action } },
-    rooms: { label: frontRooms.label, title: lines(frontRooms.title), text: frontRooms.text },
+    // ключът остава „rooms“ заради записаното в панела; съдържанието е „По вид обект“ (DECISIONS.md № 54)
+    rooms: { label: segmentText.home.label, title: lines(segmentText.home.title), text: segmentText.home.text },
     offers: { label: frontOffers.label, title: lines(frontOffers.title), link: { ...frontOffers.all }, series: [] },
     banner: { label: "", title: [], text: "", image: null, action: null },
     story: {
