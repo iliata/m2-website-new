@@ -127,6 +127,8 @@ export function RoomStudio({ rooms, initial }: Props) {
   const [fixOpen, setFixOpen] = useState(false);
   /** разпознаването не е сигурно: бутонът за четката е подчертан */
   const [doubt, setDoubt] = useState(false);
+  /** за кои повърхности разпознаването е несигурно (за проверките: data-uncertain) */
+  const [unsure, setUnsure] = useState<string>("");
   const [brushSize, setBrushSize] = useState(4);
   const [draft, setDraft] = useState<Corners | null>(null);
   const [dims, setDims] = useState({ a: "3", b: "2" });
@@ -271,7 +273,7 @@ export function RoomStudio({ rooms, initial }: Props) {
 
   const detect = useCallback(async (canvas: HTMLCanvasElement, pixels: ImageData, keep: StudioLayer[]) => {
     setBusy(t.status.detect);
-    const { own, result, ms } = await detectRoom(canvas, pixels, (s) => setBusy(s.stage === "download" ? t.status.download(s.percent) : t.status.detect));
+    const { own, result, uncertain, ms } = await detectRoom(canvas, pixels, (s) => setBusy(s.stage === "download" ? t.status.download(s.percent) : t.status.detect));
     setBusy(t.status.light);
     await breathe();
     ownRef.current = { canvas, own };
@@ -282,8 +284,15 @@ export function RoomStudio({ rooms, initial }: Props) {
     show(ownScene(canvas, own, OWN_LABEL), keep);
     settle();
     setStatus(resultText[result]);
-    setDoubt(result !== "model" && result !== "modelNoWall");
+    setDoubt(result !== "model" && result !== "modelNoWall" || uncertain.length > 0);
+    setUnsure(uncertain.join(" "));
     if (result === "color" || result === "noFloor") setFixOpen(true);
+    else if (uncertain.length) {
+      // несигурна маска: вместо да я покажем мълчаливо, отваряме четката за тази повърхност с кратка подсказка
+      setDraft(null);
+      setFix({ surface: uncertain[0], mode: "add" });
+      setStatus(t.status.uncertain[uncertain[0]]);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [show, settle]);
 
@@ -614,7 +623,7 @@ export function RoomStudio({ rooms, initial }: Props) {
   }
 
   return (
-    <section key="work" id="snimka" className="vz vz-work" data-scene={scene.id} data-auto={own?.auto} data-seg-ms={segMs} data-floor-cover={coverPart?.[0].toFixed(3)} data-wall-cover={coverPart?.[1].toFixed(3)} data-wall-objects={own?.objects} data-wall-light={own?.lights.wall?.mean.toFixed(3)} data-glow={own?.masks.glow ? "" : undefined} data-drawn={items.length} data-pending={layerSources(layers).filter((src) => !images.has(src)).length}>
+    <section key="work" id="snimka" className="vz vz-work" data-scene={scene.id} data-auto={own?.auto} data-uncertain={unsure || undefined} data-seg-ms={segMs} data-floor-cover={coverPart?.[0].toFixed(3)} data-wall-cover={coverPart?.[1].toFixed(3)} data-wall-objects={own?.objects} data-wall-light={own?.lights.wall?.mean.toFixed(3)} data-glow={own?.masks.glow ? "" : undefined} data-drawn={items.length} data-pending={layerSources(layers).filter((src) => !images.has(src)).length}>
       <div className="vz-stage-col">
         <StudioStage
           ref={stage}

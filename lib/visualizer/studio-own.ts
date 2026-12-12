@@ -3,7 +3,7 @@
  * Всичко става в браузъра; снимката не излиза от устройството. Само за браузъра.
  */
 import type { Pt } from "./homography";
-import { roomFromSegmentation, type DetectResult } from "./detect";
+import { roomFromSegmentation, type DetectResult, type MaskSurface } from "./detect";
 import { coverage, type RawSegmentation, type RoomMasks } from "./image-ops";
 import { packMasks, unpackMasks, type StudioProject } from "./projects";
 import { colorMasks, decodePhoto, loadImage, makeCanvas, ownState, quadMask, type OwnState } from "./studio-scene";
@@ -21,7 +21,7 @@ export const breathe = () => new Promise<void>((resolve) => requestAnimationFram
  */
 export async function detectRoom(
   canvas: HTMLCanvasElement, pixels: ImageData, onStatus: (status: SegmentStatus) => void,
-): Promise<{ own: OwnState; result: DetectResult; ms?: number }> {
+): Promise<{ own: OwnState; result: DetectResult; uncertain: MaskSurface[]; ms?: number }> {
   let raw: (RawSegmentation & { ms: number }) | null = null;
   if (canSegment()) {
     try {
