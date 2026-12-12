@@ -1,0 +1,162 @@
+{
+ "note": "Продуктите, изброени на стария сайт само в родителската категория, отиват в подкатегорията със същото име като полето „Тип“. Тези нямат точно съвпадение и остават в родителя, както на стария сайт. data/category-structure.json, DECISIONS.md № 88",
+ "moved": {
+  "cat-340": 418,
+  "cat-346": 720,
+  "cat-339": 49,
+  "cat-341": 67,
+  "cat-348": 82,
+  "cat-336": 304,
+  "cat-349": 30,
+  "cat-344": 27,
+  "cat-347": 33,
+  "cat-338": 17,
+  "cat-335": 7,
+  "cat-343": 6,
+  "cat-350": 6,
+  "cat-345": 9,
+  "cat-337": 5,
+  "cat-342": 1,
+  "cat-351": 3
+ },
+ "review": [
+  {
+   "id": "item-6872",
+   "name": "КОНСУЛТАЦИЯ",
+   "parentId": "cat-280",
+   "type": null
+  },
+  {
+   "id": "item-6881",
+   "name": "GROHE 38528001+3855800M+38732SH0 ПРОМО ПАКЕТ 3 В 1 с бял бутон 4454510044",
+   "parentId": "cat-280",
+   "type": "Комплекти (промо)"
+  },
+  {
+   "id": "item-6906",
+   "name": "GROHE 29197000 ESSENCE вграден смесител за душ с вътрешна част (малка розетка) `29197000",
+   "parentId": "cat-280",
+   "type": null
+  },
+  {
+   "id": "item-7147",
+   "name": "GROHE 39648SH0 ПРОМО Bau Ceramic Капак за тоалетна с биде `39648SH0",
+   "parentId": "cat-280",
+   "type": "Седалки"
+  },
+  {
+   "id": "item-7153",
+   "name": "GROHE ПРОМОПАКЕТ RAPID SL 3 в 1 Структура за вграждане RAPID SL + бутон Skate Air S + включена монтажна кутия 39503000",
+   "parentId": "cat-280",
+   "type": "Комплекти (промо)"
+  },
+  {
+   "id": "item-7154",
+   "name": "КОНСУЛТАЦИЯ",
+   "parentId": "cat-280",
+   "type": null
+  },
+  {
+   "id": "item-7160",
+   "name": "GROHE ПРОМОПАКЕТ RAPID SL 2 в 1 с SKATE AIR +3850500 38763001",
+   "parentId": "cat-280",
+   "type": "Комплекти (промо)"
+  },
+  {
+   "id": "item-7190",
+   "name": "GROHE SOLIDO BauEdge Rimless промо пакет (с бутон 38732000) 120184SH00",
+   "parentId": "cat-280",
+   "type": "Комплекти (промо)"
+  },
+  {
+   "id": "item-7211",
+   "name": "GROHE 38528001+3855800М+38732DC0 ПРОМО ПАКЕТ 3 В 1 - supersteel 4454510043",
+   "parentId": "cat-280",
+   "type": "Комплекти (промо)"
+  },
+  {
+   "id": "item-7212",
+   "name": "GROHE 38528001+3855800М+38732DA0 ПРОМО ПАКЕТ 3 В 1 - warm sunset 4454510038",
+   "parentId": "cat-280",
+   "type": "Комплекти (промо)"
+  },
+  {
+   "id": "item-7213",
+   "name": "GROHE 38528001+3855800М+38732DL0 ПРОМО ПАКЕТ 3 В 1 - brushed warm sunset 4454510037",
+   "parentId": "cat-280",
+   "type": "Комплекти (промо)"
+  },
+  {
+   "id": "item-7745",
+   "name": "КОНСУЛТАЦИЯ",
+   "parentId": "cat-280",
+   "type": null
+  },
+  {
+   "id": "item-7952",
+   "name": "КОНСУЛТАЦИЯ",
+   "parentId": "cat-280",
+   "type": null
+  },
+  {
+   "id": "item-8051",
+   "name": "GROHE RSH SMART ACTIVE душ глава 310 с рамо, brushed cool sunrise 26479GN0",
+   "parentId": "cat-280",
+   "type": null
+  },
+  {
+   "id": "item-8052",
+   "name": "GROHE RSH SMART ACTIVE душ глава 310 с рамо, supersteel 26479DC0",
+   "parentId": "cat-280",
+   "type": null
+  },
+  {
+   "id": "item-8083",
+   "name": "КОНСУЛТАЦИЯ",
+   "parentId": "cat-280",
+   "type": null
+  },
+  {
+   "id": "item-8141",
+   "name": "GROHE RSH SMART ACTIVE душ глава 310 с рамо, Brushed Hard Graphite 26479AL0",
+   "parentId": "cat-280",
+   "type": null
+  },
+  {
+   "id": "item-8420",
+   "name": "GROHE Grohetherm Smart Control термостатен смесител за вграждане външна част 29157LS0",
+   "parentId": "cat-280",
+   "type": null
+  },
+  {
+   "id": "item-8466",
+   "name": "GROHE RSH SMART ACTIVE душ глава 310 с рамо 26479LS0",
+   "parentId": "cat-280",
+   "type": null
+  },
+  {
+   "id": "item-10909",
+   "name": "ROCA LUNA Кръгло огледало ф80 с амбиентно LED осветление A812401000",
+   "parentId": "cat-280",
+   "type": null
+  },
+  {
+   "id": "item-10913",
+   "name": "ROCA LUNA Кръгло огледало ф80 с черна рамка A812418000",
+   "parentId": "cat-280",
+   "type": null
+  },
+  {
+   "id": "item-10919",
+   "name": "ROCA LUNA Овално огледало 45*90 с черна рамка A812420000",
+   "parentId": "cat-280",
+   "type": null
+  },
+  {
+   "id": "item-12455",
+   "name": "GROHE 38528001+3855800М+38732KF0 ПРОМО ПАКЕТ 3 В 1 с черен бутон 4454510028",
+   "parentId": "cat-280",
+   "type": "Комплекти (промо)"
+  }
+ ]
+}

@@ -18,7 +18,7 @@ import { doorPortrait, presentationFacts, productLayout, productLayouts, type Pr
 import { brandSlug, catalogVariants, collectionSlug, queryHref, runQuery, TONES, toneOf, variantName, type CatalogQuery } from "@/lib/catalog/query";
 import { amountText, priceOrAsk, promoOf, promoPercent } from "@/lib/catalog/price";
 import { roomsOf } from "@/lib/catalog/rooms";
-import { categoryChain, categoryHref, seriesHref, subcategoryHref, type CategoryTree } from "@/lib/catalog/routes";
+import { categoryChain, categoryHref, isListed, seriesHref, subcategoryHref, type CategoryTree } from "@/lib/catalog/routes";
 import type { Category, Series, Tone } from "@/lib/catalog/types";
 import { breadcrumbLd } from "@/lib/seo";
 import { CatalogFilters, type Facet } from "./CatalogFilters";
@@ -36,7 +36,7 @@ const promoOff = (v: Series["variants"][number]) => {
   return off ? ` −${off}%` : "";
 };
 
-export function CatalogView({ section, root, sub, tree, scope, rootIds, query }: {
+export function CatalogView({ section, root, sub, tree, scope: all, rootIds, query }: {
   /** `rootIds`: категориите от първо ниво в раздела, в които има серии (CatalogSource.sectionRoots) */
   section: SectionConfig; root?: Category; tree: CategoryTree; scope: Series[]; rootIds: string[]; query: CatalogQuery;
   /** подкатегория със своя страница (решение 64): заглавието и снимките са нейните, филтрите са на категорията */
@@ -45,6 +45,8 @@ export function CatalogView({ section, root, sub, tree, scope, rootIds, query }:
   const base = root ? categoryHref(root) : section.href;
   const lead = (sub && categoryLead[sub.slug]) || (root && categoryLead[root.slug]) || (root?.description && leadSentence(root.description)) || sectionLead[section.id];
   const chainOf = categoryChain(tree);
+  // разпродажбата и аксесоарите към облицовките не са в списъците (решение № 88)
+  const scope = all.filter(isListed);
   const chains = new Map(scope.map((series) => [series.id, chainOf(series)]));
   const stageScope = sub ? scope.filter((series) => chains.get(series.id)?.includes(sub.slug)) : scope;
   const result = runQuery(scope, query, (item) => chains.get(item.id) ?? [], resultsPerPage);

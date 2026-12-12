@@ -190,6 +190,8 @@ function brandFromDescription(html: string, known: string[]): string | null {
 
 interface Draft {
   key: string;
+  /** ключът без категорията: една и съща серия в няколко категории на стария сайт */
+  baseKey: string;
   sectionId: SectionId;
   brand: string | null;
   collection: string | null;
@@ -315,8 +317,12 @@ export function buildSeries(
       // без колекция в подовете/стените: не знаем серията (освен при аксесоарите — там всеки модел е отделен)
       if (rich && !(material && ACCESSORY.includes(material.value))) confident = false;
     }
+    // серията никога не събира продукти от различни категории на стария сайт (решение № 88): ключът е и по категория
+    const baseKey = key;
+    if (!key.startsWith("single|")) key = `${key}|${prod.categoryId}`;
     const d = drafts.get(key) ?? {
       key,
+      baseKey,
       sectionId,
       brand,
       collection: rawCollection ? cleanCollection(rawCollection) : null,
@@ -335,16 +341,31 @@ export function buildSeries(
   }
 
   const catName = new Map(categories.map((c) => [c.id, c.name]));
+  const catSlug = new Map(categories.map((c) => [c.id, c.slug]));
+  // една серия в няколко категории на стария сайт (мокет на ролка и на плочи, CELL и CPL, разпродажба): всяка
+  // категория е отделна серия; името казва коя, а адресът на първата остава същият
+  // главната част (запазва името и адреса): с най-много продукти, за предпочитане в категория с раздел (не разпродажбата)
+  const catSection = new Map(categories.map((c) => [c.id, c.sectionId]));
+  const mainOf = new Map<string, Draft>();
+  const weight = (d: Draft) => (catSection.get(d.products[0].categoryId) ? 100_000 : 0) + d.products.length;
+  for (const d of drafts.values()) {
+    const cur = mainOf.get(d.baseKey);
+    if (!cur || weight(d) > weight(cur)) mainOf.set(d.baseKey, d);
+  }
   const usedSlugs = new Set<string>();
   const series: Series[] = [];
   for (const d of drafts.values()) {
     const rich = RICH_SECTIONS.includes(d.sectionId);
     const first = d.products[0];
-    const name = d.door
+    const secondary = mainOf.get(d.baseKey) !== d;
+    const baseName = d.door
       ? `${d.door.kind} ${prettyName(d.door.model)}`
       : d.collection && rich
         ? [d.brand, d.collection].filter(Boolean).join(" ")
         : prettyName(first.name);
+    // втората част на серията носи името на своята категория от стария сайт, без бележката в скоби
+    const partLabel = (catName.get(first.categoryId) ?? "").replace(/\s*\(.*\)\s*$/, "").trim();
+    const name = secondary && partLabel ? `${baseName} · ${partLabel}` : baseName;
 
     const variants: Variant[] = d.products.map((prod) => {
       const tile = isTileProduct(prod);
@@ -412,7 +433,8 @@ export function buildSeries(
     }
 
     // вратите на различни марки може да имат еднакво име (Glass на Baranski Premium и Optimo)
-    let slug = slugify(d.door ? [name, d.brandFromText ? null : d.brand].filter(Boolean).join(" ") : name) || first.slug;
+    let slug = slugify(d.door ? [baseName, d.brandFromText ? null : d.brand].filter(Boolean).join(" ") : baseName) || first.slug;
+    if (secondary) slug = `${slug}-${catSlug.get(first.categoryId) ?? slugify(first.id)}`;
     if (usedSlugs.has(slug)) slug = `${slug}-${slugify(d.material?.value ?? first.id)}`;
     let i = 2;
     while (usedSlugs.has(slug)) slug = `${slug.replace(/-\d+$/, "")}-${i++}`;

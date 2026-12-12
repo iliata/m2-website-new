@@ -211,6 +211,12 @@ export interface Series {
   categoryId: string;
   visibility?: CatalogVisibility;
   /**
+   * Има адрес и се намира в търсенето, но не е в списъците на категориите (решение № 88): „clearance“ —
+   * разпродажбата на стария сайт, само в /kategorii/razprodazhba; „accessory“ — аксесоар към облицовка, само в
+   * блока „Аксесоари към облицовката“ на панела.
+   */
+  unlisted?: "clearance" | "accessory";
+  /**
    * Вид на продукта за човек, в единствено число („Декинг“, „Интериорна врата“). Източникът може да го подаде
    * направо; иначе се извежда от категорията (lib/catalog/product-type.ts). Показва се през productTypeOf().
    */

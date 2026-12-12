@@ -39,6 +39,9 @@ export class CategoryTree {
   }
 }
 
+/** Серията е в списъците на категориите (решение № 88): разпродажбата и аксесоарите към облицовките не са */
+export const isListed = (s: Pick<Series, "unlisted">): boolean => !s.unlisted;
+
 export const sectionBySlug = (slug: string): SectionConfig | undefined => sections.find((s) => s.href === `/${slug}`);
 
 export function categoryHref(c: Category): string {

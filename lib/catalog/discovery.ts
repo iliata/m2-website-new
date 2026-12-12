@@ -11,10 +11,10 @@ export const discoveryKinds = {
   floors: { label: "Под", note: "Дървесен вид, винил и други настилки", href: "/podove" },
   tiles: { label: "Плочки", note: "Варианти за облицовка на баня или кухня", href: "/banya/plochki-granitogres-i-fayans" },
   basins: { label: "Умивалник", note: "За плот, за стена или за мебел", href: "/banya/sanitaren-fayans/umivalnitsi" },
-  showers: { label: "Душ система", note: "Комплекти за душ зоната", href: "/banya/dushove-i-dush-sistemi" },
+  showers: { label: "Душ система", note: "Комплекти за душ зоната", href: "/banya/sanitaren-fayans/dushove-i-dush-sistemi" },
   toilets: { label: "Тоалетна", note: "Модели за стена или под", href: "/banya/sanitaren-fayans/toaletni-chinii" },
-  furniture: { label: "Шкаф за баня", note: "Шкафове и съхранение", href: "/banya/mebeli" },
-  tubs: { label: "Вана", note: "Свободностоящи и за вграждане", href: "/banya/vani" },
+  furniture: { label: "Шкаф за баня", note: "Шкафове и съхранение", href: "/banya/sanitaren-fayans/mebeli" },
+  tubs: { label: "Вана", note: "Свободностоящи и за вграждане", href: "/banya/sanitaren-fayans/vani" },
   walls: { label: "Облицовка за стена", note: "Панели и декоративни повърхности", href: "/steni" },
   doors: { label: "Врата", note: "Модели за вътрешни помещения", href: "/vrati/interiorni-vrati" },
   outdoor: { label: "Настилка навън", note: "Декинг и изкуствена трева", href: "/navan" },
@@ -211,6 +211,7 @@ export function shortlist(all: Series[], tree: CategoryTree, choice: DiscoveryCh
   if (!room || !kind) return { items: [], total: 0 };
   const ranked: { pick: DiscoveryPick; score: number }[] = [];
   for (const series of all) {
+    if (series.unlisted) continue;
     if (discoveryKind(series, tree) !== kind || !meetsNeeds(series, choice)) continue;
     const fit = roomTier(series, room);
     if (!fit && !["tiles", "basins", "showers", "toilets", "tubs", "furniture"].includes(kind)) continue;

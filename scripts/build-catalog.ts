@@ -1,7 +1,7 @@
 /**
  * Сглобява каталога „Серия → Варианти“ (Фаза 2):
  *   data/products.json + data/categories.source.json (изтеглянето)
- *   + data/category-structure.json                  (подредбата на категориите — решения 64–70)
+ *   + data/category-structure.json                  (категориите на стария сайт: правила без промяна на дървото — № 88)
  *   + data/enrichment/series-facts.json              (AI от описанията — направено в Claude Code, решение 8)
  *   + data/enrichment/collections.json                (AI: серия за продукти без колекция — в Claude Code)
  *   + data/enrichment/tones.json                      (AI тон по снимката — направено в Claude Code)
@@ -10,8 +10,8 @@
  *   + data/enrichment/image-roles.json               (снимка на продукта или сцена — scripts/image-roles.ts)
  *   + data/review/answers.csv                        (одобрено/поправено от собственика, решение 10)
  *   → data/catalog.json                              (чете се само през lib/catalog, правило 9)
- *   → data/categories.json                           (категориите след подредбата)
- *   → data/review/bath-unclassified.json             (банята: серии без доказателство за категория)
+ *   → data/categories.json                           (категориите на стария сайт, със страниците на подкатегориите)
+ *   → data/review/bath-type-review.json              (продукти без точно съвпадение на „Тип“: остават в родителя)
  *   → data/review/review.csv                         (всичко несигурно, за Excel)
  *
  *   npm run catalog
@@ -23,9 +23,10 @@ import type { ImageRole } from "../lib/catalog/image-role";
 import { cardImages, leadVariant } from "../lib/catalog/images";
 import { productLayout } from "../lib/catalog/presentation";
 import { deriveProductType } from "../lib/catalog/product-type";
+import { accessoryProductType } from "../content/catalog";
 import { roomsByType } from "../lib/catalog/rooms";
 import { CategoryTree, categoryChain } from "../lib/catalog/routes";
-import { mergeSeries, placeSeries, restructureCategories, type CategoryStructure } from "../lib/catalog/category-structure";
+import { markUnlisted, placeByType, restructureCategories, type CategoryStructure } from "../lib/catalog/category-structure";
 import { assignHomeCategory, buildSeries, confirmGrouping, refreshRooms, type CollectionHint } from "../lib/catalog/group";
 import { applyAnswers, parseAnswersCsv, reviewRows, toCsv } from "../lib/catalog/review";
 import type { Category, Product } from "../lib/catalog/types";
@@ -47,15 +48,16 @@ const colorNames = read<Record<string, string>>("data/enrichment/color-names.jso
 /** Серия за продукти без колекция — предложена от AI в Claude Code; приема се само с думи от името (group.ts) */
 const collectionHints = read<Record<string, CollectionHint>>("data/enrichment/collections.json", {});
 
+// категориите на стария сайт (№ 88): продуктите, изброени само в „Санитарен фаянс“, отиват в подкатегорията по
+// полето „Тип“ от стария сайт; дървото не се сменя
+const placement = structure ? placeByType(products, sourceCategories, structure) : null;
 const built = buildSeries(products, sourceCategories, collectionHints);
 const excluded = built.excluded;
+if (structure) markUnlisted(built.series, structure);
 assignHomeCategory(built.series, sourceCategories);
 
-// подредбата на категориите (data/category-structure.json): банята в свои категории, аксесоарите за облицовки,
-// външната облицовка; повторените серии се сливат. Оттук нататък всичко вижда новите категории.
 const categories = structure ? restructureCategories(sourceCategories, structure) : sourceCategories;
-const series = structure ? mergeSeries(built.series, structure) : built.series;
-const placement = structure ? placeSeries(series, structure, categories) : null;
+const series = built.series;
 
 // първата снимка с надписи/чертеж → следващата (решение 11, Фаза 3); при една снимка — без снимка
 const photoSkip = read<Record<string, string>>("data/review/photo-skip.json", {});
@@ -105,7 +107,8 @@ const tree = new CategoryTree(categories);
 for (const s of series) {
   const chain: Category[] = [];
   for (let c = tree.get(s.categoryId); c; c = c.parentId ? tree.get(c.parentId) : undefined) chain.push(c);
-  s.productType = deriveProductType(s, chain, (id) => tree.children(id));
+  // аксесоарите към облицовките са в „Панели“ на стария сайт, но не са панели (решение № 88)
+  s.productType = s.unlisted === "accessory" ? accessoryProductType : deriveProductType(s, chain, (id) => tree.children(id));
 }
 
 const rows = reviewRows(series);
@@ -114,13 +117,11 @@ writeFileSync(path.join(ROOT, "data/review/review.csv"), toCsv(rows));
 
 writeFileSync(path.join(ROOT, "data/categories.json"), JSON.stringify(categories, null, 2) + "\n");
 if (placement) {
-  const by: Record<string, number> = {};
-  for (const m of placement.moved) by[m.by] = (by[m.by] ?? 0) + 1;
   writeFileSync(
-    path.join(ROOT, "data/review/bath-unclassified.json"),
-    JSON.stringify({ note: "Серии от банята без доказателство за категория (остават в „Санитарен фаянс“) и разминавания между името и полето „Тип“ от стария сайт (решава името). data/category-structure.json", moved: by, review: placement.review, conflicts: placement.conflicts }, null, 1) + "\n",
+    path.join(ROOT, "data/review/bath-type-review.json"),
+    JSON.stringify({ note: "Продуктите, изброени на стария сайт само в родителската категория, отиват в подкатегорията със същото име като полето „Тип“. Тези нямат точно съвпадение и остават в родителя, както на стария сайт. data/category-structure.json, DECISIONS.md № 88", moved: placement.moved, review: placement.review }, null, 1) + "\n",
   );
-  console.log("Баня: преместени", by, "за преглед", placement.review.length, "разминавания", placement.conflicts.length);
+  console.log("По „Тип“: преместени", Object.values(placement.moved).reduce((a, b) => a + b, 0), "остават в родителя", placement.review.length);
 }
 
 writeFileSync(

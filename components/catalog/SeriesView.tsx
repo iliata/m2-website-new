@@ -334,7 +334,7 @@ export function SeriesView({
 
       {accessories.length > 0 && (
         <section className="wrap mt-26">
-          <SectionHead title={seriesText.accessories} link={{ label: catalogText.all, href: categoryHref(tree.root(accessories[0].categoryId) ?? root) }} />
+          <SectionHead title={seriesText.accessories} link={accessories[0].unlisted ? undefined : { label: catalogText.all, href: categoryHref(tree.root(accessories[0].categoryId) ?? root) }} />
           <div className="grid-products gap-x-6 gap-y-10 max-sm:grid-cols-2 max-sm:gap-x-4">
             {accessories.map((x) => (
               <SeriesCard key={x.id} series={x} variant={cardVariant(x)} href={seriesHref(x, tree)} layout={productLayout(x, tree)} />

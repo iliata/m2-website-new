@@ -15,6 +15,7 @@ export interface SegmentGroup {
 export function segmentGroups(all: Series[], segment: string, tree: CategoryTree, sectionOrder: readonly SectionId[]): SegmentGroup[] {
   const byRoot = new Map<string, SegmentGroup>();
   for (const s of all) {
+    if (s.unlisted) continue;
     if (!s.segments?.includes(segment)) continue;
     const root = tree.root(s.categoryId);
     if (!root) continue;
@@ -33,6 +34,6 @@ export function segmentGroups(all: Series[], segment: string, tree: CategoryTree
 /** Броят на продуктите за всеки вид обект (за индекса и менюто) */
 export function segmentTotals(all: Series[]): Record<string, number> {
   const out: Record<string, number> = {};
-  for (const s of all) for (const id of s.segments ?? []) out[id] = (out[id] ?? 0) + 1;
+  for (const s of all) if (!s.unlisted) for (const id of s.segments ?? []) out[id] = (out[id] ?? 0) + 1;
   return out;
 }

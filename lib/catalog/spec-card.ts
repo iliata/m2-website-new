@@ -160,16 +160,16 @@ const rootGroups: Record<string, SpecGroup> = {
   "cat-267": "resilient", "cat-436": "resilient", "cat-51": "carpet", "cat-328": "carpet", "cat-282": "sport",
   "cat-333": "underlay", "cat-334": "trim", "cat-402": "trim", "cat-62": "panels", "cat-65": "decking", "cat-329": "turf",
   "cat-70": "doors", "cat-285": "frames", "cat-352": "handles", "cat-106": "tiles", "cat-280": "fixtures", "cat-271": "tools",
-  // категориите на банята от първо ниво (решение 64) и новите в Стени и Навън (решения 68, 70)
-  "cat-351": "fixtures", "cat-338": "fixtures", "cat-342": "fixtures", "cat-m2-ogledala": "fixtures", "cat-341": "bathParts",
-  "cat-m2-wall-acc": "trim", "cat-m2-facade": "panels",
 };
+/** подкатегориите на „Санитарен фаянс“ (категориите на стария сайт, решение № 88); останалите са „fixtures“ */
 const bathSubgroups: Record<string, SpecGroup> = {
   "cat-346": "fittings", "cat-340": "fittings", "cat-349": "bathParts", "cat-345": "bathParts",
-  "cat-350": "bathParts", "cat-336": "bathParts", "cat-344": "bathParts",
+  "cat-350": "bathParts", "cat-336": "bathParts", "cat-344": "bathParts", "cat-341": "bathParts",
 };
 
 export function specGroupOf(series: Series, tree: CategoryTree): SpecGroup {
+  // аксесоарите към облицовките (ъгли, профили, лепила) са в „Панели“ на стария сайт, но описанието им е като на профил
+  if (series.unlisted === "accessory") return "trim";
   const root = tree.root(series.categoryId)?.id;
   if (root && bathSubgroups[root]) return bathSubgroups[root];
   if (root === "cat-280") {

@@ -25,7 +25,7 @@ export function similarOf(s: Series, tone: ReturnType<typeof toneOf>, pool: Seri
   const root = tree.root(s.categoryId)?.id;
   const price = s.priceFrom?.amount;
   return pool
-    .filter((x) => x.id !== s.id && tree.root(x.categoryId)?.id === root && x.variants.some((y) => y.images.length))
+    .filter((x) => x.id !== s.id && !x.unlisted && tree.root(x.categoryId)?.id === root && x.variants.some((y) => y.images.length))
     .map((x) => ({
       x,
       score:
@@ -38,12 +38,12 @@ export function similarOf(s: Series, tone: ReturnType<typeof toneOf>, pool: Seri
 }
 
 export function collectionMatesOf(s: Series, pool: Series[], tree: CategoryTree): Series[] {
-  return productLayout(s, tree) === "doors" && s.collection ? pool.filter((x) => x.id !== s.id && x.collection === s.collection).slice(0, 8) : [];
+  return productLayout(s, tree) === "doors" && s.collection ? pool.filter((x) => x.id !== s.id && !x.unlisted && x.collection === s.collection).slice(0, 8) : [];
 }
 
-/** Аксесоарите към стенен панел: сериите от категориите за аксесоари в раздела, от същата марка */
+/** Аксесоарите към стенен панел: аксесоарите към облицовките (решение № 88) от същата марка */
 export function accessoriesOf(s: Series, pool: Series[], tree: CategoryTree): Series[] {
-  const isAccessory = (x: Series) => accessoryCategories.includes(tree.root(x.categoryId)?.slug ?? "");
+  const isAccessory = (x: Series) => x.unlisted === "accessory" || accessoryCategories.includes(tree.root(x.categoryId)?.slug ?? "");
   if (s.sectionId !== "walls" || !s.brand || isAccessory(s)) return [];
   return pool.filter((x) => x.id !== s.id && x.brand === s.brand && isAccessory(x)).slice(0, 8);
 }

@@ -78,7 +78,7 @@ export function sectionRootsOf(series: Series[], categories: Category[], section
   const tree = new CategoryTree(categories);
   const roots = new Set<string>();
   for (const s of series) {
-    if (s.sectionId !== sectionId) continue;
+    if (s.sectionId !== sectionId || s.unlisted) continue;
     const root = tree.root(s.categoryId)?.id;
     if (root) roots.add(root);
   }

@@ -262,15 +262,14 @@ describe("врати — вариант Б (решение 14, Фаза 3): ед
   const door = (id: string, name: string, categoryId: string, collection?: string, brand?: string) =>
     p({ id, name, categoryId, sectionId: "doors", brand, attributes: collection ? { Колекция: collection } : {} });
 
-  it("Deco и CPL Deco на D.R.E са една серия с два варианта: Cell и CPL", () => {
+  it("Deco и CPL Deco на D.R.E са в различни категории на стария сайт: две серии, втората носи името на категорията си (решение № 88)", () => {
     const { series } = buildSeries(
       [door("item-1", "ИНТЕРИОРНА ВРАТА (С ФАЛЦ) DECO", "c-deco-cell", "Deco", "D.R.E"), door("item-2", "ИНТЕРИОРНА ВРАТА (С ФАЛЦ) CPL DECO", "c-deco-cpl", "Deco", "D.R.E")],
       cats,
     );
-    expect(series).toHaveLength(1);
-    expect(series[0].name).toBe("Врата Deco");
-    expect(series[0].variants.map((v) => v.colorName)).toEqual(["Cell", "CPL"]);
-    expect(series[0].groupingConfident).toBe(true);
+    expect(series.map((s) => [s.name, s.categoryId])).toEqual([["Врата Deco", "c-deco-cell"], ["Врата Deco · DECO CPL", "c-deco-cpl"]]);
+    expect(series[1].slug).toBe(`${series[0].slug}-deco-cpl`);
+    expect(series.map((s) => s.variants.map((v) => v.id))).toEqual([["item-1"], ["item-2"]]);
   });
 
   it("клетка, повторена два пъти от стария сайт, се показва веднъж", () => {
