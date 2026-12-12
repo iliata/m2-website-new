@@ -134,13 +134,27 @@ async function session(view, options = {}) {
     await page.waitForSelector(".vz-work", { timeout: 240000 });
     await settle();
     const root = page.locator(".vz-work");
+    const status = (await page.locator(".vz-status").first().textContent()) ?? "";
+    // при несигурно разпознаване четката е отворена с подсказка (DECISIONS.md № 79); проверява се и се затваря с
+    // „Готово“, както би направил човек, за да вървят нататък стъпките за поставянето
+    const brushOpened = (await page.locator(".vz-brushbar[data-active]").count()) > 0;
+    const uncertain = (await root.getAttribute("data-uncertain")) ?? "";
+    // при „по цвят“ и „без под“ студиото води само към ъглите, затова там четката не се отваря
+    const auto = await root.getAttribute("data-auto");
+    const expectBrush = uncertain !== "" && auto !== "color" && auto !== "noFloor";
+    assert.equal(brushOpened, expectBrush, `четката ${brushOpened ? "е отворена" : "не е отворена"}, разпознаване „${auto}“, несигурно: „${uncertain}“`);
+    if (brushOpened) {
+      assert.ok(status.includes("Не сме сигурни"), `няма подсказка за несигурното разпознаване: ${status}`);
+      await press(page.locator(".vz-brushbar[data-active]").getByRole("button", { name: "Готово" }));
+    }
     return {
       auto: await root.getAttribute("data-auto"),
-      uncertain: (await root.getAttribute("data-uncertain")) ?? "",
+      uncertain,
+      brushOpened,
       ms: Number(await root.getAttribute("data-seg-ms")),
       floor: Number(await root.getAttribute("data-floor-cover")),
       wall: Number(await root.getAttribute("data-wall-cover")),
-      status: (await page.locator(".vz-status").first().textContent()) ?? "",
+      status,
     };
   };
   const drag = async (locator, dx, dy) => {
