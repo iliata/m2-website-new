@@ -149,6 +149,13 @@ async function measure(ref: Reference | null, side: number, repeats: number, dum
   const started = performance.now();
   const detected = roomFromSegmentation(raw, pixels);
   const postMs = performance.now() - started;
+  // дял от снимката и дял на „меките“ пиксели (алфа 1–254, т.е. несигурност 0,3–0,7) в маската
+  const stats = (mask: Mask) => {
+    let on = 0, soft = 0;
+    for (const v of mask) { on += Number(v >= 128); soft += Number(v > 0 && v < 255); }
+    return { share: on / mask.length, soft: soft / Math.max(1, on) };
+  };
+  const confidence = { floor: stats(detected.own.masks.floor), wall: stats(detected.own.masks.wall), uncertain: detected.uncertain ?? null };
   const only = refineMasks(raw, pixels);
   const colour = roomFromSegmentation(null, pixels);
   const argmax = rawMasks(raw, width, height, truth);
@@ -194,7 +201,7 @@ async function measure(ref: Reference | null, side: number, repeats: number, dum
     combined = variant(rugFloor, wallIfLow);
   }
   return {
-    side, input: raw.input, output: [raw.w, raw.h], size: [width, height], times, postMs, result: detected.result,
+    side, input: raw.input, output: [raw.w, raw.h], size: [width, height], times, postMs, result: detected.result, confidence,
     raw: compareWithRef(argmax.masks), refined: compareWithRef(only), final: compareWithRef(detected.own.masks),
     colour: compareWithRef(colour.own.masks), wallLead35, floorLead35, rugBlock, rugAndWall, rugAndBoth, rugToFloor, wallLeadIfLow, combined, baseWall: baseWallShare, rawTop: { floor: argmax.floorClasses, wall: argmax.wallClasses },
     ...(dump && { masks: Object.fromEntries(surfaces.map((surface) => [surface, png(detected.own.masks[surface], width, height)])) }),

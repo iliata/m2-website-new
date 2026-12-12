@@ -136,6 +136,7 @@ async function session(view, options = {}) {
     const root = page.locator(".vz-work");
     return {
       auto: await root.getAttribute("data-auto"),
+      uncertain: (await root.getAttribute("data-uncertain")) ?? "",
       ms: Number(await root.getAttribute("data-seg-ms")),
       floor: Number(await root.getAttribute("data-floor-cover")),
       wall: Number(await root.getAttribute("data-wall-cover")),
@@ -679,6 +680,12 @@ async function ownPhotoFlow(view, photos) {
     });
   }
   await step(view, "четка и връщане назад", async () => {
+    // при несигурно разпознаване четката е вече отворена с подсказка: проверява се и се затваря с „Готово“
+    if (await page.locator(".vz-brushbar[data-active]").count()) {
+      assert.ok((await page.locator(".vz-work").getAttribute("data-uncertain")), "четката е отворена без несигурно разпознаване");
+      assert.ok((await page.locator(".vz-status").first().textContent()).includes("Не сме сигурни"), "няма подсказка за несигурното разпознаване");
+      await s.press(page.locator(".vz-brushbar[data-active]").getByRole("button", { name: "Готово" }));
+    }
     // бутонът за четката е точно под снимката, без да се отваря нищо друго
     const open = page.locator('[data-testid="vz-brush-open"]');
     assert.equal(await open.count(), 1, "няма бутон „Поправете с четка“ след разпознаването");
