@@ -36,7 +36,12 @@
     // адресът на пробния сайт: влиза в каталожния индекс за агента и в сборката (scripts/cf-build.mjs)
     "M2_AGENT_CATALOG_ORIGIN": "https://m2-staging.iliabakalov5.workers.dev",
     // публичната цена в индекса за агента: изключена на пробния сайт, докато собственикът не реши друго (договор v1.7)
-    "M2_AGENT_CATALOG_PUBLIC_PRICE": "0"
+    "M2_AGENT_CATALOG_PUBLIC_PRICE": "0",
+    // Панелът, етап П1 (DECISIONS.md № 87): входът през Cloudflare Access. Екипът и AUD етикетът на приложението не
+    // са тайни (виждат се в адреса за вход). Имейлът на първия собственик е тайна: npx wrangler secret put M2_ADMIN_OWNER_EMAIL
+    "M2_ADMIN_AUTH": "access",
+    "M2_ACCESS_TEAM_DOMAIN": "super-truth-22da.cloudflareaccess.com",
+    "M2_ACCESS_AUD": "aa661c7ffd14c29ced799f67f1e98143171a4b509a8b315df83dc61c5d456393"
   },
   "observability": { "enabled": true }
 }
