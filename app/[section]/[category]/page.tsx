@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { CatalogView } from "@/components/catalog/CatalogView";
 import { sectionLead } from "@/content/catalog";
 import { site } from "@/content/site";
@@ -7,7 +7,7 @@ import { catalog } from "@/lib/catalog";
 import { seoOverride } from "@/lib/content";
 import { leadSentence } from "@/lib/catalog/description";
 import { parseQuery } from "@/lib/catalog/query";
-import { CategoryTree, categoryHref, sectionBySlug, subcategoryHref } from "@/lib/catalog/routes";
+import { CategoryTree, anyCategoryHref, categoryHref, sectionBySlug, subcategoryHref } from "@/lib/catalog/routes";
 
 type Props = {
   params: Promise<{ section: string; category: string }>;
@@ -44,7 +44,14 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 export default async function CategoryPage({ params, searchParams }: Props) {
   const p = await params;
   const found = await load(p.section, p.category);
-  if (!found) notFound();
+  if (!found) {
+    // подкатегория на мястото на категория (/banya/sifoni от временната подредба преди решение № 88): един 301 към адреса ѝ
+    const section = sectionBySlug(p.section);
+    const tree = section ? new CategoryTree(await catalog.categories()) : undefined;
+    const sub = tree?.bySlugIn(p.category);
+    if (tree && sub?.parentId && sub.sectionId === section?.id) permanentRedirect(anyCategoryHref(sub, tree));
+    notFound();
+  }
   const { section, tree, root } = found;
   // само сериите на тази категория (с подкатегориите ѝ), не целият раздел
   const [scope, rootIds] = await Promise.all([
