@@ -4,7 +4,8 @@
  *
  * Пуска `next start` от .next-prod на порт 3100 (ADMIN_PROD_PORT го сменя; два пъти: нормално и с NODE_ENV=development, за да се види, че
  * разработческият вход не може да се включи отвън) и проверява:
- * - всеки адрес под /admin и /api/admin дава 404, и с бисквитката на разработческия вход;
+ * - всеки адрес под /admin и /api/admin дава 404, и с бисквитката на разработческия вход, и когато е поискан входът
+ *   през Cloudflare Access без връзка с D1 (етап П1);
  * - всяко сървърно действие на панела, извикано пряко с идентификатора му, не връща успех и не пипа данните;
  * - кодът на панела (стиловете и текстовете му) не е в пакетите на публичните страници.
  */
@@ -56,6 +57,7 @@ const ADMIN_URLS = [
   "/admin/seo/karta",
   "/admin/pregled-sadarzhanie?kluch=faq",
   "/api/admin/zapitvania/csv",
+  "/api/admin/session",
   "/admin/agent/zapitvania",
   "/admin/agent/zapitvania/00000000-0000-4000-8000-000000000001",
   "/admin/agent/sastoyanie",
@@ -146,7 +148,8 @@ async function publicSite() {
 }
 async function main() {
   if (!existsSync(path.join(DIST, "BUILD_ID"))) throw new Error(`Няма продукционна сборка в ${DIST}: NEXT_DIST_DIR=${DIST} npx next build`);
-  let child = await start({});
+  // входът през Access е поискан, но няма D1 (next start не е Cloudflare): панелът трябва да остане затворен
+  let child = await start({ M2_ADMIN_AUTH: "access", M2_ACCESS_TEAM_DOMAIN: "m2-test", M2_ACCESS_AUD: "aud-check" });
   try {
     await round("продукция");
     await publicBundles();

@@ -8,7 +8,7 @@
  */
 import "server-only";
 import { notFound, redirect } from "next/navigation";
-import { getAuthProvider } from "./auth";
+import { adminEnabled, getAuthProvider } from "./auth";
 import { can, type Permission } from "./permissions";
 import { getStore } from "./store";
 import type { AdminStore } from "./store/types";
@@ -39,7 +39,7 @@ export type Checked = { ok: true; ctx: StaffContext } | { ok: false; reason: "di
 /** Общата проверка, без отговор: ползват я страниците, действията и API */
 export async function checkStaff(permission: Permission | null, where: string): Promise<Checked> {
   const auth = getAuthProvider();
-  if (!auth) return { ok: false, reason: "disabled" };
+  if (!auth || !adminEnabled()) return { ok: false, reason: "disabled" };
   const user = await auth.currentUser();
   if (!user) return { ok: false, reason: "anonymous" };
   const store = getStore();
@@ -63,6 +63,8 @@ export async function requirePage(permission: Permission | null, where: string):
 export async function requireApi(permission: Permission, where: string): Promise<StaffContext | Response> {
   const c = await checkStaff(permission, where);
   if (c.ok) return c.ctx;
-  const status = c.reason === "disabled" ? 404 : c.reason === "anonymous" ? 401 : 403;
+  // при Access няма „вход“ в сайта: който е минал Access, но не е служител, получава 403
+  const anonymous = c.reason === "anonymous" && getAuthProvider()?.kind !== "access";
+  const status = c.reason === "disabled" ? 404 : anonymous ? 401 : 403;
   return new Response(status === 404 ? "Not Found" : status === 401 ? "Unauthorized" : "Forbidden", { status });
 }

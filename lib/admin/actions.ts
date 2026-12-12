@@ -5,6 +5,7 @@
  */
 import { notFound, redirect } from "next/navigation";
 import { getAuthProvider } from "./auth";
+import { accessLogoutPath } from "./auth/access";
 import { getStore } from "./store";
 
 const str = (f: FormData, k: string) => {
@@ -32,5 +33,6 @@ export async function signOut(): Promise<void> {
   if (user) {
     await getStore().audit.record({ actorKind: "staff", actorId: user.id, action: "logout", entity: "session", entityId: auth.kind, before: null, after: null, meta: null });
   }
-  redirect("/admin/vhod");
+  // при Access изходът е при Access: той изтрива своята бисквитка
+  redirect(auth.kind === "access" ? accessLogoutPath : "/admin/vhod");
 }

@@ -1,16 +1,21 @@
 /**
- * Кой вход ползва панелът. Затваря се по подразбиране: в продукционна версия панелът е достъпен само ако има
- * истински доставчик на вход. Такъв още няма (Supabase Auth идва с отложения етап 1), затова там `getAuthProvider()`
- * връща null и всички адреси на панела дават 404.
+ * Кой вход ползва панелът. Затваря се по подразбиране: в продукционна версия има доставчик само ако изрично е
+ * настроен входът през Cloudflare Access (`accessSettings()`, етап П1). Иначе `getAuthProvider()` връща null и всички
+ * адреси на панела дават 404.
+ *
+ * Панелът е включен (`adminEnabled`) само ако има и доставчик, и хранилище. В продукция хранилището идва с етап П2
+ * (D1), затова дотогава страниците на панела дават 404 дори с настроен вход; отговаря само `/api/admin/session`.
  */
 import "server-only";
-import { getStore } from "../store";
+import { getStore, storeAvailable } from "../store";
+import { accessSettings, createAccessAuth } from "./access";
 import { createDevAuth, devAuthAllowed } from "./dev";
 import type { AuthProvider } from "./types";
 
-/** Истинският вход. Тук се връща Supabase Auth (парола + код), когато ключовете му са настроени. */
+/** Истинският вход: Cloudflare Access, само когато е изрично настроен */
 function productionProvider(): AuthProvider | null {
-  return null;
+  const s = accessSettings();
+  return s ? createAccessAuth(s) : null;
 }
 
 export function getAuthProvider(): AuthProvider | null {
@@ -19,4 +24,4 @@ export function getAuthProvider(): AuthProvider | null {
   return null;
 }
 
-export const adminEnabled = (): boolean => getAuthProvider() !== null;
+export const adminEnabled = (): boolean => getAuthProvider() !== null && storeAvailable();

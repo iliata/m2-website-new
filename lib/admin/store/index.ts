@@ -11,6 +11,9 @@ import type { AdminStore } from "./types";
 // пишат в един файл под една ключалка, затова няколко екземпляра не си пречат
 let local: AdminStore | undefined;
 
+/** Има ли хранилище за панела. В продукция още няма (етап П2, D1) */
+export const storeAvailable = (): boolean => process.env.NODE_ENV !== "production";
+
 export function getStore(): AdminStore {
   if (process.env.NODE_ENV === "production") throw new Error("admin: няма настроена база за продукционна версия");
   return (local ??= createLocalStore());

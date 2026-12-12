@@ -16,8 +16,8 @@ export interface SignInInput {
 export type SignInResult = { ok: true; user: StaffUser } | { ok: false; error: "unknown" | "inactive" | "unsupported" };
 
 export interface AuthProvider {
-  /** "dev" или "supabase" */
-  kind: "dev" | "supabase";
+  /** "dev" (разработчески) или "access" (Cloudflare Access + D1, етап П1); "supabase" е от стария план */
+  kind: "dev" | "access" | "supabase";
   /** текущият служител или null; спрян служител е null (проверява се при всяка заявка) */
   currentUser(): Promise<StaffUser | null>;
   signIn(input: SignInInput): Promise<SignInResult>;

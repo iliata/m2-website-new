@@ -44,7 +44,7 @@ describe("миграцията", () => {
   it("са обикновен SQL без транзакции, PRAGMA и тригери (така ги приема wrangler) и се прилагат на празна база", () => {
     for (const sql of migrationSql()) expect(sql.replace(/--.*$/gm, "")).not.toMatch(/\b(BEGIN|COMMIT|PRAGMA|TRIGGER)\b/i);
     const tables = (createSqliteD1().raw.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name").all() as { name: string }[]).map((t) => t.name);
-    expect(tables).toEqual(["agent_replay", "agent_status", "inquiries", "inquiry_assignments", "inquiry_notes", "inquiry_number_counters", "inquiry_rev_counter", "inquiry_status_history", "mail_log", "rate_limits"]);
+    expect(tables).toEqual(["admin_audit", "admin_staff", "agent_replay", "agent_status", "inquiries", "inquiry_assignments", "inquiry_notes", "inquiry_number_counters", "inquiry_rev_counter", "inquiry_status_history", "mail_log", "rate_limits"]);
   });
 });
 

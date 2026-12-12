@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { adminText, roleLabel } from "@/content/admin";
 import { signInAs } from "@/lib/admin/actions";
 import { getAuthProvider } from "@/lib/admin/auth";
+import { accessLogoutPath } from "@/lib/admin/auth/access";
 import { getStore } from "@/lib/admin/store";
 
 export const metadata: Metadata = { title: "Вход" };
@@ -12,6 +13,25 @@ const t = adminText.signIn;
 export default async function SignInPage() {
   const auth = getAuthProvider();
   if (!auth) notFound();
+  if (auth.kind === "access") {
+    // при Access няма избор на служител: който стигне дотук, не е служител (служителят влиза направо в панела)
+    if (await auth.currentUser()) redirect("/admin");
+    return (
+      <main id="main" className="ad-signin">
+        <div className="ad-signin-card">
+          <p className="ad-brand">
+            <span className="ad-logo" aria-hidden="true">m²</span>
+            {adminText.brand}
+          </p>
+          <h1 className="ad-title">{t.noAccessTitle}</h1>
+          <p className="ad-muted">{t.noAccessLead}</p>
+          <a className="ad-link-btn" href={accessLogoutPath}>
+            {t.noAccessSignOut}
+          </a>
+        </div>
+      </main>
+    );
+  }
   const staff = (await getStore().staff.list()).filter((s) => s.active);
   return (
     <main id="main" className="ad-signin">

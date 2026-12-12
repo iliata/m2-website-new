@@ -115,4 +115,34 @@ describe("затворено по подразбиране", () => {
     as("u-owner");
     expect(await checkStaff("inquiries.read", "test")).toMatchObject({ ok: false, reason: "disabled" });
   });
+
+  it("входът през Access се включва само изрично и само с D1; без хранилище панелът пак е затворен", async () => {
+    const { accessSettings } = await import("./auth/access");
+    const { getAuthProvider, adminEnabled } = await import("./auth");
+    const full = { M2_ADMIN_AUTH: "access", M2_ACCESS_TEAM_DOMAIN: "m2-test", M2_ACCESS_AUD: "aud-x" };
+    expect(accessSettings({})).toBeNull();
+    expect(accessSettings({ ...full, M2_ADMIN_AUTH: "" })).toBeNull();
+    expect(accessSettings({ ...full, M2_ACCESS_AUD: "" })).toBeNull();
+    expect(accessSettings({ ...full, M2_ACCESS_TEAM_DOMAIN: "evil.example.com" })).toBeNull();
+    // всичко е зададено, но няма връзка с D1 (тук няма Cloudflare)
+    expect(accessSettings(full)).toBeNull();
+    Object.assign(env, full);
+    try {
+      expect(getAuthProvider()).toBeNull();
+      expect(adminEnabled()).toBe(false);
+      // с D1: доставчикът е Access, но панелът остава затворен, докато няма хранилище (етап П2)
+      const { createSqliteD1 } = await import("@/lib/storage/sqlite-d1");
+      const ctx = Symbol.for("__cloudflare-context__");
+      (globalThis as Record<symbol, unknown>)[ctx] = { env: { DB: createSqliteD1() } };
+      try {
+        expect(getAuthProvider()?.kind).toBe("access");
+        expect(adminEnabled()).toBe(false);
+        expect(await checkStaff("inquiries.read", "test")).toMatchObject({ ok: false, reason: "disabled" });
+      } finally {
+        delete (globalThis as Record<symbol, unknown>)[ctx];
+      }
+    } finally {
+      for (const k of Object.keys(full)) delete env[k];
+    }
+  });
 });
