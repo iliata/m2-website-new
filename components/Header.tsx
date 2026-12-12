@@ -159,9 +159,10 @@ export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
                 <Link prefetch={false} href={menuText.promos.href} className="hx-panel-promo">{menuText.promos.label}</Link>
               </div>
               <div className="hx-panel-groups">
-                {panel.groups.map((g) => (
-                  <div key={g.title}>
-                    <p className="hx-panel-group">{g.title}</p>
+                {panel.groups.map((g, i) => (
+                  <div key={`${g.title}-${i}`}>
+                    {/* продължение на дълъг списък (санитарният фаянс): празно място вместо повторено заглавие */}
+                    <p className="hx-panel-group" aria-hidden={g.continued || undefined}>{g.continued ? "\u00a0" : g.title}</p>
                     <ul>
                       {g.links.map((l) => (
                         <li key={l.href + l.label}><Link prefetch={false} href={l.href}>{l.label}</Link></li>

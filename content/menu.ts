@@ -1,7 +1,8 @@
 /**
  * Голямото меню в горната лента (DECISIONS.md, 2026-12-06, ред 8).
  * Разделите и редът идват от config/sections.ts; тук са връзките във всеки панел.
- * Категориите са истинските от каталога (първо ниво). Бройки не се пишат: те се менят с данните.
+ * Категориите са истинските от каталога, с имената от стария сайт (правило на собственика № 88). Бройки не се пишат:
+ * те се менят с данните.
  */
 import type { SectionId } from "@/config/sections";
 
@@ -10,7 +11,8 @@ export interface MenuPanel {
   lead: string;
   /** Връзката „Всички …“ */
   all: string;
-  groups: { title: string; links: { label: string; href: string }[] }[];
+  /** `continued`: продължение на предишната колона (дълъг списък от една категория), без свое заглавие */
+  groups: { title: string; continued?: boolean; links: { label: string; href: string }[] }[];
   /** Картата със снимка вдясно */
   feature: { image: string; alt: string; title: string; text: string; href: string; action: string };
 }
@@ -28,7 +30,7 @@ export const menuPanels: Record<MenuSectionId, MenuPanel> = {
         links: [
           { label: "Паркет", href: "/podove/parket" },
           { label: "Ламинат", href: "/podove/laminat" },
-          { label: "Винил LVT и SPC", href: "/podove/lvt-spc-nastilki" },
+          { label: "LVT (SPC) настилки", href: "/podove/lvt-spc-nastilki" },
           { label: "Хибриден паркет", href: "/podove/hibriden-parket" },
           { label: "Мокет", href: "/podove/moket" },
         ],
@@ -38,6 +40,7 @@ export const menuPanels: Record<MenuSectionId, MenuPanel> = {
         links: [
           { label: "PVC настилки", href: "/podove/pvc-nastilki" },
           { label: "Линолеум", href: "/podove/linoleum" },
+          { label: "Принтиран мокет", href: "/podove/printiran-moket" },
           { label: "Спортни настилки", href: "/podove/sportni-nastilki" },
         ],
       },
@@ -67,8 +70,15 @@ export const menuPanels: Record<MenuSectionId, MenuPanel> = {
         title: "Облицовки",
         links: [
           { label: "Стенни облицовки", href: "/steni/stenni-oblitsovki" },
-          { label: "Плочки и фаянс", href: "/banya/plochki-granitogres-i-fayans" },
-          { label: "Аксесоари за облицовки", href: "/steni/aksesoari-za-oblitsovki" },
+          { label: "Плочки - гранитогрес и фаянс", href: "/banya/plochki-granitogres-i-fayans" },
+        ],
+      },
+      {
+        title: "Стенни облицовки",
+        links: [
+          { label: "Панели", href: "/steni/stenni-oblitsovki?vid=paneli" },
+          { label: "Дървени 3D панели", href: "/steni/stenni-oblitsovki?vid=darveni-3d-paneli" },
+          { label: "PVC ролки", href: "/steni/stenni-oblitsovki?vid=pvc-rolki" },
         ],
       },
     ],
@@ -89,8 +99,8 @@ export const menuPanels: Record<MenuSectionId, MenuPanel> = {
         title: "Врати",
         links: [
           { label: "Интериорни врати", href: "/vrati/interiorni-vrati" },
-          { label: "Каси", href: "/vrati/kasi-za-interiorni-vrati" },
-          { label: "Дръжки", href: "/vrati/drazhki-za-interiorni-vrati" },
+          { label: "Каси за интериорни врати", href: "/vrati/kasi-za-interiorni-vrati" },
+          { label: "Дръжки за интериорни врати", href: "/vrati/drazhki-za-interiorni-vrati" },
         ],
       },
     ],
@@ -110,38 +120,36 @@ export const menuPanels: Record<MenuSectionId, MenuPanel> = {
       {
         title: "Плочки и санитарен фаянс",
         links: [
-          { label: "Плочки и фаянс", href: "/banya/plochki-granitogres-i-fayans" },
+          { label: "Плочки - гранитогрес и фаянс", href: "/banya/plochki-granitogres-i-fayans" },
+          { label: "Санитарен фаянс", href: "/banya/sanitaren-fayans" },
+        ],
+      },
+      {
+        title: "Санитарен фаянс",
+        links: [
           { label: "Тоалетни чинии", href: "/banya/sanitaren-fayans/toaletni-chinii" },
-          { label: "Умивалници", href: "/banya/sanitaren-fayans/umivalnitsi" },
+          { label: "Казанчета и структури", href: "/banya/sanitaren-fayans/kazancheta-i-strukturi" },
+          { label: "Части за вграждане", href: "/banya/sanitaren-fayans/chasti-za-vgrazhdane" },
           { label: "Седалки и капаци", href: "/banya/sanitaren-fayans/sedalki-i-kapatsi" },
-          { label: "Комплекти с тоалетна", href: "/banya/sanitaren-fayans/komplekti" },
-          { label: "Целият санитарен фаянс", href: "/banya/sanitaren-fayans" },
+          { label: "Бидета", href: "/banya/sanitaren-fayans/bideta" },
+          { label: "Писоари", href: "/banya/sanitaren-fayans/pisoari" },
+          { label: "Умивалници", href: "/banya/sanitaren-fayans/umivalnitsi" },
+          { label: "Сифони", href: "/banya/sanitaren-fayans/sifoni" },
+          { label: "Смесители", href: "/banya/sanitaren-fayans/smesiteli" },
         ],
       },
       {
-        title: "Душ и вана",
+        title: "Санитарен фаянс",
+        continued: true,
         links: [
-          { label: "Смесители", href: "/banya/smesiteli" },
-          { label: "Душове и душ системи", href: "/banya/dushove-i-dush-sistemi" },
-          { label: "Душ кабини и паравани", href: "/banya/paravani-i-dush-kabini" },
-          { label: "Вани", href: "/banya/vani" },
-        ],
-      },
-      {
-        title: "Обзавеждане",
-        links: [
-          { label: "Мебели за баня", href: "/banya/mebeli" },
-          { label: "Огледала", href: "/banya/ogledala" },
-          { label: "Аксесоари за баня", href: "/banya/aksesoari" },
-        ],
-      },
-      {
-        title: "Монтаж и части",
-        links: [
-          { label: "Структури и казанчета", href: "/banya/kazancheta-i-strukturi" },
-          { label: "Тела за вграждане", href: "/banya/chasti-za-vgrazhdane" },
-          { label: "Сифони", href: "/banya/sifoni" },
-          { label: "Резервни части", href: "/banya/rezervni-chasti" },
+          { label: "Душове и душ системи", href: "/banya/sanitaren-fayans/dushove-i-dush-sistemi" },
+          { label: "Вани", href: "/banya/sanitaren-fayans/vani" },
+          { label: "Паравани и душ кабини", href: "/banya/sanitaren-fayans/paravani-i-dush-kabini" },
+          { label: "Мебели", href: "/banya/sanitaren-fayans/mebeli" },
+          { label: "Аксесоари", href: "/banya/sanitaren-fayans/aksesoari" },
+          { label: "Резервни части", href: "/banya/sanitaren-fayans/rezervni-chasti" },
+          { label: "Промо комплекти", href: "/banya/sanitaren-fayans/promo-komplekti" },
+          { label: "Други", href: "/banya/sanitaren-fayans/drugi" },
         ],
       },
       {
@@ -161,14 +169,13 @@ export const menuPanels: Record<MenuSectionId, MenuPanel> = {
     },
   },
   outdoor: {
-    lead: "Декинг, външна облицовка и изкуствена трева за терасата и двора.",
+    lead: "Декинг и изкуствена трева за терасата и двора.",
     all: "Всичко за навън",
     groups: [
       {
         title: "Навън",
         links: [
           { label: "Декинг", href: "/navan/deking" },
-          { label: "Външна облицовка", href: "/navan/vanshna-oblitsovka" },
           { label: "Изкуствена трева", href: "/navan/izkustvena-treva" },
         ],
       },
