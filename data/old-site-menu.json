@@ -1,0 +1,931 @@
+{
+ "$comment": "Менюто „Продукти“ на m2-bg.com, прочетено на 2026-12-12 (само за четене), по реда на сайта. Еталонът за scripts/check-category-tree.ts (решение № 88). Без промоциите (виртуален списък).",
+ "fetchedAt": "2026-12-12",
+ "items": [
+  {
+   "id": "cat-38",
+   "name": "ЛАМИНАТ",
+   "path": "/bg/38/laminat.htm"
+  },
+  {
+   "id": "cat-47",
+   "name": "ПАРКЕТ",
+   "path": "/bg/47/parket.htm"
+  },
+  {
+   "id": "cat-48",
+   "name": "МАСИВЕН ПАРКЕТ",
+   "path": "/bg/48/masiven-parket.htm"
+  },
+  {
+   "id": "cat-44",
+   "name": "ТРИСЛОЕН ПАРКЕТ",
+   "path": "/bg/44/trisloen-parket.htm"
+  },
+  {
+   "id": "cat-46",
+   "name": "ДВУСЛОЕН ПАРКЕТ",
+   "path": "/bg/46/dvusloen-parket.htm"
+  },
+  {
+   "id": "cat-73",
+   "name": "МНОГОСЛОЕН ПАРКЕТ",
+   "path": "/bg/73/mnogosloen-parket.htm"
+  },
+  {
+   "id": "cat-401",
+   "name": "ХИБРИДЕН ПАРКЕТ",
+   "path": "/bg/401/hibriden-parket.htm"
+  },
+  {
+   "id": "cat-49",
+   "name": "LVT (SPC) НАСТИЛКИ",
+   "path": "/bg/49/lvt-spc-nastilki.htm"
+  },
+  {
+   "id": "cat-267",
+   "name": "PVC НАСТИЛКИ",
+   "path": "/bg/267/pvc-nastilki.htm"
+  },
+  {
+   "id": "cat-436",
+   "name": "ЛИНОЛЕУМ",
+   "path": "/bg/436/linoleum.htm"
+  },
+  {
+   "id": "cat-51",
+   "name": "МОКЕТ",
+   "path": "/bg/51/moket.htm"
+  },
+  {
+   "id": "cat-286",
+   "name": "МОКЕТ НА РОЛКА",
+   "path": "/bg/286/moket-na-rolka.htm"
+  },
+  {
+   "id": "cat-269",
+   "name": "МОКЕТ НА ПЛОЧИ",
+   "path": "/bg/269/moket-na-plochi.htm"
+  },
+  {
+   "id": "cat-328",
+   "name": "ПРИНТИРАН МОКЕТ",
+   "path": "/bg/328/printiran-moket.htm"
+  },
+  {
+   "id": "cat-282",
+   "name": "СПОРТНИ НАСТИЛКИ",
+   "path": "/bg/282/sportni-nastilki.htm"
+  },
+  {
+   "id": "cat-281",
+   "name": "КАУЧУКОВА НАСТИЛКА",
+   "path": "/bg/281/kauchukova-nastilka.htm"
+  },
+  {
+   "id": "cat-283",
+   "name": "PVC СПОРТНА НАСТИЛКА",
+   "path": "/bg/283/pvc-sportna-nastilka.htm"
+  },
+  {
+   "id": "cat-329",
+   "name": "ИЗКУСТВЕНА ТРЕВА",
+   "path": "/bg/329/izkustvena-treva.htm"
+  },
+  {
+   "id": "cat-65",
+   "name": "ДЕКИНГ",
+   "path": "/bg/65/deking.htm"
+  },
+  {
+   "id": "cat-66",
+   "name": "ДЕКИНГ",
+   "path": "/bg/66/deking.htm"
+  },
+  {
+   "id": "cat-333",
+   "name": "ПОДЛОЖКИ",
+   "path": "/bg/333/podlojki.htm"
+  },
+  {
+   "id": "cat-334",
+   "name": "ПЕРВАЗИ",
+   "path": "/bg/334/pervazi.htm"
+  },
+  {
+   "id": "cat-402",
+   "name": "ЛАЙСНИ",
+   "path": "/bg/402/laisni.htm"
+  },
+  {
+   "id": "cat-271",
+   "name": "ПРОФЕСИОНАЛНИ ИНСТРУМЕНТИ И АКСЕСОАРИ ROMUS",
+   "path": "/bg/271/profesionalni-instrumenti-i-aksesoari-romus.htm"
+  },
+  {
+   "id": "cat-62",
+   "name": "СТЕННИ ОБЛИЦОВКИ",
+   "path": "/bg/62/stenni-oblicovki.htm"
+  },
+  {
+   "id": "cat-63",
+   "name": "ПАНЕЛИ",
+   "path": "/bg/63/paneli.htm"
+  },
+  {
+   "id": "cat-439",
+   "name": "ДЪРВЕНИ 3D ПАНЕЛИ",
+   "path": "/bg/439/dyrveni-3d-paneli.htm"
+  },
+  {
+   "id": "cat-300",
+   "name": "PVC РОЛКИ",
+   "path": "/bg/300/pvc-rolki.htm"
+  },
+  {
+   "id": "cat-106",
+   "name": "ПЛОЧКИ - ГРАНИТОГРЕС И ФАЯНС",
+   "path": "/bg/106/plochki-granitogres-i-faqns.htm"
+  },
+  {
+   "id": "cat-280",
+   "name": "САНИТАРЕН ФАЯНС",
+   "path": "/bg/280/sanitaren-faqns.htm"
+  },
+  {
+   "id": "cat-347",
+   "name": "ТОАЛЕТНИ ЧИНИИ",
+   "path": "/bg/347/toaletni-chinii.htm"
+  },
+  {
+   "id": "cat-341",
+   "name": "КАЗАНЧЕТА И СТРУКТУРИ",
+   "path": "/bg/341/kazancheta-i-strukturi.htm"
+  },
+  {
+   "id": "cat-349",
+   "name": "ЧАСТИ ЗА ВГРАЖДАНЕ",
+   "path": "/bg/349/chasti-za-vgrajdane.htm"
+  },
+  {
+   "id": "cat-345",
+   "name": "СЕДАЛКИ И КАПАЦИ",
+   "path": "/bg/345/sedalki-i-kapaci.htm"
+  },
+  {
+   "id": "cat-337",
+   "name": "БИДЕТА",
+   "path": "/bg/337/bideta.htm"
+  },
+  {
+   "id": "cat-343",
+   "name": "ПИСОАРИ",
+   "path": "/bg/343/pisoari.htm"
+  },
+  {
+   "id": "cat-348",
+   "name": "УМИВАЛНИЦИ",
+   "path": "/bg/348/umivalnici.htm"
+  },
+  {
+   "id": "cat-350",
+   "name": "СИФОНИ",
+   "path": "/bg/350/sifoni.htm"
+  },
+  {
+   "id": "cat-346",
+   "name": "СМЕСИТЕЛИ",
+   "path": "/bg/346/smesiteli.htm"
+  },
+  {
+   "id": "cat-340",
+   "name": "ДУШОВЕ И ДУШ СИСТЕМИ",
+   "path": "/bg/340/dushove-i-dush-sistemi.htm"
+  },
+  {
+   "id": "cat-338",
+   "name": "ВАНИ",
+   "path": "/bg/338/vani.htm"
+  },
+  {
+   "id": "cat-351",
+   "name": "ПАРАВАНИ И ДУШ КАБИНИ",
+   "path": "/bg/351/paravani-i-dush-kabini.htm"
+  },
+  {
+   "id": "cat-342",
+   "name": "МЕБЕЛИ",
+   "path": "/bg/342/mebeli.htm"
+  },
+  {
+   "id": "cat-336",
+   "name": "АКСЕСОАРИ",
+   "path": "/bg/336/aksesoari.htm"
+  },
+  {
+   "id": "cat-344",
+   "name": "РЕЗЕРВНИ ЧАСТИ",
+   "path": "/bg/344/rezervni-chasti.htm"
+  },
+  {
+   "id": "cat-335",
+   "name": "ПРОМО КОМПЛЕКТИ",
+   "path": "/bg/335/promo-komplekti.htm"
+  },
+  {
+   "id": "cat-339",
+   "name": "ДРУГИ",
+   "path": "/bg/339/drugi.htm"
+  },
+  {
+   "id": "cat-70",
+   "name": "ИНТЕРИОРНИ ВРАТИ",
+   "path": "/bg/70/interiorni-vrati.htm"
+  },
+  {
+   "id": "cat-437",
+   "name": "REZZO (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/437/rezzo-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-438",
+   "name": "VELORA (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/438/velora-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-136",
+   "name": "ARTE (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/136/arte-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-90",
+   "name": "AURI (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/90/auri-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-101",
+   "name": "BERGE (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/101/berge-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-140",
+   "name": "BINITO ( С И БЕЗ ФАЛЦ)",
+   "path": "/bg/140/binito-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-195",
+   "name": "CITY (БЕЗ ФАЛЦ) SUPREME",
+   "path": "/bg/195/city-bez-falc-supreme.htm"
+  },
+  {
+   "id": "cat-117",
+   "name": "DECO CELL (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/117/deco-cell-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-273",
+   "name": "DECO CPL (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/273/deco-cpl-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-91",
+   "name": "ELSA (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/91/elsa-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-83",
+   "name": "ENA ( С И БЕЗ ФАЛЦ)",
+   "path": "/bg/83/ena-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-82",
+   "name": "ESTRA (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/82/estra-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-102",
+   "name": "EVEN (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/102/even-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-137",
+   "name": "FANO (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/137/fano-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-138",
+   "name": "FARGO (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/138/fargo-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-116",
+   "name": "FINEA ( С И БЕЗ ФАЛЦ)",
+   "path": "/bg/116/finea-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-141",
+   "name": "FOLDE (СГЪВАЕМА)",
+   "path": "/bg/141/folde-sgyvaema.htm"
+  },
+  {
+   "id": "cat-88",
+   "name": "FOSCA (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/88/fosca-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-115",
+   "name": "GALERIA ALU (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/115/galeria-alu-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-272",
+   "name": "GALERIA ALU CPL (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/272/galeria-alu-cpl-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-142",
+   "name": "GALLA",
+   "path": "/bg/142/galla.htm"
+  },
+  {
+   "id": "cat-108",
+   "name": "GRAFI (БЕЗ ФАЛЦ)",
+   "path": "/bg/108/grafi-bez-falc.htm"
+  },
+  {
+   "id": "cat-193",
+   "name": "HAMPTON (БЕЗ ФАЛЦ И ОБРАТЕН ФАЛЦ) SUPREME",
+   "path": "/bg/193/hampton-bez-falc-i-obraten-falc-supreme.htm"
+  },
+  {
+   "id": "cat-79",
+   "name": "ILIS (БЕЗ ФАЛЦ)",
+   "path": "/bg/79/ilis-bez-falc.htm"
+  },
+  {
+   "id": "cat-196",
+   "name": "KIOTO (БЕЗ ФАЛЦ) SUPREME",
+   "path": "/bg/196/kioto-bez-falc-supreme.htm"
+  },
+  {
+   "id": "cat-99",
+   "name": "LUMIO (С ФАЛЦ)",
+   "path": "/bg/99/lumio-s-falc.htm"
+  },
+  {
+   "id": "cat-111",
+   "name": "LUX (БЕЗ ФАЛЦ)",
+   "path": "/bg/111/lux-bez-falc.htm"
+  },
+  {
+   "id": "cat-122",
+   "name": "MODERN CELL (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/122/modern-cell-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-274",
+   "name": "MODERN CPL (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/274/modern-cpl-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-81",
+   "name": "NELLA (БЕЗ ФАЛЦ)",
+   "path": "/bg/81/nella-bez-falc.htm"
+  },
+  {
+   "id": "cat-89",
+   "name": "NESTOR (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/89/nestor-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-279",
+   "name": "NESTOR PAINTED (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/279/nestor-painted-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-277",
+   "name": "NOVA CELL (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/277/nova-cell-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-104",
+   "name": "NOVA SYNCHRO (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/104/nova-synchro-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-261",
+   "name": "OTTO (БЕЗ ФАЛЦ)",
+   "path": "/bg/261/otto-bez-falc.htm"
+  },
+  {
+   "id": "cat-93",
+   "name": "PIANO (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/93/piano-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-123",
+   "name": "PLUS CELL ( С И БЕЗ ФАЛЦ)",
+   "path": "/bg/123/plus-cell-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-275",
+   "name": "PLUS CPL ( С И БЕЗ ФАЛЦ)",
+   "path": "/bg/275/plus-cpl-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-92",
+   "name": "PREMIUM (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/92/premium-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-268",
+   "name": "PROFI (БЕЗ ФАЛЦ И ОБРАТЕН ФАЛЦ)",
+   "path": "/bg/268/profi-bez-falc-i-obraten-falc.htm"
+  },
+  {
+   "id": "cat-87",
+   "name": "REVA (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/87/reva-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-114",
+   "name": "RIVIA (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/114/rivia-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-135",
+   "name": "SARA ECO 2 (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/135/sara-eco-2-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-94",
+   "name": "SCALA (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/94/scala-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-74",
+   "name": "SILIA (БЕЗ ФАЛЦ)",
+   "path": "/bg/74/silia-bez-falc.htm"
+  },
+  {
+   "id": "cat-194",
+   "name": "SOHO (БЕЗ ФАЛЦ) SUPREME",
+   "path": "/bg/194/soho-bez-falc-supreme.htm"
+  },
+  {
+   "id": "cat-197",
+   "name": "SOL (БЕЗ ФАЛЦ) SUPREME",
+   "path": "/bg/197/sol-bez-falc-supreme.htm"
+  },
+  {
+   "id": "cat-130",
+   "name": "STANDARD CELL (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/130/standard-cell-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-276",
+   "name": "STANDARD CPL (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/276/standard-cpl-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-134",
+   "name": "STANDARD INVEST CPL (С ФАЛЦ)",
+   "path": "/bg/134/standard-invest-cpl-s-falc.htm"
+  },
+  {
+   "id": "cat-278",
+   "name": "STANDARD INVEST FINISH (С ФАЛЦ)",
+   "path": "/bg/278/standard-invest-finish-s-falc.htm"
+  },
+  {
+   "id": "cat-85",
+   "name": "TRIESTA (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/85/triesta-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-139",
+   "name": "UNI (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/139/uni-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-95",
+   "name": "VERSO (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/95/verso-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-96",
+   "name": "VETRO D1 (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/96/vetro-d1-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-80",
+   "name": "VETRO D2 (БЕЗ ФАЛЦ)",
+   "path": "/bg/80/vetro-d2-bez-falc.htm"
+  },
+  {
+   "id": "cat-103",
+   "name": "VETRO E PAINTED (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/103/vetro-e-painted-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-255",
+   "name": "VETRO E - SYNCHRO (С И БЕЗ ФАЛЦ)",
+   "path": "/bg/255/vetro-e-synchro-s-i-bez-falc.htm"
+  },
+  {
+   "id": "cat-100",
+   "name": "VICO (С ФАЛЦ)",
+   "path": "/bg/100/vico-s-falc.htm"
+  },
+  {
+   "id": "cat-105",
+   "name": "WOOD (БЕЗ ФАЛЦ)",
+   "path": "/bg/105/wood-bez-falc.htm"
+  },
+  {
+   "id": "cat-413",
+   "name": "CLASSIC",
+   "path": "/bg/413/classic.htm"
+  },
+  {
+   "id": "cat-412",
+   "name": "GLASS",
+   "path": "/bg/412/glass.htm"
+  },
+  {
+   "id": "cat-411",
+   "name": "GRANDE",
+   "path": "/bg/411/grande.htm"
+  },
+  {
+   "id": "cat-410",
+   "name": "MODERN",
+   "path": "/bg/410/modern.htm"
+  },
+  {
+   "id": "cat-409",
+   "name": "OPERA",
+   "path": "/bg/409/opera.htm"
+  },
+  {
+   "id": "cat-408",
+   "name": "PRESTIGE",
+   "path": "/bg/408/prestige.htm"
+  },
+  {
+   "id": "cat-407",
+   "name": "RETRO",
+   "path": "/bg/407/retro.htm"
+  },
+  {
+   "id": "cat-406",
+   "name": "SOFIA",
+   "path": "/bg/406/sofia.htm"
+  },
+  {
+   "id": "cat-405",
+   "name": "STYL",
+   "path": "/bg/405/styl.htm"
+  },
+  {
+   "id": "cat-404",
+   "name": "TREND",
+   "path": "/bg/404/trend.htm"
+  },
+  {
+   "id": "cat-403",
+   "name": "VERTICAL",
+   "path": "/bg/403/vertical.htm"
+  },
+  {
+   "id": "cat-428",
+   "name": "BARCELONA PREMIUM",
+   "path": "/bg/428/barcelona-premium.htm"
+  },
+  {
+   "id": "cat-427",
+   "name": "BARON PREMIUM",
+   "path": "/bg/427/baron-premium.htm"
+  },
+  {
+   "id": "cat-426",
+   "name": "FOCUS PREMIUM",
+   "path": "/bg/426/focus-premium.htm"
+  },
+  {
+   "id": "cat-425",
+   "name": "GLASS PREMIUM",
+   "path": "/bg/425/glass-premium.htm"
+  },
+  {
+   "id": "cat-429",
+   "name": "GRAND PREMIUM",
+   "path": "/bg/429/grand-premium.htm"
+  },
+  {
+   "id": "cat-424",
+   "name": "LAGO PREMIUM",
+   "path": "/bg/424/lago-premium.htm"
+  },
+  {
+   "id": "cat-423",
+   "name": "LAMELO PREMIUM",
+   "path": "/bg/423/lamelo-premium.htm"
+  },
+  {
+   "id": "cat-422",
+   "name": "LEPRE PREMIUM",
+   "path": "/bg/422/lepre-premium.htm"
+  },
+  {
+   "id": "cat-421",
+   "name": "LUPO PREMIUM",
+   "path": "/bg/421/lupo-premium.htm"
+  },
+  {
+   "id": "cat-420",
+   "name": "MAGNAT PREMIUM",
+   "path": "/bg/420/magnat-premium.htm"
+  },
+  {
+   "id": "cat-419",
+   "name": "MALAGA PREMIUM",
+   "path": "/bg/419/malaga-premium.htm"
+  },
+  {
+   "id": "cat-418",
+   "name": "MERKURY PREMIUM",
+   "path": "/bg/418/merkury-premium.htm"
+  },
+  {
+   "id": "cat-417",
+   "name": "SEVILLA PREMIUM",
+   "path": "/bg/417/sevilla-premium.htm"
+  },
+  {
+   "id": "cat-416",
+   "name": "VENETO PREMIUM",
+   "path": "/bg/416/veneto-premium.htm"
+  },
+  {
+   "id": "cat-415",
+   "name": "WENECJA PREMIUM",
+   "path": "/bg/415/wenecja-premium.htm"
+  },
+  {
+   "id": "cat-414",
+   "name": "WENUS PREMIUM",
+   "path": "/bg/414/wenus-premium.htm"
+  },
+  {
+   "id": "cat-434",
+   "name": "VENUS VERA",
+   "path": "/bg/434/venus-vera.htm"
+  },
+  {
+   "id": "cat-433",
+   "name": "VENUS EXTRA",
+   "path": "/bg/433/venus-extra.htm"
+  },
+  {
+   "id": "cat-435",
+   "name": "VENUS LIBERTY",
+   "path": "/bg/435/venus-liberty.htm"
+  },
+  {
+   "id": "cat-432",
+   "name": "VENUS VENERE",
+   "path": "/bg/432/venus-venere.htm"
+  },
+  {
+   "id": "cat-431",
+   "name": "VENUS HOTEL",
+   "path": "/bg/431/venus-hotel.htm"
+  },
+  {
+   "id": "cat-430",
+   "name": "VENUS НОВОСТИ 2026",
+   "path": "/bg/430/venus-novosti-2026.htm"
+  },
+  {
+   "id": "cat-285",
+   "name": "КАСИ ЗА ИНТЕРИОРНИ ВРАТИ",
+   "path": "/bg/285/kasi-za-interiorni-vrati.htm"
+  },
+  {
+   "id": "cat-352",
+   "name": "ДРЪЖКИ ЗА ИНТЕРИОРНИ ВРАТИ",
+   "path": "/bg/352/dryjki-za-interiorni-vrati.htm"
+  },
+  {
+   "id": "cat-379",
+   "name": "ALAMBRE",
+   "path": "/bg/379/alambre.htm"
+  },
+  {
+   "id": "cat-357",
+   "name": "ARCTUS",
+   "path": "/bg/357/arctus.htm"
+  },
+  {
+   "id": "cat-355",
+   "name": "ATRIA",
+   "path": "/bg/355/atria.htm"
+  },
+  {
+   "id": "cat-358",
+   "name": "AVIOR",
+   "path": "/bg/358/avior.htm"
+  },
+  {
+   "id": "cat-398",
+   "name": "BELLA SLIM",
+   "path": "/bg/398/bella-slim.htm"
+  },
+  {
+   "id": "cat-360",
+   "name": "CORSA",
+   "path": "/bg/360/corsa.htm"
+  },
+  {
+   "id": "cat-365",
+   "name": "CUBE",
+   "path": "/bg/365/cube.htm"
+  },
+  {
+   "id": "cat-363",
+   "name": "DIVA FIT",
+   "path": "/bg/363/diva-fit.htm"
+  },
+  {
+   "id": "cat-378",
+   "name": "EDER",
+   "path": "/bg/378/eder.htm"
+  },
+  {
+   "id": "cat-380",
+   "name": "FOKUS",
+   "path": "/bg/380/fokus.htm"
+  },
+  {
+   "id": "cat-364",
+   "name": "IBIZA",
+   "path": "/bg/364/ibiza.htm"
+  },
+  {
+   "id": "cat-397",
+   "name": "IMPERIA",
+   "path": "/bg/397/imperia.htm"
+  },
+  {
+   "id": "cat-371",
+   "name": "JOWISZ",
+   "path": "/bg/371/jowisz.htm"
+  },
+  {
+   "id": "cat-372",
+   "name": "LUNA SLIM",
+   "path": "/bg/372/luna-slim.htm"
+  },
+  {
+   "id": "cat-385",
+   "name": "MAGNI",
+   "path": "/bg/385/magni.htm"
+  },
+  {
+   "id": "cat-373",
+   "name": "MEDA",
+   "path": "/bg/373/meda.htm"
+  },
+  {
+   "id": "cat-396",
+   "name": "NAOS",
+   "path": "/bg/396/naos.htm"
+  },
+  {
+   "id": "cat-377",
+   "name": "NOX SLIM",
+   "path": "/bg/377/nox-slim.htm"
+  },
+  {
+   "id": "cat-386",
+   "name": "ORGANIC",
+   "path": "/bg/386/organic.htm"
+  },
+  {
+   "id": "cat-356",
+   "name": "ORION",
+   "path": "/bg/356/orion.htm"
+  },
+  {
+   "id": "cat-399",
+   "name": "PIXEL SLIM",
+   "path": "/bg/399/pixel-slim.htm"
+  },
+  {
+   "id": "cat-353",
+   "name": "POLARIS",
+   "path": "/bg/353/polaris.htm"
+  },
+  {
+   "id": "cat-384",
+   "name": "QUBIK",
+   "path": "/bg/384/qubik.htm"
+  },
+  {
+   "id": "cat-368",
+   "name": "QUBIK FIT",
+   "path": "/bg/368/qubik-fit.htm"
+  },
+  {
+   "id": "cat-382",
+   "name": "ROMANA",
+   "path": "/bg/382/romana.htm"
+  },
+  {
+   "id": "cat-361",
+   "name": "RUMBA",
+   "path": "/bg/361/rumba.htm"
+  },
+  {
+   "id": "cat-362",
+   "name": "SCALA",
+   "path": "/bg/362/scala.htm"
+  },
+  {
+   "id": "cat-375",
+   "name": "STARK FIT",
+   "path": "/bg/375/stark-fit.htm"
+  },
+  {
+   "id": "cat-400",
+   "name": "STELLA SLIM",
+   "path": "/bg/400/stella-slim.htm"
+  },
+  {
+   "id": "cat-392",
+   "name": "TELESTA",
+   "path": "/bg/392/telesta.htm"
+  },
+  {
+   "id": "cat-383",
+   "name": "TIK-QR",
+   "path": "/bg/383/tik-qr.htm"
+  },
+  {
+   "id": "cat-374",
+   "name": "TOMA",
+   "path": "/bg/374/toma.htm"
+  },
+  {
+   "id": "cat-370",
+   "name": "TOPAZ",
+   "path": "/bg/370/topaz.htm"
+  },
+  {
+   "id": "cat-387",
+   "name": "UNICO",
+   "path": "/bg/387/unico.htm"
+  },
+  {
+   "id": "cat-381",
+   "name": "UNO",
+   "path": "/bg/381/uno.htm"
+  },
+  {
+   "id": "cat-376",
+   "name": "WARNA",
+   "path": "/bg/376/warna.htm"
+  },
+  {
+   "id": "cat-354",
+   "name": "WEGA",
+   "path": "/bg/354/wega.htm"
+  },
+  {
+   "id": "cat-359",
+   "name": "ZETA",
+   "path": "/bg/359/zeta.htm"
+  },
+  {
+   "id": "cat-366",
+   "name": "ZOJA",
+   "path": "/bg/366/zoja.htm"
+  },
+  {
+   "id": "cat-367",
+   "name": "ZORBA",
+   "path": "/bg/367/zorba.htm"
+  },
+  {
+   "id": "cat-395",
+   "name": "ДРЪЖКИ ЗА СТЪКЛЕНИ ВРАТИ",
+   "path": "/bg/395/dryjki-za-stykleni-vrati.htm"
+  },
+  {
+   "id": "cat-284",
+   "name": "РАЗПРОДАЖБА",
+   "path": "/bg/284/razprodajba.htm"
+  }
+ ]
+}
