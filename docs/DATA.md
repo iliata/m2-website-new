@@ -159,15 +159,19 @@
   `why` — причината на човешки език. Първото съвпадащо правило за вида е доказателството.
 - Вид с по-малко от `minSeries` продукта не се показва (тест `lib/catalog/segments.test.ts`).
 
-## Подредбата на категориите (Баня, Стени, Навън, 2026-12-10)
+## Категориите на стария сайт (правило на собственика, 2026-12-12, DECISIONS.md № 88–95)
 
-- **Суровите категории** от изтеглянето са в `data/categories.source.json`. `npm run catalog` прилага
-  `data/category-structure.json` (`lib/catalog/category-structure.ts`) и записва `data/categories.json`, който сайтът чете.
-  Правилата: `promote` (подкатегория → първо ниво), `rename`, `add` (нови категории), `order`, `subcategoryPages`
-  (категории, чиито подкатегории имат свои адреси), `moveCategory`, `moveSeries`, `mergeSeries`, `emptyCategoryTarget`
-  и `bath` (разпределянето на банята, решение № 66).
-- **Списъкът за преглед** е `data/review/bath-unclassified.json`: `review` — серии без доказателство (остават в
-  „Санитарен фаянс“), `conflicts` — името и полето „Тип“ сочат различно (решава името). Поправка: дума в
-  `bath.words` или ред в `moveSeries`, после `npm run catalog` и `npm run redirects`.
-- **След промяна на категориите** се пуска `npm run redirects`: втората му част насочва наново целите към новите
-  адреси на категориите и сериите (едно пренасочване).
+- **Категориите са точно тези на m2-bg.com.** Суровите са в `data/categories.source.json`; `npm run catalog` ги записва
+  в `data/categories.json` без промяна на имената, родителите и реда. `data/category-structure.json`
+  (`lib/catalog/category-structure.ts`) има само правила, които не сменят дървото:
+  - `subcategoryPages`: подкатегориите на тези категории имат свои адреси (`/banya/sanitaren-fayans/smesiteli`);
+  - `typeToChild`: продуктите, изброени на стария сайт само в родителя, отиват в подкатегорията със същото име като
+    полето им „Тип“; без точно съвпадение остават в родителя (`data/review/bath-type-review.json`);
+  - `unlisted`: серии с адрес и търсене, но без място в списъците на категориите (`clearance` — разпродажбата,
+    `accessory` — аксесоарите към облицовките); в кода `Series.unlisted` и `isListed`;
+  - `emptyOldCategories`: категориите от менюто на стария сайт без продукти; не се създават, адресът им води към родителя.
+- **Една серия = една категория на стария сайт** (`lib/catalog/group.ts`, № 90).
+- **Проверката** `npx tsx scripts/check-category-tree.ts` сравнява менюто на стария сайт (`data/old-site-menu.json`),
+  категорията на всеки продукт и менюто на новия сайт; пише `docs/CATEGORY-AUDIT.md` и излиза с 1 при необяснена разлика.
+- **След промяна на категориите** се пуска `npm run redirects`: всеки стар адрес `/bg/<номер>/…` и `/bg/item/<номер>/…`
+  се насочва наново по стария си номер (едно пренасочване), после `npm run check:redirects`.
