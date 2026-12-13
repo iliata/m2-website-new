@@ -315,6 +315,64 @@ async function main() {
       check(`${tag} моят проект: вратата е в „Спалня“ и води обратно към конфигурацията`, (await item.count()) === 1 && (await item.innerText()).includes("Врата по конфигурация: Sofia B.1") && ((await item.locator("a").first().getAttribute("href")) ?? "").startsWith("/konfigurator-vrati?"));
       check(`${tag} моят проект: страницата не е по-широка от екрана`, await noOverflow());
 
+      /* ── 12. двукрила плъзгаща врата (D3): стъпките се сменят, второто крило е отделен ред ── */
+      await open("/konfigurator-vrati?kol=sofia");
+      await pick("model:sofia-b1");
+      await pick("colour:15");
+      await page.locator("[data-door-advanced-toggle]").click();
+      const adv = (id: string) => page.locator(`[data-door-advanced] [data-door-option="${id}"]`);
+      for (const id of ["leafCount:double", "construction:slide-cassette"]) {
+        await adv(id).scrollIntoViewIfNeeded();
+        await adv(id).click();
+      }
+      const chips = (await page.locator(".dc-step-chip").allInnerTexts()).join(" ");
+      check(`${tag} двукрила плъзгаща: стъпките са с „Второ крило“ и „Система“, без „Фалц“ и „Каса“`, chips.includes("Второ крило") === !phone && !chips.includes("Фалц") && !chips.includes("Каса") && (await page.locator(".dc-step-chip").count()) === 8, chips);
+      await next();
+      await stepIs("size");
+      await pick("width:80");
+      await next();
+      await stepIs("second");
+      check(`${tag} второ крило: „Напред“ чака модел и ширина`, await page.locator(phone ? "[data-door-bar-next]" : "[data-door-next]").isDisabled());
+      check(`${tag} второ крило: само модели от същата колекция`, (await page.locator('[data-door-panel] [data-door-option^="passiveModel:"]').count()) === 3 && (await option("passiveModel:sofia-b1").innerText()).includes("Същият модел"));
+      await pick("passiveModel:sofia-a0");
+      await pick("passiveWidth:60");
+      check(`${tag} второ крило: не е по-широка от екрана`, await noOverflow());
+      await shot("11-vtoro-krilo");
+      await next();
+      await stepIs("side");
+      check(`${tag} плъзгаща: посоката пита накъде се плъзга, без чертежа с пантите`, (await page.locator("[data-door-panel] h2").innerText()) === "Накъде се плъзга" && (await page.locator("[data-door-panel] svg.dc-diagram").count()) === 0);
+      await pick("side:right");
+      await next();
+      await stepIs("sliding");
+      const single = option("slidingSystem:cassette-single");
+      check(`${tag} плъзгаща: за две крила касетата е двойна; единичната е изключена с причина`, (await page.locator('[data-door-option="slidingSystem:cassette-double"] input').isChecked()) && (await single.locator("input").isDisabled()) && (await single.innerText()).includes("За двукрила врата касетата е двойна"));
+      check(`${tag} плъзгаща: чертежът отгоре показва крилата в стената`, (await page.locator("[data-door-sliding]").getAttribute("data-door-sliding")) === "cassette" && (await page.locator("[data-door-sliding] svg .dc-svg-leafcut").count()) === 2);
+      check(`${tag} плъзгаща: не е по-широка от екрана`, await noOverflow());
+      await shot("12-plazgashta-sistema");
+      await next();
+      await stepIs("lock");
+      await pick("lockFunction:none");
+      await next();
+      await stepIs("handle");
+      await pick("handleModel:scala");
+      await pick("handleColour:nickel-brushed");
+      await next();
+      await stepIs("review");
+      await showPrice();
+      const dCents = await lineCents();
+      const dTotal = Number(await priceBox.locator("[data-door-total]").getAttribute("data-door-total"));
+      const dPrice = await priceBox.innerText();
+      check(`${tag} двукрила плъзгаща: второто крило и системата са отделни редове; сборът е точен`, dPrice.includes("Второ крило Sofia A.0") && dPrice.includes("касета за две крила") && !dPrice.includes("Каса ") && dCents.reduce((a, b) => a + b, 0) === dTotal, `${dCents.join("+")} ≠ ${dTotal}`);
+      await hidePrice();
+      const dChoices = await page.locator("[data-door-panel] [data-door-choices] > div").evaluateAll((els) => els.map((el) => `${el.querySelector("dt")?.textContent}: ${el.querySelector("dd > span")?.textContent}`));
+      check(`${tag} двукрила плъзгаща: прегледът изброява второто крило и системата`, dChoices.includes("Второ крило: Sofia A.0") && dChoices.includes("Ширина на второто крило: 60 см") && dChoices.some((c) => c.startsWith("Плъзгаща система: В стената")) && dChoices.includes("Посока: Дясна"), dChoices.join(" | "));
+      check(`${tag} двукрила плъзгаща: изгледът рисува две крила на релса`, (await page.locator("[data-door-aside] .dc-preview-svg .dc-svg-rail").count()) === 1 && (await page.locator("[data-door-aside] .dc-preview-svg").getAttribute("viewBox")) === "0 0 260 262");
+      await shot("13-dvukrila-pregled");
+      const dUrl = page.url();
+      check(`${tag} двукрила плъзгаща: връзката носи второто крило`, /pm=sofia-a0/.test(dUrl) && /pw=60/.test(dUrl) && /lc=double/.test(dUrl), dUrl);
+      await open(`/konfigurator-vrati/pechat${new URL(dUrl).search}`);
+      check(`${tag} двукрила плъзгаща: печатът показва същите редове`, (await page.locator("main").innerText()).includes("Второ крило") && (await page.locator("main").innerText()).includes("касета за две крила") && (await noOverflow()));
+
       /* ── 11. пипната връзка ── */
       await open("/konfigurator-vrati?m=sofia-b1&c=99&w=80&x=%3Cscript%3E");
       check(`${tag} пипната връзка: страницата работи и казва, че част от избора е пропусната`, (await page.locator("[data-door-dropped]").innerText()).includes("пропусната") && (await page.locator("[data-door-configurator]").getAttribute("data-door-complete")) === null);

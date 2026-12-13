@@ -17,19 +17,21 @@ import {
   doorParamLabel,
   doorPriceText,
   doorRebateText,
+  doorSecondText,
   doorSideText,
+  doorSlidingText,
   doorSizeText,
   doorSteps,
   doorUi,
   doorWallText,
   type DoorStepId,
 } from "@/content/door-configurator";
-import { applies, choose, conflicts, isComplete, isSliding, missing, optionOf, optionsOf, setQty, setWall, unconfirmed, wallRangeOf } from "@/lib/doors/engine";
+import { applies, choose, conflicts, isComplete, isDouble, isSliding, missing, optionOf, optionsOf, setQty, setWall, unconfirmed, wallRangeOf } from "@/lib/doors/engine";
 import { centsText, priceSummary } from "@/lib/doors/pricing";
 import { decodeState, encodeState } from "@/lib/doors/share";
 import { describe, shortName } from "@/lib/doors/summary";
 import { lockFunctions, MAX_QTY, WALL_MM, type DoorDataset, type DoorOption, type LockFunction, type ParamId } from "@/lib/doors/types";
-import { DoorPreview, HandleIcon, LockIcon, ModelThumb, OpeningDiagram, RebateDiagram, SideDiagram, WallDiagram } from "./DoorDiagrams";
+import { DoorPreview, HandleIcon, LockIcon, ModelThumb, OpeningDiagram, RebateDiagram, SideDiagram, SlidingDiagram, WallDiagram } from "./DoorDiagrams";
 import { ChoiceList, Finish, OptionCards, PricePanel, priceLabel, type Cfg } from "./DoorParts";
 
 /** Къде се сменя всеки ред от избора: в коя стъпка. Останалото е в „Още настройки“. */
@@ -37,6 +39,8 @@ const STEP_OF: Partial<Record<string, DoorStepId>> = {
   model: "model",
   colour: "model",
   width: "size",
+  passiveModel: "second",
+  passiveWidth: "second",
   side: "side",
   rebate: "rebate",
   wall: "frame",
@@ -51,6 +55,7 @@ const STEP_OF: Partial<Record<string, DoorStepId>> = {
 const WANTS: Record<DoorStepId, ParamId[]> = {
   model: ["model", "colour"],
   size: ["width"],
+  second: ["passiveModel", "passiveWidth"],
   side: ["side"],
   rebate: ["rebate"],
   frame: [],
@@ -84,6 +89,13 @@ export function DoorConfigurator({
   const [collection, setCollection] = useState(
     () => optionOf(ds, "model", start.state.values.model)?.group ?? (ds.collections.some((c) => c.id === initialCollection) ? initialCollection! : (ds.collections[0]?.id ?? "")),
   );
+  // линиите на производителя (напр. Optimo, Premium): при повече от една колекциите се показват по линия
+  const brandLines = [...new Set(ds.collections.map((c) => c.line ?? ""))].filter(Boolean);
+  const [pickedLine, setLine] = useState<string | null>(null);
+  const line = pickedLine ?? ds.collections.find((c) => c.id === collection)?.line ?? brandLines[0];
+  const shownCollections = brandLines.length > 1 ? ds.collections.filter((c) => (c.line ?? "") === line) : ds.collections;
+  // колекция без нито един чертеж: моделите са само с име и описание, без еднакви празни правоъгълници
+  const collectionDrawn = ds.params.model.some((m) => m.group === collection && m.sketch && Object.keys(m.sketch).length > 0);
   const [stepId, setStepId] = useState<DoorStepId>(() => (isComplete(ds, start.state) ? "review" : "model"));
   const [advanced, setAdvanced] = useState(false);
   const [sheet, setSheet] = useState(false);
@@ -95,7 +107,8 @@ export function DoorConfigurator({
   const moved = useRef(false);
 
   const sliding = isSliding(state);
-  const steps: DoorStepId[] = ["model", "size", "side", ...(sliding ? (["sliding"] as const) : (["rebate", "frame"] as const)), "lock", "handle", "review"];
+  const twoLeaves = isDouble(state);
+  const steps: DoorStepId[] = ["model", "size", ...(twoLeaves ? (["second"] as const) : []), "side", ...(sliding ? (["sliding"] as const) : (["rebate", "frame"] as const)), "lock", "handle", "review"];
   const current: DoorStepId = steps.includes(stepId) ? stepId : sliding ? "sliding" : "rebate";
   const index = steps.indexOf(current);
   const basicCount = steps.length - 1;
@@ -172,7 +185,9 @@ export function DoorConfigurator({
     return own.length && own.every((line) => line.cents !== null) ? own.reduce((sum, line) => sum + line.cents!, 0) : undefined;
   };
 
-  const step = doorSteps[current];
+  const step = current === "side" && sliding ? { ...doorSteps.side, title: doorSideText.slidingTitle, lead: doorSideText.slidingLead } : doorSteps[current];
+  // „в стената“ или „по стената“ идва от данните: групата на избраната система, иначе на отварянето
+  const inCassette = (optionOf(ds, "slidingSystem", state.values.slidingSystem)?.group ?? optionOf(ds, "construction", state.values.construction)?.group) === "cassette";
   const nextId = steps[index + 1];
   const nextLabel = nextId === "review" ? doorUi.toReview : doorUi.next;
 
@@ -227,8 +242,17 @@ export function DoorConfigurator({
             <>
               <fieldset className="dc-set">
                 <legend className="dc-legend">{doorUi.collections}</legend>
-                <div className="dc-tabs">
-                  {ds.collections.map((c) => (
+                {brandLines.length > 1 && (
+                  <div className="dc-lines" role="group" aria-label={doorUi.lines}>
+                    {brandLines.map((l) => (
+                      <button key={l} type="button" className="dc-line" aria-pressed={l === line} onClick={() => setLine(l)} data-door-line={l}>
+                        {l} <span className="dc-line-count">{ds.collections.filter((c) => (c.line ?? "") === l).length}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <div className={`dc-tabs${shownCollections.length > 6 ? " is-many" : ""}`}>
+                  {shownCollections.map((c) => (
                     <button key={c.id} type="button" className="dc-tab" aria-pressed={c.id === collection} onClick={() => setCollection(c.id)} data-door-collection={c.id}>
                       <span className="dc-card-label">{c.label}</span>
                       {c.hint && <span className="dc-card-hint">{c.hint}</span>}
@@ -236,7 +260,7 @@ export function DoorConfigurator({
                   ))}
                 </div>
               </fieldset>
-              <OptionCards cfg={cfg} param="model" legend={doorUi.models} only={(o) => o.group === collection} art={(o) => <ModelThumb sketch={o.sketch} swatch={colour?.swatch} />} />
+              <OptionCards cfg={cfg} param="model" legend={doorUi.models} only={(o) => o.group === collection} art={collectionDrawn ? (o) => <ModelThumb sketch={o.sketch} swatch={colour?.swatch} /> : undefined} />
               {model && model.group !== collection && <p className="dc-hint">{doorUi.modelElsewhere(model.label)}</p>}
               <OptionCards cfg={cfg} param="colour" legend={doorUi.colours} variant="swatches" art={(o) => <span className="dc-swatch" style={o.swatch ? ({ "--dc-swatch": o.swatch } as CSSProperties) : undefined} />} />
             </>
@@ -266,11 +290,29 @@ export function DoorConfigurator({
             </div>
           )}
 
-          {current === "side" && (
+          {current === "second" && (
+            <>
+              <p className="dc-hint">{doorSecondText.hint}</p>
+              <OptionCards cfg={cfg} param="passiveModel" legend={doorSecondText.models} only={(o) => o.group === model?.group} art={(o) => <ModelThumb sketch={o.sketch} swatch={colour?.swatch} />} extra={(o) => (o.id === model?.id ? <span className="dc-card-hint">{doorSecondText.same}</span> : null)} />
+              <OptionCards cfg={cfg} param="passiveWidth" legend={doorParamLabel.passiveWidth} variant="chips" />
+            </>
+          )}
+
+          {current === "side" && sliding && (
+            <>
+              <OptionCards cfg={cfg} param="side" legend={doorParamLabel.side} variant="wide" hideLegend />
+              <p className="dc-hint">{doorSideText.slidingNote}</p>
+            </>
+          )}
+
+          {current === "side" && !sliding && (
             <div className="dc-split">
               <figure className="dc-figure">
                 <SideDiagram side={side} onPick={(value) => cfg.pick("side", value)} texts={{ label: doorSideText.caption, you: doorSideText.you, hinge: doorSideText.hinge }} />
-                <figcaption>{side ? doorSideText[side].name : doorSideText.none}</figcaption>
+                <figcaption>
+                  {side ? doorSideText[side].name : doorSideText.none}
+                  {twoLeaves ? ` ${doorSideText.doubleNote}` : ""}
+                </figcaption>
               </figure>
               <OptionCards
                 cfg={cfg}
@@ -365,7 +407,18 @@ export function DoorConfigurator({
             </div>
           )}
 
-          {current === "sliding" && <OptionCards cfg={cfg} param="slidingSystem" legend={doorParamLabel.slidingSystem} variant="wide" hideLegend />}
+          {current === "sliding" && (
+            <div className="dc-split">
+              <OptionCards cfg={cfg} param="slidingSystem" legend={doorParamLabel.slidingSystem} variant="wide" hideLegend />
+              <figure className="dc-figure" data-door-sliding={inCassette ? "cassette" : "wall"}>
+                <SlidingDiagram cassette={inCassette} double={twoLeaves} texts={doorSlidingText} />
+                <figcaption>
+                  <p className="font-medium">{doorSlidingText[inCassette ? "cassette" : "wall"].title}</p>
+                  <p>{doorSlidingText[inCassette ? "cassette" : "wall"].caption}</p>
+                </figcaption>
+              </figure>
+            </div>
+          )}
 
           {current === "lock" && (
             <>
@@ -542,6 +595,7 @@ export function DoorConfigurator({
               hinges={state.values.rebate === "rebated"}
               handle={!!handle && !handle.isNone}
               double={state.values.leafCount === "double"}
+              passiveSketch={optionOf(ds, "passiveModel", state.values.passiveModel)?.sketch}
               label={shortName(ds, state)}
             />
           ) : (

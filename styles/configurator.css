@@ -41,6 +41,15 @@
 .dc-chips { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
 .dc-swatches { grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); }
 
+/* линиите на производителя над колекциите; при много колекции картите са по-сбити */
+.dc-lines { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
+.dc-line { font: inherit; color: inherit; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 1px solid var(--m2-border); border-radius: var(--m2-radius-pill); background: var(--m2-surface); font-weight: 500; cursor: pointer; transition: border-color var(--m2-fast), background var(--m2-fast), color var(--m2-fast); }
+.dc-line:hover { border-color: var(--m2-fg); }
+.dc-line[aria-pressed="true"] { border-color: var(--m2-wine); background: var(--m2-wine); color: var(--m2-on-wine-text); }
+.dc-line-count { font-size: var(--m2-text-small); opacity: 0.75; }
+.dc-tabs.is-many { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+.dc-tabs.is-many .dc-tab { padding: 0.7rem 0.9rem; }
+
 .dc-card, .dc-tab { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: 0.9rem; border: 1px solid var(--m2-border); border-radius: var(--m2-radius-thumb); background: var(--m2-surface); text-align: left; cursor: pointer; transition: border-color var(--m2-fast), box-shadow var(--m2-fast), background var(--m2-fast); }
 .dc-card input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
 .dc-card:hover:not([data-status="disabled"]), .dc-tab:hover { border-color: var(--m2-fg); }

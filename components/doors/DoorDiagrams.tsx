@@ -42,6 +42,8 @@ export function ModelThumb({ sketch, swatch }: { sketch?: DoorSketch; swatch?: s
 }
 
 export interface PreviewProps {
+  /** двукрила врата: чертежът на второто крило; без него двете са еднакви */
+  passiveSketch?: DoorSketch;
   sketch?: DoorSketch;
   /** цветът на крилото, стъклото и дръжката от данните (#rrggbb), ако ги има */
   swatch?: string;
@@ -57,14 +59,14 @@ export interface PreviewProps {
 }
 
 /** Изгледът на вратата отпред: крило, каса или релса, панти и дръжка според избора */
-export function DoorPreview({ sketch, swatch, glassSwatch, handleSwatch, side, sliding, hinges, handle, double, label }: PreviewProps) {
+export function DoorPreview({ sketch, passiveSketch, swatch, glassSwatch, handleSwatch, side, sliding, hinges, handle, double, label }: PreviewProps) {
   // пантите са откъм `side`; дръжката е от другата страна
   const hingeLeft = side !== "right";
   const leafX = 30;
   const width = double ? 260 : 160;
-  const one = (x: number, hingesOnLeft: boolean, key: string) => (
+  const one = (x: number, hingesOnLeft: boolean, key: string, drawn = sketch) => (
     <g key={key} transform={`translate(${x} 22)`}>
-      <Leaf sketch={sketch} />
+      <Leaf sketch={drawn} />
       {hinges && !sliding && [34, 110, 186].map((y) => <rect key={y} className="dc-svg-metal" x={hingesOnLeft ? -3.5 : 99.5} y={y} width="4" height="13" rx="1.2" />)}
       {handle && (
         <g className="dc-svg-handle" transform={`translate(${hingesOnLeft ? 88 : 12} 112)`}>
@@ -81,8 +83,32 @@ export function DoorPreview({ sketch, swatch, glassSwatch, handleSwatch, side, s
       ) : (
         <path className="dc-svg-frame" d={`M22 246 V14 H${width - 22} V246 H${width - 30} V22 H30 V246 Z`} />
       )}
-      {double ? [one(leafX, true, "a"), one(leafX + 100, false, "b")] : one(leafX, hingeLeft, "a")}
+      {double ? [one(leafX, true, "a"), one(leafX + 100, false, "b", passiveSketch ?? sketch)] : one(leafX, hingeLeft, "a")}
       <line className="dc-svg-floor" x1="6" y1="246.5" x2={width - 6} y2="246.5" />
+    </svg>
+  );
+}
+
+/** Изглед отгоре на плъзгаща врата: по стената (крилото пред стената) или в стената (крилото в касета) */
+export function SlidingDiagram({ cassette, double, texts }: { cassette: boolean; double: boolean; texts: { label: string; leaf: string; open: string } }) {
+  // стената е на y 60–76; отворът е по средата; отвореното крило е отстрани: пред стената или вътре в нея
+  const leaf = (x: number) => (cassette ? <rect className="dc-svg-leafcut" x={x} y="65" width="84" height="6" /> : <rect className="dc-svg-leafcut" x={x} y="80" width="84" height="6" />);
+  const left = double ? 28 : 118;
+  const right = double ? 208 : 118;
+  return (
+    <svg className="dc-diagram" viewBox="0 0 320 132" role="img" aria-label={texts.label}>
+      <rect className="dc-svg-wall" x="0" y="60" width={double ? 114 : 118} height="16" />
+      <rect className="dc-svg-wall" x={double ? 206 : 202} y="60" width={double ? 114 : 118} height="16" />
+      {cassette && <rect className="dc-svg-void" x={double ? 26 : 204} y="63.5" width="88" height="9" />}
+      {cassette && double && <rect className="dc-svg-void" x="206" y="63.5" width="88" height="9" />}
+      {double ? [<g key="a">{leaf(left)}</g>, <g key="b">{leaf(right)}</g>] : leaf(206)}
+      <path className="dc-svg-accent" d={double ? "M152 104 H122 m9 -6 l-9 6 l9 6 M168 104 H198 m-9 -6 l9 6 l-9 6" : "M130 104 H190 m-9 -6 l9 6 l-9 6"} />
+      <text className="dc-svg-text" x="160" y="48" textAnchor="middle">
+        {texts.open}
+      </text>
+      <text className="dc-svg-text is-strong" x={double ? 70 : 248} y={cassette ? 52 : 104} textAnchor="middle">
+        {texts.leaf}
+      </text>
     </svg>
   );
 }

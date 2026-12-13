@@ -76,6 +76,7 @@ export default async function DoorPrintPage({ searchParams }: { searchParams: Pr
               hinges={state.values.rebate === "rebated"}
               handle={!!handle && !handle.isNone}
               double={state.values.leafCount === "double"}
+              passiveSketch={optionOf(ds, "passiveModel", state.values.passiveModel)?.sketch}
               label={shortName(ds, state)}
             />
             <p className="dc-price-note">{doorUi.previewNote}</p>
