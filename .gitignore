@@ -31,3 +31,6 @@ playwright-report/
 # Снимките за оценката на визуализатора не влизат в git (docs/plans/visualizer-eval.md)
 viz-eval-photos/
 *.jfif
+
+# Данните на конфигуратора на врати с листови цени на доставчика не влизат в git (docs/DOOR-CONFIGURATOR.md)
+.door-data/
