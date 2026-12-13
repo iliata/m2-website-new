@@ -10,7 +10,7 @@
 |---|---|
 | Contract version | `v1.0` (2026-12-08) for sections 2–6, with the status push added in `v1.1` (2026-12-08, additive) and the customer-facing inquiry `number` plus the `callback` source value added in `v1.2` (2026-12-08, additive), and the call-back `preferredTime`, the `project` source value and `items[].room` added in `v1.3` (2026-12-08, additive), and the signed catalog index added in `v1.4` (2026-12-08, additive; section 5.7), and the note on Cloudflare Access in front of the site added in `v1.5` (2026-12-08, additive; section 6.1), and the `sample_check` source value with the optional `visitDate` added in `v1.6` (2026-12-09, additive; sections 2, 2.1, 5.3) |
 | Status | Sections 2–6 match the code. Production storage is pending (section 5.6) |
-| Latest minor version | `v1.7` (2026-12-10, additive). Product lookup, permanent product links and optional public VAT-inclusive price are described in section 5.8. |
+| Latest minor version | `v1.8` (2026-12-13, additive). New `source` value `door_config` and the optional `items[].doorConfig` object, described in section 5.9. `v1.7` (2026-12-10): product lookup, permanent product links and optional public VAT-inclusive price, section 5.8. |
 | Source of truth for types | `lib/inquiries/types.ts`, `lib/inquiries/store.ts`, `lib/inquiries/agent-view.ts`, `lib/inquiries/agent-http.ts`; for the catalog index `lib/catalog/agent-index.ts` |
 | Owner approval | contact fields for the agent: approved 2026-12-08 (section 5.3). Privacy wording: pending legal review (section 8) |
 
@@ -562,3 +562,21 @@ Open points:
 4. The key-gated email path in `lib/inquiry.ts` (Supabase Storage + Brevo) still exists and runs only when its four
    keys are set. Keep it, or replace it with the notification from the agent?
 5. Per-key operation scopes from `ADMIN_PLAN.md` §3.7: needed once there is more than one agent or key.
+
+### 5.9 Door configurations (`v1.8`, additive)
+
+An inquiry sent from the door configurator has `source: "door_config"`. An inquiry from "Моят проект" (`source:
+"project"`) may also contain a configured door. In both cases the item carries an optional `doorConfig` object.
+Clients that ignore unknown fields are not affected.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `dataset` | string | Id and version of the configurator dataset the configuration was read from |
+| `quantity` | integer 1–20 | Number of identical doors |
+| `path` | string | Site path that reopens the same configuration (`/konfigurator-vrati?…`) |
+| `lines` | array of `{ label, value, note?, code?, mfr? }` | The configuration in readable Bulgarian, in display order. `code` and `mfr` are manufacturer codes and labels, present only where the dataset provides them |
+| `codes` | array of `{ label, code }`, optional | Price-list codes of the priced components, where the dataset provides them |
+| `priceShown` | `"total"`, `"partial"` or `"hidden"` | What the customer saw: an indicative total, only some lines, or no prices |
+| `demoData` | `true`, optional | The configuration was made with the synthetic demo dataset |
+
+The inquiry never contains prices. The site does not create offers; a person replies (owner decision № 44).

@@ -29,9 +29,11 @@ export const limits = {
   roomLabel: 80,
   pictures: 6,
   pictureBytes: 1_500_000,
+  /** текстът на конфигурация на врата (lib/doors/share.ts, `SHARE_MAX`) */
+  doorConfig: 900,
 } as const;
 
-export type InquiryField = "source" | "contact" | "name" | "phone" | "email" | "area" | "message" | "consent" | "pictures" | "visualizer" | "preferredTime" | "idempotencyKey" | "products" | "visitDate";
+export type InquiryField = "source" | "contact" | "name" | "phone" | "email" | "area" | "message" | "consent" | "pictures" | "visualizer" | "preferredTime" | "idempotencyKey" | "products" | "visitDate" | "doorConfig";
 export type FieldErrorCode = "required" | "invalid" | "tooLong" | "tooBig";
 export type FieldErrors = Partial<Record<InquiryField, FieldErrorCode>>;
 
@@ -44,6 +46,8 @@ export interface RawItem {
   surface?: Surface;
   /** само за „Моят проект“: id на стаята (content/rooms.ts) */
   room?: string;
+  /** само за конфигуратора на врати и „Моят проект“: текстът на конфигурацията (lib/doors/share.ts); още не е проверен */
+  config?: string;
 }
 
 export interface ValidSubmission {
@@ -168,12 +172,17 @@ export function validateSubmission(body: unknown, now: Date = new Date()): Valid
     const itemName = text(p.name).slice(0, limits.itemName);
     const code = text(p.code).slice(0, limits.itemCode);
     const variantId = text(p.variantId).slice(0, limits.itemCode);
-    if (!itemName && !code && !variantId) return [];
+    // конфигурацията на врата: само знаците на адрес; смисълът ѝ се проверява срещу данните в capture.ts
+    const configRaw = source === "door_config" || source === "project" ? text(p.config) : "";
+    const config = configRaw.length <= limits.doorConfig && /^[A-Za-z0-9=&.%_-]+$/.test(configRaw) ? configRaw : "";
+    if (!itemName && !code && !variantId && !config) return [];
     const surface = surfaces.find((s) => s === p.surface);
     // стаята се чете само за „Моят проект“ и само ако е от стаите на сайта; непозната стая се пропуска
     const room = source === "project" && isRoomId(p.room) ? p.room : undefined;
-    return [{ name: itemName, ...(code ? { code } : {}), ...(variantId ? { variantId } : {}), ...(surface ? { surface } : {}), ...(room ? { room } : {}) }];
+    return [{ name: itemName, ...(code ? { code } : {}), ...(variantId ? { variantId } : {}), ...(surface ? { surface } : {}), ...(room ? { room } : {}), ...(config ? { config } : {}) }];
   });
+  // конфигураторът на врати: точно това е запитването, без конфигурация няма какво да се запише
+  if (source === "door_config" && !items.some((item) => item.config)) fields.doorConfig = "required";
 
   // „Проверете мостра“: поне един продукт и по желание денят на посещението
   let visitDate: string | undefined;

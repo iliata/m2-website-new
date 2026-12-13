@@ -22,7 +22,17 @@ export interface ProjectItem {
   image?: string;
   /** стаята; липсва → „Още без стая“ */
   room?: RoomId;
+  /**
+   * само за врата от конфигуратора: текстът на конфигурацията (lib/doors/share.ts). Тогава `variantId` е
+   * `door-<кратко id>`, а `href` отваря същата конфигурация. Сървърът я чете наново при запитване.
+   */
+  config?: string;
 }
+
+/** Текстът на конфигурация на врата: само знаците на адрес (както в lib/inquiries/validate.ts) */
+const CONFIG = /^[A-Za-z0-9=&.%_-]{1,900}$/;
+/** id на врата от конфигуратора: няма я в каталога, затова не влиза във връзката за споделяне на проекта */
+const isDoorId = (variantId: string) => variantId.startsWith("door-");
 
 /** Най-много продукти в един проект: колкото приема едно запитване (lib/inquiries/validate.ts, `limits.items`) */
 export const MAX_PROJECT_ITEMS = 60;
@@ -49,7 +59,9 @@ export function normalizeItems(raw: unknown): ProjectItem[] {
     if (!r || typeof r !== "object") continue;
     const o = r as Record<string, unknown>;
     const variantId = str(o.variantId, 60);
-    const href = str(o.href, 300);
+    const config = isDoorId(variantId) && typeof o.config === "string" && CONFIG.test(o.config) ? o.config : "";
+    // адресът на врата от конфигуратора носи цялата конфигурация и е по-дълъг от адрес на продукт
+    const href = str(o.href, config ? 1000 : 300);
     if (!ID.test(variantId) || seen.has(variantId) || !/^\/(?!\/)/.test(href)) continue;
     seen.add(variantId);
     const colorName = str(o.colorName, 120);
@@ -63,6 +75,7 @@ export function normalizeItems(raw: unknown): ProjectItem[] {
       href,
       ...(image ? { image } : {}),
       ...(isRoomId(o.room) ? { room: o.room } : {}),
+      ...(config ? { config } : {}),
     });
     if (out.length >= MAX_PROJECT_ITEMS) break;
   }
@@ -129,7 +142,7 @@ const NO_ROOM = "x";
  * Само букви, цифри, „-“, „_“, „.“ и „~“, затова не се кодира допълнително. Празен проект → празен текст.
  */
 export function encodeShare(items: Pick<ProjectItem, "variantId" | "room">[]): string {
-  return groupByRoom(items.filter((item) => ID.test(item.variantId)))
+  return groupByRoom(items.filter((item) => ID.test(item.variantId) && !isDoorId(item.variantId)))
     .map((group) => [group.room ?? NO_ROOM, ...group.items.map((item) => item.variantId)].join("."))
     .join("~");
 }
@@ -166,6 +179,8 @@ export interface ProjectInquiryProduct {
   code?: string;
   href: string;
   room?: RoomId;
+  /** врата от конфигуратора: сървърът чете конфигурацията наново */
+  config?: string;
 }
 
 /** Всички продукти от проекта като редове на едно запитване, подредени по стаи */
@@ -177,6 +192,7 @@ export function inquiryProducts(items: ProjectItem[]): ProjectInquiryProduct[] {
       ...(item.code ? { code: item.code } : {}),
       href: item.href,
       ...(group.room ? { room: group.room } : {}),
+      ...(item.config ? { config: item.config } : {}),
     })),
   );
 }

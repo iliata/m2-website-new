@@ -21,10 +21,12 @@ export interface FormProduct {
   /** за продукт от „Моят проект“: id на стаята (content/rooms.ts) и името ѝ за списъка във формата */
   room?: string;
   roomLabel?: string;
+  /** врата от конфигуратора: текстът на конфигурацията; сървърът я чете наново срещу данните (lib/doors/inquiry.ts) */
+  config?: string;
 }
 
 /** Откъде е запитването: стойностите от lib/inquiries/types.ts (`InquirySource`) */
-export type FormSource = "product" | "visualizer_room" | "my_room" | "general" | "project" | "sample_check";
+export type FormSource = "product" | "visualizer_room" | "my_room" | "general" | "project" | "sample_check" | "door_config";
 
 /** Препратката към стаята от визуализатора (стаята стои в браузъра на посетителя) */
 export interface FormRoom {
@@ -120,7 +122,7 @@ export function InquiryFields({
           ...(sample ? { visitDate: get("visitDate") } : {}),
           message: get("message"),
           // името на стаята е само за показване: към сървъра отива id-то ѝ
-          products: products.map(({ name, code, href, variantId, surface, room }) => ({ name, code, href, variantId, surface, room })),
+          products: products.map(({ name, code, href, variantId, surface, room, config }) => ({ name, code, href, variantId, surface, room, config })),
           pictures: fd.get("attach") === "on" ? attachments : [],
           source,
           ...(room ? { visualizer: room } : {}),

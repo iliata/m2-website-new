@@ -4,6 +4,7 @@
  * се екранира и от него не се правят връзки. Връзки има само към страниците на продуктите от каталога.
  */
 import { siteSourceLabel } from "@/content/admin-agent";
+import { DOOR_CONFIGURATOR_PATH } from "@/content/door-configurator";
 import { staffMailText as t } from "@/content/mail";
 import { groupByRoom, roomLabel } from "@/lib/project/state";
 import type { RoomId } from "@/content/rooms";
@@ -20,11 +21,25 @@ const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 const num = (n: number) => String(n).replace(".", ",");
 const showDay = (iso: string) => iso.split("-").reverse().join(".");
 
+/** Редовете на врата от конфигуратора: всичко е направено от сървъра по данните (lib/doors/inquiry.ts) */
+function doorLines(item: InquiryItem): string[] {
+  const d = item.doorConfig;
+  if (!d) return [];
+  return [
+    ...d.lines.map((l) => `${l.label}: ${l.value}${l.note ? ` (${l.note})` : ""}${l.code ? ` [${t.door.code} ${l.code}]` : ""}${l.mfr ? ` [${l.mfr}]` : ""}`),
+    ...(d.codes?.length ? [`${t.door.codes}: ${d.codes.map((c) => `${c.label} ${c.code}`).join("; ")}`] : []),
+    t.door.priceShown[d.priceShown],
+    ...(d.demoData ? [t.door.demo] : []),
+  ];
+}
+const doorHref = (item: InquiryItem, siteUrl: string) => (item.doorConfig ? new URL(`${DOOR_CONFIGURATOR_PATH}?${item.doorConfig.share}`, siteUrl).toString() : null);
+
 function itemLine(item: InquiryItem): string {
   const name = oneLine(item.name).slice(0, 200);
   const code = item.productCode ? `${t.code} ${item.productCode}` : "";
   const quantity = item.quantity !== undefined ? `, ${num(item.quantity)}${item.unit === "m2" ? " м²" : ""}` : "";
-  const flag = item.verified ? "" : ` (${t.unverified})`;
+  // името на врата от конфигуратора го прави сървърът, затова не е „ненамерен продукт“
+  const flag = item.verified || item.doorConfig ? "" : ` (${t.unverified})`;
   return `${name && code ? `${name} (${code})` : name || code}${quantity}${flag}`;
 }
 
@@ -66,7 +81,7 @@ export function staffNotification(inquiry: Inquiry, siteUrl: string, productHref
     ...rows.map(([k, v]) => `${k}: ${v}`),
     "",
     `${t.items}:`,
-    ...(inquiry.items.length ? groups.flatMap((g) => [...(g.title ? [`${g.title}:`] : []), ...g.items.map((i) => `- ${itemLine(i)}`)]) : [t.noItems]),
+    ...(inquiry.items.length ? groups.flatMap((g) => [...(g.title ? [`${g.title}:`] : []), ...g.items.flatMap((i) => [`- ${itemLine(i)}`, ...doorLines(i).map((l) => `    ${l}`), ...(i.doorConfig ? [`    ${t.door.open}: ${doorHref(i, siteUrl)}`] : [])])]) : [t.noItems]),
     ...(message ? ["", `${t.message}:`, message] : []),
     "",
     hint,
@@ -75,7 +90,8 @@ export function staffNotification(inquiry: Inquiry, siteUrl: string, productHref
   const itemHtml = (item: InquiryItem) => {
     const href = item.verified && item.productCode ? productHref(item.productCode) : null;
     const line = esc(itemLine(item));
-    return `<li>${href ? `<a href="${esc(new URL(href, siteUrl).toString())}">${line}</a>` : line}</li>`;
+    const door = item.doorConfig ? `<ul>${doorLines(item).map((l) => `<li>${esc(l)}</li>`).join("")}<li><a href="${esc(doorHref(item, siteUrl)!)}">${esc(t.door.open)}</a></li></ul>` : "";
+    return `<li>${href ? `<a href="${esc(new URL(href, siteUrl).toString())}">${line}</a>` : line}${door}</li>`;
   };
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5">
 <p>${esc(t.intro)}${inquiry.source === "sample_check" ? `<br><b>${esc(t.visitNote)}</b>` : ""}</p>

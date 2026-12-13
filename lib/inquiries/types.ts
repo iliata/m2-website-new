@@ -19,7 +19,7 @@ import type { Surface } from "@/lib/visualizer/studio-types";
 export type UntrustedText = string;
 
 /** Откъде е запитването: входовете, които сайтът наистина има (M0) */
-export const inquirySources = ["product", "visualizer_room", "my_room", "general", "callback", "project", "sample_check"] as const;
+export const inquirySources = ["product", "visualizer_room", "my_room", "general", "callback", "project", "sample_check", "door_config"] as const;
 /**
  * - `product`: формата на страницата на продукт (серия);
  * - `visualizer_room`: „Запитване за тази стая“, от бутона във визуализатора (`/moyata-staya?staya=<id>`);
@@ -32,6 +32,8 @@ export const inquirySources = ["product", "visualizer_room", "my_room", "general
  * - `sample_check`: „Проверете мостра преди посещение“ на страницата на продукт и в „Моят проект“: клиентът пита
  *   дали тези продукти са изложени в шоурума, по желание с деня, в който мисли да дойде (`visitDate`). Отговорът е
  *   на служител: сайтът не казва, че мострата е там.
+ * - `door_config`: „Изпрати запитване за тази врата“ в конфигуратора на врати (`/konfigurator-vrati`): една
+ *   конфигурирана врата в `items[0].doorConfig`. Това е запитване към човек, не оферта и не поръчка.
  */
 export type InquirySource = (typeof inquirySources)[number];
 
@@ -67,6 +69,36 @@ export interface InquiryConsent {
   timestamp: string;
 }
 
+/**
+ * Врата от конфигуратора (lib/doors/). Всичко тук е направено от сървъра по данните на конфигуратора: браузърът
+ * праща само текста `share`. ЦЕНА НЯМА: пази се само дали клиентът е видял цена.
+ */
+export interface InquiryDoorConfig {
+  /** id на набора данни, по който е прочетена конфигурацията */
+  dataset: string;
+  /** текстът за адреса: `/konfigurator-vrati?<share>` отваря същата конфигурация */
+  share: string;
+  /** брой еднакви врати */
+  quantity: number;
+  /** четимите редове: „Модел: Sofia B.1“, „Стена: 130 мм…“ */
+  lines: {
+    label: string;
+    value: string;
+    /** „уточнява се при запитване“: изборът не е потвърден с правила от производителя */
+    note?: string;
+    /** кодът на производителя за опцията; САМО за служителите; липсва, ако данните не го носят */
+    code?: string;
+    /** името при производителя; САМО за служителите */
+    mfr?: string;
+  }[];
+  /** пълните символи на производителя за редовете от листата, които съвпадат точно; САМО за служителите */
+  codes?: { label: string; code: string }[];
+  /** какво е видял клиентът: обща сума, редове без обща сума или никакви цени */
+  priceShown: "total" | "partial" | "hidden";
+  /** конфигурацията е правена по демо данни с измислени цени */
+  demoData?: true;
+}
+
 export interface InquiryItem {
   /**
    * Кодът на варианта в каталога на сайта. `null`, когато продуктът не е намерен в каталога (тогава `verified` е
@@ -89,6 +121,8 @@ export interface InquiryItem {
    * липсва → клиентът не е избрал стая.
    */
   room?: string;
+  /** само за врата от конфигуратора (`door_config`, а в „Моят проект“ за ред с конфигурация) */
+  doorConfig?: InquiryDoorConfig;
 }
 
 /** Стаята от визуализатора. Самата стая и картинките стоят в браузъра на клиента (DECISIONS.md, Фаза 4 №9–10). */

@@ -84,6 +84,12 @@
   white-space: nowrap;
 }
 
+/* дълъг текст в значка (причината за неизпратен имейл): на телефон се пренася, вместо да разширява страницата */
+.ad-badge-long {
+  display: inline-block;
+  white-space: normal;
+}
+
 .ad-nav {
   display: flex;
   flex-direction: column;
@@ -1078,6 +1084,49 @@ a.ad-stat:hover {
 .ad-item-facts dt {
   font-size: var(--m2-ad-text-xs);
   color: var(--m2-fg-secondary);
+}
+
+/* врата от конфигуратора в запитването: редовете на избора, с кодовете на производителя за служителите */
+.ad-door {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--m2-line);
+  border-radius: var(--m2-ad-radius-sm);
+}
+
+.ad-door-lines {
+  display: flex;
+  flex-direction: column;
+}
+
+.ad-door-lines > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 32%) 1fr;
+  gap: 4px 16px;
+  padding: 6px 0;
+  border-top: 1px solid var(--m2-line);
+}
+
+.ad-door-lines > div:first-child {
+  border-top: 0;
+}
+
+.ad-door-lines dt {
+  font-size: var(--m2-ad-text-xs);
+  color: var(--m2-fg-secondary);
+}
+
+.ad-door-lines dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.ad-door-code {
+  font-size: var(--m2-ad-text-xs);
 }
 
 .ad-work-forms {

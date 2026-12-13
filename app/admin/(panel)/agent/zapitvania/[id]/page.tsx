@@ -1,3 +1,4 @@
+import { DOOR_CONFIGURATOR_PATH } from "@/content/door-configurator";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -204,6 +205,40 @@ export default async function SiteInquiryPage({ params }: { params: Promise<{ id
                     {href && (
                       <a href={href} target="_blank" rel="noopener" className="ad-link ad-small">{d.openPublic}</a>
                     )}
+                    {item.doorConfig && (
+                      <div className="ad-door" data-door-config>
+                        <h4 className="ad-h3">{d.door.title}</h4>
+                        <dl className="ad-door-lines">
+                          {item.doorConfig.lines.map((line, n) => (
+                            <div key={n}>
+                              <dt>{line.label}</dt>
+                              <dd>
+                                {line.value}
+                                {line.note && <span className="ad-soon">{line.note}</span>}
+                                {(line.code || line.mfr) && (
+                                  <span className="ad-code ad-door-code">{[line.code ? `${d.door.code} ${line.code}` : "", line.mfr ?? ""].filter(Boolean).join(" · ")}</span>
+                                )}
+                              </dd>
+                            </div>
+                          ))}
+                          {item.doorConfig.codes?.length ? (
+                            <div>
+                              <dt>{d.door.codes}</dt>
+                              <dd>
+                                {item.doorConfig.codes.map((c) => (
+                                  <span key={c.code} className="ad-code ad-door-code">{c.label}: {c.code}</span>
+                                ))}
+                              </dd>
+                            </div>
+                          ) : null}
+                        </dl>
+                        <p className="ad-hint">
+                          {d.door.priceShown[item.doorConfig.priceShown]}
+                          {item.doorConfig.demoData ? ` ${d.door.demo}` : ""}
+                        </p>
+                        <a href={`${DOOR_CONFIGURATOR_PATH}?${item.doorConfig.share}`} target="_blank" rel="noopener" className="ad-link ad-small">{d.door.open}</a>
+                      </div>
+                    )}
                   </li>
                 );
               })}
@@ -332,7 +367,7 @@ export default async function SiteInquiryPage({ params }: { params: Promise<{ id
                 <Fragment key={kind}>
                   <dt>{mt.kinds[kind]}</dt>
                   <dd data-mail-kind={kind} data-mail-state={r.status} data-mail-reason={r.reason ?? undefined}>
-                    {line.ok ? line.text : <span className="ad-badge">{line.text}</span>}
+                    {line.ok ? line.text : <span className="ad-badge ad-badge-long">{line.text}</span>}
                     {r.subject?.startsWith(staffMailText.testMark) && <span className="ad-small"> {mt.test}</span>}
                   </dd>
                 </Fragment>

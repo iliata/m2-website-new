@@ -51,12 +51,17 @@ export function greetingName(raw: string): string {
 }
 
 function itemLine(item: InquiryItem): string {
+  // врата от конфигуратора: името го прави сървърът от данните, затова влиза и без запис в каталога
+  if (item.doorConfig) return oneLine(item.name);
   if (!item.verified) return t.unverified;
   const name = oneLine(item.name);
   const code = item.productCode ? `${t.code} ${item.productCode}` : "";
   const quantity = item.quantity !== undefined ? `, ${num(item.quantity)}${item.unit === "m2" ? " м²" : ""}` : "";
   return `${name && code ? `${name} (${code})` : name || code}${quantity}`;
 }
+
+/** Изборът на клиента за врата от конфигуратора: без кодовете на производителя и без цени */
+const doorLines = (item: InquiryItem): string[] => (item.doorConfig?.lines ?? []).map((l) => `${l.label}: ${l.value}${l.note ? ` (${l.note})` : ""}`);
 
 export function customerCopy(inquiry: Inquiry, showroom: CopyShowroom): CustomerCopy {
   const name = greetingName(inquiry.customer.name);
@@ -77,6 +82,7 @@ export function customerCopy(inquiry: Inquiry, showroom: CopyShowroom): Customer
   if (inquiry.areaM2 !== undefined) facts.push(`${t.area} ${num(inquiry.areaM2)} м²`);
   const knownRoom = inquiry.visualizer ? rooms.find((room) => room.id === (inquiry.visualizer!.roomType.id as RoomId | null)) : undefined;
   if (inquiry.visualizer) facts.push(knownRoom ? `${t.room} ${knownRoom.label}` : t.ownRoom);
+  const doors = inquiry.items.filter((item) => item.doorConfig);
   const contacts = [showroom.name, showroom.address, `${t.phone} ${showroom.phone}`, showroom.email ? `${t.email} ${showroom.email}` : null].filter((v): v is string => !!v);
 
   const text = [
@@ -88,6 +94,8 @@ export function customerCopy(inquiry: Inquiry, showroom: CopyShowroom): Customer
     "",
     t.items,
     ...(byRoom ? byRoom.flatMap((group) => [`${group.title}:`, ...group.lines.map((line) => `- ${line}`)]) : items.length ? items.map((line) => `- ${line}`) : [t.noItems]),
+    ...doors.flatMap((item) => ["", t.doorIntro, oneLine(item.name), ...doorLines(item).map((line) => `- ${line}`)]),
+    ...(doors.length ? [t.doorNote] : []),
     "",
     t.nextTitle,
     ...t.next.map((step, i) => `${i + 1}. ${step}`),
@@ -105,6 +113,7 @@ ${p(t.greeting(name))}
 ${facts.map(p).join("\n")}
 <p><b>${esc(t.items)}</b></p>
 ${byRoom ? byRoom.map((group) => `<p>${esc(group.title)}</p><ul>${group.lines.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>`).join("\n") : items.length ? `<ul>${items.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>` : p(t.noItems)}
+${doors.map((item) => `<p>${esc(t.doorIntro)}<br>${esc(oneLine(item.name))}</p><ul>${doorLines(item).map((line) => `<li>${esc(line)}</li>`).join("")}</ul>`).join("\n")}${doors.length ? p(t.doorNote) : ""}
 <p><b>${esc(t.nextTitle)}</b></p>
 <ol>${t.next.map((step) => `<li>${esc(step)}</li>`).join("")}</ol>
 <p><b>${esc(t.showroom)}</b><br>${contacts.map(esc).join("<br>")}</p>

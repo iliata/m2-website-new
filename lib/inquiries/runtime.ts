@@ -13,7 +13,9 @@ import { catalog } from "@/lib/catalog";
 import { CONSENT_POLICY_VERSION } from "@/content/inquiry";
 import { d1FromEnv } from "@/lib/storage/d1";
 import { createD1RateLimiter } from "@/lib/storage/d1-rate-limit";
-import type { CaptureDeps, ProductResolver } from "./capture";
+import { resolveDoorShare } from "@/lib/doors/inquiry";
+import { loadDoorDataset, showDoorPrices } from "@/lib/doors/source";
+import type { CaptureDeps, DoorConfigResolver, ProductResolver } from "./capture";
 import { createD1InquiryStore } from "./d1-store";
 import { createLocalInquiryStore } from "./local-store";
 import { createMemoryRateLimiter, defaultRate, type RateLimiter } from "./rate-limit";
@@ -49,10 +51,13 @@ export const resolveCatalogProduct: ProductResolver = async ({ code, variantId }
   return { code: found.variant.code, name: found.variant.name, ...(elem ? { legacyElem: elem } : {}) };
 };
 
+/** Конфигурацията на врата се чете наново срещу данните на конфигуратора: от браузъра идва само текстът ѝ */
+export const resolveDoorConfig: DoorConfigResolver = async (share) => resolveDoorShare(await loadDoorDataset(), share, showDoorPrices());
+
 /** Зависимостите на `captureInquiry` за работещия сайт; null → няма хранилище (продукционна сборка) */
 export function captureDeps(): CaptureDeps | null {
   const store = getInquiryStore();
-  return store ? { store, limiter, resolveProduct: resolveCatalogProduct, policyVersion: CONSENT_POLICY_VERSION } : null;
+  return store ? { store, limiter, resolveProduct: resolveCatalogProduct, resolveDoorConfig, policyVersion: CONSENT_POLICY_VERSION } : null;
 }
 
 /** Ограничителят важи и без хранилище */
