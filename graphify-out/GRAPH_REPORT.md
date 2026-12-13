@@ -1,17 +1,17 @@
-# Graph Report - m2-website-new  (2026-12-12)
+# Graph Report - m2-website-new  (2026-12-13)
 
 ## Corpus Check
-- 691 files · ~4,173,672 words
+- 713 files · ~4,204,475 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 10 file(s) not represented in the graph (top: (none) 3, .csv 2, .example 1)
 
 ## Summary
-- 5517 nodes · 14870 edges · 254 communities (189 shown, 65 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 573 edges (avg confidence: 0.88)
+- 5774 nodes · 15743 edges · 246 communities (181 shown, 65 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 578 edges (avg confidence: 0.88)
 - Token cost: 90,627 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `89566a49`
+- Built from commit: `2bad318d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,7 +22,7 @@
 - main
 - 3. Етапи
 - tones.ts
-- review.ts
+- decide-review.ts
 - Ticket Blocking and Frontier
 - compilerOptions
 - placement.ts
@@ -49,8 +49,8 @@
 - SeriesView.tsx
 - Product
 - Предаване — Фаза 1 (дизайн система и начална страница)
-- check-category-tree.ts
-- parse.ts
+- build-catalog.ts
+- DoorConfigurator.tsx
 - 01-tokens.md
 - 02-header-menu.md
 - 03-hero-strengths.md
@@ -80,7 +80,7 @@
 - CatalogSource
 - group.ts
 - Фаза 3 — Намиране (спецификация)
-- zhurnal/page.tsx
+- vitest
 - spec-card.ts
 - studio-scene.ts
 - dependencies
@@ -99,7 +99,7 @@
 - content/visualizer.ts
 - HouseCanvas.tsx
 - pomoshtnik/page.tsx
-- inquiries/validate.ts
+- inquiries/runtime.ts
 - catalog/segments.ts
 - 3. Етапи (по стойност)
 - plank-layout.ts
@@ -109,8 +109,8 @@
 - Акаунти и ключове за изпращане на запитванията (Фаза 4, решение 9)
 - rooms2.py
 - Фаза 4 — визуализатор (само подове)
-- site-inquiries.test.ts
-- serii/[slug]/page.tsx
+- zapitvania/[id]/page.tsx
+- catalog/actions.ts
 - own-photo.ts
 - 01-plank-extract.md
 - 02-room-hol.md
@@ -121,22 +121,22 @@
 - 07-my-room.md
 - 08-more-rooms-report.md
 - audit-discovery.mjs
-- store/types.ts
-- lib/catalog/types.ts
-- images.ts
+- door-data.ts
+- enrich.ts
+- hours.ts
 - Отчет: Фаза 5 — 3D къщата и страниците на помещенията
 - Снимка на друг цвят — вероятна грешка в данните на стария сайт
 - ort.wasm.min.mjs
-- site-inquiries.test.ts
-- ArrowIcon
-- HeartButton.tsx
+- agent/zapitvania/page.tsx
+- content/index.ts
+- konfigurator-vrati/pechat/page.tsx
 - AuditEntry
 - Чужди материали в сайта (модели и текстури)
 - Снимки с надписи, лога, чертежи
-- tarsene/page.tsx
+- Header
 - agent-index-http.test.ts
 - Front.tsx
-- pregled-sadarzhanie/page.tsx
+- inquiry.test.ts
 - admin-content.ts
 - „Помещения“: план и избор (декември 2026, шести кръг на полирането)
 - studio-own.ts
@@ -148,8 +148,8 @@
 - 03-mostra-snimka-na-staya.md
 - 04-proverka-na-istinski-ustroystva.md
 - redirect-table.ts
-- loadSampleScene
-- playwright
+- check-category-tree.ts
+- check-agent-catalog.ts
 - rows.ts
 - createD1InquiryStore
 - mail.test.ts
@@ -176,16 +176,16 @@
 - Как посетителят намира продукт сред около 7 300 артикула
 - Преглед на началната страница на М2 Флорингс
 - worker.ts
-- catalog/actions.ts
-- access.test.ts
+- catalog/view.ts
+- engine.ts
 - swap
-- content/index.ts
+- defaults.ts
 - lib/content/seo.ts
 - Какво правите Вие на ръка, по-късно
 - staff.ts
 - eval-surfaces-browser.ts
 - check-admin-catalog.ts
-- [obekt]/page.tsx
+- inquiries/validate.ts
 - HouseBlock.tsx
 - vitest
 - content/actions.ts
@@ -198,31 +198,31 @@
 - InquiryFields.tsx
 - check-admin-prod.ts
 - Админ панелът в локален режим
-- setup
-- auth/index.ts
-- d1.ts
+- inquiries/types.ts
+- admin/guard.ts
+- access.ts
 - check-admin-content.ts
 - review-photo-captions.mjs
 - Digest: Codex redesign as the base for polish (2026-12-06)
 - check-admin.ts
 - studio-gl.ts
 - customer-complaints-2026-12.md
-- Footer.tsx
-- createLocalContent
+- data-files.ts
+- source.ts
 - createShardSource
 - change.ts
 - inquiries/store.ts
 - Админ панел на М2 Флорингс: проверка на спецификацията и план
 - Докосни пода: SAM 2.1 срещу сегашния модел с четката (10 декември 2026 г.)
 - perf-ab.mjs
-- Важно (разваля удобството, данните или пречи на намирането)
-- План: изборът на продукт да може да се провери
+- (panel)/page.tsx
+- home.ts
 - site.spec.mjs
 - 6. Етап 1 подробно
-- site.ts
+- app/layout.tsx
 - catalog.test.ts
 - product-type.ts
-- admin/content/types.ts
+- check-cf.mjs
 - text
 - fetch-images.mjs
 - 5. Етапите (по §11 на спецификацията)
@@ -230,65 +230,57 @@
 - Production browser smoke tests
 - M2 agent contract v1
 - Фаза 5: 3D къщата и страниците на помещенията
-- План: панелът на живо в Cloudflare Workers
+- Конфигураторът на интериорни врати
 - lib/catalog/types.ts
-- Catalog quality checks
-- Предаване — край на сесията, Фаза 0 (2026-12-03)
-- sharp
-- retail-content.ts
+- check-agent-api.ts
+- visit.ts
+- probe-seg.mjs
+- snapshot-public.mjs
 - related.ts
-- check-inquiries.ts
-- pageMetadata
-- site-fields.ts
+- 2. Inquiry schema (implemented)
+- next
+- serii/[slug]/page.tsx
 - LAUNCH.md
-- Фаза 2 — данните
+- eslint
 - PERFORMANCE.md
-- actions.test.ts
 - rooms2/fetch-assets.mjs
 - Продуктовите страници: измерване и поправки (7–8 декември 2026)
-- blog/[slug]/page.tsx
-- Comments
 - CODEX_NOTES.md
 - Пак измерено на спокойна машина (9 декември 2026)
 - product-type.ts
 - Палитра за М2 Флорингс
 - 4. Синхрон с Gensoft
 - slugify
-- pretsizen-pod/page.tsx
-- dev.ts
 - visualizer-license-email.md
 - M2 Python reference signer
-- План: решенията на собственика от 10 декември 2026
 - 3. Архитектура
-- CatalogSiteRepository
 - pickSamples
-- pathOf
 - @opennextjs/cloudflare
 - CATEGORY-AUDIT.md
 
 ## God Nodes (most connected - your core abstractions)
-1. `next` - 107 edges
+1. `next` - 110 edges
 2. `Series` - 87 edges
 3. `CategoryTree` - 85 edges
 4. `ortWasmThreaded()` - 84 edges
-5. `vitest` - 66 edges
+5. `vitest` - 68 edges
 6. `requirePage()` - 65 edges
 7. `Oa()` - 64 edges
-8. `seriesHref()` - 55 edges
+8. `Header()` - 56 edges
 9. `Denied()` - 55 edges
-10. `Header()` - 54 edges
+10. `seriesHref()` - 55 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Изпълнение на Фаза 3 — уточнения и отклонения (2026-12-03)` --references--> `assignHomeCategory()`  [INFERRED]
   DECISIONS.md → lib/catalog/group.ts
+- `2026-12-07 — Админ панел: раздел „Каталог“ в локален режим` --references--> `createSiteSource()`  [INFERRED]
+  DECISIONS.md → lib/catalog/site-source.ts
+- `2026-12-08 — Агентът „Сийка“, M2: подписани адреси за теглене на запитванията` --references--> `ReplayStore`  [INFERRED]
+  DECISIONS.md → lib/agent-auth/replay.ts
+- `2026-12-08 — Каталожен индекс за агента (сливане на `codex/catalog-index`, договор v1.4)` --references--> `invalidateAgentCatalogIndex()`  [INFERRED]
+  DECISIONS.md → lib/catalog/agent-index-cache.ts
 - `2026-12-10 — Категориите в Баня, Стени и Навън (етапи О6 + О7)` --references--> `accessoriesOf()`  [INFERRED]
   DECISIONS.md → lib/catalog/related.ts
-- `2026-12-12 — Категориите са точно тези на стария сайт (правило на собственика)` --references--> `isListed()`  [INFERRED]
-  DECISIONS.md → lib/catalog/routes.ts
-- `4.3. Съпоставяне по код и пренасочвания` --references--> `seriesHref()`  [INFERRED]
-  ADMIN_PLAN.md → lib/catalog/routes.ts
-- `Reuse in admin and import` --references--> `CatalogSource`  [INFERRED]
-  docs/catalog-quality.md → lib/catalog/types.ts
 
 ## Import Cycles
 - None detected.
@@ -298,15 +290,15 @@
 - **Visualizer product readiness pipeline** — integrations_product_visualizer_fields, integrations_isvisualizerready, integrations_onlyvisualizer_query, integrations_room_visualizer, integrations_demo_records [EXTRACTED 1.00]
 - **Wayfinding ticket flow (map, blocking, frontier, claim/resolve)** — docs_agents_issue_tracker_map, docs_agents_issue_tracker_blocking, docs_agents_issue_tracker_frontier, docs_agents_issue_tracker_claim_resolve, docs_agents_issue_tracker_issue_file [EXTRACTED 1.00]
 
-## Communities (254 total, 65 thin omitted)
+## Communities (246 total, 65 thin omitted)
 
 ### Community 0 - "M2 Florings new website (Next.js App Router, TypeScript, Tailwind 3)"
 Cohesion: 0.07
 Nodes (36): Action priority: showroom visit, phone, inquiry form (content/site.ts actions), Bulgarian UI, normal case, tabular digits, Not done now: admin panel, Gensoft integration, visualizer, AI agent, graphify knowledge graph usage rules, M2 Florings new website (Next.js App Router, TypeScript, Tailwind 3), Section themes (data-theme dark/light/wine, data-section, SectionTheme component), Architecture Decision Records (docs/adr/), Domain Docs consumption guide (+28 more)
 
 ### Community 1 - "signing.ts"
-Cohesion: 0.06
-Nodes (44): Server integration, keys, pull, request, loadAgentSecrets(), readDirection(), readKey(), env (+36 more)
+Cohesion: 0.07
+Nodes (39): M2 agent request signing, Server integration, Wire format, keys, pull, request, loadAgentSecrets(), readDirection() (+31 more)
 
 ### Community 2 - "scrape.ts"
 Cohesion: 0.05
@@ -317,16 +309,16 @@ Cohesion: 0.19
 Nodes (8): cleanHtml(), main(), mapLink(), resolveOld(), pathVariants(), safeDecode(), scrapePage(), sentenceCase()
 
 ### Community 4 - "3. Етапи"
-Cohesion: 0.14
-Nodes (14): 3. Етапи, Етап А0. Честни текстове (S) — може веднага, Етап А1. Моделът на данните и „не се знае“ (L), Етап А2. Ясна цена (M), Етап А3. Проследимо запитване (L) — съвпада с етап 2 на `ADMIN_PLAN.md`, Етап А3б. Вид запитване „Рекламация“ — само план, не се строи, Етап А4. Статус „мостра в шоурума“ в панела (M), Етап Б1. „Моят проект“ без регистрация (M) (+6 more)
+Cohesion: 0.07
+Nodes (26): 2.1. Общото правило за „не се знае“, 2.2. Полетата, 2. Промени в модела на данните, 3. Етапи, 4.1. Панелът (към етапите на `ADMIN_PLAN.md`), 4.2. Агентите и бота в Telegram (проект, без изграждане), 4. Изисквания към панела и към агентите, 5. Сценарии преди пускането (+18 more)
 
 ### Community 5 - "tones.ts"
 Cohesion: 0.25
 Nodes (11): bandOf(), lin(), offWoodHue(), rgbToLab(), toneFromRgb(), cellRange(), DELAY_MS, main() (+3 more)
 
-### Community 6 - "review.ts"
-Cohesion: 0.06
-Nodes (46): promoStateLabel, tabLabel, characteristicNames, durabilityLabels, materialLabels, moistureLabels, plankKindLabels, roomLabels (+38 more)
+### Community 6 - "decide-review.ts"
+Cohesion: 0.11
+Nodes (21): ReviewRow, ReviewSource, decideTone(), measuredTone(), nameTone(), offHue(), OTHER_COLOURS, ToneSource (+13 more)
 
 ### Community 8 - "compilerOptions"
 Cohesion: 0.11
@@ -334,7 +326,7 @@ Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModu
 
 ### Community 9 - "placement.ts"
 Cohesion: 0.06
-Nodes (64): findMaterial(), place(), make(), RoomStudio(), boxDrag(), boxStep(), choose(), inquiry() (+56 more)
+Nodes (60): findMaterial(), place(), make(), RoomStudio(), boxDrag(), boxStep(), choose(), inquiry() (+52 more)
 
 ### Community 10 - "scripts"
 Cohesion: 0.05
@@ -346,19 +338,19 @@ Nodes (5): Готово, когато, Извън обхвата, Обхват, 
 
 ### Community 12 - "status.test.ts"
 Cohesion: 0.04
-Nodes (70): AgentStatusPage(), failedOf(), metadata, spend(), agentHealthLabel, agentJobResultLabel, 2026-12-08 — M4: състоянието на агента и запитванията от сайта в панела, AcceptedAgentSecrets (+62 more)
+Nodes (68): AgentStatusPage(), failedOf(), metadata, spend(), agentHealthLabel, agentJobResultLabel, 2026-12-08 — M4: състоянието на агента и запитванията от сайта в панела, createD1AgentStatusStore() (+60 more)
 
 ### Community 13 - "ref_node_fs"
 Cohesion: 0.04
-Nodes (32): file, palettes, accessId, accessSecret, args, base, dynamic, pagesFile (+24 more)
+Nodes (34): contact, planks, ROOM_NAMES, ROOT, VisualizerFloor, file, SampleRoom, main() (+26 more)
 
 ### Community 14 - "Решения"
 Cohesion: 0.06
 Nodes (32): 2026-12-03 — grill-me, Фаза 0 (общи решения), 2026-12-03 — grill-me, Фаза 2 (данните), 2026-12-03 — grill-me, Фаза 3 (намиране), 2026-12-03 — grill-me, Фаза 4 (визуализатор), 2026-12-03 — технически решения (Фаза 0, без въпрос към собственика), 2026-12-03 — Фаза 4: решения при изпълнението (без въпрос към собственика), 2026-12-04 — Поправки след независимия преглед (REVIEW-ANTIGRAVITY.md), 2026-12-05 — grill-me, Фаза 5 (3D къщата и страниците на помещенията) (+24 more)
 
 ### Community 16 - "Дизайн решения"
-Cohesion: 0.12
-Nodes (16): 2026-12-03 — Фаза 0: основа, 2026-12-03 — Фаза 1: дизайн система и начална страница, 2026-12-03 — Фаза 3: каталог, страница на серия, помощник, 2026-12-03 — Фаза 4: визуализатор (подове), „Моята стая“, запитвания, 2026-12-04 — Поправки след независимия преглед (REVIEW-ANTIGRAVITY.md), 2026-12-05 — Фаза 5: 3D къщата и страниците на помещенията, 2026-12-06 — Полиране: ветрилото на телефон, „Шоурум“, „За нас“, блог, 2026-12-06 — Полиране, пети кръг: всеки раздел със свой характер (+8 more)
+Cohesion: 0.11
+Nodes (17): 2026-12-03 — Фаза 0: основа, 2026-12-03 — Фаза 1: дизайн система и начална страница, 2026-12-03 — Фаза 3: каталог, страница на серия, помощник, 2026-12-03 — Фаза 4: визуализатор (подове), „Моята стая“, запитвания, 2026-12-04 — Поправки след независимия преглед (REVIEW-ANTIGRAVITY.md), 2026-12-05 — Фаза 5: 3D къщата и страниците на помещенията, 2026-12-06 — Полиране: ветрилото на телефон, „Шоурум“, „За нас“, блог, 2026-12-06 — Полиране, пети кръг: всеки раздел със свой характер (+9 more)
 
 ### Community 26 - "3D къщата (Фаза 5)"
 Cohesion: 0.25
@@ -366,39 +358,39 @@ Nodes (7): 3D къщата (Фаза 5), Бюджет, Как се прави м
 
 ### Community 27 - "quality.ts"
 Cohesion: 0.06
-Nodes (57): frontTry, canonicalPath(), catalogImagePaths(), catalogQualityExitCode(), CatalogQualityRule, catalogQualityRules, CatalogQualitySnapshot, CategoryRow (+49 more)
+Nodes (58): frontTry, canonicalPath(), catalogImagePaths(), catalogQualityExitCode(), CatalogQualityRule, catalogQualityRules, CatalogQualitySnapshot, CategoryRow (+50 more)
 
 ### Community 28 - "visualizer/floors.ts"
 Cohesion: 0.11
-Nodes (29): at(), bestStrips(), detectPlanks(), endJoints(), findStrips(), Gray, layoutFrom(), median() (+21 more)
+Nodes (30): at(), bestStrips(), detectPlanks(), endJoints(), findStrips(), Gray, layoutFrom(), median() (+22 more)
 
 ### Community 29 - "Фаза 1 — дизайн система и начална страница"
 Cohesion: 0.29
 Nodes (6): Готово, когато, Извън обхвата, Обхват, Правила за съдържанието, Фаза 1 — дизайн система и начална страница, Цел
 
 ### Community 30 - "SeriesView.tsx"
-Cohesion: 0.06
-Nodes (69): DraftPreviewPage(), metadata, OffersPage(), card(), CatalogView(), distinct(), promoOff(), COLS() (+61 more)
+Cohesion: 0.08
+Nodes (57): OffersPage(), options, Props, CatalogView(), distinct(), promoOff(), SectionStage(), SeriesCard() (+49 more)
 
 ### Community 31 - "Product"
 Cohesion: 0.12
-Nodes (16): 2. Разминавания със спецификацията и какво предлагам, AI обогатяване (Фаза 2) — в Claude Code, НЕ през API, Видове обекти („По вид обект“, 2026-12-10), Данните, Известни особености, Моделът „Серия → Варианти“ (`lib/catalog/types.ts`), Откъде идват, Правила за агента (входът: една серия = slug, name, material, known, description, variants) (+8 more)
+Nodes (15): 1.2. Каталогът и слоят за данни, AI обогатяване (Фаза 2) — в Claude Code, НЕ през API, Видове обекти („По вид обект“, 2026-12-10), Данните, Известни особености, Откъде идват, Правила за агента (входът: една серия = slug, name, material, known, description, variants), Решаване на прегледа без ръчен преглед (2026-12-04/05) (+7 more)
 
 ### Community 32 - "Предаване — Фаза 1 (дизайн система и начална страница)"
 Cohesion: 0.33
 Nodes (5): Връзки към още несъществуващи страници (идват по-късно), Какво има, Предаване — Фаза 1 (дизайн система и начална страница), Проверено, Следващо
 
-### Community 33 - "check-category-tree.ts"
-Cohesion: 0.05
-Nodes (45): CategoryStructure, EmptyOldCategory, markUnlisted(), norm(), placeByType(), restructureCategories(), rules, source (+37 more)
+### Community 33 - "build-catalog.ts"
+Cohesion: 0.04
+Nodes (48): CategoryStructure, EmptyOldCategory, markUnlisted(), norm(), placeByType(), restructureCategories(), rules, source (+40 more)
 
-### Community 34 - "parse.ts"
-Cohesion: 0.13
-Nodes (25): BRAND_FIX, brandName(), CATEGORY_MATERIAL, colorNameFrom(), DURABILITY_ORDER, durabilityFrom(), formatFrom(), fromAc() (+17 more)
+### Community 34 - "DoorConfigurator.tsx"
+Cohesion: 0.07
+Nodes (57): money(), cm(), DoorConfigurator(), go(), goParam(), needs(), reachable(), isLockFunction() (+49 more)
 
 ### Community 47 - "query.ts"
-Cohesion: 0.05
-Nodes (62): Пети кръг: снимките на плочките и душ частите, CatalogFilters(), applyRange(), change(), select(), Facet, FacetPicker(), looks (+54 more)
+Cohesion: 0.04
+Nodes (73): Пети кръг: снимките на плочките и душ частите, CatalogFilters(), applyRange(), change(), select(), Facet, FacetPicker(), looks (+65 more)
 
 ### Community 48 - "studio-scene.ts"
 Cohesion: 0.07
@@ -413,48 +405,48 @@ Cohesion: 0.08
 Nodes (24): 10. В6 — текстът върху снимката на телефон, 11. В7 и Д4 — визуализаторът, 12. В8 — защита на запитванията, 13. Д2, Д1, Д3 — снимки, описания, варианти, 14. Правните адреси, 15. ESLint, 16. В9 — страницата за преглед на данните, 1. К3 — „намалено движение“ (+16 more)
 
 ### Community 51 - "Дребно (козметично, препоръчително или за следваща фаза)"
-Cohesion: 0.11
-Nodes (19): reached(), Reveal(), show(), 1. Присъда по фази, 2. Резултати от техническите проверки, 3. Забележки по тежест, 4. Какво е направено добре (да не се разваля при поправките), 5. Готов списък със задачи за Claude Code (в ред за изпълнение) (+11 more)
+Cohesion: 0.09
+Nodes (23): reached(), Reveal(), show(), 3. Забележки по тежест, В1. Банята (5 501 продукта) трудно се филтрира по вид и няма филтър по покритие, В2. Размерите на плочките в Баня излизат в милиметри вместо в сантиметри (10× грешка), В3. Бутонът „Към продуктите“ в къщата на началната страница води към „404“, В5. Началната страница все още показва „Демо“ продукти и „Демо“ визуализатор вместо реалните (+15 more)
 
 ### Community 60 - "fetch-maker-images.mjs"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (29): ADAPTERS, allowed(), CACHE, EXT, FIXTURE_ADAPTERS, fixtures(), FIXTURES_REJECTED, FIXTURES_VERIFIED (+21 more)
 
 ### Community 61 - "CatalogSource"
-Cohesion: 0.11
-Nodes (14): emptySiteData(), categoryWithChildren(), createSiteSource(), all(), plain(), siteFile(), CatalogSource, Architecture decisions (assumptions, reversible) (+6 more)
+Cohesion: 0.06
+Nodes (28): 2. Разминавания със спецификацията и какво предлагам, 3.4. Как публичният сайт чете, без да става бавен, 2.3. Как временните данни показват „не се знае“, emptySiteData(), categoryWithChildren(), createSiteSource(), all(), plain() (+20 more)
 
 ### Community 62 - "group.ts"
-Cohesion: 0.10
-Nodes (32): ACCESSORY, ACRONYMS, assignHomeCategory(), brandFromDescription(), brandKey(), buildSeries(), cheaper(), cleanCollection() (+24 more)
+Cohesion: 0.05
+Nodes (64): Моделът „Серия → Варианти“ (`lib/catalog/types.ts`), ACCESSORY, ACRONYMS, assignHomeCategory(), brandFromDescription(), brandKey(), buildSeries(), cheaper() (+56 more)
 
 ### Community 63 - "Фаза 3 — Намиране (спецификация)"
 Cohesion: 0.22
 Nodes (8): SEO, Адреси, Задачи, Каталог (по `catalog.html`), Не е в тази фаза, Помощник `/pomoshtnik`, Серия (по `product.html`), Фаза 3 — Намиране (спецификация)
 
-### Community 64 - "zhurnal/page.tsx"
-Cohesion: 0.11
-Nodes (22): AuditPage(), Change(), fieldLabel, metadata, one(), Raw, show(), BlogList() (+14 more)
+### Community 64 - "vitest"
+Cohesion: 0.06
+Nodes (41): helperResults(), rank(), tier(), hasPhoto(), recommendedRank(), INDOOR, LIVING, ROOM_CATEGORIES (+33 more)
 
 ### Community 65 - "spec-card.ts"
-Cohesion: 0.07
-Nodes (40): yesNo, attr(), bathFinish, bathShape, bathSize, bathSubgroups, bathType, bevel (+32 more)
+Cohesion: 0.05
+Nodes (62): characteristicNames, durabilityLabels, materialLabels, moistureLabels, plankKindLabels, roomLabels, toneLabels, yesNo (+54 more)
 
 ### Community 66 - "studio-scene.ts"
-Cohesion: 0.08
-Nodes (50): startBrush(), baseLines(), coverage(), fit(), floorWallBoundary(), grayscale(), maskTop(), straighten() (+42 more)
+Cohesion: 0.06
+Nodes (67): startBrush(), homography(), solve(), baseLines(), coverage(), fit(), floorWallBoundary(), grayscale() (+59 more)
 
 ### Community 67 - "dependencies"
 Cohesion: 0.15
 Nodes (13): dependencies, next@^16.5.0, onnxruntime-web@^1.31.1, react@^19.3.1, react-dom@^19.3.1, @react-three/drei@^10.7.9, @react-three/fiber@^9.8.2, server-only@^0.0.1 (+5 more)
 
 ### Community 68 - "RoomId"
-Cohesion: 0.10
-Nodes (29): finderDefaults, finderQuestions, NeedId, ToneId, defaultRoom, Room, RoomId, rooms (+21 more)
+Cohesion: 0.15
+Nodes (20): finderDefaults, finderQuestions, NeedId, ToneId, Room, RoomId, rooms, roomThe (+12 more)
 
 ### Community 69 - "permissions.ts"
-Cohesion: 0.11
-Nodes (26): PanelLayout(), generateMetadata(), Props, Upcoming(), isCurrent(), ShellFrame(), adminText, roleLabel (+18 more)
+Cohesion: 0.07
+Nodes (37): PanelLayout(), AuditPage(), Change(), fieldLabel, metadata, one(), Raw, show() (+29 more)
 
 ### Community 70 - "house.py"
 Cohesion: 0.17
@@ -470,27 +462,27 @@ Nodes (20): atlasCache, BOXES, Controls, HouseCanvas(), HouseCanvasProps, loadAt
 
 ### Community 82 - "pomoshtnik/page.tsx"
 Cohesion: 0.07
-Nodes (59): css(), DiscoveryPage(), featuredRooms, no(), Props, ComparePage(), metadata, Props (+51 more)
+Nodes (57): css(), DiscoveryPage(), featuredRooms, no(), Props, ComparePage(), metadata, Props (+49 more)
 
-### Community 83 - "inquiries/validate.ts"
-Cohesion: 0.05
-Nodes (59): legacyError(), originOf(), POST(), 2026-12-08 — Запитванията като един нормализиран запис (подготовка за агента „Сийка“, M0 + M1), 2026-12-08 — „Моят проект“ (етап Б1 на плана за доверието, локален режим), 2026-12-08 — Проследимо запитване (етап А3 на плана за доверието, локален режим), 2026-12-09 — Шоурумът за планирано посещение (възможност 8, тема T07 на плана за доверието), AgentInquiry (+51 more)
+### Community 83 - "inquiries/runtime.ts"
+Cohesion: 0.07
+Nodes (45): legacyError(), originOf(), POST(), 2026-12-08 — Запитванията като един нормализиран запис (подготовка за агента „Сийка“, M0 + M1), 2026-12-08 — „Моят проект“ (етап Б1 на плана за доверието, локален режим), 2026-12-09 — Шоурумът за планирано посещение (възможност 8, тема T07 на плана за доверието), 4. Capture and storage (implemented), 5.6 What is not there yet (+37 more)
 
 ### Community 84 - "catalog/segments.ts"
-Cohesion: 0.14
-Nodes (20): load(), chainResolver(), compile(), Compiled, compiledCache, isSegmentId(), plainText(), SEGMENT_IDS (+12 more)
+Cohesion: 0.15
+Nodes (19): load(), chainResolver(), compile(), Compiled, compiledCache, plainText(), SEGMENT_IDS, segmentCounts() (+11 more)
 
 ### Community 85 - "3. Етапи (по стойност)"
-Cohesion: 0.12
-Nodes (16): 3.6. Баня: категориите за потвърждение (въпрос 3), 3.7. Стени и Навън: какво има днес, 3.8. Визуализаторът: какво не е наред днес, 3.9. Сийка: какво ползва от стария сайт и какво има в новия, 3. Етапи (по стойност), О10. Визуализаторът (M), О1. Сийка без стария сайт (M) — блокер преди пускането, О2. Продуктите в панела вместо Gensoft (L) — основата (+8 more)
+Cohesion: 0.08
+Nodes (23): 1. Решенията (кратко), 2. Решенията срещу кода и данните, 3.6. Баня: категориите за потвърждение (въпрос 3), 3.7. Стени и Навън: какво има днес, 3.8. Визуализаторът: какво не е наред днес, 3.9. Сийка: какво ползва от стария сайт и какво има в новия, 3. Етапи (по стойност), 4. Как се променят по-старите планове (+15 more)
 
 ### Community 86 - "plank-layout.ts"
 Cohesion: 0.09
 Nodes (36): Визуализаторът на стая, Измерване на разпознаването (2026-12-07), Какво не е проверено и слабите места, Кои продукти се пробват (`npx tsx scripts/visualizer/tryable.ts`), Накратко, Подовете на дъски: от мостра към атлас (`npm run visualizer:floors`), Примерните стаи, Проверка (+28 more)
 
 ### Community 87 - "CategoryTree"
-Cohesion: 0.08
-Nodes (54): CategoryPage(), generateMetadata(), load(), Props, generateMetadata(), load(), loadSubcategory(), one() (+46 more)
+Cohesion: 0.07
+Nodes (48): href(), CategoryPage(), generateMetadata(), load(), Props, generateMetadata(), load(), loadSubcategory() (+40 more)
 
 ### Community 88 - "Отчет: прегледът на данните — решен без ръчен преглед"
 Cohesion: 0.14
@@ -512,33 +504,33 @@ Nodes (44): accent_mat(), bed(), book(), bulb(), chair(), cushion(), dining_tabl
 Cohesion: 0.40
 Nodes (4): Извън обхвата, Как работи (накратко), Стъпки, Фаза 4 — визуализатор (само подове)
 
-### Community 93 - "site-inquiries.test.ts"
-Cohesion: 0.12
-Nodes (9): contact, act(), admin, adminFile, form(), inquiries, inquiryFile, jar (+1 more)
+### Community 93 - "zapitvania/[id]/page.tsx"
+Cohesion: 0.08
+Nodes (32): metadata, CustomerText(), SiteNoteForm(), SiteAssigneeForm(), offerStatuses, SiteStatusForm(), agentAdminText, duration() (+24 more)
 
-### Community 94 - "serii/[slug]/page.tsx"
-Cohesion: 0.07
-Nodes (55): BulkReviewPage(), metadata, one(), Search, SeriesEditorPage(), ImagesTab(), SeoTab(), sourceFact() (+47 more)
+### Community 94 - "catalog/actions.ts"
+Cohesion: 0.06
+Nodes (68): BulkReviewPage(), metadata, metadata, PromotionsPage(), STATES, decision(), hrefOf(), metadata (+60 more)
 
 ### Community 95 - "own-photo.ts"
-Cohesion: 0.10
-Nodes (26): apply(), homography(), invert(), mul(), scale(), solve(), autoFloorMask(), below() (+18 more)
+Cohesion: 0.13
+Nodes (17): autoFloorMask(), below(), close(), defaultPoints(), inside(), lightDivisor(), lightMap(), MASK_OFF (+9 more)
 
 ### Community 104 - "audit-discovery.mjs"
 Cohesion: 0.20
 Nodes (4): categories, products, { series }, vars
 
-### Community 105 - "store/types.ts"
+### Community 105 - "door-data.ts"
+Cohesion: 0.08
+Nodes (40): OptionState, datasetFromSheets(), formatWhen(), fromCsv(), idList(), num(), parseWhen(), quote() (+32 more)
+
+### Community 106 - "enrich.ts"
+Cohesion: 0.13
+Nodes (14): AiFact, applyEnrichment(), Key, merge(), SeriesFacts, SeriesFactsFile, series(), variant() (+6 more)
+
+### Community 107 - "hours.ts"
 Cohesion: 0.11
-Nodes (24): 0а.1. Какво е направено, AccessDeny, AccessDeps, deny(), resolveAccessUser(), CheckRun, ContentData, HISTORY_LIMIT (+16 more)
-
-### Community 106 - "lib/catalog/types.ts"
-Cohesion: 0.04
-Nodes (66): 3.4. Как публичният сайт чете, без да става бавен, 2.3. Как временните данни показват „не се знае“, CatalogRow, DiscoveryPick, AiFact, applyEnrichment(), Key, merge() (+58 more)
-
-### Community 107 - "images.ts"
-Cohesion: 0.12
-Nodes (19): classifyImage(), IMAGE_ROLES, ImageFeatures, imageFeatures(), ImageRole, lum(), median(), CardImages (+11 more)
+Nodes (38): LocationsList(), Hours, ShowroomHours(), addDays(), dayMonth, daysOf(), ExceptionLike, exceptionRow() (+30 more)
 
 ### Community 108 - "Отчет: Фаза 5 — 3D къщата и страниците на помещенията"
 Cohesion: 0.18
@@ -552,21 +544,21 @@ Nodes (5): Comments, Как е решено засега, Какво да се �
 Cohesion: 0.07
 Nodes (9): data(), ensureValid(), fetchModelAndCopyToWasmMemory(), getData(), gpuBuffer(), loadModel(), mlTensor(), reshape() (+1 more)
 
-### Community 111 - "site-inquiries.test.ts"
-Cohesion: 0.05
-Nodes (75): internalPath(), mailLine(), metadata, SiteInquiryPage(), assignText(), staffName(), metadata, SiteInquiriesPage() (+67 more)
+### Community 111 - "agent/zapitvania/page.tsx"
+Cohesion: 0.10
+Nodes (38): internalPath(), mailLine(), SiteInquiryPage(), assignText(), staffName(), metadata, SiteInquiriesPage(), SiteClaimButton() (+30 more)
 
-### Community 112 - "ArrowIcon"
-Cohesion: 0.11
-Nodes (51): ContactsPage(), ProductsPage(), departments, generateMetadata(), ShowroomPage(), spaced(), cap(), ProPage() (+43 more)
+### Community 112 - "content/index.ts"
+Cohesion: 0.07
+Nodes (78): ContentPreview(), metadata, one(), pages, Search, BlogPage(), date(), generateMetadata() (+70 more)
 
-### Community 113 - "HeartButton.tsx"
+### Community 113 - "konfigurator-vrati/pechat/page.tsx"
 Cohesion: 0.15
-Nodes (17): HeartButton(), choose(), close(), remove(), MyRoomCount(), cache, EMPTY, MAX_PICTURES (+9 more)
+Nodes (33): DoorPrintPage(), metadata, PrintButton(), doorUi, applies(), isSliding(), optionOf(), valuesOf() (+25 more)
 
 ### Community 114 - "AuditEntry"
-Cohesion: 0.14
-Nodes (14): 0а.3. Проверки за приемане на локалния режим (резултатите са в отчета към собственика), 0а.4. Раздел „Каталог“ в локален режим (7 декември 2026), 0а.5. Раздел „Съдържание и SEO“ в локален режим (8 декември 2026), 0а. Локален режим (7 декември 2026, клон `claude/admin-local`), publishedContentOf(), createContentReader(), read(), emptyContent() (+6 more)
+Cohesion: 0.22
+Nodes (10): 0а.5. Раздел „Съдържание и SEO“ в локален режим (8 декември 2026), createContentReader(), read(), emptyContent(), Админ панел: „Съдържание“ и „SEO“ в локален режим (етап 4 без пускането), Модел (както ще бъде в базата: `content_block`, `page`, `post`, `location`, `company_fact`, `redirect`, `seo_meta` с `*_version`), Откъде идва всичко днес (проверено в кода), Права (§7) (+2 more)
 
 ### Community 115 - "Чужди материали в сайта (модели и текстури)"
 Cohesion: 0.09
@@ -576,25 +568,25 @@ Nodes (21): Roca: временно извън визуализатора (2026-1
 Cohesion: 0.40
 Nodes (4): Comments, Какво да се направи, Снимки с надписи, лога, чертежи, Списък
 
-### Community 117 - "tarsene/page.tsx"
-Cohesion: 0.12
-Nodes (26): departments, NotFound(), barSections, Header(), PanelId, segmentColumns, base(), ChevronIcon() (+18 more)
+### Community 117 - "Header"
+Cohesion: 0.09
+Nodes (36): departments, NotFound(), dynamicParams, generateMetadata(), Props, SegmentPage(), metadata, SegmentsIndex() (+28 more)
 
 ### Community 118 - "agent-index-http.test.ts"
 Cohesion: 0.05
-Nodes (73): AgentCatalogItem, CatalogIndexCache, CatalogIndexCacheDeps, catalogIndexGeneration(), CatalogIndexInputs, createCatalogIndexCache(), shared, slot (+65 more)
+Nodes (72): serveAgentStatus(), AgentCatalogItem, CatalogIndexCache, CatalogIndexCacheDeps, catalogIndexGeneration(), CatalogIndexInputs, createCatalogIndexCache(), shared (+64 more)
 
 ### Community 119 - "Front.tsx"
-Cohesion: 0.09
-Nodes (25): generateMetadata(), HomePage(), departments, Front(), proofIcons, spaced(), thousands(), Title() (+17 more)
+Cohesion: 0.10
+Nodes (24): departments, Front(), proofIcons, spaced(), thousands(), Title(), FanStrip, FrontHero() (+16 more)
 
-### Community 120 - "pregled-sadarzhanie/page.tsx"
-Cohesion: 0.13
-Nodes (19): ContentPreview(), metadata, one(), pages, Search, linksIn(), collectPageLinks(), readPermission() (+11 more)
+### Community 120 - "inquiry.test.ts"
+Cohesion: 0.09
+Nodes (31): Cfg, DatasetCheck, FIXED, Conflict, basic, checked, coded, ctx (+23 more)
 
 ### Community 121 - "admin-content.ts"
-Cohesion: 0.10
-Nodes (56): LegalEditorPage(), metadata, FirmPage(), metadata, metadata, PostEditorPage(), Props, HomeBlocksPage() (+48 more)
+Cohesion: 0.07
+Nodes (84): LegalEditorPage(), metadata, FirmPage(), metadata, metadata, PostEditorPage(), Props, BlogList() (+76 more)
 
 ### Community 122 - "„Помещения“: план и избор (декември 2026, шести кръг на полирането)"
 Cohesion: 0.13
@@ -605,8 +597,8 @@ Cohesion: 0.05
 Nodes (67): applyCorners(), download(), onStroke(), colorFloorInto(), DetectResult, DOUBT, doubtful(), leadShare() (+59 more)
 
 ### Community 124 - "tarsene/page.tsx"
-Cohesion: 0.16
-Nodes (16): generateMetadata(), one(), Params, Props, SearchPage(), href(), searchStart, searchText (+8 more)
+Cohesion: 0.11
+Nodes (16): DoorConfiguratorPage(), metadata, generateMetadata(), one(), Params, Props, SearchPage(), card() (+8 more)
 
 ### Community 125 - "check-admin-agent.ts"
 Cohesion: 0.10
@@ -625,28 +617,28 @@ Cohesion: 0.20
 Nodes (10): Визуализатор, Връщане към предишната версия, Използвани скилове, Какво направих, Локален преглед и публикуване, Намиране и сравняване на продукти, Преработка на началната страница, Редизайн на М2 Флорингс (+2 more)
 
 ### Community 131 - "redirect-table.ts"
-Cohesion: 0.09
-Nodes (32): homeRedirectDecisions, checkLinks(), follow(), LinkCheckInput, LinkCheckResult, sampleOf(), LinkProblem, buildRedirectShards() (+24 more)
+Cohesion: 0.08
+Nodes (35): homeRedirectDecisions, checkLinks(), follow(), LinkCheckInput, LinkCheckResult, linksIn(), sampleOf(), buildRedirectShards() (+27 more)
 
-### Community 132 - "loadSampleScene"
-Cohesion: 0.23
-Nodes (12): unpackMasks(), ownFromProject(), read(), center(), decodePhoto(), keepMask(), loadImage(), loadSampleScene() (+4 more)
-
-### Community 133 - "playwright"
+### Community 132 - "check-category-tree.ts"
 Cohesion: 0.07
-Nodes (28): playwright, Body, check(), empty, get(), Item, main(), publishVisible() (+20 more)
+Nodes (29): MenuPanel, menuPanels, menuText, segmentPanel, p(), byVariant, categories, childByName (+21 more)
+
+### Community 133 - "check-agent-catalog.ts"
+Cohesion: 0.18
+Nodes (15): sourceCatalog, Body, check(), empty, get(), Item, main(), publishVisible() (+7 more)
 
 ### Community 134 - "rows.ts"
-Cohesion: 0.08
-Nodes (40): metadata, QualityPage(), metadata, SeriesListPage(), BulkBar(), problemHelp, problemLabel, Роля на снимките и вид на продукта (полиране r6, 2026-12-07) (+32 more)
+Cohesion: 0.06
+Nodes (49): metadata, QualityPage(), metadata, SeriesListPage(), BulkBar(), problemHelp, problemLabel, Роля на снимките и вид на продукта (полиране r6, 2026-12-07) (+41 more)
 
 ### Community 135 - "createD1InquiryStore"
-Cohesion: 0.14
-Nodes (11): createD1Staff(), toUser(), createD1AgentStatusStore(), createD1InquiryStore(), insertAssignment(), insertHistory(), lastRow(), selectById() (+3 more)
+Cohesion: 0.12
+Nodes (14): createD1Staff(), parse(), toUser(), bySeq(), createD1InquiryStore(), insertAssignment(), insertHistory(), lastRow() (+6 more)
 
 ### Community 136 - "mail.test.ts"
 Cohesion: 0.07
-Nodes (43): mailAdminText, mailDefaults, staffMailText, CopyShowroom, CustomerCopy, BREVO_ENDPOINT, BrevoOptions, createBrevoSender() (+35 more)
+Nodes (48): CopyShowroom, BREVO_ENDPOINT, BrevoOptions, createBrevoSender(), addr(), MailConfig, readMailConfig(), routeRecipient() (+40 more)
 
 ### Community 137 - "Какво се промени и защо"
 Cohesion: 0.10
@@ -666,11 +658,11 @@ Nodes (26): anchor(), args, dist(), EXPECT, failed, fallbackFlow(), LAMP, LOUNGE
 
 ### Community 141 - "Editors.tsx"
 Cohesion: 0.10
-Nodes (53): Action, AreaField(), CheckField(), Ctx, DocCtx, DocForm(), set(), FieldError() (+45 more)
+Nodes (54): Action, AreaField(), CheckField(), Ctx, DocCtx, DocForm(), set(), FieldError() (+46 more)
 
 ### Community 142 - "local.ts"
-Cohesion: 0.13
-Nodes (28): mergeFields(), contentFileFor(), redirectsFileFor(), audit(), changedFields(), clean(), createLocalStore(), mutate() (+20 more)
+Cohesion: 0.04
+Nodes (74): 2.1. Какво пише във файлове днес, BrandRestriction, PromotionRecord, SeriesSiteRecord, TryStop, TryRow, CheckRun, ContentKind (+66 more)
 
 ### Community 143 - "rooms.py"
 Cohesion: 0.33
@@ -689,8 +681,8 @@ Cohesion: 0.61
 Nodes (4): createFileMailLog(), read(), serial(), write()
 
 ### Community 147 - "package.json"
-Cohesion: 0.08
-Nodes (35): devDependencies, eslint@^9.39.5, eslint-config-next@^16.5.0, playwright@^1.65.2, postcss@^8.5.34, tailwindcss@^4.3.5, @tailwindcss/postcss@^4.3.5, tsx@^4.23.15 (+27 more)
+Cohesion: 0.07
+Nodes (38): devDependencies, cheerio@^1.2.0, domhandler@^6.0.1, eslint-config-next@^16.5.0, playwright@^1.65.2, postcss@^8.5.34, sharp@^0.35.6, tailwindcss@^4.3.5 (+30 more)
 
 ### Community 148 - "Примерните стаи, второ поколение (`public/visualizer/rooms2/`)"
 Cohesion: 0.25
@@ -702,7 +694,7 @@ Nodes (8): a(), Aa(), Ba(), hb(), Ia(), ob(), Xa(), ya()
 
 ### Community 150 - "agent-http.ts"
 Cohesion: 0.05
-Nodes (60): 4. Capture and storage (implemented), 5.6 What is not there yet, createMemoryReplayStore(), replayExpiry(), ReplayStore, AgentAuthError, agentClockSkewSeconds, serve() (+52 more)
+Nodes (54): createMemoryReplayStore(), replayExpiry(), ReplayStore, AcceptedAgentSecrets, AgentAuthError, agentClockSkewSeconds, AgentStatusDeps, serve() (+46 more)
 
 ### Community 151 - "Намиране на продукт в М2 Флорингс"
 Cohesion: 0.29
@@ -717,8 +709,8 @@ Cohesion: 0.40
 Nodes (5): download(), FILES, load(), MEAN, STD
 
 ### Community 155 - "state.ts"
-Cohesion: 0.20
-Nodes (17): MyRoomView(), copyShare(), fullName(), move(), decodeShare(), encodeShare(), groupByRoom(), inquiryProducts() (+9 more)
+Cohesion: 0.08
+Nodes (49): metadata, MyRoomPage(), metadata, ProjectPrintPage(), HeartButton(), choose(), close(), remove() (+41 more)
 
 ### Community 156 - "AgentClient"
 Cohesion: 0.17
@@ -733,72 +725,72 @@ Cohesion: 0.40
 Nodes (4): Посока, Преглед на началната страница на М2 Флорингс, Преди преработката, След преработката
 
 ### Community 159 - "worker.ts"
-Cohesion: 0.11
-Nodes (13): options, Props, Env, next, staticPagePath(), worker, promoKitsLink, clearanceIds (+5 more)
+Cohesion: 0.20
+Nodes (8): Env, next, staticPagePath(), worker, sectionSlugs, snapshotFile(), snapshotKey(), key()
 
-### Community 160 - "catalog/actions.ts"
-Cohesion: 0.13
-Nodes (37): generateMetadata(), decision(), hrefOf(), metadata, one(), Raw, STATES, SURFACES (+29 more)
+### Community 160 - "catalog/view.ts"
+Cohesion: 0.12
+Nodes (21): generateMetadata(), DraftPreviewPage(), metadata, DraftPagePreview(), metadata, catalogAdminText, CatalogRow, CatalogView (+13 more)
 
-### Community 161 - "access.test.ts"
-Cohesion: 0.13
-Nodes (15): AccessClaims, b64urlBytes(), b64urlJson(), createAccessKeys(), load(), Jwk, KeySource, verifyAccessJwt() (+7 more)
+### Community 161 - "engine.ts"
+Cohesion: 0.15
+Nodes (25): handlePrice(), onWall(), availability(), BASIC_PARAMS, choose(), coversOption(), disabledReason(), emptyState() (+17 more)
 
-### Community 164 - "content/index.ts"
-Cohesion: 0.04
-Nodes (111): LocationEditorPage(), one(), LocationsList(), Hours, ShowroomHours(), showroomPage, factCaptions, hoursText (+103 more)
+### Community 164 - "defaults.ts"
+Cohesion: 0.06
+Nodes (50): factCaptions, aboutContent(), Brand, BrandGroup, file, jar, store, file (+42 more)
 
 ### Community 165 - "lib/content/seo.ts"
-Cohesion: 0.16
-Nodes (17): sectionLead, pageSeo, PageSeoDefault, hasSourceLead(), ALLOWED, cleanDescription(), cleanTags(), explainClasses() (+9 more)
+Cohesion: 0.36
+Nodes (9): ALLOWED, cleanDescription(), cleanTags(), explainClasses(), leadSentence(), SLIP, textOf(), withoutStock() (+1 more)
 
 ### Community 166 - "Какво правите Вие на ръка, по-късно"
 Cohesion: 0.14
 Nodes (13): 1. Акаунт в Brevo, 2. Домейнът m2-bg.com в Brevo, 3. Трите записа в SuperHosting, 4. Изпращачът, 5. Ключът, 6. Адресите за проби, 7. Проба, Имейлите от сайта (+5 more)
 
 ### Community 167 - "staff.ts"
-Cohesion: 0.47
-Nodes (8): esc(), itemLine(), num(), oneLine(), RenderedMail, showDay(), staffNotification(), itemHtml()
+Cohesion: 0.30
+Nodes (12): mailAdminText, mailDefaults, staffMailText, doorHref(), doorLines(), esc(), itemLine(), num() (+4 more)
 
 ### Community 168 - "eval-surfaces-browser.ts"
-Cohesion: 0.13
-Nodes (17): checkPlaneRouting(), compare(), infer(), finish(), receive(), Mask, measure(), compareWithRef() (+9 more)
+Cohesion: 0.15
+Nodes (16): compare(), infer(), finish(), receive(), Mask, measure(), compareWithRef(), png() (+8 more)
 
 ### Community 169 - "check-admin-catalog.ts"
-Cohesion: 0.23
-Nodes (19): check(), ctxFor(), digits(), fileOf(), flow(), main(), publicCard(), publicLabel() (+11 more)
+Cohesion: 0.08
+Nodes (34): playwright, palettes, check(), ctxFor(), digits(), fileOf(), flow(), main() (+26 more)
 
-### Community 170 - "[obekt]/page.tsx"
-Cohesion: 0.17
-Nodes (14): dynamicParams, generateMetadata(), Props, SegmentPage(), href(), metadata, SegmentsIndex(), JsonLd() (+6 more)
+### Community 170 - "inquiries/validate.ts"
+Cohesion: 0.16
+Nodes (18): normalizePhone(), PhoneResult, FieldErrorCode, HONEYPOT_FIELD, InquiryField, isHoneypotFilled(), isJpeg(), isRecord() (+10 more)
 
 ### Community 171 - "HouseBlock.tsx"
-Cohesion: 0.07
-Nodes (25): Guard, HouseBlock(), HouseCanvas, Stage, HouseApi, brandsBlock, finderBlock, hero (+17 more)
+Cohesion: 0.11
+Nodes (14): Guard, HouseBlock(), HouseCanvas, Stage, HouseApi, house3dText, defaultRoom, roomProductsHref() (+6 more)
 
 ### Community 172 - "vitest"
 Cohesion: 0.23
 Nodes (9): decode(), encode(), LinkChange, LinkDecision, repairLinks(), main(), decide(), live() (+1 more)
 
 ### Community 173 - "content/actions.ts"
-Cohesion: 0.12
-Nodes (35): kindOf(), metadata, SitemapPage(), Outcome(), useContentAction(), DraftTools(), History(), HistoryRow (+27 more)
+Cohesion: 0.16
+Nodes (31): Outcome(), useContentAction(), DraftTools(), History(), HistoryRow, PreviewFrames(), Viewport(), RunCheck() (+23 more)
 
 ### Community 174 - "studio-catalog.ts"
-Cohesion: 0.09
-Nodes (24): GET(), planks, ROOM_NAMES, ROOT, visualizerFloors(), AssetsBinding, cloudflareEnv(), DATA_PREFIX (+16 more)
+Cohesion: 0.15
+Nodes (17): GET(), generateMetadata(), itemId(), one(), Props, StudioPage(), plainText(), cm() (+9 more)
 
 ### Community 175 - "inquiries/customer-copy.ts"
-Cohesion: 0.32
-Nodes (9): customerCopy(), p(), esc(), greetingName(), itemLine(), num(), oneLine(), showDay() (+1 more)
+Cohesion: 0.22
+Nodes (13): customerCopyAdmin, customerCopyText, CustomerCopy, customerCopy(), p(), doorLines(), esc(), greetingName() (+5 more)
 
 ### Community 176 - "content/validate.ts"
 Cohesion: 0.15
-Nodes (34): MAX_VISIT_PHOTOS, arr(), Checked, Errors, isImagePath(), isInternal(), obj(), Raw (+26 more)
+Nodes (35): MAX_VISIT_PHOTOS, arr(), Checked, Errors, isImagePath(), isInternal(), obj(), Raw (+27 more)
 
 ### Community 177 - "RoomStudio.tsx"
 Cohesion: 0.06
-Nodes (56): Fix, Placed, Props, StudioRoomInfo, Mat3, Pt, PlaceWall, Spot (+48 more)
+Nodes (59): Fix, Placed, Props, StudioRoomInfo, apply(), Mat3, mul(), Pt (+51 more)
 
 ### Community 178 - "catalog_index.py"
 Cohesion: 0.09
@@ -806,7 +798,7 @@ Nodes (15): access_headers(), remote_headers(), fetch_index(), fetch_product(), 
 
 ### Community 180 - "InquiryFields.tsx"
 Cohesion: 0.08
-Nodes (35): CallbackForm(), submit(), FieldMessages, fieldMessages(), newKey(), State, InquiryForm(), FieldMessages (+27 more)
+Nodes (36): CallbackForm(), submit(), FieldMessages, fieldMessages(), newKey(), State, InquiryForm(), FieldMessages (+28 more)
 
 ### Community 181 - "check-admin-prod.ts"
 Cohesion: 0.19
@@ -816,17 +808,17 @@ Nodes (15): actionIds(), ADMIN_URLS, check(), contentFiles, hash(), main(), MARK
 Cohesion: 0.20
 Nodes (9): Админ панелът в локален режим, Запитвания и агент „Сийка“, Каталогът, Къде е кодът, Панелът на живо: вход през Cloudflare Access (етап П1), Проверките, Смяна на ролите, Стартиране (+1 more)
 
-### Community 183 - "setup"
-Cohesion: 0.22
-Nodes (3): setup(), createD1Audit(), parse()
+### Community 183 - "inquiries/types.ts"
+Cohesion: 0.20
+Nodes (16): SiteListParams, AgentInquiry, AgentInquiryItem, agentItem(), toAgentInquiry(), CallbackTime, InquiryAgentRefs, InquiryAssignmentEntry (+8 more)
 
-### Community 184 - "auth/index.ts"
-Cohesion: 0.10
-Nodes (28): 0а.2. Какво остава, за да се свържат истинската база и входът, AdminRoot(), dynamic, metadata, metadata, SignInPage(), dynamic, GET() (+20 more)
+### Community 184 - "admin/guard.ts"
+Cohesion: 0.04
+Nodes (64): 0а.1. Какво е направено, 0а.2. Какво остава, за да се свържат истинската база и входът, 0а.3. Проверки за приемане на локалния режим (резултатите са в отчета към собственика), 0а.4. Раздел „Каталог“ в локален режим (7 декември 2026), 0а. Локален режим (7 декември 2026, клон `claude/admin-local`), AdminRoot(), dynamic, metadata (+56 more)
 
-### Community 185 - "d1.ts"
-Cohesion: 0.10
-Nodes (14): cloudflareContext, d1BindingName, D1Database, D1Meta, D1PreparedStatement, D1Result, createSqliteD1(), execute() (+6 more)
+### Community 185 - "access.ts"
+Cohesion: 0.04
+Nodes (43): accessJwtHeader, AccessSettings, accessSettings(), AccessResolution, createAccessAuth(), AccessClaims, b64urlBytes(), b64urlJson() (+35 more)
 
 ### Community 186 - "check-admin-content.ts"
 Cohesion: 0.17
@@ -845,16 +837,16 @@ Cohesion: 0.27
 Nodes (15): check(), ctxFor(), failedCounter(), inquiryDir, keyboardAndPhone(), main(), menusAndDenials(), results (+7 more)
 
 ### Community 190 - "studio-gl.ts"
-Cohesion: 0.08
-Nodes (27): Props, StageHandle, StudioStage(), boxDown(), boxMove(), brushDown(), brushMove(), brushUp() (+19 more)
+Cohesion: 0.07
+Nodes (34): Props, StageHandle, StudioStage(), boxDown(), boxMove(), brushDown(), brushMove(), brushUp() (+26 more)
 
-### Community 192 - "Footer.tsx"
-Cohesion: 0.14
-Nodes (13): generateMetadata(), itemId(), one(), Props, StudioPage(), brands, footerText, footerColumns (+5 more)
+### Community 192 - "data-files.ts"
+Cohesion: 0.19
+Nodes (12): pick(), AssetsBinding, cloudflareEnv(), DATA_PREFIX, DataReader, derived(), derivedMemo, DerivedName (+4 more)
 
-### Community 193 - "createLocalContent"
-Cohesion: 0.20
-Nodes (10): audit(), blank(), copy(), createLocalContent(), docDiff(), publishInto(), same(), short() (+2 more)
+### Community 193 - "source.ts"
+Cohesion: 0.28
+Nodes (14): isParam(), isRecord(), validateDataset(), checkIds(), checkWhen(), err(), knows(), list() (+6 more)
 
 ### Community 194 - "createShardSource"
 Cohesion: 0.27
@@ -862,15 +854,15 @@ Nodes (8): createShardSource(), categories(), getSeries(), load(), manifest(), n
 
 ### Community 195 - "change.ts"
 Cohesion: 0.13
-Nodes (13): 2026-12-08 — Един списък със запитвания (старият екран с примерни данни е махнат), addSiteNote(), adminActor(), assignSiteInquiry(), SiteAssignInput, SiteAssignOutcome, SiteNoteInput, SiteNoteOutcome (+5 more)
+Nodes (14): 2026-12-08 — Един списък със запитвания (старият екран с примерни данни е махнат), addSiteNote(), adminActor(), assignSiteInquiry(), SiteAssignInput, SiteAssignOutcome, SiteNoteInput, SiteNoteOutcome (+6 more)
 
 ### Community 196 - "inquiries/store.ts"
-Cohesion: 0.05
-Nodes (63): AdminInquiryList, AdminInquiryQuery, bySeq(), dayFormat, InquiryRow, ManagedField, sofiaDay(), cloudflareContext (+55 more)
+Cohesion: 0.07
+Nodes (44): AdminInquiryList, AdminInquiryQuery, dayFormat, InquiryRow, ManagedField, createLocalInquiryStore(), mutate(), crossProcessLock() (+36 more)
 
 ### Community 197 - "Админ панел на М2 Флорингс: проверка на спецификацията и план"
-Cohesion: 0.12
-Nodes (14): 0. Статус и решения (7 декември 2026), 10. Решенията от §12 на спецификацията, 1.1. Технология, 1.2. Каталогът и слоят за данни, 1.3. Запитванията, 1.4. Визуализаторът, 1.5. Снимките, пренасочванията, съдържанието, променливите, 1. Какво е сайтът днес (проверено в кода) (+6 more)
+Cohesion: 0.18
+Nodes (11): 0. Статус и решения (7 декември 2026), 10. Решенията от §12 на спецификацията, 1.1. Технология, 1.3. Запитванията, 1.4. Визуализаторът, 1.5. Снимките, пренасочванията, съдържанието, променливите, 1. Какво е сайтът днес (проверено в кода), 7. Стратегия за тестовете (+3 more)
 
 ### Community 198 - "Докосни пода: SAM 2.1 срещу сегашния модел с четката (10 декември 2026 г.)"
 Cohesion: 0.11
@@ -880,13 +872,13 @@ Nodes (17): Визуализаторът и разпознаването на п
 Cohesion: 0.25
 Nodes (6): [label = "ab", roundsArg = "7", baseA, baseB, ...pages], median(), out, results, stat(), tmp
 
-### Community 200 - "Важно (разваля удобството, данните или пречи на намирането)"
-Cohesion: 0.22
-Nodes (9): В1. Банята (5 501 продукта) трудно се филтрира по вид и няма филтър по покритие, В2. Размерите на плочките в Баня излизат в милиметри вместо в сантиметри (10× грешка), В3. Бутонът „Към продуктите“ в къщата на началната страница води към „404“, В5. Началната страница все още показва „Демо“ продукти и „Демо“ визуализатор вместо реалните, В6. Слаб контраст на текста върху снимката за визуализатора в мобилния каталог, В7. Визуализатор (собствена снимка): липсва предупреждение при снимка без под и преосветляване при много тъмна снимка, В8. Формата за запитване няма защита от автоматизиран спам (rate limit / honeypot), В9. 682 реда за ръчен преглед на данните все още не са попълнени (+1 more)
+### Community 200 - "(panel)/page.tsx"
+Cohesion: 0.29
+Nodes (11): Count, Counter(), Dashboard(), inquiries(), Later(), Quality(), safe(), teamRows() (+3 more)
 
-### Community 201 - "План: изборът на продукт да може да се провери"
+### Community 201 - "home.ts"
 Cohesion: 0.15
-Nodes (12): 2.1. Общото правило за „не се знае“, 2.2. Полетата, 2. Промени в модела на данните, 4.1. Панелът (към етапите на `ADMIN_PLAN.md`), 4.2. Агентите и бота в Telegram (проект, без изграждане), 4. Изисквания към панела и към агентите, 5. Сценарии преди пускането, 6. Нужно от М2 (данни, не решения) (+4 more)
+Nodes (11): brandsBlock, finderBlock, hero, newBlock, roomsBlock, sectionsBlock, showroomBlock, strengths (+3 more)
 
 ### Community 202 - "site.spec.mjs"
 Cohesion: 0.22
@@ -896,25 +888,25 @@ Nodes (11): audit(), auditProductPhotos(), categories, chooseDepartment(), follo
 Cohesion: 0.25
 Nodes (8): 6.1. Какво трябва преди началото, 6.2. Миграция `supabase/migrations/0001_foundation.sql`, 6.3. Код, 6.4. Проверки за приемане на етап 1, 6.5. Тестове на етап 1, 6.6. Рискове на етап 1, 6.7. Спиране, 6. Етап 1 подробно
 
-### Community 205 - "site.ts"
-Cohesion: 0.10
-Nodes (18): display, font, metadata, RootLayout(), viewport, metadata, MyRoomPage(), metadata (+10 more)
+### Community 205 - "app/layout.tsx"
+Cohesion: 0.14
+Nodes (12): display, font, metadata, RootLayout(), viewport, MobileBar(), NO_BAR, footerColumns (+4 more)
 
 ### Community 206 - "catalog.test.ts"
 Cohesion: 0.17
 Nodes (12): clock, file, form(), jar, owner, publish(), record(), saveBasics() (+4 more)
 
 ### Community 207 - "product-type.ts"
-Cohesion: 0.14
-Nodes (23): DoorGuide(), ProductSpecCard(), Rows(), SpecRow, Fields and unknown values, Map manufacturer data at the schema boundary, Product specification card, categoryChain() (+15 more)
+Cohesion: 0.11
+Nodes (26): DoorGuide(), ProductSpecCard(), Rows(), SpecRow, Catalog quality checks, Reuse in admin and import, What Gensoft must supply, Fields and unknown values (+18 more)
 
-### Community 208 - "admin/content/types.ts"
-Cohesion: 0.20
-Nodes (7): ContentKind, ContentRecord, ContentResult, ContentVersion, ExtraPublish, ProblemKind, ContentRepository
+### Community 208 - "check-cf.mjs"
+Cohesion: 0.14
+Nodes (10): accessId, accessSecret, args, base, dynamic, pagesFile, ready, ROOT (+2 more)
 
 ### Community 209 - "text"
-Cohesion: 0.29
-Nodes (9): normKey(), parseAmount(), parseAvailability(), parseDate(), parsePrice(), readLdProduct(), scrapeBlog(), scrapeItem() (+1 more)
+Cohesion: 0.22
+Nodes (15): collectTileImages(), crawlCategory(), addItems(), normKey(), parseAmount(), parseAvailability(), parseDate(), parseNav() (+7 more)
 
 ### Community 210 - "fetch-images.mjs"
 Cohesion: 0.18
@@ -933,64 +925,56 @@ Cohesion: 0.40
 Nodes (4): Offline reports, Production browser smoke tests, Skipped by the owner's decision, What runs at both widths
 
 ### Community 214 - "M2 agent contract v1"
-Cohesion: 0.10
-Nodes (21): 1. Principles, 2.1 Sources (the entry points that exist on the site), 2.2 Items, 2.3 Visualizer block, 2. Inquiry schema (implemented), 3. Status lifecycle (implemented; endpoint in section 5.2), 5.1 List inquiries, 5.2 Update a status (+13 more)
+Cohesion: 0.11
+Nodes (18): 1. Principles, 3. Status lifecycle (implemented; endpoint in section 5.2), 5.1 List inquiries, 5.2 Update a status, 5.3 The inquiry as the agent sees it, 5.4 Errors, 5.5 Agent status push (implemented, M4), 5.7 Catalog index (implemented, M3; added in `v1.4`) (+10 more)
 
 ### Community 215 - "Фаза 5: 3D къщата и страниците на помещенията"
-Cohesion: 0.33
-Nodes (5): Две части, Договорът, Край на фазата, Проверка на качеството (DECISIONS Фаза 5 №5), Фаза 5: 3D къщата и страниците на помещенията
+Cohesion: 0.24
+Nodes (8): Как работи в сайта, visualizerFloors(), houseFloors(), Две части, Договорът, Край на фазата, Проверка на качеството (DECISIONS Фаза 5 №5), Фаза 5: 3D къщата и страниците на помещенията
 
-### Community 216 - "План: панелът на живо в Cloudflare Workers"
-Cohesion: 0.10
-Nodes (17): 1.1. Как работи (предложение), 1.2. Сравнение с другите начини, 1. Вход, 2.2. D1 зад същите интерфейси, 2.3. R2 за снимките, 2. Къде се пазят данните, 3. Как промените стигат до готовите страници, 4. Рискове (+9 more)
+### Community 216 - "Конфигураторът на интериорни врати"
+Cohesion: 0.15
+Nodes (12): 2026-12-13 — Конфигураторът на интериорни врати (етапи О8/О9, фази D0–D2), 1. Откъде е моделът, 2. Параметрите, 3. Форматът на данните, 4. Цената, 5. Запитването, 6. Какво липсва: искането към производителя, 7. Демо данните (+4 more)
 
 ### Community 217 - "lib/catalog/types.ts"
-Cohesion: 0.06
-Nodes (52): SectionId, roomThe, ListParams, CatalogView, AGENT_INDEX_PAGE, CatalogFile, docsBySeries, jsonCatalog (+44 more)
-
-### Community 221 - "Catalog quality checks"
-Cohesion: 0.40
-Nodes (3): Catalog quality checks, Reuse in admin and import, What Gensoft must supply
-
-### Community 222 - "Предаване — край на сесията, Фаза 0 (2026-12-03)"
-Cohesion: 0.33
-Nodes (5): Какво има, Капани, Предаване — край на сесията, Фаза 0 (2026-12-03), Следващо (Фаза 1, след одобрение), Състояние
-
-### Community 223 - "sharp"
 Cohesion: 0.07
-Nodes (22): sharp@^0.35.6, sharp, findSwatch(), Job, jobs, main(), OUT, ROOT (+14 more)
+Nodes (54): COLS(), COUNT, Kind, KIND, ROOTS, spaced(), spread(), WANT (+46 more)
 
-### Community 224 - "retail-content.ts"
-Cohesion: 0.15
-Nodes (9): Brand, BrandGroup, allowed, cleanUrl(), legacy, cheerio@^1.2.0, domhandler@^6.0.1, cheerio (+1 more)
+### Community 221 - "check-agent-api.ts"
+Cohesion: 0.22
+Nodes (11): NewInquiry, call(), enc, main(), check(), expectError(), statusPath(), pull (+3 more)
+
+### Community 222 - "visit.ts"
+Cohesion: 0.31
+Nodes (8): visitInfo(), VISIT_NOTE_IDS, VisitNoteId, emptyVisit(), normalizeVisit(), ShownVisit, visitHasContent(), visitShown()
+
+### Community 223 - "probe-seg.mjs"
+Cohesion: 0.17
+Nodes (9): ADE, DUMP, MEAN, MODEL, photos, SIDE, STD, sums (+1 more)
+
+### Community 224 - "snapshot-public.mjs"
+Cohesion: 0.43
+Nodes (6): base, fixed, get(), main(), normalize(), safe()
 
 ### Community 225 - "related.ts"
 Cohesion: 0.30
 Nodes (12): toneOf(), accessoriesOf(), collectionMatesOf(), Related, relatedFile(), relatedIn(), RelatedRecord, relatedRecord() (+4 more)
 
-### Community 226 - "check-inquiries.ts"
-Cohesion: 0.23
-Nodes (10): findPriceMention(), PRICE_PATTERNS, allow, check(), checkMail(), main(), records(), results (+2 more)
+### Community 226 - "2. Inquiry schema (implemented)"
+Cohesion: 0.50
+Nodes (4): 2.1 Sources (the entry points that exist on the site), 2.2 Items, 2.3 Visualizer block, 2. Inquiry schema (implemented)
 
-### Community 227 - "pageMetadata"
-Cohesion: 0.13
-Nodes (17): generateMetadata(), generateMetadata(), generateMetadata(), Page(), generateMetadata(), Page(), generateMetadata(), generateMetadata() (+9 more)
+### Community 227 - "next"
+Cohesion: 0.09
+Nodes (24): generateMetadata(), generateMetadata(), Page(), generateMetadata(), generateMetadata(), Page(), generateMetadata(), generateMetadata() (+16 more)
 
-### Community 228 - "site-fields.ts"
-Cohesion: 0.16
-Nodes (21): buildRow(), add(), catalogIndexItems(), legacyItemIdOf(), activePromotions(), applyFields(), applySiteData(), applyVariant() (+13 more)
-
-### Community 230 - "Фаза 2 — данните"
-Cohesion: 0.29
-Nodes (6): Готово, когато, Извън обхвата, Обхват, Решения (DECISIONS.md, Фаза 2), Фаза 2 — данните, Цел
+### Community 228 - "serii/[slug]/page.tsx"
+Cohesion: 0.08
+Nodes (40): one(), Search, SeriesEditorPage(), ImagesTab(), SeoTab(), sourceFact(), variantLabel(), VariantsTab() (+32 more)
 
 ### Community 231 - "PERFORMANCE.md"
 Cohesion: 0.22
 Nodes (8): Артефакти, Какво е променено, Какво натоварваше страниците, На телефон без поява с движение (8 декември 2026, решение на собственика), Подът и началната още са под 95: главната останала причина, Проверки след тази промяна, Скорост преди и след, Числа
-
-### Community 232 - "actions.test.ts"
-Cohesion: 0.24
-Nodes (7): file, jar, store, emptyData(), fixtureData(), staff, tempStoreFile()
 
 ### Community 233 - "rooms2/fetch-assets.mjs"
 Cohesion: 0.38
@@ -999,14 +983,6 @@ Nodes (6): dl(), get(), [kind, ...ids], sleep(), UA, USED
 ### Community 234 - "Продуктовите страници: измерване и поправки (7–8 декември 2026)"
 Cohesion: 0.18
 Nodes (11): Как е мерено, Какво е променено, Какво не е поправено и защо, Опитано и върнато, Преди (7 декември, непроменен код), Преди и след едно до друго, с редуване (8 декември, по-бавен ден на машината), Причините, с доказателства, Проверки след промените (+3 more)
-
-### Community 235 - "blog/[slug]/page.tsx"
-Cohesion: 0.23
-Nodes (13): BlogPage(), date(), revalidate, topic(), ArticlePage(), date(), generateMetadata(), generateStaticParams() (+5 more)
-
-### Community 236 - "Comments"
-Cohesion: 0.40
-Nodes (4): hintFitsName(), words(), Comments, series-grouping
 
 ### Community 237 - "CODEX_NOTES.md"
 Cohesion: 0.20
@@ -1017,8 +993,8 @@ Cohesion: 0.29
 Nodes (7): 2026-12-10 — Картата с характеристики (клон `codex/spec-card`): A/B измерване, Защо числата са по-високи, без промяна в кода, Как е мерено, Какво държи началната на 96, а не на 99, Пак измерено на спокойна машина (9 декември 2026), Проверки, Числа
 
 ### Community 239 - "product-type.ts"
-Cohesion: 0.23
-Nodes (9): productTypes, clean(), deriveProductType(), labelOf(), looksLikeType(), namesOf(), positionIn(), table (+1 more)
+Cohesion: 0.22
+Nodes (10): href(), getSection(), clean(), deriveProductType(), labelOf(), looksLikeType(), namesOf(), positionIn() (+2 more)
 
 ### Community 240 - "Палитра за М2 Флорингс"
 Cohesion: 0.50
@@ -1028,53 +1004,37 @@ Nodes (4): Минерален графит, Палитра за М2 Флорин
 Cohesion: 0.25
 Nodes (8): 4.1. Вътрешен договор, който конекторът трябва да изпълни, 4.2. Кой притежава кои полета, 4.3. Съпоставяне по код и пренасочвания, 4.4. Нови, променени, спрени, скок в цената, 4.5. Когато Gensoft не отговаря, 4.6. Първото истинско зареждане, 4.7. Какво трябва да се разбере от страната на Gensoft, 4. Синхрон с Gensoft
 
-### Community 244 - "dev.ts"
-Cohesion: 0.22
-Nodes (4): createDevAuth(), DEV_COOKIE, SignInInput, SignInResult
-
 ### Community 246 - "M2 Python reference signer"
-Cohesion: 0.25
+Cohesion: 0.20
 Nodes (6): Behind Cloudflare Access, Catalog index example, Example: list inquiries and update one status, Example: push the agent status, M2 Python reference signer, Refusals and the staging site
-
-### Community 247 - "План: решенията на собственика от 10 декември 2026"
-Cohesion: 0.25
-Nodes (7): 1. Решенията (кратко), 2. Решенията срещу кода и данните, 4. Как се променят по-старите планове, 5. Въпроси към собственика (8), Въпросите, както бяха зададени, Отговори на собственика (2026-12-10, `DECISIONS.md` № 50–57), План: решенията на собственика от 10 декември 2026
 
 ### Community 248 - "3. Архитектура"
 Cohesion: 0.29
 Nodes (7): 3.1. База и схема, 3.2. Вход и права, 3.3. Файлове, 3.5. Фонови задачи, 3.6. Имейли, 3.7. Агенти, 3. Архитектура
 
-### Community 249 - "CatalogSiteRepository"
-Cohesion: 0.11
-Nodes (12): 2.1. Какво пише във файлове днес, BrandRestriction, PromotionRecord, TryStop, draftSeries(), TryRow, LocalData, CatalogSiteRepository (+4 more)
-
 ### Community 250 - "pickSamples"
 Cohesion: 0.29
 Nodes (7): diversify(), htmlToText(), catHref(), pickSamples(), sampleScore(), sectionOf(), sectionOfItem()
 
-### Community 251 - "pathOf"
-Cohesion: 0.53
-Nodes (6): collectTileImages(), crawlCategory(), addItems(), parseNav(), walk(), pathOf()
-
 ## Knowledge Gaps
 - **9 isolated node(s):** `Bulgarian UI, normal case, tabular digits`, `graphify knowledge graph usage rules`, `Feature spec (.scratch/<feature-slug>/spec.md)`, `In-browser floor segmentation (ONNX Runtime, public/visualizer/models)`, `Demo records (data/products.demo.json, categories.demo.json, isDemo)` (+4 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2005 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2061 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **65 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `admin-content.ts` to `rows.ts`, `mail.test.ts`, `status.test.ts`, `Editors.tsx`, `package.json`, `SeriesView.tsx`, `worker.ts`, `catalog/actions.ts`, `lib/content/seo.ts`, `[obekt]/page.tsx`, `HouseBlock.tsx`, `content/actions.ts`, `query.ts`, `RoomStudio.tsx`, `Дребно (козметично, препоръчително или за следваща фаза)`, `InquiryFields.tsx`, `auth/index.ts`, `zhurnal/page.tsx`, `Footer.tsx`, `dependencies`, `permissions.ts`, `site.ts`, `pomoshtnik/page.tsx`, `CategoryTree`, `serii/[slug]/page.tsx`, `pageMetadata`, `blog/[slug]/page.tsx`, `site-inquiries.test.ts`, `ArrowIcon`, `HeartButton.tsx`, `pretsizen-pod/page.tsx`, `dev.ts`, `tarsene/page.tsx`, `agent-index-http.test.ts`, `Front.tsx`, `pregled-sadarzhanie/page.tsx`, `tarsene/page.tsx`?**
-  _High betweenness centrality (0.081) - this node is a cross-community bridge._
+- **Why does `vitest` connect `vitest` to `signing.ts`, `redirect-table.ts`, `tones.ts`, `rows.ts`, `decide-review.ts`, `mail.test.ts`, `placement.ts`, `status.test.ts`, `ref_node_fs`, `package.json`, `agent-http.ts`, `quality.ts`, `state.ts`, `SeriesView.tsx`, `worker.ts`, `build-catalog.ts`, `engine.ts`, `defaults.ts`, `lib/content/seo.ts`, `inquiries/validate.ts`, `vitest`, `query.ts`, `inquiries/customer-copy.ts`, `RoomStudio.tsx`, `access.ts`, `group.ts`, `spec-card.ts`, `RoomId`, `permissions.ts`, `inquiries/store.ts`, `catalog.test.ts`, `product-type.ts`, `inquiries/runtime.ts`, `catalog/segments.ts`, `plank-layout.ts`, `lib/catalog/types.ts`, `zapitvania/[id]/page.tsx`, `visit.ts`, `own-photo.ts`, `enrich.ts`, `hours.ts`, `product-type.ts`, `agent/zapitvania/page.tsx`, `slugify`, `agent-index-http.test.ts`, `inquiry.test.ts`, `studio-own.ts`, `tarsene/page.tsx`?**
+  _High betweenness centrality (0.087) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Series` (e.g. with `2. Разминавания със спецификацията и какво предлагам` and `3.4. Как публичният сайт чете, без да става бавен`) actually correct?**
   _`Series` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Bulgarian UI, normal case, tabular digits`, `graphify knowledge graph usage rules`, `Feature spec (.scratch/<feature-slug>/spec.md)` to the rest of the system?**
   _9 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `M2 Florings new website (Next.js App Router, TypeScript, Tailwind 3)` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
-- **Why does `vitest` connect `signing.ts` to `redirect-table.ts`, `tones.ts`, `review.ts`, `mail.test.ts`, `placement.ts`, `status.test.ts`, `ref_node_fs`, `package.json`, `agent-http.ts`, `quality.ts`, `state.ts`, `SeriesView.tsx`, `worker.ts`, `access.test.ts`, `check-category-tree.ts`, `parse.ts`, `content/index.ts`, `lib/content/seo.ts`, `vitest`, `query.ts`, `inquiries/customer-copy.ts`, `RoomStudio.tsx`, `group.ts`, `RoomId`, `permissions.ts`, `inquiries/store.ts`, `site.ts`, `catalog.test.ts`, `product-type.ts`, `inquiries/validate.ts`, `catalog/segments.ts`, `plank-layout.ts`, `lib/catalog/types.ts`, `site-inquiries.test.ts`, `own-photo.ts`, `actions.test.ts`, `lib/catalog/types.ts`, `images.ts`, `product-type.ts`, `site-inquiries.test.ts`, `slugify`, `agent-index-http.test.ts`, `studio-own.ts`?**
-  _High betweenness centrality (0.062) - this node is a cross-community bridge._
+- **Why does `next` connect `next` to `redirect-table.ts`, `rows.ts`, `mail.test.ts`, `status.test.ts`, `Editors.tsx`, `package.json`, `state.ts`, `SeriesView.tsx`, `catalog/view.ts`, `DoorConfigurator.tsx`, `HouseBlock.tsx`, `content/actions.ts`, `studio-catalog.ts`, `query.ts`, `RoomStudio.tsx`, `Дребно (козметично, препоръчително или за следваща фаза)`, `admin/guard.ts`, `access.ts`, `dependencies`, `permissions.ts`, `(panel)/page.tsx`, `app/layout.tsx`, `pomoshtnik/page.tsx`, `CategoryTree`, `zapitvania/[id]/page.tsx`, `catalog/actions.ts`, `serii/[slug]/page.tsx`, `agent/zapitvania/page.tsx`, `content/index.ts`, `konfigurator-vrati/pechat/page.tsx`, `Header`, `Front.tsx`, `admin-content.ts`, `tarsene/page.tsx`?**
+  _High betweenness centrality (0.060) - this node is a cross-community bridge._
 - **Are the 24 inferred relationships involving `ortWasmThreaded()` (e.g. with `ab()` and `bb()`) actually correct?**
   _`ortWasmThreaded()` has 24 INFERRED edges - model-reasoned connections that need verification._
 - **Should `signing.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.061683599419448475 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0700354609929078 - nodes in this community are weakly interconnected._

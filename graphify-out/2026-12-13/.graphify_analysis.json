@@ -1,0 +1,208 @@
+{
+  "communities": {
+    "0": [
+      "claude_catalog_access_rule",
+      "integrations_catalogsource_contract",
+      "integrations_composite_source",
+      "integrations_demo_records",
+      "integrations_gensoft_source",
+      "integrations_getcatalog_registry",
+      "integrations_json_source"
+    ],
+    "1": [
+      "claude_design_log_rule",
+      "docs_agents_domain_adr",
+      "docs_agents_domain_domain_docs",
+      "docs_agents_domain_domain_modeling_skill",
+      "docs_agents_domain_flag_adr_conflicts",
+      "docs_agents_domain_glossary",
+      "docs_agents_domain_glossary_map"
+    ],
+    "2": [
+      "claude_phased_work_rule",
+      "docs_agents_issue_tracker_claim_resolve",
+      "docs_agents_issue_tracker_feature_spec",
+      "docs_agents_issue_tracker_issue_file",
+      "docs_agents_issue_tracker_local_markdown_tracker",
+      "docs_agents_issue_tracker_map",
+      "docs_agents_issue_tracker_wayfinding"
+    ],
+    "3": [
+      "integrations_old_site_images",
+      "integrations_price_on_request",
+      "integrations_product_model_rules",
+      "integrations_redirect_schema",
+      "integrations_scrape_cache",
+      "integrations_scrape_script",
+      "integrations_slug_transliteration"
+    ],
+    "4": [
+      "claude_bulgarian_ui_style",
+      "claude_design_tokens_rule",
+      "claude_graphify_rules",
+      "claude_m2_florings_site",
+      "claude_section_config_rule",
+      "claude_section_themes"
+    ],
+    "5": [
+      "integrations_browser_segmentation",
+      "integrations_isvisualizerready",
+      "integrations_onlyvisualizer_query",
+      "integrations_product_visualizer_fields",
+      "integrations_room_visualizer",
+      "integrations_server_segmentation"
+    ],
+    "6": [
+      "claude_action_priority",
+      "claude_deferred_scope",
+      "claude_no_online_sales_rule",
+      "integrations_ai_agent",
+      "integrations_future_integrations"
+    ],
+    "7": [
+      "docs_agents_issue_tracker_blocking",
+      "docs_agents_issue_tracker_frontier"
+    ]
+  },
+  "cohesion": {
+    "0": 0.5238095238095238,
+    "1": 0.38095238095238093,
+    "2": 0.3333333333333333,
+    "3": 0.3333333333333333,
+    "4": 0.4666666666666667,
+    "5": 0.3333333333333333,
+    "6": 0.4,
+    "7": 1.0
+  },
+  "gods": [
+    {
+      "id": "claude_m2_florings_site",
+      "label": "M2 Florings new website (Next.js App Router, TypeScript, Tailwind 3)",
+      "degree": 12
+    },
+    {
+      "id": "integrations_catalogsource_contract",
+      "label": "CatalogSource interface contract (lib/catalog/types.ts)",
+      "degree": 8
+    },
+    {
+      "id": "integrations_json_source",
+      "label": "json-source (data/categories.json, data/products.json)",
+      "degree": 6
+    },
+    {
+      "id": "integrations_product_model_rules",
+      "label": "Product/Category model rules (price null, oldPrice, sectionId, slug, sourceUrl, attributes)",
+      "degree": 6
+    },
+    {
+      "id": "integrations_gensoft_source",
+      "label": "gensoft-source (createGensoftSource, future)",
+      "degree": 5
+    },
+    {
+      "id": "integrations_scrape_script",
+      "label": "Old-site scraper scripts/scrape.ts (Phase 1)",
+      "degree": 5
+    },
+    {
+      "id": "integrations_future_integrations",
+      "label": "Future integrations (Gensoft, admin panel, AI agent, inquiry backend lib/inquiry/)",
+      "degree": 4
+    },
+    {
+      "id": "docs_agents_domain_domain_docs",
+      "label": "Domain Docs consumption guide",
+      "degree": 4
+    },
+    {
+      "id": "docs_agents_domain_adr",
+      "label": "Architecture Decision Records (docs/adr/)",
+      "degree": 4
+    },
+    {
+      "id": "docs_agents_issue_tracker_local_markdown_tracker",
+      "label": "Local Markdown issue tracker (.scratch/)",
+      "degree": 4
+    }
+  ],
+  "surprises": [
+    {
+      "source": "Rule: every design decision recorded in DESIGN.md",
+      "target": "Architecture Decision Records (docs/adr/)",
+      "source_files": [
+        "CLAUDE.md",
+        "docs/agents/domain.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "semantically_similar_to",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; semantically similar concepts with no structural link"
+    },
+    {
+      "source": "M2 Florings new website (Next.js App Router, TypeScript, Tailwind 3)",
+      "target": "Domain Docs consumption guide",
+      "source_files": [
+        "CLAUDE.md",
+        "docs/agents/domain.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "M2 Florings new website (Next.js App Router, TypeScript, Tailwind 3)",
+      "target": "Local Markdown issue tracker (.scratch/)",
+      "source_files": [
+        "CLAUDE.md",
+        "docs/agents/issue-tracker.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "Rule: phased work with Playwright screenshots and approval gate",
+      "target": "Claim / Resolve ticket lifecycle",
+      "source_files": [
+        "CLAUDE.md",
+        "docs/agents/issue-tracker.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "conceptually_related_to",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories"
+    },
+    {
+      "source": "Product/Category model rules (price null, oldPrice, sectionId, slug, sourceUrl, attributes)",
+      "target": "Rule: site does not sell online",
+      "source_files": [
+        "INTEGRATIONS.md",
+        "CLAUDE.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "rationale_for",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `M2 Florings new website (Next.js App Router, TypeScript, Tailwind 3)` connect `Community 4` to `Community 0`, `Community 1`, `Community 2`, `Community 6`?",
+      "why": "High betweenness centrality (0.556) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `Bulgarian UI, normal case, tabular digits`, `graphify knowledge graph usage rules`, `Demo records (data/products.demo.json, categories.demo.json, isDemo)` to the rest of the system?",
+      "why": "9 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `Product/Category model rules (price null, oldPrice, sectionId, slug, sourceUrl, attributes)` connect `Community 3` to `Community 0`, `Community 4`, `Community 5`, `Community 6`?",
+      "why": "High betweenness centrality (0.233) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `CatalogSource interface contract (lib/catalog/types.ts)` connect `Community 0` to `Community 3`, `Community 6`?",
+      "why": "High betweenness centrality (0.191) - this node is a cross-community bridge."
+    }
+  ]
+}
