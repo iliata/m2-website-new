@@ -13,6 +13,7 @@ export type Permission =
   | "catalog.read"
   | "catalog.edit"
   | "promotions.manage"
+  | "doors.manage"
   | "visualizer.stop"
   | "visualizer.brand"
   | "content.read"
@@ -36,6 +37,8 @@ const matrix: Record<Permission, readonly Role[]> = {
   "catalog.edit": ["owner", "editor"],
   // промоциите: само собственикът; редакторът и продажбите четат (§7)
   "promotions.manage": ["owner"],
+  // данните на конфигуратора на врати (ценова листа и съвместимост): качва и публикува само собственикът
+  "doors.manage": ["owner"],
   // визуализаторът: редакторът спира и връща пробването; ограничението на марка се маха само от собственика (§5)
   "visualizer.stop": ["owner", "editor"],
   "visualizer.brand": ["owner"],
@@ -109,6 +112,8 @@ export const nav: NavSection[] = [
         about: "Дървото по Подове, Стени, Врати, Баня, Навън: име, адрес, характеристики за филтрите, подредба." },
       { id: "tseni", label: "Цени и промоции", href: "/admin/katalog/tseni", roles: all, built: true, stage: "етап 3",
         about: "Базовата цена идва от Gensoft и е само за четене. Промоционална цена с начало и край." },
+      { id: "vrati", label: "Конфигуратор на врати", href: "/admin/katalog/vrati", roles: ["owner"], built: true, stage: "врати D3",
+        about: "Данните на конфигуратора: колекции, опции, съвместимост и ценова листа. Качване от таблици, преглед какво липсва и публикуване." },
       { id: "kachestvo", label: "Качество", href: "/admin/katalog/kachestvo", roles: all, built: true, stage: "етап 3",
         about: "Продуктите без цена, снимка, етикет или характеристики. „Поправи следващия“ отваря нужното поле." },
       { id: "sinhron", label: "Синхрон с Gensoft", href: "/admin/katalog/sinhron", roles: all, built: false, stage: "етап 3 и 5",

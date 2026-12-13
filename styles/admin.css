@@ -2039,3 +2039,23 @@ a.ad-stat:hover {
 .ad-room + .ad-room {
   margin-top: var(--m2-ad-gap);
 }
+
+/* ── Каталог → Конфигуратор на врати: бутоните под отчета и списъкът с грешки от качването ── */
+.ad-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--m2-ad-gap);
+  margin-top: var(--m2-ad-gap);
+  padding: 0;
+  list-style: none;
+}
+.ad-errors {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 1.2em;
+  list-style: disc;
+  font-size: var(--m2-ad-text-sm);
+  overflow-wrap: anywhere;
+}

@@ -19,7 +19,14 @@ function checked(raw: unknown, from: string): DoorDataset {
 }
 
 export async function loadDoorDataset(): Promise<DoorDataset> {
-  const file = process.env.NODE_ENV === "production" ? "" : (process.env.M2_DOOR_DATA_FILE ?? "");
+  const local = process.env.NODE_ENV !== "production";
+  const file = local ? (process.env.M2_DOOR_DATA_FILE ?? "") : "";
+  // местен режим на панела: публикуваното през „Каталог → Врати“ има предимство пред вградения набор
+  if (local && !file) {
+    const { readPublishedDoorData } = await import("./admin-store");
+    const published = await readPublishedDoorData();
+    if (published) return published.dataset;
+  }
   if (cached?.key === file) return cached.dataset;
   let dataset: DoorDataset;
   if (file) {
