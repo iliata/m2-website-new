@@ -44,9 +44,12 @@ export function describe(ds: DoorDataset, state: DoorState): SummaryLine[] {
   push("colour", two ? doorSummaryText.colourOutside : undefined);
   push("colour2");
   push("width");
+  push("passiveModel");
+  push("passiveWidth");
   push("height");
   const side = state.values.side;
-  if (side === "left" || side === "right") push("side", undefined, doorSideText[side].summary);
+  // пояснението с пантите важи само за отваряема врата; плъзгащата няма панти
+  if ((side === "left" || side === "right") && !isSliding(state)) push("side", undefined, doorSideText[side].summary);
   else push("side");
   push("rebate");
 

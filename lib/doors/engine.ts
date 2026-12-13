@@ -17,7 +17,11 @@ export const emptyState = (): DoorState => ({ values: {}, extras: [], wallMm: nu
 /** Опциите на параметъра. Вторият цвят ползва списъка на първия, ако данните не дават отделен. */
 export const optionsOf = (ds: DoorDataset, param: ParamId): DoorOption[] => {
   const own = ds.params[param] ?? [];
-  return param === "colour2" && own.length === 0 ? (ds.params.colour ?? []) : own;
+  if (own.length) return own;
+  // второто крило избира от същите модели и ширини, ако данните не дават отделен списък
+  const from: Partial<Record<ParamId, ParamId>> = { colour2: "colour", passiveModel: "model", passiveWidth: "width" };
+  const source = from[param];
+  return source ? (ds.params[source] ?? []) : own;
 };
 export const optionOf = (ds: DoorDataset, param: ParamId, id: string | undefined): DoorOption | undefined => (id ? optionsOf(ds, param).find((o) => o.id === id) : undefined);
 
@@ -31,7 +35,11 @@ const SWING_ONLY: readonly ParamId[] = ["rebate", "frameType", "wallRange", "fra
  * Параметрите, които клиентът избира сам в основните стъпки. Останалите се попълват по подразбиране и се
  * сменят от „Още настройки“.
  */
-export const BASIC_PARAMS: readonly ParamId[] = ["model", "colour", "colour2", "width", "side", "rebate", "lockFunction", "handleModel", "handleColour", "slidingSystem"];
+export const BASIC_PARAMS: readonly ParamId[] = ["model", "colour", "colour2", "width", "passiveModel", "passiveWidth", "side", "rebate", "lockFunction", "handleModel", "handleColour", "slidingSystem"];
+
+/** Параметрите на второто крило: важат само за двукрила врата */
+const DOUBLE_ONLY: readonly ParamId[] = ["passiveModel", "passiveWidth"];
+export const isDouble = (state: DoorState): boolean => state.values.leafCount === "double";
 
 type Seen = Set<CondParam>;
 
@@ -48,6 +56,7 @@ export function applies(ds: DoorDataset, state: DoorState, param: ParamId, seen:
   const sliding = isSliding(state);
   if (SWING_ONLY.includes(param) && sliding) return false;
   if (param === "slidingSystem" && !sliding) return false;
+  if (DOUBLE_ONLY.includes(param) && !isDouble(state)) return false;
   if (param === "colour2" && state.values.colourMode !== "two") return false;
   if (param === "handleColour") {
     const handle = optionOf(ds, "handleModel", state.values.handleModel);
@@ -99,6 +108,11 @@ export function isCovered(ds: DoorDataset, state: DoorState, param: ParamId): bo
 function disabledReason(ds: DoorDataset, state: DoorState, param: ParamId, option: DoorOption): string | undefined {
   if (param === "lock" && option.fn && state.values.lockFunction && option.fn !== state.values.lockFunction) return doorReasons.lockFunction;
   if (param === "colour2" && option.id === state.values.colour) return doorReasons.sameColour;
+  if (param === "passiveModel") {
+    // двете крила са от една колекция: производителят избира колекцията веднъж за цялата врата
+    const group = optionOf(ds, "model", state.values.model)?.group;
+    if (group && option.group !== group) return doorReasons.passiveCollection;
+  }
   if (param === "model") {
     // моделът носи колекцията си; модел без колекция в данните не може да се поръча
     if (option.group && !ds.collections.some((c) => c.id === option.group)) return doorReasons.gone;

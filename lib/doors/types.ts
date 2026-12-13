@@ -25,6 +25,8 @@ export const paramIds = [
   "colour", // цветът; при два цвята е външният (Parameter_Color)
   "colour2", // вътрешният цвят при два цвята (Parameter_Color2)
   "width", // ширина на крилото (Parameter_DoorWidth)
+  "passiveModel", // двукрила врата: моделът на второто (пасивното) крило; от същата колекция
+  "passiveWidth", // двукрила врата: ширината на второто крило
   "height", // стандартна / скъсена (Parameter_DoorNorm, DoorNormElongation)
   "side", // лява / дясна (Parameter_DoorDirection)
   "rebate", // с фалц / без фалц (Parameter_DoorType)
@@ -143,7 +145,7 @@ export interface Applies {
   when: Cond[];
 }
 
-export const priceLineIds = ["leaf", "frame", "sliding", "handle"] as const;
+export const priceLineIds = ["leaf", "passive", "frame", "sliding", "handle"] as const;
 export type PriceLineId = (typeof priceLineIds)[number];
 
 /**
@@ -170,7 +172,7 @@ export interface DoorPricing {
   vatRate: number;
   provisional: boolean;
   /** кои параметри влияят на цената на всеки ред. За избрана опция без ред в листата цената е „при запитване“ */
-  priced: Record<PriceLineId, ParamId[]>;
+  priced: Partial<Record<PriceLineId, ParamId[]>>;
 }
 
 export interface DoorDataset {
@@ -206,5 +208,5 @@ export interface DoorState {
   touched: ParamId[];
 }
 
-export const MAX_QTY = 50;
+export const MAX_QTY = 20;
 export const WALL_MM = { min: 40, max: 600 } as const;

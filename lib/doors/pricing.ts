@@ -9,7 +9,7 @@
  */
 import { doorPriceText } from "@/content/door-configurator";
 import { BASIC_PARAMS, applies, holds, isSliding, optionOf, optionsOf, valuesOf } from "./engine";
-import { multiParams, type DoorDataset, type DoorPricing, type DoorState, type ParamId, type PriceLineId, type PriceRow } from "./types";
+import { multiParams, priceLineIds, type DoorDataset, type DoorPricing, type DoorState, type ParamId, type PriceLineId, type PriceRow } from "./types";
 
 /** Дребната цена с ДДС в стотинки за листова цена без ДДС */
 export function retailCents(list: number, pricing: Pick<DoorPricing, "coefficient" | "vatRate">): number {
@@ -55,6 +55,7 @@ const hasLine = (ds: DoorDataset, state: DoorState, line: PriceLineId): boolean 
   if (!state.values.model) return false;
   const sliding = isSliding(state);
   if (line === "leaf") return true;
+  if (line === "passive") return state.values.leafCount === "double" && !!state.values.passiveModel;
   if (line === "frame") return !sliding && !!state.values.frameType;
   if (line === "sliding") return sliding && !!state.values.slidingSystem;
   const handle = optionOf(ds, "handleModel", state.values.handleModel);
@@ -64,6 +65,7 @@ const hasLine = (ds: DoorDataset, state: DoorState, line: PriceLineId): boolean 
 function lineLabel(ds: DoorDataset, state: DoorState, line: PriceLineId): string {
   const name = (param: ParamId) => optionOf(ds, param, state.values[param])?.label ?? "";
   if (line === "leaf") return `${doorPriceText.line.leaf} ${name("model")}`.trim();
+  if (line === "passive") return `${doorPriceText.line.passive} ${name("passiveModel")}`.trim();
   if (line === "frame") return `${doorPriceText.line.frame}: ${name("frameType")}`;
   if (line === "sliding") return `${doorPriceText.line.sliding}: ${name("slidingSystem")}`;
   return `${doorPriceText.line.handle} ${name("handleModel")}`.trim();
@@ -99,7 +101,7 @@ function linesOf(ds: DoorDataset, state: DoorState, line: PriceLineId): PriceLin
 /** Редовете на цената и сборът. `showPrices: false` → сайтът не показва цени в конфигуратора. */
 export function priceSummary(ds: DoorDataset, state: DoorState, showPrices = true): PriceSummary {
   if (!showPrices || ds.prices.length === 0) return { mode: "hidden" };
-  const lines = (["leaf", "frame", "sliding", "handle"] as const).filter((line) => hasLine(ds, state, line)).flatMap((line) => linesOf(ds, state, line));
+  const lines = priceLineIds.filter((line) => hasLine(ds, state, line)).flatMap((line) => linesOf(ds, state, line));
   const hasUnknown = lines.some((l) => l.cents === null);
   const perDoorCents = lines.length && !hasUnknown ? lines.reduce((sum, l) => sum + (l.cents ?? 0), 0) : null;
   return { mode: "priced", lines, perDoorCents, totalCents: perDoorCents === null ? null : perDoorCents * state.qty, qty: state.qty, hasUnknown, provisional: ds.pricing.provisional };

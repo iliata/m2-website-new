@@ -15,6 +15,8 @@ const KEYS: readonly [ParamId, string][] = [
   ["colour", "c"],
   ["colour2", "c2"],
   ["width", "w"],
+  ["passiveModel", "pm"],
+  ["passiveWidth", "pw"],
   ["height", "h"],
   ["side", "s"],
   ["rebate", "r"],

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import demoJson from "@/data/door-configurator/demo.json";
 import { doorPriceText, doorUnconfirmed } from "@/content/door-configurator";
 import { validateDataset } from "./dataset";
-import { applies, availability, choose, conflicts, initialState, isComplete, missing, setQty, setWall, unconfirmed } from "./engine";
+import { applies, availability, choose, conflicts, initialState, isComplete, missing, optionsOf, setQty, setWall, unconfirmed } from "./engine";
 import { datasetFromSheets, fromCsv, sheetNames, sheetsFromDataset, toCsv, type Sheets } from "./import";
 import { centsText, priceSummary, retailCents, withoutPrices } from "./pricing";
 import { decodeState, encodeState } from "./share";
@@ -134,12 +134,44 @@ describe("съвместимост", () => {
     expect(applies(ds, pick(initialState(ds), [["model", "trend-a3"]]), "application")).toBe(true);
   });
 
+  it("двукрилата врата иска второ крило от същата колекция и го смята на отделен ред", () => {
+    expect(applies(ds, full(), "passiveModel")).toBe(false);
+    const d = choose(ds, full(), "leafCount", "double");
+    expect(missing(ds, d)).toEqual(["passiveModel", "passiveWidth"]);
+    // данните не дават отделен списък: второто крило избира от моделите и ширините на първото
+    expect(optionsOf(ds, "passiveModel")).toBe(optionsOf(ds, "model"));
+    expect(status(d, "passiveModel", "trend-a1")).toMatchObject({ status: "disabled", reason: "Двете крила са от една колекция" });
+    const done = choose(ds, choose(ds, d, "passiveModel", "sofia-a0"), "passiveWidth", "60");
+    expect(isComplete(ds, done)).toBe(true);
+    const lines = describeDoor(ds, done);
+    expect(lines.find((l) => l.key === "passiveModel")?.value).toBe("Sofia A.0");
+    expect(lines.find((l) => l.key === "passiveWidth")?.value).toBe("60 см");
+    const sum = priceSummary(ds, done);
+    if (sum.mode !== "priced") throw new Error("очаквани са цени");
+    const passive = sum.lines.find((l) => l.id === "passive");
+    expect(passive).toMatchObject({ label: "Второ крило Sofia A.0", cents: retailCents(190, ds.pricing) });
+    expect(sum.totalCents).toBe(sum.lines.reduce((a, l) => a + (l.cents ?? 0), 0));
+    // второ крило без ред в листата: няма обща сума
+    const noRow = priceSummary(ds, choose(ds, done, "passiveModel", "sofia-b2"));
+    expect(noRow.mode === "priced" && noRow.totalCents).toBe(null);
+    // връзката пази второто крило
+    expect(decodeState(ds, encodeState(done)).state.values).toMatchObject({ leafCount: "double", passiveModel: "sofia-a0", passiveWidth: "60" });
+  });
+
+  it("касетата следва броя на крилата", () => {
+    const one = choose(ds, full(), "construction", "slide-cassette");
+    expect(status(one, "slidingSystem", "cassette-double")).toMatchObject({ status: "disabled", reason: "Двойната касета е за двукрила врата" });
+    expect(one.values.slidingSystem).toBe("cassette-single");
+    const two = choose(ds, choose(ds, full(), "leafCount", "double"), "construction", "slide-cassette");
+    expect(two.values.slidingSystem).toBe("cassette-double");
+  });
+
   it("плъзгащата врата сменя касата с плъзгаща система и няма фалц", () => {
     const s = choose(ds, full(), "construction", "slide-wall");
     expect(applies(ds, s, "rebate")).toBe(false);
     expect(applies(ds, s, "frameType")).toBe(false);
     expect(applies(ds, s, "slidingSystem")).toBe(true);
-    expect(status(s, "slidingSystem", "cassette-eclisse")!.reason).toBe("Касетата е за плъзгане в стената");
+    expect(status(s, "slidingSystem", "cassette-single")!.reason).toBe("Касетата е за плъзгане в стената");
     expect(missing(ds, s)).toEqual(["slidingSystem"]);
     expect(describeDoor(ds, choose(ds, s, "slidingSystem", "wall-classic")).map((l) => l.key)).not.toContain("wall");
   });

@@ -118,7 +118,7 @@ export function sheetsFromDataset(ds: DoorDataset): Sheets {
       ["coefficient", String(ds.pricing.coefficient)],
       ["vat_rate", String(ds.pricing.vatRate)],
       ["provisional", flag(ds.pricing.provisional)],
-      ...priceLineIds.map((line) => [`priced_${line}`, ds.pricing.priced[line].join(" ")]),
+      ...priceLineIds.map((line) => [`priced_${line}`, (ds.pricing.priced[line] ?? []).join(" ")]),
     ].map(([key, value]) => ({ key, value })),
     collections: ds.collections.map((c) => ({ id: c.id, label: c.label, line: c.line ?? "", hint: c.hint ?? "", catalog_series: c.catalogSeries ?? "", catalog_variant: c.catalogVariantId ?? "" })),
     options: paramIds.flatMap((param) =>

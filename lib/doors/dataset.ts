@@ -11,6 +11,9 @@ const ID = /^[a-z0-9][a-z0-9-]{0,39}$/;
 const SWATCH = /^#[0-9a-f]{6}$/i;
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 const isParam = (v: unknown): v is ParamId => paramIds.some((p) => p === v);
+/** Параметри с общ списък: без свои опции ползват тези на посочения параметър (lib/doors/engine.ts, `optionsOf`) */
+const SHARED_OPTIONS: Partial<Record<ParamId, ParamId>> = { colour2: "colour", passiveModel: "model", passiveWidth: "width" };
+const OPTIONAL_PARAMS: readonly ParamId[] = ["passiveModel", "passiveWidth"];
 
 /** Параметри с id, които кодът познава (чертежите и стъпките са за тях): други стойности са грешка в данните */
 const FIXED: Partial<Record<ParamId, readonly string[]>> = {
@@ -47,7 +50,8 @@ export function validateDataset(raw: unknown): DatasetCheck {
     const ids = new Set<string>();
     optionIds.set(param, ids);
     if (!Array.isArray(list)) {
-      err(`params.${param} липсва (може да е празен списък)`);
+      // параметрите, добавени след версия 1 (второто крило), може да липсват: тогава ползват списъка на първото
+      if (!OPTIONAL_PARAMS.includes(param)) err(`params.${param} липсва (може да е празен списък)`);
       continue;
     }
     for (const o of list) {
@@ -73,7 +77,12 @@ export function validateDataset(raw: unknown): DatasetCheck {
   // вторият цвят може да ползва списъка на първия
   if (!optionIds.get("colour2")!.size) optionIds.set("colour2", optionIds.get("colour")!);
 
-  const knows = (param: unknown, id: string): boolean => (param === "collection" ? collectionIds.has(id) : isParam(param) && !!optionIds.get(param)?.has(id));
+  const idsOf = (param: ParamId): Set<string> | undefined => {
+    const own = optionIds.get(param);
+    const shared = SHARED_OPTIONS[param];
+    return own?.size || !shared ? own : optionIds.get(shared);
+  };
+  const knows = (param: unknown, id: string): boolean => (param === "collection" ? collectionIds.has(id) : isParam(param) && !!idsOf(param)?.has(id));
   const checkWhen = (where: string, when: unknown): Cond[] => {
     if (when === undefined) return [];
     if (!Array.isArray(when)) {
@@ -139,6 +148,8 @@ export function validateDataset(raw: unknown): DatasetCheck {
     const priced = isRecord(pricing.priced) ? pricing.priced : {};
     for (const line of priceLineIds) {
       const ps = priced[line];
+      // ред без запис (напр. второто крило в набор без двукрили врати) значи „нищо не доплаща“
+      if (ps === undefined) continue;
       if (!Array.isArray(ps) || ps.some((p) => !isParam(p))) err(`pricing.priced.${line}: липсва или има непознат параметър`);
     }
   }
@@ -158,5 +169,8 @@ export function validateDataset(raw: unknown): DatasetCheck {
     }
   }
 
-  return errors.length ? { ok: false, errors } : { ok: true, dataset: raw as unknown as DoorDataset };
+  if (errors.length) return { ok: false, errors };
+  // набор от преди второто крило: липсващите му списъци стават празни (ползват тези на първото крило)
+  const dataset = raw as unknown as DoorDataset;
+  return { ok: true, dataset: { ...dataset, params: { ...Object.fromEntries(OPTIONAL_PARAMS.map((p) => [p, []])), ...dataset.params } } };
 }

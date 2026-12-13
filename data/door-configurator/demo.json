@@ -1,1745 +1,1955 @@
 {
- "$comment": "ДЕМО набор за конфигуратора на врати. Имената са от публичните описания на сайта; ВСИЧКИ цени са измислени. Формат: docs/DOOR-CONFIGURATOR.md.",
- "schema": "m2.door-configurator",
- "version": 1,
- "id": "demo-2026-12",
- "updatedAt": "2026-12-12",
- "demo": true,
- "manufacturer": "Barański",
- "collections": [
-  {
-   "id": "sofia",
-   "label": "Sofia",
-   "line": "Optimo",
-   "hint": "Гладки крила за светли, модерни интериори.",
-   "catalogSeries": "vrata-sofia-baranski-optimo",
-   "catalogVariantId": "item-9874"
+  "$comment": "ДЕМО набор за конфигуратора на врати. Имената са от публичните описания на сайта; ВСИЧКИ цени са измислени. Формат: docs/DOOR-CONFIGURATOR.md.",
+  "schema": "m2.door-configurator",
+  "version": 1,
+  "id": "demo-2026-12",
+  "updatedAt": "2026-12-12",
+  "demo": true,
+  "manufacturer": "Barański",
+  "collections": [
+    {
+      "id": "sofia",
+      "label": "Sofia",
+      "line": "Optimo",
+      "hint": "Гладки крила за светли, модерни интериори.",
+      "catalogSeries": "vrata-sofia-baranski-optimo",
+      "catalogVariantId": "item-9874"
+    },
+    {
+      "id": "trend",
+      "label": "Trend",
+      "line": "Optimo",
+      "hint": "Крила с декоративни инкрустации.",
+      "catalogSeries": "vrata-trend-baranski-optimo",
+      "catalogVariantId": "item-9857"
+    },
+    {
+      "id": "vertical",
+      "label": "Vertical",
+      "line": "Optimo",
+      "hint": "Крила с вертикални летви.",
+      "catalogSeries": "vrata-vertical-baranski-optimo",
+      "catalogVariantId": "item-9847"
+    }
+  ],
+  "params": {
+    "leafCount": [
+      {
+        "id": "single",
+        "label": "Еднокрила"
+      },
+      {
+        "id": "double",
+        "label": "Двукрила"
+      }
+    ],
+    "construction": [
+      {
+        "id": "swing",
+        "label": "Отваряема, на панти"
+      },
+      {
+        "id": "slide-wall",
+        "label": "Плъзгаща по стената"
+      },
+      {
+        "id": "slide-cassette",
+        "label": "Плъзгаща в стената",
+        "hint": "влиза в касета в стената",
+        "group": "cassette"
+      }
+    ],
+    "model": [
+      {
+        "id": "sofia-a0",
+        "label": "Sofia A.0",
+        "hint": "гладко крило",
+        "group": "sofia",
+        "sketch": {}
+      },
+      {
+        "id": "sofia-b1",
+        "label": "Sofia B.1",
+        "hint": "тясно вертикално стъкло",
+        "group": "sofia",
+        "sketch": {
+          "glass": [
+            [
+              68,
+              24,
+              12,
+              172
+            ]
+          ]
+        }
+      },
+      {
+        "id": "sofia-b2",
+        "label": "Sofia B.2",
+        "hint": "тясно вертикално стъкло в средата",
+        "group": "sofia",
+        "sketch": {
+          "glass": [
+            [
+              44,
+              24,
+              12,
+              172
+            ]
+          ]
+        }
+      },
+      {
+        "id": "trend-a1",
+        "label": "Trend A.1",
+        "hint": "една хоризонтална инкрустация",
+        "group": "trend",
+        "sketch": {
+          "lines": [
+            [
+              8,
+              110,
+              92,
+              110
+            ]
+          ]
+        }
+      },
+      {
+        "id": "trend-a3",
+        "label": "Trend A.3",
+        "hint": "три хоризонтални инкрустации",
+        "group": "trend",
+        "sketch": {
+          "lines": [
+            [
+              8,
+              70,
+              92,
+              70
+            ],
+            [
+              8,
+              110,
+              92,
+              110
+            ],
+            [
+              8,
+              150,
+              92,
+              150
+            ]
+          ]
+        }
+      },
+      {
+        "id": "trend-b1",
+        "label": "Trend B.1",
+        "hint": "една вертикална инкрустация",
+        "group": "trend",
+        "sketch": {
+          "lines": [
+            [
+              70,
+              8,
+              70,
+              212
+            ]
+          ]
+        }
+      },
+      {
+        "id": "trend-b2",
+        "label": "Trend B.2",
+        "hint": "две вертикални инкрустации",
+        "group": "trend",
+        "sketch": {
+          "lines": [
+            [
+              64,
+              8,
+              64,
+              212
+            ],
+            [
+              76,
+              8,
+              76,
+              212
+            ]
+          ]
+        }
+      },
+      {
+        "id": "vertical-a0",
+        "label": "Vertical A.0",
+        "hint": "вертикални летви",
+        "group": "vertical",
+        "sketch": {
+          "lines": [
+            [
+              14,
+              8,
+              14,
+              212
+            ],
+            [
+              26,
+              8,
+              26,
+              212
+            ],
+            [
+              38,
+              8,
+              38,
+              212
+            ],
+            [
+              50,
+              8,
+              50,
+              212
+            ],
+            [
+              62,
+              8,
+              62,
+              212
+            ],
+            [
+              74,
+              8,
+              74,
+              212
+            ],
+            [
+              86,
+              8,
+              86,
+              212
+            ]
+          ]
+        }
+      },
+      {
+        "id": "vertical-a2",
+        "label": "Vertical A.2",
+        "hint": "вертикални летви с две вложки",
+        "group": "vertical",
+        "sketch": {
+          "lines": [
+            [
+              14,
+              8,
+              14,
+              212
+            ],
+            [
+              26,
+              8,
+              26,
+              212
+            ],
+            [
+              38,
+              8,
+              38,
+              212
+            ],
+            [
+              50,
+              8,
+              50,
+              212
+            ],
+            [
+              62,
+              8,
+              62,
+              212
+            ],
+            [
+              74,
+              8,
+              74,
+              212
+            ],
+            [
+              86,
+              8,
+              86,
+              212
+            ]
+          ],
+          "panels": [
+            [
+              36,
+              8,
+              4,
+              204
+            ],
+            [
+              60,
+              8,
+              4,
+              204
+            ]
+          ]
+        }
+      },
+      {
+        "id": "vertical-a4",
+        "label": "Vertical A.4",
+        "hint": "вертикални летви с четири черни вложки",
+        "group": "vertical",
+        "sketch": {
+          "lines": [
+            [
+              14,
+              8,
+              14,
+              212
+            ],
+            [
+              26,
+              8,
+              26,
+              212
+            ],
+            [
+              38,
+              8,
+              38,
+              212
+            ],
+            [
+              50,
+              8,
+              50,
+              212
+            ],
+            [
+              62,
+              8,
+              62,
+              212
+            ],
+            [
+              74,
+              8,
+              74,
+              212
+            ],
+            [
+              86,
+              8,
+              86,
+              212
+            ]
+          ],
+          "panels": [
+            [
+              24,
+              8,
+              4,
+              204
+            ],
+            [
+              48,
+              8,
+              4,
+              204
+            ],
+            [
+              60,
+              8,
+              4,
+              204
+            ],
+            [
+              84,
+              8,
+              4,
+              204
+            ]
+          ]
+        }
+      }
+    ],
+    "colourMode": [
+      {
+        "id": "one",
+        "label": "Един цвят"
+      },
+      {
+        "id": "two",
+        "label": "Два цвята",
+        "hint": "един отвън, друг отвътре"
+      }
+    ],
+    "colour": [
+      {
+        "id": "01",
+        "label": "01 бял мат",
+        "swatch": "#f1efe9"
+      },
+      {
+        "id": "06",
+        "label": "06 натурален дъб",
+        "swatch": "#c9a26f"
+      },
+      {
+        "id": "07",
+        "label": "07 дъб капучино",
+        "swatch": "#a88b6e"
+      },
+      {
+        "id": "12",
+        "label": "12 черен мат",
+        "swatch": "#2b2927"
+      },
+      {
+        "id": "14",
+        "label": "14 полунощно синьо",
+        "swatch": "#2d3b56"
+      },
+      {
+        "id": "15",
+        "label": "15 светлосиво",
+        "swatch": "#c8c7c3"
+      },
+      {
+        "id": "16",
+        "label": "16 кашмир",
+        "swatch": "#cdbfa8"
+      }
+    ],
+    "colour2": [],
+    "width": [
+      {
+        "id": "60",
+        "label": "60 см",
+        "opening": {
+          "w": 680,
+          "h": 2055
+        }
+      },
+      {
+        "id": "70",
+        "label": "70 см",
+        "opening": {
+          "w": 780,
+          "h": 2055
+        }
+      },
+      {
+        "id": "80",
+        "label": "80 см",
+        "opening": {
+          "w": 880,
+          "h": 2055
+        }
+      },
+      {
+        "id": "90",
+        "label": "90 см",
+        "opening": {
+          "w": 980,
+          "h": 2055
+        }
+      },
+      {
+        "id": "100",
+        "label": "100 см",
+        "opening": {
+          "w": 1080,
+          "h": 2055
+        }
+      }
+    ],
+    "height": [
+      {
+        "id": "standard",
+        "label": "Стандартна"
+      },
+      {
+        "id": "short-2",
+        "label": "Скъсена с 2 см"
+      },
+      {
+        "id": "short-4",
+        "label": "Скъсена с 4 см"
+      },
+      {
+        "id": "short-6",
+        "label": "Скъсена с 6 см"
+      }
+    ],
+    "side": [
+      {
+        "id": "left",
+        "label": "Лява"
+      },
+      {
+        "id": "right",
+        "label": "Дясна"
+      }
+    ],
+    "rebate": [
+      {
+        "id": "rebated",
+        "label": "С фалц"
+      },
+      {
+        "id": "flush",
+        "label": "Без фалц"
+      }
+    ],
+    "glass": [
+      {
+        "id": "clear",
+        "label": "Безцветно"
+      },
+      {
+        "id": "milk",
+        "label": "Млечно"
+      },
+      {
+        "id": "graphite",
+        "label": "Графит димен"
+      },
+      {
+        "id": "black",
+        "label": "Черно"
+      }
+    ],
+    "lockFunction": [
+      {
+        "id": "none",
+        "label": "Без заключване"
+      },
+      {
+        "id": "key",
+        "label": "С ключ"
+      },
+      {
+        "id": "cylinder",
+        "label": "Със секретен патрон"
+      },
+      {
+        "id": "wc",
+        "label": "За баня"
+      }
+    ],
+    "lock": [
+      {
+        "id": "std-none-black",
+        "label": "Стандартна, без заключване, черна",
+        "fn": "none"
+      },
+      {
+        "id": "std-none-chrome",
+        "label": "Стандартна, без заключване, четкан хром",
+        "fn": "none"
+      },
+      {
+        "id": "std-key-black",
+        "label": "Стандартна, с ключ, черна",
+        "fn": "key"
+      },
+      {
+        "id": "std-key-chrome",
+        "label": "Стандартна, с ключ, четкан хром",
+        "fn": "key"
+      },
+      {
+        "id": "std-cyl-black",
+        "label": "Стандартна, със секретен патрон, черна",
+        "fn": "cylinder"
+      },
+      {
+        "id": "std-cyl-chrome",
+        "label": "Стандартна, със секретен патрон, четкан хром",
+        "fn": "cylinder"
+      },
+      {
+        "id": "mag-none-black",
+        "label": "Магнитна, без заключване, черна",
+        "fn": "none"
+      },
+      {
+        "id": "mag-key-black",
+        "label": "Магнитна, с ключ, черна",
+        "fn": "key"
+      },
+      {
+        "id": "mag-cyl-black",
+        "label": "Магнитна, със секретен патрон, черна",
+        "fn": "cylinder"
+      }
+    ],
+    "hinges": [
+      {
+        "id": "std3",
+        "label": "Три регулируеми панти"
+      },
+      {
+        "id": "hidden3d",
+        "label": "Скрити панти с регулиране в три посоки"
+      }
+    ],
+    "ventilation": [
+      {
+        "id": "none",
+        "label": "Без",
+        "isNone": true
+      },
+      {
+        "id": "undercut",
+        "label": "Вентилационен подрез"
+      },
+      {
+        "id": "slot",
+        "label": "Вентилационен процеп"
+      }
+    ],
+    "edge": [
+      {
+        "id": "match",
+        "label": "В цвета на крилото"
+      },
+      {
+        "id": "black",
+        "label": "Черен"
+      }
+    ],
+    "application": [
+      {
+        "id": "gold",
+        "label": "Златисто"
+      },
+      {
+        "id": "copper",
+        "label": "Медно"
+      },
+      {
+        "id": "silver",
+        "label": "Сребристо"
+      },
+      {
+        "id": "black",
+        "label": "Черно"
+      }
+    ],
+    "extras": [
+      {
+        "id": "seal",
+        "label": "Падащ уплътнител",
+        "hint": "за по-добра звукоизолация"
+      },
+      {
+        "id": "stabiliser",
+        "label": "Стоманени стабилизатори на крилото"
+      }
+    ],
+    "frameType": [
+      {
+        "id": "adjustable",
+        "label": "Регулируема",
+        "hint": "нагажда се към дебелината на стената"
+      },
+      {
+        "id": "fixed",
+        "label": "Фиксирана"
+      }
+    ],
+    "wallRange": [
+      {
+        "id": "d",
+        "label": "120–140 мм",
+        "range": {
+          "min": 120,
+          "max": 140
+        }
+      }
+    ],
+    "frameColour": [
+      {
+        "id": "same",
+        "label": "Като крилото"
+      }
+    ],
+    "architrave": [
+      {
+        "id": "std",
+        "label": "Стандартни, 80 мм"
+      },
+      {
+        "id": "delux",
+        "label": "DELUX, с горен перваз 120 мм",
+        "hint": "за по-висок отвор"
+      }
+    ],
+    "slidingSystem": [
+      {
+        "id": "wall-classic",
+        "label": "По стената, класическа"
+      },
+      {
+        "id": "loft",
+        "label": "Loft, с видима релса"
+      },
+      {
+        "id": "cassette-single",
+        "label": "В стената, касета за едно крило",
+        "group": "cassette"
+      },
+      {
+        "id": "cassette-double",
+        "label": "В стената, касета за две крила",
+        "group": "cassette"
+      }
+    ],
+    "handleModel": [
+      {
+        "id": "scala",
+        "label": "Scala"
+      },
+      {
+        "id": "cube",
+        "label": "Cube"
+      },
+      {
+        "id": "lila",
+        "label": "Lila"
+      },
+      {
+        "id": "later",
+        "label": "Ще избера дръжка по-късно",
+        "isNone": true,
+        "hint": "в шоурума или при запитването"
+      }
+    ],
+    "handleColour": [
+      {
+        "id": "nickel-brushed",
+        "label": "Четкан никел мат",
+        "swatch": "#b9b6ae"
+      },
+      {
+        "id": "chrome-brushed",
+        "label": "Четкан хром",
+        "swatch": "#c4c6c8"
+      },
+      {
+        "id": "black",
+        "label": "Черна",
+        "swatch": "#2b2927"
+      }
+    ],
+    "passiveModel": [],
+    "passiveWidth": []
   },
-  {
-   "id": "trend",
-   "label": "Trend",
-   "line": "Optimo",
-   "hint": "Крила с декоративни инкрустации.",
-   "catalogSeries": "vrata-trend-baranski-optimo",
-   "catalogVariantId": "item-9857"
+  "defaults": {
+    "leafCount": "single",
+    "construction": "swing",
+    "colourMode": "one",
+    "height": "standard",
+    "ventilation": "none",
+    "edge": "match",
+    "frameType": "adjustable",
+    "frameColour": "same",
+    "architrave": "std"
   },
-  {
-   "id": "vertical",
-   "label": "Vertical",
-   "line": "Optimo",
-   "hint": "Крила с вертикални летви.",
-   "catalogSeries": "vrata-vertical-baranski-optimo",
-   "catalogVariantId": "item-9847"
-  }
- ],
- "params": {
-  "leafCount": [
-   {
-    "id": "single",
-    "label": "Еднокрила"
-   },
-   {
-    "id": "double",
-    "label": "Двукрила"
-   }
-  ],
-  "construction": [
-   {
-    "id": "swing",
-    "label": "Отваряема, на панти"
-   },
-   {
-    "id": "slide-wall",
-    "label": "Плъзгаща по стената"
-   },
-   {
-    "id": "slide-cassette",
-    "label": "Плъзгаща в стената",
-    "hint": "влиза в касета в стената"
-   }
-  ],
-  "model": [
-   {
-    "id": "sofia-a0",
-    "label": "Sofia A.0",
-    "hint": "гладко крило",
-    "group": "sofia",
-    "sketch": {}
-   },
-   {
-    "id": "sofia-b1",
-    "label": "Sofia B.1",
-    "hint": "тясно вертикално стъкло",
-    "group": "sofia",
-    "sketch": {
-     "glass": [
-      [
-       68,
-       24,
-       12,
-       172
+  "applies": [
+    {
+      "param": "glass",
+      "when": [
+        {
+          "param": "model",
+          "in": [
+            "sofia-b1",
+            "sofia-b2"
+          ]
+        }
       ]
-     ]
-    }
-   },
-   {
-    "id": "sofia-b2",
-    "label": "Sofia B.2",
-    "hint": "тясно вертикално стъкло в средата",
-    "group": "sofia",
-    "sketch": {
-     "glass": [
-      [
-       44,
-       24,
-       12,
-       172
+    },
+    {
+      "param": "application",
+      "when": [
+        {
+          "param": "collection",
+          "in": [
+            "trend"
+          ]
+        }
       ]
-     ]
     }
-   },
-   {
-    "id": "trend-a1",
-    "label": "Trend A.1",
-    "hint": "една хоризонтална инкрустация",
-    "group": "trend",
-    "sketch": {
-     "lines": [
-      [
-       8,
-       110,
-       92,
-       110
+  ],
+  "rules": [
+    {
+      "id": "lock-rebated",
+      "when": [
+        {
+          "param": "rebate",
+          "in": [
+            "rebated"
+          ]
+        }
+      ],
+      "param": "lock",
+      "deny": [
+        "mag-none-black",
+        "mag-key-black",
+        "mag-cyl-black"
+      ],
+      "reason": "Магнитната брава е за врата без фалц"
+    },
+    {
+      "id": "lock-flush",
+      "when": [
+        {
+          "param": "rebate",
+          "in": [
+            "flush"
+          ]
+        }
+      ],
+      "param": "lock",
+      "deny": [
+        "std-none-black",
+        "std-none-chrome",
+        "std-key-black",
+        "std-key-chrome",
+        "std-cyl-black",
+        "std-cyl-chrome"
+      ],
+      "reason": "При врата без фалц бравата е магнитна"
+    },
+    {
+      "id": "hinges-rebated",
+      "when": [
+        {
+          "param": "rebate",
+          "in": [
+            "rebated"
+          ]
+        }
+      ],
+      "param": "hinges",
+      "allow": [
+        "std3"
+      ],
+      "reason": "Скритите панти са за врата без фалц"
+    },
+    {
+      "id": "hinges-flush",
+      "when": [
+        {
+          "param": "rebate",
+          "in": [
+            "flush"
+          ]
+        }
+      ],
+      "param": "hinges",
+      "allow": [
+        "hidden3d"
+      ],
+      "reason": "Вратата без фалц е със скрити панти"
+    },
+    {
+      "id": "slide-wall",
+      "when": [
+        {
+          "param": "construction",
+          "in": [
+            "slide-wall"
+          ]
+        }
+      ],
+      "param": "slidingSystem",
+      "allow": [
+        "wall-classic",
+        "loft"
+      ],
+      "reason": "Касетата е за плъзгане в стената"
+    },
+    {
+      "id": "slide-cassette",
+      "when": [
+        {
+          "param": "construction",
+          "in": [
+            "slide-cassette"
+          ]
+        }
+      ],
+      "param": "slidingSystem",
+      "allow": [
+        "cassette-single",
+        "cassette-double"
+      ],
+      "reason": "Тази система е за плъзгане по стената"
+    },
+    {
+      "id": "cassette-single-leaf",
+      "when": [
+        {
+          "param": "leafCount",
+          "in": [
+            "single"
+          ]
+        }
+      ],
+      "param": "slidingSystem",
+      "deny": [
+        "cassette-double"
+      ],
+      "reason": "Двойната касета е за двукрила врата"
+    },
+    {
+      "id": "cassette-double-leaf",
+      "when": [
+        {
+          "param": "leafCount",
+          "in": [
+            "double"
+          ]
+        }
+      ],
+      "param": "slidingSystem",
+      "deny": [
+        "cassette-single"
+      ],
+      "reason": "За двукрила врата касетата е двойна"
+    }
+  ],
+  "coverage": [
+    {
+      "param": "model"
+    },
+    {
+      "param": "leafCount"
+    },
+    {
+      "param": "construction"
+    },
+    {
+      "param": "colourMode"
+    },
+    {
+      "param": "colour",
+      "options": [
+        "01",
+        "06",
+        "07",
+        "12",
+        "14",
+        "15"
       ]
-     ]
-    }
-   },
-   {
-    "id": "trend-a3",
-    "label": "Trend A.3",
-    "hint": "три хоризонтални инкрустации",
-    "group": "trend",
-    "sketch": {
-     "lines": [
-      [
-       8,
-       70,
-       92,
-       70
-      ],
-      [
-       8,
-       110,
-       92,
-       110
-      ],
-      [
-       8,
-       150,
-       92,
-       150
+    },
+    {
+      "param": "colour2",
+      "options": [
+        "01",
+        "06",
+        "07",
+        "12",
+        "14",
+        "15"
       ]
-     ]
-    }
-   },
-   {
-    "id": "trend-b1",
-    "label": "Trend B.1",
-    "hint": "една вертикална инкрустация",
-    "group": "trend",
-    "sketch": {
-     "lines": [
-      [
-       70,
-       8,
-       70,
-       212
+    },
+    {
+      "param": "width"
+    },
+    {
+      "param": "height"
+    },
+    {
+      "param": "side"
+    },
+    {
+      "param": "rebate"
+    },
+    {
+      "param": "glass"
+    },
+    {
+      "param": "lockFunction",
+      "options": [
+        "none",
+        "key",
+        "cylinder"
       ]
-     ]
-    }
-   },
-   {
-    "id": "trend-b2",
-    "label": "Trend B.2",
-    "hint": "две вертикални инкрустации",
-    "group": "trend",
-    "sketch": {
-     "lines": [
-      [
-       64,
-       8,
-       64,
-       212
-      ],
-      [
-       76,
-       8,
-       76,
-       212
+    },
+    {
+      "param": "lock"
+    },
+    {
+      "param": "hinges"
+    },
+    {
+      "param": "ventilation"
+    },
+    {
+      "param": "edge",
+      "options": [
+        "match"
       ]
-     ]
-    }
-   },
-   {
-    "id": "vertical-a0",
-    "label": "Vertical A.0",
-    "hint": "вертикални летви",
-    "group": "vertical",
-    "sketch": {
-     "lines": [
-      [
-       14,
-       8,
-       14,
-       212
-      ],
-      [
-       26,
-       8,
-       26,
-       212
-      ],
-      [
-       38,
-       8,
-       38,
-       212
-      ],
-      [
-       50,
-       8,
-       50,
-       212
-      ],
-      [
-       62,
-       8,
-       62,
-       212
-      ],
-      [
-       74,
-       8,
-       74,
-       212
-      ],
-      [
-       86,
-       8,
-       86,
-       212
+    },
+    {
+      "param": "application"
+    },
+    {
+      "param": "extras",
+      "options": [
+        "seal"
       ]
-     ]
-    }
-   },
-   {
-    "id": "vertical-a2",
-    "label": "Vertical A.2",
-    "hint": "вертикални летви с две вложки",
-    "group": "vertical",
-    "sketch": {
-     "lines": [
-      [
-       14,
-       8,
-       14,
-       212
-      ],
-      [
-       26,
-       8,
-       26,
-       212
-      ],
-      [
-       38,
-       8,
-       38,
-       212
-      ],
-      [
-       50,
-       8,
-       50,
-       212
-      ],
-      [
-       62,
-       8,
-       62,
-       212
-      ],
-      [
-       74,
-       8,
-       74,
-       212
-      ],
-      [
-       86,
-       8,
-       86,
-       212
+    },
+    {
+      "param": "frameType"
+    },
+    {
+      "param": "frameColour"
+    },
+    {
+      "param": "architrave"
+    },
+    {
+      "param": "slidingSystem",
+      "options": [
+        "wall-classic",
+        "cassette-single",
+        "cassette-double"
       ]
-     ],
-     "panels": [
-      [
-       36,
-       8,
-       4,
-       204
-      ],
-      [
-       60,
-       8,
-       4,
-       204
+    },
+    {
+      "param": "handleModel",
+      "options": [
+        "later"
       ]
-     ]
-    }
-   },
-   {
-    "id": "vertical-a4",
-    "label": "Vertical A.4",
-    "hint": "вертикални летви с четири черни вложки",
-    "group": "vertical",
-    "sketch": {
-     "lines": [
-      [
-       14,
-       8,
-       14,
-       212
-      ],
-      [
-       26,
-       8,
-       26,
-       212
-      ],
-      [
-       38,
-       8,
-       38,
-       212
-      ],
-      [
-       50,
-       8,
-       50,
-       212
-      ],
-      [
-       62,
-       8,
-       62,
-       212
-      ],
-      [
-       74,
-       8,
-       74,
-       212
-      ],
-      [
-       86,
-       8,
-       86,
-       212
+    },
+    {
+      "param": "handleModel",
+      "when": [
+        {
+          "param": "construction",
+          "in": [
+            "swing"
+          ]
+        }
       ]
-     ],
-     "panels": [
-      [
-       24,
-       8,
-       4,
-       204
+    },
+    {
+      "param": "handleColour",
+      "when": [
+        {
+          "param": "handleModel",
+          "in": [
+            "scala"
+          ]
+        }
       ],
-      [
-       48,
-       8,
-       4,
-       204
-      ],
-      [
-       60,
-       8,
-       4,
-       204
-      ],
-      [
-       84,
-       8,
-       4,
-       204
+      "options": [
+        "nickel-brushed"
       ]
-     ]
+    },
+    {
+      "param": "handleColour",
+      "when": [
+        {
+          "param": "handleModel",
+          "in": [
+            "cube"
+          ]
+        }
+      ],
+      "options": [
+        "chrome-brushed"
+      ]
+    },
+    {
+      "param": "handleColour",
+      "when": [
+        {
+          "param": "handleModel",
+          "in": [
+            "lila"
+          ]
+        }
+      ],
+      "options": [
+        "black"
+      ]
+    },
+    {
+      "param": "passiveModel"
+    },
+    {
+      "param": "passiveWidth"
     }
-   }
   ],
-  "colourMode": [
-   {
-    "id": "one",
-    "label": "Един цвят"
-   },
-   {
-    "id": "two",
-    "label": "Два цвята",
-    "hint": "един отвън, друг отвътре"
-   }
-  ],
-  "colour": [
-   {
-    "id": "01",
-    "label": "01 бял мат",
-    "swatch": "#f1efe9"
-   },
-   {
-    "id": "06",
-    "label": "06 натурален дъб",
-    "swatch": "#c9a26f"
-   },
-   {
-    "id": "07",
-    "label": "07 дъб капучино",
-    "swatch": "#a88b6e"
-   },
-   {
-    "id": "12",
-    "label": "12 черен мат",
-    "swatch": "#2b2927"
-   },
-   {
-    "id": "14",
-    "label": "14 полунощно синьо",
-    "swatch": "#2d3b56"
-   },
-   {
-    "id": "15",
-    "label": "15 светлосиво",
-    "swatch": "#c8c7c3"
-   },
-   {
-    "id": "16",
-    "label": "16 кашмир",
-    "swatch": "#cdbfa8"
-   }
-  ],
-  "colour2": [],
-  "width": [
-   {
-    "id": "60",
-    "label": "60 см",
-    "opening": {
-     "w": 680,
-     "h": 2055
+  "pricing": {
+    "currency": "EUR",
+    "coefficient": 1.3,
+    "vatRate": 0.2,
+    "provisional": true,
+    "priced": {
+      "leaf": [
+        "leafCount",
+        "width",
+        "height",
+        "rebate",
+        "colourMode",
+        "colour",
+        "glass",
+        "lock",
+        "hinges",
+        "ventilation",
+        "edge",
+        "application",
+        "extras"
+      ],
+      "frame": [
+        "rebate",
+        "wallRange",
+        "architrave",
+        "frameColour"
+      ],
+      "sliding": [
+        "width"
+      ],
+      "handle": [
+        "handleColour",
+        "lockFunction"
+      ],
+      "passive": []
     }
-   },
-   {
-    "id": "70",
-    "label": "70 см",
-    "opening": {
-     "w": 780,
-     "h": 2055
+  },
+  "prices": [
+    {
+      "id": "p001",
+      "line": "leaf",
+      "kind": "base",
+      "when": [
+        {
+          "param": "model",
+          "in": [
+            "sofia-a0"
+          ]
+        }
+      ],
+      "list": 200
+    },
+    {
+      "id": "p002",
+      "line": "leaf",
+      "kind": "base",
+      "when": [
+        {
+          "param": "model",
+          "in": [
+            "sofia-b1"
+          ]
+        }
+      ],
+      "list": 260
+    },
+    {
+      "id": "p003",
+      "line": "leaf",
+      "kind": "base",
+      "when": [
+        {
+          "param": "model",
+          "in": [
+            "sofia-b2"
+          ]
+        }
+      ],
+      "list": 260
+    },
+    {
+      "id": "p004",
+      "line": "leaf",
+      "kind": "base",
+      "when": [
+        {
+          "param": "model",
+          "in": [
+            "trend-a1"
+          ]
+        }
+      ],
+      "list": 240
+    },
+    {
+      "id": "p005",
+      "line": "leaf",
+      "kind": "base",
+      "when": [
+        {
+          "param": "model",
+          "in": [
+            "trend-a3"
+          ]
+        }
+      ],
+      "list": 250
+    },
+    {
+      "id": "p006",
+      "line": "leaf",
+      "kind": "base",
+      "when": [
+        {
+          "param": "model",
+          "in": [
+            "trend-b1"
+          ]
+        }
+      ],
+      "list": 240
+    },
+    {
+      "id": "p007",
+      "line": "leaf",
+      "kind": "base",
+      "when": [
+        {
+          "param": "model",
+          "in": [
+            "trend-b2"
+          ]
+        }
+      ],
+      "list": 250
+    },
+    {
+      "id": "p008",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "leafCount",
+          "in": [
+            "single"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "leafCount"
+    },
+    {
+      "id": "p009",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "width",
+          "in": [
+            "60",
+            "70",
+            "80",
+            "90"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "width"
+    },
+    {
+      "id": "p010",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "width",
+          "in": [
+            "100"
+          ]
+        }
+      ],
+      "list": 20,
+      "param": "width"
+    },
+    {
+      "id": "p011",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "height",
+          "in": [
+            "standard"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "height"
+    },
+    {
+      "id": "p012",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "height",
+          "in": [
+            "short-2",
+            "short-4",
+            "short-6"
+          ]
+        }
+      ],
+      "list": 15,
+      "param": "height"
+    },
+    {
+      "id": "p013",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "rebate",
+          "in": [
+            "rebated"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "rebate"
+    },
+    {
+      "id": "p014",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "rebate",
+          "in": [
+            "flush"
+          ]
+        }
+      ],
+      "list": 40,
+      "param": "rebate"
+    },
+    {
+      "id": "p015",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "colourMode",
+          "in": [
+            "one"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "colourMode"
+    },
+    {
+      "id": "p016",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "colourMode",
+          "in": [
+            "two"
+          ]
+        }
+      ],
+      "list": 30,
+      "param": "colourMode"
+    },
+    {
+      "id": "p017",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "colour",
+          "in": [
+            "01",
+            "06",
+            "07",
+            "12",
+            "14",
+            "15"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "colour"
+    },
+    {
+      "id": "p018",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "glass",
+          "in": [
+            "clear",
+            "milk"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "glass"
+    },
+    {
+      "id": "p019",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "glass",
+          "in": [
+            "graphite",
+            "black"
+          ]
+        }
+      ],
+      "list": 15,
+      "param": "glass"
+    },
+    {
+      "id": "p020",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "lock",
+          "in": [
+            "std-none-black",
+            "std-key-black",
+            "std-cyl-black",
+            "mag-none-black",
+            "mag-key-black",
+            "mag-cyl-black"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "lock"
+    },
+    {
+      "id": "p021",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "lock",
+          "in": [
+            "std-none-chrome",
+            "std-key-chrome",
+            "std-cyl-chrome"
+          ]
+        }
+      ],
+      "list": 10,
+      "param": "lock"
+    },
+    {
+      "id": "p022",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "hinges",
+          "in": [
+            "std3",
+            "hidden3d"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "hinges"
+    },
+    {
+      "id": "p023",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "ventilation",
+          "in": [
+            "undercut"
+          ]
+        }
+      ],
+      "list": 10,
+      "param": "ventilation"
+    },
+    {
+      "id": "p024",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "ventilation",
+          "in": [
+            "slot"
+          ]
+        }
+      ],
+      "list": 15,
+      "param": "ventilation"
+    },
+    {
+      "id": "p025",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "edge",
+          "in": [
+            "match"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "edge"
+    },
+    {
+      "id": "p026",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "application",
+          "in": [
+            "gold",
+            "copper",
+            "silver",
+            "black"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "application"
+    },
+    {
+      "id": "p027",
+      "line": "leaf",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "extras",
+          "in": [
+            "seal"
+          ]
+        }
+      ],
+      "list": 25,
+      "param": "extras"
+    },
+    {
+      "id": "p028",
+      "line": "frame",
+      "kind": "base",
+      "when": [
+        {
+          "param": "frameType",
+          "in": [
+            "adjustable"
+          ]
+        }
+      ],
+      "list": 150
+    },
+    {
+      "id": "p029",
+      "line": "frame",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "rebate",
+          "in": [
+            "rebated"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "rebate"
+    },
+    {
+      "id": "p030",
+      "line": "frame",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "rebate",
+          "in": [
+            "flush"
+          ]
+        }
+      ],
+      "list": 30,
+      "param": "rebate"
+    },
+    {
+      "id": "p031",
+      "line": "frame",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "wallRange",
+          "in": [
+            "d"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "wallRange"
+    },
+    {
+      "id": "p032",
+      "line": "frame",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "architrave",
+          "in": [
+            "std"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "architrave"
+    },
+    {
+      "id": "p033",
+      "line": "frame",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "architrave",
+          "in": [
+            "delux"
+          ]
+        }
+      ],
+      "list": 20,
+      "param": "architrave"
+    },
+    {
+      "id": "p034",
+      "line": "frame",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "frameColour",
+          "in": [
+            "same"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "frameColour"
+    },
+    {
+      "id": "p035",
+      "line": "handle",
+      "kind": "base",
+      "when": [
+        {
+          "param": "handleModel",
+          "in": [
+            "scala"
+          ]
+        }
+      ],
+      "list": 30
+    },
+    {
+      "id": "p036",
+      "line": "handle",
+      "kind": "base",
+      "when": [
+        {
+          "param": "handleModel",
+          "in": [
+            "cube"
+          ]
+        }
+      ],
+      "list": 28
+    },
+    {
+      "id": "p037",
+      "line": "handle",
+      "kind": "base",
+      "when": [
+        {
+          "param": "handleModel",
+          "in": [
+            "lila"
+          ]
+        }
+      ],
+      "list": 26
+    },
+    {
+      "id": "p038",
+      "line": "handle",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "handleModel",
+          "in": [
+            "scala"
+          ]
+        },
+        {
+          "param": "handleColour",
+          "in": [
+            "nickel-brushed"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "handleColour"
+    },
+    {
+      "id": "p039",
+      "line": "handle",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "handleModel",
+          "in": [
+            "cube"
+          ]
+        },
+        {
+          "param": "handleColour",
+          "in": [
+            "chrome-brushed"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "handleColour"
+    },
+    {
+      "id": "p040",
+      "line": "handle",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "handleModel",
+          "in": [
+            "lila"
+          ]
+        },
+        {
+          "param": "handleColour",
+          "in": [
+            "black"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "handleColour"
+    },
+    {
+      "id": "p041",
+      "line": "handle",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "lockFunction",
+          "in": [
+            "none"
+          ]
+        }
+      ],
+      "list": 0,
+      "param": "lockFunction"
+    },
+    {
+      "id": "p042",
+      "line": "handle",
+      "kind": "surcharge",
+      "when": [
+        {
+          "param": "lockFunction",
+          "in": [
+            "key",
+            "cylinder"
+          ]
+        }
+      ],
+      "list": 4,
+      "param": "lockFunction"
+    },
+    {
+      "id": "p043",
+      "line": "leaf",
+      "kind": "surcharge",
+      "param": "leafCount",
+      "when": [
+        {
+          "param": "leafCount",
+          "in": [
+            "double"
+          ]
+        }
+      ],
+      "list": 40
+    },
+    {
+      "id": "p044",
+      "line": "passive",
+      "kind": "base",
+      "when": [
+        {
+          "param": "passiveModel",
+          "in": [
+            "sofia-a0"
+          ]
+        }
+      ],
+      "list": 190
+    },
+    {
+      "id": "p045",
+      "line": "passive",
+      "kind": "base",
+      "when": [
+        {
+          "param": "passiveModel",
+          "in": [
+            "sofia-b1"
+          ]
+        }
+      ],
+      "list": 250
+    },
+    {
+      "id": "p046",
+      "line": "sliding",
+      "kind": "base",
+      "when": [
+        {
+          "param": "slidingSystem",
+          "in": [
+            "wall-classic"
+          ]
+        }
+      ],
+      "list": 180
+    },
+    {
+      "id": "p047",
+      "line": "sliding",
+      "kind": "base",
+      "when": [
+        {
+          "param": "slidingSystem",
+          "in": [
+            "cassette-single"
+          ]
+        }
+      ],
+      "list": 320
+    },
+    {
+      "id": "p048",
+      "line": "sliding",
+      "kind": "base",
+      "when": [
+        {
+          "param": "slidingSystem",
+          "in": [
+            "cassette-double"
+          ]
+        }
+      ],
+      "list": 560
+    },
+    {
+      "id": "p049",
+      "line": "sliding",
+      "kind": "surcharge",
+      "param": "width",
+      "when": [
+        {
+          "param": "width",
+          "in": [
+            "60"
+          ]
+        }
+      ],
+      "list": 0
+    },
+    {
+      "id": "p050",
+      "line": "sliding",
+      "kind": "surcharge",
+      "param": "width",
+      "when": [
+        {
+          "param": "width",
+          "in": [
+            "70"
+          ]
+        }
+      ],
+      "list": 0
+    },
+    {
+      "id": "p051",
+      "line": "sliding",
+      "kind": "surcharge",
+      "param": "width",
+      "when": [
+        {
+          "param": "width",
+          "in": [
+            "80"
+          ]
+        }
+      ],
+      "list": 0
+    },
+    {
+      "id": "p052",
+      "line": "sliding",
+      "kind": "surcharge",
+      "param": "width",
+      "when": [
+        {
+          "param": "width",
+          "in": [
+            "90"
+          ]
+        }
+      ],
+      "list": 0
+    },
+    {
+      "id": "p053",
+      "line": "sliding",
+      "kind": "surcharge",
+      "param": "width",
+      "when": [
+        {
+          "param": "width",
+          "in": [
+            "100"
+          ]
+        }
+      ],
+      "list": 0
     }
-   },
-   {
-    "id": "80",
-    "label": "80 см",
-    "opening": {
-     "w": 880,
-     "h": 2055
-    }
-   },
-   {
-    "id": "90",
-    "label": "90 см",
-    "opening": {
-     "w": 980,
-     "h": 2055
-    }
-   },
-   {
-    "id": "100",
-    "label": "100 см",
-    "opening": {
-     "w": 1080,
-     "h": 2055
-    }
-   }
-  ],
-  "height": [
-   {
-    "id": "standard",
-    "label": "Стандартна"
-   },
-   {
-    "id": "short-2",
-    "label": "Скъсена с 2 см"
-   },
-   {
-    "id": "short-4",
-    "label": "Скъсена с 4 см"
-   },
-   {
-    "id": "short-6",
-    "label": "Скъсена с 6 см"
-   }
-  ],
-  "side": [
-   {
-    "id": "left",
-    "label": "Лява"
-   },
-   {
-    "id": "right",
-    "label": "Дясна"
-   }
-  ],
-  "rebate": [
-   {
-    "id": "rebated",
-    "label": "С фалц"
-   },
-   {
-    "id": "flush",
-    "label": "Без фалц"
-   }
-  ],
-  "glass": [
-   {
-    "id": "clear",
-    "label": "Безцветно"
-   },
-   {
-    "id": "milk",
-    "label": "Млечно"
-   },
-   {
-    "id": "graphite",
-    "label": "Графит димен"
-   },
-   {
-    "id": "black",
-    "label": "Черно"
-   }
-  ],
-  "lockFunction": [
-   {
-    "id": "none",
-    "label": "Без заключване"
-   },
-   {
-    "id": "key",
-    "label": "С ключ"
-   },
-   {
-    "id": "cylinder",
-    "label": "Със секретен патрон"
-   },
-   {
-    "id": "wc",
-    "label": "За баня"
-   }
-  ],
-  "lock": [
-   {
-    "id": "std-none-black",
-    "label": "Стандартна, без заключване, черна",
-    "fn": "none"
-   },
-   {
-    "id": "std-none-chrome",
-    "label": "Стандартна, без заключване, четкан хром",
-    "fn": "none"
-   },
-   {
-    "id": "std-key-black",
-    "label": "Стандартна, с ключ, черна",
-    "fn": "key"
-   },
-   {
-    "id": "std-key-chrome",
-    "label": "Стандартна, с ключ, четкан хром",
-    "fn": "key"
-   },
-   {
-    "id": "std-cyl-black",
-    "label": "Стандартна, със секретен патрон, черна",
-    "fn": "cylinder"
-   },
-   {
-    "id": "std-cyl-chrome",
-    "label": "Стандартна, със секретен патрон, четкан хром",
-    "fn": "cylinder"
-   },
-   {
-    "id": "mag-none-black",
-    "label": "Магнитна, без заключване, черна",
-    "fn": "none"
-   },
-   {
-    "id": "mag-key-black",
-    "label": "Магнитна, с ключ, черна",
-    "fn": "key"
-   },
-   {
-    "id": "mag-cyl-black",
-    "label": "Магнитна, със секретен патрон, черна",
-    "fn": "cylinder"
-   }
-  ],
-  "hinges": [
-   {
-    "id": "std3",
-    "label": "Три регулируеми панти"
-   },
-   {
-    "id": "hidden3d",
-    "label": "Скрити панти с регулиране в три посоки"
-   }
-  ],
-  "ventilation": [
-   {
-    "id": "none",
-    "label": "Без",
-    "isNone": true
-   },
-   {
-    "id": "undercut",
-    "label": "Вентилационен подрез"
-   },
-   {
-    "id": "slot",
-    "label": "Вентилационен процеп"
-   }
-  ],
-  "edge": [
-   {
-    "id": "match",
-    "label": "В цвета на крилото"
-   },
-   {
-    "id": "black",
-    "label": "Черен"
-   }
-  ],
-  "application": [
-   {
-    "id": "gold",
-    "label": "Златисто"
-   },
-   {
-    "id": "copper",
-    "label": "Медно"
-   },
-   {
-    "id": "silver",
-    "label": "Сребристо"
-   },
-   {
-    "id": "black",
-    "label": "Черно"
-   }
-  ],
-  "extras": [
-   {
-    "id": "seal",
-    "label": "Падащ уплътнител",
-    "hint": "за по-добра звукоизолация"
-   },
-   {
-    "id": "stabiliser",
-    "label": "Стоманени стабилизатори на крилото"
-   }
-  ],
-  "frameType": [
-   {
-    "id": "adjustable",
-    "label": "Регулируема",
-    "hint": "нагажда се към дебелината на стената"
-   },
-   {
-    "id": "fixed",
-    "label": "Фиксирана"
-   }
-  ],
-  "wallRange": [
-   {
-    "id": "d",
-    "label": "120–140 мм",
-    "range": {
-     "min": 120,
-     "max": 140
-    }
-   }
-  ],
-  "frameColour": [
-   {
-    "id": "same",
-    "label": "Като крилото"
-   }
-  ],
-  "architrave": [
-   {
-    "id": "std",
-    "label": "Стандартни, 80 мм"
-   },
-   {
-    "id": "delux",
-    "label": "DELUX, с горен перваз 120 мм",
-    "hint": "за по-висок отвор"
-   }
-  ],
-  "slidingSystem": [
-   {
-    "id": "wall-classic",
-    "label": "По стената, класическа"
-   },
-   {
-    "id": "loft",
-    "label": "Loft, с видима релса"
-   },
-   {
-    "id": "cassette-eclisse",
-    "label": "В стената, касета Eclisse"
-   }
-  ],
-  "handleModel": [
-   {
-    "id": "scala",
-    "label": "Scala"
-   },
-   {
-    "id": "cube",
-    "label": "Cube"
-   },
-   {
-    "id": "lila",
-    "label": "Lila"
-   },
-   {
-    "id": "later",
-    "label": "Ще избера дръжка по-късно",
-    "isNone": true,
-    "hint": "в шоурума или при запитването"
-   }
-  ],
-  "handleColour": [
-   {
-    "id": "nickel-brushed",
-    "label": "Четкан никел мат",
-    "swatch": "#b9b6ae"
-   },
-   {
-    "id": "chrome-brushed",
-    "label": "Четкан хром",
-    "swatch": "#c4c6c8"
-   },
-   {
-    "id": "black",
-    "label": "Черна",
-    "swatch": "#2b2927"
-   }
   ]
- },
- "defaults": {
-  "leafCount": "single",
-  "construction": "swing",
-  "colourMode": "one",
-  "height": "standard",
-  "ventilation": "none",
-  "edge": "match",
-  "frameType": "adjustable",
-  "frameColour": "same",
-  "architrave": "std"
- },
- "applies": [
-  {
-   "param": "glass",
-   "when": [
-    {
-     "param": "model",
-     "in": [
-      "sofia-b1",
-      "sofia-b2"
-     ]
-    }
-   ]
-  },
-  {
-   "param": "application",
-   "when": [
-    {
-     "param": "collection",
-     "in": [
-      "trend"
-     ]
-    }
-   ]
-  }
- ],
- "rules": [
-  {
-   "id": "lock-rebated",
-   "when": [
-    {
-     "param": "rebate",
-     "in": [
-      "rebated"
-     ]
-    }
-   ],
-   "param": "lock",
-   "deny": [
-    "mag-none-black",
-    "mag-key-black",
-    "mag-cyl-black"
-   ],
-   "reason": "Магнитната брава е за врата без фалц"
-  },
-  {
-   "id": "lock-flush",
-   "when": [
-    {
-     "param": "rebate",
-     "in": [
-      "flush"
-     ]
-    }
-   ],
-   "param": "lock",
-   "deny": [
-    "std-none-black",
-    "std-none-chrome",
-    "std-key-black",
-    "std-key-chrome",
-    "std-cyl-black",
-    "std-cyl-chrome"
-   ],
-   "reason": "При врата без фалц бравата е магнитна"
-  },
-  {
-   "id": "hinges-rebated",
-   "when": [
-    {
-     "param": "rebate",
-     "in": [
-      "rebated"
-     ]
-    }
-   ],
-   "param": "hinges",
-   "allow": [
-    "std3"
-   ],
-   "reason": "Скритите панти са за врата без фалц"
-  },
-  {
-   "id": "hinges-flush",
-   "when": [
-    {
-     "param": "rebate",
-     "in": [
-      "flush"
-     ]
-    }
-   ],
-   "param": "hinges",
-   "allow": [
-    "hidden3d"
-   ],
-   "reason": "Вратата без фалц е със скрити панти"
-  },
-  {
-   "id": "slide-wall",
-   "when": [
-    {
-     "param": "construction",
-     "in": [
-      "slide-wall"
-     ]
-    }
-   ],
-   "param": "slidingSystem",
-   "allow": [
-    "wall-classic",
-    "loft"
-   ],
-   "reason": "Касетата е за плъзгане в стената"
-  },
-  {
-   "id": "slide-cassette",
-   "when": [
-    {
-     "param": "construction",
-     "in": [
-      "slide-cassette"
-     ]
-    }
-   ],
-   "param": "slidingSystem",
-   "allow": [
-    "cassette-eclisse"
-   ],
-   "reason": "Тази система е за плъзгане по стената"
-  }
- ],
- "coverage": [
-  {
-   "param": "model"
-  },
-  {
-   "param": "leafCount"
-  },
-  {
-   "param": "construction"
-  },
-  {
-   "param": "colourMode"
-  },
-  {
-   "param": "colour",
-   "options": [
-    "01",
-    "06",
-    "07",
-    "12",
-    "14",
-    "15"
-   ]
-  },
-  {
-   "param": "colour2",
-   "options": [
-    "01",
-    "06",
-    "07",
-    "12",
-    "14",
-    "15"
-   ]
-  },
-  {
-   "param": "width"
-  },
-  {
-   "param": "height"
-  },
-  {
-   "param": "side"
-  },
-  {
-   "param": "rebate"
-  },
-  {
-   "param": "glass"
-  },
-  {
-   "param": "lockFunction",
-   "options": [
-    "none",
-    "key",
-    "cylinder"
-   ]
-  },
-  {
-   "param": "lock"
-  },
-  {
-   "param": "hinges"
-  },
-  {
-   "param": "ventilation"
-  },
-  {
-   "param": "edge",
-   "options": [
-    "match"
-   ]
-  },
-  {
-   "param": "application"
-  },
-  {
-   "param": "extras",
-   "options": [
-    "seal"
-   ]
-  },
-  {
-   "param": "frameType"
-  },
-  {
-   "param": "frameColour"
-  },
-  {
-   "param": "architrave"
-  },
-  {
-   "param": "slidingSystem",
-   "options": [
-    "wall-classic",
-    "cassette-eclisse"
-   ]
-  },
-  {
-   "param": "handleModel",
-   "options": [
-    "later"
-   ]
-  },
-  {
-   "param": "handleModel",
-   "when": [
-    {
-     "param": "construction",
-     "in": [
-      "swing"
-     ]
-    }
-   ]
-  },
-  {
-   "param": "handleColour",
-   "when": [
-    {
-     "param": "handleModel",
-     "in": [
-      "scala"
-     ]
-    }
-   ],
-   "options": [
-    "nickel-brushed"
-   ]
-  },
-  {
-   "param": "handleColour",
-   "when": [
-    {
-     "param": "handleModel",
-     "in": [
-      "cube"
-     ]
-    }
-   ],
-   "options": [
-    "chrome-brushed"
-   ]
-  },
-  {
-   "param": "handleColour",
-   "when": [
-    {
-     "param": "handleModel",
-     "in": [
-      "lila"
-     ]
-    }
-   ],
-   "options": [
-    "black"
-   ]
-  }
- ],
- "pricing": {
-  "currency": "EUR",
-  "coefficient": 1.3,
-  "vatRate": 0.2,
-  "provisional": true,
-  "priced": {
-   "leaf": [
-    "leafCount",
-    "width",
-    "height",
-    "rebate",
-    "colourMode",
-    "colour",
-    "glass",
-    "lock",
-    "hinges",
-    "ventilation",
-    "edge",
-    "application",
-    "extras"
-   ],
-   "frame": [
-    "rebate",
-    "wallRange",
-    "architrave",
-    "frameColour"
-   ],
-   "sliding": [
-    "width"
-   ],
-   "handle": [
-    "handleColour",
-    "lockFunction"
-   ]
-  }
- },
- "prices": [
-  {
-   "id": "p001",
-   "line": "leaf",
-   "kind": "base",
-   "when": [
-    {
-     "param": "model",
-     "in": [
-      "sofia-a0"
-     ]
-    }
-   ],
-   "list": 200
-  },
-  {
-   "id": "p002",
-   "line": "leaf",
-   "kind": "base",
-   "when": [
-    {
-     "param": "model",
-     "in": [
-      "sofia-b1"
-     ]
-    }
-   ],
-   "list": 260
-  },
-  {
-   "id": "p003",
-   "line": "leaf",
-   "kind": "base",
-   "when": [
-    {
-     "param": "model",
-     "in": [
-      "sofia-b2"
-     ]
-    }
-   ],
-   "list": 260
-  },
-  {
-   "id": "p004",
-   "line": "leaf",
-   "kind": "base",
-   "when": [
-    {
-     "param": "model",
-     "in": [
-      "trend-a1"
-     ]
-    }
-   ],
-   "list": 240
-  },
-  {
-   "id": "p005",
-   "line": "leaf",
-   "kind": "base",
-   "when": [
-    {
-     "param": "model",
-     "in": [
-      "trend-a3"
-     ]
-    }
-   ],
-   "list": 250
-  },
-  {
-   "id": "p006",
-   "line": "leaf",
-   "kind": "base",
-   "when": [
-    {
-     "param": "model",
-     "in": [
-      "trend-b1"
-     ]
-    }
-   ],
-   "list": 240
-  },
-  {
-   "id": "p007",
-   "line": "leaf",
-   "kind": "base",
-   "when": [
-    {
-     "param": "model",
-     "in": [
-      "trend-b2"
-     ]
-    }
-   ],
-   "list": 250
-  },
-  {
-   "id": "p008",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "leafCount",
-     "in": [
-      "single"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "leafCount"
-  },
-  {
-   "id": "p009",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "width",
-     "in": [
-      "60",
-      "70",
-      "80",
-      "90"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "width"
-  },
-  {
-   "id": "p010",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "width",
-     "in": [
-      "100"
-     ]
-    }
-   ],
-   "list": 20,
-   "param": "width"
-  },
-  {
-   "id": "p011",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "height",
-     "in": [
-      "standard"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "height"
-  },
-  {
-   "id": "p012",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "height",
-     "in": [
-      "short-2",
-      "short-4",
-      "short-6"
-     ]
-    }
-   ],
-   "list": 15,
-   "param": "height"
-  },
-  {
-   "id": "p013",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "rebate",
-     "in": [
-      "rebated"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "rebate"
-  },
-  {
-   "id": "p014",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "rebate",
-     "in": [
-      "flush"
-     ]
-    }
-   ],
-   "list": 40,
-   "param": "rebate"
-  },
-  {
-   "id": "p015",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "colourMode",
-     "in": [
-      "one"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "colourMode"
-  },
-  {
-   "id": "p016",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "colourMode",
-     "in": [
-      "two"
-     ]
-    }
-   ],
-   "list": 30,
-   "param": "colourMode"
-  },
-  {
-   "id": "p017",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "colour",
-     "in": [
-      "01",
-      "06",
-      "07",
-      "12",
-      "14",
-      "15"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "colour"
-  },
-  {
-   "id": "p018",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "glass",
-     "in": [
-      "clear",
-      "milk"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "glass"
-  },
-  {
-   "id": "p019",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "glass",
-     "in": [
-      "graphite",
-      "black"
-     ]
-    }
-   ],
-   "list": 15,
-   "param": "glass"
-  },
-  {
-   "id": "p020",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "lock",
-     "in": [
-      "std-none-black",
-      "std-key-black",
-      "std-cyl-black",
-      "mag-none-black",
-      "mag-key-black",
-      "mag-cyl-black"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "lock"
-  },
-  {
-   "id": "p021",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "lock",
-     "in": [
-      "std-none-chrome",
-      "std-key-chrome",
-      "std-cyl-chrome"
-     ]
-    }
-   ],
-   "list": 10,
-   "param": "lock"
-  },
-  {
-   "id": "p022",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "hinges",
-     "in": [
-      "std3",
-      "hidden3d"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "hinges"
-  },
-  {
-   "id": "p023",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "ventilation",
-     "in": [
-      "undercut"
-     ]
-    }
-   ],
-   "list": 10,
-   "param": "ventilation"
-  },
-  {
-   "id": "p024",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "ventilation",
-     "in": [
-      "slot"
-     ]
-    }
-   ],
-   "list": 15,
-   "param": "ventilation"
-  },
-  {
-   "id": "p025",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "edge",
-     "in": [
-      "match"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "edge"
-  },
-  {
-   "id": "p026",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "application",
-     "in": [
-      "gold",
-      "copper",
-      "silver",
-      "black"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "application"
-  },
-  {
-   "id": "p027",
-   "line": "leaf",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "extras",
-     "in": [
-      "seal"
-     ]
-    }
-   ],
-   "list": 25,
-   "param": "extras"
-  },
-  {
-   "id": "p028",
-   "line": "frame",
-   "kind": "base",
-   "when": [
-    {
-     "param": "frameType",
-     "in": [
-      "adjustable"
-     ]
-    }
-   ],
-   "list": 150
-  },
-  {
-   "id": "p029",
-   "line": "frame",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "rebate",
-     "in": [
-      "rebated"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "rebate"
-  },
-  {
-   "id": "p030",
-   "line": "frame",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "rebate",
-     "in": [
-      "flush"
-     ]
-    }
-   ],
-   "list": 30,
-   "param": "rebate"
-  },
-  {
-   "id": "p031",
-   "line": "frame",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "wallRange",
-     "in": [
-      "d"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "wallRange"
-  },
-  {
-   "id": "p032",
-   "line": "frame",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "architrave",
-     "in": [
-      "std"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "architrave"
-  },
-  {
-   "id": "p033",
-   "line": "frame",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "architrave",
-     "in": [
-      "delux"
-     ]
-    }
-   ],
-   "list": 20,
-   "param": "architrave"
-  },
-  {
-   "id": "p034",
-   "line": "frame",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "frameColour",
-     "in": [
-      "same"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "frameColour"
-  },
-  {
-   "id": "p035",
-   "line": "handle",
-   "kind": "base",
-   "when": [
-    {
-     "param": "handleModel",
-     "in": [
-      "scala"
-     ]
-    }
-   ],
-   "list": 30
-  },
-  {
-   "id": "p036",
-   "line": "handle",
-   "kind": "base",
-   "when": [
-    {
-     "param": "handleModel",
-     "in": [
-      "cube"
-     ]
-    }
-   ],
-   "list": 28
-  },
-  {
-   "id": "p037",
-   "line": "handle",
-   "kind": "base",
-   "when": [
-    {
-     "param": "handleModel",
-     "in": [
-      "lila"
-     ]
-    }
-   ],
-   "list": 26
-  },
-  {
-   "id": "p038",
-   "line": "handle",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "handleModel",
-     "in": [
-      "scala"
-     ]
-    },
-    {
-     "param": "handleColour",
-     "in": [
-      "nickel-brushed"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "handleColour"
-  },
-  {
-   "id": "p039",
-   "line": "handle",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "handleModel",
-     "in": [
-      "cube"
-     ]
-    },
-    {
-     "param": "handleColour",
-     "in": [
-      "chrome-brushed"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "handleColour"
-  },
-  {
-   "id": "p040",
-   "line": "handle",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "handleModel",
-     "in": [
-      "lila"
-     ]
-    },
-    {
-     "param": "handleColour",
-     "in": [
-      "black"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "handleColour"
-  },
-  {
-   "id": "p041",
-   "line": "handle",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "lockFunction",
-     "in": [
-      "none"
-     ]
-    }
-   ],
-   "list": 0,
-   "param": "lockFunction"
-  },
-  {
-   "id": "p042",
-   "line": "handle",
-   "kind": "surcharge",
-   "when": [
-    {
-     "param": "lockFunction",
-     "in": [
-      "key",
-      "cylinder"
-     ]
-    }
-   ],
-   "list": 4,
-   "param": "lockFunction"
-  }
- ]
 }
