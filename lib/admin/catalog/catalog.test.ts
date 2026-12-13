@@ -257,8 +257,9 @@ describe("промоции", () => {
     expect(check({ startsOn: "2026-12-12", endsOn: "2026-12-20" }, [{ id: "p", code: variant.code, price: 1, startsOn: "2026-12-10", endsOn: "2026-12-12" }])).toMatchObject({ ok: false, errors: { startsOn: expect.any(String) } });
     expect(check({ startsOn: "2026-12-13", endsOn: "2026-12-20" }, [{ id: "p", code: variant.code, price: 1, startsOn: "2026-12-10", endsOn: "2026-12-12" }]).ok).toBe(true);
     // хранилището отказва застъпване и при пряко записване
-    await store.catalog.addPromotion(promo("2026-12-10", "2026-12-12"), owner);
-    expect(await store.catalog.addPromotion(promo("2026-12-11", "2026-12-15"), owner)).toMatchObject({ ok: false, reason: "overlap" });
+    // далечни дати: хранилището гледа истинския ден, а свършила промоция не се брои за застъпване
+    await store.catalog.addPromotion(promo("2099-12-10", "2099-12-12"), owner);
+    expect(await store.catalog.addPromotion(promo("2099-12-11", "2099-12-15"), owner)).toMatchObject({ ok: false, reason: "overlap" });
   });
 });
 
