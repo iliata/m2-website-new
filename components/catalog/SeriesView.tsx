@@ -2,6 +2,7 @@
  * Страницата на серия по _start/product.html (Фаза 3, решения 7–10). Сървърен компонент: цветът и размерът са
  * връзки (?tsvyat=), формата за запитване е демо (изпращането е във Фаза 4).
  */
+import { doorUi } from "@/content/door-configurator";
 import Image from "next/image";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
@@ -58,7 +59,10 @@ export function SeriesView({
   visualizerReady,
   inquiryLive,
   patternOpen,
+  doorConfiguratorHref,
 }: {
+  /** само за врата, чиято колекция е в данните на конфигуратора: адресът му с избраната колекция */
+  doorConfiguratorHref?: string;
   /** подът минава прага на визуализатора → бутон „Виж в моята стая“ (решение 4) */
   visualizerReady: boolean;
   inquiryLive: boolean;
@@ -280,6 +284,12 @@ export function SeriesView({
             <a className="btn btn-p w-full" href="#zapitvane">
               {seriesText.inquiry}
             </a>
+            {doorConfiguratorHref && (
+              <Link className="btn btn-o w-full" href={doorConfiguratorHref} prefetch={false} data-door-entry>
+                {doorUi.entry}
+              </Link>
+            )}
+            {doorConfiguratorHref && <p className="text-small text-fg-secondary">{doorUi.entryNote}</p>}
             {visualizer && (
               <Link className="btn btn-o w-full" href={seeInRoomHref}>
                 <CubeIcon /> Пробвайте със своя снимка

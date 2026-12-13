@@ -1,0 +1,241 @@
+/*
+ * Конфигураторът на врати (app/konfigurator-vrati, components/doors/). Само класове `.dc-*`; цветовете, радиусите
+ * и движението са от токените (styles/tokens.css, началото на styles/polish.css). Цветът на крилото, стъклото и
+ * дръжката идва от данните като CSS променлива (--dc-leaf, --dc-glass, --dc-metal, --dc-swatch).
+ */
+
+.dc-eyebrow { color: var(--m2-fg-secondary); font-size: var(--m2-text-label); letter-spacing: var(--m2-tracking-label); text-transform: uppercase; }
+.dc-title { margin-top: 0.5rem; font-family: var(--m2-display); font-size: var(--m2-text-h2); font-weight: 500; line-height: var(--m2-leading-h2); letter-spacing: var(--m2-tracking-h2); }
+.dc-demo { margin-top: 1.25rem; padding: 0.75rem 1rem; border-radius: var(--m2-radius-thumb); background: var(--m2-wine-soft); font-size: var(--m2-text-chip); }
+
+/* ── подредба: стъпките вляво, изгледът и цената вдясно ── */
+.dc { display: grid; grid-template-columns: minmax(0, 1fr) var(--m2-dc-aside); gap: 3rem; align-items: start; margin-top: 2.5rem; }
+.dc-main { display: flex; min-width: 0; flex-direction: column; gap: 1.5rem; scroll-margin-top: 1rem; }
+.dc-aside { position: sticky; top: 1.25rem; display: flex; flex-direction: column; gap: 1rem; max-height: calc(100vh - 2.5rem); overflow-y: auto; overscroll-behavior: contain; }
+.dc-bar { display: none; }
+
+/* ── стъпките ── */
+.dc-steps { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.dc-step-chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.9rem 0 0.4rem; border: 1px solid var(--m2-line); border-radius: var(--m2-radius-pill); background: var(--m2-surface); color: var(--m2-fg-secondary); font-size: var(--m2-text-chip); white-space: nowrap; cursor: pointer; transition: border-color var(--m2-fast), color var(--m2-fast), background var(--m2-fast); }
+.dc-step-chip:hover:not(:disabled) { border-color: var(--m2-fg); color: var(--m2-fg); }
+.dc-step-chip:disabled { background: transparent; cursor: not-allowed; }
+.dc-step-chip[aria-current="step"] { border-color: var(--m2-wine); background: var(--m2-wine); color: var(--m2-on-dark); }
+.dc-step-n { display: inline-grid; flex: none; width: 1.9rem; height: 1.9rem; place-items: center; border-radius: 50%; background: var(--m2-bg); color: var(--m2-fg); font-size: var(--m2-text-small); font-weight: 500; }
+.dc-step-chip[aria-current="step"] .dc-step-n { background: var(--m2-surface); color: var(--m2-wine); }
+.dc-step-chip[data-done] .dc-step-n { background: var(--m2-wine-soft); color: var(--m2-wine); }
+
+.dc-step { display: flex; flex-direction: column; gap: 1.25rem; padding: 2rem; border-radius: var(--m2-radius-hero); background: var(--m2-surface); }
+.dc-step-title { font-family: var(--m2-display); font-size: var(--m2-text-panel); font-weight: 500; letter-spacing: var(--m2-tracking-panel); line-height: 1.15; outline: none; }
+.dc-step-lead { max-width: 40rem; margin-top: -0.6rem; color: var(--m2-fg-secondary); }
+.dc-hint { max-width: 40rem; color: var(--m2-fg-secondary); font-size: var(--m2-text-chip); }
+.dc-stack { display: flex; flex-direction: column; gap: 0.85rem; }
+.dc-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.dc-split > div { display: flex; min-width: 0; flex-direction: column; gap: 1rem; }
+
+/* ── опциите: карти с радио бутон вътре ── */
+.dc-set { display: flex; min-width: 0; flex-direction: column; gap: 0.75rem; border: 0; padding: 0; margin: 0; }
+.dc-legend { padding: 0; font-weight: 500; }
+.dc-options { display: grid; gap: 0.75rem; }
+.dc-cards { grid-template-columns: repeat(auto-fill, minmax(var(--m2-dc-card-min), 1fr)); }
+.dc-wide { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.dc-chips { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+.dc-swatches { grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); }
+
+.dc-card, .dc-tab { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: 0.9rem; border: 1px solid var(--m2-border); border-radius: var(--m2-radius-thumb); background: var(--m2-surface); text-align: left; cursor: pointer; transition: border-color var(--m2-fast), box-shadow var(--m2-fast), background var(--m2-fast); }
+.dc-card input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.dc-card:hover:not([data-status="disabled"]), .dc-tab:hover { border-color: var(--m2-fg); }
+.dc-card:has(input:checked), .dc-tab[aria-pressed="true"] { border-color: var(--m2-wine); box-shadow: inset 0 0 0 1px var(--m2-wine); background: color-mix(in srgb, var(--m2-wine-soft) 45%, var(--m2-surface)); }
+.dc-card:has(input:focus-visible) { outline: 2px solid var(--m2-wine); outline-offset: 2px; }
+.dc-card[data-status="disabled"] { border-style: dashed; background: var(--m2-bg); cursor: not-allowed; }
+.dc-card[data-status="disabled"] .dc-card-label, .dc-card[data-status="disabled"] svg, .dc-card[data-status="disabled"] .dc-swatch { opacity: 0.5; }
+.dc-card-text { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.dc-card-label { font-weight: 500; overflow-wrap: anywhere; }
+.dc-card-hint { color: var(--m2-fg-secondary); font-size: var(--m2-text-small); font-weight: 400; }
+.dc-card-price { font-size: var(--m2-text-chip); font-variant-numeric: tabular-nums; }
+.dc-card-price small, .dc-amount small { color: var(--m2-fg-secondary); font-size: var(--m2-text-tag); }
+.dc-reason { color: var(--m2-wine); font-size: var(--m2-text-small); }
+.dc-note { color: var(--m2-fg-secondary); font-size: var(--m2-text-small); font-style: normal; }
+.dc-note::before { content: "· "; }
+.dc-card .dc-note::before { content: ""; }
+.dc-check { position: absolute; top: 0.6rem; right: 0.6rem; width: 1.25rem; height: 1.25rem; padding: 0.2rem; border-radius: 50%; background: var(--m2-wine); color: var(--m2-on-dark); opacity: 0; transform: scale(0.6); transition: opacity var(--m2-fast), transform var(--m2-fast) var(--m2-ease); }
+.dc-card:has(input:checked) .dc-check { opacity: 1; transform: none; }
+
+.dc-chips .dc-card { padding: 0.7rem 0.9rem; }
+.dc-swatches .dc-card { align-items: center; padding: 0.75rem 0.4rem; text-align: center; }
+.dc-swatches .dc-card-label { font-size: var(--m2-text-small); font-weight: 400; }
+.dc-swatch { display: block; flex: none; width: var(--m2-dc-swatch); height: var(--m2-dc-swatch); border: 1px solid var(--m2-border); border-radius: 50%; background: var(--dc-swatch, var(--m2-dc-leaf)); }
+.dc-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.75rem; }
+.dc-tab { gap: 0.2rem; font: inherit; color: inherit; }
+
+/* ── чертежите ── */
+.dc-thumb { width: 100%; height: 7.5rem; }
+.dc-diagram { width: 100%; max-width: 22rem; height: auto; }
+.dc-diagram-sm { max-width: 13rem; }
+.dc-icon { width: 3rem; height: 3rem; }
+.dc-icon-wide { width: 4.5rem; }
+.dc-figure { display: flex; flex-direction: column; gap: 0.85rem; padding: 1.25rem; border-radius: var(--m2-radius-thumb); background: var(--m2-bg); }
+.dc-figure figcaption { color: var(--m2-fg-secondary); font-size: var(--m2-text-chip); }
+.dc-figure figcaption .font-medium { color: var(--m2-fg); }
+.dc-howto { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.5rem; padding-left: 1.2rem; list-style: decimal; }
+
+.dc-svg-leaf { fill: var(--dc-leaf, var(--m2-dc-leaf)); stroke: color-mix(in srgb, var(--m2-fg) 55%, transparent); stroke-width: 1; }
+.dc-svg-groove { fill: none; stroke: color-mix(in srgb, var(--m2-fg) 38%, transparent); stroke-width: 1; }
+.dc-svg-groove-light { fill: none; stroke: color-mix(in srgb, var(--m2-surface) 55%, transparent); stroke-width: 1; }
+.dc-svg-glass { fill: color-mix(in srgb, var(--dc-glass, var(--m2-fg)) 26%, var(--m2-surface)); stroke: color-mix(in srgb, var(--m2-fg) 45%, transparent); stroke-width: 0.8; }
+.dc-svg-frame { fill: color-mix(in srgb, var(--dc-leaf, var(--m2-dc-leaf)) 82%, var(--m2-fg)); stroke: color-mix(in srgb, var(--m2-fg) 45%, transparent); stroke-width: 0.8; }
+.dc-svg-rail, .dc-svg-metal, .dc-svg-handle { fill: var(--dc-metal, var(--m2-dc-metal)); stroke: color-mix(in srgb, var(--m2-fg) 50%, transparent); stroke-width: 0.6; }
+.dc-svg-floor { stroke: var(--m2-border); stroke-width: 1.5; }
+.dc-svg-wall { fill: var(--m2-border); }
+.dc-svg-void { fill: var(--m2-surface); }
+.dc-svg-plaster { fill: none; stroke: var(--m2-fg-secondary); stroke-width: 2; }
+.dc-svg-leafcut { fill: var(--m2-surface); stroke: var(--m2-fg); stroke-width: 1.4; }
+.dc-svg-accent { fill: none; stroke: var(--m2-wine); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.dc-svg-dim { fill: none; stroke: var(--m2-wine); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.dc-svg-text { fill: var(--m2-fg); font-size: 13px; }
+.dc-svg-text.is-strong { fill: var(--m2-wine); font-weight: 500; }
+.dc-svg-you { fill: var(--m2-fg); }
+.dc-svg-hit { fill: transparent; cursor: pointer; }
+.dc-svg-plate { fill: var(--m2-bg); stroke: var(--m2-fg); stroke-width: 1.6; }
+.dc-svg-ink { fill: none; stroke: var(--m2-fg); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dc-svg-door .dc-svg-arc { fill: none; stroke: var(--m2-fg-secondary); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.dc-svg-door .dc-svg-swing { stroke: var(--m2-fg-secondary); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 5 5; }
+.dc-svg-door .dc-svg-hinge { fill: var(--m2-surface); stroke: var(--m2-fg-secondary); stroke-width: 1.5; }
+.dc-svg-door { transition: opacity var(--px-fast) var(--px-ease); }
+.dc-svg-door.is-off { opacity: 0.18; }
+.dc-svg-door.is-on .dc-svg-arc { stroke: var(--m2-wine); stroke-dasharray: none; }
+.dc-svg-door.is-on .dc-svg-swing { stroke: var(--m2-fg); stroke-width: 5; stroke-dasharray: none; }
+.dc-svg-door.is-on .dc-svg-hinge { fill: var(--m2-wine); stroke: var(--m2-wine); }
+
+/* ── полета ── */
+.dc-field { display: flex; flex-direction: column; gap: 0.4rem; font-size: var(--m2-text-chip); }
+.dc-wall-input { max-width: 12rem; font-variant-numeric: tabular-nums; }
+.dc-checkline { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; cursor: pointer; }
+.dc-checkline input { width: 1.15rem; height: 1.15rem; }
+.dc-link { display: inline; padding: 0; border: 0; background: none; color: var(--m2-fg); font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.dc-link:hover { color: var(--m2-wine); }
+
+.dc-alert { padding: 0.9rem 1.1rem; border: 1px solid var(--m2-wine); border-radius: var(--m2-radius-thumb); background: var(--m2-surface); font-size: var(--m2-text-chip); }
+.dc-alert ul { display: flex; flex-direction: column; gap: 0.3rem; margin-top: 0.4rem; }
+.dc-missing { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; margin-top: 0.4rem; }
+.dc-notebox { display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem 1.1rem; border-radius: var(--m2-radius-thumb); background: var(--m2-bg); font-size: var(--m2-text-chip); }
+.dc-notebox p + p { color: var(--m2-fg-secondary); }
+
+/* ── „Още настройки“ ── */
+.dc-advanced { border: 1px solid var(--m2-line); border-radius: var(--m2-radius-card); background: var(--m2-surface); scroll-margin-top: 1rem; }
+.dc-advanced-toggle { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.5rem; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.dc-advanced-toggle > span { display: flex; flex-direction: column; gap: 0.2rem; }
+.dc-advanced-title { font-weight: 500; }
+.dc-chevron { transition: transform var(--px-fast) var(--px-ease); }
+.dc-advanced-toggle[aria-expanded="true"] .dc-chevron { transform: rotate(180deg); }
+.dc-advanced-body { display: flex; flex-direction: column; gap: 1.75rem; padding: 0.5rem 1.5rem 1.5rem; }
+.dc-advanced-body[hidden] { display: none; }
+.dc-advanced-group { display: flex; flex-direction: column; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--m2-line); }
+.dc-advanced-h { font-family: var(--m2-display); font-size: var(--m2-text-card); font-weight: 500; }
+
+.dc-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.dc-nav-next { margin-left: auto; }
+.dc-nav .btn:disabled, .dc-bar .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.dc-needs { flex: 1 1 100%; text-align: right; }
+
+/* ── изгледът, цената и изборът ── */
+.dc-preview { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1.25rem; border-radius: var(--m2-radius-card); background: var(--m2-surface); text-align: center; }
+.dc-preview-svg { width: auto; max-width: 100%; height: var(--m2-dc-preview); }
+.dc-preview-empty { display: grid; min-height: 9rem; place-items: center; color: var(--m2-fg-secondary); font-size: var(--m2-text-chip); }
+.dc-preview-name { font-weight: 500; }
+.dc-price { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; border-radius: var(--m2-radius-card); background: var(--m2-surface); }
+.dc-aside-title { font-family: var(--m2-display); font-size: var(--m2-text-card); font-weight: 500; }
+.dc-price-lines { display: flex; flex-direction: column; font-size: var(--m2-text-chip); }
+.dc-price-lines li, .dc-price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; }
+.dc-price-lines li + li { border-top: 1px solid var(--m2-line); }
+.dc-price-lines li.is-sub > span:first-child { padding-left: 0.9rem; color: var(--m2-fg-secondary); }
+.dc-amount { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dc-ask { flex: none; color: var(--m2-fg-secondary); font-size: var(--m2-text-small); }
+.dc-price-sum { display: flex; flex-direction: column; gap: 0.2rem; padding-top: 0.6rem; border-top: 1px solid var(--m2-fg); }
+.dc-price-row.is-total { font-size: var(--m2-text-tile); font-weight: 500; letter-spacing: var(--m2-tracking-tile); }
+.dc-price-total { font-size: var(--m2-text-card); font-weight: 500; }
+.dc-price-note, .dc-demo-note { color: var(--m2-fg-secondary); font-size: var(--m2-text-small); }
+.dc-demo-note { padding-top: 0.6rem; border-top: 1px solid var(--m2-line); }
+.dc-aside-choices { padding: 1rem 1.25rem; border-radius: var(--m2-radius-card); background: var(--m2-surface); }
+.dc-aside-choices summary { min-height: 1.75rem; font-weight: 500; cursor: pointer; }
+.dc-aside-choices .dc-choices { margin-top: 0.6rem; font-size: var(--m2-text-small); }
+.dc-choices { display: flex; flex-direction: column; }
+.dc-choices > div { display: grid; grid-template-columns: minmax(7rem, 34%) minmax(0, 1fr); gap: 0.2rem 1rem; padding: 0.55rem 0; border-top: 1px solid var(--m2-line); }
+.dc-choices > div:first-child { border-top: 0; }
+.dc-choices dt { color: var(--m2-fg-secondary); }
+.dc-choices dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.75rem; min-width: 0; overflow-wrap: anywhere; }
+.dc-choices dd .dc-link { margin-left: auto; font-size: var(--m2-text-small); font-weight: 400; }
+
+/* ── прегледът и действията накрая ── */
+.dc-qty { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.dc-qty .dc-hint { flex: 1 1 100%; }
+.dc-qty-box { display: inline-flex; align-items: center; border: 1px solid var(--m2-border); border-radius: var(--m2-radius-pill); }
+.dc-qty-btn { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: none; color: inherit; font-size: var(--m2-text-tile); line-height: 1; cursor: pointer; }
+.dc-qty-btn:hover:not(:disabled) { background: var(--m2-wine-soft); }
+.dc-qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.dc-qty-value { min-width: 2.5rem; font-variant-numeric: tabular-nums; font-weight: 500; text-align: center; }
+.dc-review-price { display: none; }
+.dc-finish { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; align-items: start; margin-top: 0.5rem; }
+.dc-finish-main { display: flex; flex-direction: column; gap: 1.25rem; padding: 1.5rem; border-radius: var(--m2-radius-card); background: var(--m2-wine-soft); scroll-margin-top: 1rem; }
+.dc-finish-main .dc-step-lead { margin-top: -0.75rem; }
+.dc-finish-more { display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem; border: 1px solid var(--m2-line); border-radius: var(--m2-radius-card); }
+.dc-finish-title { font-family: var(--m2-display); font-size: var(--m2-text-tile); font-weight: 500; letter-spacing: var(--m2-tracking-tile); }
+.dc-finish-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; }
+.dc-finish-row .dc-field { flex: 1 1 10rem; }
+.dc-finish-row .btn { flex: 1 1 auto; }
+.dc-said { min-height: 1.4rem; font-size: var(--m2-text-chip); font-weight: 500; }
+
+/* ── печат (app/konfigurator-vrati/pechat) ── */
+.dc-print { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; align-items: start; margin-top: 1.5rem; }
+.dc-print-preview { display: flex; flex-direction: column; gap: 0.5rem; text-align: center; }
+.dc-print-preview .dc-preview-svg { height: 15rem; }
+.dc-print-table { margin-top: 0; }
+.dc-print-table th { width: 38%; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--m2-line); color: var(--m2-fg-secondary); font-size: inherit; font-weight: 400; text-align: left; vertical-align: top; }
+.dc-print-table .dc-print-amount { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.dc-print-total th, .dc-print-total td { border-bottom: 0; border-top: 1px solid var(--m2-fg); color: var(--m2-fg); font-weight: 500; }
+
+@media (max-width: 1100px) {
+  .dc { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-bottom: 1rem; }
+  .dc-step { padding: 1.25rem; border-radius: var(--m2-radius-card); }
+  .dc-split, .dc-finish { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .dc-nav-next { display: none; }
+  .dc-needs { text-align: left; }
+  .dc-review-price { display: block; }
+  .dc-review-price .dc-price { padding: 1rem; background: var(--m2-bg); }
+
+  /* лентата долу: цената и „Напред“; изгледът и цената по редове се отварят над нея */
+  .dc-bar { position: fixed; right: 0; bottom: 0; left: 0; z-index: 40; display: flex; align-items: center; gap: 0.75rem; min-height: var(--m2-dc-bar); padding: 0.6rem var(--m2-gutter) calc(0.6rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--m2-line); background: var(--m2-surface); }
+  .dc-bar-price { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; align-items: flex-start; gap: 0.1rem; min-height: 2.75rem; justify-content: center; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .dc-bar-label { max-width: 100%; overflow: hidden; font-weight: 500; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+  .dc-bar-hint { color: var(--m2-fg-secondary); font-size: var(--m2-text-tag); text-decoration: underline; text-underline-offset: 0.2em; }
+  .dc-bar .btn { flex: none; min-height: 3rem; padding: 0 1.4rem; }
+  .dc-aside { position: fixed; top: auto; right: 0; bottom: calc(var(--m2-dc-bar) + env(safe-area-inset-bottom)); left: 0; z-index: 39; display: none; max-height: min(70vh, 34rem); padding: 1rem var(--m2-gutter); border-top: 1px solid var(--m2-line); border-radius: var(--m2-radius-card) var(--m2-radius-card) 0 0; background: var(--m2-bg); box-shadow: var(--m2-shadow-pop); }
+  .dc-aside[data-open] { display: flex; }
+  .dc-preview-svg { height: 11rem; }
+  /* долната част на сайта се отдръпва с височината на лентата, за да не я закрива */
+  :root:has(.dc-bar) .m2-footer { padding-bottom: calc(18px + var(--m2-dc-bar) + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 700px) {
+  .dc-steps { gap: 0.3rem; }
+  .dc-step-chip { padding: 0 0.4rem; }
+  .dc-step-chip .dc-step-name { display: none; }
+  .dc-step-chip[aria-current="step"] { padding-right: 0.9rem; }
+  .dc-step-chip[aria-current="step"] .dc-step-name { display: inline; }
+  .dc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dc-swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dc-advanced-toggle { padding: 1rem 1.1rem; }
+  .dc-advanced-body { padding: 0.25rem 1.1rem 1.1rem; }
+  .dc-choices > div { grid-template-columns: minmax(0, 1fr); }
+  .dc-finish-main, .dc-finish-more { padding: 1.1rem; }
+  .dc-print { grid-template-columns: minmax(0, 1fr); }
+  .dc-print-preview .dc-preview-svg { height: 11rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-card, .dc-tab, .dc-check, .dc-chevron, .dc-svg-door, .dc-step-chip { transition: none; }
+}
+
+@media print {
+  .dc-print { grid-template-columns: 9rem minmax(0, 1fr); }
+  .dc-demo, .dc-alert { border: 1px solid var(--m2-fg); background: none; }
+}

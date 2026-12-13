@@ -15,7 +15,8 @@ import { mobileBar } from "@/content/navigation";
 import { PhoneIcon, PinIcon } from "./icons";
 
 const FIELD = "input, textarea, select";
-const NO_BAR = ["/vizualizator", "/admin"];
+// конфигураторът на врати има своя лента с цената и „Напред“
+const NO_BAR = ["/vizualizator", "/admin", "/konfigurator-vrati"];
 
 /** `phoneHref` идва от обекта в панела (lib/content, `mainPhone`), не от `content/site.ts` */
 export function MobileBar({ phoneHref }: { phoneHref: string }) {

@@ -1,4 +1,6 @@
 ﻿import type { Metadata } from "next";
+import { DOOR_CONFIGURATOR_PATH } from "@/content/door-configurator";
+import { doorConfiguratorOpen, loadDoorDataset } from "@/lib/doors/source";
 import { notFound, permanentRedirect } from "next/navigation";
 import { SeriesView } from "@/components/catalog/SeriesView";
 import { site } from "@/content/site";
@@ -87,6 +89,9 @@ export default async function SeriesPage({ params, searchParams }: Props) {
   const { section, series, tree, root, variant } = found;
   if (found.wrongCategory) permanentRedirect(seriesHref(series, tree, variant));
   const related = await relatedSeries(series, variant, tree);
+  // вратите, чиято колекция е в данните на конфигуратора, получават бутон „Конфигурирай вратата“
+  const doors = section.id === "doors" ? await loadDoorDataset() : null;
+  const doorCollection = doors && doorConfiguratorOpen(doors) ? doors.collections.find((c) => c.catalogSeries === series.slug) : undefined;
   return (
     <SeriesView
       section={section}
@@ -98,6 +103,7 @@ export default async function SeriesPage({ params, searchParams }: Props) {
       visualizerReady={isFloorReady(variant)}
       inquiryLive={inquiryLive()}
       patternOpen={one(query.sharka) === "1"}
+      doorConfiguratorHref={doorCollection ? `${DOOR_CONFIGURATOR_PATH}?kol=${doorCollection.id}` : undefined}
     />
   );
 }
