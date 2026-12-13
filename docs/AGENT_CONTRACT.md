@@ -574,7 +574,7 @@ Clients that ignore unknown fields are not affected.
 | `dataset` | string | Id and version of the configurator dataset the configuration was read from |
 | `quantity` | integer 1–20 | Number of identical doors |
 | `path` | string | Site path that reopens the same configuration (`/konfigurator-vrati?…`) |
-| `lines` | array of `{ label, value, note?, code?, mfr? }` | The configuration in readable Bulgarian, in display order. `code` and `mfr` are manufacturer codes and labels, present only where the dataset provides them |
+| `lines` | array of `{ label, value, note?, code?, mfr? }` | The configuration in readable Bulgarian, in display order. The set of rows depends on the door: a double-leaf door adds the rows for the second leaf („Второ крило“, „Ширина на второто крило“), a sliding door has a sliding-system row and no frame rows. Read rows by `label`; do not rely on their count or position. `code` and `mfr` are manufacturer codes and labels, present only where the dataset provides them |
 | `codes` | array of `{ label, code }`, optional | Price-list codes of the priced components, where the dataset provides them |
 | `priceShown` | `"total"`, `"partial"` or `"hidden"` | What the customer saw: an indicative total, only some lines, or no prices |
 | `demoData` | `true`, optional | The configuration was made with the synthetic demo dataset |
