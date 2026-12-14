@@ -13,6 +13,9 @@ async function throughMenu(page, name, href, sub) {
   if (page.viewportSize().width < 1000) {
     await page.locator("header .hx-burger").click();
     await page.locator("dialog.hx-mobile button", { hasText: name }).first().click();
+    // Баня: подкатегориите са в групи, които се отварят (решение № 128)
+    const group = page.locator(`dialog.hx-mobile :has(> button[aria-expanded="true"]) details.hx-mobile-group:has(a[href^="${href}/"]) summary`).first();
+    if (sub && await group.count()) await group.click();
     await (sub ? page.locator(`dialog.hx-mobile :has(> button[aria-expanded="true"]) a[href^="${href}/"]`).first() : page.locator(`dialog.hx-mobile a.hx-mobile-all[href="${href}"]`)).click();
   } else {
     await page.locator("header button.hx-link", { hasText: name }).first().hover();

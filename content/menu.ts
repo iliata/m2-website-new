@@ -12,7 +12,10 @@ export interface MenuPanel {
   /** Връзката „Всички …“ */
   all: string;
   /** `continued`: продължение на предишната колона (дълъг списък от една категория), без свое заглавие */
-  groups: { title: string; continued?: boolean; links: { label: string; href: string }[] }[];
+  /** `stacked`: групата стои в същата колона под предишната (къси групи, за да не станат колоните много) */
+  groups: { title: string; continued?: boolean; stacked?: boolean; links: { label: string; href: string }[] }[];
+  /** на телефон групите се отварят една по една, вместо един дълъг списък (Баня, решение № 128) */
+  accordion?: boolean;
   /** Картата със снимка вдясно */
   feature: { image: string; alt: string; title: string; text: string; href: string; action: string };
 }
@@ -116,16 +119,38 @@ export const menuPanels: Record<MenuSectionId, MenuPanel> = {
   bath: {
     lead: "Плочки, санитария, смесители и обзавеждане за цялата баня.",
     all: "Всичко за банята",
+    accordion: true,
     groups: [
       {
-        title: "Плочки и санитарен фаянс",
+        title: "Плочки",
         links: [
           { label: "Плочки - гранитогрес и фаянс", href: "/banya/plochki-granitogres-i-fayans" },
-          { label: "Санитарен фаянс", href: "/banya/sanitaren-fayans" },
         ],
       },
       {
         title: "Санитарен фаянс",
+        stacked: true,
+        links: [
+          { label: "Целият санитарен фаянс", href: "/banya/sanitaren-fayans" },
+        ],
+      },
+      {
+        title: "Промо комплекти и други",
+        stacked: true,
+        links: [
+          { label: "Промо комплекти", href: "/banya/sanitaren-fayans/promo-komplekti" },
+          { label: "Други", href: "/banya/sanitaren-fayans/drugi" },
+        ],
+      },
+      {
+        title: "Помощ",
+        stacked: true,
+        links: [
+          { label: "3D проект на баня", href: "/uslugi#3d-banya" },
+        ],
+      },
+      {
+        title: "Тоалетна и мивка",
         links: [
           { label: "Тоалетни чинии", href: "/banya/sanitaren-fayans/toaletni-chinii" },
           { label: "Казанчета и структури", href: "/banya/sanitaren-fayans/kazancheta-i-strukturi" },
@@ -134,28 +159,25 @@ export const menuPanels: Record<MenuSectionId, MenuPanel> = {
           { label: "Бидета", href: "/banya/sanitaren-fayans/bideta" },
           { label: "Писоари", href: "/banya/sanitaren-fayans/pisoari" },
           { label: "Умивалници", href: "/banya/sanitaren-fayans/umivalnitsi" },
-          { label: "Сифони", href: "/banya/sanitaren-fayans/sifoni" },
-          { label: "Смесители", href: "/banya/sanitaren-fayans/smesiteli" },
         ],
       },
       {
-        title: "Санитарен фаянс",
-        continued: true,
+        title: "Душ и вана",
         links: [
+          { label: "Смесители", href: "/banya/sanitaren-fayans/smesiteli" },
           { label: "Душове и душ системи", href: "/banya/sanitaren-fayans/dushove-i-dush-sistemi" },
           { label: "Вани", href: "/banya/sanitaren-fayans/vani" },
           { label: "Паравани и душ кабини", href: "/banya/sanitaren-fayans/paravani-i-dush-kabini" },
-          { label: "Мебели", href: "/banya/sanitaren-fayans/mebeli" },
-          { label: "Аксесоари", href: "/banya/sanitaren-fayans/aksesoari" },
-          { label: "Резервни части", href: "/banya/sanitaren-fayans/rezervni-chasti" },
-          { label: "Промо комплекти", href: "/banya/sanitaren-fayans/promo-komplekti" },
-          { label: "Други", href: "/banya/sanitaren-fayans/drugi" },
         ],
       },
       {
-        title: "Помощ",
+        title: "Мебели и аксесоари",
+        stacked: true,
         links: [
-          { label: "3D проект на баня", href: "/uslugi#3d-banya" },
+          { label: "Мебели", href: "/banya/sanitaren-fayans/mebeli" },
+          { label: "Аксесоари", href: "/banya/sanitaren-fayans/aksesoari" },
+          { label: "Сифони", href: "/banya/sanitaren-fayans/sifoni" },
+          { label: "Резервни части", href: "/banya/sanitaren-fayans/rezervni-chasti" },
         ],
       },
     ],

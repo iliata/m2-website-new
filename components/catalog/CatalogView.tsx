@@ -18,6 +18,8 @@ import { doorPortrait, presentationFacts, productLayout, productLayouts, type Pr
 import { brandSlug, catalogVariants, collectionSlug, queryHref, runQuery, TONES, toneOf, variantName, type CatalogQuery } from "@/lib/catalog/query";
 import { amountText, priceOrAsk, promoOf, promoPercent } from "@/lib/catalog/price";
 import { roomsOf } from "@/lib/catalog/rooms";
+import { BathGroups } from "@/components/catalog/BathGroups";
+import { bathGroupOf } from "@/content/bath-groups";
 import { categoryChain, categoryHref, isListed, seriesHref, subcategoryHref, type CategoryTree } from "@/lib/catalog/routes";
 import type { Category, Series, Tone } from "@/lib/catalog/types";
 import { breadcrumbLd } from "@/lib/seo";
@@ -89,11 +91,13 @@ export function CatalogView({ section, root, sub, tree, scope: all, rootIds, que
     <main id="main" className="wrap m2-inner-main material-catalog">
       <nav className="material-crumb" aria-label="Път"><Link href="/produkti" prefetch={false}>Каталог</Link><span aria-hidden="true">›</span>{root ? <Link href={section.href} prefetch={false}>{section.label}</Link> : <span aria-current="page">{section.label}</span>}{sub && root && <><span aria-hidden="true">›</span><Link href={base} prefetch={false}>{root.name}</Link></>}</nav>
       <SectionStage section={section} root={sub ?? root} tree={tree} scope={stageScope} lead={lead} />
+      {section.id === "bath" && <BathGroups tree={tree} withProducts={new Set([...chainsWithProducts, ...roots.map((item) => item.slug)])}
+        current={sub ?? (root && bathGroupOf(root.slug) ? root : undefined)} parent={roots.find((item) => tree.children(item.id).length)} />}
       <CatalogFilters base={base} query={query} total={result.total} facets={facets.filter(({ options }) => options.length)}
         tones={TONES.filter((tone) => tones.has(tone) || query.ton === tone)} allowLook={allowLook}
         showUsage={section.id === "floors"}
         areaFirst={["floors", "walls", "outdoor"].includes(section.id) || root?.id === "cat-106"} />
-      {roots.length > 1 && <nav className="material-categories" aria-label="Категории в раздела">
+      {roots.length > 1 && section.id !== "bath" && <nav className="material-categories" aria-label="Категории в раздела">
         <Link prefetch={false} aria-current={!root ? "page" : undefined} href={section.href}>Всички</Link>
         {roots.map((item) => <Link prefetch={false} key={item.id} aria-current={root?.id === item.id ? "page" : undefined} href={categoryHref(item)}>{item.name}</Link>)}
       </nav>}

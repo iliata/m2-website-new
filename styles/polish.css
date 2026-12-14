@@ -335,6 +335,17 @@
 .hx-mobile-sub > div { min-height: 0; overflow: hidden; display: grid; }
 .hx-mobile-sub a { display: flex; align-items: center; gap: 0.5rem; min-height: 46px; font-size: 1.05rem; }
 .hx-mobile-sub a:last-child { margin-bottom: 0.9rem; }
+/* Баня на телефон: групите се отварят една по една (решение № 128) */
+.hx-panel-stack { display: grid; gap: 1.5rem; align-content: start; }
+.hx-mobile-group summary { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 46px; font-size: 1.05rem; font-weight: 550; cursor: pointer; list-style: none; }
+.hx-mobile-group summary::-webkit-details-marker { display: none; }
+.hx-mobile-group[open] summary { color: var(--m2-wine); }
+.hx-mobile-group[open] .hx-plus::after { transform: rotate(0deg); }
+.hx-mobile-group .hx-plus { width: 14px; height: 14px; }
+.hx-mobile-group .hx-plus::before, .hx-mobile-group .hx-plus::after { inset: 6px 0 auto 0; }
+.hx-mobile-group a { padding-left: 0.9rem; color: var(--m2-fg-secondary); }
+.hx-mobile-group:last-child { margin-bottom: 0.9rem; }
+.hx-mobile-group summary:focus-visible { outline: 2px solid var(--m2-wine); outline-offset: 2px; }
 .hx-mobile-sub .hx-mobile-all { color: var(--m2-wine); font-weight: 550; }
 .hx-mobile-sub svg { width: 17px; height: 17px; }
 .hx-mobile-more { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; margin-top: 1.25rem; }
@@ -546,4 +557,41 @@
 /* на хартия: без лентата долу на телефон и без бутоните */
 @media print {
   .m-bar, .m2-skip, [data-print-hide] { display: none !important; }
+}
+
+
+/* ── Баня: категориите по групи (решение № 128) ── */
+.bath-groups { padding-block: 1.6rem 0.6rem; scroll-margin-top: 6rem; }
+.bath-groups-title { margin-bottom: 1rem; font-family: var(--m2-display); font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 400; letter-spacing: -0.02em; }
+.bath-groups-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; }
+.bath-group { padding: 1.2rem 1.25rem 1rem; border: 1px solid var(--m2-line); border-radius: var(--m2-radius-card); background: var(--m2-surface); }
+.bath-group h3 { font-size: 1.05rem; font-weight: 550; }
+.bath-group p { margin: 0.2rem 0 0.7rem; color: var(--m2-fg-secondary); font-size: 0.86rem; }
+.bath-group a, .bath-groups-fold a { display: flex; align-items: center; min-height: 40px; font-size: 0.95rem; transition: color var(--px-fast) ease; }
+.bath-group a:hover, .bath-groups-fold a:hover, .bath-near-all:hover { color: var(--m2-wine); }
+.bath-groups-fold { display: none; border-top: 1px solid var(--m2-line); }
+.bath-groups-fold details { border-bottom: 1px solid var(--m2-line); }
+.bath-groups-fold summary { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 52px; font-size: 1.05rem; font-weight: 550; cursor: pointer; list-style: none; }
+.bath-groups-fold summary::-webkit-details-marker { display: none; }
+.bath-groups-fold details[open] summary { color: var(--m2-wine); }
+.bath-groups-fold details[open] .hx-plus::after { transform: rotate(0deg); }
+.bath-groups-fold ul { padding-bottom: 0.6rem; }
+.bath-groups-fold a { min-height: 44px; padding-left: 0.9rem; }
+.bath-groups-fold summary:focus-visible, .bath-group a:focus-visible, .bath-near a:focus-visible { outline: 2px solid var(--m2-wine); outline-offset: 2px; }
+.bath-near { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; padding-block: 1rem; }
+.bath-near-title { color: var(--m2-fg-secondary); font-size: 0.86rem; font-weight: 550; }
+.bath-near ul { display: flex; flex-wrap: wrap; gap: 0.4rem; min-width: 0; }
+.bath-near li a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.42rem 0.95rem; border: 1px solid var(--m2-line); border-radius: var(--m2-radius-pill); background: var(--m2-surface); font-size: 0.86rem; transition: border-color var(--px-fast) ease, color var(--px-fast) ease; }
+.bath-near li a:hover { border-color: var(--m2-wine); color: var(--m2-wine); }
+.bath-near li a[aria-current] { background: var(--m2-wine); border-color: var(--m2-wine); color: var(--m2-surface); }
+.bath-near-all { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.86rem; text-decoration: underline; text-underline-offset: 0.2em; }
+.bath-groups > .bath-near-all { margin-top: 0.4rem; }
+@media (max-width: 700px) {
+  .bath-groups-grid { display: none; }
+  .bath-groups-fold { display: block; }
+  .bath-near { flex-wrap: nowrap; align-items: center; }
+  .bath-near-title { display: none; }
+  .bath-near ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .bath-near li { flex: 0 0 auto; }
+  .bath-near-all { flex: 0 0 auto; }
 }

@@ -14,7 +14,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { sections, type SectionConfig } from "@/config/sections";
-import { menuPanels, menuText, segmentPanel, type MenuSectionId } from "@/content/menu";
+import { menuPanels, menuText, segmentPanel, type MenuPanel, type MenuSectionId } from "@/content/menu";
 import { segments } from "@/content/segments";
 import { site } from "@/content/site";
 import { MyRoomCount } from "./HeartButton";
@@ -31,6 +31,16 @@ const segmentColumns = [segments.slice(0, 4), segments.slice(4)];
 
 /** Само разделите с панел в content/menu.ts. „За професионалисти“ не е в лентата (решение на собственика, 2026-12-07). */
 const barSections = sections.filter((s): s is SectionConfig & { id: MenuSectionId } => s.id in menuPanels);
+
+/** Колоните на панела: група със `stacked` стои под предишната в същата колона */
+function columnsOf(groups: MenuPanel["groups"]) {
+  const columns: MenuPanel["groups"][] = [];
+  for (const group of groups) {
+    if (group.stacked && columns.length) columns.at(-1)!.push(group);
+    else columns.push([group]);
+  }
+  return columns;
+}
 
 export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
   const pathname = usePathname();
@@ -159,15 +169,19 @@ export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
                 <Link prefetch={false} href={menuText.promos.href} className="hx-panel-promo">{menuText.promos.label}</Link>
               </div>
               <div className="hx-panel-groups">
-                {panel.groups.map((g, i) => (
-                  <div key={`${g.title}-${i}`}>
-                    {/* продължение на дълъг списък (санитарният фаянс): празно място вместо повторено заглавие */}
-                    <p className="hx-panel-group" aria-hidden={g.continued || undefined}>{g.continued ? "\u00a0" : g.title}</p>
-                    <ul>
-                      {g.links.map((l) => (
-                        <li key={l.href + l.label}><Link prefetch={false} href={l.href}>{l.label}</Link></li>
-                      ))}
-                    </ul>
+                {columnsOf(panel.groups).map((column, i) => (
+                  <div key={`${column[0].title}-${i}`} className={column.length > 1 ? "hx-panel-stack" : undefined}>
+                    {column.map((g) => (
+                      <div key={g.title + g.links[0]?.href}>
+                        {/* продължение на дълъг списък: празно място вместо повторено заглавие */}
+                        <p className="hx-panel-group" aria-hidden={g.continued || undefined}>{g.continued ? "\u00a0" : g.title}</p>
+                        <ul>
+                          {g.links.map((l) => (
+                            <li key={l.href + l.label}><Link prefetch={false} href={l.href}>{l.label}</Link></li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                   </div>
                 ))}
               </div>
@@ -235,9 +249,16 @@ export function Header({ variant = "solid" }: { variant?: "over" | "solid" }) {
                 <div className="hx-mobile-sub" inert={!on}>
                   <div>
                     <Link prefetch={false} href={s.href} className="hx-mobile-all">{p.all} <ArrowIcon /></Link>
-                    {p.groups.flatMap((g) => g.links).map((l) => (
-                      <Link prefetch={false} key={l.href + l.label} href={l.href}>{l.label}</Link>
-                    ))}
+                    {p.accordion
+                      ? p.groups.map((g) => (
+                        <details key={g.title} name={`hx-${s.id}`} className="hx-mobile-group">
+                          <summary>{g.title}<span className="hx-plus" aria-hidden="true" /></summary>
+                          {g.links.map((l) => <Link prefetch={false} key={l.href + l.label} href={l.href}>{l.label}</Link>)}
+                        </details>
+                      ))
+                      : p.groups.flatMap((g) => g.links).map((l) => (
+                        <Link prefetch={false} key={l.href + l.label} href={l.href}>{l.label}</Link>
+                      ))}
                   </div>
                 </div>
               </div>
