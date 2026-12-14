@@ -22,6 +22,21 @@
   --px-sage: #d6dcc9;
   --px-sand: #eddfcb;
   --px-night: #2b1d16;
+  /* Точките до покритията във филтрите на Баня (хром, черно, злато…): ориентир за цвета, не мостра. */
+  --px-finish-hrom: #d5d9dc;
+  --px-finish-cherno: #24201e;
+  --px-finish-grafit: #55575a;
+  --px-finish-byalo: #f7f5f0;
+  --px-finish-sivo: #a9aba9;
+  --px-finish-stomana: #b8b5ad;
+  --px-finish-zlato: #c9a45c;
+  --px-finish-rozovo-zlato: #cf9a86;
+  --px-finish-bronz: #8a6a4a;
+  --px-finish-darvo: #b08657;
+  /* Филтрите в списъците: ширината на страничната лента и листът на телефон. */
+  --px-side-w: 17rem;
+  --px-sheet-shadow: 0 -18px 50px rgb(42 31 25 / .22);
+  --px-backdrop: rgb(42 31 25 / .45);
   /* По-меки ъгли и кръгли бутони. */
   --m2-radius-pill: 999px;
   --m2-radius-card: 14px;

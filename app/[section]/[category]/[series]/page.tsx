@@ -9,7 +9,7 @@ import { site } from "@/content/site";
 import { catalog } from "@/lib/catalog";
 import { leadSentence } from "@/lib/catalog/description";
 import { CategoryTree, sectionBySlug, seriesHref, subcategoryHref } from "@/lib/catalog/routes";
-import { parseQuery, variantName } from "@/lib/catalog/query";
+import { variantName } from "@/lib/catalog/query";
 import { relatedSeries } from "@/lib/catalog/related-source";
 import { isFloorReady } from "@/lib/catalog/visualizer";
 import { inquiryLive } from "@/lib/inquiry";
@@ -83,7 +83,7 @@ export default async function SeriesPage({ params, searchParams }: Props) {
       catalog.listSeries({ sectionId: sub.section.id, categoryId: sub.root.id, withSubcategories: true }),
       catalog.sectionRoots(sub.section.id),
     ]);
-    return <CatalogView section={sub.section} root={sub.root} sub={sub.sub} tree={sub.tree} scope={scope} rootIds={rootIds} query={{ ...parseQuery(query), vid: sub.sub.slug }} />;
+    return <CatalogView section={sub.section} root={sub.root} sub={sub.sub} tree={sub.tree} scope={scope} rootIds={rootIds} />;
   }
   const tsvyat = one(query.tsvyat);
   const found = await load(p, tsvyat);
