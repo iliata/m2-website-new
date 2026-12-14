@@ -115,3 +115,48 @@
 [data-search] .cb .material-grid[data-layout="mixed"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 700px) { [data-search] .cb .material-grid[data-layout="mixed"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1280px) { [data-search] .cb .material-grid[data-layout="mixed"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Изгледът „По колекции“ (DECISIONS.md № 139): картата на колекция е с мозайка от до три снимки на модели */
+.cb-total-cols { font-weight: 400; color: var(--m2-fg-secondary); }
+.cb-col-photos { position: relative; display: grid; gap: .2rem; aspect-ratio: 1.26; overflow: hidden; background: var(--m2-gallery); }
+.cb-col-photos > span { position: relative; overflow: hidden; min-width: 0; min-height: 0; }
+.cb-col-photos img { object-fit: cover; transition: transform var(--m2-dur-slow, 1s) var(--m2-ease, ease); }
+.cb-col-photos:hover img, .cb-col-photos:focus-visible img { transform: scale(1.03); }
+.cb-col-photos[data-shots="2"] { grid-template-columns: 1fr 1fr; }
+.cb-col-photos[data-shots="3"] { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
+.cb-col-photos[data-shots="3"] > span:first-child { grid-row: 1 / 3; }
+[data-layout="doors"] > .cb-col-photos[data-shots] { grid-template-columns: repeat(3, 1fr); grid-template-rows: none; padding: .6rem; }
+[data-layout="doors"] > .cb-col-photos[data-shots="3"] > span:first-child { grid-row: auto; }
+[data-layout="doors"] > .cb-col-photos img { object-fit: contain; }
+.cb-col-photos .card-empty { place-self: center; }
+.cb-col-count { font-size: .9rem; color: var(--m2-fg-secondary); }
+.cb-col-note { font-size: .78rem; color: var(--m2-fg-secondary); }
+.cb-col-set + .cb-col-set { margin-top: 2.2rem; }
+@media (prefers-reduced-motion: reduce) { .cb-col-photos img { transition: none; } .cb-col-photos:hover img { transform: none; } }
+
+/* Началото на страница на колекция (№ 139): име, кратък текст от данните, цена „от“ и общото за моделите */
+.col-head { display: grid; gap: .7rem; padding: clamp(1.4rem, 3vw, 2.6rem); margin-bottom: clamp(1.2rem, 2.5vw, 2rem); border-radius: var(--m2-radius-card); background: var(--m2-surface-soft, var(--m2-gallery)); }
+.col-head h1 { font-family: var(--m2-display); font-size: clamp(2rem, 4.6vw, 3.4rem); font-weight: 400; line-height: 1.05; letter-spacing: -.025em; }
+.col-head-lead { max-width: 62ch; color: var(--m2-fg-secondary); }
+.col-head-price strong { font-size: 1.25rem; font-weight: 500; }
+.col-head-shared { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; }
+.col-head-shared div { display: grid; gap: .1rem; }
+.col-head-shared dt { font-size: .78rem; color: var(--m2-fg-secondary); }
+.col-head-shared dd { font-weight: 500; }
+.col-head .m2-text-link { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; gap: .4rem; }
+/* на страницата на продукт: другите модели от същата колекция */
+.col-more { display: grid; gap: 1rem; }
+.col-more-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
+.col-more-list a { display: grid; gap: .4rem; min-width: 0; }
+.col-more-list span.col-more-photo { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--m2-radius-card); background: var(--m2-gallery); }
+.col-more-list img { object-fit: cover; }
+.col-more-list strong { font-weight: 500; font-size: .92rem; overflow-wrap: anywhere; }
+.col-more-list small { color: var(--m2-fg-secondary); }
+
+/* Търсенето: колекциите, чието име е в заявката, стоят над продуктите (№ 139) */
+.cb-search-cols { display: grid; gap: .6rem; margin-bottom: 1.4rem; }
+.cb-search-cols h2 { font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--m2-fg-secondary); }
+.cb-search-cols ul { display: flex; flex-wrap: wrap; gap: .5rem; }
+.cb-search-cols a { display: grid; gap: .1rem; min-height: 44px; padding: .5rem .9rem; border: 1px solid var(--m2-border); border-radius: var(--m2-radius-card); }
+.cb-search-cols a:hover, .cb-search-cols a:focus-visible { border-color: var(--m2-fg); }
+.cb-search-cols span { font-size: .82rem; color: var(--m2-fg-secondary); }

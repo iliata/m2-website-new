@@ -10,7 +10,10 @@ import { type CategoryTree } from "../routes";
 import type { Series } from "../types";
 import type { IndexVariant } from "./types";
 import { buildRows, type Labels } from "./build";
-import { normalize, type SearchRow } from "./search";
+import { normalize, type SearchCollection, type SearchRow } from "./search";
+import { collectionsWithPages } from "../collection-paths";
+import { collectionRules } from "../collection-rules";
+import { seriesHref } from "../routes";
 
 export const SEARCH_FILE = "search";
 
@@ -47,6 +50,25 @@ export interface SearchFile {
   v: 1;
   rows: SearchRow[];
   labels: Labels;
+  /** колекциите: показват се първи, когато името им е в заявката (DECISIONS.md № 139) */
+  cols: SearchCollection[];
+}
+
+/** Колекциите за търсенето: групите със своя страница (Баня) и сериите с поне `minModels` варианта */
+function searchCollections(all: Series[], tree: CategoryTree): SearchCollection[] {
+  const out: SearchCollection[] = collectionsWithPages(tree, all).collections.map(({ collection, href }) => ({
+    l: collection.label, ...(collection.brand ? { b: collection.brand } : {}), c: tree.get(collection.categoryId)?.name ?? "", h: href, n: collection.members.length,
+  }));
+  for (const series of all) {
+    if (series.unlisted || series.variants.length < collectionRules.minModels) continue;
+    const root = tree.root(series.categoryId);
+    if (!root) continue;
+    // вратите се казват „Врата Trend“: името на колекцията е без общата дума
+    const bare = series.collection ?? series.name.replace(/^Врата\s+/u, "");
+    const match = bare !== series.name ? { m: bare } : {};
+    out.push({ l: series.name, ...(series.brand ? { b: series.brand } : {}), ...match, c: root.name, h: seriesHref(series, tree), n: series.variants.length });
+  }
+  return out;
 }
 
 export function buildSearchRows(all: Series[], tree: CategoryTree): SearchFile {
@@ -91,5 +113,5 @@ export function buildSearchRows(all: Series[], tree: CategoryTree): SearchFile {
     }
     return out;
   });
-  return { v: 1, rows, labels };
+  return { v: 1, rows, labels, cols: searchCollections(all, tree) };
 }

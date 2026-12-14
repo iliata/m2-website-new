@@ -99,6 +99,13 @@ export default async function SeriesPage({ params, searchParams }: Props) {
   const doorQuery = !doors || !doorConfiguratorOpen(doors) || isGeneratedHandleVariant(variant.id) ? null : ownModel ?? doorConfiguratorQuery(matchDoorProduct(doors, { slug: series.slug, name: series.name, brand: series.brand, collection: series.collection, variantNames: series.variants.map((v) => v.name) }));
   // зарежда се тук, а не в началото на файла: съдържанието от панела е само за сървъра, а помощниците на тази
   // страница се ползват и от тестове (lib/catalog/agent-index-http.test.ts)
+  // вратите: конфигураторът на цялата колекция, когато серията е колекция от набора му (№ 139)
+  const doorCol = doors && doorQuery ? doors.collections.find((c) => c.catalogSeries === series.slug) : undefined;
+  // Баня: колекцията, в която продуктът е модел, и до осем други модела от нея (№ 139)
+  const { loadCollections } = await import("@/lib/catalog/collection-pages");
+  const cols = section.id === "bath" ? await loadCollections() : null;
+  const col = cols?.bySeries.get(series.id);
+  const colHref = col && cols ? cols.hrefOf.get(col) : undefined;
   const { deliveryNote } = await import("@/lib/content");
   return (
     <SeriesView
@@ -113,6 +120,8 @@ export default async function SeriesPage({ params, searchParams }: Props) {
       deliveryNote={await deliveryNote()}
       patternOpen={one(query.sharka) === "1"}
       doorConfiguratorHref={doorQuery ? `${DOOR_CONFIGURATOR_PATH}?${doorQuery}` : undefined}
+      doorCollection={doorCol ? { name: doorCol.label, href: `${DOOR_CONFIGURATOR_PATH}?kol=${encodeURIComponent(doorCol.id)}` } : undefined}
+      collection={col && colHref ? { label: col.label, href: colHref, total: col.members.length, others: col.members.filter((x) => x.id !== series.id).slice(0, 8) } : undefined}
     />
   );
 }

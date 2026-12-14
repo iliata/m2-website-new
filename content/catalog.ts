@@ -253,6 +253,8 @@ export const seriesText = {
   inquiry: "Изпратете запитване",
   /** продукт без цена: действието вместо мъртъв надпис (жалба T06) */
   askPrice: "Поискайте цена",
+  /** под цената: датата на последното опресняване на цените (DECISIONS.md № 140) */
+  pricesAsOf: (date: string) => `Цени към ${date}`,
   askPriceNote: "Цената на този продукт се дава от наш консултант. Отговаряме с цена с ДДС.",
   askPriceMessage: (name: string) => `Моля, изпратете ми цена за ${name}.`,
   /** без измислени срокове (жалба T01); сменя се от панела: „Фирма и правни текстове“ */
@@ -291,3 +293,20 @@ export const helperText = {
   unknown: (what: string[]) => `Не знаем: ${what.join(", ")}`,
   more: "Покажете още",
 } as const;
+
+/** Страницата на колекция и връзките към нея (DECISIONS.md № 139). Текстът е само от данните: брой, марка, категория. */
+export const collectionText = {
+  kicker: "Колекция",
+  lead: (count: number, name: string, brand: string, list: string) =>
+    `${count} ${count === 1 ? "продукт" : "продукта"} от колекцията ${name}${brand ? ` на ${brand}` : ""} в „${list}“. Изберете модел, за да видите размерите, покритието и цената му.`,
+  sharedLabel: "Общо за всички модели в колекцията",
+  /** редове от таблицата на стария сайт, които не описват колекцията */
+  skipShared: ["Производител", "Колекция", "Тип"] as readonly string[],
+  back: (list: string) => `Всички в „${list}“`,
+  title: (label: string, list: string) => `${label} — ${list}`,
+  description: (count: number, label: string, list: string) => `Колекция ${label}: ${count} продукта в „${list}“. Вижте ги в шоурума на М2 Флорингс в София.`,
+  /** на страницата на продукт */
+  crumb: (label: string) => `Колекция ${label}`,
+  moreTitle: (label: string) => `Още от колекцията ${label}`,
+  moreAll: (count: number) => `Вижте всички ${count} в колекцията`,
+};

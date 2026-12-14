@@ -119,6 +119,8 @@ export const nav: NavSection[] = [
         about: "Данните на конфигуратора: колекции, опции, съвместимост и ценова листа. Качване от таблици, преглед какво липсва и публикуване." },
       { id: "banya-pregled", label: "Преглед на Баня", href: "/admin/katalog/banya-pregled", roles: ["owner"], built: true, stage: "намиране",
         about: "Продуктите от „Санитарен фаянс“ без подкатегория и тези, чието име сочи друга. Приемате предложението или избирате категория." },
+      { id: "kolektsii", label: "Колекции", href: "/admin/katalog/kolektsii", roles: ["owner"], built: true, stage: "колекции",
+        about: "Продуктите от Баня, за които правилата не намират колекция с доказателство. Избирате колекция или казвате, че няма." },
       { id: "kachestvo", label: "Качество", href: "/admin/katalog/kachestvo", roles: all, built: true, stage: "етап 3",
         about: "Продуктите без цена, снимка, етикет или характеристики. „Поправи следващия“ отваря нужното поле." },
       { id: "sinhron", label: "Синхрон с Gensoft", href: "/admin/katalog/sinhron", roles: all, built: false, stage: "етап 3 и 5",

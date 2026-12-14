@@ -39,6 +39,8 @@ export interface SiteSeriesFields {
   summary?: string;
   /** категорията на сайта (връзката към категорията в източника е отделна, ADMIN_PLAN §4.2) */
   categoryId?: string;
+  /** колекцията в Баня, решена в панела: „Марка|Име“ или „-“ за „без колекция“ (DECISIONS.md № 139) */
+  collectionRef?: string;
   filters?: SiteFilters;
   seoTitle?: string;
   seoDescription?: string;
@@ -76,7 +78,7 @@ export interface PublishedSiteData {
 export const emptySiteData = (): PublishedSiteData => ({ format: 1, series: {}, promotions: [], tryStops: {}, restrictedBrands: {} });
 
 /** Полетата, които панелът може да пише. Всичко друго идва от източника и не се приема от никоя форма. */
-export const SITE_SERIES_KEYS = ["visible", "productType", "summary", "categoryId", "filters", "seoTitle", "seoDescription", "variants"] as const;
+export const SITE_SERIES_KEYS = ["visible", "productType", "summary", "categoryId", "collectionRef", "filters", "seoTitle", "seoDescription", "variants"] as const;
 export const SITE_VARIANT_KEYS = ["hidden", "tone", "primaryImage", "imageRoles", "imageAlts"] as const;
 export const SITE_FILTER_KEYS = ["rooms", "durability", "moisture", "underfloorHeating"] as const;
 
@@ -152,6 +154,7 @@ export function applyFields(series: Series, fields: SiteSeriesFields, categories
       out.sectionId = cat.sectionId;
     }
   }
+  if (fields.collectionRef?.trim()) out.collectionRef = fields.collectionRef.trim();
   const fl = fields.filters;
   if (fl && Object.keys(fl).length) {
     out.characteristics = { ...series.characteristics };

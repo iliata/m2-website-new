@@ -9,7 +9,8 @@ import { sections } from "@/config/sections";
 import { facetText } from "@/content/filters";
 import { searchText as t } from "@/content/search";
 import { parseState, run, stateHref } from "@/lib/catalog/facets/engine";
-import { search, type SearchRow } from "@/lib/catalog/facets/search";
+import Link from "next/link";
+import { matchCollections, search, type SearchCollection, type SearchRow } from "@/lib/catalog/facets/search";
 import type { FacetDef, FacetResult, FilterState, IndexRow } from "@/lib/catalog/facets/types";
 import { Shell } from "./Shell";
 import { loadFile, setUrl, useSearch } from "./store";
@@ -17,6 +18,7 @@ import { loadFile, setUrl, useSearch } from "./store";
 interface SearchFile {
   rows: SearchRow[];
   labels: Record<string, Record<string, string>>;
+  cols?: SearchCollection[];
 }
 const SEARCH_KEYS = ["razdel", "kategoria", "marka", "promo"];
 const PER_SECTION = 8;
@@ -98,18 +100,24 @@ export function SearchBrowser({ start, none }: {
     }));
   }, [compute, state]);
 
+  const cols = useMemo(() => (file?.cols && q ? matchCollections(file.cols, q) : []), [file, q]);
+  const colsBlock = cols.length > 0 && <nav className="cb-search-cols" aria-label={t.collections} data-search-collections>
+    <h2>{t.collections}</h2>
+    <ul>{cols.map((col) => <li key={col.h}><Link href={col.h} prefetch={false}><strong>{col.l}</strong><span>{t.collectionIn(col.c, col.n)}</span></Link></li>)}</ul>
+  </nav>;
+
   if (!q) return <>{start}</>;
   if (failed) return <div className="cb-failed" role="alert"><p>{t.failed}</p><button type="button" className="btn btn-o" onClick={retry}>{t.retry}</button></div>;
   if (!outcome || exact) return <p className="cb-note" role="status" data-search-loading>{t.loading}</p>;
-  if (!outcome.scores.size) return <div data-search-none>{none}</div>;
+  if (!outcome.scores.size) return <div data-search-none>{colsBlock}{none}</div>;
 
   const fixed = outcome.corrected.length > 0;
-  const notice = (fixed || outcome.partial) && <p className="cb-unknown" data-search-notice>
+  const note = (fixed || outcome.partial) && <p className="cb-unknown" data-search-notice>
     {fixed && <span>{t.correctedFrom(outcome.corrected.map(([typed]) => typed).join(", "))} <strong>{t.corrected(outcome.corrected.reduce((text, [typed, found]) => text.replace(typed, found), outcome.words.join(" ")))}</strong></span>}
     {outcome.partial && <span>{t.partial}</span>}
   </p>;
   return <Shell base={BASE} textKey="q" state={state} result={result} fallback={last} defs={defs} failed={false} onRetry={retry}
     compute={compute} ensure={() => undefined} navigate={(next, mode) => setUrl(stateHref(BASE, { ...next, tarsi: q }, "q"), mode)}
-    allowScene={false} layoutTitles={{}} search notice={notice} overview={overview}
+    allowScene={false} layoutTitles={{}} search notice={(colsBlock || note) ? <>{colsBlock}{note}</> : undefined} overview={overview}
     empty={undefined} />;
 }

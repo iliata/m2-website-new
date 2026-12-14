@@ -3,6 +3,8 @@
  * Всичко се чете от данните; каквото го няма, остава без стойност („няма данни“), не се допълва.
  * Работи при сборката и при рисуването на готовите страници (не в браузъра).
  */
+import { collectionRules } from "../collection-rules";
+import { collectionOf } from "../collections";
 import { finishLabels, flagLabels, tileShapeLabels } from "@/content/catalog";
 import { plankKindLabels, roomLabels, toneLabels } from "@/content/characteristics";
 import { FACET_MIN, facetOrder, facetText, widthBands } from "@/content/filters";
@@ -80,6 +82,7 @@ export function buildRows(list: Series[], tree: CategoryTree, orderOf?: (series:
     (labels[key] ??= {})[value] = text;
     return value;
   };
+  const rootOf = (id: string) => tree.root(id)?.id;
   const rows = list.map((series, index): IndexRow => {
     const layout = productLayout(series, tree);
     const kind = discoveryKind(series, tree);
@@ -91,10 +94,12 @@ export function buildRows(list: Series[], tree: CategoryTree, orderOf?: (series:
     };
     put("vid", chainOf(series));
     put("razdel", [series.sectionId]);
-    if (series.brand) put("marka", [label("marka", brandSlug(series.brand), series.brand)]);
-    if (series.collection && (series.sectionId === "doors" || tree.root(series.categoryId)?.id === "cat-106")) {
-      put("kolektsiya", [label("kolektsiya", collectionSlug(series.collection), series.collection)]);
-    }
+    // Баня: колекцията и марката от правилата за колекциите (марката е в името и когато полето ѝ е празно)
+    const grouped = collectionOf(series, rootOf, collectionRules);
+    const brand = series.brand ?? grouped.brand ?? null;
+    if (brand) put("marka", [label("marka", brandSlug(brand), brand)]);
+    if (grouped.ref) put("kolektsiya", [label("kolektsiya", grouped.ref.key, grouped.ref.label)]);
+    else if (series.collection && series.sectionId === "doors") put("kolektsiya", [label("kolektsiya", collectionSlug(series.collection), series.collection)]);
     put("obekt", series.segments ?? []);
     if (series.sectionId === "floors") {
       put("za", FLAG_IDS.map((flag) => {
@@ -190,7 +195,8 @@ export function buildRows(list: Series[], tree: CategoryTree, orderOf?: (series:
       id: series.id, h: base, n: series.name, t: productTypeOf(series), l: layout, f,
       r: recommendedRank(series), o: orderOf?.(series) ?? index, x,
     };
-    if (series.brand) row.b = series.brand;
+    if (brand) row.b = brand;
+    if (grouped.ref) row.g = grouped.ref.key;
     if (numbers.length) row.d = Math.max(...numbers);
     if (series.variantLabel) row.vl = series.variantLabel;
     if (kind) row.k = kind;

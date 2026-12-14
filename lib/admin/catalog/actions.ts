@@ -253,3 +253,23 @@ export async function resolveBathReview(_prev: CatalogActionState, form: FormDat
   return ok(target === item.categoryId ? t.bathReview.kept(source.name) : t.bathReview.saved(source.name, children.find((category) => category.id === target)?.name ?? ""));
 }
 
+
+/** „Каталог → Колекции“ (решение № 139): собственикът слага продукт в позната колекция или казва, че няма такава */
+export async function resolveCollectionReview(_prev: CatalogActionState, form: FormData): Promise<CatalogActionState> {
+  const ctx = await staffOr("catalog.review", "catalog.collectionReview");
+  if ("status" in ctx) return ctx;
+  const owned = sourceOwnedKeys(form.keys());
+  if (owned.length) return refuseOwned(ctx, "collection-review", owned);
+  const { collectionReviewFor } = await import("./collection-review");
+  const { queue, options } = await collectionReviewFor(ctx.store);
+  const item = queue.find((one) => one.series.slug === str(form, "seriya"));
+  if (!item) return fail(t.collectionReview.notInQueue);
+  const none = str(form, "reshenie") === "none";
+  const choice = options.find((option) => option.value === str(form, "kolektsiya"));
+  if (!none && !choice) return fail(t.collectionReview.badChoice, { errors: { kolektsiya: t.collectionReview.badChoice } });
+  const codes = item.series.variants.map((variant) => variant.code);
+  const record = await ctx.store.catalog.recordFor(item.series.id, codes);
+  await ctx.store.catalog.bulkPublish([{ key: record?.key ?? item.series.id, codes, patch: { collectionRef: none ? "-" : choice!.value } }], actorOf(ctx.user), randomUUID());
+  refreshSite();
+  return ok(none ? t.collectionReview.savedNone(item.series.name) : t.collectionReview.saved(item.series.name, choice!.label));
+}

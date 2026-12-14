@@ -54,6 +54,7 @@ export function parseState(params: Params, keys: readonly string[] = FACET_KEYS)
     stranitsa: Number.isInteger(page) && page > 1 ? Math.min(page, 400) : 1,
     bez,
     snimki: read(params, "snimki") === "detail" ? "detail" : undefined,
+    pokazi: ((view) => (view === "kolektsii" || view === "produkti" ? view : undefined))(read(params, "pokazi")),
     tarsi: (read(params, "tarsi") ?? read(params, "q"))?.slice(0, 80),
   };
 }
@@ -70,6 +71,7 @@ export function stateQuery(state: FilterState, textKey: "tarsi" | "q" = "tarsi",
   if (state.bez.length) p.set("bez", state.bez.join(","));
   if (state.podredi !== "rec") p.set("podredi", state.podredi);
   if (state.snimki) p.set("snimki", state.snimki);
+  if (state.pokazi) p.set("pokazi", state.pokazi);
   if (state.stranitsa > 1) p.set("stranitsa", String(state.stranitsa));
   // запетаите между стойностите остават четими в адреса
   return p.toString().replaceAll("%2C", ",");
@@ -100,7 +102,7 @@ export function clearGroup(state: FilterState, key: string): FilterState {
 
 /** Маха всички филтри; подредбата, изгледът и заявката за търсене (на страницата за търсене) остават */
 export const clearAll = (state: FilterState, keepText = false): FilterState =>
-  ({ ...emptyState(), podredi: state.podredi, snimki: state.snimki, tarsi: keepText ? state.tarsi : undefined });
+  ({ ...emptyState(), podredi: state.podredi, snimki: state.snimki, pokazi: state.pokazi, tarsi: keepText ? state.tarsi : undefined });
 
 /** Брой активни филтри (за бутона на телефон) */
 export const activeCount = (state: FilterState, textCounts = true) =>

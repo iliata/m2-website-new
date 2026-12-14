@@ -7,7 +7,9 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { filterText as t, sortLabels } from "@/content/filters";
 import { activeCount, chips, clearAll, clearGroup, layoutGroups, pick, stateHref, toggle } from "@/lib/catalog/facets/engine";
+import type { CollectionView } from "@/lib/catalog/facets/collections";
 import type { FacetDef, FacetResult, FilterState, Sort } from "@/lib/catalog/facets/types";
+import { CollectionCard } from "./CollectionCard";
 import { FilterPanel, unknownAbout } from "./FilterPanel";
 import { MaterialCard } from "./MaterialCard";
 
@@ -37,13 +39,18 @@ export interface ShellProps {
   empty?: ReactNode;
   /** бележка над списъка (търсенето: поправена дума, най-близки резултати) */
   notice?: ReactNode;
+  /** изгледът „По колекции“ (DECISIONS.md № 139): кой е избран и списъкът за него, когато е готов */
+  show?: { mode: "kolektsii" | "produkti"; byDefault: "kolektsii" | "produkti"; view: CollectionView | null };
   /** преглед по раздели вместо един списък (търсенето без избран раздел) */
   overview?: { key: string; title: string; total: number; items: FacetResult["items"]; more?: { label: string; state: FilterState } }[];
 }
 
-export function Shell({ base, textKey = "tarsi", state, result, fallback, defs, failed, onRetry, compute, ensure, navigate, allowScene, layoutTitles, search, empty, notice, overview }: ShellProps) {
+export function Shell({ base, textKey = "tarsi", state, result, fallback, defs, failed, onRetry, compute, ensure, navigate, allowScene, layoutTitles, search, empty, notice, overview, show }: ShellProps) {
   const shown = result ?? fallback;
-  const busy = !result;
+  const cols = show?.mode === "kolektsii" ? show.view : null;
+  const busy = !result || (show?.mode === "kolektsii" && !cols);
+  const pageNow = cols?.page ?? shown.page;
+  const pagesNow = cols?.pages ?? shown.pages;
   const scene = !!state.snimki;
   const unit = state.merka && shown.units.includes(state.merka) ? state.merka : shown.units[0];
   const active = activeCount(state, !search);
@@ -109,11 +116,15 @@ export function Shell({ base, textKey = "tarsi", state, result, fallback, defs, 
 
     <section className="cb-main" id="mostri" ref={top} aria-label={t.results}>
       <div className="cb-bar" data-bar-hide>
-        <p className="cb-total" role="status" aria-live="polite"><strong data-total>{t.count(shown.total)}</strong>{busy && !failed && <span className="sr-only"> · {t.updating}</span>}</p>
+        <p className="cb-total" role="status" aria-live="polite"><strong data-total>{t.count(shown.total)}</strong>{cols && <span className="cb-total-cols" data-collections={cols.collections}> · {t.collection.summary(cols.collections, cols.singles)}</span>}{busy && !failed && <span className="sr-only"> · {t.updating}</span>}</p>
         <button type="button" ref={opener} className="cb-open" onClick={open} aria-haspopup="dialog" data-open-filters>
           <i aria-hidden="true" />{t.openButton}{active > 0 && <b aria-label={t.activeFilters(active)}>{active}</b>}
         </button>
-        {allowScene && <div className="cb-view" role="group" aria-label={t.view.label}>
+        {show && <div className="cb-view cb-show" role="group" aria-label={t.show.label} data-show={show.mode}>
+          <button type="button" aria-pressed={show.mode === "kolektsii"} onClick={() => go({ ...state, pokazi: show.byDefault === "kolektsii" ? undefined : "kolektsii", stranitsa: 1 })} data-show-collections>{t.show.collections}</button>
+          <button type="button" aria-pressed={show.mode === "produkti"} onClick={() => go({ ...state, pokazi: show.byDefault === "produkti" ? undefined : "produkti", stranitsa: 1 })} data-show-products>{t.show.products}</button>
+        </div>}
+        {allowScene && show?.mode !== "kolektsii" && <div className="cb-view" role="group" aria-label={t.view.label}>
           <button type="button" aria-pressed={!scene} onClick={() => go({ ...state, snimki: undefined }, "replace")}>{t.view.product}</button>
           <button type="button" aria-pressed={scene} onClick={() => go({ ...state, snimki: "detail" }, "replace")}>{t.view.scene}</button>
         </div>}
@@ -151,7 +162,17 @@ export function Shell({ base, textKey = "tarsi", state, result, fallback, defs, 
             })}
           </div>
         </section>)}
-        {!overview && groups.map(({ layout, items }, group) => <div className="material-set" key={`${layout}-${group}`}>
+        {cols && cols.groups.map((part, group) => <div className="material-set cb-col-set" key={`${part.title}-${group}`} data-maker={part.title || undefined}>
+          {part.title && <h2 className="material-set-title">{part.title}</h2>}
+          <div className="material-grid" data-layout="mixed">
+            {part.entries.map((entry, index) => {
+              if (entry.col) return <CollectionCard key={`c-${entry.col.key}`} card={entry.col} index={group === 0 ? index : 1} />;
+              const chosen = pick(entry.item.row, entry.item.variants, false, entry.item.lead);
+              return <MaterialCard key={entry.item.row.id} row={entry.item.row} lead={chosen.lead} swatches={chosen.swatches} scene={false} index={group === 0 ? index : 1} />;
+            })}
+          </div>
+        </div>)}
+        {!overview && !cols && show?.mode !== "kolektsii" && groups.map(({ layout, items }, group) => <div className="material-set" key={`${layout}-${group}`}>
           {groups.length > 1 && grouped && layoutTitles[layout] && <h2 className="material-set-title">{layoutTitles[layout]}</h2>}
           <div className="material-grid" data-layout={layout}>
             {items.map(({ row, variants, lead }, index) => {
@@ -172,10 +193,10 @@ export function Shell({ base, textKey = "tarsi", state, result, fallback, defs, 
         </div> : empty)}
       </div>
 
-      {shown.pages > 1 && !overview && <nav className="material-pagination" aria-label={t.pages}>
-        {shown.page > 1 && <a href={stateHref(base, { ...state, stranitsa: shown.page - 1 }, textKey)} onClick={(event) => { event.preventDefault(); toPage(shown.page - 1); }} data-page="prev">{t.prev}</a>}
-        <span>{t.page(shown.page, shown.pages)}</span>
-        {shown.page < shown.pages && <a href={stateHref(base, { ...state, stranitsa: shown.page + 1 }, textKey)} onClick={(event) => { event.preventDefault(); toPage(shown.page + 1); }} data-page="next">{t.next}</a>}
+      {pagesNow > 1 && !overview && <nav className="material-pagination" aria-label={t.pages}>
+        {pageNow > 1 && <a href={stateHref(base, { ...state, stranitsa: pageNow - 1 }, textKey)} onClick={(event) => { event.preventDefault(); toPage(pageNow - 1); }} data-page="prev">{t.prev}</a>}
+        <span>{t.page(pageNow, pagesNow)}</span>
+        {pageNow < pagesNow && <a href={stateHref(base, { ...state, stranitsa: pageNow + 1 }, textKey)} onClick={(event) => { event.preventDefault(); toPage(pageNow + 1); }} data-page="next">{t.next}</a>}
       </nav>}
     </section>
 

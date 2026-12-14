@@ -212,6 +212,8 @@ export interface Series {
   name: string;
   brand: string | null;
   collection: string | null;
+  /** ръчно зададена колекция от панела: „Марка|Име“ или „-“ за „без колекция“ (lib/catalog/collections.ts) */
+  collectionRef?: string;
   sectionId: SectionId;
   categoryId: string;
   visibility?: CatalogVisibility;

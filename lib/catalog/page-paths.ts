@@ -7,6 +7,7 @@
  */
 import { sections } from "@/config/sections";
 import { snapshotKey } from "@/lib/routing/snapshots";
+import { collectionsWithPages } from "./collection-paths";
 import { CategoryTree, subcategoryHref, subcategoryPages } from "./routes";
 import type { Category, Series } from "./types";
 
@@ -35,6 +36,8 @@ export function catalogPagePaths(categories: Category[], series: Series[]): Page
     const url = subcategoryHref(c, tree)!;
     pages.push({ url, key: url, kind: "category" });
   }
+  // страниците на колекциите в Баня (решение № 139)
+  for (const { href } of collectionsWithPages(tree, series).collections) pages.push({ url: href, key: href, kind: "category" });
   for (const s of series) {
     const section = s.sectionId && slugOf.get(s.sectionId);
     const category = tree.root(s.categoryId)?.slug;

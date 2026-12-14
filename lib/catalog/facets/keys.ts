@@ -9,7 +9,7 @@ export const FACET_KEYS = [
   "liniya", "otvaryane", "shirina-krilo", "falts", "staklo", "razdel", "kategoria",
 ] as const;
 
-export const STATE_KEYS = ["ot", "do", "merka", "podredi", "stranitsa", "bez", "snimki", "tarsi", "q"] as const;
+export const STATE_KEYS = ["ot", "do", "merka", "podredi", "stranitsa", "bez", "snimki", "pokazi", "tarsi", "q"] as const;
 
 const all = new Set<string>([...FACET_KEYS, ...STATE_KEYS, "bez-info"]);
 

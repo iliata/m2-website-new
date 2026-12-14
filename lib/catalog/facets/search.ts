@@ -247,3 +247,45 @@ export function search(rows: SearchRow[], query: string): SearchOutcome {
   }
   return outcome;
 }
+
+/** Колекция в индекса за търсене (DECISIONS.md № 139): име, производител, къде е и колко модела има */
+export interface SearchCollection {
+  /** „Grohe Essence“ */
+  l: string;
+  /** производителят: думите му не са име на колекцията */
+  b?: string;
+  /** името за сравняване, когато е различно от показаното („Trend“ за „Врата Trend“) */
+  m?: string;
+  /** списъкът, в който е: „Смесители“ */
+  c: string;
+  h: string;
+  n: number;
+}
+
+/**
+ * Колекциите, чието име е в заявката: всяка дума от името (без производителя) се намира сред думите на заявката,
+ * на която и да е азбука („тренд“ → Trend, „зен“ → Zenn). Първо точните съвпадения, после по брой модели.
+ */
+export function matchCollections(collections: SearchCollection[], query: string, limit = 6): SearchCollection[] {
+  const typed = queryWords(query).flatMap((word) => alternatives(word).map(([form]) => form));
+  if (!typed.length) return [];
+  const hit = (token: string) => {
+    let best = 0;
+    for (const form of typed) {
+      if (form === token) return 2;
+      if (form.length >= 3 && token.startsWith(form) && token.length - form.length <= 1) best = 1;
+    }
+    return best;
+  };
+  const tokens = (text: string) => normalize(text).split(/[^\p{L}\p{N}.+]+/u).filter(Boolean);
+  const found: [SearchCollection, number][] = [];
+  for (const collection of collections) {
+    const brand = new Set(tokens(collection.b ?? ""));
+    // числата в името („Zenn 30“) не са задължителни в заявката
+    const name = tokens(collection.m ?? collection.l).filter((token) => !brand.has(token) && !/^\d+$/u.test(token));
+    if (!name.length || name.length > 3) continue;
+    const scores = name.map(hit);
+    if (scores.every((score) => score > 0)) found.push([collection, Math.min(...scores)]);
+  }
+  return found.sort((a, b) => b[1] - a[1] || b[0].n - a[0].n).slice(0, limit).map(([collection]) => collection);
+}

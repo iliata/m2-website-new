@@ -13,7 +13,7 @@ import { SectionHead } from "@/components/home/SectionHead";
 import { CheckIcon, CubeIcon, PinIcon } from "@/components/icons";
 import { JsonLd } from "@/components/seo/JsonLd";
 import type { SectionConfig } from "@/config/sections";
-import { catalogText, seriesText } from "@/content/catalog";
+import { catalogText, seriesText, collectionText } from "@/content/catalog";
 import { durabilityLabels, moistureLabels, roomLabels } from "@/content/characteristics";
 import { site } from "@/content/site";
 import { cleanDescription, leadSentence } from "@/lib/catalog/description";
@@ -25,6 +25,7 @@ import { roomsOf } from "@/lib/catalog/rooms";
 import { cardVariant, collectionSlug, money, toneOf, variantName } from "@/lib/catalog/query";
 import { amountText, priceText, promoOf } from "@/lib/catalog/price";
 import { doorCatalogText } from "@/content/door-catalog";
+import { pricesAsOf, pricesAsOfText } from "@/lib/catalog/prices-version";
 import type { Related } from "@/lib/catalog/related";
 import { categoryHref, type CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import type { Category, Series, Variant } from "@/lib/catalog/types";
@@ -61,12 +62,18 @@ export function SeriesView({
   inquiryLive,
   patternOpen,
   doorConfiguratorHref,
+  doorCollection,
+  collection,
   deliveryNote,
 }: {
   /** редът за срока на доставка до запитването (lib/content: deliveryNote) */
   deliveryNote?: string;
   /** само за врата, чиято колекция е в данните на конфигуратора: адресът му с избраната колекция */
   doorConfiguratorHref?: string;
+  /** вратите: конфигураторът, отворен на цялата колекция („Конфигурирай врата от TREND“; № 139) */
+  doorCollection?: { name: string; href: string };
+  /** продуктът е модел в колекция със своя страница (Баня; № 139): връзка към нея и другите модели */
+  collection?: { label: string; href: string; total: number; others: Series[] };
   /** подът минава прага на визуализатора → бутон „Виж в моята стая“ (решение 4) */
   visualizerReady: boolean;
   inquiryLive: boolean;
@@ -130,6 +137,7 @@ export function SeriesView({
           { name: catalogText.breadcrumbHome, href: "/" },
           { name: section.label, href: section.href },
           { name: root.name, href: categoryHref(root) },
+          ...(collection ? [{ name: collection.label, href: collection.href }] : []),
           { name: s.name, href: seriesHref(s, tree) },
         ])}
       />
@@ -141,6 +149,7 @@ export function SeriesView({
           <Link prefetch={false} href="/">Начало</Link><span aria-hidden="true">/</span>
           <Link prefetch={false} href={section.href}>{section.label}</Link><span aria-hidden="true">/</span>
           <Link prefetch={false} href={categoryHref(root)}>{root.name}</Link>
+          {collection && <><span aria-hidden="true">/</span><Link prefetch={false} href={collection.href} data-collection-link>{collectionText.crumb(collection.label)}</Link></>}
         </nav>
         <div className="product-images">
           <figure className={`product-main-image${portrait ? " product-main-focused" : ""}`}>
@@ -213,6 +222,8 @@ export function SeriesView({
                   <p className="text-chip text-fg-secondary">{priceText(v.secondaryPrice)}</p>
                 )}
                 {v.price.from && <p className="max-w-measure-md text-chip text-fg-secondary">{doorCatalogText.fromNote}</p>}
+                {/* цените от стария сайт носят датата на последното опресняване; вратите Barański са от друг източник (№ 140) */}
+                {!v.price.from && <p className="text-chip text-fg-secondary" data-prices-as-of={pricesAsOf}>{seriesText.pricesAsOf(pricesAsOfText)}</p>}
               </div>
             ) : (
               <p className="mt-1.5 text-lead" data-price-on-request>{catalogText.priceOnRequest}</p>
@@ -298,6 +309,7 @@ export function SeriesView({
               </Link>
             )}
             {doorConfiguratorHref && <p className="text-small text-fg-secondary">{doorUi.entryNote}</p>}
+            {doorCollection && <Link className="m2-text-link" href={doorCollection.href} prefetch={false} data-door-collection-entry>{doorUi.entryCollection(doorCollection.name)}</Link>}
             {visualizer && (
               <Link className="btn btn-o w-full" href={seeInRoomHref}>
                 <CubeIcon /> Пробвайте със своя снимка
@@ -338,6 +350,17 @@ export function SeriesView({
       )}
 
       <InquiryForm productName={productName} code={v.code} href={seriesHref(s, tree, v)} live={inquiryLive} pro={s.sectionId === "pro"} askArea={soldByArea(s, layout)} askPrice={!v.price} />
+
+      {collection && collection.others.length > 0 && (
+        <section className="wrap mt-26" data-collection-more>
+          <SectionHead title={collectionText.moreTitle(collection.label)} link={{ label: collectionText.moreAll(collection.total), href: collection.href }} />
+          <div className="grid-products gap-x-6 gap-y-10 max-sm:grid-cols-2 max-sm:gap-x-4">
+            {collection.others.map((x) => (
+              <SeriesCard key={x.id} series={x} variant={cardVariant(x)} href={seriesHref(x, tree)} layout={productLayout(x, tree)} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {fromCollection.length > 0 && (
         <section className="wrap mt-26">

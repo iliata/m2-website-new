@@ -104,6 +104,13 @@ scripts/             scrape.ts, slice-images.ts, screenshots.ts
   `tests/e2e-smoke/cx.spec.mjs` (вървят с `npm run test:e2e:smoke` и срещу пробния сайт с `npm run test:e2e:nav-staging`)
 - `npm run check:needinfo` — какво още липсва преди пускане: непопълнените ключове в `content/needinfo.ts` и страниците от
   последната сборка с видим маркер `[TODO: …]`; с `-- --launch` спира с грешка (`docs/NEEDINFO.md`, DECISIONS.md № 138)
+- `npx tsx --conditions=react-server scripts/collections.ts` — колекциите (DECISIONS.md № 139): отчет по категории в
+  `reports/collections-report.md` и списъкът за преглед `data/review/collections.json`; с `--suggest` извежда познатите
+  имена в `data/collections.json` от данните (после се преглеждат на ръка). `npx tsx scripts/check-collections-admin.ts` —
+  „Каталог → Колекции“ в панела на 1440 и 390 (сайтът при разработка)
+- `npm run prices:refresh-old-site` — цените от стария сайт (№ 140): проба, която само пише отчет с разликите в `reports/`;
+  с `-- --apply` записва новите цени, пази предишните в `data/prices/history/` и датата в `data/prices/version.json`
+  („Цени към <дата>“ на сайта); след това `npm run catalog`
 - `npx tsx scripts/check-bath-review.ts` — „Каталог → Преглед на Баня“ в панела на 1440 и 390 (сайтът при разработка; № 134)
 - `npm run check:redirects` — всяка цел в `data/redirects.json` е страница на сайта, без вериги (без мрежа)
 - `npm run visualizer:floors [вариант…]` — изрязва дъските за визуализатора (праг, отчет, `data/review/visualizer-floors.json`)

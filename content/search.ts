@@ -11,6 +11,9 @@ export const searchText = {
   all: "Всички",
   /** „Всички 120 в Подове“ */
   moreIn: (count: string, section: string) => `Всички ${count} в „${section}“`,
+  /** колекциите, чието име е в заявката, стоят над продуктите (DECISIONS.md № 139) */
+  collections: "Колекции",
+  collectionIn: (list: string, count: number) => `${list} · ${count} ${count === 1 ? "модел" : "модела"}`,
   more: "Покажете още",
   none: {
     title: (q: string) => `Не намерихме нищо за „${q}“`,

@@ -36,7 +36,9 @@ export function snapshotKey(pathname: string, params: URLSearchParams): string |
   }
   // списък с избор от филтрите (решение № 131): една готова страница за всеки избор; изборът се прилага в браузъра
   // върху статичния индекс, затова Next не се вика. Важи за разделите, категориите и подкатегориите.
-  if (sectionSlugs.includes(parts[1]) && parts.length <= 4 && onlyListingParams(keys)) return pathname;
+  // и за страниците на колекциите (№ 139): …/kolektsiya/<ключ> в категория или подкатегория
+  const listing = parts.length <= 4 || (parts.length <= 6 && parts.at(-2) === "kolektsiya");
+  if (sectionSlugs.includes(parts[1]) && listing && onlyListingParams(keys)) return pathname;
   // търсенето (решение № 132): една готова страница за всяка заявка; търси се в браузъра
   if (pathname === "/tarsene" && onlyListingParams(keys)) return pathname;
   return null;

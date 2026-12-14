@@ -125,6 +125,21 @@ export const filterText = {
   activeFilters: (n: number) => `избрани филтри: ${n}`,
   pages: "Страници на списъка",
   view: { label: "Изглед на снимките", product: "Мостри", scene: "Фотографии" },
+  /** изгледът на списъка (DECISIONS.md № 139) */
+  show: { label: "Подреждане на списъка", collections: "По колекции", products: "Всички продукти" },
+  collection: {
+    /** „12 модела“, „3 от 12 декора“ */
+    models: (matched: number, total: number, noun: "model" | "decor" | "product") => {
+      const word = noun === "model" ? (total === 1 ? "модел" : "модела") : noun === "decor" ? (total === 1 ? "декор" : "декора") : total === 1 ? "продукт" : "продукта";
+      return matched < total ? `${matched} от ${total} ${word}` : `${total} ${word}`;
+    },
+    open: "Вижте колекцията",
+    photoAlt: (name: string) => `Колекция ${name}`,
+    drawn: "Чертежите са ориентировъчни",
+    other: "Други",
+    summary: (collections: number, singles: number) =>
+      `${collections === 1 ? "1 колекция" : `${collections.toLocaleString("bg-BG")} колекции`}${singles ? ` и ${singles === 1 ? "1 отделен продукт" : `${singles.toLocaleString("bg-BG")} отделни продукта`}` : ""}`,
+  },
   textSearch: { label: "Име или код", submit: "Търсете в списъка" },
   unknown: (count: string, about: string) => `Още ${count} без данни за ${about}`,
   unknownShow: "Покажете и тях",
