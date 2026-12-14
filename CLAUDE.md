@@ -111,6 +111,7 @@ scripts/             scrape.ts, slice-images.ts, screenshots.ts
   `INQUIRY_LOCAL_STORE`, виж началото на файла); `npx tsx scripts/door-data.ts` — данните му (`docs/DOOR-CONFIGURATOR.md`);
   `npx tsx scripts/door-prices.ts --markup <коефициент>` — внася ценовите отчети за вратите в `.door-data/` (извън git):
   набор с крайни цени за сборката (`M2_DOOR_DATA=public`) и отчет по колекции (`docs/DOOR-CONFIGURATOR.md` § 10);
+  `npx tsx scripts/door-catalog-match.ts` — кой продукт от каталога към коя колекция и модел води бутонът „Конфигурирай вратата“;
   `npx tsx scripts/check-doors-admin.ts` — внасянето на данните му през панела („Каталог → Конфигуратор на врати“)
 - `npm run cf:build` — сборката за пробния сайт в Cloudflare Workers (нищо не качва): каталогът на парчета
   (`npm run shards` → `.shards/`), Worker-ът в `.open-next/`, готовите страници под `_html/` и проверка на лимитите
