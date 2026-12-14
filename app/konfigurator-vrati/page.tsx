@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { DoorConfigurator } from "@/components/doors/DoorConfigurator";
+import { DoorConfiguratorFromUrl } from "@/components/doors/DoorConfiguratorFromUrl";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { DOOR_CONFIGURATOR_PATH, doorUi } from "@/content/door-configurator";
 import { site } from "@/content/site";
-import { shareFromParams } from "@/lib/doors/share";
 import { doorConfiguratorOpen, doorDatasetForClient } from "@/lib/doors/source";
 import { inquiryLive } from "@/lib/inquiry";
 import "@/styles/configurator.css";
@@ -19,12 +18,12 @@ export const metadata: Metadata = {
 };
 
 /**
- * Конфигураторът на интериорни врати (DECISIONS.md № 96–104). Данните и дали се показват цени се решават на
- * сървъра при всяка заявка (lib/doors/source.ts): с изключени цени ценовата листа изобщо не стига до браузъра.
- * Изборът идва от адреса, затова споделената връзка отваря същата врата.
+ * Конфигураторът на интериорни врати (DECISIONS.md № 96–104). Данните и дали се показват цени се решават при
+ * сборката (lib/doors/source.ts): с изключени цени ценовата листа изобщо не стига до браузъра.
+ * Страницата е готова, без сървър при заявка (№ 146). Изборът идва от адреса и се чете в браузъра, затова
+ * споделената връзка отваря същата врата.
  */
-export default async function DoorConfiguratorPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const params = await searchParams;
+export default async function DoorConfiguratorPage() {
   const { dataset, showPrices } = await doorDatasetForClient();
   if (!doorConfiguratorOpen(dataset)) notFound();
   return (
@@ -42,7 +41,7 @@ export default async function DoorConfiguratorPage({ searchParams }: { searchPar
             {doorUi.demoBanner}
           </p>
         )}
-        <DoorConfigurator dataset={dataset} showPrices={showPrices} initialShare={shareFromParams(params)} initialCollection={typeof params.kol === "string" ? params.kol : undefined} live={inquiryLive()} />
+        <DoorConfiguratorFromUrl dataset={dataset} showPrices={showPrices} live={inquiryLive()} />
       </main>
       <Footer />
     </>
