@@ -98,6 +98,10 @@ scripts/             scrape.ts, slice-images.ts, screenshots.ts
   до работещия `npm run dev` (за Lighthouse; Lighthouse е в `D:\dev-cache	ools\lh`, не е глобален)
 - `npm run screenshots -- <фаза>` — скрийншоти 1440 и 390 (сайтът трябва да върви на :3000) → `screenshots/<фаза>/`; страниците над 8000 px
   се записват на части (`<име>-2.png`, …). В Git Bash пред пътищата: `MSYS_NO_PATHCONV=1`
+- Филтрите и търсенето работят в браузъра върху готови файлове `/idx/*.json` (`lib/catalog/facets/`, DECISIONS.md № 131–132):
+  `npx tsx --conditions=react-server scripts/cx/facets-report.ts > reports/facets-report.md` — кои групи филтри се показват
+  по категории, с покритието, и колко тежат файловете (`docs/plans/filters-facets.md`); проверките с браузър са в
+  `tests/e2e-smoke/cx.spec.mjs` (вървят с `npm run test:e2e:smoke` и срещу пробния сайт с `npm run test:e2e:nav-staging`)
 - `npm run check:redirects` — всяка цел в `data/redirects.json` е страница на сайта, без вериги (без мрежа)
 - `npm run visualizer:floors [вариант…]` — изрязва дъските за визуализатора (праг, отчет, `data/review/visualizer-floors.json`)
 - `npm run admin:seed` — примерни данни за панела (`/admin`, само при `npm run dev`); `npm run check:admin` и
