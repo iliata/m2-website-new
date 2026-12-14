@@ -28,6 +28,14 @@ const wrangler = readFileSync(path.join(ROOT, "wrangler.jsonc"), "utf8");
 const origin = /"M2_AGENT_CATALOG_ORIGIN"\s*:\s*"(https:\/\/[^"/]+)"/.exec(wrangler)?.[1];
 if (!origin) throw new Error("wrangler.jsonc: липсва vars.M2_AGENT_CATALOG_ORIGIN (https://…, без път)");
 
+// Знакът за готова сборка (.open-next/build-ok.json) се записва чак накрая; без него `npm run cf:deploy` отказва да
+// качи (scripts/cf-deploy.mjs). Така спряла по средата сборка не може да стигне до сайта.
+const STAMP = path.join(ROOT, ".open-next/build-ok.json");
+const LOCK = path.join(ROOT, ".cf-build.lock");
+rmSync(STAMP, { force: true });
+writeFileSync(LOCK, `${process.pid} ${new Date().toISOString()}\n`);
+process.on("exit", () => rmSync(LOCK, { force: true }));
+
 const missing = (name) => path.join(ROOT, `.cf-build-no-${name}.json`);
 const env = {
   ...process.env,
@@ -109,13 +117,26 @@ async function snapshotPages() {
     const kinds = {};
     const skipped = [];
     let saved = 0;
+    let retried = 0;
     let next = 0;
     const started = Date.now();
     async function worker() {
       while (next < list.length) {
         const page = list[next++];
-        const response = await fetch(base + page.url, { headers, redirect: "manual", signal: AbortSignal.timeout(120_000) });
-        const text = await response.text();
+        // местният сървър понякога прекъсва връзката, когато компютърът е натоварен: до три опита с пауза
+        let response;
+        let text = "";
+        for (let attempt = 1; ; attempt++) {
+          try {
+            response = await fetch(base + page.url, { headers, redirect: "manual", signal: AbortSignal.timeout(120_000) });
+            text = await response.text();
+            break;
+          } catch (error) {
+            if (attempt >= 3) throw new Error(`${page.url}: ${error instanceof Error ? error.message : error} (след ${attempt} опита)`);
+            retried++;
+            await new Promise((resolve) => setTimeout(resolve, 2000 * attempt));
+          }
+        }
         if (response.status >= 500) throw new Error(`${page.url}: отговор ${response.status}`);
         if (response.status !== 200 || !(response.headers.get("content-type") ?? "").includes("text/html")) {
           skipped.push(`${page.url} (${response.status})`);
@@ -132,7 +153,7 @@ async function snapshotPages() {
     }
     await Promise.all(Array.from({ length: 6 }, worker));
     const summary = Object.entries(kinds).map(([kind, n]) => `${kind}: ${n}`).join(", ");
-    console.log(`  готово за ${Math.round((Date.now() - started) / 1000)} s`);
+    console.log(`  готово за ${Math.round((Date.now() - started) / 1000)} s${retried ? `; повторени заявки: ${retried}` : ""}`);
     return { saved, skipped, summary };
   } finally {
     server.kill();
@@ -244,3 +265,8 @@ if (files > MAX_FILES || largest.size > MAX_FILE_BYTES) {
   process.exit(1);
 }
 console.log(`Адрес на сайта в сборката: ${origin}`);
+
+// сборката е завършила и е минала проверките: знакът, който cf-deploy.mjs иска
+const commit = spawnSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).stdout.trim();
+writeFileSync(STAMP, `${JSON.stringify({ builtAt: new Date().toISOString(), commit, origin, pages: copied + snapshot.saved, expectedPages: snapshot.saved + snapshot.skipped.length, skipped: snapshot.skipped.length, files, indexFiles: idxFiles, doorData: process.env.M2_DOOR_DATA ?? "" }, null, 2)}\n`);
+console.log("Сборката е готова за качване: .open-next/build-ok.json");

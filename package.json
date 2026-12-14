@@ -40,7 +40,7 @@
     "shards": "tsx --conditions=react-server scripts/build-shards.ts",
     "cf:build": "node scripts/cf-build.mjs",
     "cf:preview": "wrangler dev --port 8787",
-    "cf:deploy": "wrangler deploy",
+    "cf:deploy": "node scripts/cf-deploy.mjs",
     "check:needinfo": "tsx scripts/check-needinfo.ts",
     "check:redirects": "tsx --conditions=react-server scripts/check-redirects.ts"
   },

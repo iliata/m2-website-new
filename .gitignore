@@ -34,3 +34,4 @@ viz-eval-photos/
 
 # Данните на конфигуратора на врати с листови цени на доставчика не влизат в git (docs/DOOR-CONFIGURATOR.md)
 .door-data/
+.cf-build.lock

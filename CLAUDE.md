@@ -134,7 +134,7 @@ scripts/             scrape.ts, slice-images.ts, screenshots.ts
 - `npm run cf:build` — сборката за пробния сайт в Cloudflare Workers (нищо не качва): каталогът на парчета
   (`npm run shards` → `.shards/`), Worker-ът в `.open-next/`, готовите страници под `_html/` и проверка на лимитите
   на безплатния план. `npm run cf:preview` го пуска местно на :8787 (workerd, местна D1; ключовете за проба са в
-  `.dev.vars`, извън git). `npm run cf:deploy` качва на `*.workers.dev` — **само след изрично потвърждение от
+  `.dev.vars`, извън git). `npm run cf:deploy` (с предпазител: качва само завършена и цяла сборка, `docs/DEPLOY.md`) качва на `*.workers.dev` — **само след изрично потвърждение от
   собственика**. Подробности: `DECISIONS.md` → „Пробен сайт в Cloudflare Workers“
 - Имейлите (Brevo): без ключ при разработка писмата отиват в `.admin-local/mail-outbox/`; ръчните стъпки за
   ключа и DNS са в `docs/MAIL.md`
