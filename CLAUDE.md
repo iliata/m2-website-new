@@ -109,6 +109,8 @@ scripts/             scrape.ts, slice-images.ts, screenshots.ts
 - `npx tsx --conditions=react-server scripts/check-doors.ts` — конфигураторът на врати на 390 и 1440: седемте стъпки,
   цената по редове, запитването, панелът, връзката и печатът (сайтът при разработка с `M2_DOOR_CONFIG_PRICES=1` и
   `INQUIRY_LOCAL_STORE`, виж началото на файла); `npx tsx scripts/door-data.ts` — данните му (`docs/DOOR-CONFIGURATOR.md`);
+  `npx tsx scripts/door-prices.ts --markup <коефициент>` — внася ценовите отчети за вратите в `.door-data/` (извън git):
+  набор с крайни цени за сборката (`M2_DOOR_DATA=public`) и отчет по колекции (`docs/DOOR-CONFIGURATOR.md` § 10);
   `npx tsx scripts/check-doors-admin.ts` — внасянето на данните му през панела („Каталог → Конфигуратор на врати“)
 - `npm run cf:build` — сборката за пробния сайт в Cloudflare Workers (нищо не качва): каталогът на парчета
   (`npm run shards` → `.shards/`), Worker-ът в `.open-next/`, готовите страници под `_html/` и проверка на лимитите
