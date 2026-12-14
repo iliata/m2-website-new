@@ -21,12 +21,16 @@ async function load() {
 
 /**
  * Двете части на търсенето се смятат заедно. При разработка едно търсене иска главния файл и няколко файла с карти
- * един след друг: сметнатото се пази за няколко секунди, за да не се смята целият каталог за всеки от тях.
+ * един след друг: сметнатото се пази, докато каталогът е същият (списъкът на сериите е нов след „Публикувай“ в панела).
  */
-let searchMemo: { at: number; value: ReturnType<typeof splitSearch> } | null = null;
+const searchMemo = new WeakMap<object, ReturnType<typeof splitSearch>>();
 function searchParts(all: Parameters<typeof buildSearchRows>[0], tree: CategoryTree) {
-  if (!searchMemo || Date.now() - searchMemo.at > 15_000) searchMemo = { at: Date.now(), value: splitSearch(buildSearchRows(all, tree)) };
-  return searchMemo.value;
+  let value = searchMemo.get(all);
+  if (!value) {
+    value = splitSearch(buildSearchRows(all, tree));
+    searchMemo.set(all, value);
+  }
+  return value;
 }
 
 export async function generateStaticParams() {

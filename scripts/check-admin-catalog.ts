@@ -156,7 +156,9 @@ async function publicLabel(page: Page, href: string) {
 
 async function publicCard(page: Page, series: Series, href: string) {
   await page.goto(`${base}/tarsene?q=${encodeURIComponent(series.name)}`, { waitUntil: "networkidle" });
-  const card = page.locator(`a[href="${href}"]`).first();
+  // картата на продукта, не връзката към колекцията над резултатите (същият адрес, DECISIONS.md № 139)
+  const card = page.locator(`.material-entry a[href="${href}"]`).first();
+  await card.waitFor({ timeout: 15_000 }).catch(() => undefined);
   if (!(await card.count())) return null;
   const text = await card.evaluate((a) => (a.closest("article, li, div")?.textContent ?? a.textContent ?? "").replace(/\s+/g, " "));
   const image = await card.evaluate((a) => (a.closest("article, li, div")?.querySelector("img") ?? a.querySelector("img"))?.getAttribute("src") ?? "");
