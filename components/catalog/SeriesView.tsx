@@ -61,7 +61,10 @@ export function SeriesView({
   inquiryLive,
   patternOpen,
   doorConfiguratorHref,
+  deliveryNote,
 }: {
+  /** редът за срока на доставка до запитването (lib/content: deliveryNote) */
+  deliveryNote?: string;
   /** само за врата, чиято колекция е в данните на конфигуратора: адресът му с избраната колекция */
   doorConfiguratorHref?: string;
   /** подът минава прага на визуализатора → бутон „Виж в моята стая“ (решение 4) */
@@ -212,7 +215,7 @@ export function SeriesView({
                 {v.price.from && <p className="max-w-measure-md text-chip text-fg-secondary">{doorCatalogText.fromNote}</p>}
               </div>
             ) : (
-              <p className="mt-1.5 text-lead">{catalogText.priceOnRequest}</p>
+              <p className="mt-1.5 text-lead" data-price-on-request>{catalogText.priceOnRequest}</p>
             )}
           </div>
 
@@ -285,9 +288,10 @@ export function SeriesView({
           )}
 
           <div className="flex flex-col gap-2.5">
-            <a className="btn btn-p w-full" href="#zapitvane">
-              {seriesText.inquiry}
+            <a className="btn btn-p w-full" href="#zapitvane" data-ask-price={v.price ? undefined : ""}>
+              {v.price ? seriesText.inquiry : seriesText.askPrice}
             </a>
+            {deliveryNote && <p className="text-small text-fg-secondary" data-delivery-note>{deliveryNote}</p>}
             {doorConfiguratorHref && (
               <Link className="btn btn-o w-full" href={doorConfiguratorHref} prefetch={false} data-door-entry>
                 {doorUi.entry}
@@ -333,7 +337,7 @@ export function SeriesView({
         </section>
       )}
 
-      <InquiryForm productName={productName} code={v.code} href={seriesHref(s, tree, v)} live={inquiryLive} pro={s.sectionId === "pro"} askArea={soldByArea(s, layout)} />
+      <InquiryForm productName={productName} code={v.code} href={seriesHref(s, tree, v)} live={inquiryLive} pro={s.sectionId === "pro"} askArea={soldByArea(s, layout)} askPrice={!v.price} />
 
       {fromCollection.length > 0 && (
         <section className="wrap mt-26">

@@ -434,7 +434,7 @@ function VisitError({ field }: { field: string }) {
 
 /* ───────────────────────── Фирмени факти ───────────────────────── */
 
-export function FactsEditor(p: Base<{ items: { id: keyof typeof factLabel; value: string; unit: string; confirmed: boolean }[] }>) {
+export function FactsEditor(p: Base<{ items: { id: keyof typeof factLabel; value: string; unit: string; confirmed: boolean }[]; notes?: { delivery: string } }>) {
   return (
     <DocForm {...p}>
       <div className="ad-facts">
@@ -450,6 +450,11 @@ export function FactsEditor(p: Base<{ items: { id: keyof typeof factLabel; value
           </fieldset>
         ))}
       </div>
+      <fieldset className="ad-card ad-fieldset">
+        <legend className="ad-h3">{t.firm.notesTitle}</legend>
+        <p className="ad-hint">{t.firm.deliveryHint}</p>
+        <TextField path={["notes", "delivery"]} label={t.firm.delivery} max={160} />
+      </fieldset>
     </DocForm>
   );
 }

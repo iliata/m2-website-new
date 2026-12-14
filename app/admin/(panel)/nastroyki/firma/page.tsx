@@ -34,7 +34,7 @@ export default async function FirmPage() {
           ))}
         </ul>
       </section>
-      <FactsEditor recordKey={keys.facts} version={w.version} initial={w.doc} canEdit={canEdit} canPublish={canPublish} />
+      <FactsEditor recordKey={keys.facts} version={w.version} initial={{ ...w.doc, notes: { delivery: w.doc.notes?.delivery ?? "" } }} canEdit={canEdit} canPublish={canPublish} />
       <section className="ad-card" aria-labelledby="legal-title">
         <h2 id="legal-title" className="ad-h2">{t.firm.legalTitle}</h2>
         <p className="ad-muted">{t.firm.legalLead}</p>

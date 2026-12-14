@@ -642,6 +642,7 @@ export function RoomStudio({ rooms, initial }: Props) {
           busy={busy}
           onError={() => setNoGl(true)}
         />
+        <p className="vz-note vz-approx" data-testid="vz-approx">{t.work.approx}</p>
         {own && (brushing && fix ? (
           <div className="vz-brushbar" data-active="" role="group" aria-label={t.fix.bar}>
             <div className="vz-seg" role="group" aria-label={t.fix.surface}>
@@ -662,8 +663,10 @@ export function RoomStudio({ rooms, initial }: Props) {
             <p className="vz-note" data-testid="vz-brush-hint">{t.fix.hint[fix.surface][fix.mode]}</p>
           </div>
         ) : (
-          <div className="vz-brushbar">
+          <div className="vz-brushbar" data-testid="vz-fix-tools">
+            <p className="vz-note vz-fix-find">{t.fix.find}</p>
             <button type="button" className={doubt ? "btn btn-p vz-btn" : "btn btn-o vz-btn"} onClick={startBrush} data-testid="vz-brush-open">{t.fix.open}</button>
+            <button type="button" className="chip" onClick={() => { setFixOpen(true); document.getElementById("vz-fix")?.scrollIntoView({ block: "center" }); }} data-testid="vz-corners-open">{t.fix.openCorners}</button>
           </div>
         ))}
         <div className="vz-under">
@@ -755,7 +758,7 @@ export function RoomStudio({ rooms, initial }: Props) {
         )}
 
         {own && (
-          <details className="vz-fix" open={fixOpen} onToggle={(event) => { const open = event.currentTarget.open; setFixOpen(open); if (!open && fix?.mode === "corners") { setFix(null); setDraft(null); } }}>
+          <details className="vz-fix" id="vz-fix" open={fixOpen} onToggle={(event) => { const open = event.currentTarget.open; setFixOpen(open); if (!open && fix?.mode === "corners") { setFix(null); setDraft(null); } }}>
             <summary>{t.fix.title}</summary>
             <p className="vz-note">{t.fix.lead}</p>
             {draft ? (

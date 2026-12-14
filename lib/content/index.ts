@@ -1,3 +1,4 @@
+import { seriesText } from "@/content/catalog";
 import "server-only";
 /**
  * Единственият вход към съдържанието за публичните страници: публикуваното от панела, а без него стойностите по
@@ -113,6 +114,12 @@ export function contactPlacesFrom(locations: Location[], sections: PageSection[]
 export async function shownFacts(): Promise<{ id: string; label: string; value: string }[]> {
   const facts = await doc<FactsDoc>(keys.facts, defaultFacts);
   return facts.items.filter(factShown).map((f) => ({ id: f.id, label: [f.unit.trim(), factCaptions[f.id].caption].filter(Boolean).join(" "), value: f.value.trim() }));
+}
+
+/** Редът за срока на доставка до запитването на продукта (жалба T01): от панела, иначе честният текст по подразбиране */
+export async function deliveryNote(): Promise<string> {
+  const facts = await doc<FactsDoc>(keys.facts, defaultFacts);
+  return facts.notes?.delivery?.trim() || seriesText.delivery;
 }
 
 export const factShown = (f: CompanyFact) => f.confirmed && f.value.trim().length > 0;

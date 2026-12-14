@@ -65,7 +65,10 @@ export function InquiryFields({
   attachByDefault = false,
   pro = false,
   askArea = true,
+  defaultMessage,
 }: {
+  /** готов текст в съобщението („Поискайте цена“); клиентът може да го смени */
+  defaultMessage?: string;
   products: FormProduct[];
   live: boolean;
   source: FormSource;
@@ -220,7 +223,7 @@ export function InquiryFields({
       )}
       <label className="col-span-full flex flex-col gap-1.5 text-chip">
         {t.message}
-        <textarea className="field min-h-28" name="message" rows={3} {...invalid("message")} />
+        <textarea className="field min-h-28" name="message" rows={3} defaultValue={defaultMessage} {...invalid("message")} />
         {fieldError("message")}
       </label>
       {pictures.length > 0 && (

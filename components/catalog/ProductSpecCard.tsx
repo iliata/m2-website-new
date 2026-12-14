@@ -46,8 +46,18 @@ function Rows({ rows }: { rows: SpecRow[] }) {
   );
 }
 
+/**
+ * Първо важното, което знаем; после останалото, което знаем. Всичко без данни е свито зад „Още характеристики“,
+ * вместо дълъг списък „Уточнява се при запитване“ (обходът от 2026-12, жалба T04). Ако за продукта не знаем нито едно
+ * важно поле, важните се показват, за да се вижда какво да се пита.
+ */
 export function ProductSpecCard({ group, rows }: { group: SpecGroup; rows: SpecRow[] }) {
   const { heading, doorGuide } = specSchemas[group];
+  const key = rows.filter(({ importance }) => importance === "key");
+  const known = [...key.filter(({ value }) => value), ...rows.filter(({ importance, value }) => importance === "secondary" && value)];
+  const bare = !key.some(({ value }) => value);
+  const shown = bare ? [...key, ...known] : known;
+  const rest = rows.filter((row) => !shown.includes(row));
   return (
     <section className="wrap mt-26 product-spec-card" aria-labelledby="product-spec-title">
       <div>
@@ -55,11 +65,13 @@ export function ProductSpecCard({ group, rows }: { group: SpecGroup; rows: SpecR
         {doorGuide && <DoorGuide />}
       </div>
       <div className="min-w-0">
-        <Rows rows={rows.filter(({ importance }) => importance === "key")} />
-        <details className="spec-more">
-          <summary>Още характеристики</summary>
-          <Rows rows={rows.filter(({ importance }) => importance === "secondary")} />
-        </details>
+        <Rows rows={shown} />
+        {rest.length > 0 && (
+          <details className="spec-more">
+            <summary>Още характеристики <span className="text-fg-secondary">· {rest.length} {rest.length === 1 ? "се уточнява" : "се уточняват"} при запитване</span></summary>
+            <Rows rows={rest} />
+          </details>
+        )}
       </div>
     </section>
   );

@@ -137,3 +137,7 @@
 /* заглавието на страницата е по-малко от обичайното: това е инструмент и стаята трябва да се вижда веднага */
 .vz-page > .m2-content-title { font-size: clamp(2rem, 3.6vw, 3.25rem); margin-bottom: 1rem; }
 .vz-page > .vz-intro { margin-top: 0; font-size: var(--m2-text-body); }
+/* бележката „приблизителна визуализация“ стои веднага под снимката; въпросът до бутоните за поправка */
+.vz-approx { margin-top: 0.6rem; }
+.vz-fix-find { flex-basis: 100%; color: var(--m2-fg); }
+

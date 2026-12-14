@@ -97,6 +97,9 @@ export default async function SeriesPage({ params, searchParams }: Props) {
   const doorModel = doorModelOfVariant(variant.id);
   const ownModel = doors && doorModel && doors.params.model.some((m) => m.id === doorModel) ? `m=${encodeURIComponent(doorModel)}` : null;
   const doorQuery = !doors || !doorConfiguratorOpen(doors) || isGeneratedHandleVariant(variant.id) ? null : ownModel ?? doorConfiguratorQuery(matchDoorProduct(doors, { slug: series.slug, name: series.name, brand: series.brand, collection: series.collection, variantNames: series.variants.map((v) => v.name) }));
+  // зарежда се тук, а не в началото на файла: съдържанието от панела е само за сървъра, а помощниците на тази
+  // страница се ползват и от тестове (lib/catalog/agent-index-http.test.ts)
+  const { deliveryNote } = await import("@/lib/content");
   return (
     <SeriesView
       section={section}
@@ -107,6 +110,7 @@ export default async function SeriesPage({ params, searchParams }: Props) {
       related={related}
       visualizerReady={isFloorReady(variant)}
       inquiryLive={inquiryLive()}
+      deliveryNote={await deliveryNote()}
       patternOpen={one(query.sharka) === "1"}
       doorConfiguratorHref={doorQuery ? `${DOOR_CONFIGURATOR_PATH}?${doorQuery}` : undefined}
     />

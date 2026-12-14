@@ -205,6 +205,8 @@ export interface CompanyFact {
 
 export interface FactsDoc {
   items: CompanyFact[];
+  /** кратки бележки на продуктовите страници; празно = текстът по подразбиране (content/catalog.ts) */
+  notes?: { delivery: string };
 }
 
 /* ───────────────────────── SEO и пренасочвания ───────────────────────── */

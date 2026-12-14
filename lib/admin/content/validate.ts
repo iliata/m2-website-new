@@ -386,7 +386,7 @@ function readFacts(raw: unknown): Checked<FactsDoc> {
     if (confirmed && !value) r.errors[`${id}.value`] = e.confirmEmpty;
     return { id, value, unit: r.str(s.unit, `${id}.unit`, 16), confirmed: confirmed && !!value };
   });
-  return { doc: { items }, errors: r.errors };
+  return { doc: { items, notes: { delivery: r.str(obj(obj(raw).notes).delivery, "notes.delivery", 160) } }, errors: r.errors };
 }
 
 /* ───────────────────────── SEO и пренасочвания ───────────────────────── */
