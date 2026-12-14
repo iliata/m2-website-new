@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "asOf": "2026-12-14",
+  "previousAsOf": null,
+  "source": "https://m2-bg.com",
+  "counts": {
+    "unchanged": 7251,
+    "changed": 0,
+    "new": 0,
+    "removed": 0,
+    "missing": 20,
+    "unread": 0
+  }
+}

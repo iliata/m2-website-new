@@ -17,6 +17,7 @@
     "screenshots": "tsx scripts/screenshots.ts",
     "browsers": "tsx scripts/install-browsers.ts",
     "catalog": "tsx scripts/build-catalog.ts",
+    "prices:refresh-old-site": "tsx scripts/prices-refresh.ts",
     "catalog:quality": "tsx --conditions=react-server scripts/check-catalog-quality.ts",
     "image-roles": "tsx scripts/image-roles.ts",
     "review:decide": "tsx scripts/decide-review.ts",

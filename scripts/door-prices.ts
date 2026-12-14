@@ -144,7 +144,8 @@ const REBATE_ID: [RegExp, string][] = [
 function readInventory(): Col[] {
   const doc = readDoc("collections-inventory.md");
   const cols: Col[] = [];
-  const files = readdirSync(DIR);
+  // входни врати няма да има на сайта (DECISIONS.md № 141): файловете *-Exterior.md не се внасят, дори да са в папката
+  const files = readdirSync(DIR).filter((f) => !/-exterior\.md$/i.test(f));
   for (const [line, title] of [["Optimo", /^A1\./], ["Premium", /^B1\./]] as const) {
     const t = section(doc, title)?.tables[0];
     if (!t) throw new Error(`Описът няма таблица ${title}`);
