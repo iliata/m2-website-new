@@ -22,6 +22,7 @@ import { agentStatusDeps } from "@/lib/agent-status/runtime";
 import { agentCatalogIndexPath, agentCatalogProductPath, serveAgentCatalogIndex } from "@/lib/catalog/agent-index-http";
 import { agentCatalogDeps, publicProductPath } from "@/lib/catalog/agent-index-runtime";
 import { productLinkIdentity } from "@/lib/catalog/product-links";
+import { replacedDoorPath } from "@/lib/doors/replaced-links";
 
 const readPublished = createRedirectsReader();
 let table: RedirectTable | null = null;
@@ -46,7 +47,9 @@ export async function proxy(request: NextRequest) {
 
   const identity = productLinkIdentity(pathname);
   if (identity !== undefined) {
-    const target = identity && await publicProductPath(identity, pathname.startsWith("/bg/"));
+    const found = identity && await publicProductPath(identity, pathname.startsWith("/bg/"));
+    // номер на продукт Barański от стария сайт, заменен от данните на портала (решение № 125)
+    const target = found || (identity && "legacyElem" in identity ? replacedDoorPath(identity.legacyElem) : null);
     return target ? NextResponse.redirect(new URL(target, request.url), {
       status: 301, headers: { "Cache-Control": "no-cache" },
     }) : NextResponse.next();

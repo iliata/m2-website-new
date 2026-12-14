@@ -6,9 +6,10 @@
  * Чете data/redirects.json (от изтеглянето) и сменя целите на старите адреси на категории и продукти по стария
  * им номер (виж по-долу). Останалите (блог, страници) не се пипат. Може да се пуска многократно.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { CategoryStructure } from "../lib/catalog/category-structure";
+import { brandSlug } from "../lib/catalog/query";
 import { CategoryTree, anyCategoryHref, categoryHref, seriesHref, subcategoryHref } from "../lib/catalog/routes";
 import type { Category, Product, Series } from "../lib/catalog/types";
 
@@ -33,6 +34,8 @@ for (const s of listed) for (let c = tree.get(s.categoryId); c; c = c.parentId ?
 const emptyOld = new Map(structure.emptyOldCategories.items.map((c) => [c.id, c]));
 const byVariantId = new Map(series.flatMap((s) => s.variants.map((v) => [v.id, { s, v }] as const)));
 const productById = new Map(read<Product[]>("data/products.json").map((p) => [p.id, p]));
+const doorReplaced = new Map((existsSync(path.join(ROOT, "data/review/door-catalog-replaced.json")) ? read<{ items: { id: string; line: string | null; to: string | null }[] }>("data/review/door-catalog-replaced.json").items : []).map((x) => [x.id, x]));
+const doorsRootId = [...new Set(series.filter((s) => s.sectionId === "doors" && s.productType === "Интериорна врата").map((s) => tree.root(s.categoryId)?.id))].find(Boolean) ?? "";
 const retarget = { categories: 0, items: 0, missing: [] as string[] };
 const categoryTarget = (id: string): string | undefined => {
   const c = tree.get(id);
@@ -49,14 +52,24 @@ const categoryTarget = (id: string): string | undefined => {
   }
   return anyCategoryHref(c, tree);
 };
+/** стар номер на продукт Barański → новият му адрес: за /bg/item/<номер>/… с друго име и за /p/e/<номер> (proxy.ts) */
+const doorLinks: Record<string, string> = {};
 for (const r of redirects) {
   const item = /^\/bg\/item\/(\d+)\//.exec(r.from)?.[1];
   const cat = /^\/bg\/(?:manufacturer\/)?(\d+)\//.exec(r.from)?.[1];
   let to: string | undefined;
   if (item) {
     const hit = byVariantId.get(`item-${item}`);
+    const replaced = doorReplaced.get(`item-${item}`);
     if (hit) to = seriesHref(hit.s, tree, hit.v);
-    else {
+    else if (replaced) {
+      // продукт Barański от стария сайт (решение № 125): колекцията → новата ѝ страница; каса или плъзгаща система
+      // (вече само в конфигуратора) → вратите Barański от същата линия, никога началната страница
+      const s = replaced.to ? listed.find((x) => x.slug === replaced.to) : undefined;
+      const doors = tree.get(doorsRootId);
+      to = s ? seriesHref(s, tree) : doors ? `${categoryHref(doors)}${replaced.line ? `?marka=${brandSlug(`Baranski ${replaced.line}`)}` : ""}` : undefined;
+      if (to) doorLinks[item] = to;
+    } else {
       // празните страници на стария сайт („КОНСУЛТАЦИЯ“) → категорията на продукта
       const p = productById.get(`item-${item}`);
       to = p ? categoryTarget(p.categoryId) : undefined;
@@ -87,3 +100,4 @@ console.log("Категориите на стария сайт:", { categories: 
 if (retarget.missing.length) console.log(retarget.missing.slice(0, 10).join("\n"));
 
 writeFileSync(path.join(ROOT, "data/redirects.json"), JSON.stringify(redirects, null, 2) + "\n");
+writeFileSync(path.join(ROOT, "data/door-replaced-links.json"), JSON.stringify(Object.fromEntries(Object.entries(doorLinks).sort(([a], [b]) => Number(a) - Number(b))), null, 2) + "\n");
