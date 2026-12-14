@@ -109,7 +109,9 @@ async function main() {
       check(`${tag} няма лента „Към шоурума“ върху конфигуратора; има негова лента на телефон`, (await page.locator(".m-bar").count()) === 0 && (await page.locator("[data-door-bar]").isVisible()) === phone);
 
       /* ── 2. седемте стъпки, без „Още настройки“ ── */
-      check(`${tag} стъпка 1: „Напред“ чака модел и цвят и казва какво липсва`, (await page.locator(phone ? "[data-door-bar-next]" : "[data-door-next]").isDisabled()) && (await page.locator("[data-door-needs]").innerText()).includes("модел"));
+      // бутонът от страницата на врата избира модела предварително (решение № 125): остава цветът
+      check(`${tag} вход: моделът от страницата на вратата е избран в адреса`, new URL(page.url()).searchParams.get("m") === "sofia-a0");
+      check(`${tag} стъпка 1: „Напред“ чака цвета и казва какво липсва`, (await page.locator(phone ? "[data-door-bar-next]" : "[data-door-next]").isDisabled()) && (await page.locator("[data-door-needs]").innerText()).includes("цвят"));
       await pick("model:sofia-b1");
       await pick("colour:15");
       check(`${tag} стъпка 1: изгледът показва избраната врата`, (await page.locator("[data-door-aside] [data-door-name]").textContent())?.includes("Sofia B.1, 15 светлосиво") === true);

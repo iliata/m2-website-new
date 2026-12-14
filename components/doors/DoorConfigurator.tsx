@@ -462,8 +462,10 @@ export function DoorConfigurator({
                 art={(o) => (o.isNone ? null : <HandleIcon swatch={handleColour?.swatch} />)}
                 extra={(o) => {
                   const cents = handlePrice(o);
-                  return cents === undefined ? null : (
-                    <span className="dc-card-price">
+                  // дръжка без ред в листата за избраното заключване: без цена на картата, с причината
+                  if (cents === undefined) return showPrices && !o.isNone ? <span className="dc-card-price dc-ask" data-door-handle-ask>{fn ? doorHandleText.noPriceFor(doorLockText[fn].label) : doorHandleText.noPrice}</span> : null;
+                  return (
+                    <span className="dc-card-price" data-door-handle-cents={cents}>
                       {centsText(cents)} {doorPriceText.currency} <small>{doorPriceText.vat}</small>
                     </span>
                   );

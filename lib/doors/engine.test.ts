@@ -419,3 +419,62 @@ describe("данни от ценовите отчети (решения № 112�
     expect(retailCents(900 / 2.25, { coefficient: 1.5, vatRate: 0.2 })).toBe(72000);
   });
 });
+
+describe("дръжката и цветът ѝ (грешка от 14.12: карта с цена, сбор без цена)", () => {
+  const data = ds;
+  const base = () => {
+    let state = initialState(data, { values: { model: data.params.model[0].id } });
+    for (const [param, value] of [["width", "80"], ["rebate", "rebated"], ["lockFunction", "key"]] as const) state = choose(data, state, param, value);
+    const colour = availability(data, state, "colour").find((o) => o.status !== "disabled");
+    if (colour) state = choose(data, state, "colour", colour.option.id);
+    return setWall(data, state, 100);
+  };
+  /** цената на картата: същото пресмятане като в стъпка „Дръжка“ */
+  const card = (state: DoorState, handle: string) => {
+    const summary = priceSummary(data, choose(data, state, "handleModel", handle));
+    if (summary.mode !== "priced") return undefined;
+    const lines = summary.lines.filter((line) => line.line === "handle");
+    return lines.length && lines.every((line) => line.cents !== null) ? lines.reduce((sum, line) => sum + line.cents!, 0) : undefined;
+  };
+  const handles = (state: DoorState) => availability(data, state, "handleModel").filter((o) => o.status !== "disabled" && !o.option.isNone).map((o) => o.option.id);
+
+  it("избраната дръжка получава цвят от своите, а смяната ѝ пази цвета, ако новата го има", () => {
+    const state = base();
+    for (const handle of handles(state)) {
+      const next = choose(data, state, "handleModel", handle);
+      expect(next.values.handleColour, handle).toBeTruthy();
+      expect(availability(data, next, "handleColour").find((o) => o.option.id === next.values.handleColour)?.status, handle).not.toBe("disabled");
+    }
+  });
+
+  it("за всяка карта с цена сборът остава с цена и редът на дръжката е цената от картата", () => {
+    for (const fn of ["none", "key", "cylinder", "wc"]) {
+      const state = choose(data, base(), "lockFunction", fn);
+      const before = priceSummary(data, state);
+      // врата, която и без дръжка е „при запитване“, не е за тази проверка
+      if (before.mode !== "priced" || before.perDoorCents === null) continue;
+      let cards = 0;
+      for (const handle of handles(state)) {
+        const cents = card(state, handle);
+        if (cents === undefined) continue;
+        cards++;
+        const summary = priceSummary(data, choose(data, state, "handleModel", handle));
+        if (summary.mode !== "priced") throw new Error("цените са скрити");
+        expect(summary.perDoorCents, `${fn} ${handle}`).not.toBeNull();
+        expect(summary.perDoorCents! - before.perDoorCents, `${fn} ${handle}`).toBe(cents);
+      }
+      expect(cards, fn).toBeGreaterThan(0);
+    }
+  });
+
+  it("цвят, избран от клиента, не се сменя, докато дръжката е същата", () => {
+    const state = base();
+    const handle = handles(state).find((id) => availability(data, choose(data, state, "handleModel", id), "handleColour").filter((o) => o.status !== "disabled").length > 1);
+    if (!handle) return;
+    const withHandle = choose(data, state, "handleModel", handle);
+    const other = availability(data, withHandle, "handleColour").filter((o) => o.status !== "disabled").at(-1)!.option.id;
+    const picked = choose(data, withHandle, "handleColour", other);
+    expect(choose(data, picked, "lockFunction", "wc").values.handleColour).toBe(other);
+    expect(choose(data, picked, "handleModel", handle).values.handleColour).toBe(other);
+  });
+});

@@ -150,6 +150,9 @@ export const doorWallText = {
 export const doorHandleText = {
   colour: "Цвят на дръжката",
   with: (escutcheon: string) => `Идва с: ${escutcheon}`,
+  /** дръжка без цена в листата за избраното заключване: картата казва защо няма цена */
+  noPriceFor: (lock: string) => `Цена при запитване за вариант „${lock}“`,
+  noPrice: "Цена при запитване",
   illustrative: "Схематична дръжка. Истинските модели са изложени в шоурума.",
 } as const;
 

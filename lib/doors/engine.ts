@@ -204,7 +204,28 @@ export function choose(ds: DoorDataset, state: DoorState, param: ParamId, option
     return settle(ds, { ...state, extras: on ? state.extras.filter((x) => x !== optionId) : [...state.extras, optionId], touched: touch(state, param) });
   }
   if (!found || found.status === "disabled") return state;
-  return settle(ds, { ...state, values: { ...state.values, [param]: optionId }, touched: touch(state, param) });
+  const next = settle(ds, { ...state, values: { ...state.values, [param]: optionId }, touched: touch(state, param) });
+  return param === "handleModel" ? withHandleColour(ds, next) : next;
+}
+
+/**
+ * Цветът е част от дръжката: всяка дръжка има свои цветове и цената ѝ е за модел, цвят и заключване заедно.
+ * Затова смяната на дръжката пази избрания цвят, ако новата дръжка го има, а иначе слага първия ѝ цвят от данните
+ * (или този по подразбиране). Без това дръжката остава без цвят, редът ѝ е без цена и сборът изчезва, въпреки че
+ * картата ѝ показва цена. Картата и редът минават през тази функция, затова не могат да се разминат.
+ */
+function withHandleColour(ds: DoorDataset, state: DoorState): DoorState {
+  if (!applies(ds, state, "handleColour")) return state;
+  const open = enabled(ds, state, "handleColour");
+  const now = state.values.handleColour;
+  if (now && open.some((o) => o.id === now)) return state;
+  const fallback = ds.defaults.handleColour;
+  const pick = (fallback && open.find((o) => o.id === fallback)) || open[0];
+  const values = { ...state.values };
+  if (pick) values.handleColour = pick.id;
+  else delete values.handleColour;
+  // цветът вече е на новата дръжка, не избор за старата
+  return settle(ds, { ...state, values, touched: state.touched.filter((p) => p !== "handleColour") });
 }
 
 /** Избор на колекция: нищо не се записва, но ако избраният модел е от друга колекция, той се маха */
