@@ -151,6 +151,30 @@ cpSync(path.join(ROOT, ".shards"), path.join(assets, "_data"), { recursive: true
 // списъкът на страниците е само за сборката
 rmSync(path.join(assets, "_data/pages.json"), { force: true });
 
+// статичният индекс за филтрите и търсенето (решение № 131): файловете, които `next build` е записал за `/idx/…`,
+// стават статични файлове и се подават без Worker-а (wrangler.jsonc: "!/idx/*")
+const idxFrom = path.join(ROOT, ".next/server/app/idx");
+const idxTo = path.join(assets, "idx");
+rmSync(idxTo, { recursive: true, force: true });
+mkdirSync(idxTo, { recursive: true });
+const IDX_LIMIT = 1536 * 1024;
+let idxFiles = 0;
+let idxBytes = 0;
+const idxBig = [];
+for (const entry of existsSync(idxFrom) ? readdirSync(idxFrom) : []) {
+  if (!entry.endsWith(".json.body")) continue;
+  const name = entry.replace(/\.body$/, "");
+  const size = statSync(path.join(idxFrom, entry)).size;
+  cpSync(path.join(idxFrom, entry), path.join(idxTo, name));
+  idxFiles++;
+  idxBytes += size;
+  // търсенето е един файл за целия каталог; файловете на категориите имат таван (lib/catalog/facets/files.ts)
+  if (size > IDX_LIMIT && name !== "search.json") idxBig.push(`${name} (${Math.round(size / 1024)} KB)`);
+}
+if (!idxFiles) throw new Error("статичният индекс липсва: .next/server/app/idx е празна (app/idx/[file]/route.ts)");
+if (idxBig.length) throw new Error(`файл на индекса над ${IDX_LIMIT / 1024} KB: ${idxBig.join(", ")} → добавете категорията в SPLIT_ROOTS (lib/catalog/facets/files.ts)`);
+console.log(`\n== Статичен индекс: ${idxFiles} файла, ${(idxBytes / 1024 / 1024).toFixed(2)} MB`);
+
 // готовите страници 1: всичко, което `next build` е нарисувало като HTML с отговор 200
 const pages = path.join(ROOT, ".next/server/app");
 const html = path.join(assets, "_html");

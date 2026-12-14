@@ -3,7 +3,8 @@
  *
  * При сборката всяка публична страница се записва като готов HTML файл под `/_html/…`. Worker-ът го подава направо,
  * без да вика Next, когато адресът е без параметри. Продукт с избран цвят или размер (`?tsvyat=…` като единствен
- * параметър) има свой файл под `/_html/v/…`. Всичко друго с параметри (филтри, страници, търсене) се рисува от Next.
+ * параметър) има свой файл под `/_html/v/…`. Списък с избрани филтри, подредба или страница получава готовата
+ * страница без параметри: изборът се прилага в браузъра (решение № 131). Всичко друго с параметри се рисува от Next.
  *
  * Маршрутите в Next остават едни и същи със и без параметри. Опитът с отделен вътрешен маршрут за адресите с
  * параметри беше отхвърлен: рутерът на Next в браузъра приема, че един адрес води до една и съща страница
@@ -12,6 +13,7 @@
  * Чиста функция, без Next и без каталога.
  */
 import { sections } from "@/config/sections";
+import { onlyListingParams } from "@/lib/catalog/facets/keys";
 
 const sectionSlugs = sections.map((s) => s.href.slice(1));
 const SAFE_PATH = /^\/(?:[A-Za-z0-9._~-]+(?:\/[A-Za-z0-9._~-]+)*)?$/;
@@ -32,6 +34,11 @@ export function snapshotKey(pathname: string, params: URLSearchParams): string |
   if (keys.length === 1 && keys[0] === "tsvyat" && tsvyat.length === 1 && SAFE_PART.test(tsvyat[0]) && !tsvyat[0].includes("..") && parts.length === 4 && sectionSlugs.includes(parts[1])) {
     return `/v${pathname}/${tsvyat[0]}`;
   }
+  // списък с избор от филтрите (решение № 131): една готова страница за всеки избор; изборът се прилага в браузъра
+  // върху статичния индекс, затова Next не се вика. Важи за разделите, категориите и подкатегориите.
+  if (sectionSlugs.includes(parts[1]) && parts.length <= 4 && onlyListingParams(keys)) return pathname;
+  // търсенето (решение № 132): една готова страница за всяка заявка; търси се в браузъра
+  if (pathname === "/tarsene" && onlyListingParams(keys)) return pathname;
   return null;
 }
 

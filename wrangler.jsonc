@@ -17,7 +17,7 @@
     "html_handling": "none",
     "not_found_handling": "none",
     // всичко минава през Worker-а (за да не се виждат /_data/ и /_html/ отвън), освен файловете на Next и снимките
-    "run_worker_first": ["/*", "!/_next/static/*", "!/img/*", "!/house/*", "!/visualizer/*"]
+    "run_worker_first": ["/*", "!/_next/static/*", "!/idx/*", "!/img/*", "!/house/*", "!/visualizer/*"]
   },
   "d1_databases": [
     {

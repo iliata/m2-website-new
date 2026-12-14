@@ -16,7 +16,15 @@ describe("ready-made pages", () => {
   });
 
   it("leaves any other parameter to Next", () => {
-    for (const url of ["/podove?ton=light", "/banya/plochki?stranitsa=2", "/tarsene?q=laminat", "/pomoshtnik?pomeshtenie=hol", "/podove?utm_source=x", "/?x=1", "/podove/laminat/x?tsvyat=dab&sharka=1"]) expect(key(url), url).toBeNull();
+    for (const url of ["/pomoshtnik?pomeshtenie=hol", "/podove?utm_source=x", "/podove?ton=light&utm_source=x", "/?x=1", "/?ton=light", "/shourum?q=x", "/podove/laminat/x?tsvyat=dab&sharka=1"]) expect(key(url), url).toBeNull();
+  });
+
+  it("serves filtered lists and search from the ready-made page: the browser filters (decisions 131, 132)", () => {
+    expect(key("/podove?ton=light")).toBe("/podove");
+    expect(key("/podove/laminat?za=kuhnya-banya&ton=light,natural&podredi=asc&stranitsa=2")).toBe("/podove/laminat");
+    expect(key("/banya/sanitaren-fayans/smesiteli?pokritie=cherno&bez=montazh")).toBe("/banya/sanitaren-fayans/smesiteli");
+    expect(key("/tarsene?q=laminat")).toBe("/tarsene");
+    expect(key("/tarsene?q=vrata&razdel=doors&marka=dre")).toBe("/tarsene");
   });
 
   it("serves a product with only a chosen colour from its own ready-made page", () => {
