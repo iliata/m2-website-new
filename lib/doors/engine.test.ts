@@ -355,3 +355,67 @@ describe("внасянето от таблица", () => {
     expect(validateDataset(datasetFromSheets(sheets)).ok).toBe(false);
   });
 });
+
+describe("данни от ценовите отчети (решения № 112–116)", () => {
+  /** демо наборът с две редици обхвати на касата за една и съща стена и цвят само за една колекция */
+  const twoFrames = (): DoorDataset => {
+    const raw = structuredClone(demoJson) as unknown as DoorDataset;
+    raw.params.wallRange = [
+      { id: "a-120", label: "120–140 мм", range: { min: 120, max: 140 } },
+      { id: "b-120", label: "120–160 мм", range: { min: 120, max: 160 } },
+    ];
+    raw.rules = [
+      ...raw.rules,
+      { id: "t-range-a", when: [{ param: "collection", in: ["sofia"] }], param: "wallRange", allow: ["a-120"], reason: "Обхватът е за друга каса" },
+      { id: "t-range-b", when: [{ param: "collection", in: ["trend", "vertical"] }], param: "wallRange", allow: ["b-120"], reason: "Обхватът е за друга каса" },
+      { id: "t-colour", when: [{ param: "collection", in: ["trend"] }], param: "colour", deny: ["15"], reason: "Този цвят не се предлага за колекцията" },
+    ];
+    raw.prices = raw.prices.map((p) => ({ ...p, when: p.when.map((c) => (c.param === "wallRange" ? { ...c, in: ["a-120"] } : c)) }));
+    const result = validateDataset(raw);
+    if (!result.ok) throw new Error(result.errors.join("\n"));
+    return result.dataset;
+  };
+
+  it("обхватът на касата се избира според правилата за колекцията, не по реда в списъка", () => {
+    const data = twoFrames();
+    const sofia = setWall(data, pick(initialState(data), basic, data), 130);
+    expect(describeDoor(data, sofia).find((l) => l.key === "wall")?.value).toContain("120–140");
+    const trend = setWall(data, pick(initialState(data), [["model", "trend-a1"], ["width", "80"], ["side", "right"], ["rebate", "flush"]], data), 130);
+    expect(describeDoor(data, trend).find((l) => l.key === "wall")?.value).toContain("120–160");
+    // обхват извън правилата → няма потвърден обхват, касата остава „уточнява се при запитване“
+    expect(unconfirmed(data, setWall(data, sofia, 150))).toContain("wallRange");
+  });
+
+  it("опция, която колекцията няма, е означена отделно от изключените заради друг избор", () => {
+    const data = twoFrames();
+    const trend = pick(initialState(data), [["model", "trend-a1"]], data);
+    const off = availability(data, trend, "colour").find((o) => o.option.id === "15");
+    expect(off).toMatchObject({ status: "disabled", fixed: true });
+    const lock = availability(ds, full(), "lock").find((o) => o.status === "disabled");
+    expect(lock?.fixed).toBeUndefined();
+  });
+
+  it("доплащането може да е отстъпка; основната цена не може да е под нулата", () => {
+    const raw = structuredClone(demoJson) as unknown as DoorDataset;
+    const extra = raw.prices.find((p) => p.kind === "surcharge")!;
+    extra.list = -10;
+    expect(validateDataset(raw).ok).toBe(true);
+    raw.prices.find((p) => p.kind === "base")!.list = -1;
+    expect(validateDataset(raw).ok).toBe(false);
+  });
+
+  it("крайна цена: коефициент 1 и ДДС 0 показват листата каквато е, без надписа за ориентировъчна цена", () => {
+    const raw = structuredClone(demoJson) as unknown as DoorDataset;
+    raw.pricing = { ...raw.pricing, coefficient: 1, vatRate: 0, provisional: false };
+    const result = validateDataset(raw);
+    if (!result.ok) throw new Error(result.errors.join("\n"));
+    const state = setWall(result.dataset, pick(initialState(result.dataset), basic, result.dataset), 130);
+    const summary = priceSummary(result.dataset, state, true);
+    if (summary.mode !== "priced") throw new Error("няма цени");
+    expect(summary.provisional).toBe(false);
+    const leaf = result.dataset.prices.find((p) => p.line === "leaf" && p.kind === "base" && p.when.some((c) => c.in.includes("sofia-b1")))!;
+    expect(summary.lines.find((l) => l.id === "leaf")?.cents).toBe(Math.round(leaf.list * 100));
+    // формулата: нето × надценка × (1 + ДДС), закръглена до стотинка
+    expect(retailCents(900 / 2.25, { coefficient: 1.5, vatRate: 0.2 })).toBe(72000);
+  });
+});

@@ -53,7 +53,9 @@ export function OptionCards({
   hideLegend?: boolean;
 }) {
   const multi = param === "extras";
-  const options = availability(cfg.ds, cfg.state, param).filter((o) => !only || only(o.option));
+  const chosen = (id: string) => (multi ? cfg.state.extras.includes(id) : cfg.state.values[param] === id);
+  // опция, която колекцията изобщо няма, не се показва (освен ако вече е избрана: тогава се вижда защо отпада)
+  const options = availability(cfg.ds, cfg.state, param).filter((o) => (!only || only(o.option)) && (!o.fixed || chosen(o.option.id)));
   if (!options.length) return null;
   return (
     <fieldset className="dc-set" data-door-param={param}>

@@ -209,4 +209,4 @@ export interface DoorState {
 }
 
 export const MAX_QTY = 20;
-export const WALL_MM = { min: 40, max: 600 } as const;
+export const WALL_MM = { min: 40, max: 760 } as const;

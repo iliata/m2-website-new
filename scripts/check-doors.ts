@@ -147,7 +147,7 @@ async function main() {
       await stepIs("frame");
 
       await page.locator("[data-door-wall]").fill("9999");
-      check(`${tag} стъпка 5: невъзможна дебелина се отказва с обяснение`, (await page.locator("[data-door-wall-said]").innerText()).includes("между 40 и 600"));
+      check(`${tag} стъпка 5: невъзможна дебелина се отказва с обяснение`, (await page.locator("[data-door-wall-said]").innerText()).includes("между 40 и 760"));
       await page.locator("[data-door-wall]").fill("130");
       await page.getByText("Касата е с обхват 120–140 мм.").waitFor();
       check(`${tag} стъпка 5: за 130 мм касата е с обхват 120–140 мм; има чертеж как се мери стената`, (await page.locator("[data-door-panel]").innerText()).includes("Как да измерите стената") && ((await page.locator("[data-door-panel] svg.dc-diagram").first().textContent()) ?? "").includes("130 мм"));

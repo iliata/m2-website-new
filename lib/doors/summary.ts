@@ -56,7 +56,7 @@ export function describe(ds: DoorDataset, state: DoorState): SummaryLine[] {
   if (isSliding(state)) push("slidingSystem");
   else {
     push("frameType");
-    const range = wallRangeOf(ds, state.wallMm);
+    const range = wallRangeOf(ds, state.wallMm, state);
     out.push({
       key: "wall",
       label: doorSummaryText.wall,

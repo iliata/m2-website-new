@@ -43,10 +43,17 @@ export const isDouble = (state: DoorState): boolean => state.values.leafCount ==
 
 type Seen = Set<CondParam>;
 
-/** Обхватът на касата за измерената стена; undefined → няма такъв обхват в данните */
-export function wallRangeOf(ds: DoorDataset, wallMm: number | null): DoorOption | undefined {
+/**
+ * Обхватът на касата за измерената стена; undefined → няма такъв обхват в данните. Със `state` се спазват и
+ * правилата за `wallRange`: различните каси (по колекция и фалц) имат свои редици от обхвати за една и съща стена.
+ */
+export function wallRangeOf(ds: DoorDataset, wallMm: number | null, state?: DoorState): DoorOption | undefined {
   if (wallMm === null) return undefined;
-  return optionsOf(ds, "wallRange").find((o) => o.range && wallMm >= o.range.min && wallMm <= o.range.max);
+  const fits = optionsOf(ds, "wallRange").filter((o) => o.range && wallMm >= o.range.min && wallMm <= o.range.max);
+  if (!state) return fits[0];
+  // правило за обхвата не може да зависи от самия обхват
+  const rules = ds.rules.filter((r) => r.param === "wallRange" && !r.when.some((c) => c.param === "wallRange") && holds(ds, state, r.when));
+  return fits.find((o) => rules.every((r) => (!r.allow || r.allow.includes(o.id)) && !r.deny?.includes(o.id)));
 }
 
 /** Има ли смисъл параметърът при този избор */
@@ -76,7 +83,7 @@ export function valuesOf(ds: DoorDataset, state: DoorState, param: CondParam, se
   if (!applies(ds, state, param, seen)) return [];
   if (param === "extras") return state.extras;
   if (param === "wallRange") {
-    const range = wallRangeOf(ds, state.wallMm);
+    const range = wallRangeOf(ds, state.wallMm, state);
     return range ? [range.id] : [];
   }
   const v = state.values[param];
@@ -92,6 +99,11 @@ export interface OptionState {
   status: OptionStatus;
   /** при `disabled`: защо, на човешки език */
   reason?: string;
+  /**
+   * при `disabled`: опцията изобщо не съществува за избраната колекция (правило само по колекция). Такава опция
+   * не се показва в списъка; изключените заради друг избор на клиента се показват с причината.
+   */
+  fixed?: true;
 }
 
 /** Потвърдена ли е опцията с правила от производителя при този избор */
@@ -125,11 +137,14 @@ function disabledReason(ds: DoorDataset, state: DoorState, param: ParamId, optio
   return undefined;
 }
 
+const offForCollection = (ds: DoorDataset, state: DoorState, param: ParamId, optionId: string): boolean =>
+  ds.rules.some((r) => r.param === param && r.when.length > 0 && r.when.every((c) => c.param === "collection") && holds(ds, state, r.when) && ((r.allow && !r.allow.includes(optionId)) || !!r.deny?.includes(optionId)));
+
 /** Всички опции на параметъра с това дали могат да се изберат сега */
 export function availability(ds: DoorDataset, state: DoorState, param: ParamId): OptionState[] {
   return optionsOf(ds, param).map((option) => {
     const reason = disabledReason(ds, state, param, option);
-    if (reason) return { option, status: "disabled", reason };
+    if (reason) return { option, status: "disabled", reason, ...(offForCollection(ds, state, param, option.id) ? { fixed: true as const } : {}) };
     return { option, status: coversOption(ds, state, param, option.id) ? "ok" : "unconfirmed" };
   });
 }
@@ -243,7 +258,7 @@ export function unconfirmed(ds: DoorDataset, state: DoorState): ParamId[] {
   for (const param of paramIds) {
     if (!applies(ds, state, param)) continue;
     if (param === "wallRange") {
-      if (!wallRangeOf(ds, state.wallMm)) out.push(param);
+      if (!wallRangeOf(ds, state.wallMm, state)) out.push(param);
       continue;
     }
     const chosen = multiParams.includes(param) ? state.extras : state.values[param] ? [state.values[param]!] : [];

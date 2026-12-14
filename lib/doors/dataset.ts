@@ -161,7 +161,8 @@ export function validateDataset(raw: unknown): DatasetCheck {
     else priceIds.add(p.id);
     if (!priceLineIds.some((l) => l === p.line)) err(`${where}: непознат ред ${String(p.line)}`);
     if (p.kind !== "base" && p.kind !== "surcharge") err(`${where}: kind трябва да е base или surcharge`);
-    if (typeof p.list !== "number" || !Number.isFinite(p.list) || p.list < 0) err(`${where}: list трябва да е число от 0 нагоре`);
+    // доплащането може да е и отстъпка (напр. мотив само от едната страна е по-евтин); основната цена не може
+    if (typeof p.list !== "number" || !Number.isFinite(p.list) || (p.kind !== "surcharge" && p.list < 0)) err(`${where}: list трябва да е число от 0 нагоре`);
     const when = checkWhen(where, p.when);
     if (p.kind === "surcharge") {
       if (!isParam(p.param)) err(`${where}: доплащане без параметър`);

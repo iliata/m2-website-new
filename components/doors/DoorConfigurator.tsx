@@ -26,7 +26,7 @@ import {
   doorWallText,
   type DoorStepId,
 } from "@/content/door-configurator";
-import { applies, choose, conflicts, isComplete, isDouble, isSliding, missing, optionOf, optionsOf, setQty, setWall, unconfirmed, wallRangeOf } from "@/lib/doors/engine";
+import { applies, availability, choose, conflicts, isComplete, isDouble, isSliding, missing, optionOf, optionsOf, setQty, setWall, unconfirmed, wallRangeOf } from "@/lib/doors/engine";
 import { centsText, priceSummary } from "@/lib/doors/pricing";
 import { decodeState, encodeState } from "@/lib/doors/share";
 import { describe, shortName } from "@/lib/doors/summary";
@@ -173,7 +173,7 @@ export function DoorConfigurator({
   const side = state.values.side === "left" || state.values.side === "right" ? state.values.side : undefined;
   const fn = state.values.lockFunction && isLockFunction(state.values.lockFunction) ? state.values.lockFunction : undefined;
   const standardOpening = width?.opening ?? ds.params.width.find((o) => o.opening)?.opening;
-  const range = wallRangeOf(ds, state.wallMm);
+  const range = wallRangeOf(ds, state.wallMm, state);
   const lockLine = lines.find((line) => line.key === "lock");
 
   /** цената на дръжката с розетката за избраното заключване; undefined → не се показва */
@@ -540,7 +540,7 @@ export function DoorConfigurator({
           <div id={`${uid}-advanced`} className="dc-advanced-body" hidden={!advanced}>
             {doorAdvanced.groups.map((group) => {
               // параметър с една-единствена опция не е избор: не се показва
-              const params = group.params.filter((param) => applies(ds, state, param) && optionsOf(ds, param).length > 1);
+              const params = group.params.filter((param) => applies(ds, state, param) && availability(ds, state, param).filter((o) => !o.fixed).length > 1);
               if (!params.length) return null;
               return (
                 <div key={group.id} className="dc-advanced-group">
