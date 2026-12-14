@@ -102,6 +102,9 @@ scripts/             scrape.ts, slice-images.ts, screenshots.ts
   `npx tsx --conditions=react-server scripts/cx/facets-report.ts > reports/facets-report.md` — кои групи филтри се показват
   по категории, с покритието, и колко тежат файловете (`docs/plans/filters-facets.md`); проверките с браузър са в
   `tests/e2e-smoke/cx.spec.mjs` (вървят с `npm run test:e2e:smoke` и срещу пробния сайт с `npm run test:e2e:nav-staging`)
+- `npm run check:needinfo` — какво още липсва преди пускане: непопълнените ключове в `content/needinfo.ts` и страниците от
+  последната сборка с видим маркер `[TODO: …]`; с `-- --launch` спира с грешка (`docs/NEEDINFO.md`, DECISIONS.md № 138)
+- `npx tsx scripts/check-bath-review.ts` — „Каталог → Преглед на Баня“ в панела на 1440 и 390 (сайтът при разработка; № 134)
 - `npm run check:redirects` — всяка цел в `data/redirects.json` е страница на сайта, без вериги (без мрежа)
 - `npm run visualizer:floors [вариант…]` — изрязва дъските за визуализатора (праг, отчет, `data/review/visualizer-floors.json`)
 - `npm run admin:seed` — примерни данни за панела (`/admin`, само при `npm run dev`); `npm run check:admin` и

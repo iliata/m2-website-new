@@ -214,3 +214,78 @@ test.describe("търсенето", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   });
 });
+
+test.describe("продуктовата страница", () => {
+  // продукт без цена и продукт с цена, намерени от списък (данните се сменят; адресите не са вписани тук)
+  const pick = async (page, list, priced) => {
+    await page.goto(list);
+    await ready(page);
+    const href = await page.$$eval(".cb .material-entry", (cards, want) => {
+      const card = cards.find((one) => !!one.querySelector("[data-price]") === want);
+      return card?.querySelector("a[href]")?.getAttribute("href") ?? null;
+    }, priced);
+    expect(href, `${list}: карта ${priced ? "с" : "без"} цена`).toBeTruthy();
+    await page.goto(href);
+  };
+
+  test("без цена: „Поискайте цена“ води до запитване с готово съобщение за продукта", async ({ page }) => {
+    await pick(page, "/steni?podredi=asc&stranitsa=99", false);
+    await expect(page.locator("[data-price-on-request]")).toBeVisible();
+    const ask = page.locator("a[data-ask-price]").first();
+    await expect(ask).toHaveText("Поискайте цена");
+    await ask.click();
+    await expect(page.locator("#zapitvane h2").first()).toHaveText("Поискайте цена");
+    await expect(page.locator('#zapitvane textarea[name="message"]').last()).toHaveValue(/Моля, изпратете ми цена за .+\./);
+  });
+
+  test("с цена: обикновеното запитване; редът за срока на доставка е до него, без обещан срок", async ({ page }) => {
+    await pick(page, "/podove/laminat?podredi=asc", true);
+    await expect(page.locator("a[data-ask-price]")).toHaveCount(0);
+    const note = page.locator("[data-delivery-note]");
+    await expect(note).toContainText("Срок на доставка");
+    expect(await note.innerText()).not.toMatch(/\d/);
+    // наличност не се показва никъде (решение № 41)
+    await expect(page.locator("main")).not.toContainText(/в наличност|на склад/i);
+  });
+
+  test("картата с характеристики: без дълъг списък „уточнява се“; липсващото е зад „Още характеристики“", async ({ page }) => {
+    await pick(page, "/podove/laminat?podredi=asc", true);
+    const card = page.locator(".product-spec-card");
+    await expect(card).toBeVisible();
+    const open = await card.evaluate((node) => {
+      const more = node.querySelector("details.spec-more");
+      const rows = [...node.querySelectorAll("dd")].filter((dd) => !more?.contains(dd));
+      return { unknown: rows.filter((dd) => /Уточнява се/.test(dd.textContent ?? "")).length, known: rows.filter((dd) => !/Уточнява се/.test(dd.textContent ?? "")).length };
+    });
+    // ламинатът има попълнени важни полета: извън „Още характеристики“ няма нито едно „уточнява се“
+    expect(open.known).toBeGreaterThan(0);
+    expect(open.unknown).toBe(0);
+  });
+
+  test("каталогът не чака визуализатора и 3D къщата", async ({ page }) => {
+    const heavy = [];
+    page.on("request", (request) => { if (/\/visualizer\/seg\/|ort-wasm|\.onnx|\/house\/|three/i.test(request.url())) heavy.push(request.url()); });
+    await pick(page, "/podove/laminat", true);
+    await page.waitForLoadState("networkidle");
+    expect(heavy).toEqual([]);
+  });
+});
+
+test("липсващ текст се показва само като маркер [TODO: …], не като истинска стойност", async ({ page }) => {
+  await page.goto("/uslugi");
+  const text = await page.locator("main").innerText();
+  // докато content/needinfo.ts има непопълнен ключ за „Качване до етажа“, на негово място стои маркерът
+  if (/\[TODO/.test(text)) expect(text).toMatch(/\[TODO: [^\]]+\]/);
+  expect(text).not.toMatch(/\[Място за текст/);
+});
+
+test("блоковете за доверие не показват празно или временно съдържание", async ({ page }) => {
+  for (const url of ["/", "/za-nas", "/shourum", "/kontakti", "/uslugi"]) {
+    await page.goto(url);
+    const main = page.locator("main");
+    // временен текст и празни факти не стигат до клиента; непопълненото е скрито или е маркер [TODO: …]
+    await expect(main, url).not.toContainText(/Lorem|Място за текст|предстои от М2|очаквайте скоро|undefined|NaN/i);
+    const hollow = await main.evaluate((node) => [...node.querySelectorAll("section")].filter((section) => !(section.textContent ?? "").trim() && !section.querySelector("img, picture, svg, canvas, video, iframe")).length);
+    expect(hollow, `${url}: празни секции`).toBe(0);
+  }
+});
