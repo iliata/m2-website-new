@@ -1,0 +1,390 @@
+{
+ "note": "Продуктите Barański от стария сайт, заменени от набора на конфигуратора (решение № 125). „to“ е адресът (slug) на новата серия на колекцията; без него старият адрес води към вратите Barański от същата линия.",
+ "dataset": "baranski-2026-12-14",
+ "items": [
+  {
+   "id": "item-9847",
+   "slug": "vrata-vertical-baranski-optimo",
+   "name": "Врата Vertical",
+   "kind": "door",
+   "line": "Optimo",
+   "to": "vrata-vertical-baranski-optimo"
+  },
+  {
+   "id": "item-9857",
+   "slug": "vrata-trend-baranski-optimo",
+   "name": "Врата Trend",
+   "kind": "door",
+   "line": "Optimo",
+   "to": "vrata-trend-baranski-optimo"
+  },
+  {
+   "id": "item-9867",
+   "slug": "vrata-styl-baranski-optimo",
+   "name": "Врата Styl",
+   "kind": "door",
+   "line": "Optimo",
+   "to": "vrata-styl-baranski-optimo"
+  },
+  {
+   "id": "item-9874",
+   "slug": "vrata-sofia-baranski-optimo",
+   "name": "Врата Sofia",
+   "kind": "door",
+   "line": "Optimo",
+   "to": "vrata-sofia-baranski-optimo"
+  },
+  {
+   "id": "item-9878",
+   "slug": "vrata-retro-baranski-optimo",
+   "name": "Врата Retro",
+   "kind": "door",
+   "line": "Optimo",
+   "to": "vrata-retro-baranski-optimo"
+  },
+  {
+   "id": "item-9888",
+   "slug": "vrata-prestige-baranski-optimo",
+   "name": "Врата Prestige",
+   "kind": "door",
+   "line": "Optimo",
+   "to": "vrata-prestige-baranski-optimo"
+  },
+  {
+   "id": "item-9894",
+   "slug": "vrata-opera-baranski-optimo",
+   "name": "Врата Opera",
+   "kind": "door",
+   "line": "Optimo",
+   "to": "vrata-opera-baranski-optimo"
+  },
+  {
+   "id": "item-9899",
+   "slug": "vrata-modern-baranski-optimo",
+   "name": "Врата Modern",
+   "kind": "door",
+   "line": "Optimo",
+   "to": "vrata-modern-baranski-optimo"
+  },
+  {
+   "id": "item-9926",
+   "slug": "vrata-grande-baranski-optimo",
+   "name": "Врата Grande",
+   "kind": "door",
+   "line": "Optimo",
+   "to": "vrata-grande-baranski-optimo"
+  },
+  {
+   "id": "item-9943",
+   "slug": "vrata-glass-baranski-optimo",
+   "name": "Врата Glass",
+   "kind": "door",
+   "line": "Optimo",
+   "to": "vrata-glass-baranski-optimo"
+  },
+  {
+   "id": "item-9952",
+   "slug": "vrata-classic-baranski-optimo",
+   "name": "Врата Classic",
+   "kind": "door",
+   "line": "Optimo",
+   "to": "vrata-classic-baranski-optimo"
+  },
+  {
+   "id": "item-9976",
+   "slug": "vrata-wenus-baranski-premium",
+   "name": "Врата Wenus",
+   "kind": "door",
+   "line": "Premium",
+   "to": "vrata-wenus-baranski-premium"
+  },
+  {
+   "id": "item-9985",
+   "slug": "vrata-wenecja-baranski-premium",
+   "name": "Врата Wenecja",
+   "kind": "door",
+   "line": "Premium",
+   "to": "vrata-wenecja-baranski-premium"
+  },
+  {
+   "id": "item-9991",
+   "slug": "vrata-veneto-baranski-premium",
+   "name": "Врата Veneto",
+   "kind": "door",
+   "line": "Premium",
+   "to": "vrata-veneto-baranski-premium"
+  },
+  {
+   "id": "item-9996",
+   "slug": "vrata-sevilla-baranski-premium",
+   "name": "Врата Sevilla",
+   "kind": "door",
+   "line": "Premium",
+   "to": "vrata-sevilla-baranski-premium"
+  },
+  {
+   "id": "item-10005",
+   "slug": "vrata-merkury-baranski-premium",
+   "name": "Врата Merkury",
+   "kind": "door",
+   "line": "Premium",
+   "to": "vrata-merkury-baranski-premium"
+  },
+  {
+   "id": "item-10010",
+   "slug": "vrata-malaga-baranski-premium",
+   "name": "Врата Malaga",
+   "kind": "door",
+   "line": "Premium",
+   "to": "vrata-malaga-baranski-premium"
+  },
+  {
+   "id": "item-10023",
+   "slug": "vrata-magnat-baranski-premium",
+   "name": "Врата Magnat",
+   "kind": "door",
+   "line": "Premium",
+   "to": "vrata-magnat-baranski-premium"
+  },
+  {
+   "id": "item-10029",
+   "slug": "vrata-lupo-baranski-premium",
+   "name": "Врата Lupo",
+   "kind": "door",
+   "line": "Premium",
+   "to": "vrata-lupo-baranski-premium"
+  },
+  {
+   "id": "item-10084",
+   "slug": "vrata-lepre-baranski-premium",
+   "name": "Врата Lepre",
+   "kind": "door",
+   "line": "Premium",
+   "to": "vrata-lepre-baranski-premium"
+  },
+  {
+   "id": "item-10089",
+   "slug": "vrata-lamelo-baranski-premium",
+   "name": "Врата Lamelo",
+   "kind": "door",
+   "line": "Premium",
+   "to": "vrata-lamelo-baranski-premium"
+  },
+  {
+   "id": "item-10091",
+   "slug": "vrata-lago-baranski-premium",
+   "name": "Врата Lago",
+   "kind": "door",
+   "line": "Premium",
+   "to": "vrata-lago-baranski-premium"
+  },
+  {
+   "id": "item-10139",
+   "slug": "vrata-glass-baranski-premium",
+   "name": "Врата Glass",
+   "kind": "door",
+   "line": "Premium",
+   "to": "vrata-glass-baranski-premium"
+  },
+  {
+   "id": "item-10143",
+   "slug": "vrata-focus-baranski-premium",
+   "name": "Врата Focus",
+   "kind": "door",
+   "line": "Premium",
+   "to": "vrata-focus-baranski-premium"
+  },
+  {
+   "id": "item-10154",
+   "slug": "vrata-baron-baranski-premium",
+   "name": "Врата Baron",
+   "kind": "door",
+   "line": "Premium",
+   "to": "vrata-baron-baranski-premium"
+  },
+  {
+   "id": "item-10173",
+   "slug": "vrata-barcelona-baranski-premium",
+   "name": "Врата Barcelona",
+   "kind": "door",
+   "line": "Premium",
+   "to": "vrata-barcelona-baranski-premium"
+  },
+  {
+   "id": "item-10186",
+   "slug": "vrata-grand-baranski-premium",
+   "name": "Врата Grand",
+   "kind": "door",
+   "line": "Premium",
+   "to": "vrata-grand-baranski-premium"
+  },
+  {
+   "id": "item-10236",
+   "slug": "kasa-za-interiorna-vrata-baranski-optimo-reguliruema-s-falts",
+   "name": "Каса за интериорна врата Baranski Optimo регулируема с фалц",
+   "kind": "accessory",
+   "line": "Optimo",
+   "to": null
+  },
+  {
+   "id": "item-10237",
+   "slug": "kasa-za-interiorna-vrata-baranski-optimo-reguliruema-bez-falts",
+   "name": "Каса за интериорна врата Baranski Optimo регулируема без фалц",
+   "kind": "accessory",
+   "line": "Optimo",
+   "to": null
+  },
+  {
+   "id": "item-10238",
+   "slug": "kasa-za-interiorna-vrata-baranski-optimo-reguliruema-s-obraten-falts",
+   "name": "Каса за интериорна врата Baranski Optimo регулируема с обратен фалц",
+   "kind": "accessory",
+   "line": "Optimo",
+   "to": null
+  },
+  {
+   "id": "item-10239",
+   "slug": "kasa-za-interiorna-vrata-baranski-optimo-fiksirana-s-falts",
+   "name": "Каса за интериорна врата Baranski Optimo фиксирана с фалц",
+   "kind": "accessory",
+   "line": "Optimo",
+   "to": null
+  },
+  {
+   "id": "item-10240",
+   "slug": "kasa-za-interiorna-vrata-baranski-optimo-fiksirana-bez-falts",
+   "name": "Каса за интериорна врата Baranski Optimo фиксирана без фалц",
+   "kind": "accessory",
+   "line": "Optimo",
+   "to": null
+  },
+  {
+   "id": "item-10241",
+   "slug": "kasa-za-interiorna-vrata-baranski-premium-reguliruema-s-falts",
+   "name": "Каса за интериорна врата Baranski Premium регулируема с фалц",
+   "kind": "accessory",
+   "line": "Premium",
+   "to": null
+  },
+  {
+   "id": "item-10242",
+   "slug": "kasa-za-interiorna-vrata-baranski-premium-reguliruema-bez-falts",
+   "name": "Каса за интериорна врата Baranski Premium регулируема без фалц",
+   "kind": "accessory",
+   "line": "Premium",
+   "to": null
+  },
+  {
+   "id": "item-10243",
+   "slug": "kasa-za-interiorna-vrata-baranski-premium-reguliruema-s-obraten-falts",
+   "name": "Каса за интериорна врата Baranski Premium регулируема с обратен фалц",
+   "kind": "accessory",
+   "line": "Premium",
+   "to": null
+  },
+  {
+   "id": "item-10244",
+   "slug": "kasa-za-interiorna-vrata-baranski-premium-fiksirana-s-falts",
+   "name": "Каса за интериорна врата Baranski Premium фиксирана с фалц",
+   "kind": "accessory",
+   "line": "Premium",
+   "to": null
+  },
+  {
+   "id": "item-10245",
+   "slug": "kasa-za-interiorna-vrata-baranski-premium-fiksirana-bez-falts",
+   "name": "Каса за интериорна врата Baranski Premium фиксирана без фалц",
+   "kind": "accessory",
+   "line": "Premium",
+   "to": null
+  },
+  {
+   "id": "item-10246",
+   "slug": "kasa-za-staklena-vrata-baranski-premium-glass-reguliruema",
+   "name": "Каса за стъклена врата Baranski Premium Glass регулируема",
+   "kind": "accessory",
+   "line": "Premium",
+   "to": null
+  },
+  {
+   "id": "item-10247",
+   "slug": "skrita-kasa-baranski-optimo-discreet",
+   "name": "Скрита каса Baranski Optimo Discreet",
+   "kind": "accessory",
+   "line": "Optimo",
+   "to": null
+  },
+  {
+   "id": "item-10248",
+   "slug": "skrita-kasa-baranski-premium-discreet",
+   "name": "Скрита каса Baranski Premium Discreet",
+   "kind": "accessory",
+   "line": "Premium",
+   "to": null
+  },
+  {
+   "id": "item-10249",
+   "slug": "sistema-za-plazgashta-vrata-baranski-optimo-stenna-klasicheska",
+   "name": "Система за плъзгаща врата Baranski Optimo стенна класическа",
+   "kind": "accessory",
+   "line": "Optimo",
+   "to": null
+  },
+  {
+   "id": "item-10250",
+   "slug": "sistema-za-plazgashta-vrata-baranski-optimo-v-stena-kaseta-eclisse",
+   "name": "Система за плъзгаща врата Baranski Optimo в стена (касета Eclisse)",
+   "kind": "accessory",
+   "line": "Optimo",
+   "to": null
+  },
+  {
+   "id": "item-10251",
+   "slug": "sistema-za-plazgashta-vrata-baranski-optimo-loft",
+   "name": "Система за плъзгаща врата Baranski Optimo Loft",
+   "kind": "accessory",
+   "line": "Optimo",
+   "to": null
+  },
+  {
+   "id": "item-10252",
+   "slug": "sistema-za-plazgashta-vrata-baranski-optimo-magic",
+   "name": "Система за плъзгаща врата Baranski Optimo Magic",
+   "kind": "accessory",
+   "line": "Optimo",
+   "to": null
+  },
+  {
+   "id": "item-10253",
+   "slug": "sistema-za-plazgashta-vrata-baranski-premium-stenna-klasicheska",
+   "name": "Система за плъзгаща врата Baranski Premium стенна класическа",
+   "kind": "accessory",
+   "line": "Premium",
+   "to": null
+  },
+  {
+   "id": "item-10254",
+   "slug": "sistema-za-plazgashta-vrata-baranski-premium-loft-wood",
+   "name": "Система за плъзгаща врата Baranski Premium Loft Wood",
+   "kind": "accessory",
+   "line": "Premium",
+   "to": null
+  },
+  {
+   "id": "item-10255",
+   "slug": "sistema-za-plazgashta-vrata-baranski-premium-loft-glass",
+   "name": "Система за плъзгаща врата Baranski Premium Loft Glass",
+   "kind": "accessory",
+   "line": "Premium",
+   "to": null
+  },
+  {
+   "id": "item-10256",
+   "slug": "sistema-za-plazgashta-vrata-baranski-premium-v-stena-kaseta-eclisse",
+   "name": "Система за плъзгаща врата Baranski Premium в стена (касета Eclisse)",
+   "kind": "accessory",
+   "line": "Premium",
+   "to": null
+  }
+ ]
+}

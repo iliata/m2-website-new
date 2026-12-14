@@ -183,7 +183,9 @@ describe("signed catalog index", () => {
       expect(Object.keys(item).sort()).toEqual(["canonicalUrl", "categoryPath", "code", "legacyElem", "name", "series", "visibility"]);
       // старото id е низ от цифри, както при запитванията (legacyElem), не число
       if (!item.name || !item.series || !item.categoryPath.length || item.visibility !== "public"
-        || !item.canonicalUrl.startsWith(origin + "/") || typeof item.legacyElem !== "string" || !/^[1-9][0-9]*$/.test(item.legacyElem)) {
+        || !item.canonicalUrl.startsWith(origin + "/")
+        // продуктите Barański от набора на конфигуратора (кодове BAR-…) нямат номер от стария сайт (решение № 125)
+        || (item.legacyElem === null ? !item.code.startsWith("BAR-") : typeof item.legacyElem !== "string" || !/^[1-9][0-9]*$/.test(item.legacyElem))) {
         throw new Error("Missing required catalog data");
       }
     }

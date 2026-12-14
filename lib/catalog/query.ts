@@ -346,7 +346,7 @@ export { money, priceText } from "./price";
 export function cardPrice(s: Series): string | null {
   if (!s.priceFrom) return null;
   const prices = new Set(s.variants.filter((v) => v.price).map((v) => v.price!.amount));
-  return `${prices.size > 1 ? "от " : ""}${priceText(s.priceFrom)}`;
+  return `${prices.size > 1 && !s.priceFrom.from ? "от " : ""}${priceText(s.priceFrom)}`;
 }
 
 /** „Kährs Wood Design Saxon“; без повторение, когато цветът е само името на модела („Врата Galeria ALU“) — преглед Д3 */

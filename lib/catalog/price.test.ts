@@ -96,3 +96,18 @@ describe("наличност не се показва никога (решени
     expect(servicesPage.placeholder).not.toMatch(/€|лв|\d[,.]\d/);
   });
 });
+
+describe("цена „от“ (врата от конфигуратора, решение № 125)", () => {
+  const from: Price = { amount: 492.8, currency: "EUR", from: true };
+
+  it("казва „от“ пред сумата и пази ДДС", () => {
+    expect(amountText(from)).toBe("от 492,80 €");
+    expect(priceText(from)).toBe("от 492,80 € с ДДС");
+    expect(priceOrAsk(from)).toBe("от 492,80 € с ДДС");
+  });
+
+  it("не повтаря „от“ на картата, когато моделите са на различни цени", () => {
+    const series = { priceFrom: from, variants: [{ price: from }, { price: { ...from, amount: 600 } }] } as unknown as Series;
+    expect(cardPrice(series)).toBe("от 492,80 € с ДДС");
+  });
+});

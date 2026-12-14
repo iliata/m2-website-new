@@ -9,9 +9,12 @@
  *   + data/review/photo-crops.json                   (снимка на плочка с изрязан надпис — преглед r5)
  *   + data/enrichment/image-roles.json               (снимка на продукта или сцена — scripts/image-roles.ts)
  *   + data/review/answers.csv                        (одобрено/поправено от собственика, решение 10)
+ *   + data/door-catalog.json                         (вратите и дръжките Barański от набора на конфигуратора, № 125:
+ *                                                     scripts/door-catalog.ts; заменят продуктите от стария сайт)
  *   → data/catalog.json                              (чете се само през lib/catalog, правило 9)
  *   → data/categories.json                           (категориите на стария сайт, със страниците на подкатегориите)
  *   → data/review/bath-type-review.json              (продукти без точно съвпадение на „Тип“: остават в родителя)
+ *   → data/review/door-catalog-replaced.json         (заменените продукти Barański от стария сайт и къде водят адресите им)
  *   → data/review/review.csv                         (всичко несигурно, за Excel)
  *
  *   npm run catalog
@@ -29,7 +32,9 @@ import { CategoryTree, categoryChain } from "../lib/catalog/routes";
 import { markUnlisted, placeByType, restructureCategories, type CategoryStructure } from "../lib/catalog/category-structure";
 import { assignHomeCategory, buildSeries, confirmGrouping, refreshRooms, type CollectionHint } from "../lib/catalog/group";
 import { applyAnswers, parseAnswersCsv, reviewRows, toCsv } from "../lib/catalog/review";
-import type { Category, Product } from "../lib/catalog/types";
+import type { Category, Product, Series } from "../lib/catalog/types";
+import { normalizeDoorName } from "../lib/doors/catalog-match";
+import type { DoorCatalogEntry } from "../lib/doors/catalog-products";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const read = <T>(rel: string, fallback: T): T => {
@@ -58,6 +63,43 @@ assignHomeCategory(built.series, sourceCategories);
 
 const categories = structure ? restructureCategories(sourceCategories, structure) : sourceCategories;
 const series = built.series;
+
+/*
+ * Вратите Barański идват от набора на конфигуратора, не от стария сайт (решение № 125). Продуктите Barański от
+ * стария сайт се махат от каталога: вратите (по една на колекция) се заменят от генерираните серии със същия
+ * адрес, а касите и плъзгащите системи остават само в конфигуратора. Другите производители не се пипат.
+ * Категориите са тези на стария сайт: колекцията отива в своята подкатегория („Sofia“, „Grand Premium“).
+ */
+const doorCatalog = read<{ dataset: string; entries: DoorCatalogEntry[] } | null>("data/door-catalog.json", null);
+const doorReplaced: { id: string; slug: string; name: string; kind: "door" | "accessory"; line: string | null; to: string | null }[] = [];
+if (doorCatalog) {
+  const isBaranski = (s: Series) => s.sectionId === "doors" && /baranski/i.test(`${s.brand ?? ""} ${s.name} ${s.variants.map((v) => v.name).join(" ")}`);
+  const bySlug = (slug: string) => categories.find((c) => c.slug === slug && !c.parentId);
+  const generated: Series[] = [];
+  for (const e of doorCatalog.entries) {
+    const root = bySlug(e.place.root);
+    if (!root) throw new Error(`door-catalog.json: няма категория ${e.place.root}`);
+    const names = new Set((e.place.child ?? []).map(normalizeDoorName));
+    const child = categories.find((c) => c.parentId === root.id && names.has(normalizeDoorName(c.name)));
+    generated.push({ ...e.series, categoryId: (child ?? root).id });
+  }
+  const newBySlug = new Map(generated.map((s) => [s.slug, s]));
+  for (let i = series.length - 1; i >= 0; i--) {
+    const s = series[i];
+    if (!isBaranski(s)) continue;
+    const door = !!s.brand;
+    // колекцията остава в категорията, в която е на стария сайт (правило № 88), каквото и да е името ѝ в портала
+    const same = newBySlug.get(s.slug);
+    if (same) same.categoryId = s.categoryId;
+    const line = /premium/i.test(`${s.brand ?? ""} ${s.name}`) ? "Premium" : /optimo/i.test(`${s.brand ?? ""} ${s.name}`) ? "Optimo" : null;
+    // същата колекция → новата ѝ страница; каса или система → вратите Barański от същата линия (в redirects.ts)
+    const match = door ? (newBySlug.get(s.slug) ?? generated.find((g) => g.brand === s.brand && normalizeDoorName(g.collection ?? "") === normalizeDoorName(s.collection ?? ""))) : undefined;
+    for (const v of s.variants) doorReplaced.push({ id: v.id, slug: s.slug, name: s.name, kind: door ? "door" : "accessory", line, to: match?.slug ?? null });
+    series.splice(i, 1);
+  }
+  series.push(...generated);
+  doorReplaced.reverse();
+}
 
 // първата снимка с надписи/чертеж → следващата (решение 11, Фаза 3); при една снимка — без снимка
 const photoSkip = read<Record<string, string>>("data/review/photo-skip.json", {});
@@ -116,6 +158,10 @@ mkdirSync(path.join(ROOT, "data/review"), { recursive: true });
 writeFileSync(path.join(ROOT, "data/review/review.csv"), toCsv(rows));
 
 writeFileSync(path.join(ROOT, "data/categories.json"), JSON.stringify(categories, null, 2) + "\n");
+if (doorCatalog) {
+  writeFileSync(path.join(ROOT, "data/review/door-catalog-replaced.json"), JSON.stringify({ note: "Продуктите Barański от стария сайт, заменени от набора на конфигуратора (решение № 125). „to“ е адресът (slug) на новата серия на колекцията; без него старият адрес води към вратите Barański от същата линия.", dataset: doorCatalog.dataset, items: doorReplaced }, null, 1) + "\n");
+  console.log("Barański от набора:", doorCatalog.entries.length, "серии; заменени продукти от стария сайт:", doorReplaced.length);
+}
 if (placement) {
   writeFileSync(
     path.join(ROOT, "data/review/bath-type-review.json"),

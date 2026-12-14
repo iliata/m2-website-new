@@ -67,7 +67,7 @@ export function catalogIndexItems(categories: Category[], all: Series[], publish
         categoryPath,
         series: series.name,
         visibility,
-        ...(promotions && { publicPrice: price ? { amount: price.amount, currency: price.currency, ...(price.unit !== undefined && { unit: price.unit }) } : null }),
+        ...(promotions && { publicPrice: price ? { amount: price.amount, currency: price.currency, ...(price.unit !== undefined && { unit: price.unit }), ...(price.from && { from: true }) } : null }),
       });
     }
   }

@@ -28,6 +28,8 @@ export function offerLd(v: Variant, url: string) {
     priceCurrency: "EUR",
     priceSpecification: {
       "@type": "UnitPriceSpecification",
+      // цена „от“ (врата от конфигуратора): най-ниската, не крайната
+      ...(v.price.from ? { minPrice: v.price.amount.toFixed(2) } : {}),
       price: v.price.amount.toFixed(2),
       priceCurrency: "EUR",
       valueAddedTaxIncluded: true,
@@ -48,7 +50,8 @@ export function productLd(s: Series, v: Variant, url: string, description: strin
     sku: v.code,
     url,
     // изрязаните снимки са локални (/img/crops/…) — в JSON-LD адресът трябва да е пълен
-    ...(v.images.length ? { image: v.images.slice(0, 3).map(absoluteUrl) } : {}),
+    // схематичен чертеж (imageNote) не е снимка на продукта: не се подава като негово изображение
+    ...(v.images.length && !s.imageNote ? { image: v.images.slice(0, 3).map(absoluteUrl) } : {}),
     ...(description ? { description } : {}),
     ...(s.brand ? { brand: { "@type": "Brand", name: s.brand } } : {}),
     ...(offer ? { offers: offer } : {}),

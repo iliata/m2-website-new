@@ -24,6 +24,7 @@ import { doorPortrait, presentationFacts, presentationFormat, productLayout, pro
 import { roomsOf } from "@/lib/catalog/rooms";
 import { cardVariant, collectionSlug, money, toneOf, variantName } from "@/lib/catalog/query";
 import { amountText, priceText, promoOf } from "@/lib/catalog/price";
+import { doorCatalogText } from "@/content/door-catalog";
 import type { Related } from "@/lib/catalog/related";
 import { categoryHref, type CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import type { Category, Series, Variant } from "@/lib/catalog/types";
@@ -92,6 +93,8 @@ export function SeriesView({
   const specs = specRows(specGroup, s, v);
   const quickFacts = presentationFacts(layout, s, v);
   const isDoor = layout === "doors";
+  // вариантите се избират по име, не по снимка: вратите и сериите със собствено име на избора (дръжките от портала)
+  const textPicker = isDoor || !!s.variantLabel;
   const contain = layout === "doors" || layout === "gallery" || layout === "details";
 
   // Цветове: по едно кръгче за всяко име на цвят; при избор се пази размерът, ако го има
@@ -157,7 +160,7 @@ export function SeriesView({
             {main && <span className="pe-live" aria-hidden="true" />}
             {promo && <span className="m2-offer-mark">{catalogText.tags.promo}</span>}
           </figure>
-          {(treatment.image || (layout !== "gallery" && v.formatLabel)) && <div className="product-plate-note">{treatment.image && <span>{treatment.image}</span>}{layout !== "gallery" && v.formatLabel && <span>{v.formatLabel}</span>}</div>}
+          {(treatment.image || s.imageNote || (layout !== "gallery" && v.formatLabel)) && <div className="product-plate-note">{s.imageNote ? <span>{s.imageNote}</span> : treatment.image && <span>{treatment.image}</span>}{layout !== "gallery" && v.formatLabel && <span>{v.formatLabel}</span>}</div>}
           {portrait && main && <a className="m2-text-link" href={main}>Вижте целия интериор</a>}
           {layout === "boards" && visualizerReady && <Link prefetch={false} href={`/vizualizator/pretsizen-pod?staya=hol&pod=${encodeURIComponent(v.id)}`} className="m2-text-link"><CubeIcon /> Вижте настилката в примерна стая</Link>}
           {layout === "boards" && !visualizerReady && <Link prefetch={false} href="/vizualizator#snimka" className="m2-text-link"><CubeIcon /> Разгледайте примерните стаи</Link>}
@@ -195,7 +198,7 @@ export function SeriesView({
             {v.price ? (
               <div className="mt-1.5 flex flex-col gap-1">
                 <p className="flex flex-wrap items-baseline gap-x-3">
-                  <span className="text-price">{money(v.price.amount)} €</span>
+                  <span className="text-price">{v.price.from && `${catalogText.priceFromWord} `}{money(v.price.amount)} €</span>
                   <span className="text-chip text-fg-secondary">{seriesText.perUnit(v.price.unit)}</span>
                   {promo && (
                     <del className="text-chip text-fg-secondary">
@@ -206,6 +209,7 @@ export function SeriesView({
                 {v.secondaryPrice && (
                   <p className="text-chip text-fg-secondary">{priceText(v.secondaryPrice)}</p>
                 )}
+                {v.price.from && <p className="max-w-measure-md text-chip text-fg-secondary">{doorCatalogText.fromNote}</p>}
               </div>
             ) : (
               <p className="mt-1.5 text-lead">{catalogText.priceOnRequest}</p>
@@ -214,7 +218,7 @@ export function SeriesView({
 
           {(colors.length > 1 || formats.length > 1) && (
             <div className="flex flex-col gap-6 border-t border-line pt-6.5">
-              {colors.length > 1 && !isDoor && (
+              {colors.length > 1 && !textPicker && (
                 <div className="flex flex-col gap-3.5">
                   <p id="g-c">
                     <span className="font-medium">{treatment.options}</span> <span className="text-fg-secondary">{v.colorName}</span>
@@ -238,10 +242,10 @@ export function SeriesView({
                   </div>
                 </div>
               )}
-              {colors.length > 1 && isDoor && (
+              {colors.length > 1 && textPicker && (
                 <div className="flex flex-col gap-3">
                   <p id="g-c" className="font-medium">
-                    {seriesText.finish}
+                    {s.variantLabel ?? seriesText.finish}
                   </p>
                   <div role="group" aria-labelledby="g-c" className="flex flex-wrap gap-2">
                     {colors.map((x) => (

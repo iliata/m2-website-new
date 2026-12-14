@@ -32,8 +32,10 @@ async function load() {
       readFile(path.join(root, "data/catalog.json"), "utf8").then((t) => JSON.parse(t) as CatalogFile),
       readFile(path.join(root, "data/categories.json"), "utf8").then((t) => JSON.parse(t) as Category[]),
     ]);
+    // цените на вратите Barański идват от набора на конфигуратора (lib/doors/catalog-prices.ts), не от catalog.json
+    const { withDoorPrices } = await import("@/lib/doors/catalog-prices");
     // видовете обекти се смятат при зареждане, по правилата във файла (lib/catalog/segments.ts)
-    return { series: tagSegments(cat.series, cats), categories: cats };
+    return { series: tagSegments(await withDoorPrices(cat.series), cats), categories: cats };
   })();
   return cache;
 }

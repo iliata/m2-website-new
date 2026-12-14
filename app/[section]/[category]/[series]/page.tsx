@@ -2,6 +2,7 @@
 import { DOOR_CONFIGURATOR_PATH } from "@/content/door-configurator";
 import { doorConfiguratorOpen, loadDoorDataset } from "@/lib/doors/source";
 import { doorConfiguratorQuery, matchDoorProduct } from "@/lib/doors/catalog-match";
+import { doorModelOfVariant, isGeneratedHandleVariant } from "@/lib/doors/catalog-products";
 import { notFound, permanentRedirect } from "next/navigation";
 import { SeriesView } from "@/components/catalog/SeriesView";
 import { site } from "@/content/site";
@@ -92,7 +93,10 @@ export default async function SeriesPage({ params, searchParams }: Props) {
   const related = await relatedSeries(series, variant, tree);
   // вратите, чиято колекция е в данните на конфигуратора, получават бутон „Конфигурирай вратата“
   const doors = section.id === "doors" ? await loadDoorDataset() : null;
-  const doorQuery = doors && doorConfiguratorOpen(doors) ? doorConfiguratorQuery(matchDoorProduct(doors, { slug: series.slug, name: series.name, brand: series.brand, collection: series.collection, variantNames: series.variants.map((v) => v.name) })) : null;
+  // модел от набора на конфигуратора (решение № 125): бутонът отваря точно него; дръжките нямат бутон
+  const doorModel = doorModelOfVariant(variant.id);
+  const ownModel = doors && doorModel && doors.params.model.some((m) => m.id === doorModel) ? `m=${encodeURIComponent(doorModel)}` : null;
+  const doorQuery = !doors || !doorConfiguratorOpen(doors) || isGeneratedHandleVariant(variant.id) ? null : ownModel ?? doorConfiguratorQuery(matchDoorProduct(doors, { slug: series.slug, name: series.name, brand: series.brand, collection: series.collection, variantNames: series.variants.map((v) => v.name) }));
   return (
     <SeriesView
       section={section}

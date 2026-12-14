@@ -1,7 +1,7 @@
 {
   "products": 7319,
-  "series": 6458,
-  "variants": 7295,
+  "series": 6462,
+  "variants": 7915,
   "excluded": 24,
   "bySection": {
     "floors": {
@@ -17,8 +17,8 @@
       "variants": 36
     },
     "doors": {
-      "series": 239,
-      "variants": 242
+      "series": 243,
+      "variants": 862
     },
     "pro": {
       "series": 9,
@@ -34,7 +34,7 @@
   "answersApplied": 365,
   "withTone": 1446,
   "seriesWithFacts": 461,
-  "priceOnRequest": 1088,
+  "priceOnRequest": 1708,
   "promo": 508,
   "cardLead": {
     "floors": {
@@ -52,10 +52,10 @@
       "product": 2
     },
     "doors": {
-      "scene": 70,
-      "none": 2,
-      "product": 166,
-      "unknown": 1
+      "scene": 65,
+      "none": 27,
+      "product": 123,
+      "unknown": 28
     },
     "pro": {
       "scene": 8,
@@ -81,8 +81,8 @@
     "PVC настилка": 84,
     "Мокет на плочи": 89,
     "Инструменти и аксесоари": 9,
-    "Каса за врата": 58,
-    "Дръжка за врата": 40,
+    "Каса за врата": 37,
+    "Дръжка за врата": 65,
     "Каучукова настилка": 22,
     "PVC спортна настилка": 38,
     "Мокет": 16,
