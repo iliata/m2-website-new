@@ -3,7 +3,7 @@
 // Причината (14.12): на пробния сайт всички врати бяха „Цена при запитване“, а изборът на дръжка махаше сбора.
 // Иска сборка с набора с крайните цени. С демо набора (обикновеното `npm run build`) проверката се пропуска,
 // освен ако е зададено M2_EXPECT_DOOR_PRICES=1 или се пуска срещу пробния сайт: там липсата на цени е грешка.
-import { expect, test } from "playwright/test";
+import { expect, test } from "./fixtures.mjs";
 
 const mustHavePrices = !!process.env.SMOKE_BASE_URL || process.env.M2_EXPECT_DOOR_PRICES === "1";
 const pages = [

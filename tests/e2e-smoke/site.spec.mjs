@@ -1,4 +1,4 @@
-import { test as base, expect } from "playwright/test";
+import { test as base, expect } from "./fixtures.mjs";
 import { readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 

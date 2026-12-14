@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geologica, Onest } from "next/font/google";
 import { MobileBar } from "@/components/MobileBar";
+import { NavRetryReset } from "@/components/NavRecover";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/content/site";
 import { location, mainPhone } from "@/lib/content";
@@ -30,6 +31,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href="#main" className="m2-skip">Към съдържанието</a>
         {children}
         <MobileBar phoneHref={mainPhone(showroom).href} />
+        <NavRetryReset />
         <JsonLd data={localBusinessLd(showroom)} />
       </body>
     </html>

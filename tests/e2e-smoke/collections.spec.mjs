@@ -1,6 +1,6 @@
 // Колекциите в каталога (DECISIONS.md № 139): изгледът „По колекции“, страницата на колекция, връзката от продукта,
 // колекциите в търсенето и входът към конфигуратора на врати. Върви с бързата проверка местно и срещу пробния сайт.
-import { expect, test } from "playwright/test";
+import { expect, test } from "./fixtures.mjs";
 
 const FAUCETS = "/banya/sanitaren-fayans/smesiteli";
 const ready = async (page) => {

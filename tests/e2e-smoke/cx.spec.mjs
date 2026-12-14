@@ -1,6 +1,6 @@
 // Филтрите и търсенето в браузъра (DECISIONS.md № 131–132) и пътищата от обхода (docs/research/cx-audit-2026-12.md).
 // Върви с бързата проверка местно и срещу пробния сайт (staging.config.mjs).
-import { expect, test } from "playwright/test";
+import { expect, test } from "./fixtures.mjs";
 
 const total = async (page) => Number((await page.locator("[data-total]").first().innerText()).replace(/[^\d]/g, ""));
 const ready = async (page) => {

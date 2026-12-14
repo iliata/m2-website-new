@@ -189,6 +189,15 @@ export const notFoundPage = {
   home: { label: "Към началото", href: "/" },
 } as const;
 
+/** Страницата не се зареди (app/error.tsx): показва се само ако и повторното зареждане не помогне */
+export const loadErrorPage = {
+  label: "Нещо прекъсна",
+  title: ["Страницата", "не се зареди"],
+  text: "Опитайте още веднъж. Ако пак не стане, обадете ни се или започнете от началото.",
+  retry: "Опитай пак",
+  home: { label: "Към началото", href: "/" },
+} as const;
+
 /** „Каталог“ (/produkti) */
 export const catalogPage = {
   label: "Каталог",

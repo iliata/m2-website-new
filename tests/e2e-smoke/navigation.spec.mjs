@@ -2,7 +2,7 @@
 // Причината: на пробния сайт „Врати“ даваше „This page couldn't load“ при отваряне от менюто, а при директно
 // зареждане работеше, защото готовата страница се сервира като файл, а данните за навигацията ги смята Worker-ът.
 // Върви местно със `npm run test:e2e:smoke` и срещу пробния сайт с `npm run test:e2e:nav-staging`.
-import { expect, test } from "playwright/test";
+import { expect, test } from "./fixtures.mjs";
 
 const sections = [
   ["Подове", "/podove"], ["Стени", "/steni"], ["Врати", "/vrati"], ["Баня", "/banya"], ["Навън", "/navan"],
