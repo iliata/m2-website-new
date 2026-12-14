@@ -19,6 +19,16 @@ async function load() {
   return { all, tree: new CategoryTree(categories) };
 }
 
+/**
+ * Двете части на търсенето се смятат заедно. При разработка едно търсене иска главния файл и няколко файла с карти
+ * един след друг: сметнатото се пази за няколко секунди, за да не се смята целият каталог за всеки от тях.
+ */
+let searchMemo: { at: number; value: ReturnType<typeof splitSearch> } | null = null;
+function searchParts(all: Parameters<typeof buildSearchRows>[0], tree: CategoryTree) {
+  if (!searchMemo || Date.now() - searchMemo.at > 15_000) searchMemo = { at: Date.now(), value: splitSearch(buildSearchRows(all, tree)) };
+  return searchMemo.value;
+}
+
 export async function generateStaticParams() {
   const { all, tree } = await load();
   return [...filesOf(all, tree), SEARCH_FILE, ...searchCardFiles(buildSearchRows(all, tree))].map((name) => ({ file: `${name}.json` }));
@@ -28,9 +38,9 @@ export async function GET(_: Request, { params }: { params: Promise<{ file: stri
   const name = (await params).file.replace(/\.json$/u, "");
   const { all, tree } = await load();
   // търсенето е на две части (search-index.ts): главният файл и картите по категории
-  if (name === SEARCH_FILE) return Response.json(splitSearch(buildSearchRows(all, tree)).main);
+  if (name === SEARCH_FILE) return Response.json(searchParts(all, tree).main);
   if (name.startsWith(`${SEARCH_CARDS}.`)) {
-    const part = splitSearch(buildSearchRows(all, tree)).cards.get(name.slice(SEARCH_CARDS.length + 1));
+    const part = searchParts(all, tree).cards.get(name.slice(SEARCH_CARDS.length + 1));
     return part ? Response.json(part) : new Response("Not found", { status: 404 });
   }
   const order = new Map(all.map((series, index) => [series.id, index]));
