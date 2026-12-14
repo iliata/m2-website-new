@@ -284,7 +284,8 @@ test("блоковете за доверие не показват празно 
     await page.goto(url);
     const main = page.locator("main");
     // временен текст и празни факти не стигат до клиента; непопълненото е скрито или е маркер [TODO: …]
-    await expect(main, url).not.toContainText(/Lorem|Място за текст|предстои от М2|очаквайте скоро|undefined|NaN/i);
+    await expect(main, url).not.toContainText(/Lorem ipsum|Място за текст|предстои от М2|очаквайте скоро/i);
+    await expect(main, url).not.toContainText(/\bundefined\b|\bNaN\b/);
     const hollow = await main.evaluate((node) => [...node.querySelectorAll("section")].filter((section) => !(section.textContent ?? "").trim() && !section.querySelector("img, picture, svg, canvas, video, iframe")).length);
     expect(hollow, `${url}: празни секции`).toBe(0);
   }

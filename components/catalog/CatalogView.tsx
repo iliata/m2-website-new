@@ -18,10 +18,9 @@ import type { Category, Series } from "@/lib/catalog/types";
 import { breadcrumbLd } from "@/lib/seo";
 import { CatalogBrowser } from "./browse/CatalogBrowser";
 import { SectionStage } from "./SectionStage";
-import "@/styles/material-catalog.css";
+import "@/styles/catalog-lists.css";
 import "@/styles/cards.css";
 import "@/styles/sections.css";
-import "@/styles/browse.css";
 
 /**
  * Преди React да оживее: ако адресът носи избор (филтър, подредба, страница), списъкът от готовата страница се

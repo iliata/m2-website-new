@@ -110,7 +110,8 @@ export function FilterPanel({ views, state, units, unit, priceRange, busy, onTog
   let opened = 0;
   return <div className="cb-panel" aria-busy={busy || undefined}>
     {views.map((view, index) => {
-      const selected = state.sets[view.def.key] ?? [];
+      // стойност от адреса, която групата не познава (стара или сгрешена връзка), не се брои за избрана: и подборът я пропуска
+      const selected = (state.sets[view.def.key] ?? []).filter((value) => view.def.options.some((option) => option.v === value));
       const open = selected.length > 0 || opened < FACETS_OPEN;
       if (open) opened++;
       // цената стои след марката (или след третата група, ако няма марка)

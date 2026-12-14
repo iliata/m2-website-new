@@ -13,9 +13,8 @@ import { segments } from "@/content/segments";
 import { searchText as t } from "@/content/search";
 import { actions, site } from "@/content/site";
 import "@/styles/pages.css";
-import "@/styles/material-catalog.css";
+import "@/styles/catalog-lists.css";
 import "@/styles/cards.css";
-import "@/styles/browse.css";
 
 const showroomHref = actions.showroom.href;
 
