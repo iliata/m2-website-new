@@ -38,6 +38,11 @@ const OUT = path.join(ROOT, ".door-data");
 /** Потвърдената от собственика формула: крайна цена = нето × надценка × (1 + ДДС) */
 const COEFFICIENT = markup;
 const VAT = 0.2;
+// предпазител: без надценка или без ДДС не се прави набор за сайта (крайната цена би излязла нетна)
+if (!(VAT > 0 && VAT < 1) || !(COEFFICIENT * (1 + VAT) > 1)) {
+  console.error("Внасянето спира: липсва надценката или ДДС.");
+  process.exit(1);
+}
 const FACTOR = (COEFFICIENT * (1 + VAT)).toFixed(2).replace(".", ",");
 
 /* ───────────────────────── четене на Markdown ───────────────────────── */
@@ -169,8 +174,19 @@ function readInventory(): Col[] {
       for (const c of cols) if (c.line === line && new RegExp(`\\b${c.name}\\b`).test(r[0])) c.rebates = ids;
     }
   }
-  return cols;
+  // „Follow-up 2“: моделите и колекциите, които порталът крие, не се продават
+  return cols
+    .filter((c) => !HIDDEN_COLLECTIONS.includes(c.name))
+    .map((c) => {
+      const hidden = HIDDEN_MODELS[`${c.line} ${c.name}`];
+      if (!hidden) return c;
+      const keep = (m: string) => !hidden.test(m);
+      return { ...c, models: c.models.filter(keep), slidingOnly: c.slidingOnly.filter(keep), magicOnly: c.magicOnly.filter(keep) };
+    });
 }
+/** Скрити от портала (отчетите, „Follow-up 2“): BARCELONA B.10–B.13, VENETO G.1–G.4; VENICE няма модел 46; BOLZANO е скрита колекция */
+const HIDDEN_MODELS: Record<string, RegExp> = { "Premium BARCELONA": /^B\.1[0-3]$/, "Premium VENETO": /^G\.[1-4]$/, "Premium VENICE": /^46$/ };
+const HIDDEN_COLLECTIONS = ["BOLZANO"];
 
 /* ───────────────────────── обхватите на касата ───────────────────────── */
 
@@ -284,6 +300,9 @@ opt("rebate", { id: "glass", label: "Стъклено крило", mfrLabel: "Gl
 const LOCK_FN: [string, string][] = [["none", "Без заключване"], ["key", "С ключ"], ["cylinder", "Със секретен патрон"], ["wc", "За баня"]];
 for (const [id, label] of LOCK_FN) opt("lockFunction", { id, label });
 const FINISH: [string, string][] = [["chrome", "хром"], ["black", "черна"], ["gold", "златна"], ["white", "бяла"]];
+/** Комплектите обков CLASSIC Slim за стъклените врати GLASS: инокс или черен, без вариант с обикновен ключ */
+const GLASS_LOCKS = LOCK_FN.filter(([fn]) => fn !== "key").map(([fn]) => `${fn}-inox`);
+for (const [fn, fnLabel] of LOCK_FN) if (fn !== "key") opt("lock", { id: `${fn}-inox`, label: `${fnLabel}, инокс`, fn: fn as DoorOption["fn"], group: "inox", mfrLabel: "CLASSIC Slim" });
 for (const [fn, fnLabel] of LOCK_FN) for (const [f, fLabel] of FINISH) opt("lock", { id: `${fn}-${f}`, label: `${fnLabel}, ${fLabel}`, fn: fn as DoorOption["fn"], group: f });
 opt("hinges", { id: "std3", label: "Стандартни, 3 броя" });
 opt("hinges", { id: "hidden3d", label: "Скрити 3D, 3 броя, сиви" });
@@ -417,7 +436,19 @@ const mRanges: Range[] = [];
     }
     general.push(`Premium, дървена каса с фалц: с цена са обхватите ${[...known.keys()].sort().join(", ")}; останалите до W са „цена при запитване“.`);
   }
-  general.push("Premium, обръщаема каса (Reversible): отчетите я означават за потвърждение (сивите панти излизат по-скъпи от черните) → цена при запитване.");
+  {
+    // „Follow-up 2“, т. 5: пълен комплект Reversible. Касата е MDF 28 мм, обхват A 75–85; цената зависи от цвета на
+    // пантите. В конфигуратора няма избор на цвят на пантите: с цена е сивият (стандартният, прочетен два пъти).
+    const rows = section(grand, /^5\. Reversible complete set/)?.tables[0]?.rows ?? [];
+    const grey = rows.find((r) => /grey|SZARY/i.test(r[0]));
+    const range = mRanges.find((x) => x.min === 75);
+    if (grey && range && !shaky(grey[1])) {
+      const list = euros(grey[1])[0];
+      add("frame", "base", [cond("collection", ...P), cond("leafCount", "single"), cond("frameType", "adjustable"), cond("rebate", "reversible"), cond("wallRange", range.id)], list);
+      const others = rows.filter((r) => r !== grey).map((r) => `${r[0].replace(/^.*–\s*/, "")} ${r2(euros(r[1])[0] - list) >= 0 ? "+" : ""}${r2(euros(r[1])[0] - list)}`);
+      general.push(`Premium, обръщаема каса (Reversible): с цена е обхватът ${range.min}–${range.max} мм със сиви панти (Follow-up 2); другите цветове панти се различават (${others.join("; ")}) и се уточняват при запитване; останалите дебелини са „цена при запитване“. Бравите са само магнитни.`);
+    } else general.push("Premium, обръщаема каса (Reversible): няма четим ред в отчета → цена при запитване.");
+  }
   // фиксирана каса
   const fixed = /One thickness only[^\n]*Frame € (\d+,\d\d)/.exec(section(grand, /^FIXED door frame/)!.text);
   if (fixed) for (const rebate of ["rebated", "flush"]) add("frame", "base", [cond("collection", ...P), cond("frameType", "fixed"), cond("rebate", rebate)], Number(fixed[1].replace(",", ".")));
@@ -555,6 +586,8 @@ rule("slidingSystem", [cond("construction", "slide-magic")], { allow: sysIds("ma
 rule("slidingSystem", [cond("collection", ...O)], { deny: ["gk100-pw", "gk125-pw"] }, "Не се предлага за тази колекция");
 rule("slidingSystem", [cond("collection", ...P)], { deny: ["gk100-optimo", "case"] }, "Не се предлага за тази колекция");
 /** цените на системите на еталона: [единична, двойна] по система */
+/** редовете на таблицата „Sliding systems and cassettes by leaf width“ от „Follow-up 2“ на еталона */
+const slidingByWidth = (doc: Doc): string[][] => doc.sections.find((x) => /Sliding systems and cassettes by leaf width/.test(x.title))?.tables[0]?.rows ?? [];
 const refSystems = new Map<string, Map<string, [number?, number?]>>();
 {
   const o = new Map<string, [number?, number?]>();
@@ -578,6 +611,22 @@ const refSystems = new Map<string, Map<string, [number?, number?]>>();
       if (sys && price && !shaky(price)) p.set(sys.id, [euros(price)[0]]);
     }
   refSystems.set("Premium", p);
+  // „Follow-up 2“: таблиците по ширина дават и двукрилите с еднакви крила 60–90 (LOFT GLASS и 100+100 са ненадеждни)
+  for (const [line, doc, map] of [["Optimo", sofia, o], ["Premium", grand, p]] as const) {
+    for (const r of slidingByWidth(doc)) {
+      if (!/^Double/.test(r[0]) || /100\+100/.test(r[1]) || shaky(r.join(" "))) continue;
+      const names = r[3].split("/").map((x) => SYSTEMS.find((s) => s.kind === (/cassette/i.test(r[0]) ? "cassette" : "wall") && s.re.test(x.trim())));
+      const list = euros(r[4]);
+      names.forEach((sys, i) => {
+        if (!sys || sys.id === "loft-glass") return;
+        const price = list.length === names.length ? list[i] : list[0];
+        const slot = map.get(sys.id) ?? [];
+        if (slot[1] !== undefined && price !== undefined && Math.abs(slot[1] - price) > 0.005) general.push(`${line}, двукрила ${sys.id}: Follow-up 2 дава друга цена от по-ранното четене; взета е новата.`);
+        if (price !== undefined) slot[1] = price;
+        map.set(sys.id, slot);
+      });
+    }
+  }
 }
 
 /* дръжките */
@@ -687,6 +736,34 @@ for (const r of section(sofia, /^6\./)!.tables[1].rows) {
   if (fn && /chrome/.test(r[0]) && !pulls.has(fn)) pulls.set(fn, diffs(r[2])[0]);
 }
 
+/* ── бравите и дръжките за плъзгащи врати Premium (GRAND, „Follow-up 2“, т. 2) ── */
+const slideLocks = new Map<string, Map<string, number>>();
+{
+  const rows = section(grand, /^2\. Locks and handles for sliding doors/)?.tables[0]?.rows ?? [];
+  const other: string[] = [];
+  for (const r of rows) {
+    const fn = /Hook KEY/i.test(r[0]) ? "key" : /toilet|WC/i.test(r[0]) ? "wc" : /CYLINDER/i.test(r[0]) ? "cylinder" : /^Handle (rounded|rectangular)/i.test(r[0]) ? "none" : null;
+    const diff = euros(r[3])[0];
+    if (!fn || diff === undefined) {
+      other.push(r[0]);
+      continue;
+    }
+    const byFinish = slideLocks.get(fn) ?? new Map<string, number>();
+    for (const [f, re] of [["chrome", /chrome/i], ["black", /black/i], ["gold", /gold/i]] as const) {
+      if (!re.test(r[1])) continue;
+      const rectangular = /rectangular/i.test(r[0]);
+      const had = byFinish.get(f);
+      // формата на розетката (заоблена или правоъгълна) не е избор в конфигуратора: ако двете струват различно, цена няма
+      if (had !== undefined && Math.abs(had - diff) > 0.005) {
+        byFinish.set(f, NaN);
+        general.push(`Плъзгащи Premium, брава ${fn} ${f}: заоблената и правоъгълната розетка са с различна цена → цена при запитване.`);
+      } else if (had === undefined || !rectangular) byFinish.set(f, diff);
+    }
+    slideLocks.set(fn, byFinish);
+  }
+  general.push(`Плъзгащи Premium: бравите и дръжките са с цена от GRAND (Follow-up 2) за всички колекции Premium; бялото не се предлага. Извън конфигуратора остават: ${other.join(", ") || "няма"}.`);
+}
+
 /* ── колекциите ── */
 const collections: DoorDataset["collections"] = [];
 params.model = [];
@@ -716,14 +793,18 @@ for (const c of cols) {
     else leafStd.set(model, [...(leafStd.get(model) ?? []), { price: euros(r[4])[0], note: r[r.length - 1] ?? "" }]);
   }
   // GLASS: в отчетите няма нито един пълен комплект (бравата на стъкленото крило не може да се избере)
-  const glassOptimo = c.name === "GLASS" && c.line === "Optimo";
-  if (c.name === "GLASS" && !glassOptimo) {
+  const glassCol = c.name === "GLASS";
+  const glassOptimo = glassCol && c.line === "Optimo";
+  // „Follow-up 2“: полето за брава на GLASS вече се попълва с шестте комплекта CLASSIC Slim → пълни комплекти
+  const glassFix = glassCol && doc ? section(doc, /^GLASS lock field/) : undefined;
+  const glassText = glassFix?.text.replace(/\*/g, "") ?? "";
+  const glassSets = glassFix?.tables[0]?.rows ?? [];
+  const glassBaseRow = glassSets.find((r) => /OSZCZ/.test(r[0]) && !/Black/i.test(r[0]));
+  if (glassCol && !glassBaseRow) {
     wholeAsk = true;
-    rep.unreliable.push("цялата колекция: в отчета няма пълен комплект (бравата не може да се избере, сборът е показан „без брава“) → цена при запитване");
+    rep.unreliable.push("цялата колекция: няма четим комплект с брава → цена при запитване");
   }
   if (glassOptimo) {
-    // крилото и касата са прочетени нормално; бравата не може да се избере в портала → ред „цена при запитване“, без сбор
-    rep.unreliable.push("брава: порталът не позволява избор (задължително поле) → редът за бравата е „цена при запитване“ и обща сума няма");
     const at = (width: string, height: RegExp) => leafRows.find((r) => r[0] === "01" && r[1] === width && height.test(r[3]));
     const base = at("80", /^STANDARD$/);
     const wide = at("100", /^STANDARD$/);
@@ -739,6 +820,23 @@ for (const c of cols) {
     for (const x of prices.filter((x) => x.line === "frame" && x.kind === "base" && x.when.some((w) => w.param === "rebate" && w.in.length === 1 && w.in[0] === "rebated") && x.when.some((w) => w.param === "wallRange" && w.in[0].startsWith("o-")) && x.when.some((w) => w.param === "leafCount" && w.in[0] === "single")))
       add("frame", "base", [here, cond("leafCount", "single"), cond("frameType", "adjustable"), cond("rebate", "glass"), x.when.find((w) => w.param === "wallRange")!], x.list);
     rep.inherited.push("каса по дебелина: като SOFIA (с фалц), за стъклено крило; без доплащане на касата за ширина 100");
+  }
+  if (glassBaseRow) {
+    const wide = /01 at width 100: € ([\d  ]+,\d\d) \(set € ([\d  ]+,\d\d)\)/.exec(glassText);
+    const num = (t: string) => Number(t.replace(/[  ]/g, "").replace(",", "."));
+    const leaf80 = euros(glassBaseRow[1])[0];
+    const frame80 = euros(glassBaseRow[3])[0];
+    if (wide && leaf80 !== undefined && frame80 !== undefined) sur.width100 = [r2(num(wide[1]) - leaf80), r2(num(wide[2]) - num(wide[1]) - frame80)];
+    if (c.line === "Premium") {
+      // касата: фиксираната 42x90 от комплекта; регулируемата дървена е „same as GRAND“ по дебелина
+      if (frame80 !== undefined) add("frame", "base", [here, cond("frameType", "fixed"), cond("rebate", "glass")], frame80);
+      for (const x of prices.filter((x) => x.line === "frame" && x.kind === "base" && x.when.some((w) => w.param === "rebate" && w.in.length === 1 && w.in[0] === "rebated") && x.when.some((w) => w.param === "wallRange" && w.in[0].startsWith("w-")) && x.when.some((w) => w.param === "leafCount" && w.in.includes("single"))))
+        add("frame", "base", [here, cond("leafCount", "single"), cond("frameType", "adjustable"), cond("rebate", "glass"), x.when.find((w) => w.param === "wallRange")!], x.list);
+      rep.inherited.push("каса: фиксирана 42x90 от комплекта (Follow-up 2); регулируема по дебелина като GRAND (с фалц), за стъклено крило");
+      sur.edgeBlack = null;
+    }
+    const frames = new Set(glassSets.map((r) => euros(r[3])[0]));
+    rep.checks.push(`комплекти CLASSIC Slim: ${glassSets.length} реда, касата е ${frames.size === 1 ? "една и съща при всички" : "различна по комплекти (с цена е тази на основния)"}`);
   }
   for (const model of c.models) {
     const id = modelId(c, model);
@@ -882,6 +980,15 @@ for (const c of cols) {
       if (list.length > 1) rep.unreliable.push(`крило ${model}: ${list.length} варианта в отчета; с цена е най-евтиният, другите са „при запитване“`);
     }
   }
+  if (glassBaseRow) {
+    // крилото с основния комплект (без заключване, инокс) по модели, ширина 80
+    const part = /Models at width 80[^:]*:([^\n]*)/.exec(glassText)?.[1].split(/\b01 at width 100/)[0] ?? "";
+    for (const piece of part.split(";")) {
+      const m = /^\s*((?:\d\d(?:,\s*)?)+)\s*€/.exec(piece);
+      const price = euros(piece)[0];
+      if (m && price !== undefined) for (const model of m[1].split(",").map((x) => x.trim()).filter(Boolean)) if (c.models.includes(model)) basePrice.set(model, price);
+    }
+  }
   for (const model of c.models) {
     const price = basePrice.get(model);
     if (price !== undefined && !wholeAsk) {
@@ -937,8 +1044,25 @@ for (const c of cols) {
   if (noVent.length) rule("ventilation", [here], { deny: noVent }, "Не се предлага за тази колекция");
   for (const [fn] of LOCK_FN) {
     add("leaf", "surcharge", [here, SWING, cond("lockFunction", fn)], 0, "lockFunction");
-    // GLASS Optimo: бравата е без ред в листата → „цена при запитване“
-    if (!glassOptimo) for (const [f] of FINISH) leaf("lock", `${fn}-${f}`, f === "chrome" ? 0 : sur.lockColour);
+    if (!glassCol) for (const [f] of FINISH) leaf("lock", `${fn}-${f}`, f === "chrome" ? 0 : sur.lockColour);
+  }
+  if (glassBaseRow) {
+    const base = euros(glassBaseRow[1])[0];
+    for (const r of glassSets) {
+      const fn = /OSZCZ/.test(r[0]) ? "none" : /WC/.test(r[0]) ? "wc" : /CYLINDER/.test(r[0]) ? "cylinder" : null;
+      const finish = /Black/i.test(r[0]) ? "black" : "inox";
+      const price = euros(r[1])[0];
+      if (!fn || price === undefined) continue;
+      // черният комплект за патрон излиза много по-скъп от останалите: по решение на собственика е „при запитване“
+      if (fn === "cylinder" && finish === "black") {
+        rep.unreliable.push("комплект за секретен патрон, черен: цената е извън реда на останалите → цена при запитване до потвърждение");
+        continue;
+      }
+      leaf("lock", `${fn}-${finish}`, r2(price - base));
+    }
+    rule("lock", [here], { allow: [...GLASS_LOCKS, "none-black", "wc-black", "cylinder-black"] }, "Стъклената врата е с комплект обков CLASSIC Slim: инокс или черен");
+    rule("lockFunction", [here], { deny: ["key"] }, "За стъклена врата няма комплект с обикновен ключ");
+    if (/3-pack/.test(glassText)) rep.own.push("панти CLASSIC Slim 3 бр.: има доплащане в отчета, но не са избор в конфигуратора → уточнява се при запитване");
   }
   for (const [g, list] of glass) if (list !== null) leaf("glass", g, list);
   if (glass.size) rule("glass", [here], { allow: [...glass.keys()] }, "Това стъкло не се предлага за колекцията");
@@ -1037,7 +1161,7 @@ for (const c of cols) {
       sysPrices.set(s.id, slot);
     });
   }
-  if (glassOptimo) {
+  if (glassCol) {
     for (const slot of sysPrices.values()) slot[0] = slot[1] = undefined;
     rep.unreliable.push("плъзгащи системи: сборовете са показани с грешка за бравата, а двукрилата е означена като ненадеждна → цена при запитване");
   }
@@ -1050,6 +1174,9 @@ for (const c of cols) {
     rep.own.push(`плъзгащо крило: ${slidingLeaf === undefined ? "без цена" : slidingLeaf !== undefined && Math.abs(exact(slidingLeaf) - exact(refSur[c.line].slidingLeaf ?? NaN)) < 0.001 ? `доплащане като ${ref}` : "собствено доплащане"}`);
     add("leaf", "surcharge", [here, cond("construction", "swing")], 0, "construction");
     for (const [, id] of SLIDING_KIND) if (constructions.includes(id) && slidingLeaf !== undefined) add("leaf", "surcharge", [here, cond("construction", id)], slidingLeaf, "construction");
+    // второто крило на двукрила плъзгаща врата е със същото доплащане („Follow-up 2“: сборовете по ширина)
+    add("passive", "surcharge", [here, cond("construction", "swing")], 0, "construction");
+    for (const [, id] of SLIDING_KIND) if (id !== "slide-magic" && constructions.includes(id) && slidingLeaf !== undefined) add("passive", "surcharge", [here, cond("construction", id)], slidingLeaf, "construction");
     if (c.line === "Optimo") {
       for (const [fn, list] of pulls) add("leaf", "surcharge", [here, cond("construction", "slide-wall", "slide-cassette"), cond("lockFunction", fn)], list, "lockFunction");
       // Magic на Optimo е само с дръжка, без кука за заключване (отчетът на SOFIA)
@@ -1058,10 +1185,26 @@ for (const c of cols) {
         rule("lockFunction", [here, cond("construction", "slide-magic")], { allow: ["none"] }, "Magic е без заключване, само с дръжка");
       }
     }
-    else add("leaf", "surcharge", [here, cond("construction", "slide-wall", "slide-cassette", "slide-magic"), cond("lockFunction", "none")], 0, "lockFunction");
+    else {
+      add("leaf", "surcharge", [here, cond("construction", "slide-wall", "slide-cassette", "slide-magic"), cond("lockFunction", "none")], 0, "lockFunction");
+      if (!glassCol) {
+        const SLIDE = cond("construction", "slide-wall", "slide-cassette");
+        for (const [fn, byFinish] of slideLocks) {
+          if (fn !== "none") add("leaf", "surcharge", [here, SLIDE, cond("lockFunction", fn)], 0, "lockFunction");
+          for (const [f, list] of byFinish) if (!Number.isNaN(list)) add("leaf", "surcharge", [here, cond("construction", "slide-wall", "slide-cassette", ...(fn === "none" ? ["slide-magic"] : [])), cond("lock", `${fn}-${f}`)], list, "lock");
+        }
+        rule("lock", [here, cond("construction", "slide-wall", "slide-cassette", "slide-magic")], { deny: LOCK_FN.map(([fn]) => `${fn}-white`) }, "Бялото не се предлага за плъзгаща врата");
+      }
+      // Magic: само деветте дръжки (без доплащане), без кука за заключване
+      if (magic) rule("lockFunction", [here, cond("construction", "slide-magic")], { allow: ["none"] }, "Magic е без заключване, само с дръжка");
+    }
+    // Magic се предлага за ширини 70–100 („Follow-up 2“)
+    if (magic) rule("width", [here, cond("construction", "slide-magic")], { deny: ["60"] }, "Magic се предлага за ширина от 70 до 100 см");
+    // системата и касетата не зависят от ширината на крилото („Follow-up 2“). Двукрила: с цена са еднаквите крила
+    // 60–90; 100+100 и двукрилата LOFT GLASS са ненадеждни в портала (без код за ширина) → цена при запитване
     for (const [id, [one, two]] of sysPrices) {
-      if (one !== undefined) add("sliding", "base", [here, cond("slidingSystem", id), cond("leafCount", "single"), cond("width", "80")], one);
-      if (two !== undefined) add("sliding", "base", [here, cond("slidingSystem", id), cond("leafCount", "double"), cond("width", "80"), cond("passiveWidth", "80")], two);
+      if (one !== undefined) add("sliding", "base", [here, cond("slidingSystem", id), cond("leafCount", "single")], one);
+      if (two !== undefined && id !== "loft-glass") for (const w of ["60", "70", "80", "90"]) add("sliding", "base", [here, cond("slidingSystem", id), cond("leafCount", "double"), cond("width", w), cond("passiveWidth", w)], two);
     }
   } else add("leaf", "surcharge", [here, cond("construction", "swing")], 0, "construction");
   const kinds = SLIDING_KIND.filter(([key]) => c.has[key]).map(([, , kind]) => kind);
@@ -1073,6 +1216,7 @@ for (const c of cols) {
 }
 
 /* общи правила */
+rule("lock", [cond("collection", ...cols.filter((c) => c.name !== "GLASS").map((c) => c.id))], { deny: GLASS_LOCKS }, "Този обков е само за стъклени врати");
 rule("leafCount", [cond("construction", "slide-magic")], { allow: ["single"] }, "Magic е само за еднокрила врата");
 rule("frameType", [cond("rebate", "discreet-in", "discreet-out")], { allow: ["discreet"] }, "Скритото крило върви със скрита каса DISCREET");
 rule("frameType", [cond("rebate", "rebated", "flush", "glass")], { deny: ["discreet"] }, "Скритата каса е за скрито крило");
@@ -1159,7 +1303,7 @@ const net: DoorDataset = {
     provisional: false,
     priced: {
       leaf: ["construction", "width", "height", "colourMode", "edge", "glass", "ventilation", "lockFunction", "lock", "application", "extras"],
-      passive: ["passiveWidth"],
+      passive: ["passiveWidth", "construction"],
       frame: ["width", "height", "colourMode", "architrave"],
       sliding: [],
       handle: [],
@@ -1241,7 +1385,83 @@ for (const c of cols) {
   if (!c.file) continue;
   const doc = readDoc(c.file);
   const rep = reports.find((r) => r.id === c.id)!;
-  const table = section(doc, /Additivity/)?.tables[0];
+  const glassSetRows = c.name === "GLASS" ? (section(doc, /^GLASS lock field/)?.tables[0]?.rows ?? []) : [];
+  // GLASS: старите сборове са четени с грешката за бравата; проверяват се пълните комплекти от „Follow-up 2“
+  const table = glassSetRows.length ? undefined : section(doc, /Additivity/)?.tables[0];
+  for (const r of glassSetRows) {
+    const fn = /OSZCZ/.test(r[0]) ? "none" : /WC/.test(r[0]) ? "wc" : /CYLINDER/.test(r[0]) ? "cylinder" : null;
+    const total = euros(r[4])[0];
+    if (!fn || total === undefined) continue;
+    const what = `комплект CLASSIC Slim: ${r[0].slice(0, 50)}`;
+    let state = pick(netDs, initialState(netDs), "model", modelId(c, "01"));
+    state = pick(netDs, pick(netDs, pick(netDs, state, "width", "80"), "rebate", "glass"), "lockFunction", fn);
+    state = c.line === "Premium" ? pick(netDs, state, "frameType", "fixed") : setWall(netDs, state, 80);
+    state = pick(netDs, state, "lock", `${fn}-${/Black/i.test(r[0]) ? "black" : "inox"}`);
+    const sumNet = cents(netDs, state);
+    if (sumNet.mode !== "priced" || sumNet.perDoorCents === null) {
+      checksSkipped++;
+      rep.checks.push(`${what}: в набора част от комплекта е „цена при запитване“`);
+      continue;
+    }
+    const want = Math.round(Number((exact(total) * COEFFICIENT * (1 + VAT) * 100).toFixed(4)));
+    const off = sumNet.perDoorCents - want;
+    if (off === 0) checksOk++;
+    else checksOff++;
+    const line = `${c.name} (${c.line}): ${what}: ${off === 0 ? "точно" : `${off > 0 ? "+" : ""}${off} ст.`}`;
+    checksOut.push(line);
+    rep.checks.push(line);
+  }
+  // еталоните: комплектите на плъзгащите по ширина от „Follow-up 2“
+  if (c.name === (c.line === "Optimo" ? "SOFIA" : "GRAND")) {
+    for (const r of slidingByWidth(doc)) {
+      if (shaky(r.join(" "))) continue;
+      const kind = /Magic/i.test(r[0]) ? "magic" : /cassette/i.test(r[0]) ? "cassette" : "wall";
+      const double = /^Double/.test(r[0]);
+      const names = kind === "magic" ? SYSTEMS.filter((x) => x.kind === "magic") : r[3].split("/").map((x) => SYSTEMS.find((y) => y.kind === kind && y.re.test(x.trim())));
+      const totals = euros(r[5]);
+      const widths = [...r[1].matchAll(/\d{2,3}(?!\*)/g)].map((m) => m[0]);
+      for (const w of [...new Set(double ? [widths[0], widths[widths.length - 1]] : widths)]) {
+        names.forEach((sys, i) => {
+          if (!sys || (double && sys.id === "loft-glass")) return;
+          const total = totals.length === names.length ? totals[i] : totals[0];
+          let state = pick(netDs, initialState(netDs), "model", modelId(c, c.models[0]));
+          state = pick(netDs, pick(netDs, state, "width", w), "construction", kind === "magic" ? "slide-magic" : kind === "cassette" ? "slide-cassette" : "slide-wall");
+          state = pick(netDs, pick(netDs, state, "slidingSystem", sys.id), "lockFunction", "none");
+          if (double) state = pick(netDs, pick(netDs, pick(netDs, state, "leafCount", "double"), "passiveModel", modelId(c, c.models[0])), "passiveWidth", w);
+          const what = `плъзгаща ${sys.id}${double ? ` двукрила ${w}+${w}` : ` ${w}`}`;
+          const sumNet = cents(netDs, state);
+          if (state.values.slidingSystem !== sys.id || state.values.width !== w || sumNet.mode !== "priced" || sumNet.perDoorCents === null || total === undefined) {
+            checksSkipped++;
+            rep.checks.push(`${what}: не се възпроизвежда (в набора не е избираема или част от комплекта е „при запитване“)`);
+            return;
+          }
+          const off = sumNet.perDoorCents - Math.round(Number((exact(total) * COEFFICIENT * (1 + VAT) * 100).toFixed(4)));
+          if (off === 0) checksOk++;
+          else checksOff++;
+          const line = `${c.name}: ${what}: ${off === 0 ? "точно" : `${off > 0 ? "+" : ""}${off} ст.`}`;
+          checksOut.push(line);
+          rep.checks.push(line);
+        });
+      }
+    }
+  }
+  // GRAND: пълният комплект Reversible със сиви панти („Follow-up 2“, т. 5)
+  if (c.name === "GRAND") {
+    const grey = (section(doc, /^5\. Reversible complete set/)?.tables[0]?.rows ?? []).find((r) => /grey|SZARY/i.test(r[0]));
+    const total = grey ? euros(grey[2])[0] : undefined;
+    if (total !== undefined) {
+      let state = pick(netDs, initialState(netDs), "model", modelId(c, c.models[0]));
+      state = setWall(netDs, pick(netDs, pick(netDs, pick(netDs, state, "width", "80"), "rebate", "reversible"), "lockFunction", "none"), 80);
+      const sumNet = cents(netDs, state);
+      const off = sumNet.mode === "priced" && sumNet.perDoorCents !== null ? sumNet.perDoorCents - Math.round(Number((exact(total) * COEFFICIENT * (1 + VAT) * 100).toFixed(4))) : null;
+      if (off === 0) checksOk++;
+      else if (off === null) checksSkipped++;
+      else checksOff++;
+      const line = `${c.name}: комплект Reversible, сиви панти: ${off === 0 ? "точно" : off === null ? "част от комплекта е „при запитване“" : `${off > 0 ? "+" : ""}${off} ст.`}`;
+      checksOut.push(line);
+      rep.checks.push(line);
+    }
+  }
   let prevParts: string[] = [];
   for (const r of table?.rows ?? []) {
     const what = r[0].replace(/^[a-d]\.\s*/, "");
