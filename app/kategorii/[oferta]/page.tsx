@@ -6,6 +6,7 @@ import { ProductEdit } from "@/components/retail/ProductEdit";
 import { sections } from "@/config/sections";
 import { promoKitsLink } from "@/content/catalog";
 import { catalog } from "@/lib/catalog";
+import { OFFERS_PAGE_SIZE } from "@/lib/catalog/page-paths";
 import { offerPicks } from "@/lib/catalog/retail";
 import { CategoryTree } from "@/lib/catalog/routes";
 
@@ -14,7 +15,7 @@ type Props = {
   searchParams: Promise<{ razdel?: string; stranitsa?: string }>;
 };
 const options: Record<string, string> = { promotsii: "Промоции", razprodazhba: "Разпродажба" };
-const size = 24;
+const size = OFFERS_PAGE_SIZE;
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { oferta } = await params;

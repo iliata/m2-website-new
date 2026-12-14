@@ -5,7 +5,7 @@
  *
  *   categories.json              всички категории (малък файл)
  *   manifest.json                кое парче къде е: категориите със серии, броят парчета, разделите
- *   series/<n>.json              пълните серии по адрес (slug), 1024 кофи → една заявка чете един малък файл
+ *   series/<n>.json              пълните серии по адрес (slug), 256 кофи → една заявка чете един малък файл
  *   variants/<n>.json            id на вариант → slug на серията
  *   codes/<n>.json               код на вариант → slug на серията и id на варианта
  *   list/<категория>.<n>.json    сериите на една категория (за списъците и филтрите), на части до ~256 KB
@@ -21,8 +21,10 @@ import { CategoryTree } from "./routes";
 import { searchDoc } from "./search";
 import type { Category, SearchDoc, Series } from "./types";
 
-export const SERIES_BUCKETS = 1024;
-export const KEY_BUCKETS = 128;
+// 256 (преди 1 024): файловете с данните за преход (/_rsc) удвоиха броя на статичните файлове, а безплатният план
+// позволява 20 000. Публичните страници вече не четат парчетата; чете ги само това, което остава при Worker-а.
+export const SERIES_BUCKETS = 256;
+export const KEY_BUCKETS = 64;
 /** горна граница за едно парче от списък (знаци в JSON) */
 export const LIST_CHUNK = 256 * 1024;
 /**

@@ -117,26 +117,27 @@ async function snapshotPages() {
     const kinds = {};
     const skipped = [];
     let saved = 0;
+    let savedData = 0;
     let retried = 0;
     let next = 0;
     const started = Date.now();
+    // местният сървър понякога прекъсва връзката, когато компютърът е натоварен: до три опита с пауза
+    async function get(url, requestHeaders, redirect) {
+      for (let attempt = 1; ; attempt++) {
+        try {
+          const response = await fetch(base + url, { headers: requestHeaders, redirect, signal: AbortSignal.timeout(120_000) });
+          return { response, text: await response.text() };
+        } catch (error) {
+          if (attempt >= 3) throw new Error(`${url}: ${error instanceof Error ? error.message : error} (след ${attempt} опита)`);
+          retried++;
+          await new Promise((resolve) => setTimeout(resolve, 2000 * attempt));
+        }
+      }
+    }
     async function worker() {
       while (next < list.length) {
         const page = list[next++];
-        // местният сървър понякога прекъсва връзката, когато компютърът е натоварен: до три опита с пауза
-        let response;
-        let text = "";
-        for (let attempt = 1; ; attempt++) {
-          try {
-            response = await fetch(base + page.url, { headers, redirect: "manual", signal: AbortSignal.timeout(120_000) });
-            text = await response.text();
-            break;
-          } catch (error) {
-            if (attempt >= 3) throw new Error(`${page.url}: ${error instanceof Error ? error.message : error} (след ${attempt} опита)`);
-            retried++;
-            await new Promise((resolve) => setTimeout(resolve, 2000 * attempt));
-          }
-        }
+        const { response, text } = await get(page.url, headers, "manual");
         if (response.status >= 500) throw new Error(`${page.url}: отговор ${response.status}`);
         if (response.status !== 200 || !(response.headers.get("content-type") ?? "").includes("text/html")) {
           skipped.push(`${page.url} (${response.status})`);
@@ -146,6 +147,16 @@ async function snapshotPages() {
         const target = path.join(html, `${page.key}.html`);
         mkdirSync(path.dirname(target), { recursive: true });
         writeFileSync(target, text);
+        // данните за преход към същата страница (DECISIONS.md № 146): пълният отговор на Next за заявка със заглавие RSC.
+        // Без кода в адреса (`_rsc`) Next първо пренасочва към адреса с него, затова пренасочването се следва.
+        const data = await get(page.url, { RSC: "1" }, "follow");
+        if (data.response.status !== 200 || !(data.response.headers.get("content-type") ?? "").includes("text/x-component") || data.text.length < 200) {
+          throw new Error(`${page.url}: данните за преход липсват (отговор ${data.response.status}, ${data.response.headers.get("content-type")})`);
+        }
+        const dataTarget = path.join(rsc, `${page.key}.rsc`);
+        mkdirSync(path.dirname(dataTarget), { recursive: true });
+        writeFileSync(dataTarget, data.text);
+        savedData++;
         saved++;
         kinds[page.kind] = (kinds[page.kind] ?? 0) + 1;
         if (saved % 1000 === 0) console.log(`  ${saved} от ${list.length} (${Math.round((Date.now() - started) / 1000)} s)`);
@@ -154,7 +165,7 @@ async function snapshotPages() {
     await Promise.all(Array.from({ length: 6 }, worker));
     const summary = Object.entries(kinds).map(([kind, n]) => `${kind}: ${n}`).join(", ");
     console.log(`  готово за ${Math.round((Date.now() - started) / 1000)} s${retried ? `; повторени заявки: ${retried}` : ""}`);
-    return { saved, skipped, summary };
+    return { saved, savedData, skipped, summary };
   } finally {
     server.kill();
   }
@@ -199,8 +210,13 @@ console.log(`\n== Статичен индекс: ${idxFiles} файла, ${(idxB
 // готовите страници 1: всичко, което `next build` е нарисувало като HTML с отговор 200
 const pages = path.join(ROOT, ".next/server/app");
 const html = path.join(assets, "_html");
+// данните за преход между страници (RSC), по един файл до всяка готова страница
+const rsc = path.join(assets, "_rsc");
 rmSync(html, { recursive: true, force: true });
+rmSync(rsc, { recursive: true, force: true });
 let copied = 0;
+let copiedData = 0;
+const noData = [];
 function walk(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name);
@@ -221,6 +237,13 @@ function walk(dir) {
     mkdirSync(path.dirname(target), { recursive: true });
     cpSync(file, target);
     copied++;
+    const data = file.replace(/\.html$/, ".rsc");
+    if (existsSync(data)) {
+      const dataTarget = path.join(rsc, relative.replace(/\.html$/, ".rsc"));
+      mkdirSync(path.dirname(dataTarget), { recursive: true });
+      cpSync(data, dataTarget);
+      copiedData++;
+    } else noData.push(relative);
   }
 }
 walk(pages);
@@ -255,6 +278,11 @@ count(assets);
 const mb = (n) => `${(n / 1024 / 1024).toFixed(1)} MiB`;
 console.log(`\n== Статични файлове`);
 console.log(`Готови страници: ${copied + snapshot.saved} (от сборката на Next: ${copied}; записани от построения сайт: ${snapshot.saved} — ${snapshot.summary})`);
+console.log(`Данни за преход (RSC): ${copiedData + snapshot.savedData} файла (от сборката на Next: ${copiedData}; записани от построения сайт: ${snapshot.savedData})${noData.length ? `; без данни: ${noData.join(", ")}` : ""}`);
+if (noData.length) {
+  console.error("Готова страница без данни за преход: преходът към нея би минал през Next. Нищо не се качва.");
+  process.exit(1);
+}
 if (snapshot.skipped.length) console.log(`Без готова страница (рисува ги Next при заявка): ${snapshot.skipped.length}, например ${snapshot.skipped.slice(0, 5).join(", ")}`);
 console.log(`Файлове: ${files} от ${MAX_FILES} (${Object.entries(groups).map(([k, v]) => `${k}: ${v}`).join(", ")})`);
 console.log(`Общо: ${mb(bytes)}. Най-голям: ${largest.file} (${mb(largest.size)}) от ${mb(MAX_FILE_BYTES)}`);
@@ -268,5 +296,5 @@ console.log(`Адрес на сайта в сборката: ${origin}`);
 
 // сборката е завършила и е минала проверките: знакът, който cf-deploy.mjs иска
 const commit = spawnSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).stdout.trim();
-writeFileSync(STAMP, `${JSON.stringify({ builtAt: new Date().toISOString(), commit, origin, pages: copied + snapshot.saved, expectedPages: snapshot.saved + snapshot.skipped.length, skipped: snapshot.skipped.length, files, indexFiles: idxFiles, doorData: process.env.M2_DOOR_DATA ?? "" }, null, 2)}\n`);
+writeFileSync(STAMP, `${JSON.stringify({ builtAt: new Date().toISOString(), commit, origin, pages: copied + snapshot.saved, dataFiles: copiedData + snapshot.savedData, expectedPages: snapshot.saved + snapshot.skipped.length, skipped: snapshot.skipped.length, files, indexFiles: idxFiles, doorData: process.env.M2_DOOR_DATA ?? "" }, null, 2)}\n`);
 console.log("Сборката е готова за качване: .open-next/build-ok.json");

@@ -105,7 +105,7 @@ export default async function DiscoveryPage({ searchParams }: Props) {
             {looksForKind(kind).length > 0 && <section aria-labelledby="discovery-preferences" className="dv-filters pg-enter" style={css({ "--i": 4 })}>
               <h2 id="discovery-preferences">{t.filters.title} <small>{t.filters.optional}</small></h2>
               <nav aria-label={t.filters.looks} className="dv-chips">
-                <Link href={discoveryHref({ ...choice, look: undefined })} aria-current={!choice.look ? "true" : undefined}>{t.filters.allLooks}</Link>
+                <Link prefetch={false} href={discoveryHref({ ...choice, look: undefined })} aria-current={!choice.look ? "true" : undefined}>{t.filters.allLooks}</Link>
                 {looksForKind(kind).map((id) => <Link key={id} href={discoveryHref({ ...choice, look: id })} aria-current={choice.look === id ? "true" : undefined}>
                   <span aria-hidden="true" style={{ backgroundColor: looks[id].swatch }} />{looks[id].label}
                 </Link>)}
@@ -114,13 +114,13 @@ export default async function DiscoveryPage({ searchParams }: Props) {
                 <summary><span>{kind === "floors" ? t.filters.more.floors : t.filters.more.other}</span><span className="dv-more-icon" aria-hidden="true" /></summary>
                 <div className="dv-more-body">
                   {budgetsForKind(kind).length > 0 && <nav aria-label={t.filters.budget} className="dv-chips">
-                    <Link href={discoveryHref({ ...choice, budget: undefined })} aria-current={!choice.budget ? "true" : undefined}>{t.filters.anyBudget}</Link>
+                    <Link prefetch={false} href={discoveryHref({ ...choice, budget: undefined })} aria-current={!choice.budget ? "true" : undefined}>{t.filters.anyBudget}</Link>
                     {budgetsForKind(kind).map((budget) => <Link key={budget} href={discoveryHref({ ...choice, budget })} aria-current={choice.budget === budget ? "true" : undefined}>{t.filters.upTo(budget)}</Link>)}
                   </nav>}
                   {kind === "floors" && <nav aria-label={t.filters.conditions} className="dv-chips">
-                    <Link href={discoveryHref({ ...choice, needs: choice.needs.includes("heating") ? choice.needs.filter((need) => need !== "heating") : [...choice.needs, "heating"] })} aria-current={choice.needs.includes("heating") ? "true" : undefined}>{t.filters.heating}</Link>
-                    <Link href={discoveryHref({ ...choice, needs: choice.needs.includes("water") ? choice.needs.filter((need) => need !== "water") : [...choice.needs, "water"] })} aria-current={choice.needs.includes("water") ? "true" : undefined}>{t.filters.water}</Link>
-                    {choice.needs.length > 0 && <Link href={discoveryHref({ ...choice, needs: [] })} className="dv-chip-clear">{t.filters.clearNeeds}</Link>}
+                    <Link prefetch={false} href={discoveryHref({ ...choice, needs: choice.needs.includes("heating") ? choice.needs.filter((need) => need !== "heating") : [...choice.needs, "heating"] })} aria-current={choice.needs.includes("heating") ? "true" : undefined}>{t.filters.heating}</Link>
+                    <Link prefetch={false} href={discoveryHref({ ...choice, needs: choice.needs.includes("water") ? choice.needs.filter((need) => need !== "water") : [...choice.needs, "water"] })} aria-current={choice.needs.includes("water") ? "true" : undefined}>{t.filters.water}</Link>
+                    {choice.needs.length > 0 && <Link prefetch={false} href={discoveryHref({ ...choice, needs: [] })} className="dv-chip-clear">{t.filters.clearNeeds}</Link>}
                   </nav>}
                 </div>
               </details>

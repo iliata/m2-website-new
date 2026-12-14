@@ -8,7 +8,7 @@
  *   2. знакът за готова сборка .open-next/build-ok.json съществува (cf-build го трие в началото и го пише чак накрая);
  *   3. след сборката не са променяни файлове на сайта (само документи, графът, тестове) и тя не е по-стара от 24 часа;
  *   4. резултатът е цял: началната страница, robots.txt, индексът за търсене, Worker-ът, парчетата на каталога;
- *   5. броят на файловете с готови страници на диска (_html) е този от знака и е в очакваните граници (поне 95% от списъка).
+ *   5. броят на файловете с готови страници (_html) и с данни за преход (_rsc) на диска е този от знака и е в очакваните граници (поне 95% от списъка).
  * При проблем спира с грешка и не качва нищо. Проверки и сборка не се пускат едновременно (вижте docs/DEPLOY.md).
  */
 import { spawnSync } from "node:child_process";
@@ -65,6 +65,14 @@ walk(path.join(assets, "_html"));
 if (pages !== stamp.pages) stop(`готовите страници на диска са ${pages}, а сборката е записала ${stamp.pages}`);
 if (pages < stamp.expectedPages * 0.95) stop(`готовите страници са ${pages} от очаквани ${stamp.expectedPages}`);
 if (pages < 1000) stop(`готовите страници са само ${pages}`);
+// всяка готова страница има и данни за преход (DECISIONS.md № 146): без тях менюто би викало Next
+const htmlPages = pages;
+pages = 0;
+walk(path.join(assets, "_rsc"));
+const dataFiles = pages;
+pages = htmlPages;
+if (dataFiles !== stamp.dataFiles) stop(`файловете с данни за преход на диска са ${dataFiles}, а сборката е записала ${stamp.dataFiles}`);
+if (dataFiles < htmlPages - 1) stop(`данни за преход има за ${dataFiles} от ${htmlPages} готови страници`);
 
 console.log(`Сборката е цяла: ${pages} готови страници, ${stamp.indexFiles} файла на индекса, commit ${head.slice(0, 7)}, от ${stamp.builtAt}. Качвам.`);
 const result = spawnSync("npx", ["wrangler", "deploy", ...process.argv.slice(2)], { cwd: ROOT, stdio: "inherit", shell: true });
