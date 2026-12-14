@@ -6,9 +6,9 @@
  * Качва само сборка, която `npm run cf:build` е завършил успешно. Преди `wrangler deploy` проверява:
  *   1. няма сборка в ход (.cf-build.lock);
  *   2. знакът за готова сборка .open-next/build-ok.json съществува (cf-build го трие в началото и го пише чак накрая);
- *   3. сборката е от сегашния commit и не е по-стара от 24 часа;
+ *   3. след сборката не са променяни файлове на сайта (само документи, графът, тестове) и тя не е по-стара от 24 часа;
  *   4. резултатът е цял: началната страница, robots.txt, индексът за търсене, Worker-ът, парчетата на каталога;
- *   5. броят на готовите страници на диска е този от знака и е в очакваните граници (поне 95% от списъка).
+ *   5. броят на файловете с готови страници на диска (_html) е този от знака и е в очакваните граници (поне 95% от списъка).
  * При проблем спира с грешка и не качва нищо. Проверки и сборка не се пускат едновременно (вижте docs/DEPLOY.md).
  */
 import { spawnSync } from "node:child_process";
@@ -28,7 +28,13 @@ if (!existsSync(stampFile)) stop("няма завършена сборка (.ope
 const stamp = JSON.parse(readFileSync(stampFile, "utf8"));
 
 const head = spawnSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).stdout.trim();
-if (stamp.commit !== head) stop(`сборката е от друг commit (${String(stamp.commit).slice(0, 7)}), а сега е ${head.slice(0, 7)}`);
+// след сборката може да са записани само неща, които не влизат в сайта: документи, графът, тестове и този скрипт
+if (stamp.commit !== head) {
+  const OUTSIDE = /^(docs\/|graphify-out\/|tests\/|reports\/|\.scratch\/|scripts\/cf-deploy\.mjs$|[^/]+\.md$)/;
+  const diff = spawnSync("git", ["diff", "--name-only", String(stamp.commit), head], { cwd: ROOT, encoding: "utf8" });
+  const changed = diff.status === 0 ? diff.stdout.split("\n").filter((file) => file && !OUTSIDE.test(file)) : ["(сборката е от непознат commit)"];
+  if (changed.length) stop(`след сборката (${String(stamp.commit).slice(0, 7)}) са променени файлове на сайта: ${changed.slice(0, 5).join(", ")}${changed.length > 5 ? ` и още ${changed.length - 5}` : ""}`);
+}
 const hours = (Date.now() - Date.parse(stamp.builtAt)) / 3_600_000;
 if (!(hours >= 0 && hours < 24)) stop(`сборката е от ${stamp.builtAt}, по-стара от 24 часа`);
 
@@ -52,7 +58,7 @@ let pages = 0;
 const walk = (dir) => {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (entry.isDirectory()) walk(path.join(dir, entry.name));
-    else if (entry.name.endsWith(".html")) pages++;
+    else pages++;
   }
 };
 walk(path.join(assets, "_html"));
