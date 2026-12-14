@@ -35,6 +35,8 @@ const flag = (name: string) => args.includes(name);
 const value = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
 const APPLY = flag("--apply");
 const OFFLINE = flag("--offline");
+/** --archive-missing: продуктите, които ги няма на стария сайт, се записват в data/archived.json (скриват се, не се трият) */
+const ARCHIVE = args.includes("--archive-missing");
 const LIMIT = value("--limit") ? Number(value("--limit")) : undefined;
 const TODAY = value("--date") ?? new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Sofia" });
 const CACHE = path.join(".scrape-cache", "prices", TODAY);
@@ -103,11 +105,12 @@ async function pool<T>(items: T[], work: (item: T, index: number) => Promise<voi
 const idOf = (href: string | undefined) => (href ? /\/bg\/item\/(\d+)\//u.exec(href)?.[1] : undefined);
 
 /** Цените от една страница на списък: номер на продукт → цена */
-function listingPrices(html: string, into: Map<string, Seen>): string | undefined {
+function listingPrices(html: string, into: Map<string, Seen>, where?: (id: string, href: string) => void): string | undefined {
   const $ = cheerio.load(html);
   $(".item-list.main-items .item-cell").each((_, cell) => {
     const id = idOf($(cell).find("h3 a").attr("href") ?? $(cell).find("a").first().attr("href"));
     if (!id) return;
+    where?.(id, $(cell).find("h3 a").attr("href") ?? $(cell).find("a").first().attr("href") ?? "");
     const bar = $(cell).find(".price-bar").first();
     const total = bar.find(".total-price").first();
     const barText = text(bar.text());
@@ -146,7 +149,9 @@ function productPrice(html: string, status: number): Read {
   return { amount, old: old && old > amount ? old : null, currency, vat: /с ДДС/iu.test(barText), unit, secondary, status };
 }
 
-type Status = "unchanged" | "changed" | "new" | "removed" | "missing" | "unread";
+type Status = "unchanged" | "changed" | "new" | "removed" | "missing" | "archived" | "unread";
+/** Продукт, скрит от каталога, защото вече го няма на стария сайт; чете се от build-catalog.ts и redirects.ts */
+interface Archived { id: string; name: string; archivedAt: string; reason: string; categoryId: string; seriesSlug?: string; collection?: { brand: string; name: string } }
 interface Row {
   id: string; name: string; categoryId: string; status: Status;
   before: { price: Price | null; oldPrice: Price | null };
@@ -168,10 +173,16 @@ async function main() {
   const isBaranski = (product: Product) => /bara[nń]ski/iu.test(`${product.brand ?? ""} ${product.name}`);
   const targets = products.filter((product) => !isBaranski(product));
   const numberOf = (product: Product) => /^item-(\d+)$/u.exec(product.id)?.[1] ?? "";
+  // архивираните (data/archived.json): вече ги няма на стария сайт, скрити са от каталога и не се питат отново
+  const archivedFile = "data/archived.json";
+  const archived: Archived[] = existsSync(archivedFile) ? JSON.parse(readFileSync(archivedFile, "utf8")) : [];
+  const isArchived = new Set(archived.map((entry) => entry.id));
 
   // 1. списъците на категориите, в които продуктите са записани
   const wanted = [...new Set(targets.map((product) => product.categoryId))].map((id) => categoryOf.get(id)).filter((category): category is Category => !!category?.sourceUrl);
   const listed = new Map<string, Seen>();
+  /** къде е видян всеки продукт: адресът му и категориите, в чиито списъци е (за новите на стария сайт) */
+  const seenAt = new Map<string, { path: string; listedIn: Set<string> }>();
   let pages = 0;
   let failedPages = 0;
   await pool(LIMIT ? wanted.slice(0, LIMIT) : wanted, async (category) => {
@@ -182,7 +193,11 @@ async function main() {
       const page = await get(url);
       if (!page || page.status !== 200) { failedPages++; break; }
       pages++;
-      const next = listingPrices(page.body, listed);
+      const next = listingPrices(page.body, listed, (id, href) => {
+        const at = seenAt.get(id) ?? { path: new URL(href, ORIGIN).pathname, listedIn: new Set<string>() };
+        at.listedIn.add(category.id.replace(/^cat-/u, ""));
+        seenAt.set(id, at);
+      });
       url = next ? new URL(next, ORIGIN).href : undefined;
     }
   });
@@ -191,7 +206,7 @@ async function main() {
   // 2. кои продукти искат и своята страница: липсват в списъците или цената им е различна
   const inScope = LIMIT ? targets.filter((product) => listed.has(numberOf(product)) ) : targets;
   const differs = (product: Product, seen: Seen) => !same(product.price?.amount, seen.amount) || !same(product.oldPrice?.amount, seen.old);
-  const toRead = (LIMIT ? inScope : targets).filter((product) => { const seen = listed.get(numberOf(product)); return !seen || differs(product, seen); });
+  const toRead = (LIMIT ? inScope : targets).filter((product) => { const seen = listed.get(numberOf(product)); return !isArchived.has(product.id) && (!seen || differs(product, seen)); });
   const read = new Map<string, Read | null>();
   await pool(toRead, async (product) => {
     const page = await get(product.sourceUrl);
@@ -208,6 +223,7 @@ async function main() {
     const seen = listed.get(numberOf(product));
     const page = read.get(product.id);
     const row: Row = { id: product.id, name: product.name, categoryId: product.categoryId, status: "unchanged", before, after: { ...before } };
+    if (isArchived.has(product.id)) { row.status = "archived"; row.note = "няма го на стария сайт; скрит от каталога (data/archived.json)"; rows.push(row); continue; }
     if (read.has(product.id)) {
       if (!page) { row.status = "unread"; row.note = "страницата не отговори"; rows.push(row); continue; }
       if (page.status !== 200) { row.status = "missing"; row.note = "продуктът вече го няма на стария сайт; цената ни остава, докато не се реши дали да се скрие"; rows.push(row); continue; }
@@ -225,13 +241,36 @@ async function main() {
     rows.push(row);
   }
 
+  // --archive-missing: липсващите на стария сайт се скриват от каталога (не се трият от данните); адресите им водят
+  // към колекцията им или към категорията (scripts/redirects.ts)
+  if (ARCHIVE) {
+    const catalogFile = "data/catalog.json";
+    const built = existsSync(catalogFile) ? JSON.parse(readFileSync(catalogFile, "utf8")) as { series: { slug: string; brand?: string | null; collection?: string | null; categoryId: string; variants: { id: string }[] }[] } : { series: [] };
+    for (const row of rows.filter((entry) => entry.status === "missing")) {
+      const series = built.series.find((entry) => entry.variants.some((variant) => variant.id === row.id));
+      archived.push({
+        id: row.id, name: row.name, archivedAt: TODAY, reason: series ? "няма го на стария сайт" : "празна страница на стария сайт; не е била в каталога",
+        categoryId: series?.categoryId ?? row.categoryId,
+        ...(series ? { seriesSlug: series.slug } : {}),
+        ...(series?.brand && series.collection ? { collection: { brand: series.brand, name: series.collection } } : {}),
+      });
+      row.status = "archived";
+      row.note = "няма го на стария сайт; скрит от каталога (data/archived.json)";
+    }
+    archived.sort((x, y) => Number(x.id.replace(/\D/gu, "")) - Number(y.id.replace(/\D/gu, "")));
+    writeFileSync(archivedFile, `${JSON.stringify(archived, null, 1)}\n`);
+  }
+
   // продукти в списъците на стария сайт, които ги няма в данните ни (нови там след изтеглянето)
   const known = new Set(products.map(numberOf));
   const unknown = [...listed.keys()].filter((id) => !known.has(id));
+  // списъкът за внасяне: npm run scrape -- --offline --add data/review/old-site-new-products.json
+  mkdirSync("data/review", { recursive: true });
+  writeFileSync("data/review/old-site-new-products.json", `${JSON.stringify(unknown.sort((x, y) => Number(x) - Number(y)).map((id) => ({ oldId: id, path: seenAt.get(id)?.path ?? "", listedIn: [...(seenAt.get(id)?.listedIn ?? [])] })), null, 1)}\n`);
 
   // 4. отчет
-  const STATUSES: Status[] = ["unchanged", "changed", "new", "removed", "missing", "unread"];
-  const label: Record<Status, string> = { unchanged: "без промяна", changed: "сменена", new: "нова цена", removed: "махната цена", missing: "няма страница", unread: "непрочетена" };
+  const STATUSES: Status[] = ["unchanged", "changed", "new", "removed", "missing", "archived", "unread"];
+  const label: Record<Status, string> = { unchanged: "без промяна", changed: "сменена", new: "нова цена", removed: "махната цена", missing: "няма страница", archived: "архивиран", unread: "непрочетена" };
   const count = (list: Row[]) => Object.fromEntries(STATUSES.map((status) => [status, list.filter((row) => row.status === status).length])) as Record<Status, number>;
   const total = count(rows);
   const byCategory = new Map<string, Row[]>();
@@ -257,6 +296,7 @@ async function main() {
     ...changed.slice(0, 10).map((row) => `| ${row.name} | ${money(row.before.price)} | ${money(row.after.price)} | ${pct(row) >= 0 ? "+" : ""}${pct(row).toFixed(1).replace(".", ",")}% |`), "",
     "## Нова цена (примери)", "", ...rows.filter((row) => row.status === "new").slice(0, 10).map((row) => `- ${row.name}: ${money(row.after.price)}`), "",
     "## Махната цена (примери)", "", ...rows.filter((row) => row.status === "removed").slice(0, 10).map((row) => `- ${row.name}: беше ${money(row.before.price)}`), "",
+    "## Архивирани (няма ги на стария сайт; скрити от каталога, данните им остават)", "", ...rows.filter((row) => row.status === "archived").map((row) => `- ${row.id}: ${row.name} — ${archived.find((entry) => entry.id === row.id)?.reason ?? ""}`), "",
     "## Няма страница (примери)", "", ...rows.filter((row) => row.status === "missing").slice(0, 10).map((row) => `- ${row.name} (${row.note})`), "",
   ];
   mkdirSync("reports", { recursive: true });

@@ -9,6 +9,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { CategoryStructure } from "../lib/catalog/category-structure";
+import { collectionsWithPages } from "../lib/catalog/collection-paths";
 import { brandSlug } from "../lib/catalog/query";
 import { CategoryTree, anyCategoryHref, categoryHref, seriesHref, subcategoryHref } from "../lib/catalog/routes";
 import type { Category, Product, Series } from "../lib/catalog/types";
@@ -52,6 +53,16 @@ const categoryTarget = (id: string): string | undefined => {
   }
   return anyCategoryHref(c, tree);
 };
+/*
+ * Архивираните продукти (data/archived.json; вече ги няма на стария сайт): старият им адрес и адресът им на новия сайт
+ * водят към колекцията им, ако тя още има страница, иначе към категорията им. Никога към началната страница.
+ */
+interface Archived { id: string; categoryId: string; seriesSlug?: string; collection?: { brand: string; name: string } }
+const archived = new Map((existsSync(path.join(ROOT, "data/archived.json")) ? read<Archived[]>("data/archived.json") : []).map((entry) => [entry.id, entry]));
+const collectionPages = collectionsWithPages(tree, series).collections;
+const archivedTarget = (entry: Archived): string | undefined =>
+  (entry.collection && collectionPages.find(({ collection }) => collection.brand === entry.collection!.brand && collection.name === entry.collection!.name && collection.categoryId === entry.categoryId)?.href)
+  ?? categoryTarget(entry.categoryId);
 /** стар номер на продукт Barański → новият му адрес: за /bg/item/<номер>/… с друго име и за /p/e/<номер> (proxy.ts) */
 const doorLinks: Record<string, string> = {};
 for (const r of redirects) {
@@ -72,7 +83,8 @@ for (const r of redirects) {
     } else {
       // празните страници на стария сайт („КОНСУЛТАЦИЯ“) → категорията на продукта
       const p = productById.get(`item-${item}`);
-      to = p ? categoryTarget(p.categoryId) : undefined;
+      const gone = archived.get(`item-${item}`);
+      to = (gone && archivedTarget(gone)) ?? (p ? categoryTarget(p.categoryId) : undefined);
     }
     if (to && to !== r.to) retarget.items++;
   } else if (cat && (tree.get(`cat-${cat}`) || emptyOld.has(`cat-${cat}`))) {
@@ -95,6 +107,16 @@ for (const c of structure.emptyOldCategories.items) {
     if (hit) hit.to = to;
     else if (!known.has(from)) redirects.push({ from, to });
   }
+}
+// адресът на архивирания продукт на новия сайт (вече е бил в картата на сайта) → същата цел
+for (const entry of archived.values()) {
+  const category = tree.get(entry.categoryId);
+  const to = archivedTarget(entry);
+  if (!entry.seriesSlug || !category || !to) continue;
+  const from = `${anyCategoryHref(category, tree)}/${entry.seriesSlug}`;
+  const hit = redirects.find((r) => r.from === from);
+  if (hit) hit.to = to;
+  else redirects.push({ from, to });
 }
 console.log("Категориите на стария сайт:", { categories: retarget.categories, items: retarget.items, missing: retarget.missing.length });
 if (retarget.missing.length) console.log(retarget.missing.slice(0, 10).join("\n"));

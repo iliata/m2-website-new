@@ -181,3 +181,14 @@
 Вратите и дръжките на Barański в каталога не идват от стария сайт, а от набора на конфигуратора на врати
 (DECISIONS.md № 125, `docs/DOOR-CONFIGURATOR.md` § 11). `scripts/build-catalog.ts` маха 48-те продукта Barański от
 стария сайт и слага генерираните серии от `data/door-catalog.json`. Цените им не са в `data/catalog.json`.
+
+## Архивирани и нови продукти спрямо стария сайт (2026-12-14, DECISIONS.md № 142–143)
+
+- **Архивирани:** `data/archived.json`. Продукт, който вече го няма на стария сайт, остава в `data/products.json`, но не
+  влиза в каталога. Командата: `npm run prices:refresh-old-site -- --archive-missing`, после `npm run catalog` и
+  `npm run redirects`. Връщане: махнете реда от файла и пуснете същите две команди.
+- **Нови продукти:** `npm run prices:refresh-old-site` пише `data/review/old-site-new-products.json`. Внасянето е
+  `npm run scrape -- --offline --add data/review/old-site-new-products.json`. Командата пренаписва и
+  `data/posts.json`, `data/redirects.json` и `data/scrape-report.json`: върнете ги с `git checkout`, добавете в
+  `data/redirects.json` само редовете за новите продукти, после `npm run catalog` и `npm run redirects`.
+- Снимките на новите продукти още не са минали прегледа за надписи и лога (правило 6).

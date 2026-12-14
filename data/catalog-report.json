@@ -1,8 +1,8 @@
 {
-  "products": 7319,
-  "series": 6462,
-  "variants": 7915,
-  "excluded": 24,
+  "products": 7378,
+  "series": 6520,
+  "variants": 7973,
+  "excluded": 25,
   "bySection": {
     "floors": {
       "series": 661,
@@ -25,8 +25,8 @@
       "variants": 9
     },
     "bath": {
-      "series": 5501,
-      "variants": 5501
+      "series": 5559,
+      "variants": 5559
     }
   },
   "groupingToReview": 2,
@@ -34,8 +34,8 @@
   "answersApplied": 365,
   "withTone": 1446,
   "seriesWithFacts": 461,
-  "priceOnRequest": 1708,
-  "promo": 508,
+  "priceOnRequest": 1767,
+  "promo": 507,
   "cardLead": {
     "floors": {
       "product": 325,
@@ -62,9 +62,9 @@
       "product": 1
     },
     "bath": {
-      "product": 4677,
+      "product": 4676,
       "scene": 752,
-      "unknown": 24,
+      "unknown": 83,
       "none": 48
     }
   },
@@ -89,8 +89,8 @@
     "Спортна настилка": 3,
     "Стенна облицовка": 1,
     "Фаянс": 1,
-    "Плочка": 865,
-    "Гранитогрес": 6,
+    "Плочка": 924,
+    "Гранитогрес": 5,
     "Паркет": 11,
     "Мокет на ролка": 58,
     "PVC облицовка за стена": 3,

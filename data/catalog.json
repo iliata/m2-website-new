@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-14T08:44:17.356Z",
+ "builtAt": "2026-12-14T17:25:51.726Z",
  "series": [
   {
    "id": "series-balterio-vitality-jumbo-aqua",
@@ -58191,79 +58191,6 @@
     "kuhnya"
    ],
    "productType": "Плочка"
-  },
-  {
-   "id": "series-blustyle-elite-fior-di-bosco-natural-60-60-granitogres",
-   "slug": "blustyle-elite-fior-di-bosco-natural-60-60-granitogres",
-   "name": "Blustyle Elite Fior Di Bosco Natural 60/60 гранитогрес",
-   "brand": "Panaria Group - Blustyle",
-   "collection": "Elite",
-   "sectionId": "bath",
-   "categoryId": "cat-106",
-   "description": "<p><strong>BLUSTYLE ELITE FIOR DI BOSCO NATURAL 60/60</strong> е гранитогрес на Blustyle от колекция Elite, формат 60 × 60 cm, дебелина 9.5mm; естествена (матова) повърхност.</p>\n<p>Гранитогресът е плътен и устойчив на износване, петна и влага – подходящ за подове и стени в жилища и търговски обекти.</p>\n<p>Посочената промоционална цена на кв.м. важи до изчерпване на налично количество.</p>\n<p>Налично количество в склад София: 41,76 кв.м. (= 29 пак. по 1,44 кв.м.) – към 08.11.2026 г.</p>",
-   "characteristics": {},
-   "attributes": {
-    "Дебелина": "9.5mm",
-    "Производител": "Panaria Group - Blustyle",
-    "Колекция": "Elite",
-    "Тип": "Плочки"
-   },
-   "variants": [
-    {
-     "id": "item-3989",
-     "slug": "blustyle-elite-fior-di-bosco-natural-60-60-granitogres",
-     "code": "6965283119737869432",
-     "name": "BLUSTYLE ELITE FIOR DI BOSCO NATURAL 60/60 ГРАНИТОГРЕС",
-     "colorName": null,
-     "format": {
-      "widthMm": 600,
-      "lengthMm": 600,
-      "thicknessMm": [
-       9.5
-      ]
-     },
-     "formatLabel": "60 × 60 см · 9,5 мм",
-     "images": [
-      "https://m2-bg.com/img/20251118-b359f99460ce494997463b4c2-or.webp"
-     ],
-     "price": {
-      "amount": 43.41,
-      "currency": "EUR",
-      "unit": "м²"
-     },
-     "oldPrice": null,
-     "secondaryPrice": {
-      "amount": 62.51,
-      "currency": "EUR",
-      "unit": "пакет"
-     },
-     "isPromo": true,
-     "availability": "in_stock",
-     "visualizer": {
-      "textureUrl": null,
-      "textureSizeMm": null,
-      "layingPattern": null,
-      "gloss": null,
-      "cutoutUrl": null
-     },
-     "sourceUrl": "https://m2-bg.com/bg/item/3989/blustyle-elite-fior-di-bosco-natural-60-60-granitogres.htm",
-     "imageRoles": [
-      "product"
-     ]
-    }
-   ],
-   "priceFrom": {
-    "amount": 43.41,
-    "currency": "EUR",
-    "unit": "м²"
-   },
-   "groupingConfident": true,
-   "unlisted": "clearance",
-   "roomsByType": [
-    "banya",
-    "kuhnya"
-   ],
-   "productType": "Гранитогрес"
   },
   {
    "id": "series-blustyle-elite-statuario-glossy-60-120",
@@ -464328,6 +464255,3749 @@
    "productType": "Стенен панел"
   },
   {
+   "id": "series-margres-slabstone-90-90-9-5mm",
+   "slug": "margres-slabstone-90-90-9-5mm",
+   "name": "Margres Slabstone 90/90 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Slabstone",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Slabstone 90/90 см</h2><p>Slabstone напомня за красотата на естествения камък в най-чистата му форма и му придава сдържан и елегантен характер.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>5 цвята в този формат: White SL1, Beige SL2, Tortora SL3, Light Grey SL4, Grey SL5.</li><li>Колекцията има 4 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 и R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 90/90 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; ASR, противоплъзгаща, ректифицирана, клас R11</li><li>Материал: удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White SL1, Beige SL2, Tortora SL3, Light Grey SL4, Grey SL5</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/slabstone\">страницата на колекцията Slabstone</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "8.5mm",
+    "Размер на плочите": "60/60",
+    "Цвят": "White SL1, Beige SL2, Tortora SL3, Light Grey SL4, Grey SL5",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Slabstone"
+   },
+   "variants": [
+    {
+     "id": "item-12923",
+     "slug": "margres-slabstone-90-90-9-5mm",
+     "code": "6965283119737878188",
+     "name": "MARGRES SLABSTONE 90/90 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 900,
+      "lengthMm": 900,
+      "thicknessMm": [
+       8.5
+      ]
+     },
+     "formatLabel": "90 × 90 см · 8,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-3e173e1b2982ff4b1b93ee5f-or.webp",
+      "https://m2-bg.com/img/20261211-3229f22e81fe5e85da411c11-or.webp",
+      "https://m2-bg.com/img/20261211-f62bd0a79623c8698a50b283-or.webp",
+      "https://m2-bg.com/img/20261211-bbebc0cd986f396e219ca674-or.webp",
+      "https://m2-bg.com/img/20261211-b4038afed39f8c484bc1de98-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12923/margres-slabstone-90-90-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-slabstone-100-100-3-5mm",
+   "slug": "margres-slabstone-100-100-3-5mm",
+   "name": "Margres Slabstone 100/100 3.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Slabstone",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Slabstone 100/100 см</h2><p>Slabstone напомня за красотата на естествения камък в най-чистата му форма и му придава сдържан и елегантен характер.</p><h3>Защо ще я харесате</h3><ul><li>Тънка плоча 3,5 мм от серията Linea: за подове, стени и облицоване на мебели и плотове.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>2 цвята в този формат: White SL1, Beige SL2.</li><li>Колекцията има 4 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, както и за облицоване на мебели, плотове и врати. Клас против хлъзгане: R9 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 100/100 см</li><li>Дебелина: 3,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R9</li><li>Материал: удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White SL1, Beige SL2</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/slabstone\">страницата на колекцията Slabstone</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9.5mm",
+    "Размер на плочите": "90/90",
+    "Цвят": "White SL1, Beige SL2, Tortora SL3, Light Grey SL4, Grey SL5",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Slabstone"
+   },
+   "variants": [
+    {
+     "id": "item-12924",
+     "slug": "margres-slabstone-100-100-3-5mm",
+     "code": "6965283119737878189",
+     "name": "MARGRES SLABSTONE 100/100 3.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 1000,
+      "lengthMm": 1000,
+      "thicknessMm": [
+       9.5
+      ]
+     },
+     "formatLabel": "100 × 100 см · 9,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-0d448ac8dd65c2edc6d7feae-or.webp",
+      "https://m2-bg.com/img/20261211-a7990c0a3769c67520d67f94-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12924/margres-slabstone-100-100-3-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-slabstone-100-300-3-5mm",
+   "slug": "margres-slabstone-100-300-3-5mm",
+   "name": "Margres Slabstone 100/300 3.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Slabstone",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Slabstone 100/300 см</h2><p>Slabstone напомня за красотата на естествения камък в най-чистата му форма и му придава сдържан и елегантен характер.</p><h3>Защо ще я харесате</h3><ul><li>Тънка плоча 3,5 мм от серията Linea: за подове, стени и облицоване на мебели и плотове.</li><li>Голям формат 100/300 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>2 цвята в този формат: White SL1, Beige SL2.</li><li>Колекцията има 4 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, както и за облицоване на мебели, плотове и врати. Клас против хлъзгане: R9 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 100/300 см</li><li>Дебелина: 3,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R9</li><li>Материал: удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White SL1, Beige SL2</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/slabstone\">страницата на колекцията Slabstone</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "3.5mm",
+    "Размер на плочите": "100/100",
+    "Цвят": "White SL1, Beige SL2",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Slabstone"
+   },
+   "variants": [
+    {
+     "id": "item-12925",
+     "slug": "margres-slabstone-100-300-3-5mm",
+     "code": "6965283119737878190",
+     "name": "MARGRES SLABSTONE 100/300 3.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 1000,
+      "lengthMm": 3000,
+      "thicknessMm": [
+       3.5
+      ]
+     },
+     "formatLabel": "100 × 300 см · 3,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-d845a01fd437f08fbb50a6e1-or.webp",
+      "https://m2-bg.com/img/20261211-6abda103605ea3d860aa2449-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12925/margres-slabstone-100-300-3-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-pure-stone-30-60-8-5mm",
+   "slug": "margres-pure-stone-30-60-8-5mm",
+   "name": "Margres Pure Stone 30/60 8.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Slabstone",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Pure Stone 30/60 см</h2><p>Pure Stone е селекция от естествени камъни с балансирани цветове и много естествен, елегантен вид. Разработена е по камъка San Vicente от Южна Испания, класическия френски варовик и мрамора Billiemi от Сицилия.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>4 цвята в този формат: White PS1, Beige PS2, Light Grey PS3, Grey PS4.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 30/60 см</li><li>Дебелина: 8,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; A, мек блясък (Soft Shiny), ректифицирана</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White PS1, Beige PS2, Light Grey PS3, Grey PS4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/pure-stone\">страницата на колекцията Pure Stone</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "3.5mm",
+    "Размер на плочите": "100/300",
+    "Цвят": "White SL1, Beige SL2",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Slabstone"
+   },
+   "variants": [
+    {
+     "id": "item-12926",
+     "slug": "margres-pure-stone-30-60-8-5mm",
+     "code": "6965283119737878191",
+     "name": "MARGRES PURE STONE 30/60 8.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 300,
+      "lengthMm": 600,
+      "thicknessMm": [
+       3.5
+      ]
+     },
+     "formatLabel": "30 × 60 см · 3,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-d7416d9f1b2c61e3b250b99d-or.webp",
+      "https://m2-bg.com/img/20261211-ca1ec30d36ae4627ec2a4237-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12926/margres-pure-stone-30-60-8-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-pure-stone-60-60-8-5mm",
+   "slug": "margres-pure-stone-60-60-8-5mm",
+   "name": "Margres Pure Stone 60/60 8.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Pure Stone",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Pure Stone 60/60 см</h2><p>Pure Stone е селекция от естествени камъни с балансирани цветове и много естествен, елегантен вид. Разработена е по камъка San Vicente от Южна Испания, класическия френски варовик и мрамора Billiemi от Сицилия.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>4 цвята в този формат: White PS1, Beige PS2, Light Grey PS3, Grey PS4.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 и R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 60/60 см</li><li>Дебелина: 8,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; ASR, противоплъзгаща, ректифицирана, клас R11; A, мек блясък (Soft Shiny), ректифицирана</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White PS1, Beige PS2, Light Grey PS3, Grey PS4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/pure-stone\">страницата на колекцията Pure Stone</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "8.5mm",
+    "Размер на плочите": "30/60",
+    "Цвят": "White PS1, Beige PS2, Light Grey PS3, Grey PS4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Pure Stone"
+   },
+   "variants": [
+    {
+     "id": "item-12927",
+     "slug": "margres-pure-stone-60-60-8-5mm",
+     "code": "6965283119737878192",
+     "name": "MARGRES PURE STONE 60/60 8.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 600,
+      "lengthMm": 600,
+      "thicknessMm": [
+       8.5
+      ]
+     },
+     "formatLabel": "60 × 60 см · 8,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-0b9994316cb9541252fe34b4-or.webp",
+      "https://m2-bg.com/img/20261211-e70a98b00005152302cca520-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12927/margres-pure-stone-60-60-8-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-pure-stone-90-90-9-5mm",
+   "slug": "margres-pure-stone-90-90-9-5mm",
+   "name": "Margres Pure Stone 90/90 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Pure Stone",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Pure Stone 90/90 см</h2><p>Pure Stone е селекция от естествени камъни с балансирани цветове и много естествен, елегантен вид. Разработена е по камъка San Vicente от Южна Испания, класическия френски варовик и мрамора Billiemi от Сицилия.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>4 цвята в този формат: White PS1, Beige PS2, Light Grey PS3, Grey PS4.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 и R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 90/90 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; A, мек блясък (Soft Shiny), ректифицирана; ASR, противоплъзгаща, ректифицирана, клас R11; ASR FLAT, противоплъзгаща Flat, ректифицирана, клас R11</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White PS1, Beige PS2, Light Grey PS3, Grey PS4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/pure-stone\">страницата на колекцията Pure Stone</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "8.5mm",
+    "Размер на плочите": "60/60",
+    "Цвят": "White PS1, Beige PS2, Light Grey PS3, Grey PS4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Pure Stone"
+   },
+   "variants": [
+    {
+     "id": "item-12928",
+     "slug": "margres-pure-stone-90-90-9-5mm",
+     "code": "6965283119737878193",
+     "name": "MARGRES PURE STONE 90/90 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 900,
+      "lengthMm": 900,
+      "thicknessMm": [
+       8.5
+      ]
+     },
+     "formatLabel": "90 × 90 см · 8,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-4c77d2560622ef1426c4bfaa-or.webp",
+      "https://m2-bg.com/img/20261211-bb44bb9a020a4bd8c44c8dd3-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12928/margres-pure-stone-90-90-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-pure-stone-100-100-6mm",
+   "slug": "margres-pure-stone-100-100-6mm",
+   "name": "Margres Pure Stone 100/100 6mm",
+   "brand": "Margres Ceramic",
+   "collection": "Pure Stone",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Pure Stone 100/100 см</h2><p>Pure Stone е селекция от естествени камъни с балансирани цветове и много естествен, елегантен вид. Разработена е по камъка San Vicente от Южна Испания, класическия френски варовик и мрамора Billiemi от Сицилия.</p><h3>Защо ще я харесате</h3><ul><li>Тънка плоча 6 мм от серията Linea: за подове, стени и облицоване на мебели и плотове.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>4 цвята в този формат: White PS1, Beige PS2, Light Grey PS3, Grey PS4.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, както и за облицоване на мебели, плотове и врати. Клас против хлъзгане: R9 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 100/100 см</li><li>Дебелина: 6 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R9</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White PS1, Beige PS2, Light Grey PS3, Grey PS4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/pure-stone\">страницата на колекцията Pure Stone</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9.5mm",
+    "Размер на плочите": "90/90",
+    "Цвят": "White PS1, Beige PS2, Light Grey PS3, Grey PS4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Pure Stone"
+   },
+   "variants": [
+    {
+     "id": "item-12929",
+     "slug": "margres-pure-stone-100-100-6mm",
+     "code": "6965283119737878194",
+     "name": "MARGRES PURE STONE 100/100 6mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 1000,
+      "lengthMm": 1000,
+      "thicknessMm": [
+       9.5
+      ]
+     },
+     "formatLabel": "100 × 100 см · 9,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-4dc81f964444c5186ddc4bb4-or.webp",
+      "https://m2-bg.com/img/20261211-da9c0f3dbfae6281f5e5e94e-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12929/margres-pure-stone-100-100-6mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-pure-stone-100-250-6mm",
+   "slug": "margres-pure-stone-100-250-6mm",
+   "name": "Margres Pure Stone 100/250 6mm",
+   "brand": "Margres Ceramic",
+   "collection": "Pure Stone",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Pure Stone 100/250 см</h2><p>Pure Stone е селекция от естествени камъни с балансирани цветове и много естествен, елегантен вид. Разработена е по камъка San Vicente от Южна Испания, класическия френски варовик и мрамора Billiemi от Сицилия.</p><h3>Защо ще я харесате</h3><ul><li>Тънка плоча 6 мм от серията Linea: за подове, стени и облицоване на мебели и плотове.</li><li>Голям формат 100/250 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>4 цвята в този формат: White PS1, Beige PS2, Light Grey PS3, Grey PS4.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, както и за облицоване на мебели, плотове и врати. Клас против хлъзгане: R9 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 100/250 см</li><li>Дебелина: 6 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R9</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White PS1, Beige PS2, Light Grey PS3, Grey PS4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/pure-stone\">страницата на колекцията Pure Stone</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "6mm",
+    "Размер на плочите": "100/100",
+    "Цвят": "White PS1, Beige PS2, Light Grey PS3, Grey PS4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Pure Stone"
+   },
+   "variants": [
+    {
+     "id": "item-12930",
+     "slug": "margres-pure-stone-100-250-6mm",
+     "code": "6965283119737878195",
+     "name": "MARGRES PURE STONE 100/250 6mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 1000,
+      "lengthMm": 2500,
+      "thicknessMm": [
+       6
+      ]
+     },
+     "formatLabel": "100 × 250 см · 6 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-c79f93ba68433b71796dd17d-or.webp",
+      "https://m2-bg.com/img/20261211-fe2d7551930054582b2aaea1-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12930/margres-pure-stone-100-250-6mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-pure-stone-100-300-6mm",
+   "slug": "margres-pure-stone-100-300-6mm",
+   "name": "Margres Pure Stone 100/300 6mm",
+   "brand": "Margres Ceramic",
+   "collection": "Pure Stone",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Pure Stone 100/300 см</h2><p>Pure Stone е селекция от естествени камъни с балансирани цветове и много естествен, елегантен вид. Разработена е по камъка San Vicente от Южна Испания, класическия френски варовик и мрамора Billiemi от Сицилия.</p><h3>Защо ще я харесате</h3><ul><li>Тънка плоча 6 мм от серията Linea: за подове, стени и облицоване на мебели и плотове.</li><li>Голям формат 100/300 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>4 цвята в този формат: White PS1, Beige PS2, Light Grey PS3, Grey PS4.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, както и за облицоване на мебели, плотове и врати. Клас против хлъзгане: R9 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 100/300 см</li><li>Дебелина: 6 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R9</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White PS1, Beige PS2, Light Grey PS3, Grey PS4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/pure-stone\">страницата на колекцията Pure Stone</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "6mm",
+    "Размер на плочите": "100/250",
+    "Цвят": "White PS1, Beige PS2, Light Grey PS3, Grey PS4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Pure Stone"
+   },
+   "variants": [
+    {
+     "id": "item-12931",
+     "slug": "margres-pure-stone-100-300-6mm",
+     "code": "6965283119737878196",
+     "name": "MARGRES PURE STONE 100/300 6mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 1000,
+      "lengthMm": 3000,
+      "thicknessMm": [
+       6
+      ]
+     },
+     "formatLabel": "100 × 300 см · 6 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-442cbfbd0e6cba7bde92e333-or.webp",
+      "https://m2-bg.com/img/20261211-63fd72c173014ba034096b64-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12931/margres-pure-stone-100-300-6mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-pure-stone-60-120-9-5mm",
+   "slug": "margres-pure-stone-60-120-9-5mm",
+   "name": "Margres Pure Stone 60/120 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Pure Stone",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Pure Stone 60/120 см</h2><p>Pure Stone е селекция от естествени камъни с балансирани цветове и много естествен, елегантен вид. Разработена е по камъка San Vicente от Южна Испания, класическия френски варовик и мрамора Billiemi от Сицилия.</p><h3>Защо ще я харесате</h3><ul><li>Голям формат 60/120 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>4 цвята в този формат: White PS1, Beige PS2, Light Grey PS3, Grey PS4.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 и R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 60/120 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: ASR, противоплъзгаща, ректифицирана, клас R11; A, мек блясък (Soft Shiny), ректифицирана; NR, натурална, ректифицирана, клас R10</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White PS1, Beige PS2, Light Grey PS3, Grey PS4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/pure-stone\">страницата на колекцията Pure Stone</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "6mm",
+    "Размер на плочите": "100/300",
+    "Цвят": "White PS1, Beige PS2, Light Grey PS3, Grey PS4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Pure Stone"
+   },
+   "variants": [
+    {
+     "id": "item-12932",
+     "slug": "margres-pure-stone-60-120-9-5mm",
+     "code": "6965283119737878197",
+     "name": "MARGRES PURE STONE 60/120 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 600,
+      "lengthMm": 1200,
+      "thicknessMm": [
+       6
+      ]
+     },
+     "formatLabel": "60 × 120 см · 6 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-a999a2f9c5c7e0f3418f2186-or.webp",
+      "https://m2-bg.com/img/20261211-f2f441630d3b9e3b0041ebef-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12932/margres-pure-stone-60-120-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-pure-stone-60-120-20mm",
+   "slug": "margres-pure-stone-60-120-20mm",
+   "name": "Margres Pure Stone 60/120 20mm",
+   "brand": "Margres Ceramic",
+   "collection": "Pure Stone",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Pure Stone 60/120 см</h2><p>Pure Stone е селекция от естествени камъни с балансирани цветове и много естествен, елегантен вид. Разработена е по камъка San Vicente от Южна Испания, класическия френски варовик и мрамора Billiemi от Сицилия.</p><h3>Защо ще я харесате</h3><ul><li>Дебелина 20 мм: плоча за тераси, градини и зони около басейн.</li><li>Голям формат 60/120 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>4 цвята в този формат: White PS1, Beige PS2, Light Grey PS3, Grey PS4.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, включително навън: тераси, алеи и около басейн. Клас против хлъзгане: R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 60/120 см</li><li>Дебелина: 20 мм</li><li>Повърхности: E ASR, удебелена противоплъзгаща, ректифицирана, клас R11</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White PS1, Beige PS2, Light Grey PS3, Grey PS4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/pure-stone\">страницата на колекцията Pure Stone</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9.5mm",
+    "Размер на плочите": "60/120",
+    "Цвят": "White PS1, Beige PS2, Light Grey PS3, Grey PS4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Pure Stone"
+   },
+   "variants": [
+    {
+     "id": "item-12933",
+     "slug": "margres-pure-stone-60-120-20mm",
+     "code": "6965283119737878198",
+     "name": "MARGRES PURE STONE 60/120 20mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 600,
+      "lengthMm": 1200,
+      "thicknessMm": [
+       9.5
+      ]
+     },
+     "formatLabel": "60 × 120 см · 9,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-ca795ba001a4792a26595c06-or.webp",
+      "https://m2-bg.com/img/20261211-c90837555b92d1a59ccfa673-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12933/margres-pure-stone-60-120-20mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-pure-stone-120-120-9mm",
+   "slug": "margres-pure-stone-120-120-9mm",
+   "name": "Margres Pure Stone 120/120 9mm",
+   "brand": "Margres Ceramic",
+   "collection": "Pure Stone",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Pure Stone 120/120 см</h2><p>Pure Stone е селекция от естествени камъни с балансирани цветове и много естествен, елегантен вид. Разработена е по камъка San Vicente от Южна Испания, класическия френски варовик и мрамора Billiemi от Сицилия.</p><h3>Защо ще я харесате</h3><ul><li>Голям формат 120/120 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>4 цвята в този формат: White PS1, Beige PS2, Light Grey PS3, Grey PS4.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 120/120 см</li><li>Дебелина: 9 мм</li><li>Повърхности: NR, натурална, ректифицирана; A, мек блясък (Soft Shiny), ректифицирана; ASR FLAT, противоплъзгаща Flat, ректифицирана, клас R11</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White PS1, Beige PS2, Light Grey PS3, Grey PS4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/pure-stone\">страницата на колекцията Pure Stone</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "20mm",
+    "Размер на плочите": "60/120",
+    "Цвят": "White PS1, Beige PS2, Light Grey PS3, Grey PS4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Pure Stone"
+   },
+   "variants": [
+    {
+     "id": "item-12934",
+     "slug": "margres-pure-stone-120-120-9mm",
+     "code": "6965283119737878199",
+     "name": "MARGRES PURE STONE 120/120 9mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 1200,
+      "lengthMm": 1200,
+      "thicknessMm": [
+       20
+      ]
+     },
+     "formatLabel": "120 × 120 см · 20 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-8d3187dd92f5e0e776aa202f-or.webp",
+      "https://m2-bg.com/img/20261211-604692c8741597b9f06b59c7-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12934/margres-pure-stone-120-120-9mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-prestige-60-60-8-5mm",
+   "slug": "margres-prestige-60-60-8-5mm",
+   "name": "Margres Prestige 60/60 8.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Pure Stone",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Визията на мрамора в гранитогрес: Margres Prestige 60/60 см</h2><p>Prestige е колекция с визия на мрамор: класика, която днес заема централно място в авангардната архитектура.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>3 цвята в този формат: Calacatta PT1, Corinthian Beige PT2, Fior Di Bosco Tortora PT4.</li><li>Колекцията има 7 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена.</p><h3>Технически данни</h3><ul><li>Формат: 60/60 см</li><li>Дебелина: 8,5 мм</li><li>Повърхности: NR, натурална, ректифицирана; P, полирана</li><li>Материал: гранитогрес с дигитален печат</li><li>Цветове: Calacatta PT1, Corinthian Beige PT2, Fior Di Bosco Tortora PT4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/prestige\">страницата на колекцията Prestige</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9mm",
+    "Размер на плочите": "120/120",
+    "Цвят": "White PS1, Beige PS2, Light Grey PS3, Grey PS4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Pure Stone"
+   },
+   "variants": [
+    {
+     "id": "item-12935",
+     "slug": "margres-prestige-60-60-8-5mm",
+     "code": "6965283119737878200",
+     "name": "MARGRES PRESTIGE 60/60 8.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 600,
+      "lengthMm": 600,
+      "thicknessMm": [
+       9
+      ]
+     },
+     "formatLabel": "60 × 60 см · 9 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-81c1478b8cd06cf1d751bf2c-or.webp",
+      "https://m2-bg.com/img/20261211-f142bd6e77cba7002c982c98-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12935/margres-prestige-60-60-8-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-prestige-89-89-9-5mm",
+   "slug": "margres-prestige-89-89-9-5mm",
+   "name": "Margres Prestige 89/89 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Prestige",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Визията на мрамора в гранитогрес: Margres Prestige 89/89 см</h2><p>Prestige е колекция с визия на мрамор: класика, която днес заема централно място в авангардната архитектура.</p><h3>Защо ще я харесате</h3><ul><li>3 цвята в този формат: Calacatta PT1, Corinthian Beige PT2, Fior Di Bosco Tortora PT4.</li><li>Колекцията има 7 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена.</p><h3>Технически данни</h3><ul><li>Формат: 89/89 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: P, полирана</li><li>Материал: гранитогрес с дигитален печат</li><li>Цветове: Calacatta PT1, Corinthian Beige PT2, Fior Di Bosco Tortora PT4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/prestige\">страницата на колекцията Prestige</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "8.5mm",
+    "Размер на плочите": "60/60",
+    "Цвят": "Calacatta PT1, Corinthian Beige PT2, Fior Di Bosco Tortora PT4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Prestige"
+   },
+   "variants": [
+    {
+     "id": "item-12936",
+     "slug": "margres-prestige-89-89-9-5mm",
+     "code": "6965283119737878201",
+     "name": "MARGRES PRESTIGE 89/89 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 890,
+      "lengthMm": 890,
+      "thicknessMm": [
+       8.5
+      ]
+     },
+     "formatLabel": "89 × 89 см · 8,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-2b13f6ae5fc15c8edff8b8fd-or.webp",
+      "https://m2-bg.com/img/20261211-650d9b37bd50c845d853bbdf-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12936/margres-prestige-89-89-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-prestige-90-90-9-5mm",
+   "slug": "margres-prestige-90-90-9-5mm",
+   "name": "Margres Prestige 90/90 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Prestige",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Визията на мрамора в гранитогрес: Margres Prestige 90/90 см</h2><p>Prestige е колекция с визия на мрамор: класика, която днес заема централно място в авангардната архитектура.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>3 цвята в този формат: Calacatta PT1, Corinthian Beige PT2, Fior Di Bosco Tortora PT4.</li><li>Колекцията има 7 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена.</p><h3>Технически данни</h3><ul><li>Формат: 90/90 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: NR, натурална, ректифицирана</li><li>Материал: гранитогрес с дигитален печат</li><li>Цветове: Calacatta PT1, Corinthian Beige PT2, Fior Di Bosco Tortora PT4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/prestige\">страницата на колекцията Prestige</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9.5mm",
+    "Размер на плочите": "89/89",
+    "Цвят": "Calacatta PT1, Corinthian Beige PT2, Fior Di Bosco Tortora PT4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Prestige"
+   },
+   "variants": [
+    {
+     "id": "item-12937",
+     "slug": "margres-prestige-90-90-9-5mm",
+     "code": "6965283119737878202",
+     "name": "MARGRES PRESTIGE 90/90 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 900,
+      "lengthMm": 900,
+      "thicknessMm": [
+       9.5
+      ]
+     },
+     "formatLabel": "90 × 90 см · 9,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-a879e6214ccf36d93d4695ac-or.webp",
+      "https://m2-bg.com/img/20261211-91eaf6947d5ed6752c4c3aea-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12937/margres-prestige-90-90-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-prestige-100-100-5-5mm",
+   "slug": "margres-prestige-100-100-5-5mm",
+   "name": "Margres Prestige 100/100 5.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Prestige",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Визията на мрамора в гранитогрес: Margres Prestige 100/100 см</h2><p>Prestige е колекция с визия на мрамор: класика, която днес заема централно място в авангардната архитектура.</p><h3>Защо ще я харесате</h3><ul><li>Тънка плоча 5,5 мм от серията Linea: за подове, стени и облицоване на мебели и плотове.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>1 цвят в този формат: Calacatta PT1.</li><li>Колекцията има 7 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, както и за облицоване на мебели, плотове и врати. Клас против хлъзгане: R10 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 100/100 см</li><li>Дебелина: 5,5 мм</li><li>Повърхности: ASR, противоплъзгаща, ректифицирана, клас R10; NR, натурална, ректифицирана; P, полирана</li><li>Материал: гранитогрес с дигитален печат</li><li>Цветове: Calacatta PT1</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/prestige\">страницата на колекцията Prestige</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9.5mm",
+    "Размер на плочите": "90/90",
+    "Цвят": "Calacatta PT1, Corinthian Beige PT2, Fior Di Bosco Tortora PT4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Prestige"
+   },
+   "variants": [
+    {
+     "id": "item-12938",
+     "slug": "margres-prestige-100-100-5-5mm",
+     "code": "6965283119737878203",
+     "name": "MARGRES PRESTIGE 100/100 5.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 1000,
+      "lengthMm": 1000,
+      "thicknessMm": [
+       9.5
+      ]
+     },
+     "formatLabel": "100 × 100 см · 9,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-0524c4b65750d8dcb04a5051-or.webp",
+      "https://m2-bg.com/img/20261211-2964482ed4f5bbe4bf19ccfa-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12938/margres-prestige-100-100-5-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-prestige-100-250-5-5mm",
+   "slug": "margres-prestige-100-250-5-5mm",
+   "name": "Margres Prestige 100/250 5.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Prestige",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Визията на мрамора в гранитогрес: Margres Prestige 100/250 см</h2><p>Prestige е колекция с визия на мрамор: класика, която днес заема централно място в авангардната архитектура.</p><h3>Защо ще я харесате</h3><ul><li>Тънка плоча 5,5 мм от серията Linea: за подове, стени и облицоване на мебели и плотове.</li><li>Голям формат 100/250 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>1 цвят в този формат: Calacatta PT1.</li><li>Колекцията има 7 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, както и за облицоване на мебели, плотове и врати.</p><h3>Технически данни</h3><ul><li>Формат: 100/250 см</li><li>Дебелина: 5,5 мм</li><li>Повърхности: NR, натурална, ректифицирана; P, полирана</li><li>Материал: гранитогрес с дигитален печат</li><li>Цветове: Calacatta PT1</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/prestige\">страницата на колекцията Prestige</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "5.5mm",
+    "Размер на плочите": "100/100",
+    "Цвят": "Calacatta PT1",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Prestige"
+   },
+   "variants": [
+    {
+     "id": "item-12939",
+     "slug": "margres-prestige-100-250-5-5mm",
+     "code": "6965283119737878204",
+     "name": "MARGRES PRESTIGE 100/250 5.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 1000,
+      "lengthMm": 2500,
+      "thicknessMm": [
+       5.5
+      ]
+     },
+     "formatLabel": "100 × 250 см · 5,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-4b7e32344bf2e119c4801ddf-or.webp",
+      "https://m2-bg.com/img/20261211-1cc09165eaef4b3507571093-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12939/margres-prestige-100-250-5-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-prestige-100-300-5-5mm",
+   "slug": "margres-prestige-100-300-5-5mm",
+   "name": "Margres Prestige 100/300 5.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Prestige",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Визията на мрамора в гранитогрес: Margres Prestige 100/300 см</h2><p>Prestige е колекция с визия на мрамор: класика, която днес заема централно място в авангардната архитектура.</p><h3>Защо ще я харесате</h3><ul><li>Тънка плоча 5,5 мм от серията Linea: за подове, стени и облицоване на мебели и плотове.</li><li>Голям формат 100/300 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>1 цвят в този формат: Calacatta PT1.</li><li>Колекцията има 7 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, както и за облицоване на мебели, плотове и врати.</p><h3>Технически данни</h3><ul><li>Формат: 100/300 см</li><li>Дебелина: 5,5 мм</li><li>Повърхности: NR, натурална, ректифицирана; P, полирана</li><li>Материал: гранитогрес с дигитален печат</li><li>Цветове: Calacatta PT1</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/prestige\">страницата на колекцията Prestige</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "5.5mm",
+    "Размер на плочите": "100/250",
+    "Цвят": "Calacatta PT1",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Prestige"
+   },
+   "variants": [
+    {
+     "id": "item-12940",
+     "slug": "margres-prestige-100-300-5-5mm",
+     "code": "6965283119737878205",
+     "name": "MARGRES PRESTIGE 100/300 5.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 1000,
+      "lengthMm": 3000,
+      "thicknessMm": [
+       5.5
+      ]
+     },
+     "formatLabel": "100 × 300 см · 5,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-e3be24cc7c5e09fec160c421-or.webp",
+      "https://m2-bg.com/img/20261211-1403fca9ddf699ed839b4224-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12940/margres-prestige-100-300-5-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-prestige-60-120-9-5mm",
+   "slug": "margres-prestige-60-120-9-5mm",
+   "name": "Margres Prestige 60/120 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Prestige",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Визията на мрамора в гранитогрес: Margres Prestige 60/120 см</h2><p>Prestige е колекция с визия на мрамор: класика, която днес заема централно място в авангардната архитектура.</p><h3>Защо ще я харесате</h3><ul><li>Голям формат 60/120 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>3 цвята в този формат: Calacatta PT1, Corinthian Beige PT2, Fior Di Bosco Tortora PT4.</li><li>Колекцията има 7 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена.</p><h3>Технически данни</h3><ul><li>Формат: 60/120 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: NR, натурална, ректифицирана; P, полирана</li><li>Материал: гранитогрес с дигитален печат</li><li>Цветове: Calacatta PT1, Corinthian Beige PT2, Fior Di Bosco Tortora PT4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/prestige\">страницата на колекцията Prestige</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "5.5mm",
+    "Размер на плочите": "100/300",
+    "Цвят": "Calacatta PT1",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Prestige"
+   },
+   "variants": [
+    {
+     "id": "item-12941",
+     "slug": "margres-prestige-60-120-9-5mm",
+     "code": "6965283119737878206",
+     "name": "MARGRES PRESTIGE 60/120 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 600,
+      "lengthMm": 1200,
+      "thicknessMm": [
+       5.5
+      ]
+     },
+     "formatLabel": "60 × 120 см · 5,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-9dc56bde04eee43c34b98334-or.webp",
+      "https://m2-bg.com/img/20261211-41628752b7e89ae184b6faee-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12941/margres-prestige-60-120-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-moleanos-15-15-8-5mm",
+   "slug": "margres-moleanos-15-15-8-5mm",
+   "name": "Margres Moleanos 15/15 8.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Prestige",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Moleanos 15/15 см</h2><p>Moleanos пресъздава в керамика един от най-известните португалски варовици, дълбоко свързан с архитектурното наследство на страната.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>2 цвята в този формат: White ME1, Beige ME2.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 15/15 см</li><li>Дебелина: 8,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White ME1, Beige ME2</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/moleanos\">страницата на колекцията Moleanos</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9.5mm",
+    "Размер на плочите": "60/120",
+    "Цвят": "Calacatta PT1, Corinthian Beige PT2, Fior Di Bosco Tortora PT4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Prestige"
+   },
+   "variants": [
+    {
+     "id": "item-12942",
+     "slug": "margres-moleanos-15-15-8-5mm",
+     "code": "6965283119737878207",
+     "name": "MARGRES MOLEANOS 15/15 8.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 150,
+      "lengthMm": 150,
+      "thicknessMm": [
+       9.5
+      ]
+     },
+     "formatLabel": "15 × 15 см · 9,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-fd505eab45676037442e6ba4-or.webp",
+      "https://m2-bg.com/img/20261211-5e772c13de22b59be845af2d-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12942/margres-moleanos-15-15-8-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-moleanos-7-5-30-8-5mm",
+   "slug": "margres-moleanos-7-5-30-8-5mm",
+   "name": "Margres Moleanos 7.5/30 8.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Moleanos",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Moleanos 7.5/30 см</h2><p>Moleanos пресъздава в керамика един от най-известните португалски варовици, дълбоко свързан с архитектурното наследство на страната.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>2 цвята в този формат: White ME1, Beige ME2.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 7.5/30 см</li><li>Дебелина: 8,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White ME1, Beige ME2</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/moleanos\">страницата на колекцията Moleanos</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "8.5mm",
+    "Размер на плочите": "15/15",
+    "Цвят": "White ME1, Beige ME2",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Moleanos"
+   },
+   "variants": [
+    {
+     "id": "item-12943",
+     "slug": "margres-moleanos-7-5-30-8-5mm",
+     "code": "6965283119737878208",
+     "name": "MARGRES MOLEANOS 7.5/30 8.5mm",
+     "colorName": null,
+     "format": {
+      "thicknessMm": [
+       8.5
+      ]
+     },
+     "formatLabel": "8,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-1101f8316cdc1f3b7f149afd-or.webp",
+      "https://m2-bg.com/img/20261211-34cefbd8277bfe8ac5df4bcb-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12943/margres-moleanos-7-5-30-8-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-moleanos-30-60-8-5mm",
+   "slug": "margres-moleanos-30-60-8-5mm",
+   "name": "Margres Moleanos 30/60 8.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Moleanos",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Moleanos 30/60 см</h2><p>Moleanos пресъздава в керамика един от най-известните португалски варовици, дълбоко свързан с архитектурното наследство на страната.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>2 цвята в този формат: White ME1, Beige ME2.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 30/60 см</li><li>Дебелина: 8,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White ME1, Beige ME2</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/moleanos\">страницата на колекцията Moleanos</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "8.5mm",
+    "Размер на плочите": "7.5/30",
+    "Цвят": "White ME1, Beige ME2",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Moleanos"
+   },
+   "variants": [
+    {
+     "id": "item-12944",
+     "slug": "margres-moleanos-30-60-8-5mm",
+     "code": "6965283119737878209",
+     "name": "MARGRES MOLEANOS 30/60 8.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 300,
+      "lengthMm": 600,
+      "thicknessMm": [
+       8.5
+      ]
+     },
+     "formatLabel": "30 × 60 см · 8,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-68b07f56f8251efe5f7b6d48-or.webp",
+      "https://m2-bg.com/img/20261211-5841401e659125d256aa5ccd-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12944/margres-moleanos-30-60-8-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-moleanos-60-60-20mm",
+   "slug": "margres-moleanos-60-60-20mm",
+   "name": "Margres Moleanos 60/60 20mm",
+   "brand": "Margres Ceramic",
+   "collection": "Moleanos",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Moleanos 60/60 см</h2><p>Moleanos пресъздава в керамика един от най-известните португалски варовици, дълбоко свързан с архитектурното наследство на страната.</p><h3>Защо ще я харесате</h3><ul><li>Дебелина 20 мм: плоча за тераси, градини и зони около басейн.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>2 цвята в този формат: White ME1, Beige ME2.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, включително навън: тераси, алеи и около басейн. Клас против хлъзгане: R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 60/60 см</li><li>Дебелина: 20 мм</li><li>Повърхности: E ASR, удебелена противоплъзгаща, ректифицирана, клас R11</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White ME1, Beige ME2</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/moleanos\">страницата на колекцията Moleanos</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "8.5mm",
+    "Размер на плочите": "30/60",
+    "Цвят": "White ME1, Beige ME2",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Moleanos"
+   },
+   "variants": [
+    {
+     "id": "item-12945",
+     "slug": "margres-moleanos-60-60-20mm",
+     "code": "6965283119737878210",
+     "name": "MARGRES MOLEANOS 60/60 20mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 600,
+      "lengthMm": 600,
+      "thicknessMm": [
+       8.5
+      ]
+     },
+     "formatLabel": "60 × 60 см · 8,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-d0053c291c04d0a269ae06b3-or.webp",
+      "https://m2-bg.com/img/20261211-92148a11fa4d18e15ab42123-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12945/margres-moleanos-60-60-20mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-moleanos-60-60-8-5mm",
+   "slug": "margres-moleanos-60-60-8-5mm",
+   "name": "Margres Moleanos 60/60 8.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Moleanos",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Moleanos 60/60 см</h2><p>Moleanos пресъздава в керамика един от най-известните португалски варовици, дълбоко свързан с архитектурното наследство на страната.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>2 цвята в този формат: White ME1, Beige ME2.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 60/60 см</li><li>Дебелина: 8,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; TC</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White ME1, Beige ME2</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/moleanos\">страницата на колекцията Moleanos</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "20mm",
+    "Размер на плочите": "60/60",
+    "Цвят": "White ME1, Beige ME2",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Moleanos"
+   },
+   "variants": [
+    {
+     "id": "item-12946",
+     "slug": "margres-moleanos-60-60-8-5mm",
+     "code": "6965283119737878211",
+     "name": "MARGRES MOLEANOS 60/60 8.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 600,
+      "lengthMm": 600,
+      "thicknessMm": [
+       20
+      ]
+     },
+     "formatLabel": "60 × 60 см · 20 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-05bc93c39f7230dce32e3509-or.webp",
+      "https://m2-bg.com/img/20261211-042ef17797d2152152577bec-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12946/margres-moleanos-60-60-8-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-moleanos-90-90-20mm",
+   "slug": "margres-moleanos-90-90-20mm",
+   "name": "Margres Moleanos 90/90 20mm",
+   "brand": "Margres Ceramic",
+   "collection": "Moleanos",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Moleanos 90/90 см</h2><p>Moleanos пресъздава в керамика един от най-известните португалски варовици, дълбоко свързан с архитектурното наследство на страната.</p><h3>Защо ще я харесате</h3><ul><li>Дебелина 20 мм: плоча за тераси, градини и зони около басейн.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>2 цвята в този формат: White ME1, Beige ME2.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, включително навън: тераси, алеи и около басейн. Клас против хлъзгане: R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 90/90 см</li><li>Дебелина: 20 мм</li><li>Повърхности: E ASR, удебелена противоплъзгаща, ректифицирана, клас R11</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White ME1, Beige ME2</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/moleanos\">страницата на колекцията Moleanos</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "8.5mm",
+    "Размер на плочите": "60/60",
+    "Цвят": "White ME1, Beige ME2",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Moleanos"
+   },
+   "variants": [
+    {
+     "id": "item-12947",
+     "slug": "margres-moleanos-90-90-20mm",
+     "code": "6965283119737878212",
+     "name": "MARGRES MOLEANOS 90/90 20mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 900,
+      "lengthMm": 900,
+      "thicknessMm": [
+       8.5
+      ]
+     },
+     "formatLabel": "90 × 90 см · 8,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-a23a1815da5eb369b96e23f9-or.webp",
+      "https://m2-bg.com/img/20261211-6c1c987f4a288ced9481dd13-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12947/margres-moleanos-90-90-20mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-moleanos-90-90-9-5mm",
+   "slug": "margres-moleanos-90-90-9-5mm",
+   "name": "Margres Moleanos 90/90 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Moleanos",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Moleanos 90/90 см</h2><p>Moleanos пресъздава в керамика един от най-известните португалски варовици, дълбоко свързан с архитектурното наследство на страната.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>2 цвята в този формат: White ME1, Beige ME2.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 90/90 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White ME1, Beige ME2</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/moleanos\">страницата на колекцията Moleanos</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "20mm",
+    "Размер на плочите": "90/90",
+    "Цвят": "White ME1, Beige ME2",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Moleanos"
+   },
+   "variants": [
+    {
+     "id": "item-12948",
+     "slug": "margres-moleanos-90-90-9-5mm",
+     "code": "6965283119737878213",
+     "name": "MARGRES MOLEANOS 90/90 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 900,
+      "lengthMm": 900,
+      "thicknessMm": [
+       20
+      ]
+     },
+     "formatLabel": "90 × 90 см · 20 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-c91555c7322aedfe213175a5-or.webp",
+      "https://m2-bg.com/img/20261211-e8665f2666acfc362b1e0574-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12948/margres-moleanos-90-90-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-moleanos-60-120-9-5mm",
+   "slug": "margres-moleanos-60-120-9-5mm",
+   "name": "Margres Moleanos 60/120 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Moleanos",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Moleanos 60/120 см</h2><p>Moleanos пресъздава в керамика един от най-известните португалски варовици, дълбоко свързан с архитектурното наследство на страната.</p><h3>Защо ще я харесате</h3><ul><li>Голям формат 60/120 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>6 цвята в този формат: White ME1, White Mist, White Horizon, Beige ME2, Beige Mist, Beige Horizon.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 и R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 60/120 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; TC; ASR, противоплъзгаща, ректифицирана, клас R11</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White ME1, White Mist, White Horizon, Beige ME2, Beige Mist, Beige Horizon</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/moleanos\">страницата на колекцията Moleanos</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9.5mm",
+    "Размер на плочите": "90/90",
+    "Цвят": "White ME1, Beige ME2",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Moleanos"
+   },
+   "variants": [
+    {
+     "id": "item-12949",
+     "slug": "margres-moleanos-60-120-9-5mm",
+     "code": "6965283119737878214",
+     "name": "MARGRES MOLEANOS 60/120 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 600,
+      "lengthMm": 1200,
+      "thicknessMm": [
+       9.5
+      ]
+     },
+     "formatLabel": "60 × 120 см · 9,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-dd16072d26ad346d34faeb6d-or.webp",
+      "https://m2-bg.com/img/20261211-d94910e8ab01b052a99d2e2a-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12949/margres-moleanos-60-120-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-moleanos-120-120-9mm",
+   "slug": "margres-moleanos-120-120-9mm",
+   "name": "Margres Moleanos 120/120 9mm",
+   "brand": "Margres Ceramic",
+   "collection": "Moleanos",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Moleanos 120/120 см</h2><p>Moleanos пресъздава в керамика един от най-известните португалски варовици, дълбоко свързан с архитектурното наследство на страната.</p><h3>Защо ще я харесате</h3><ul><li>Голям формат 120/120 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>2 цвята в този формат: White ME1, Beige ME2.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 и R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 120/120 см</li><li>Дебелина: 9 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; TC; ASR, противоплъзгаща, ректифицирана, клас R11</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White ME1, Beige ME2</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/moleanos\">страницата на колекцията Moleanos</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9.5mm",
+    "Размер на плочите": "60/120",
+    "Цвят": "White ME1, White Mist, White Horizon, Beige ME2, Beige Mist, Beige Horizon",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Moleanos"
+   },
+   "variants": [
+    {
+     "id": "item-12950",
+     "slug": "margres-moleanos-120-120-9mm",
+     "code": "6965283119737878215",
+     "name": "MARGRES MOLEANOS 120/120 9mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 1200,
+      "lengthMm": 1200,
+      "thicknessMm": [
+       9.5
+      ]
+     },
+     "formatLabel": "120 × 120 см · 9,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-37b19c262055f073cd2610f0-or.webp",
+      "https://m2-bg.com/img/20261211-854fd0c79a1d5a4c9e6f56d1-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12950/margres-moleanos-120-120-9mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-moleanos-120-278-6mm",
+   "slug": "margres-moleanos-120-278-6mm",
+   "name": "Margres Moleanos 120/278 6mm",
+   "brand": "Margres Ceramic",
+   "collection": "Moleanos",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Moleanos 120/278 см</h2><p>Moleanos пресъздава в керамика един от най-известните португалски варовици, дълбоко свързан с архитектурното наследство на страната.</p><h3>Защо ще я харесате</h3><ul><li>Тънка плоча 6 мм от серията Linea: за подове, стени и облицоване на мебели и плотове.</li><li>Голям формат 120/278 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>2 цвята в този формат: White ME1, Beige ME2.</li><li>Колекцията има 8 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, както и за облицоване на мебели, плотове и врати.</p><h3>Технически данни</h3><ul><li>Формат: 120/278 см</li><li>Дебелина: 6 мм</li><li>Повърхности: A, мек блясък (Soft Shiny), ректифицирана</li><li>Материал: ламиниран гранитогрес (тънка плоча), удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White ME1, Beige ME2</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/moleanos\">страницата на колекцията Moleanos</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9mm",
+    "Размер на плочите": "120/120",
+    "Цвят": "White ME1, Beige ME2",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Moleanos"
+   },
+   "variants": [
+    {
+     "id": "item-12951",
+     "slug": "margres-moleanos-120-278-6mm",
+     "code": "6965283119737878216",
+     "name": "MARGRES MOLEANOS 120/278 6mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 1200,
+      "lengthMm": 2780,
+      "thicknessMm": [
+       9
+      ]
+     },
+     "formatLabel": "120 × 278 см · 9 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-b436df877071de778d98032e-or.webp",
+      "https://m2-bg.com/img/20261211-9c1a1ee6783417b8c26c3b4f-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12951/margres-moleanos-120-278-6mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-linea-cosmos-100-100-3-5mm",
+   "slug": "margres-linea-cosmos-100-100-3-5mm",
+   "name": "Margres Linea Cosmos 100/100 3.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Moleanos",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Метален характер в тънка плоча: Margres Linea Cosmos 100/100 см</h2><p>Linea Cosmos е тънък ламиниран гранитогрес в цветовете Corten и Iron. Подходящ е за подове и стени, както и за облицоване на кухненски мебели, плотове, врати и маси.</p><h3>Защо ще я харесате</h3><ul><li>Тънка плоча 3,5 мм от серията Linea: за подове, стени и облицоване на мебели и плотове.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>2 цвята в този формат: Corten LCM1, Iron LCM2.</li><li>Колекцията има 2 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, както и за облицоване на мебели, плотове и врати. Клас против хлъзгане: R10 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 100/100 см</li><li>Дебелина: 3,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10</li><li>Материал: ламиниран гранитогрес (тънка плоча)</li><li>Цветове: Corten LCM1, Iron LCM2</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/linea-cosmos\">страницата на колекцията Linea Cosmos</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "6mm",
+    "Размер на плочите": "120/278",
+    "Цвят": "White ME1, Beige ME2",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Moleanos"
+   },
+   "variants": [
+    {
+     "id": "item-12952",
+     "slug": "margres-linea-cosmos-100-100-3-5mm",
+     "code": "6965283119737878217",
+     "name": "MARGRES LINEA COSMOS 100/100 3.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 1000,
+      "lengthMm": 1000,
+      "thicknessMm": [
+       6
+      ]
+     },
+     "formatLabel": "100 × 100 см · 6 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-e7268308ef2c672ee4a585ff-or.webp",
+      "https://m2-bg.com/img/20261211-8bdfa8a7e7db41857f58a117-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12952/margres-linea-cosmos-100-100-3-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-linea-cosmos-100-300-3-5mm",
+   "slug": "margres-linea-cosmos-100-300-3-5mm",
+   "name": "Margres Linea Cosmos 100/300 3.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Linea Cosmos",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Метален характер в тънка плоча: Margres Linea Cosmos 100/300 см</h2><p>Linea Cosmos е тънък ламиниран гранитогрес в цветовете Corten и Iron. Подходящ е за подове и стени, както и за облицоване на кухненски мебели, плотове, врати и маси.</p><h3>Защо ще я харесате</h3><ul><li>Тънка плоча 3,5 мм от серията Linea: за подове, стени и облицоване на мебели и плотове.</li><li>Голям формат 100/300 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>2 цвята в този формат: Corten LCM1, Iron LCM2.</li><li>Колекцията има 2 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, както и за облицоване на мебели, плотове и врати. Клас против хлъзгане: R10 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 100/300 см</li><li>Дебелина: 3,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10</li><li>Материал: ламиниран гранитогрес (тънка плоча)</li><li>Цветове: Corten LCM1, Iron LCM2</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/linea-cosmos\">страницата на колекцията Linea Cosmos</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "3.5mm",
+    "Размер на плочите": "100/100",
+    "Цвят": "Corten LCM1, Iron LCM2",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Linea Cosmos"
+   },
+   "variants": [
+    {
+     "id": "item-12953",
+     "slug": "margres-linea-cosmos-100-300-3-5mm",
+     "code": "6965283119737878218",
+     "name": "MARGRES LINEA COSMOS 100/300 3.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 1000,
+      "lengthMm": 3000,
+      "thicknessMm": [
+       3.5
+      ]
+     },
+     "formatLabel": "100 × 300 см · 3,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-62e8c7c06fc38e7b46e23ad6-or.webp",
+      "https://m2-bg.com/img/20261211-b9d86dc8c4dba83caaba4f07-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12953/margres-linea-cosmos-100-300-3-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-hybrid-30-60-10mm",
+   "slug": "margres-hybrid-30-60-10mm",
+   "name": "Margres Hybrid 30/60 10mm",
+   "brand": "Margres Ceramic",
+   "collection": "Linea Cosmos",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Hybrid 30/60 см</h2><p>Hybrid е технически гранитогрес, вдъхновен от естествения камък. Технологията Dual Tech дава богата графика и контролирано нанасяне на цветовете и прави колекцията подходяща за големи пространства.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>5 цвята в този формат: White HB1, Beige HB2, Light Grey HB3, Tortora HB4, Black HB5.</li><li>Колекцията има 4 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 и R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 30/60 см</li><li>Дебелина: 10 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; ASR, противоплъзгаща, ректифицирана, клас R11</li><li>Материал: технически гранитогрес с пълна маса</li><li>Цветове: White HB1, Beige HB2, Light Grey HB3, Tortora HB4, Black HB5</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/hybrid\">страницата на колекцията Hybrid</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "3.5mm",
+    "Размер на плочите": "100/300",
+    "Цвят": "Corten LCM1, Iron LCM2",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Linea Cosmos"
+   },
+   "variants": [
+    {
+     "id": "item-12954",
+     "slug": "margres-hybrid-30-60-10mm",
+     "code": "6965283119737878219",
+     "name": "MARGRES HYBRID 30/60 10mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 300,
+      "lengthMm": 600,
+      "thicknessMm": [
+       3.5
+      ]
+     },
+     "formatLabel": "30 × 60 см · 3,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-f7163f4455c2b0a2117dd23b-or.webp",
+      "https://m2-bg.com/img/20261211-f57489615584168b3c565b0e-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12954/margres-hybrid-30-60-10mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-hybrid-60-60-10mm",
+   "slug": "margres-hybrid-60-60-10mm",
+   "name": "Margres Hybrid 60/60 10mm",
+   "brand": "Margres Ceramic",
+   "collection": "Hybrid",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Hybrid 60/60 см</h2><p>Hybrid е технически гранитогрес, вдъхновен от естествения камък. Технологията Dual Tech дава богата графика и контролирано нанасяне на цветовете и прави колекцията подходяща за големи пространства.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>5 цвята в този формат: White HB1, Beige HB2, Light Grey HB3, Tortora HB4, Black HB5.</li><li>Колекцията има 4 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 и R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 60/60 см</li><li>Дебелина: 10 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; ASR, противоплъзгаща, ректифицирана, клас R11</li><li>Материал: технически гранитогрес с пълна маса</li><li>Цветове: White HB1, Beige HB2, Light Grey HB3, Tortora HB4, Black HB5</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/hybrid\">страницата на колекцията Hybrid</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "10mm",
+    "Размер на плочите": "30/60",
+    "Цвят": "White HB1, Beige HB2, Light Grey HB3, Tortora HB4, Black HB5",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Hybrid"
+   },
+   "variants": [
+    {
+     "id": "item-12955",
+     "slug": "margres-hybrid-60-60-10mm",
+     "code": "6965283119737878220",
+     "name": "MARGRES HYBRID 60/60 10mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 600,
+      "lengthMm": 600,
+      "thicknessMm": [
+       10
+      ]
+     },
+     "formatLabel": "60 × 60 см · 10 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-66590139f8239e89497e1476-or.webp",
+      "https://m2-bg.com/img/20261211-fe6569de6766b6ddf88f9da2-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12955/margres-hybrid-60-60-10mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-hybrid-90-90-11mm",
+   "slug": "margres-hybrid-90-90-11mm",
+   "name": "Margres Hybrid 90/90 11mm",
+   "brand": "Margres Ceramic",
+   "collection": "Hybrid",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Hybrid 90/90 см</h2><p>Hybrid е технически гранитогрес, вдъхновен от естествения камък. Технологията Dual Tech дава богата графика и контролирано нанасяне на цветовете и прави колекцията подходяща за големи пространства.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>5 цвята в този формат: White HB1, Beige HB2, Light Grey HB3, Tortora HB4, Black HB5.</li><li>Колекцията има 4 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 и R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 90/90 см</li><li>Дебелина: 11 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; ASR, противоплъзгаща, ректифицирана, клас R11</li><li>Материал: технически гранитогрес с пълна маса</li><li>Цветове: White HB1, Beige HB2, Light Grey HB3, Tortora HB4, Black HB5</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/hybrid\">страницата на колекцията Hybrid</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "10mm",
+    "Размер на плочите": "60/60",
+    "Цвят": "White HB1, Beige HB2, Light Grey HB3, Tortora HB4, Black HB5",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Hybrid"
+   },
+   "variants": [
+    {
+     "id": "item-12956",
+     "slug": "margres-hybrid-90-90-11mm",
+     "code": "6965283119737878221",
+     "name": "MARGRES HYBRID 90/90 11mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 900,
+      "lengthMm": 900,
+      "thicknessMm": [
+       10
+      ]
+     },
+     "formatLabel": "90 × 90 см · 10 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-54cfda4772f9adfbabe5dd3e-or.webp",
+      "https://m2-bg.com/img/20261211-0b0608ec5e390b48b89a818b-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12956/margres-hybrid-90-90-11mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-hybrid-60-120-11mm",
+   "slug": "margres-hybrid-60-120-11mm",
+   "name": "Margres Hybrid 60/120 11mm",
+   "brand": "Margres Ceramic",
+   "collection": "Hybrid",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Hybrid 60/120 см</h2><p>Hybrid е технически гранитогрес, вдъхновен от естествения камък. Технологията Dual Tech дава богата графика и контролирано нанасяне на цветовете и прави колекцията подходяща за големи пространства.</p><h3>Защо ще я харесате</h3><ul><li>Голям формат 60/120 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>5 цвята в този формат: White HB1, Beige HB2, Light Grey HB3, Tortora HB4, Black HB5.</li><li>Колекцията има 4 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 и R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 60/120 см</li><li>Дебелина: 11 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; ASR, противоплъзгаща, ректифицирана, клас R11</li><li>Материал: технически гранитогрес с пълна маса</li><li>Цветове: White HB1, Beige HB2, Light Grey HB3, Tortora HB4, Black HB5</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/hybrid\">страницата на колекцията Hybrid</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "11mm",
+    "Размер на плочите": "90/90",
+    "Цвят": "White HB1, Beige HB2, Light Grey HB3, Tortora HB4, Black HB5",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Hybrid"
+   },
+   "variants": [
+    {
+     "id": "item-12957",
+     "slug": "margres-hybrid-60-120-11mm",
+     "code": "6965283119737878222",
+     "name": "MARGRES HYBRID 60/120 11mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 600,
+      "lengthMm": 1200,
+      "thicknessMm": [
+       11
+      ]
+     },
+     "formatLabel": "60 × 120 см · 11 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-dda0acc63114b9fd92a81ce4-or.webp",
+      "https://m2-bg.com/img/20261211-62906747d12dba94e891d55d-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12957/margres-hybrid-60-120-11mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-fragment-60-60-8-5mm",
+   "slug": "margres-fragment-60-60-8-5mm",
+   "name": "Margres Fragment 60/60 8.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Hybrid",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Гранитогрес с характер: Margres Fragment 60/60 см</h2><p>Fragment е колекция с автентични текстури и структурна естетика: спонтанна и променяща се повърхност в три цвята.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>3 цвята в този формат: White FR1, Grey FR5, Terracotta FR3.</li><li>Колекцията има 3 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R9 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 60/60 см</li><li>Дебелина: 8,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R9</li><li>Материал: гранитогрес с пълна маса</li><li>Цветове: White FR1, Grey FR5, Terracotta FR3</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/fragment\">страницата на колекцията Fragment</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "11mm",
+    "Размер на плочите": "60/120",
+    "Цвят": "White HB1, Beige HB2, Light Grey HB3, Tortora HB4, Black HB5",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Hybrid"
+   },
+   "variants": [
+    {
+     "id": "item-12958",
+     "slug": "margres-fragment-60-60-8-5mm",
+     "code": "6965283119737878223",
+     "name": "MARGRES FRAGMENT 60/60 8.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 600,
+      "lengthMm": 600,
+      "thicknessMm": [
+       11
+      ]
+     },
+     "formatLabel": "60 × 60 см · 11 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-48494f4ec1031a18db633520-or.webp",
+      "https://m2-bg.com/img/20261211-8b999b61d993d371c6cc0550-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12958/margres-fragment-60-60-8-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-fragment-90-90-9-5mm",
+   "slug": "margres-fragment-90-90-9-5mm",
+   "name": "Margres Fragment 90/90 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Fragment",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Гранитогрес с характер: Margres Fragment 90/90 см</h2><p>Fragment е колекция с автентични текстури и структурна естетика: спонтанна и променяща се повърхност в три цвята.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>3 цвята в този формат: White FR1, Grey FR5, Terracotta FR3.</li><li>Колекцията има 3 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R9 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 90/90 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R9</li><li>Материал: гранитогрес с пълна маса</li><li>Цветове: White FR1, Grey FR5, Terracotta FR3</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/fragment\">страницата на колекцията Fragment</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "8.5mm",
+    "Размер на плочите": "60/60",
+    "Цвят": "White FR1, Grey FR5, Terracotta FR3",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Fragment"
+   },
+   "variants": [
+    {
+     "id": "item-12959",
+     "slug": "margres-fragment-90-90-9-5mm",
+     "code": "6965283119737878224",
+     "name": "MARGRES FRAGMENT 90/90 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 900,
+      "lengthMm": 900,
+      "thicknessMm": [
+       8.5
+      ]
+     },
+     "formatLabel": "90 × 90 см · 8,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-2b6d9d24d870dd157dcb1ba5-or.webp",
+      "https://m2-bg.com/img/20261211-d42e4fceb0d3b06d54b0a655-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12959/margres-fragment-90-90-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-fragment-60-120-9-5mm",
+   "slug": "margres-fragment-60-120-9-5mm",
+   "name": "Margres Fragment 60/120 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Fragment",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Гранитогрес с характер: Margres Fragment 60/120 см</h2><p>Fragment е колекция с автентични текстури и структурна естетика: спонтанна и променяща се повърхност в три цвята.</p><h3>Защо ще я харесате</h3><ul><li>Голям формат 60/120 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>3 цвята в този формат: White FR1, Grey FR5, Terracotta FR3.</li><li>Колекцията има 3 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R9 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 60/120 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R9</li><li>Материал: гранитогрес с пълна маса</li><li>Цветове: White FR1, Grey FR5, Terracotta FR3</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/fragment\">страницата на колекцията Fragment</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9.5mm",
+    "Размер на плочите": "90/90",
+    "Цвят": "White FR1, Grey FR5, Terracotta FR3",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Fragment"
+   },
+   "variants": [
+    {
+     "id": "item-12960",
+     "slug": "margres-fragment-60-120-9-5mm",
+     "code": "6965283119737878225",
+     "name": "MARGRES FRAGMENT 60/120 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 600,
+      "lengthMm": 1200,
+      "thicknessMm": [
+       9.5
+      ]
+     },
+     "formatLabel": "60 × 120 см · 9,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-585584700509cfa211529908-or.webp",
+      "https://m2-bg.com/img/20261211-6c2ba33f089cac6e9788bbfe-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12960/margres-fragment-60-120-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-evoke-30-60-8-5mm",
+   "slug": "margres-evoke-30-60-8-5mm",
+   "name": "Margres Evoke 30/60 8.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Fragment",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Градският характер на бетона: Margres Evoke 30/60 см</h2><p>Evoke е вдъхновена от градските лофтове и пресъздава нюансите на цимента за минималистични съвременни пространства със силно визуално въздействие.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>4 цвята в този формат: White EV1, Beige EV2, Light Grey EV3, Grey EV4.</li><li>Колекцията има 4 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 30/60 см</li><li>Дебелина: 8,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10</li><li>Материал: удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White EV1, Beige EV2, Light Grey EV3, Grey EV4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/evoke\">страницата на колекцията Evoke</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9.5mm",
+    "Размер на плочите": "60/120",
+    "Цвят": "White FR1, Grey FR5, Terracotta FR3",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Fragment"
+   },
+   "variants": [
+    {
+     "id": "item-12961",
+     "slug": "margres-evoke-30-60-8-5mm",
+     "code": "6965283119737878226",
+     "name": "MARGRES EVOKE 30/60 8.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 300,
+      "lengthMm": 600,
+      "thicknessMm": [
+       9.5
+      ]
+     },
+     "formatLabel": "30 × 60 см · 9,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-3e8a9e843294aab28f7d6187-or.webp",
+      "https://m2-bg.com/img/20261211-662a09a98b2e9e477176f0c1-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12961/margres-evoke-30-60-8-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-evoke-60-60-8-5mm",
+   "slug": "margres-evoke-60-60-8-5mm",
+   "name": "Margres Evoke 60/60 8.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Evoke",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Градският характер на бетона: Margres Evoke 60/60 см</h2><p>Evoke е вдъхновена от градските лофтове и пресъздава нюансите на цимента за минималистични съвременни пространства със силно визуално въздействие.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>4 цвята в този формат: White EV1, Beige EV2, Light Grey EV3, Grey EV4.</li><li>Колекцията има 4 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 и R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 60/60 см</li><li>Дебелина: 8,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; TC; ASR, противоплъзгаща, ректифицирана, клас R11</li><li>Материал: удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White EV1, Beige EV2, Light Grey EV3, Grey EV4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/evoke\">страницата на колекцията Evoke</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "8.5mm",
+    "Размер на плочите": "30/60",
+    "Цвят": "White EV1, Beige EV2, Light Grey EV3, Grey EV4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Evoke"
+   },
+   "variants": [
+    {
+     "id": "item-12962",
+     "slug": "margres-evoke-60-60-8-5mm",
+     "code": "6965283119737878227",
+     "name": "MARGRES EVOKE 60/60 8.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 600,
+      "lengthMm": 600,
+      "thicknessMm": [
+       8.5
+      ]
+     },
+     "formatLabel": "60 × 60 см · 8,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-e7d796ce6e6a14e9424ff69d-or.webp",
+      "https://m2-bg.com/img/20261211-539f7d6f3ff06e66bfcac5cd-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12962/margres-evoke-60-60-8-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-evoke-90-90-20mm",
+   "slug": "margres-evoke-90-90-20mm",
+   "name": "Margres Evoke 90/90 20mm",
+   "brand": "Margres Ceramic",
+   "collection": "Evoke",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Градският характер на бетона: Margres Evoke 90/90 см</h2><p>Evoke е вдъхновена от градските лофтове и пресъздава нюансите на цимента за минималистични съвременни пространства със силно визуално въздействие.</p><h3>Защо ще я харесате</h3><ul><li>Дебелина 20 мм: плоча за тераси, градини и зони около басейн.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>3 цвята в този формат: White EV1, Light Grey EV3, Grey EV4.</li><li>Колекцията има 4 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, включително навън: тераси, алеи и около басейн. Клас против хлъзгане: R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 90/90 см</li><li>Дебелина: 20 мм</li><li>Повърхности: E ASR, удебелена противоплъзгаща, ректифицирана, клас R11</li><li>Материал: удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White EV1, Light Grey EV3, Grey EV4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/evoke\">страницата на колекцията Evoke</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "8.5mm",
+    "Размер на плочите": "60/60",
+    "Цвят": "White EV1, Beige EV2, Light Grey EV3, Grey EV4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Evoke"
+   },
+   "variants": [
+    {
+     "id": "item-12963",
+     "slug": "margres-evoke-90-90-20mm",
+     "code": "6965283119737878228",
+     "name": "MARGRES EVOKE 90/90 20mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 900,
+      "lengthMm": 900,
+      "thicknessMm": [
+       8.5
+      ]
+     },
+     "formatLabel": "90 × 90 см · 8,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-ece04ebd463f47c732b338d5-or.webp",
+      "https://m2-bg.com/img/20261211-dd09fbd7bea23c67a24f223f-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12963/margres-evoke-90-90-20mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-evoke-90-90-9-5mm",
+   "slug": "margres-evoke-90-90-9-5mm",
+   "name": "Margres Evoke 90/90 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Evoke",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Градският характер на бетона: Margres Evoke 90/90 см</h2><p>Evoke е вдъхновена от градските лофтове и пресъздава нюансите на цимента за минималистични съвременни пространства със силно визуално въздействие.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>4 цвята в този формат: White EV1, Beige EV2, Light Grey EV3, Grey EV4.</li><li>Колекцията има 4 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 90/90 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; TC</li><li>Материал: удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White EV1, Beige EV2, Light Grey EV3, Grey EV4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/evoke\">страницата на колекцията Evoke</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "20mm",
+    "Размер на плочите": "90/90",
+    "Цвят": "White EV1, Light Grey EV3, Grey EV4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Evoke"
+   },
+   "variants": [
+    {
+     "id": "item-12964",
+     "slug": "margres-evoke-90-90-9-5mm",
+     "code": "6965283119737878229",
+     "name": "MARGRES EVOKE 90/90 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 900,
+      "lengthMm": 900,
+      "thicknessMm": [
+       20
+      ]
+     },
+     "formatLabel": "90 × 90 см · 20 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-fef8ee8afb6d94b429bd139f-or.webp",
+      "https://m2-bg.com/img/20261211-bd9edb8742ac8e720c99e97a-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12964/margres-evoke-90-90-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-evoke-60-120-20mm",
+   "slug": "margres-evoke-60-120-20mm",
+   "name": "Margres Evoke 60/120 20mm",
+   "brand": "Margres Ceramic",
+   "collection": "Evoke",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Градският характер на бетона: Margres Evoke 60/120 см</h2><p>Evoke е вдъхновена от градските лофтове и пресъздава нюансите на цимента за минималистични съвременни пространства със силно визуално въздействие.</p><h3>Защо ще я харесате</h3><ul><li>Дебелина 20 мм: плоча за тераси, градини и зони около басейн.</li><li>Голям формат 60/120 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>3 цвята в този формат: White EV1, Light Grey EV3, Grey EV4.</li><li>Колекцията има 4 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, включително навън: тераси, алеи и около басейн. Клас против хлъзгане: R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 60/120 см</li><li>Дебелина: 20 мм</li><li>Повърхности: E ASR, удебелена противоплъзгаща, ректифицирана, клас R11</li><li>Материал: удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White EV1, Light Grey EV3, Grey EV4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/evoke\">страницата на колекцията Evoke</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9.5mm",
+    "Размер на плочите": "90/90",
+    "Цвят": "White EV1, Beige EV2, Light Grey EV3, Grey EV4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Evoke"
+   },
+   "variants": [
+    {
+     "id": "item-12965",
+     "slug": "margres-evoke-60-120-20mm",
+     "code": "6965283119737878230",
+     "name": "MARGRES EVOKE 60/120 20mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 600,
+      "lengthMm": 1200,
+      "thicknessMm": [
+       9.5
+      ]
+     },
+     "formatLabel": "60 × 120 см · 9,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-3d96614a03523493c4750f83-or.webp",
+      "https://m2-bg.com/img/20261211-069f9b5329c2deaa374b9594-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12965/margres-evoke-60-120-20mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-evoke-60-120-9-5mm",
+   "slug": "margres-evoke-60-120-9-5mm",
+   "name": "Margres Evoke 60/120 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Evoke",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Градският характер на бетона: Margres Evoke 60/120 см</h2><p>Evoke е вдъхновена от градските лофтове и пресъздава нюансите на цимента за минималистични съвременни пространства със силно визуално въздействие.</p><h3>Защо ще я харесате</h3><ul><li>Голям формат 60/120 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>4 цвята в този формат: White EV1, Beige EV2, Light Grey EV3, Grey EV4.</li><li>Колекцията има 4 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 60/120 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; TC</li><li>Материал: удебелен гранитогрес, гранитогрес с пълна маса</li><li>Цветове: White EV1, Beige EV2, Light Grey EV3, Grey EV4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/evoke\">страницата на колекцията Evoke</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "20mm",
+    "Размер на плочите": "60/120",
+    "Цвят": "White EV1, Light Grey EV3, Grey EV4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Evoke"
+   },
+   "variants": [
+    {
+     "id": "item-12966",
+     "slug": "margres-evoke-60-120-9-5mm",
+     "code": "6965283119737878231",
+     "name": "MARGRES EVOKE 60/120 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 600,
+      "lengthMm": 1200,
+      "thicknessMm": [
+       20
+      ]
+     },
+     "formatLabel": "60 × 120 см · 20 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-ae7cdacef0320eb53f35e947-or.webp",
+      "https://m2-bg.com/img/20261211-3183a4fda50163252cd4fc72-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12966/margres-evoke-60-120-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-endless-89-89-9-5mm",
+   "slug": "margres-endless-89-89-9-5mm",
+   "name": "Margres Endless 89/89 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Evoke",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Визията на мрамора в гранитогрес: Margres Endless 89/89 см</h2><p>Endless събира пет мрамора: белите Calacatta Gold и Breccia Capraia, класическия Travertino Navona, луксозния Port Black с кафяви и бели тонове и екзотичния зеленикав Amazonite от Бразилия.</p><h3>Защо ще я харесате</h3><ul><li>5 цвята в този формат: Calacatta Gold ED1, Breccia Capraia ED2, Travertino ED3, Port Black ED4, Amazonite ED5.</li><li>Колекцията има 6 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена.</p><h3>Технически данни</h3><ul><li>Формат: 89/89 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: P, полирана</li><li>Материал: гранитогрес с дигитален печат</li><li>Цветове: Calacatta Gold ED1, Breccia Capraia ED2, Travertino ED3, Port Black ED4, Amazonite ED5</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/endless\">страницата на колекцията Endless</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9.5mm",
+    "Размер на плочите": "60/120",
+    "Цвят": "White EV1, Beige EV2, Light Grey EV3, Grey EV4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Evoke"
+   },
+   "variants": [
+    {
+     "id": "item-12967",
+     "slug": "margres-endless-89-89-9-5mm",
+     "code": "6965283119737878232",
+     "name": "MARGRES ENDLESS 89/89 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 890,
+      "lengthMm": 890,
+      "thicknessMm": [
+       9.5
+      ]
+     },
+     "formatLabel": "89 × 89 см · 9,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-ad6c33b8383ac9043a218efd-or.webp",
+      "https://m2-bg.com/img/20261211-8010f6d76c2feb2f5f7e750b-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12967/margres-endless-89-89-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-endless-90-90-9-5mm",
+   "slug": "margres-endless-90-90-9-5mm",
+   "name": "Margres Endless 90/90 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Endless",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Визията на мрамора в гранитогрес: Margres Endless 90/90 см</h2><p>Endless събира пет мрамора: белите Calacatta Gold и Breccia Capraia, класическия Travertino Navona, луксозния Port Black с кафяви и бели тонове и екзотичния зеленикав Amazonite от Бразилия.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>3 цвята в този формат: Calacatta Gold ED1, Breccia Capraia ED2, Travertino ED3.</li><li>Колекцията има 6 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 90/90 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: SM; ASR, противоплъзгаща, ректифицирана, клас R10</li><li>Материал: гранитогрес с дигитален печат</li><li>Цветове: Calacatta Gold ED1, Breccia Capraia ED2, Travertino ED3</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/endless\">страницата на колекцията Endless</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9.5mm",
+    "Размер на плочите": "89/89",
+    "Цвят": "Calacatta Gold ED1, Breccia Capraia ED2, Travertino ED3, Port Black ED4, Amazonite ED5",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Endless"
+   },
+   "variants": [
+    {
+     "id": "item-12968",
+     "slug": "margres-endless-90-90-9-5mm",
+     "code": "6965283119737878233",
+     "name": "MARGRES ENDLESS 90/90 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 900,
+      "lengthMm": 900,
+      "thicknessMm": [
+       9.5
+      ]
+     },
+     "formatLabel": "90 × 90 см · 9,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-8ddc591dd7d944e9379eb4fe-or.webp",
+      "https://m2-bg.com/img/20261211-c786af188251650e3b1121fa-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12968/margres-endless-90-90-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-endless-100-100-5-5mm",
+   "slug": "margres-endless-100-100-5-5mm",
+   "name": "Margres Endless 100/100 5.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Endless",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Визията на мрамора в гранитогрес: Margres Endless 100/100 см</h2><p>Endless събира пет мрамора: белите Calacatta Gold и Breccia Capraia, класическия Travertino Navona, луксозния Port Black с кафяви и бели тонове и екзотичния зеленикав Amazonite от Бразилия.</p><h3>Защо ще я харесате</h3><ul><li>Тънка плоча 5,5 мм от серията Linea: за подове, стени и облицоване на мебели и плотове.</li><li>5 цвята в този формат: Calacatta Gold ED1, Breccia Capraia ED2, Travertino ED3, Port Black ED4, Amazonite ED5.</li><li>Колекцията има 6 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, както и за облицоване на мебели, плотове и врати.</p><h3>Технически данни</h3><ul><li>Формат: 100/100 см</li><li>Дебелина: 5,5 мм</li><li>Повърхности: SM; P, полирана</li><li>Материал: гранитогрес с дигитален печат</li><li>Цветове: Calacatta Gold ED1, Breccia Capraia ED2, Travertino ED3, Port Black ED4, Amazonite ED5</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/endless\">страницата на колекцията Endless</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9.5mm",
+    "Размер на плочите": "90/90",
+    "Цвят": "Calacatta Gold ED1, Breccia Capraia ED2, Travertino ED3",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Endless"
+   },
+   "variants": [
+    {
+     "id": "item-12969",
+     "slug": "margres-endless-100-100-5-5mm",
+     "code": "6965283119737878234",
+     "name": "MARGRES ENDLESS 100/100 5.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 1000,
+      "lengthMm": 1000,
+      "thicknessMm": [
+       9.5
+      ]
+     },
+     "formatLabel": "100 × 100 см · 9,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-d1b1f7121d8af9fd99f1b45d-or.webp",
+      "https://m2-bg.com/img/20261211-991b4bb0162b5c0b62e820e2-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12969/margres-endless-100-100-5-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-endless-100-250-5-5mm",
+   "slug": "margres-endless-100-250-5-5mm",
+   "name": "Margres Endless 100/250 5.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Endless",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Визията на мрамора в гранитогрес: Margres Endless 100/250 см</h2><p>Endless събира пет мрамора: белите Calacatta Gold и Breccia Capraia, класическия Travertino Navona, луксозния Port Black с кафяви и бели тонове и екзотичния зеленикав Amazonite от Бразилия.</p><h3>Защо ще я харесате</h3><ul><li>Тънка плоча 5,5 мм от серията Linea: за подове, стени и облицоване на мебели и плотове.</li><li>Голям формат 100/250 см: по-малко фуги и по-спокойна повърхност.</li><li>5 цвята в този формат: Calacatta Gold ED1, Breccia Capraia ED2, Travertino ED3, Port Black ED4, Amazonite ED5.</li><li>Колекцията има 6 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, както и за облицоване на мебели, плотове и врати.</p><h3>Технически данни</h3><ul><li>Формат: 100/250 см</li><li>Дебелина: 5,5 мм</li><li>Повърхности: SM; P, полирана</li><li>Материал: гранитогрес с дигитален печат</li><li>Цветове: Calacatta Gold ED1, Breccia Capraia ED2, Travertino ED3, Port Black ED4, Amazonite ED5</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/endless\">страницата на колекцията Endless</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "5.5mm",
+    "Размер на плочите": "100/100",
+    "Цвят": "Calacatta Gold ED1, Breccia Capraia ED2, Travertino ED3, Port Black ED4, Amazonite ED5",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Endless"
+   },
+   "variants": [
+    {
+     "id": "item-12970",
+     "slug": "margres-endless-100-250-5-5mm",
+     "code": "6965283119737878235",
+     "name": "MARGRES ENDLESS 100/250 5.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 1000,
+      "lengthMm": 2500,
+      "thicknessMm": [
+       5.5
+      ]
+     },
+     "formatLabel": "100 × 250 см · 5,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-e04358338aedd945dc5f2b83-or.webp",
+      "https://m2-bg.com/img/20261211-46232627e6f1a3f1fcbc9130-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12970/margres-endless-100-250-5-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-endless-100-300-5-5mm",
+   "slug": "margres-endless-100-300-5-5mm",
+   "name": "Margres Endless 100/300 5.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Endless",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Визията на мрамора в гранитогрес: Margres Endless 100/300 см</h2><p>Endless събира пет мрамора: белите Calacatta Gold и Breccia Capraia, класическия Travertino Navona, луксозния Port Black с кафяви и бели тонове и екзотичния зеленикав Amazonite от Бразилия.</p><h3>Защо ще я харесате</h3><ul><li>Тънка плоча 5,5 мм от серията Linea: за подове, стени и облицоване на мебели и плотове.</li><li>Голям формат 100/300 см: по-малко фуги и по-спокойна повърхност.</li><li>5 цвята в този формат: Calacatta Gold ED1, Breccia Capraia ED2, Travertino ED3, Port Black ED4, Amazonite ED5.</li><li>Колекцията има 6 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, както и за облицоване на мебели, плотове и врати.</p><h3>Технически данни</h3><ul><li>Формат: 100/300 см</li><li>Дебелина: 5,5 мм</li><li>Повърхности: SM; P, полирана</li><li>Материал: гранитогрес с дигитален печат</li><li>Цветове: Calacatta Gold ED1, Breccia Capraia ED2, Travertino ED3, Port Black ED4, Amazonite ED5</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/endless\">страницата на колекцията Endless</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "5.5mm",
+    "Размер на плочите": "100/250",
+    "Цвят": "Calacatta Gold ED1, Breccia Capraia ED2, Travertino ED3, Port Black ED4, Amazonite ED5",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Endless"
+   },
+   "variants": [
+    {
+     "id": "item-12971",
+     "slug": "margres-endless-100-300-5-5mm",
+     "code": "6965283119737878236",
+     "name": "MARGRES ENDLESS 100/300 5.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 1000,
+      "lengthMm": 3000,
+      "thicknessMm": [
+       5.5
+      ]
+     },
+     "formatLabel": "100 × 300 см · 5,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-525c76c3e30c310cd4401b84-or.webp",
+      "https://m2-bg.com/img/20261211-3b6d2f05db8f0f026b03f204-or.webp",
+      "https://m2-bg.com/img/20261211-1f5ba2115365ff8825aac85c-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12971/margres-endless-100-300-5-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-endless-60-120-9-5mm",
+   "slug": "margres-endless-60-120-9-5mm",
+   "name": "Margres Endless 60/120 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Endless",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Визията на мрамора в гранитогрес: Margres Endless 60/120 см</h2><p>Endless събира пет мрамора: белите Calacatta Gold и Breccia Capraia, класическия Travertino Navona, луксозния Port Black с кафяви и бели тонове и екзотичния зеленикав Amazonite от Бразилия.</p><h3>Защо ще я харесате</h3><ul><li>Голям формат 60/120 см: по-малко фуги и по-спокойна повърхност.</li><li>5 цвята в този формат: Calacatta Gold ED1, Breccia Capraia ED2, Travertino ED3, Port Black ED4, Amazonite ED5.</li><li>Колекцията има 6 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена.</p><h3>Технически данни</h3><ul><li>Формат: 60/120 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: SM; P, полирана</li><li>Материал: гранитогрес с дигитален печат</li><li>Цветове: Calacatta Gold ED1, Breccia Capraia ED2, Travertino ED3, Port Black ED4, Amazonite ED5</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/endless\">страницата на колекцията Endless</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "5.5mm",
+    "Размер на плочите": "100/300",
+    "Цвят": "Calacatta Gold ED1, Breccia Capraia ED2, Travertino ED3, Port Black ED4, Amazonite ED5",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Endless"
+   },
+   "variants": [
+    {
+     "id": "item-12972",
+     "slug": "margres-endless-60-120-9-5mm",
+     "code": "6965283119737878237",
+     "name": "MARGRES ENDLESS 60/120 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 600,
+      "lengthMm": 1200,
+      "thicknessMm": [
+       5.5
+      ]
+     },
+     "formatLabel": "60 × 120 см · 5,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-ba264f4e68e3c4e5cc356d21-or.webp",
+      "https://m2-bg.com/img/20261211-bbc2b85e29cbc78f61980321-or.webp",
+      "https://m2-bg.com/img/20261211-f5aab2c6af3f81aae2215eb4-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12972/margres-endless-60-120-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-deck-plus-20-120-20mm",
+   "slug": "margres-deck-plus-20-120-20mm",
+   "name": "Margres Deck Plus 20/120 20mm",
+   "brand": "Margres Ceramic",
+   "collection": "Endless",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Топлината на дървото в гранитогрес: Margres Deck Plus 20/120 см</h2><p>Deck Plus е колекция, създадена за външни пространства: текстурата и красотата на дървото с дълготрайността на керамиката. Подходяща е за басейни, тераси и балкони заради високия клас против хлъзгане.</p><h3>Защо ще я харесате</h3><ul><li>Дебелина 20 мм: плоча за тераси, градини и зони около басейн.</li><li>Голям формат 20/120 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>2 цвята в този формат: Light Brown DP2, Wenge DP3.</li></ul><h3>Къде да я използвате</h3><p>За под, включително навън: тераси, алеи и около басейн. Клас против хлъзгане: R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 20/120 см</li><li>Дебелина: 20 мм</li><li>Повърхности: E ASR, удебелена противоплъзгаща, ректифицирана, клас R11</li><li>Материал: удебелен гранитогрес, гранитогрес с дигитален печат</li><li>Цветове: Light Brown DP2, Wenge DP3</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/deck-plus\">страницата на колекцията Deck Plus</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9.5mm",
+    "Размер на плочите": "60/120",
+    "Цвят": "Calacatta Gold ED1, Breccia Capraia ED2, Travertino ED3, Port Black ED4, Amazonite ED5",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Endless"
+   },
+   "variants": [
+    {
+     "id": "item-12973",
+     "slug": "margres-deck-plus-20-120-20mm",
+     "code": "6965283119737878238",
+     "name": "MARGRES DECK PLUS 20/120 20mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 200,
+      "lengthMm": 1200,
+      "thicknessMm": [
+       9.5
+      ]
+     },
+     "formatLabel": "20 × 120 см · 9,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-2467724aed21b0c67fcd9e5d-or.webp",
+      "https://m2-bg.com/img/20261211-62425d1d7369dab101cd96be-or.webp",
+      "https://m2-bg.com/img/20261211-56c8fd8330751fa6606dfaee-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12973/margres-deck-plus-20-120-20mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-deck-plus-20-120-9-5mm",
+   "slug": "margres-deck-plus-20-120-9-5mm",
+   "name": "Margres Deck Plus 20/120 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Deck Plus",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Топлината на дървото в гранитогрес: Margres Deck Plus 20/120 см</h2><p>Deck Plus е колекция, създадена за външни пространства: текстурата и красотата на дървото с дълготрайността на керамиката. Подходяща е за басейни, тераси и балкони заради високия клас против хлъзгане.</p><h3>Защо ще я харесате</h3><ul><li>Голям формат 20/120 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>3 цвята в този формат: Light Grey DP1, Light Brown DP2, Wenge DP3.</li></ul><h3>Къде да я използвате</h3><p>За под. Клас против хлъзгане: R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 20/120 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: ASR, противоплъзгаща, ректифицирана, клас R11</li><li>Материал: удебелен гранитогрес, гранитогрес с дигитален печат</li><li>Цветове: Light Grey DP1, Light Brown DP2, Wenge DP3</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/deck-plus\">страницата на колекцията Deck Plus</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "20mm",
+    "Размер на плочите": "20/120",
+    "Цвят": "Light Brown DP2, Wenge DP3",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Deck Plus"
+   },
+   "variants": [
+    {
+     "id": "item-12974",
+     "slug": "margres-deck-plus-20-120-9-5mm",
+     "code": "6965283119737878239",
+     "name": "MARGRES DECK PLUS 20/120 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 200,
+      "lengthMm": 1200,
+      "thicknessMm": [
+       20
+      ]
+     },
+     "formatLabel": "20 × 120 см · 20 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-5302cbfee5403c1329a17ba8-or.webp",
+      "https://m2-bg.com/img/20261211-ea116486e11fd96d7cbf506f-or.webp",
+      "https://m2-bg.com/img/20261211-9747bdb22eec2305fb84a705-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12974/margres-deck-plus-20-120-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-concept-30-60-8-5mm",
+   "slug": "margres-concept-30-60-8-5mm",
+   "name": "Margres Concept 30/60 8.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Deck Plus",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Concept 30/60 см</h2><p>Concept изследва мекотата и елегантността на варовика. Произведена е от оцветен в масата гранитогрес, с ефект на слюда, какъвто има и в оригиналния камък.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>4 цвята в този формат: White CT1, Beige CT2, Light Grey CT3, Grey CT4.</li><li>Колекцията има 5 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 30/60 см</li><li>Дебелина: 8,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; A, мек блясък (Soft Shiny), ректифицирана</li><li>Материал: гранитогрес с пълна маса</li><li>Цветове: White CT1, Beige CT2, Light Grey CT3, Grey CT4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/concept\">страницата на колекцията Concept</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9.5mm",
+    "Размер на плочите": "20/120",
+    "Цвят": "Light Grey DP1, Light Brown DP2, Wenge DP3",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Deck Plus"
+   },
+   "variants": [
+    {
+     "id": "item-12975",
+     "slug": "margres-concept-30-60-8-5mm",
+     "code": "6965283119737878240",
+     "name": "MARGRES CONCEPT 30/60 8.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 300,
+      "lengthMm": 600,
+      "thicknessMm": [
+       9.5
+      ]
+     },
+     "formatLabel": "30 × 60 см · 9,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-b91eb7e7574d07e9fbe14a09-or.webp",
+      "https://m2-bg.com/img/20261211-bb0ce763ca3ffbf8000d6b5e-or.webp",
+      "https://m2-bg.com/img/20261211-b7cc36a5ca5521e630079296-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12975/margres-concept-30-60-8-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-concept-60-60-8-5mm",
+   "slug": "margres-concept-60-60-8-5mm",
+   "name": "Margres Concept 60/60 8.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Concept",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Concept 60/60 см</h2><p>Concept изследва мекотата и елегантността на варовика. Произведена е от оцветен в масата гранитогрес, с ефект на слюда, какъвто има и в оригиналния камък.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>4 цвята в този формат: White CT1, Beige CT2, Light Grey CT3, Grey CT4.</li><li>Колекцията има 5 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 и R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 60/60 см</li><li>Дебелина: 8,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; A, мек блясък (Soft Shiny), ректифицирана; ASR, противоплъзгаща, ректифицирана, клас R11</li><li>Материал: гранитогрес с пълна маса</li><li>Цветове: White CT1, Beige CT2, Light Grey CT3, Grey CT4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/concept\">страницата на колекцията Concept</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "8.5mm",
+    "Размер на плочите": "30/60",
+    "Цвят": "White CT1, Beige CT2, Light Grey CT3, Grey CT4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Concept"
+   },
+   "variants": [
+    {
+     "id": "item-12976",
+     "slug": "margres-concept-60-60-8-5mm",
+     "code": "6965283119737878241",
+     "name": "MARGRES CONCEPT 60/60 8.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 600,
+      "lengthMm": 600,
+      "thicknessMm": [
+       8.5
+      ]
+     },
+     "formatLabel": "60 × 60 см · 8,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-7b249e8e069192453c78208f-or.webp",
+      "https://m2-bg.com/img/20261211-a01ef04fd9af19b65e1d7e9e-or.webp",
+      "https://m2-bg.com/img/20261211-341aac545f96f3775168fdf6-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12976/margres-concept-60-60-8-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-concept-90-90-9-5mm",
+   "slug": "margres-concept-90-90-9-5mm",
+   "name": "Margres Concept 90/90 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Concept",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Concept 90/90 см</h2><p>Concept изследва мекотата и елегантността на варовика. Произведена е от оцветен в масата гранитогрес, с ефект на слюда, какъвто има и в оригиналния камък.</p><h3>Защо ще я харесате</h3><ul><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>4 цвята в този формат: White CT1, Beige CT2, Light Grey CT3, Grey CT4.</li><li>Колекцията има 5 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 90/90 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; A, мек блясък (Soft Shiny), ректифицирана</li><li>Материал: гранитогрес с пълна маса</li><li>Цветове: White CT1, Beige CT2, Light Grey CT3, Grey CT4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/concept\">страницата на колекцията Concept</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "8.5mm",
+    "Размер на плочите": "60/60",
+    "Цвят": "White CT1, Beige CT2, Light Grey CT3, Grey CT4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Concept"
+   },
+   "variants": [
+    {
+     "id": "item-12977",
+     "slug": "margres-concept-90-90-9-5mm",
+     "code": "6965283119737878242",
+     "name": "MARGRES CONCEPT 90/90 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 900,
+      "lengthMm": 900,
+      "thicknessMm": [
+       8.5
+      ]
+     },
+     "formatLabel": "90 × 90 см · 8,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-af038869666f2820dd83e609-or.webp",
+      "https://m2-bg.com/img/20261211-db80a84ecdbd2a79d5e81d8a-or.webp",
+      "https://m2-bg.com/img/20261211-18b917a84c1cc876413ebb6a-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12977/margres-concept-90-90-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-concept-60-120-9-5mm",
+   "slug": "margres-concept-60-120-9-5mm",
+   "name": "Margres Concept 60/120 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Concept",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Concept 60/120 см</h2><p>Concept изследва мекотата и елегантността на варовика. Произведена е от оцветен в масата гранитогрес, с ефект на слюда, какъвто има и в оригиналния камък.</p><h3>Защо ще я харесате</h3><ul><li>Голям формат 60/120 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>4 цвята в този формат: White CT1, Beige CT2, Light Grey CT3, Grey CT4.</li><li>Колекцията има 5 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 60/120 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; A, мек блясък (Soft Shiny), ректифицирана</li><li>Материал: гранитогрес с пълна маса</li><li>Цветове: White CT1, Beige CT2, Light Grey CT3, Grey CT4</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/concept\">страницата на колекцията Concept</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9.5mm",
+    "Размер на плочите": "90/90",
+    "Цвят": "White CT1, Beige CT2, Light Grey CT3, Grey CT4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Concept"
+   },
+   "variants": [
+    {
+     "id": "item-12978",
+     "slug": "margres-concept-60-120-9-5mm",
+     "code": "6965283119737878243",
+     "name": "MARGRES CONCEPT 60/120 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 600,
+      "lengthMm": 1200,
+      "thicknessMm": [
+       9.5
+      ]
+     },
+     "formatLabel": "60 × 120 см · 9,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-67b572a723e225cb87daf5b1-or.webp",
+      "https://m2-bg.com/img/20261211-2d50f022ec05630bd668582b-or.webp",
+      "https://m2-bg.com/img/20261211-cc807697730328d3421b4dee-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12978/margres-concept-60-120-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-concept-120-120-9mm",
+   "slug": "margres-concept-120-120-9mm",
+   "name": "Margres Concept 120/120 9mm",
+   "brand": "Margres Ceramic",
+   "collection": "Concept",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Естествен камък, пресъздаден в гранитогрес: Margres Concept 120/120 см</h2><p>Concept изследва мекотата и елегантността на варовика. Произведена е от оцветен в масата гранитогрес, с ефект на слюда, какъвто има и в оригиналния камък.</p><h3>Защо ще я харесате</h3><ul><li>Голям формат 120/120 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Гранитогрес с пълна маса: цветът е в цялата дебелина на плочата.</li><li>2 цвята в този формат: White CT1, Light Grey CT3.</li><li>Колекцията има 5 формата, които се комбинират помежду си.</li></ul><h3>Къде да я използвате</h3><p>За под и стена.</p><h3>Технически данни</h3><ul><li>Формат: 120/120 см</li><li>Дебелина: 9 мм</li><li>Повърхности: NR, натурална, ректифицирана</li><li>Материал: гранитогрес с пълна маса</li><li>Цветове: White CT1, Light Grey CT3</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/concept\">страницата на колекцията Concept</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "9.5mm",
+    "Размер на плочите": "60/120",
+    "Цвят": "White CT1, Beige CT2, Light Grey CT3, Grey CT4",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Concept"
+   },
+   "variants": [
+    {
+     "id": "item-12979",
+     "slug": "margres-concept-120-120-9mm",
+     "code": "6965283119737878244",
+     "name": "MARGRES CONCEPT 120/120 9mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 1200,
+      "lengthMm": 1200,
+      "thicknessMm": [
+       9.5
+      ]
+     },
+     "formatLabel": "120 × 120 см · 9,5 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-f2a9da7d0a3ad5233bd661b7-or.webp",
+      "https://m2-bg.com/img/20261211-fb9721153c5ac4e3167bff9c-or.webp",
+      "https://m2-bg.com/img/20261211-baa88238f0257243652826f5-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12979/margres-concept-120-120-9mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-bare-i-bold-20-120-20mm",
+   "slug": "margres-bare-i-bold-20-120-20mm",
+   "name": "Margres Bare&bold 20/120 20mm",
+   "brand": "Margres Ceramic",
+   "collection": "Bare&Bold",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Топлината на дървото в гранитогрес: Margres Bare&amp;Bold 20/120 см</h2><p>Bare&amp;Bold пресъздава дъбово дърво в две версии: Bare, изчистена повърхност с деликатни жилки, и Bold, по-естествена версия с чепове. Матовият релеф по жилките е постигнат с дигиталната технология 3D Touch, без матрици.</p><h3>Защо ще я харесате</h3><ul><li>Дебелина 20 мм: плоча за тераси, градини и зони около басейн.</li><li>Голям формат 20/120 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>3 цвята в този формат: Bold Cream BB4, Bold Beige BB5, Bold Dark Beige BB6.</li></ul><h3>Къде да я използвате</h3><p>За под и стена, включително навън: тераси, алеи и около басейн. Клас против хлъзгане: R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 20/120 см</li><li>Дебелина: 20 мм</li><li>Повърхности: E ASR, удебелена противоплъзгаща, ректифицирана, клас R11</li><li>Материал: удебелен гранитогрес, гранитогрес с дигитален печат</li><li>Цветове: Bold Cream BB4, Bold Beige BB5, Bold Dark Beige BB6</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/bare-bold\">страницата на колекцията Bare&amp;Bold</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "20mm",
+    "Размер на плочите": "20/120",
+    "Цвят": "Bold Cream BB4, Bold Beige BB5, Bold Dark Beige BB6",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Bare&Bold"
+   },
+   "variants": [
+    {
+     "id": "item-12980",
+     "slug": "margres-bare-i-bold-20-120-20mm",
+     "code": "6965283119737878245",
+     "name": "MARGRES BARE&BOLD 20/120 20mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 200,
+      "lengthMm": 1200,
+      "thicknessMm": [
+       20
+      ]
+     },
+     "formatLabel": "20 × 120 см · 20 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-0c05dd8b964114811ca849bd-or.webp",
+      "https://m2-bg.com/img/20261211-dfad1aac8c185b41a3d5a00a-or.webp",
+      "https://m2-bg.com/img/20261211-14e65bc02c5f9b0cbb1234c1-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12980/margres-bare-bold-20-120-20mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
+   "id": "series-margres-bare-i-bold-20-120-9-5mm",
+   "slug": "margres-bare-i-bold-20-120-9-5mm",
+   "name": "Margres Bare&bold 20/120 9.5mm",
+   "brand": "Margres Ceramic",
+   "collection": "Bare&Bold",
+   "sectionId": "bath",
+   "categoryId": "cat-106",
+   "description": "<h2>Топлината на дървото в гранитогрес: Margres Bare&amp;Bold 20/120 см</h2><p>Bare&amp;Bold пресъздава дъбово дърво в две версии: Bare, изчистена повърхност с деликатни жилки, и Bold, по-естествена версия с чепове. Матовият релеф по жилките е постигнат с дигиталната технология 3D Touch, без матрици.</p><h3>Защо ще я харесате</h3><ul><li>Голям формат 20/120 см: по-малко фуги и по-спокойна повърхност.</li><li>Ректифицирани ръбове за тясна фуга.</li><li>Противоплъзгаща повърхност клас R11 за мокри и външни зони.</li><li>6 цвята в този формат: Bare Cream BB1, Bare Beige BB2, Bare Dark Beige BB3, Bold Cream BB4, Bold Beige BB5, Bold Dark Beige BB6.</li></ul><h3>Къде да я използвате</h3><p>За под и стена. Клас против хлъзгане: R10 и R11 според повърхността.</p><h3>Технически данни</h3><ul><li>Формат: 20/120 см</li><li>Дебелина: 9,5 мм</li><li>Повърхности: NR, натурална, ректифицирана, клас R10; ASR, противоплъзгаща, ректифицирана, клас R11</li><li>Материал: удебелен гранитогрес, гранитогрес с дигитален печат</li><li>Цветове: Bare Cream BB1, Bare Beige BB2, Bare Dark Beige BB3, Bold Cream BB4, Bold Beige BB5, Bold Dark Beige BB6</li></ul><h3>За производителя</h3><p>Margres е марка за гранитогрес на Gres Panaria Portugal. Данните и снимките са от <a href=\"https://margres.com/en/products/bare-bold\">страницата на колекцията Bare&amp;Bold</a> на производителя.</p>",
+   "characteristics": {},
+   "attributes": {
+    "Дебелина": "20mm",
+    "Размер на плочите": "20/120",
+    "Цвят": "Bold Cream BB4, Bold Beige BB5, Bold Dark Beige BB6",
+    "Производител": "Margres Ceramic",
+    "Колекция": "Bare&Bold"
+   },
+   "variants": [
+    {
+     "id": "item-12981",
+     "slug": "margres-bare-i-bold-20-120-9-5mm",
+     "code": "6965283119737878246",
+     "name": "MARGRES BARE&BOLD 20/120 9.5mm",
+     "colorName": null,
+     "format": {
+      "widthMm": 200,
+      "lengthMm": 1200,
+      "thicknessMm": [
+       20
+      ]
+     },
+     "formatLabel": "20 × 120 см · 20 мм",
+     "images": [
+      "https://m2-bg.com/img/20261211-f62e7940ab7abcb417dd9354-or.webp",
+      "https://m2-bg.com/img/20261211-ec95f835e097ea32152eb21c-or.webp",
+      "https://m2-bg.com/img/20261211-f405360efbf75f83e837ab07-or.webp"
+     ],
+     "price": null,
+     "oldPrice": null,
+     "secondaryPrice": null,
+     "isPromo": false,
+     "availability": "unknown",
+     "visualizer": {
+      "textureUrl": null,
+      "textureSizeMm": null,
+      "layingPattern": null,
+      "gloss": null,
+      "cutoutUrl": null
+     },
+     "sourceUrl": "https://m2-bg.com/bg/item/12981/margres-bare-bold-20-120-9-5mm.htm",
+     "imageRoles": [
+      "unknown",
+      "unknown",
+      "unknown"
+     ]
+    }
+   ],
+   "priceFrom": null,
+   "groupingConfident": true,
+   "roomsByType": [
+    "banya",
+    "kuhnya"
+   ],
+   "productType": "Плочка"
+  },
+  {
    "id": "series-vrata-sofia-baranski-optimo",
    "slug": "vrata-sofia-baranski-optimo",
    "name": "Врата Sofia",
@@ -482827,96 +486497,6 @@
  ],
  "excluded": [
   {
-   "id": "item-763",
-   "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
-  },
-  {
-   "id": "item-765",
-   "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
-  },
-  {
-   "id": "item-766",
-   "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
-  },
-  {
-   "id": "item-4748",
-   "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
-  },
-  {
-   "id": "item-4975",
-   "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
-  },
-  {
-   "id": "item-5379",
-   "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
-  },
-  {
-   "id": "item-5452",
-   "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
-  },
-  {
-   "id": "item-5688",
-   "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
-  },
-  {
-   "id": "item-5689",
-   "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
-  },
-  {
-   "id": "item-5690",
-   "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
-  },
-  {
-   "id": "item-5691",
-   "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
-  },
-  {
-   "id": "item-5692",
-   "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
-  },
-  {
-   "id": "item-5693",
-   "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
-  },
-  {
-   "id": "item-6872",
-   "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
-  },
-  {
-   "id": "item-7154",
-   "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
-  },
-  {
-   "id": "item-7745",
-   "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
-  },
-  {
-   "id": "item-7952",
-   "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
-  },
-  {
-   "id": "item-8083",
-   "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
-  },
-  {
    "id": "item-10763",
    "name": "КОНСУЛТАЦИЯ",
    "reason": "услуга, не продукт"
@@ -482942,9 +486522,104 @@
    "reason": "услуга, не продукт"
   },
   {
+   "id": "item-763",
+   "name": "КОНСУЛТАЦИЯ",
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
+  },
+  {
+   "id": "item-765",
+   "name": "КОНСУЛТАЦИЯ",
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
+  },
+  {
+   "id": "item-766",
+   "name": "КОНСУЛТАЦИЯ",
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
+  },
+  {
+   "id": "item-3989",
+   "name": "BLUSTYLE ELITE FIOR DI BOSCO NATURAL 60/60 ГРАНИТОГРЕС",
+   "reason": "архивиран: няма го на стария сайт"
+  },
+  {
+   "id": "item-4748",
+   "name": "КОНСУЛТАЦИЯ",
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
+  },
+  {
+   "id": "item-4975",
+   "name": "КОНСУЛТАЦИЯ",
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
+  },
+  {
+   "id": "item-5379",
+   "name": "КОНСУЛТАЦИЯ",
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
+  },
+  {
+   "id": "item-5452",
+   "name": "КОНСУЛТАЦИЯ",
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
+  },
+  {
+   "id": "item-5688",
+   "name": "КОНСУЛТАЦИЯ",
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
+  },
+  {
+   "id": "item-5689",
+   "name": "КОНСУЛТАЦИЯ",
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
+  },
+  {
+   "id": "item-5690",
+   "name": "КОНСУЛТАЦИЯ",
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
+  },
+  {
+   "id": "item-5691",
+   "name": "КОНСУЛТАЦИЯ",
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
+  },
+  {
+   "id": "item-5692",
+   "name": "КОНСУЛТАЦИЯ",
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
+  },
+  {
+   "id": "item-5693",
+   "name": "КОНСУЛТАЦИЯ",
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
+  },
+  {
+   "id": "item-6872",
+   "name": "КОНСУЛТАЦИЯ",
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
+  },
+  {
+   "id": "item-7154",
+   "name": "КОНСУЛТАЦИЯ",
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
+  },
+  {
+   "id": "item-7745",
+   "name": "КОНСУЛТАЦИЯ",
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
+  },
+  {
+   "id": "item-7952",
+   "name": "КОНСУЛТАЦИЯ",
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
+  },
+  {
+   "id": "item-8083",
+   "name": "КОНСУЛТАЦИЯ",
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
+  },
+  {
    "id": "item-12434",
    "name": "КОНСУЛТАЦИЯ",
-   "reason": "услуга, не продукт"
+   "reason": "архивиран: празна страница на стария сайт; не е била в каталога"
   }
  ]
 }

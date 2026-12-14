@@ -8,6 +8,10 @@
  *   npm run scrape -- --samples 8  само от кеша: всички категории/страници/статии + 8 примерни продукта
  *                                  на раздел; без пренасочвания за продукти (Фаза 1, 2026-12-02)
  *   npm run scrape -- --offline    без никакви заявки към сайта (каквото липсва в кеша, се пропуска)
+ *   npm run scrape -- --offline --add data/review/old-site-new-products.json
+ *                                  внася нови продукти от стария сайт: всичко останало идва от кеша, от мрежата се
+ *                                  теглят само страниците на продуктите от списъка (той идва от
+ *                                  npm run prices:refresh-old-site). След това: вижте docs/DATA.md → „Нови продукти“.
  *   Прекъснато пълно изтегляне продължава с просто `npm run scrape` — изтегленото идва от кеша.
  *   Пълният списък с открити продукти: .scrape-cache/product-index.json.
  *
@@ -55,6 +59,8 @@ const MAX_RETRIES = 4;
  */
 const SAMPLES = argValue("--samples") ? Number(argValue("--samples")) : undefined;
 const OFFLINE = args.includes("--offline");
+/** --add <файл>: [{ oldId, path, listedIn }] — нови продукти на стария сайт, които ги няма в кешираните списъци */
+const ADD = argValue("--add");
 const SAMPLE_MIN = 5;
 const SAMPLE_FILL_MAX = 10;
 /** Разрешени ли са мрежови заявки в момента (в режим „примери“ — само при допълване на раздел). */
@@ -1039,6 +1045,21 @@ async function main() {
   }
   console.log(`\nУникални продукти в списъците: ${items.size}`);
 
+  // 3б) нови продукти от стария сайт (--add): влизат в списъците на своите категории; само техните страници се теглят
+  const added = new Set<string>();
+  const emptyAdded: string[] = [];
+  if (ADD) {
+    for (const extra of JSON.parse(await readFile(ADD, "utf8")) as { oldId: string; path: string; listedIn: string[] }[]) {
+      if (!ITEM_RE.test(extra.path) || items.has(extra.oldId)) continue;
+      const listedIn = extra.listedIn.filter((id) => categories.has(id));
+      if (!listedIn.length) { warn(`Нов продукт ${extra.oldId}: няма позната категория (${extra.listedIn.join(", ")}) — пропуснат`); continue; }
+      items.set(extra.oldId, { oldId: extra.oldId, path: extra.path, listedIn: new Set(listedIn) });
+      for (const id of listedIn) for (let c = categories.get(id); c; c = c.parentOldId ? categories.get(c.parentOldId) : undefined) { c.itemIds.add(extra.oldId); items.get(extra.oldId)!.listedIn.add(c.oldId); }
+      added.add(extra.oldId);
+    }
+    console.log(`Нови продукти за внасяне: ${added.size}`);
+  }
+
   // 4) продукти
   const allItems = [...items.values()].sort((a, b) => Number(a.oldId) - Number(b.oldId));
   const toFetch = LIMIT ? allItems.slice(0, LIMIT) : allItems;
@@ -1047,10 +1068,17 @@ async function main() {
   for (const raw of toFetch) {
     i++;
     if (i % 25 === 0 || i === toFetch.length) process.stdout.write(`\rПродукти ${i}/${toFetch.length}   `);
+    // при --add мрежата е позволена само за страниците на новите продукти
+    const wasAllowed = networkAllowed;
+    if (added.has(raw.oldId)) networkAllowed = true;
     const p = await scrapeItem(raw);
+    networkAllowed = wasAllowed;
+    // нов продукт, чиято страница на стария сайт е празна (връща началната): не се внася
+    if (p && added.has(raw.oldId) && !p.images.length && !p.descriptionHtml && Object.keys(p.attributes).length === 0) { emptyAdded.push(raw.oldId); continue; }
     if (p) parsed.push(p);
   }
   console.log("");
+  if (ADD) console.log(`Внесени нови продукти: ${added.size - emptyAdded.length}; с празна страница на стария сайт (не са внесени): ${emptyAdded.length}${emptyAdded.length ? ` (${emptyAdded.join(", ")})` : ""}`);
 
   // пълният списък с открити продукти — за по-късното пълно изтегляне (не е за сайта)
   const parsedNow = new Set(parsed.map((p) => p.oldId));

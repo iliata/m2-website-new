@@ -56,8 +56,12 @@ const collectionHints = read<Record<string, CollectionHint>>("data/enrichment/co
 // категориите на стария сайт (№ 88): продуктите, изброени само в „Санитарен фаянс“, отиват в подкатегорията по
 // полето „Тип“ от стария сайт; дървото не се сменя
 const placement = structure ? placeByType(products, sourceCategories, structure) : null;
-const built = buildSeries(products, sourceCategories, collectionHints);
-const excluded = built.excluded;
+// архивираните (data/archived.json, scripts/prices-refresh.ts --archive-missing): вече ги няма на стария сайт; остават в
+// данните, но не влизат в каталога
+const archived = read<{ id: string; name: string; reason: string }[]>("data/archived.json", []);
+const archivedIds = new Set(archived.map((entry) => entry.id));
+const built = buildSeries(products.filter((product) => !archivedIds.has(product.id)), sourceCategories, collectionHints);
+const excluded = [...built.excluded, ...archived.filter((entry) => products.some((product) => product.id === entry.id) && !built.excluded.some((x) => x.id === entry.id)).map((entry) => ({ id: entry.id, name: entry.name, reason: `архивиран: ${entry.reason}` }))];
 if (structure) markUnlisted(built.series, structure);
 assignHomeCategory(built.series, sourceCategories);
 

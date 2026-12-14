@@ -5289,7 +5289,7 @@
   },
   {
     "from": "/bg/item/3989/blustyle-elite-fior-di-bosco-natural-60-60-granitogres.htm",
-    "to": "/banya/plochki-granitogres-i-fayans/blustyle-elite-fior-di-bosco-natural-60-60-granitogres"
+    "to": "/banya/plochki-granitogres-i-fayans"
   },
   {
     "from": "/bg/item/3990/blustyle-elite-statuario-glossy-60-120.htm",
@@ -32462,5 +32462,245 @@
   {
     "from": "/bg/manufacturer/105/wood-bez-falc.htm",
     "to": "/vrati/interiorni-vrati"
+  },
+  {
+    "from": "/bg/item/12923/margres-slabstone-90-90-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-slabstone-90-90-9-5mm"
+  },
+  {
+    "from": "/bg/item/12924/margres-slabstone-100-100-3-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-slabstone-100-100-3-5mm"
+  },
+  {
+    "from": "/bg/item/12925/margres-slabstone-100-300-3-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-slabstone-100-300-3-5mm"
+  },
+  {
+    "from": "/bg/item/12926/margres-pure-stone-30-60-8-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-pure-stone-30-60-8-5mm"
+  },
+  {
+    "from": "/bg/item/12927/margres-pure-stone-60-60-8-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-pure-stone-60-60-8-5mm"
+  },
+  {
+    "from": "/bg/item/12928/margres-pure-stone-90-90-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-pure-stone-90-90-9-5mm"
+  },
+  {
+    "from": "/bg/item/12929/margres-pure-stone-100-100-6mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-pure-stone-100-100-6mm"
+  },
+  {
+    "from": "/bg/item/12930/margres-pure-stone-100-250-6mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-pure-stone-100-250-6mm"
+  },
+  {
+    "from": "/bg/item/12931/margres-pure-stone-100-300-6mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-pure-stone-100-300-6mm"
+  },
+  {
+    "from": "/bg/item/12932/margres-pure-stone-60-120-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-pure-stone-60-120-9-5mm"
+  },
+  {
+    "from": "/bg/item/12933/margres-pure-stone-60-120-20mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-pure-stone-60-120-20mm"
+  },
+  {
+    "from": "/bg/item/12934/margres-pure-stone-120-120-9mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-pure-stone-120-120-9mm"
+  },
+  {
+    "from": "/bg/item/12935/margres-prestige-60-60-8-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-prestige-60-60-8-5mm"
+  },
+  {
+    "from": "/bg/item/12936/margres-prestige-89-89-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-prestige-89-89-9-5mm"
+  },
+  {
+    "from": "/bg/item/12937/margres-prestige-90-90-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-prestige-90-90-9-5mm"
+  },
+  {
+    "from": "/bg/item/12938/margres-prestige-100-100-5-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-prestige-100-100-5-5mm"
+  },
+  {
+    "from": "/bg/item/12939/margres-prestige-100-250-5-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-prestige-100-250-5-5mm"
+  },
+  {
+    "from": "/bg/item/12940/margres-prestige-100-300-5-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-prestige-100-300-5-5mm"
+  },
+  {
+    "from": "/bg/item/12941/margres-prestige-60-120-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-prestige-60-120-9-5mm"
+  },
+  {
+    "from": "/bg/item/12942/margres-moleanos-15-15-8-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-moleanos-15-15-8-5mm"
+  },
+  {
+    "from": "/bg/item/12943/margres-moleanos-7-5-30-8-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-moleanos-7-5-30-8-5mm"
+  },
+  {
+    "from": "/bg/item/12944/margres-moleanos-30-60-8-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-moleanos-30-60-8-5mm"
+  },
+  {
+    "from": "/bg/item/12945/margres-moleanos-60-60-20mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-moleanos-60-60-20mm"
+  },
+  {
+    "from": "/bg/item/12946/margres-moleanos-60-60-8-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-moleanos-60-60-8-5mm"
+  },
+  {
+    "from": "/bg/item/12947/margres-moleanos-90-90-20mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-moleanos-90-90-20mm"
+  },
+  {
+    "from": "/bg/item/12948/margres-moleanos-90-90-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-moleanos-90-90-9-5mm"
+  },
+  {
+    "from": "/bg/item/12949/margres-moleanos-60-120-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-moleanos-60-120-9-5mm"
+  },
+  {
+    "from": "/bg/item/12950/margres-moleanos-120-120-9mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-moleanos-120-120-9mm"
+  },
+  {
+    "from": "/bg/item/12951/margres-moleanos-120-278-6mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-moleanos-120-278-6mm"
+  },
+  {
+    "from": "/bg/item/12952/margres-linea-cosmos-100-100-3-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-linea-cosmos-100-100-3-5mm"
+  },
+  {
+    "from": "/bg/item/12953/margres-linea-cosmos-100-300-3-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-linea-cosmos-100-300-3-5mm"
+  },
+  {
+    "from": "/bg/item/12954/margres-hybrid-30-60-10mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-hybrid-30-60-10mm"
+  },
+  {
+    "from": "/bg/item/12955/margres-hybrid-60-60-10mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-hybrid-60-60-10mm"
+  },
+  {
+    "from": "/bg/item/12956/margres-hybrid-90-90-11mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-hybrid-90-90-11mm"
+  },
+  {
+    "from": "/bg/item/12957/margres-hybrid-60-120-11mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-hybrid-60-120-11mm"
+  },
+  {
+    "from": "/bg/item/12958/margres-fragment-60-60-8-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-fragment-60-60-8-5mm"
+  },
+  {
+    "from": "/bg/item/12959/margres-fragment-90-90-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-fragment-90-90-9-5mm"
+  },
+  {
+    "from": "/bg/item/12960/margres-fragment-60-120-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-fragment-60-120-9-5mm"
+  },
+  {
+    "from": "/bg/item/12961/margres-evoke-30-60-8-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-evoke-30-60-8-5mm"
+  },
+  {
+    "from": "/bg/item/12962/margres-evoke-60-60-8-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-evoke-60-60-8-5mm"
+  },
+  {
+    "from": "/bg/item/12963/margres-evoke-90-90-20mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-evoke-90-90-20mm"
+  },
+  {
+    "from": "/bg/item/12964/margres-evoke-90-90-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-evoke-90-90-9-5mm"
+  },
+  {
+    "from": "/bg/item/12965/margres-evoke-60-120-20mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-evoke-60-120-20mm"
+  },
+  {
+    "from": "/bg/item/12966/margres-evoke-60-120-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-evoke-60-120-9-5mm"
+  },
+  {
+    "from": "/bg/item/12967/margres-endless-89-89-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-endless-89-89-9-5mm"
+  },
+  {
+    "from": "/bg/item/12968/margres-endless-90-90-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-endless-90-90-9-5mm"
+  },
+  {
+    "from": "/bg/item/12969/margres-endless-100-100-5-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-endless-100-100-5-5mm"
+  },
+  {
+    "from": "/bg/item/12970/margres-endless-100-250-5-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-endless-100-250-5-5mm"
+  },
+  {
+    "from": "/bg/item/12971/margres-endless-100-300-5-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-endless-100-300-5-5mm"
+  },
+  {
+    "from": "/bg/item/12972/margres-endless-60-120-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-endless-60-120-9-5mm"
+  },
+  {
+    "from": "/bg/item/12973/margres-deck-plus-20-120-20mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-deck-plus-20-120-20mm"
+  },
+  {
+    "from": "/bg/item/12974/margres-deck-plus-20-120-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-deck-plus-20-120-9-5mm"
+  },
+  {
+    "from": "/bg/item/12975/margres-concept-30-60-8-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-concept-30-60-8-5mm"
+  },
+  {
+    "from": "/bg/item/12976/margres-concept-60-60-8-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-concept-60-60-8-5mm"
+  },
+  {
+    "from": "/bg/item/12977/margres-concept-90-90-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-concept-90-90-9-5mm"
+  },
+  {
+    "from": "/bg/item/12978/margres-concept-60-120-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-concept-60-120-9-5mm"
+  },
+  {
+    "from": "/bg/item/12979/margres-concept-120-120-9mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-concept-120-120-9mm"
+  },
+  {
+    "from": "/bg/item/12980/margres-bare-bold-20-120-20mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-bare-i-bold-20-120-20mm"
+  },
+  {
+    "from": "/bg/item/12981/margres-bare-bold-20-120-9-5mm.htm",
+    "to": "/banya/plochki-granitogres-i-fayans/margres-bare-i-bold-20-120-9-5mm"
+  },
+  {
+    "from": "/banya/plochki-granitogres-i-fayans/blustyle-elite-fior-di-bosco-natural-60-60-granitogres",
+    "to": "/banya/plochki-granitogres-i-fayans"
   }
 ]
