@@ -62,7 +62,8 @@ const walk = (dir) => {
   }
 };
 walk(path.join(assets, "_html"));
-if (pages !== stamp.pages) stop(`готовите страници на диска са ${pages}, а сборката е записала ${stamp.pages}`);
+// страница, която и Next, и построеният сайт са записали, е един файл: на диска може да са с няколко по-малко
+if (pages > stamp.pages || pages < stamp.pages - 20) stop(`готовите страници на диска са ${pages}, а сборката е записала ${stamp.pages}`);
 if (pages < stamp.expectedPages * 0.95) stop(`готовите страници са ${pages} от очаквани ${stamp.expectedPages}`);
 if (pages < 1000) stop(`готовите страници са само ${pages}`);
 // всяка готова страница има и данни за преход (DECISIONS.md № 146): без тях менюто би викало Next
@@ -71,7 +72,7 @@ pages = 0;
 walk(path.join(assets, "_rsc"));
 const dataFiles = pages;
 pages = htmlPages;
-if (dataFiles !== stamp.dataFiles) stop(`файловете с данни за преход на диска са ${dataFiles}, а сборката е записала ${stamp.dataFiles}`);
+if (dataFiles > stamp.dataFiles || dataFiles < stamp.dataFiles - 20) stop(`файловете с данни за преход на диска са ${dataFiles}, а сборката е записала ${stamp.dataFiles}`);
 if (dataFiles < htmlPages - 1) stop(`данни за преход има за ${dataFiles} от ${htmlPages} готови страници`);
 
 console.log(`Сборката е цяла: ${pages} готови страници, ${stamp.indexFiles} файла на индекса, commit ${head.slice(0, 7)}, от ${stamp.builtAt}. Качвам.`);
