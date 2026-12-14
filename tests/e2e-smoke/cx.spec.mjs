@@ -103,9 +103,9 @@ test.describe("филтрите в списъците", () => {
   test("подредба по цена: продуктите без цена са накрая; страниците са в адреса", async ({ page }) => {
     await page.goto("/podove/laminat?podredi=asc");
     await ready(page);
-    const prices = await page.locator(".material-entry [data-price]").evaluateAll((nodes) => nodes.map((node) => Number(node.getAttribute("data-price"))));
-    expect(prices.length).toBeGreaterThan(1);
-    expect([...prices].sort((a, b) => a - b)).toEqual(prices);
+    // подредбата от адреса се прилага в браузъра, след като дойде индексът: изчаква се, вместо да се чете веднага
+    const read = () => page.locator(".material-entry [data-price]").evaluateAll((nodes) => nodes.map((node) => Number(node.getAttribute("data-price"))));
+    await expect.poll(async () => { const prices = await read(); return prices.length > 1 && prices.every((price, at) => at === 0 || prices[at - 1] <= price); }).toBe(true);
     await page.goto("/podove?stranitsa=2");
     await ready(page);
     await expect(page.locator(".material-pagination")).toContainText("2");
