@@ -81,13 +81,19 @@ export function createShardSource(read: DataReader): CatalogSource {
   return {
     categories,
     async listSeries(filter: SeriesFilter = {}) {
-      const { lists, promoChunks } = await manifest();
+      const { lists, promoChunks, trees, sectionLists } = await manifest();
       const cats = filter.categoryId ? (filter.withSubcategories ? withChildren(await categories(), filter.categoryId) : new Set([filter.categoryId])) : null;
       const match = (s: Series) => (!filter.sectionId || s.sectionId === filter.sectionId) && (!cats || cats.has(s.categoryId)) && (!filter.promo || s.variants.some((v) => v.isPromo));
+      const read = async (names: string[]) => ordered(await Promise.all(names.map((name) => need<Placed[]>(name)))).filter(match);
+      const numbered = (count: number, name: (n: number) => string) => Array.from({ length: count }, (_, n) => name(n));
       // промоциите са отделно, малко парче: страниците с оферти не четат списъците на категориите
-      if (filter.promo) {
-        const chunks = await Promise.all(Array.from({ length: promoChunks }, (_, n) => need<Placed[]>(shardFile.promo(n))));
-        return ordered(chunks).filter(match);
+      if (filter.promo) return read(numbered(promoChunks, shardFile.promo));
+      // сборните списъци (lib/catalog/shards.ts): малко файлове вместо по един на категория, заради тавана на
+      // вътрешните четения за една заявка в Workers
+      if (filter.categoryId && filter.withSubcategories && trees?.[filter.categoryId]) return read(numbered(trees[filter.categoryId], (n) => shardFile.tree(filter.categoryId!, n)));
+      if (!cats && sectionLists) {
+        const sections = filter.sectionId ? [filter.sectionId] : Object.keys(sectionLists);
+        return read(sections.flatMap((section) => numbered(sectionLists[section] ?? 0, (n) => shardFile.section(section, n))));
       }
       const names: string[] = [];
       for (const [categoryId, list] of Object.entries(lists)) {
@@ -95,8 +101,7 @@ export function createShardSource(read: DataReader): CatalogSource {
         if (filter.sectionId && !list.sections.includes(filter.sectionId)) continue;
         for (let n = 0; n < list.chunks; n++) names.push(shardFile.list(categoryId, n));
       }
-      const chunks = await Promise.all(names.map((name) => need<Placed[]>(name)));
-      return ordered(chunks).filter(match);
+      return read(names);
     },
     getSeries,
     async getVariant(id) {

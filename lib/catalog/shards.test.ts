@@ -68,10 +68,28 @@ describe("catalog shards", () => {
     reads.length = 0;
     await fresh.listSeries({ sectionId: "floors" });
     expect(size(reads)).toBeLessThan(total / 5);
-    expect(reads.every((name) => name.startsWith("list/") || name === "manifest.json")).toBe(true);
+    expect(reads.every((name) => name.startsWith("section/floors.") || name === "manifest.json")).toBe(true);
     reads.length = 0;
     await fresh.listSeries({ promo: true });
     expect(reads.every((name) => name.startsWith("promo.") || name === "manifest.json")).toBe(true);
+  });
+
+  // Workers: една заявка има право на 50 вътрешни четения в безплатния план. „Врати“ беше 133 файла (по един на
+  // модел) и страницата падаше при отваряне от менюто („This page couldn't load“).
+  it("reads few files for any section, any category with its subcategories and the whole catalog", async () => {
+    const cold = async (filter?: Parameters<typeof source.listSeries>[0]) => {
+      const seen: string[] = [];
+      const fresh = createShardSource(async (name) => {
+        seen.push(name);
+        return files.get(name) ?? null;
+      });
+      await fresh.listSeries(filter);
+      return seen.length;
+    };
+    const budget = 25;
+    expect(await cold()).toBeLessThanOrEqual(budget);
+    for (const { id } of sections) expect(await cold({ sectionId: id }), id).toBeLessThanOrEqual(budget);
+    for (const c of categories.filter((x) => x.sectionId)) expect(await cold({ sectionId: c.sectionId!, categoryId: c.id, withSubcategories: true }), c.slug).toBeLessThanOrEqual(budget);
   });
 
   it("knows the top categories with products per section", async () => {

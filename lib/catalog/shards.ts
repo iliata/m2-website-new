@@ -9,6 +9,8 @@
  *   variants/<n>.json            id на вариант → slug на серията
  *   codes/<n>.json               код на вариант → slug на серията и id на варианта
  *   list/<категория>.<n>.json    сериите на една категория (за списъците и филтрите), на части до ~256 KB
+ *   tree/<категория>.<n>.json    сериите на категория с всичките ѝ подкатегории, когато иначе са много файлове
+ *   section/<раздел>.<n>.json    всички серии на един раздел („none“ са сериите без раздел)
  *   promo.<n>.json               сериите с вариант в промоция
  *   search/<раздел>.json         редовете за търсенето (lib/catalog/search.ts)
  *
@@ -23,6 +25,14 @@ export const SERIES_BUCKETS = 1024;
 export const KEY_BUCKETS = 128;
 /** горна граница за едно парче от списък (знаци в JSON) */
 export const LIST_CHUNK = 256 * 1024;
+/**
+ * Горна граница за парче от сборен списък (раздел или категория с подкатегориите ѝ). В Workers една заявка има
+ * право на ограничен брой вътрешни четения (50 в безплатния план): „Интериорни врати“ е 91 малки файла по един на
+ * модел, а разделът „Врати“ 133, и страницата падаше при отваряне от менюто. Сборните списъци са малко на брой.
+ */
+export const MERGED_CHUNK = 2 * 1024 * 1024;
+/** категория с подкатегории получава сборен списък, когато иначе се четат повече файлове от това */
+export const TREE_MIN_FILES = 4;
 
 /** FNV-1a върху знаците на ключа: една и съща кофа при писане и при четене */
 export function bucketOf(key: string, buckets: number): number {
@@ -41,6 +51,8 @@ export const shardFile = {
   variants: (id: string) => `variants/${bucketOf(id, KEY_BUCKETS)}.json`,
   codes: (code: string) => `codes/${bucketOf(code, KEY_BUCKETS)}.json`,
   list: (categoryId: string, chunk: number) => `list/${categoryId}.${chunk}.json`,
+  tree: (categoryId: string, chunk: number) => `tree/${categoryId}.${chunk}.json`,
+  section: (section: string, chunk: number) => `section/${section}.${chunk}.json`,
   promo: (chunk: number) => `promo.${chunk}.json`,
   search: (section: string) => `search/${section}.json`,
 };
@@ -53,6 +65,10 @@ export interface ShardManifest {
   total: number;
   /** категориите със серии: брой парчета и разделите на сериите вътре */
   lists: Record<string, { chunks: number; sections: (SectionId | null)[] }>;
+  /** категориите със сборен списък (самата категория + подкатегориите ѝ): брой парчета */
+  trees?: Record<string, number>;
+  /** сборният списък на всеки раздел: брой парчета; „none“ са сериите без раздел */
+  sectionLists?: Record<string, number>;
   promoChunks: number;
   /** категориите от първо ниво със серии, по раздел */
   sectionRoots: Partial<Record<SectionId, string[]>>;
@@ -95,13 +111,13 @@ export function findByCodeIn(series: Series[], code: string) {
   return null;
 }
 
-function chunked(items: Placed[]): Placed[][] {
+function chunked(items: Placed[], limit = LIST_CHUNK): Placed[][] {
   const chunks: Placed[][] = [];
   let current: Placed[] = [];
   let size = 0;
   for (const item of items) {
     const length = JSON.stringify(item).length;
-    if (current.length && size + length > LIST_CHUNK) {
+    if (current.length && size + length > limit) {
       chunks.push(current);
       current = [];
       size = 0;
@@ -149,6 +165,43 @@ export function buildShards(categories: Category[], series: Series[]): Map<strin
     chunks.forEach((chunk, n) => put(shardFile.list(categoryId, n), chunk));
     manifest.lists[categoryId] = { chunks: chunks.length, sections: [...new Set(items.map(([, s]) => s.sectionId))] };
   }
+  // сборните списъци: по раздел (винаги) и по категория с подкатегориите ѝ (само където спестяват четения)
+  const tree = new CategoryTree(categories);
+  const bySectionList = new Map<string, Placed[]>();
+  const bySubtree = new Map<string, { items: Placed[]; files: number; own: Set<string> }>();
+  for (const [categoryId, items] of byCategory) {
+    for (const item of items) {
+      const key = item[1].sectionId ?? "none";
+      const list = bySectionList.get(key);
+      if (list) list.push(item);
+      else bySectionList.set(key, [item]);
+    }
+    const seen = new Set<string>();
+    for (let c = tree.get(categoryId); c && !seen.has(c.id); c = c.parentId ? tree.get(c.parentId) : undefined) {
+      seen.add(c.id);
+      let entry = bySubtree.get(c.id);
+      if (!entry) bySubtree.set(c.id, (entry = { items: [], files: 0, own: new Set() }));
+      entry.items.push(...items);
+      entry.files += manifest.lists[categoryId].chunks;
+      entry.own.add(categoryId);
+    }
+  }
+  const inOrder = (items: Placed[]) => [...items].sort((a, b) => a[0] - b[0]);
+  manifest.sectionLists = {};
+  for (const [section, items] of bySectionList) {
+    const chunks = chunked(inOrder(items), MERGED_CHUNK);
+    chunks.forEach((chunk, n) => put(shardFile.section(section, n), chunk));
+    manifest.sectionLists[section] = chunks.length;
+  }
+  manifest.trees = {};
+  for (const [categoryId, entry] of bySubtree) {
+    if (entry.own.size < 2 || entry.files <= TREE_MIN_FILES) continue;
+    const chunks = chunked(inOrder(entry.items), MERGED_CHUNK);
+    if (chunks.length >= entry.files) continue;
+    chunks.forEach((chunk, n) => put(shardFile.tree(categoryId, n), chunk));
+    manifest.trees[categoryId] = chunks.length;
+  }
+
   const promoChunks = chunked(promo);
   promoChunks.forEach((chunk, n) => put(shardFile.promo(n), chunk));
   manifest.promoChunks = promoChunks.length;
