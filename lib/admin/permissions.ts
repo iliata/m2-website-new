@@ -14,6 +14,7 @@ export type Permission =
   | "catalog.edit"
   | "promotions.manage"
   | "doors.manage"
+  | "catalog.review"
   | "visualizer.stop"
   | "visualizer.brand"
   | "content.read"
@@ -39,6 +40,8 @@ const matrix: Record<Permission, readonly Role[]> = {
   "promotions.manage": ["owner"],
   // данните на конфигуратора на врати (ценова листа и съвместимост): качва и публикува само собственикът
   "doors.manage": ["owner"],
+  // прегледът на Баня (кой продукт в коя подкатегория е): решава само собственикът, категориите са негово правило (№ 88)
+  "catalog.review": ["owner"],
   // визуализаторът: редакторът спира и връща пробването; ограничението на марка се маха само от собственика (§5)
   "visualizer.stop": ["owner", "editor"],
   "visualizer.brand": ["owner"],
@@ -114,6 +117,8 @@ export const nav: NavSection[] = [
         about: "Базовата цена идва от Gensoft и е само за четене. Промоционална цена с начало и край." },
       { id: "vrati", label: "Конфигуратор на врати", href: "/admin/katalog/vrati", roles: ["owner"], built: true, stage: "врати D3",
         about: "Данните на конфигуратора: колекции, опции, съвместимост и ценова листа. Качване от таблици, преглед какво липсва и публикуване." },
+      { id: "banya-pregled", label: "Преглед на Баня", href: "/admin/katalog/banya-pregled", roles: ["owner"], built: true, stage: "намиране",
+        about: "Продуктите от „Санитарен фаянс“ без подкатегория и тези, чието име сочи друга. Приемате предложението или избирате категория." },
       { id: "kachestvo", label: "Качество", href: "/admin/katalog/kachestvo", roles: all, built: true, stage: "етап 3",
         about: "Продуктите без цена, снимка, етикет или характеристики. „Поправи следващия“ отваря нужното поле." },
       { id: "sinhron", label: "Синхрон с Gensoft", href: "/admin/katalog/sinhron", roles: all, built: false, stage: "етап 3 и 5",

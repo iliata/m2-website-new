@@ -22,6 +22,7 @@ import { checkPromotion, variantByCode } from "./promo-rules";
 import type { CatalogActionState } from "./action-state";
 import { bulkPlan, listHref, type RawParams } from "./rows";
 import { bulkFromParams, loadSeries } from "./view";
+import { bathReviewFor } from "./bath-review";
 
 const e = t.errors;
 const str = (f: FormData, k: string) => {
@@ -225,3 +226,30 @@ export async function liftBrand(_prev: CatalogActionState, form: FormData): Prom
   refreshSite();
   return ok(t.tryable.resumedNow);
 }
+
+/* ───────────────────────── Преглед на Баня ───────────────────────── */
+
+/**
+ * Решението на собственика за един продукт от опашката: предложената подкатегория, друга или „остава където е“.
+ * Записва се като категория на сайта за серията (и когато е същата), публикува се веднага и влиза в журнала.
+ */
+export async function resolveBathReview(_prev: CatalogActionState, form: FormData): Promise<CatalogActionState> {
+  const ctx = await staffOr("catalog.review", "catalog.bathReview");
+  if ("status" in ctx) return ctx;
+  const owned = sourceOwnedKeys(form.keys());
+  if (owned.length) return refuseOwned(ctx, "bath-review", owned);
+  const { queue, children, series } = await bathReviewFor(ctx.store);
+  const item = queue.find((one) => one.slug === str(form, "seriya"));
+  const source = item && series.find((one) => one.id === item.id);
+  if (!item || !source) return fail(t.bathReview.notInQueue);
+  const step = str(form, "reshenie");
+  const target = step === "keep" ? item.categoryId : step === "accept" ? item.suggestedId : str(form, "categoryId");
+  // „остава където е“ важи и за родителя; иначе само подкатегория на „Санитарен фаянс“
+  if (!target || (step !== "keep" && !children.some((category) => category.id === target))) return fail(t.bathReview.badCategory, { errors: { categoryId: t.bathReview.badCategory } });
+  const codes = source.variants.map((variant) => variant.code);
+  const record = await ctx.store.catalog.recordFor(source.id, codes);
+  await ctx.store.catalog.bulkPublish([{ key: record?.key ?? source.id, codes, patch: { categoryId: target } }], actorOf(ctx.user), randomUUID());
+  refreshSite();
+  return ok(target === item.categoryId ? t.bathReview.kept(source.name) : t.bathReview.saved(source.name, children.find((category) => category.id === target)?.name ?? ""));
+}
+
