@@ -1,11 +1,13 @@
 /**
- * Откъде идват данните на конфигуратора на сървъра. Сега е файлът в хранилището (демо наборът с измислени цени);
+ * Откъде идват данните на конфигуратора на сървъра. Вграденият набор е `@door-data`: в хранилището той сочи демо
+ * набора; със `M2_DOOR_DATA=public` сборката вгражда `.door-data/public.json` (крайните цени от ценовите отчети,
+ * next.config.ts). Преди това тук беше само файлът в хранилището (демо наборът с измислени цени);
  * при разработка `M2_DOOR_DATA_FILE` сочи друг файл на диска (напр. примерния набор от истинска поръчка, който
  * стои извън git). Зареждането през панела идва по-късно и ще смени само тази функция.
  *
  * Наборът се проверява преди да стигне до клиента (dataset.ts); набор с грешки не се ползва.
  */
-import demo from "@/data/door-configurator/demo.json";
+import bundled from "@door-data";
 import { validateDataset } from "./dataset";
 import { withoutPrices } from "./pricing";
 import type { DoorDataset } from "./types";
@@ -32,7 +34,7 @@ export async function loadDoorDataset(): Promise<DoorDataset> {
   if (file) {
     const { readFile } = await import("node:fs/promises");
     dataset = checked(JSON.parse(await readFile(file, "utf8")), "M2_DOOR_DATA_FILE");
-  } else dataset = checked(demo, "data/door-configurator/demo.json");
+  } else dataset = checked(bundled, "вграденият набор");
   cached = { key: file, dataset };
   return dataset;
 }

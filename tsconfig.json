@@ -25,6 +25,9 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "@door-data": [
+        "./data/door-configurator/demo.json"
       ]
     }
   },

@@ -1,4 +1,14 @@
+import { existsSync } from "node:fs";
 import type { NextConfig } from "next";
+
+/**
+ * Данните на конфигуратора на врати в сборката (`@door-data`, lib/doors/source.ts). По подразбиране е демо наборът
+ * от хранилището. С `M2_DOOR_DATA=public` сборката взима `.door-data/public.json`: наборът с КРАЙНИТЕ цени, който
+ * `scripts/door-prices.ts` прави от ценовите отчети. Файлът е извън git; нетните цени никога не влизат в сборката.
+ */
+const DOOR_PUBLIC = "./.door-data/public.json";
+const doorPublic = process.env.M2_DOOR_DATA === "public";
+if (doorPublic && !existsSync(DOOR_PUBLIC)) throw new Error("M2_DOOR_DATA=public, но .door-data/public.json липсва (npx tsx scripts/door-prices.ts)");
 
 /**
  * Снимките на продуктите засега се зареждат от стария сайт (DECISIONS.md, решение 5).
@@ -7,6 +17,7 @@ import type { NextConfig } from "next";
  */
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  turbopack: { resolveAlias: { "@door-data": doorPublic ? DOOR_PUBLIC : "./data/door-configurator/demo.json" } },
   // Втора папка за продукционна версия до работещия `next dev` (проверки на скоростта): NEXT_DIST_DIR=.next-prod
   distDir: process.env.NEXT_DIST_DIR || ".next",
   // Само за измерване на скоростта, докато друга работа е по средата; истинският build винаги проверява типовете.

@@ -44,6 +44,14 @@ const env = {
 // сборката рисува от целия файл; на парчета чете само готовият сайт
 delete env.M2_CATALOG;
 delete env.NEXT_DIST_DIR;
+// конфигураторът на врати: наборът с крайните цени (.door-data/public.json, извън git), ако е направен; иначе демо
+if (existsSync(path.join(ROOT, ".door-data/public.json"))) {
+  env.M2_DOOR_DATA = "public";
+  console.log("Конфигуратор на врати: сборката взима .door-data/public.json (крайни цени).");
+} else {
+  delete env.M2_DOOR_DATA;
+  console.log("Конфигуратор на врати: .door-data/public.json липсва, сборката е с демо набора.");
+}
 
 function run(label, command, args) {
   console.log(`\n== ${label}`);
