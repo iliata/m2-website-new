@@ -134,7 +134,7 @@ test.describe("филтрите в списъците", () => {
   });
 
   test("сърцето за „Моят проект“ е на всяка карта в списъците и в търсенето", async ({ page }) => {
-    for (const [url, card] of [["/podove/laminat", ".material-entry"], ["/obekti/ofis", ".grid-catalog > div"], [`/tarsene?q=${encodeURIComponent("ламинат")}`, ".material-entry"]]) {
+    for (const [url, card] of [["/podove/laminat?pokazi=produkti", ".material-entry"], ["/obekti/ofis", ".grid-catalog > div"], [`/tarsene?q=${encodeURIComponent("ламинат")}`, ".material-entry"]]) {
       await page.goto(url);
       await expect(page.locator(card).first()).toBeVisible();
       const cards = await page.locator(card).count();

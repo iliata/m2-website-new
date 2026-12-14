@@ -20,7 +20,7 @@ const categories = [
 const menuName = "Основно меню";
 const openMenu = "Отворете менюто";
 const finderResults = "/pomoshtnik?pomeshtenie=hol&vid=floors&vizhiya=light-wood";
-const thumbnails = ".material-photo img, .material-swatches img, .product-swatch img, .product-detail-image img, .dv-card-photo img, .vz-thumb img";
+const thumbnails = ".material-photo img, .cb-col-photos img, .material-swatches img, .product-swatch img, .product-detail-image img, .dv-card-photo img, .vz-thumb img";
 const productPhotos = `.product-main-image img, .product-zoom img, .card-photo img, ${thumbnails}`;
 const photoControls = 'a[href], button, [role="link"], [role="button"]';
 const productAltByPage = new WeakMap();

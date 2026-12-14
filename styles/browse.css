@@ -127,6 +127,9 @@
 .cb-col-photos[data-shots="3"] > span:first-child { grid-row: 1 / 3; }
 [data-layout="doors"] > .cb-col-photos[data-shots] { grid-template-columns: repeat(3, 1fr); grid-template-rows: none; padding: .6rem; }
 [data-layout="doors"] > .cb-col-photos[data-shots="3"] > span:first-child { grid-row: auto; }
+/* моделите в колекцията често са с един и същ чертеж: тогава той е сам и в цялата височина, не в една трета */
+[data-layout="doors"] > .cb-col-photos[data-shots="1"] { grid-template-columns: 1fr; padding: 0; }
+[data-layout="doors"] > .cb-col-photos[data-shots="2"] { grid-template-columns: repeat(2, 1fr); }
 [data-layout="doors"] > .cb-col-photos img { object-fit: contain; }
 .cb-col-photos .card-empty { place-self: center; }
 .cb-col-count { font-size: .9rem; color: var(--m2-fg-secondary); }
@@ -160,3 +163,9 @@
 .cb-search-cols a { display: grid; gap: .1rem; min-height: 44px; padding: .5rem .9rem; border: 1px solid var(--m2-border); border-radius: var(--m2-radius-card); }
 .cb-search-cols a:hover, .cb-search-cols a:focus-visible { border-color: var(--m2-fg); }
 .cb-search-cols span { font-size: .82rem; color: var(--m2-fg-secondary); }
+
+/* тясна карта на телефон: снимката на дъските е ниска и дългият етикет за вида („Винилова настилка“) стигаше под
+   сърцето и взимаше докосването му — етикетът свършва преди сърцето */
+@media (max-width: 700px) {
+  .material-entry:has(.heart) .card-type-pill { max-width: calc(100% - 3 * var(--px-type-inset) - var(--m2-control)); }
+}
