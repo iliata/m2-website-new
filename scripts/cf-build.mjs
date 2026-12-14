@@ -44,13 +44,25 @@ const env = {
 // сборката рисува от целия файл; на парчета чете само готовият сайт
 delete env.M2_CATALOG;
 delete env.NEXT_DIST_DIR;
-// конфигураторът на врати: наборът с крайните цени (.door-data/public.json, извън git), ако е направен; иначе демо
+// конфигураторът на врати и цените „от“ в каталога: наборът с крайните цени (.door-data/public.json, извън git).
+// Сборката НЕ излиза мълчаливо с демо вратите: без набора или с над 10% модели без цена тя спира
+// (scripts/check-door-data.ts). Съзнателна сборка с демо набора: node scripts/cf-build.mjs --demo-doors
+const demoDoors = process.argv.includes("--demo-doors");
+{
+  const guard = spawnSync(process.execPath, ["node_modules/tsx/dist/cli.mjs", "scripts/check-door-data.ts", ...(demoDoors ? ["--allow-missing"] : [])], { cwd: ROOT, stdio: "inherit" });
+  if (guard.status !== 0) {
+    console.error("Сборката спря: наборът на вратите липсва или не минава проверката. За сборка с демо набора: --demo-doors");
+    process.exit(1);
+  }
+}
 if (existsSync(path.join(ROOT, ".door-data/public.json"))) {
   env.M2_DOOR_DATA = "public";
+  // каталогът на парчета взима цените „от“ на вратите от същия набор (lib/doors/catalog-prices.ts)
+  env.M2_DOOR_CONFIG_PRICES = "1";
   console.log("Конфигуратор на врати: сборката взима .door-data/public.json (крайни цени).");
 } else {
   delete env.M2_DOOR_DATA;
-  console.log("Конфигуратор на врати: .door-data/public.json липсва, сборката е с демо набора.");
+  console.log("⚠ Конфигуратор на врати: .door-data/public.json липсва, сборката е с ДЕМО набора (--demo-doors).");
 }
 
 function run(label, command, args) {
