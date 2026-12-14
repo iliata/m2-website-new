@@ -1,3 +1,4 @@
+import { info } from "@/content/needinfo";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -93,7 +94,7 @@ describe("наличност не се показва никога (решени
   it("услугите: без частта за наличност, без суми, с означено място за липсващ текст", () => {
     expect(servicesPage.dropped).toContain("наличност");
     expect(servicesPage.missing.map((m) => m.title)).toContain("Качване до етажа");
-    expect(servicesPage.placeholder).not.toMatch(/€|лв|\d[,.]\d/);
+    expect(info("uslugi.kachvane")).toMatch(/^\[TODO: /);
   });
 });
 

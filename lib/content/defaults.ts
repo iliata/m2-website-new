@@ -1,3 +1,4 @@
+import { info } from "@/content/needinfo";
 import "server-only";
 /**
  * Стойностите по подразбиране на съдържанието: точно това, което сайтът показваше преди панела. Идват от
@@ -71,7 +72,7 @@ export function adjustServices<T extends { id: string; title: string }>(sections
   for (const m of servicesPage.missing) {
     if (out.some((p) => p.title.toLowerCase().startsWith(m.title.toLowerCase()))) continue;
     const at = out.findIndex((p) => starts(p.title, [m.after]));
-    out.splice(at < 0 ? out.length : at + 1, 0, make(m.id, m.title, `<p>${servicesPage.placeholder}</p>`));
+    out.splice(at < 0 ? out.length : at + 1, 0, make(m.id, m.title, `<p>${info(m.needinfo)}</p>`));
   }
   return out;
 }
@@ -186,6 +187,7 @@ export function defaultFacts(): FactsDoc {
       const old = frontFacts.find((f) => f.label === `${factCaptions[id].unit} ${factCaptions[id].caption}`.trim() || f.label === factCaptions[id].caption);
       return { id, value: old?.value ?? "", unit: factCaptions[id].unit, confirmed: false };
     }),
+    notes: { delivery: "" },
   };
 }
 

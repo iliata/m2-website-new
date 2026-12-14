@@ -1,3 +1,4 @@
+import { withMarkers } from "@/content/needinfo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,7 +23,7 @@ const no = (n: number) => String(n).padStart(2, "0");
 export default async function ServicesPage() {
   // текстовете са от панела („Страници и въпроси“), без публикувано: старата страница, разделена както досега
   const [page, faq] = await Promise.all([pageContent("uslugi"), faqFor("uslugi")]);
-  const parts: Part[] = adjustServices(page.sections.map((s) => ({ id: s.id, title: s.title, html: s.body, level: 2 })), (id, title, html) => ({ id, title, html, level: 2 }));
+  const parts: Part[] = adjustServices(page.sections.map((s) => ({ id: s.id, title: s.title, html: withMarkers(s.body), level: 2 })), (id, title, html) => ({ id, title, html, level: 2 }));
   const stepsPart = parts.find((p) => /как работим/i.test(p.title));
   const services = parts.filter((p) => p !== stepsPart);
   const used = new Set<Part>();
