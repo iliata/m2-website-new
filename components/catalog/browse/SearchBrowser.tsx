@@ -10,7 +10,7 @@ import { facetText } from "@/content/filters";
 import { searchText as t } from "@/content/search";
 import { parseState, run, stateHref } from "@/lib/catalog/facets/engine";
 import Link from "next/link";
-import { matchCollections, search, type SearchCollection, type SearchRow } from "@/lib/catalog/facets/search";
+import { matchCollections, search, type SearchCards, type SearchCollection, type SearchRow } from "@/lib/catalog/facets/search";
 import type { FacetDef, FacetResult, FilterState, IndexRow } from "@/lib/catalog/facets/types";
 import { Shell } from "./Shell";
 import { loadFile, setUrl, useSearch } from "./store";
@@ -21,6 +21,18 @@ interface SearchFile {
   cols?: SearchCollection[];
 }
 const SEARCH_KEYS = ["razdel", "kategoria", "marka", "promo"];
+/** Редовете, чиято карта (снимка, код, цвят) вече е изтеглена: главният файл носи само данните за търсене */
+const carded = new WeakSet<IndexRow>();
+async function loadCards(rows: SearchRow[]) {
+  const names = [...new Set(rows.filter((row) => !carded.has(row)).map((row) => row.k ?? "x"))];
+  const parts = new Map(await Promise.all(names.map(async (name) => [name, await loadFile<SearchCards>(`search-cards.${name}`)] as const)));
+  for (const row of rows) {
+    if (carded.has(row)) continue;
+    const card = parts.get(row.k ?? "x")?.cards[row.id];
+    if (card) row.x = [card];
+    carded.add(row);
+  }
+}
 const PER_SECTION = 8;
 const BASE = "/tarsene";
 const EMPTY: FacetResult = { total: 0, page: 1, pages: 1, items: [], facets: [], units: [], unknown: [], recovery: [] };
@@ -60,6 +72,8 @@ export function SearchBrowser({ start, none }: {
     setAttempt((n) => n + 1);
   }, []);
 
+  // картите идват след резултата: броячът кара резултата да се сметне наново с пълните редове
+  const [cardsAt, setCardsAt] = useState(0);
   const defs = useMemo(() => (file ? defsOf(file) : []), [file]);
   const outcome = useMemo(() => (file && q ? search(file.rows, q) : null), [file, q]);
   const matched = useMemo<IndexRow[]>(() => (file && outcome ? file.rows.filter((row) => outcome.scores.has(row.id)) : []), [file, outcome]);
@@ -67,7 +81,8 @@ export function SearchBrowser({ start, none }: {
     if (!outcome) return null;
     const score = (row: IndexRow) => outcome.scores.get(row.id) ?? 0;
     return (draft: FilterState, pageSize?: number) => run(matched, defs, { ...draft, tarsi: undefined }, { score, pageSize });
-  }, [outcome, matched, defs]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- cardsAt: редовете са допълнени на място
+  }, [outcome, matched, defs, cardsAt]);
   const result = useMemo(() => compute?.(state) ?? null, [compute, state]);
   const [last, setLast] = useState(EMPTY);
   if (result && result !== last) setLast(result);
@@ -100,6 +115,16 @@ export function SearchBrowser({ start, none }: {
     }));
   }, [compute, state]);
 
+  // картите само за това, което е на екрана: резултатите на страницата или прегледът по раздели
+  const visible = useMemo(() => (overview ? overview.flatMap((part) => part.items) : result?.items ?? []).map((item) => item.row as SearchRow), [overview, result]);
+  const waiting = visible.some((row) => !carded.has(row));
+  useEffect(() => {
+    if (!waiting) return;
+    let live = true;
+    loadCards(visible).then(() => { if (live) setCardsAt((n) => n + 1); }, () => { if (live) setFailed(true); });
+    return () => { live = false; };
+  }, [waiting, visible, attempt]);
+
   const cols = useMemo(() => (file?.cols && q ? matchCollections(file.cols, q) : []), [file, q]);
   const colsBlock = cols.length > 0 && <nav className="cb-search-cols" aria-label={t.collections} data-search-collections>
     <h2>{t.collections}</h2>
@@ -110,6 +135,7 @@ export function SearchBrowser({ start, none }: {
   if (failed) return <div className="cb-failed" role="alert"><p>{t.failed}</p><button type="button" className="btn btn-o" onClick={retry}>{t.retry}</button></div>;
   if (!outcome || exact) return <p className="cb-note" role="status" data-search-loading>{t.loading}</p>;
   if (!outcome.scores.size) return <div data-search-none>{colsBlock}{none}</div>;
+  if (waiting) return <p className="cb-note" role="status" data-search-loading>{t.loading}</p>;
 
   const fixed = outcome.corrected.length > 0;
   const note = (fixed || outcome.partial) && <p className="cb-unknown" data-search-notice>

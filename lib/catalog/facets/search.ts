@@ -7,7 +7,7 @@
  * Всички думи трябва да се намерят; ако няма такава серия, показват се най-близките (повечето думи) и това се казва.
  */
 import { stopWords, synonymGroups } from "@/content/search-synonyms";
-import type { IndexRow } from "./types";
+import type { IndexRow, IndexVariant } from "./types";
 
 /** Малки букви, без ударения (Kährs → kahrs), един интервал */
 export function normalize(text: string): string {
@@ -89,6 +89,14 @@ export interface SearchRow extends IndexRow {
   s: string;
   /** кодовете на вариантите и краят на адреса им след адреса на серията (точното търсене по код) */
   cv?: [code: string, tail: string][];
+  /** в кой файл с карти е редът (`search-cards.<k>.json`): снимката и подробностите на картата се теглят само за показаните */
+  k?: string;
+}
+
+/** Картите към редовете от един файл: вариантът, който картата показва, по номера на серията */
+export interface SearchCards {
+  v: 1;
+  cards: Record<string, IndexVariant>;
 }
 
 interface Prepared {

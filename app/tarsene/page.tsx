@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { PhoneIcon, PinIcon, SearchIcon } from "@/components/icons";
 import { sections } from "@/config/sections";
 import { catalogText } from "@/content/catalog";
+import { indexUrl } from "@/lib/catalog/facets/files";
 import { mainNav } from "@/content/navigation";
 import { searchStart } from "@/content/pages";
 import { segments } from "@/content/segments";
@@ -42,6 +43,8 @@ export default function SearchPage() {
   </>;
   return (
     <>
+      {/* индексът за търсене тръгва заедно със страницата, не след нейния код: на бавна мрежа това са секунди */}
+      <link rel="preload" as="fetch" href={indexUrl("search")} crossOrigin="anonymous" />
       <div className="wrap pb-hero-top pt-hero-top">
         <Header />
       </div>

@@ -10,12 +10,17 @@ import { type CategoryTree } from "../routes";
 import type { Series } from "../types";
 import type { IndexVariant } from "./types";
 import { buildRows, type Labels } from "./build";
-import { normalize, type SearchCollection, type SearchRow } from "./search";
+import { normalize, type SearchCards, type SearchCollection, type SearchRow } from "./search";
+import { fileOf } from "./files";
 import { collectionsWithPages } from "../collection-paths";
 import { collectionRules } from "../collection-rules";
 import { seriesHref } from "../routes";
 
 export const SEARCH_FILE = "search";
+/** Картите на резултатите, по един файл на файл от индекса на категориите: `search-cards.<име>.json` */
+export const SEARCH_CARDS = "search-cards";
+/** Сериите извън списъците (аксесоари, разпродажба): търсят се, но нямат файл на категория */
+const OTHER_CARDS = "x";
 
 const everydayTones = {
   white: "бял бяла бяло бели", light: "светъл светла светло светли", natural: "естествен цвят", grey: "сив сива сиво сиви", dark: "тъмен тъмна тъмно тъмни",
@@ -105,6 +110,7 @@ export function buildSearchRows(all: Series[], tree: CategoryTree): SearchFile {
     for (const word of normalize(texts.join(" ")).split(/[^\p{L}\p{N}.+-]+/u)) if (word.length >= 2 && !known.has(word)) extra.add(word);
     const out: SearchRow = { id: row.id, h: row.h, n: row.n, t: row.t, l: row.l, f, r: [], o: index, x: [variant], s: [...extra].join(" ") };
     if (row.b) out.b = row.b;
+    out.k = fileOf(series, tree) ?? OTHER_CARDS;
     if (series.variants.length > 1) {
       out.vc = series.variants.length;
       if (row.vl) out.vl = row.vl;
@@ -115,3 +121,28 @@ export function buildSearchRows(all: Series[], tree: CategoryTree): SearchFile {
   });
   return { v: 1, rows, labels, cols: searchCollections(all, tree) };
 }
+
+/**
+ * Индексът за търсене на две части, за да е малко първото теглене на телефон: главният файл носи само това, с което се
+ * търси, филтрира, брои и подрежда (име, марка, вид, думи, кодове, цена, промоция), а снимката и подробностите на
+ * картата са във файлове по категории и се теглят само за резултатите на екрана.
+ */
+export function splitSearch(file: SearchFile): { main: SearchFile; cards: Map<string, SearchCards> } {
+  const cards = new Map<string, SearchCards>();
+  const rows = file.rows.map((row): SearchRow => {
+    const shown = row.x[0];
+    const name = row.k ?? OTHER_CARDS;
+    const part = cards.get(name) ?? { v: 1 as const, cards: {} };
+    part.cards[row.id] = shown;
+    cards.set(name, part);
+    const slim: IndexVariant = { id: shown.id, code: "", ld: shown.ld };
+    if (shown.p) slim.p = shown.p;
+    if (shown.pf) slim.pf = shown.pf;
+    if (shown.op !== undefined) slim.op = shown.op;
+    if (shown.f) slim.f = shown.f;
+    return { ...row, k: name, x: [slim] };
+  });
+  return { main: { ...file, rows }, cards };
+}
+/** Имената на файловете с карти (без разширение) */
+export const searchCardFiles = (file: SearchFile): string[] => [...new Set(file.rows.map((row) => `${SEARCH_CARDS}.${row.k ?? OTHER_CARDS}`))].sort();

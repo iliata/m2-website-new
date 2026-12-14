@@ -7,7 +7,7 @@
 import { catalog } from "@/lib/catalog";
 import { buildRows } from "@/lib/catalog/facets/build";
 import { fileOf, filesOf } from "@/lib/catalog/facets/files";
-import { buildSearchRows, SEARCH_FILE } from "@/lib/catalog/facets/search-index";
+import { buildSearchRows, SEARCH_CARDS, SEARCH_FILE, searchCardFiles, splitSearch } from "@/lib/catalog/facets/search-index";
 import type { IndexFile } from "@/lib/catalog/facets/types";
 import { CategoryTree } from "@/lib/catalog/routes";
 
@@ -21,13 +21,18 @@ async function load() {
 
 export async function generateStaticParams() {
   const { all, tree } = await load();
-  return [...filesOf(all, tree), SEARCH_FILE].map((name) => ({ file: `${name}.json` }));
+  return [...filesOf(all, tree), SEARCH_FILE, ...searchCardFiles(buildSearchRows(all, tree))].map((name) => ({ file: `${name}.json` }));
 }
 
 export async function GET(_: Request, { params }: { params: Promise<{ file: string }> }) {
   const name = (await params).file.replace(/\.json$/u, "");
   const { all, tree } = await load();
-  if (name === SEARCH_FILE) return Response.json(buildSearchRows(all, tree));
+  // търсенето е на две части (search-index.ts): главният файл и картите по категории
+  if (name === SEARCH_FILE) return Response.json(splitSearch(buildSearchRows(all, tree)).main);
+  if (name.startsWith(`${SEARCH_CARDS}.`)) {
+    const part = splitSearch(buildSearchRows(all, tree)).cards.get(name.slice(SEARCH_CARDS.length + 1));
+    return part ? Response.json(part) : new Response("Not found", { status: 404 });
+  }
   const order = new Map(all.map((series, index) => [series.id, index]));
   const list = all.filter((series) => fileOf(series, tree) === name);
   if (!list.length) return new Response("Not found", { status: 404 });

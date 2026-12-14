@@ -131,3 +131,24 @@ describe("заявките от обхода върху каталога", () =>
     expect(JSON.stringify(file).length).toBeLessThan(4.5 * 1024 * 1024);
   });
 });
+
+describe("индексът за търсене на две части", () => {
+  it("главният файл носи данните за търсене и цената, а картите са по файлове и връщат пълния ред", async () => {
+    const { splitSearch, searchCardFiles } = await import("./search-index");
+    const data = JSON.parse(readFileSync("data/catalog.json", "utf8")) as { series: Series[] };
+    const categories = JSON.parse(readFileSync("data/categories.json", "utf8"));
+    const file = buildSearchRows(data.series.filter((series) => series.variants.length), new CategoryTree(categories));
+    const { main, cards } = splitSearch(file);
+    expect(main.rows).toHaveLength(file.rows.length);
+    expect(searchCardFiles(file)).toHaveLength(cards.size);
+    for (const [index, row] of main.rows.entries()) {
+      const full = file.rows[index];
+      // търсенето, филтрите и подредбата не зависят от картите
+      expect([row.id, row.h, row.n, row.s, row.f, row.cv, row.x[0].p, row.x[0].op, row.x[0].f]).toEqual([full.id, full.h, full.n, full.s, full.f, full.cv, full.x[0].p, full.x[0].op, full.x[0].f]);
+      expect(row.x[0].im).toBeUndefined();
+      expect(cards.get(row.k!)?.cards[row.id]).toEqual(full.x[0]);
+    }
+    // главният файл е по-малък от целия индекс (по мрежата разликата е по-голяма: снимките не се компресират добре)
+    expect(JSON.stringify(main).length).toBeLessThan(JSON.stringify(file).length * 0.9);
+  });
+});
