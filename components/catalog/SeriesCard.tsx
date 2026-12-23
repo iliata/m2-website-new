@@ -92,7 +92,7 @@ export function SeriesCard({
   };
   return (
     <div className="relative">
-      <Link href={href} className="zoom flex flex-col gap-3.5">
+      <Link prefetch={false} href={href} className="zoom flex flex-col gap-3.5">
         <div
           className="card-photo relative aspect-square overflow-hidden rounded-card bg-surface"
           data-alt={hover ? "" : undefined}

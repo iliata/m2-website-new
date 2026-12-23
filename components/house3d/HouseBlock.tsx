@@ -229,7 +229,7 @@ export function HouseBlock({ mode, initialRoom, zoomed: startZoomed = false }: {
                   <p className="font-medium">{[floor.name, floor.colorName].filter(Boolean).join(", ")}</p>
                   <p className="text-small text-fg-secondary">{floor.price ?? t.floor.noPrice}</p>
                 </div>
-                <Link href={floor.href} className="btn btn-o">
+                <Link prefetch={false} href={floor.href} className="btn btn-o">
                   {t.floor.toProduct} <ArrowIcon />
                 </Link>
                 <button type="button" className="btn btn-p" onClick={save}>
@@ -295,7 +295,7 @@ export function HouseBlock({ mode, initialRoom, zoomed: startZoomed = false }: {
             {savedNow === "ok" && (
               <>
                 {t.saved}{" "}
-                <Link href={mainNav.myRoom.href} className="underline">
+                <Link prefetch={false} href={mainNav.myRoom.href} className="underline">
                   {t.savedLink}
                 </Link>
               </>
@@ -319,7 +319,7 @@ export function HouseBlock({ mode, initialRoom, zoomed: startZoomed = false }: {
             </li>
           ))}
         </ul>
-        <Link href={roomProductsHref(room.id)} className="btn btn-o max-sm:w-full">
+        <Link prefetch={false} href={roomProductsHref(room.id)} className="btn btn-o max-sm:w-full">
           {roomsBlock.cta} <ArrowIcon />
         </Link>
       </div>

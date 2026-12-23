@@ -37,12 +37,12 @@ export function SharedProject({ project, encoded }: { project: ResolvedProject; 
           <ul className="pj-items">
             {group.items.map((item) => (
               <li key={item.variantId} className="pj-item" data-project-item={item.variantId}>
-                <Link href={item.href} className="pj-item-photo" aria-hidden="true" tabIndex={-1}>
+                <Link prefetch={false} href={item.href} className="pj-item-photo" aria-hidden="true" tabIndex={-1}>
                   {item.image && <Image src={item.image} alt="" fill sizes="96px" className="object-cover" />}
                 </Link>
                 <div className="pj-item-text">
                   <p className="font-medium">
-                    <Link href={item.href} className="hover:text-wine">{item.name}</Link>
+                    <Link prefetch={false} href={item.href} className="hover:text-wine">{item.name}</Link>
                   </p>
                   <p className="text-small text-fg-secondary">
                     {t.code} <span data-project-code>{item.code}</span>

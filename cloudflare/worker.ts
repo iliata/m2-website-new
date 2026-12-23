@@ -7,8 +7,8 @@
  *    `/_html/<път>.html` (scripts/cf-build.mjs, lib/routing/snapshots.ts). За тях Next не се вика изобщо:
  *    безплатният план дава 10 ms процесорно време на заявка и рисуването на страница не се побира в тях. Заявките
  *    на Next за преход между страници (заглавие RSC) получават готовите данни на страницата от `/_rsc/<път>.rsc`
- *    (DECISIONS.md № 146). При Next отиват само формите, програмните адреси, панелът и страниците, които сървърът
- *    рисува според адреса (lib/routing/snapshots.ts → SERVER_PARAM_ROUTES).
+ *    (DECISIONS.md № 146). При Next отиват само формите, програмните адреси и панелът: няма публична страница,
+ *    която да се рисува при заявка (lib/routing/snapshots.ts).
     Същото важи за `robots.txt`: записан е при сборката като `/_html/robots.txt`.
  * 3. Слага `X-Robots-Tag: noindex, nofollow` на всеки отговор, докато сайтът е пробен (`M2_NOINDEX=1`).
  *
@@ -77,6 +77,13 @@ const worker = {
       }
       const text = query.toString();
       return finish(new Response(null, { status: 307, headers: { Location: text ? `/vizualizator?${text}` : "/vizualizator" } }), env);
+    }
+
+    // Предварителното зареждане на Next иска отделни файлове за всяка част на страницата, каквито сайтът не пази:
+    // получава празен отговор и рутерът го отлага. Самият преход после взима готовите данни (връзките на сайта са с
+    // prefetch={false}; това е предпазител за пропусната връзка, за да не стига заявката до Next).
+    if (request.method === "GET" && request.headers.has("next-router-prefetch") && !request.headers.has("next-action")) {
+      return finish(new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } }), env);
     }
 
     const page = staticPagePath(request, url);

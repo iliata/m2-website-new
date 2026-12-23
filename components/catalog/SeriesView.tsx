@@ -263,7 +263,7 @@ export function SeriesView({
                   </p>
                   <div role="group" aria-labelledby="g-c" className="flex flex-wrap gap-2">
                     {colors.map((x) => (
-                      <Link key={x.id} href={seriesHref(s, tree, x)} scroll={false} replace className="chip chip-sq" aria-current={x.id === v.id ? "true" : undefined}>
+                      <Link prefetch={false} key={x.id} href={seriesHref(s, tree, x)} scroll={false} replace className="chip chip-sq" aria-current={x.id === v.id ? "true" : undefined}>
                         {x.colorName}
                       </Link>
                     ))}
@@ -311,13 +311,13 @@ export function SeriesView({
             {doorConfiguratorHref && <p className="text-small text-fg-secondary">{doorUi.entryNote}</p>}
             {doorCollection && <Link className="m2-text-link" href={doorCollection.href} prefetch={false} data-door-collection-entry>{doorUi.entryCollection(doorCollection.name)}</Link>}
             {visualizer && (
-              <Link className="btn btn-o w-full" href={seeInRoomHref}>
+              <Link prefetch={false} className="btn btn-o w-full" href={seeInRoomHref}>
                 <CubeIcon /> Пробвайте със своя снимка
               </Link>
             )}
             <HeartButton product={saved} variant="button" />
             {compareKind && <CompareButton kind={compareKind} id={v.id} name={productName} />}
-            {compareKind && suggestedRoom && <Link className="m2-text-link" href={discoveryHref({ room: suggestedRoom, kind: compareKind })}>Намерете сходни предложения</Link>}
+            {compareKind && suggestedRoom && <Link prefetch={false} className="m2-text-link" href={discoveryHref({ room: suggestedRoom, kind: compareKind })}>Намерете сходни предложения</Link>}
           </div>
 
           <div className="product-showroom flex items-start gap-3.5">

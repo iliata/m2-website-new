@@ -23,7 +23,7 @@ export default async function StudioPage() {
         <p className="vz-intro">Изберете под, стени, врата и санитария и ги вижте заедно в една стая. Накрая изпратете едно запитване за всичко.</p>
         <RoomStudioFromUrl rooms={rooms} />
         <p className="vz-after">
-          <Link href="/produkti" className="m2-text-link">Намерете продукт в каталога</Link>
+          <Link prefetch={false} href="/produkti" className="m2-text-link">Намерете продукт в каталога</Link>
         </p>
       </main>
       <Footer />

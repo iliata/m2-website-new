@@ -84,7 +84,7 @@ export function CompareButton({ id, kind, name }: CompareItem & { name: string }
 }
 
 export function RemoveCompareItem({ id, name, href }: { id: string; name: string; href: string }) {
-  return <Link className="discovery-remove" href={href} aria-label={`Премахнете ${name} от сравнението`} onClick={() => {
+  return <Link prefetch={false} className="discovery-remove" href={href} aria-label={`Премахнете ${name} от сравнението`} onClick={() => {
     const current = snapshot();
     if (current.some((item) => item.id === id)) save(current.filter((item) => item.id !== id));
   }}>Премахнете</Link>;
@@ -99,6 +99,6 @@ export function CompareTray({ returnTo }: { returnTo?: string } = {}) {
   return <aside className="discovery-tray" data-bar-hide aria-label="Избрани за сравнение">
     <p role="status">{selected.length} от 3 избрани<span className="discovery-tray-hint">{selected.length === 1 ? " · Добавете още един" : ""}</span></p>
     <div><button type="button" onClick={() => save([])}>Изчистете</button>
-    {selected.length > 1 && <Link href={href}>Сравнете продуктите <span aria-hidden="true">→</span></Link>}</div>
+    {selected.length > 1 && <Link prefetch={false} href={href}>Сравнете продуктите <span aria-hidden="true">→</span></Link>}</div>
   </aside>;
 }

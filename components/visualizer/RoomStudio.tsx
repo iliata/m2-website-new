@@ -581,7 +581,7 @@ export function RoomStudio({ rooms, initial }: Props) {
     setFix({ surface: tab === "wall" && own && coverage(own.masks.wall) > 0 ? "wall" : "floor", mode: "add" });
   };
 
-  if (noGl) return <p className="vz-message" role="alert">{t.status.noGl} <Link href={actions.showroom.href} className="m2-text-link">{t.actions.showroom}</Link></p>;
+  if (noGl) return <p className="vz-message" role="alert">{t.status.noGl} <Link prefetch={false} href={actions.showroom.href} className="m2-text-link">{t.actions.showroom}</Link></p>;
 
   if (!scene) {
     return (

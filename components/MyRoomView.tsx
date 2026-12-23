@@ -41,10 +41,10 @@ export function MyRoomView({ live, projectId, attachPreview = false }: { live: b
           ))}
         </ol>
         <div className="mr-empty-actions">
-          <Link href={t.empty.visualizer.href} className="btn btn-p">
+          <Link prefetch={false} href={t.empty.visualizer.href} className="btn btn-p">
             {t.empty.visualizer.label}
           </Link>
-          <Link href={t.empty.catalog.href} className="btn btn-o">
+          <Link prefetch={false} href={t.empty.catalog.href} className="btn btn-o">
             {t.empty.catalog.label}
           </Link>
         </div>
@@ -111,12 +111,12 @@ export function MyRoomView({ live, projectId, attachPreview = false }: { live: b
               <ul className="pj-items">
                 {group.items.map((p) => (
                   <li key={p.variantId} className="pj-item" data-project-item={p.variantId}>
-                    <Link href={p.href} className="pj-item-photo" aria-hidden="true" tabIndex={-1}>
+                    <Link prefetch={false} href={p.href} className="pj-item-photo" aria-hidden="true" tabIndex={-1}>
                       {p.image && <Image src={p.image} alt="" fill sizes="96px" className="object-cover" />}
                     </Link>
                     <div className="pj-item-text">
                       <p className="font-medium">
-                        <Link href={p.href} className="hover:text-wine">{fullName(p)}</Link>
+                        <Link prefetch={false} href={p.href} className="hover:text-wine">{fullName(p)}</Link>
                       </p>
                       {p.code && (
                         <p className="text-small text-fg-secondary">
@@ -176,12 +176,12 @@ export function MyRoomView({ live, projectId, attachPreview = false }: { live: b
                     {t.download}
                   </a>
                   {pic.materials?.map((material) => material.href && (
-                    <Link key={material.href} href={material.href} className="underline hover:text-wine">
+                    <Link prefetch={false} key={material.href} href={material.href} className="underline hover:text-wine">
                       {material.name}
                     </Link>
                   ))}
                   {pic.floorHref && (
-                    <Link href={pic.floorHref} className="underline hover:text-wine">
+                    <Link prefetch={false} href={pic.floorHref} className="underline hover:text-wine">
                       {pic.floor.split(",")[0]}
                     </Link>
                   )}

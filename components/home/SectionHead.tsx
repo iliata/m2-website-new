@@ -10,7 +10,7 @@ export function SectionHead({ title, link, note }: { title: string; link?: { lab
         {note && <p className="text-small text-fg-secondary">{note}</p>}
       </div>
       {link && (
-        <Link href={link.href} className="lnk">
+        <Link prefetch={false} href={link.href} className="lnk">
           {link.label} <ArrowIcon />
         </Link>
       )}

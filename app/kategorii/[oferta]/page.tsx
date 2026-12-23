@@ -43,18 +43,18 @@ export default async function OffersPage({ params, searchParams }: Props) {
   }
   return <InteriorPage title={options[oferta]} eyebrow="Каталог">
     <nav className="m2-filter-list" aria-label="Раздели">
-      <Link href={href(1)} aria-current={section ? undefined : "page"}>Всички</Link>
-      {sections.filter(({ id }) => id !== "pro").map((item) => <Link key={item.id} href={href(1, item.href.slice(1))} aria-current={section?.id === item.id ? "page" : undefined}>{item.label}</Link>)}
+      <Link prefetch={false} href={href(1)} aria-current={section ? undefined : "page"}>Всички</Link>
+      {sections.filter(({ id }) => id !== "pro").map((item) => <Link prefetch={false} key={item.id} href={href(1, item.href.slice(1))} aria-current={section?.id === item.id ? "page" : undefined}>{item.label}</Link>)}
     </nav>
-    {oferta === "promotsii" && (!section || section.id === "bath") && <p>{promoKitsLink.text} <Link className="m2-text-link" href={promoKitsLink.href}>{promoKitsLink.label}</Link></p>}
+    {oferta === "promotsii" && (!section || section.id === "bath") && <p>{promoKitsLink.text} <Link prefetch={false} className="m2-text-link" href={promoKitsLink.href}>{promoKitsLink.label}</Link></p>}
     {picks.length > 0
       ? <ProductEdit picks={picks.slice((page - 1) * size, page * size)} tree={new CategoryTree(categories)} />
-      : <p>Няма предложения в този раздел. <Link className="m2-text-link" href={base}>Вижте всички предложения</Link></p>}
+      : <p>Няма предложения в този раздел. <Link prefetch={false} className="m2-text-link" href={base}>Вижте всички предложения</Link></p>}
     {count > 1 && <nav className="m2-filter-list items-center" aria-label="Страници">
-      {page > 1 && <Link href={href(page - 1, section?.href.slice(1))}>Предишна</Link>}
+      {page > 1 && <Link prefetch={false} href={href(page - 1, section?.href.slice(1))}>Предишна</Link>}
       <span>Страница {page} от {count}</span>
-      {page < count && <Link href={href(page + 1, section?.href.slice(1))}>Следваща</Link>}
+      {page < count && <Link prefetch={false} href={href(page + 1, section?.href.slice(1))}>Следваща</Link>}
     </nav>}
-    <Link className="m2-text-link" href={oferta === "promotsii" ? "/kategorii/razprodazhba" : "/kategorii/promotsii"}>{oferta === "promotsii" ? "Към разпродажбата" : "Към промоциите"}</Link>
+    <Link prefetch={false} className="m2-text-link" href={oferta === "promotsii" ? "/kategorii/razprodazhba" : "/kategorii/promotsii"}>{oferta === "promotsii" ? "Към разпродажбата" : "Към промоциите"}</Link>
   </InteriorPage>;
 }
