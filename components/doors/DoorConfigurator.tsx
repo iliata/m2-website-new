@@ -129,8 +129,13 @@ export function DoorConfigurator({
   const cfg: Cfg = { ds, state, uid, pick: (param, id) => setState((s) => choose(ds, s, param, id)) };
 
   // изборът стои в адреса: презареждането и връзката за споделяне отварят същата врата
+  const wroteUrl = useRef(false);
   useEffect(() => {
     const pristine = state.touched.length === 0 && state.wallMm === null && state.qty === 1;
+    // без избор при отварянето адресът не се пипа: в готовата страница конфигураторът първо е без избор, а връзката с
+    // избора се чете след това (DoorConfiguratorFromUrl); презаписването тук я губеше
+    if (pristine && !wroteUrl.current) return;
+    wroteUrl.current = true;
     window.history.replaceState(null, "", pristine ? DOOR_CONFIGURATOR_PATH : `${DOOR_CONFIGURATOR_PATH}?${encodeState(state)}`);
   }, [state]);
 

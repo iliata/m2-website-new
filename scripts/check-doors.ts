@@ -216,6 +216,8 @@ async function main() {
       await guest.locator("[data-door-print]").click();
       await guest.waitForURL(/\/konfigurator-vrati\/pechat\?/);
       await guest.waitForLoadState("networkidle");
+      // изгледът чете избора в браузъра (готова страница, № 146)
+      await guest.locator("[data-door-print-lines] tr").first().waitFor();
       const printChoices = await guest.locator("[data-door-print-lines] tr").evaluateAll((els) => els.map((el) => `${el.querySelector("th")?.textContent}: ${el.querySelector("td")?.textContent}`));
       const printText = await guest.locator("[data-door-printview]").innerText();
       check(`${tag} печат: същите редове и същата обща сума`, JSON.stringify(printChoices) === JSON.stringify(choices) && Number(await guest.locator("[data-door-print-price] [data-door-total]").getAttribute("data-door-total")) === total, printChoices.join(" | "));
