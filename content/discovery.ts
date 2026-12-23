@@ -33,6 +33,7 @@ export const helperPage = {
   results: {
     count: (n: number) => `${n} предложения за начало`,
     none: "Няма потвърдени предложения за този избор",
+    loading: "Зареждаме подбора…",
     catalog: "Към подробния каталог",
     noPhoto: "Снимка при запитване",
     noPrice: "Цена при запитване",
@@ -62,4 +63,5 @@ export const comparePage = {
   column: "Показател",
   missing: "Няма данни",
   tryPhoto: "Пробвайте на снимка",
+  loading: "Зареждаме сравнението…",
 } as const;

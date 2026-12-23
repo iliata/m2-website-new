@@ -15,7 +15,7 @@ import { offerPicks } from "./retail";
 import type { Category, Series } from "./types";
 
 /** страниците извън каталога, които четат параметри от адреса и затова Next не ги рисува при сборката */
-const OTHER = ["/tarsene", "/pomoshtnik", "/vizualizator", "/sravnenie", "/moyata-staya", "/kategorii/promotsii", "/kategorii/razprodazhba", "/zapitvane"];
+const OTHER = ["/tarsene", "/pomoshtnik", "/vizualizator", "/sravnenie", "/moyata-staya", "/kategorii/promotsii", "/kategorii/razprodazhba", "/zapitvane", "/konfigurator-vrati", "/konfigurator-vrati/pechat", "/moyata-staya/pechat"];
 /** колко продукта показва една страница на „Промоции“ и „Разпродажба“ (app/kategorii/[oferta]/page.tsx) */
 export const OFFERS_PAGE_SIZE = 24;
 

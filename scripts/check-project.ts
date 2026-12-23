@@ -194,6 +194,8 @@ async function main() {
       await guest.locator("[data-project-print]").click();
       await guest.waitForURL(/\/moyata-staya\/pechat\?spisak=/);
       await guest.waitForLoadState("networkidle");
+      // изгледът чете продуктите в браузъра (готова страница, № 146): редовете идват след зареждането
+      await guest.locator("[data-project-printview] [data-project-item]").first().waitFor();
       await expectRooms(`${tag} печат: кодовете са по стаи`, guest);
       const printText = await guest.locator("[data-project-printview]").innerText();
       check(`${tag} печат: заглавията на стаите и контактите на шоурума от панела`, printText.includes("Хол") && printText.includes("Кухня") && printText.includes("София") && printText.includes("Телефон:") && printText.includes("Работно време"), printText.slice(0, 200));
@@ -209,7 +211,7 @@ async function main() {
       await other.close();
 
       /* ── 7. едно запитване за всичко ── */
-      const form = page.locator("form[data-bar-hide]").filter({ has: page.locator('input[name="consent"]') });
+      const form = page.locator("form[data-bar-hide]:not([data-sample-form])").filter({ has: page.locator('input[name="consent"]') });
       await form.scrollIntoViewIfNeeded();
       check(`${tag} запитване: формата изрежда трите продукта със стаите им`, (await form.locator("ul.field li").count()) === 3 && (await form.locator("ul.field").innerText()).includes("Хол:") && (await form.locator("ul.field").innerText()).includes("Кухня:"));
       await form.locator('input[name="name"]').fill("Тест Проект");

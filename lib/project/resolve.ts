@@ -1,13 +1,11 @@
 /**
- * Проектът от връзка за споделяне: по id на вариантите от адреса намира в каталога името, кода, снимката и адреса
- * на всеки продукт. Работи на сървъра и чете само през lib/catalog (CLAUDE.md, правило 9).
+ * Проектът от връзка за споделяне: по id на вариантите от адреса взима името, кода, снимката и адреса на всеки
+ * продукт от справочника по вариант (lib/catalog/lookup-key.ts), който се смята от каталога при сборката.
  *
  * Всичко показано идва от каталога, не от адреса: във връзката има само id и стаи (lib/project/state.ts).
  */
-import { catalog } from "@/lib/catalog";
-import { variantName } from "@/lib/catalog/query";
-import { CategoryTree, seriesHref } from "@/lib/catalog/routes";
 import type { RoomId } from "@/content/rooms";
+import type { LookupEntry } from "@/lib/catalog/lookup-key";
 import { decodeShare, groupByRoom, type RoomGroup } from "./state";
 
 export interface ResolvedItem {
@@ -29,28 +27,19 @@ export interface ResolvedProject {
   missing: number;
 }
 
-export async function resolveShared(text: unknown): Promise<ResolvedProject> {
-  const refs = decodeShare(text);
-  if (!refs.length) return { groups: [], count: 0, missing: 0 };
-  const tree = new CategoryTree(await catalog.categories());
+/** id на вариантите във връзката, в реда им */
+export const sharedIds = (text: unknown): string[] => decodeShare(text).map((ref) => ref.variantId);
+
+export function resolveShared(text: unknown, entries: Record<string, LookupEntry>): ResolvedProject {
   const items: ResolvedItem[] = [];
   let missing = 0;
-  for (const ref of refs) {
-    const found = await catalog.getVariant(ref.variantId);
+  for (const ref of decodeShare(text)) {
+    const found = entries[ref.variantId];
     if (!found) {
       missing++;
       continue;
     }
-    const { series, variant } = found;
-    items.push({
-      variantId: variant.id,
-      name: variantName(series, variant, ", "),
-      code: variant.code,
-      size: variant.formatLabel,
-      href: seriesHref(series, tree, variant),
-      image: variant.primaryImage ?? variant.images[0] ?? null,
-      room: ref.room,
-    });
+    items.push({ variantId: ref.variantId, name: found.n, code: found.c, size: found.s ?? null, href: found.h, image: found.i ?? null, room: ref.room });
   }
   return { groups: groupByRoom(items), count: items.length, missing };
 }

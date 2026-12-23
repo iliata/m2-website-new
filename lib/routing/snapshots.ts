@@ -10,9 +10,10 @@
  *   прилага в браузъра (решения № 131, 132).
  * - Продукт с избран цвят или размер (`?tsvyat=…`) има свой файл под `/v/…`.
  * - „Промоции“ и „Разпродажба“ по раздел и страница (`?razdel=…&stranitsa=…`) имат свой файл под `/q/…`.
- * - Първите две стъпки на помощника за избор (`?pomeshtenie=…` и `&vid=…`) също имат свой файл под `/q/…`.
- * - Страниците, които сървърът рисува според адреса (сравнение, споделен проект, печат, помощникът с избор), остават
- *   за Next, когато имат параметри: SERVER_PARAM_ROUTES.
+ * - Помощникът за избор има файл под `/q/…` за всяко помещение и за всяка двойка помещение + вид. Вкусът, бюджетът и
+ *   условията не сменят файла: браузърът чете готовите подбори (`/idx/finder.….json`).
+ * - Сравнението, споделеният проект и двата изгледа за печат са по един файл: изборът от адреса се чете в браузъра
+ *   (`/idx/v.….json`). Няма публична страница, която Next да рисува при заявка.
  *
  * Маршрутите в Next остават едни и същи със и без параметри. Опитът с отделен вътрешен маршрут за адресите с
  * параметри беше отхвърлен: рутерът на Next в браузъра приема, че един адрес води до една и съща страница
@@ -21,15 +22,13 @@
  * Чиста функция, без Next и без каталога.
  */
 import { sections } from "@/config/sections";
+import { rooms } from "@/content/rooms";
+import { kindsForRoom } from "@/lib/catalog/discovery-choice";
 
 const sectionSlugs = sections.map((s) => s.href.slice(1));
 const SAFE_PATH = /^\/(?:[A-Za-z0-9._~-]+(?:\/[A-Za-z0-9._~-]+)*)?$/;
 const SAFE_PART = /^[A-Za-z0-9][A-Za-z0-9._~-]{0,150}$/;
 
-/** Страниците, които сървърът рисува според параметрите в адреса: с параметри са за Next */
-export const SERVER_PARAM_ROUTES = new Set(["/sravnenie", "/moyata-staya", "/moyata-staya/pechat", "/konfigurator-vrati/pechat", "/pomoshtnik"]);
-/** Помощникът за избор: стъпките „помещение“ и „помещение + вид“ имат готови страници; с вкус, бюджет и нужди рисува Next */
-const FINDER_STEP = new Set(["pomeshtenie", "vid"]);
 /** Не са страници: програмните адреси, панелът, старите адреси и постоянните връзки минават през Next */
 const NOT_PAGES = /^\/(?:api|admin|bg|p|idx|_next)(?:\/|$)/;
 /** „Промоции“ и „Разпродажба“: разделът и страницата са част от ключа */
@@ -60,13 +59,15 @@ export function snapshotKey(pathname: string, params: URLSearchParams): string |
     if ((razdel && !sectionSlugs.includes(razdel)) || !/^[1-9]\d{0,3}$/.test(page)) return null;
     return razdel || page !== "1" ? `/q${pathname}/${razdel || "vsichki"}/${page}` : pathname;
   }
-  if (pathname === "/pomoshtnik" && keys.every((key) => FINDER_STEP.has(key))) {
-    const room = params.get("pomeshtenie") ?? "";
-    const kind = params.get("vid") ?? "";
-    if (!SAFE_PART.test(room) || (kind && !SAFE_PART.test(kind)) || params.getAll("pomeshtenie").length > 1 || params.getAll("vid").length > 1) return null;
-    return `/q/pomoshtnik/${room}/${kind || "-"}`;
+  if (pathname === "/pomoshtnik") {
+    // същото четене като на страницата (parseDiscovery): непознато помещение е първата стъпка, непознат вид е втората;
+    // старите адреси с тон или условия без вид водят към подовете (навън: към настилките)
+    const room = rooms.find((item) => item.id === params.get("pomeshtenie"))?.id;
+    if (!room) return pathname;
+    const asked = params.get("vid") ?? (params.get("ton") || params.get("nuzhdi") ? (room === "terasa" ? "outdoor" : "floors") : undefined);
+    const kind = kindsForRoom(room).find((item) => item === asked);
+    return `/q/pomoshtnik/${room}/${kind ?? "-"}`;
   }
-  if (SERVER_PARAM_ROUTES.has(pathname)) return null;
   return pathname === "/" ? "/index" : pathname;
 }
 

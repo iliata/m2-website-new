@@ -12,7 +12,7 @@ const secret = process.env.CF_ACCESS_CLIENT_SECRET;
 
 export default defineConfig({
   testDir: ".",
-  testMatch: ["navigation.spec.mjs", "door-prices.spec.mjs", "cx.spec.mjs", "collections.spec.mjs"],
+  testMatch: ["navigation.spec.mjs", "door-prices.spec.mjs", "cx.spec.mjs", "collections.spec.mjs", "personal-pages.spec.mjs"],
   outputDir: "../../reports/e2e-smoke/staging-results",
   reporter: [["list"]],
   timeout: 120000,

@@ -17,11 +17,14 @@ describe("ready-made pages", () => {
 
   it("ignores parameters the server does not read: the page file stays the same", () => {
     for (const [url, file] of [["/podove?utm_source=x", "/podove"], ["/podove?ton=light&utm_source=x", "/podove"], ["/?x=1", "/index"], ["/?fbclid=abc", "/index"], ["/shourum?q=x", "/shourum"],
-      ["/vizualizator?material=item-1", "/vizualizator"], ["/konfigurator-vrati?kol=trend", "/konfigurator-vrati"], ["/podove/laminat?_rsc=abc", "/podove/laminat"]]) expect(key(url), url).toBe(file);
+      ["/vizualizator?material=item-1", "/vizualizator"], ["/konfigurator-vrati?kol=trend", "/konfigurator-vrati"], ["/konfigurator-vrati/pechat?m=x", "/konfigurator-vrati/pechat"], ["/podove/laminat?_rsc=abc", "/podove/laminat"]]) expect(key(url), url).toBe(file);
   });
 
-  it("leaves the pages the server draws from the address to Next", () => {
-    for (const url of ["/pomoshtnik?pomeshtenie=hol&vid=floors&vizhiya=light", "/pomoshtnik?vid=floors", "/sravnenie?artikuli=item-1,item-2", "/moyata-staya?p=abc", "/moyata-staya/pechat?p=abc", "/konfigurator-vrati/pechat?m=x"]) expect(key(url), url).toBeNull();
+  it("serves the pages with a personal choice in the address from one file each", () => {
+    for (const [url, file] of [["/sravnenie?artikuli=item-1,item-2&obratno=%2Fpomoshtnik", "/sravnenie"], ["/moyata-staya?spisak=abc", "/moyata-staya"], ["/moyata-staya?staya=1&snimka=1", "/moyata-staya"], ["/moyata-staya/pechat?spisak=abc", "/moyata-staya/pechat"]]) expect(key(url), url).toBe(file);
+  });
+
+  it("leaves only the programmatic addresses to Next", () => {
     for (const url of ["/api/inquiries", "/admin", "/bg/item/12/x.htm", "/p/c/123", "/idx/search.json"]) expect(key(url), url).toBeNull();
   });
 
@@ -48,6 +51,17 @@ describe("ready-made pages", () => {
   it("serves the first two steps of the product finder from their own files", () => {
     expect(key("/pomoshtnik?pomeshtenie=hol")).toBe("/q/pomoshtnik/hol/-");
     expect(key("/pomoshtnik?pomeshtenie=hol&vid=walls")).toBe("/q/pomoshtnik/hol/walls");
+  });
+
+  it("keeps one finder file per room and kind whatever the taste, budget and conditions", () => {
+    expect(key("/pomoshtnik?pomeshtenie=hol&vid=floors&vizhiya=light&byudzhet=35&nuzhdi=water")).toBe("/q/pomoshtnik/hol/floors");
+    // непознато помещение или вид: стъпката, която страницата би показала
+    expect(key("/pomoshtnik?vid=floors")).toBe("/pomoshtnik");
+    expect(key("/pomoshtnik?pomeshtenie=mazе")).toBe("/pomoshtnik");
+    expect(key("/pomoshtnik?pomeshtenie=banya&vid=floors")).toBe("/q/pomoshtnik/banya/-");
+    // старите адреси с тон или условия без вид водят към подовете, на терасата към настилките навън
+    expect(key("/pomoshtnik?pomeshtenie=hol&ton=light")).toBe("/q/pomoshtnik/hol/floors");
+    expect(key("/pomoshtnik?pomeshtenie=terasa&nuzhdi=water")).toBe("/q/pomoshtnik/terasa/outdoor");
   });
 
   it("serves the offers by section and page from their own files", () => {
